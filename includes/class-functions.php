@@ -1,0 +1,244 @@
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
+
+
+if ( ! class_exists( 'FMWP_Functions' ) ) {
+
+
+	/**
+	 * Class FMWP_Functions
+	 */
+	class FMWP_Functions {
+
+
+		/**
+		 * @var bool CPU Links Structure
+		 */
+		var $is_permalinks;
+
+
+		/**
+		 * @var string Standard or Minified versions
+		 */
+		var $scrips_prefix = '';
+
+
+		/**
+		 * FMWP_Functions constructor.
+		 */
+		function __construct() {
+		}
+
+
+		/**
+		 * Check frontend nonce
+		 *
+		 * @param bool $action
+		 */
+		function check_ajax_nonce( $action = false ) {
+			$nonce = isset( $_REQUEST['nonce'] ) ? $_REQUEST['nonce'] : '';
+			$action = empty( $action ) ? 'fmwp-frontend-nonce' : $action;
+
+			if ( ! wp_verify_nonce( $nonce, $action ) ) {
+				wp_send_json_error( __( 'Wrong Frontend Nonce', 'forumwp' ) );
+			}
+		}
+
+
+		/**
+		 * What type of request is this?
+		 *
+		 * @param string $type String containing name of request type (ajax, frontend, cron or admin)
+		 *
+		 * @return bool
+		 */
+		public function is_request( $type ) {
+			switch ( $type ) {
+				case 'admin' :
+					return is_admin();
+				case 'ajax' :
+					return defined( 'DOING_AJAX' );
+				case 'cron' :
+					return defined( 'DOING_CRON' );
+				case 'frontend' :
+					return ( ! is_admin() || defined( 'DOING_AJAX' ) ) && ! defined( 'DOING_CRON' );
+			}
+
+			return false;
+		}
+
+
+		/**
+		 * Get Custom Post Types arguments
+		 *
+		 * @return array
+		 */
+		function get_cpt() {
+			$cpt = array(
+				'fmwp_forum' => array(
+					'labels'              => array(
+						'name'                  => __( 'Forums', 'forumwp' ),
+						'singular_name'         => __( 'Forum', 'forumwp' ),
+						'menu_name'             => _x( 'Forums', 'Admin menu name', 'forumwp' ),
+						'add_new'               => __( 'Add New Forum', 'forumwp' ),
+						'add_new_item'          => __( 'Add New Forum', 'forumwp' ),
+						'edit'                  => __( 'Edit', 'forumwp' ),
+						'edit_item'             => __( 'Edit Forum', 'forumwp' ),
+						'new_item'              => __( 'New Forum', 'forumwp' ),
+						'view'                  => __( 'View Forum', 'forumwp' ),
+						'view_item'             => __( 'View Forum', 'forumwp' ),
+						'search_items'          => __( 'Search Forums', 'forumwp' ),
+						'not_found'             => __( 'No Forums found', 'forumwp' ),
+						'not_found_in_trash'    => __( 'No Forums found in trash', 'forumwp' ),
+						'parent'                => __( 'Parent Forum', 'forumwp' ),
+						'featured_image'        => __( 'Forum Image', 'forumwp' ),
+						'set_featured_image'    => __( 'Set forum image', 'forumwp' ),
+						'remove_featured_image' => __( 'Remove forum image', 'forumwp' ),
+						'use_featured_image'    => __( 'Use as forum image', 'forumwp' ),
+					),
+					'description'         => __( 'This is where you can add new forums.', 'forumwp' ),
+					'public'              => true,
+					'menu_icon'           => 'dashicons-format-chat',
+					'show_ui'             => true,
+					'capability_type'     => 'fmwp_forum',
+					'show_in_menu'        => false,
+					'map_meta_cap'        => true,
+					'publicly_queryable'  => true,
+					'exclude_from_search' => false,
+					'hierarchical'        => false,
+					'rewrite'             => array(
+						'slug'       => FMWP()->options()->get( 'forum_slug' ),
+						'with_front' => false,
+						'feeds'      => true,
+					),
+					'query_var'           => true,
+					'supports'            => array( 'title', 'editor', 'thumbnail' ),
+					'has_archive'         => false,
+					'show_in_nav_menus'   => false,
+					'show_in_rest'        => true,
+				),
+				'fmwp_topic' => array(
+					'labels'              => array(
+						'name'               => __( 'Topics', 'forumwp' ),
+						'singular_name'      => __( 'Topic', 'forumwp' ),
+						'menu_name'          => _x( 'Topics', 'Admin menu name', 'forumwp' ),
+						'add_new'            => __( 'Add Topic', 'forumwp' ),
+						'add_new_item'       => __( 'Add New Topic', 'forumwp' ),
+						'edit'               => __( 'Edit', 'forumwp' ),
+						'edit_item'          => __( 'Edit Topic', 'forumwp' ),
+						'new_item'           => __( 'New Topic', 'forumwp' ),
+						'view'               => __( 'View Topic', 'forumwp' ),
+						'view_item'          => __( 'View Topic', 'forumwp' ),
+						'search_items'       => __( 'Search Topics', 'forumwp' ),
+						'not_found'          => __( 'No Topics found', 'forumwp' ),
+						'not_found_in_trash' => __( 'No Topics found in trash', 'forumwp' ),
+					),
+					'public'              => true,
+					'show_ui'             => true,
+					'capability_type'     => 'fmwp_topic',
+					'show_in_menu'        => false,
+					'map_meta_cap'        => true,
+					'publicly_queryable'  => true,
+					'exclude_from_search' => false,
+					'hierarchical'        => false,
+					'rewrite'             => array(
+						'slug'       => FMWP()->options()->get( 'topic_slug' ),
+						'with_front' => false,
+						'feeds'      => true,
+					),
+					'query_var'           => true,
+					'supports'            => array( 'title', 'editor' ),
+					'has_archive'         => false,
+					'show_in_nav_menus'   => false,
+					'show_in_rest'        => true,
+				),
+				'fmwp_reply' => array(
+					'labels'              => array(
+						'name'               => __( 'Replies', 'forumwp' ),
+						'singular_name'      => __( 'Reply', 'forumwp' ),
+						'menu_name'          => _x( 'Replies', 'Admin menu name', 'forumwp' ),
+						'add_new'            => __( 'Add Reply', 'forumwp' ),
+						'add_new_item'       => __( 'Add New Reply', 'forumwp' ),
+						'edit'               => __( 'Edit', 'forumwp' ),
+						'edit_item'          => __( 'Edit Reply', 'forumwp' ),
+						'new_item'           => __( 'New Reply', 'forumwp' ),
+						'view'               => __( 'View Reply', 'forumwp' ),
+						'view_item'          => __( 'View Reply', 'forumwp' ),
+						'search_items'       => __( 'Search Replies', 'forumwp' ),
+						'not_found'          => __( 'No Replies found', 'forumwp' ),
+						'not_found_in_trash' => __( 'No Replies found in trash', 'forumwp' ),
+					),
+					'public'              => true,
+					'show_ui'             => true,
+					'capability_type'     => array( 'fmwp_reply', 'fmwp_replies' ),
+					'show_in_menu'        => false,
+					'map_meta_cap'        => true,
+					'publicly_queryable'  => true,
+					'exclude_from_search' => false,
+					'hierarchical'        => false,
+					'rewrite'             => array(
+						'slug'       => FMWP()->options()->get( 'reply_slug' ),
+						'with_front' => false,
+						'feeds'      => true,
+					),
+					'query_var'           => true,
+					'supports'            => array( 'title', 'editor' ),
+					'has_archive'         => false,
+					'show_in_nav_menus'   => false,
+					'show_in_rest'        => true,
+				)
+			);
+
+			return apply_filters( 'fmwp_cpt_list', $cpt );
+		}
+
+
+		/**
+		 * Get Custom Taxonomies arguments
+		 *
+		 * @return array
+		 */
+		function get_taxonomies() {
+			$taxonomies = array();
+
+			$taxonomies['fmwp_topic_tag'] = array(
+				'post_types'    => array( 'fmwp_topic' ),
+				'tax_args'      => array(
+					'labels'                => array(
+						'name'                       => __( 'Topic Tags', 'forumwp' ),
+						'singular_name'              => __( 'Topic Tag', 'forumwp' ),
+						'menu_name'                  => _x( 'Topic Tags', 'Admin menu name', 'forumwp' ),
+						'search_items'               => __( 'Search Topic Tags', 'forumwp' ),
+						'all_items'                  => __( 'All Topic Tags', 'forumwp' ),
+						'edit_item'                  => __( 'Edit Topic Tag', 'forumwp' ),
+						'update_item'                => __( 'Update Topic Tag', 'forumwp' ),
+						'add_new_item'               => __( 'Add New Topic Tag', 'forumwp' ),
+						'new_item_name'              => __( 'New Topic Tag Name', 'forumwp' ),
+						'popular_items'              => __( 'Popular Topic Tags', 'forumwp' ),
+						'separate_items_with_commas' => __( 'Separate Topic Tags with commas', 'forumwp' ),
+						'add_or_remove_items'        => __( 'Add or remove Topic Tags', 'forumwp' ),
+						'choose_from_most_used'      => __( 'Choose from the most used Topic tags', 'forumwp' ),
+						'not_found'                  => __( 'No Topic Tags found', 'forumwp' ),
+					),
+					'hierarchical'          => false,
+					'update_count_callback' => '_update_post_term_count',
+					'label'                 => __( 'Topic Tags', 'forumwp' ),
+					'show_ui'               => true,
+					'show_in_menu'          => current_user_can( 'manage_fmwp_forums' ) ? 'edit.php?post_type=fmwp_forum' : true,
+					'query_var'             => true,
+					'capabilities'          => array(
+						'manage_terms' => 'manage_fmwp_topic_tags',
+						'edit_terms'   => 'edit_fmwp_topic_tags',
+						'delete_terms' => 'delete_fmwp_topic_tags',
+						'assign_terms' => 'assign_fmwp_topic_tags',
+					),
+					'rewrite'               => array(
+						'slug'       => _x( FMWP()->options()->get( 'topic_tag_slug' ), 'slug', 'forumwp' ),
+						'with_front' => false,
+					),
+				),
+			);
+
+			return apply_filters( 'fmwp_custom_taxonomies_list', $taxonomies );
+		}
+	}
+}
