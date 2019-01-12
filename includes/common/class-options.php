@@ -2,7 +2,6 @@
 namespace fmwp\common;
 
 
-// Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 
@@ -11,6 +10,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 
 	/**
 	 * Class Options
+	 *
 	 * @package fmwp\common
 	 */
 	class Options {
@@ -34,7 +34,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * Set variables
 		 */
 		function init_variables() {
-			$this->options = get_option( 'um_options' );
+			$this->options = get_option( 'fmwp_options', array() );
 		}
 
 
@@ -74,9 +74,6 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 				case 'site_name':
 					return get_bloginfo( 'name' );
 					break;
-				case 'admin_email':
-					return get_bloginfo( 'admin_email' );
-					break;
 				default:
 					return '';
 					break;
@@ -92,7 +89,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function update( $option_id, $value ) {
 			$this->options[ $option_id ] = $value;
-			update_option( 'um_options', $this->options );
+			update_option( 'fmwp_options', $this->options );
 		}
 
 
@@ -106,7 +103,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 				unset( $this->options[ $option_id ] );
 			}
 
-			update_option( 'um_options', $this->options );
+			update_option( 'fmwp_options', $this->options );
 		}
 
 
@@ -119,9 +116,10 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * @return bool
 		 */
 		function get_default( $option_id ) {
-			$settings_defaults = UM()->config()->settings_defaults;
-			if ( ! isset( $settings_defaults[ $option_id ] ) )
+			$settings_defaults = FMWP()->admin()->settings()->defaults;
+			if ( ! isset( $settings_defaults[ $option_id ] ) ) {
 				return false;
+			}
 
 			return $settings_defaults[ $option_id ];
 		}

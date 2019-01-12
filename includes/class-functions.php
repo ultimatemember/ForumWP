@@ -115,6 +115,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					'has_archive'         => false,
 					'show_in_nav_menus'   => false,
 					'show_in_rest'        => true,
+					'taxonomies'            => array('fmwp_forum_category')
 				),
 				'fmwp_topic' => array(
 					'labels'              => array(
@@ -150,6 +151,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					'has_archive'         => false,
 					'show_in_nav_menus'   => false,
 					'show_in_rest'        => true,
+					'taxonomies'            => array('fmwp_topic_tag')
 				),
 				'fmwp_reply' => array(
 					'labels'              => array(
@@ -198,44 +200,81 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 * @return array
 		 */
 		function get_taxonomies() {
-			$taxonomies = array();
-
-			$taxonomies['fmwp_topic_tag'] = array(
-				'post_types'    => array( 'fmwp_topic' ),
-				'tax_args'      => array(
-					'labels'                => array(
-						'name'                       => __( 'Topic Tags', 'forumwp' ),
-						'singular_name'              => __( 'Topic Tag', 'forumwp' ),
-						'menu_name'                  => _x( 'Topic Tags', 'Admin menu name', 'forumwp' ),
-						'search_items'               => __( 'Search Topic Tags', 'forumwp' ),
-						'all_items'                  => __( 'All Topic Tags', 'forumwp' ),
-						'edit_item'                  => __( 'Edit Topic Tag', 'forumwp' ),
-						'update_item'                => __( 'Update Topic Tag', 'forumwp' ),
-						'add_new_item'               => __( 'Add New Topic Tag', 'forumwp' ),
-						'new_item_name'              => __( 'New Topic Tag Name', 'forumwp' ),
-						'popular_items'              => __( 'Popular Topic Tags', 'forumwp' ),
-						'separate_items_with_commas' => __( 'Separate Topic Tags with commas', 'forumwp' ),
-						'add_or_remove_items'        => __( 'Add or remove Topic Tags', 'forumwp' ),
-						'choose_from_most_used'      => __( 'Choose from the most used Topic tags', 'forumwp' ),
-						'not_found'                  => __( 'No Topic Tags found', 'forumwp' ),
-					),
-					'hierarchical'          => false,
-					'update_count_callback' => '_update_post_term_count',
-					'label'                 => __( 'Topic Tags', 'forumwp' ),
-					'show_ui'               => true,
-					'show_in_menu'          => current_user_can( 'manage_fmwp_forums' ) ? 'edit.php?post_type=fmwp_forum' : true,
-					'query_var'             => true,
-					'capabilities'          => array(
-						'manage_terms' => 'manage_fmwp_topic_tags',
-						'edit_terms'   => 'edit_fmwp_topic_tags',
-						'delete_terms' => 'delete_fmwp_topic_tags',
-						'assign_terms' => 'assign_fmwp_topic_tags',
-					),
-					'rewrite'               => array(
-						'slug'       => _x( FMWP()->options()->get( 'topic_tag_slug' ), 'slug', 'forumwp' ),
-						'with_front' => false,
+			$taxonomies = array(
+				'fmwp_forum_category'   => array(
+					'post_types'    => array( 'fmwp_forum' ),
+					'tax_args'      => array(
+						'labels'                => array(
+							'name'                       => __( 'Forum Categories', 'forumwp' ),
+							'singular_name'              => __( 'Forum Category', 'forumwp' ),
+							'menu_name'                  => _x( 'Forum Categories', 'Admin menu name', 'forumwp' ),
+							'search_items'               => __( 'Search Forum Categories', 'forumwp' ),
+							'all_items'                  => __( 'All Forum Categories', 'forumwp' ),
+							'edit_item'                  => __( 'Edit Forum Category', 'forumwp' ),
+							'update_item'                => __( 'Update Forum Category', 'forumwp' ),
+							'add_new_item'               => __( 'Add New Forum Category', 'forumwp' ),
+							'new_item_name'              => __( 'New Forum Category Name', 'forumwp' ),
+							'popular_items'              => __( 'Popular Forum Categories', 'forumwp' ),
+							'separate_items_with_commas' => __( 'Separate Forum Categories with commas', 'forumwp' ),
+							'add_or_remove_items'        => __( 'Add or remove Forum Categories', 'forumwp' ),
+							'choose_from_most_used'      => __( 'Choose from the most used Forum Categories', 'forumwp' ),
+							'not_found'                  => __( 'No Forum Categories found', 'forumwp' ),
+						),
+						'hierarchical'  => true,
+						'label'         => __( 'Forum Categories', 'forumwp' ),
+						'show_ui'       => true,
+						'show_in_menu'  => false,
+						'query_var'     => true,
+						'capabilities'  => array(
+							'manage_terms' => 'manage_fmwp_forum_categories',
+							'edit_terms'   => 'edit_fmwp_forum_categories',
+							'delete_terms' => 'delete_fmwp_forum_categories',
+							'assign_terms' => 'edit_fmwp_forums',
+						),
+						'rewrite'               => array(
+							'slug'       => _x( FMWP()->options()->get( 'forum_category_slug' ), 'slug', 'forumwp' ),
+							'with_front' => false,
+						),
+						'show_in_rest'      => true
 					),
 				),
+				'fmwp_topic_tag'        => array(
+					'post_types'    => array( 'fmwp_topic' ),
+					'tax_args'      => array(
+						'labels'                => array(
+							'name'                       => __( 'Topic Tags', 'forumwp' ),
+							'singular_name'              => __( 'Topic Tag', 'forumwp' ),
+							'menu_name'                  => _x( 'Topic Tags', 'Admin menu name', 'forumwp' ),
+							'search_items'               => __( 'Search Topic Tags', 'forumwp' ),
+							'all_items'                  => __( 'All Topic Tags', 'forumwp' ),
+							'edit_item'                  => __( 'Edit Topic Tag', 'forumwp' ),
+							'update_item'                => __( 'Update Topic Tag', 'forumwp' ),
+							'add_new_item'               => __( 'Add New Topic Tag', 'forumwp' ),
+							'new_item_name'              => __( 'New Topic Tag Name', 'forumwp' ),
+							'popular_items'              => __( 'Popular Topic Tags', 'forumwp' ),
+							'separate_items_with_commas' => __( 'Separate Topic Tags with commas', 'forumwp' ),
+							'add_or_remove_items'        => __( 'Add or remove Topic Tags', 'forumwp' ),
+							'choose_from_most_used'      => __( 'Choose from the most used Topic tags', 'forumwp' ),
+							'not_found'                  => __( 'No Topic Tags found', 'forumwp' ),
+						),
+						'hierarchical'          => false,
+						'label'                 => __( 'Topic Tags', 'forumwp' ),
+						'show_ui'               => true,
+						'show_in_menu'          => false,
+						'query_var'             => true,
+						'capabilities'          => array(
+							'manage_terms' => 'manage_fmwp_topic_tags',
+							'edit_terms'   => 'edit_fmwp_topic_tags',
+							'delete_terms' => 'delete_fmwp_topic_tags',
+							'assign_terms' => 'edit_fmwp_topics',
+						),
+						'rewrite'               => array(
+							'slug'       => _x( FMWP()->options()->get( 'topic_tag_slug' ), 'slug', 'forumwp' ),
+							'with_front' => false,
+						),
+						'show_in_rest'      => true
+					),
+				)
 			);
 
 			return apply_filters( 'fmwp_custom_taxonomies_list', $taxonomies );

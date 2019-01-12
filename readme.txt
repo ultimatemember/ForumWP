@@ -10,7 +10,7 @@ Stable tag: 1.0
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
-The #1 user profile & membership plugin for WordPress.
+Powerful Forum plugin for WordPress.
 
 == Description ==
 
@@ -37,53 +37,25 @@ Ultimate Member is the #1 user profile & membership plugin for WordPress. The pl
 
 Read about all of the plugin's features at [Ultimate Member](https://ultimatemember.com)
 
-= Paid Extensions =
+= Paid Add-ons =
 
-Ultimate Member has a range of extensions that allow you to extend the power of the plugin. You can purchase all of these extensions at a significant discount with our [All Access Pass](https://ultimatemember.com/pricing/) or you can purchase extensions individually.
+ForumWP has a range of add-ons that allow you to extend the power of the plugin. You can purchase all of these add-ons at a significant discount with our [All Access Pass](https://ultimatemember.com/pricing/) or you can purchase addons individually.
 
-* [Private Content](https://ultimatemember.com/extensions/private-content/) - Display private content to logged in users that only they can access
-* [Instagram](https://ultimatemember.com/extensions/instagram/) - Allow users to show their Instagram photos on their profile
-* [User Tags](https://ultimatemember.com/extensions/user-tags/) - Lets you add a user tag system to your website
-* [Social Activity](https://ultimatemember.com/extensions/social-activity/) - Let users create public wall posts & see the activity of other users
-* [WooCommerce](https://ultimatemember.com/extensions/woocommerce/) - Allow you to integrate WooCommerce with Ultimate Member
-* [Private Messages](https://ultimatemember.com/extensions/private-messages/) - Add a private messaging system to your site & allow users to message each other
-* [Followers](https://ultimatemember.com/extensions/followers/) - Allow users to follow each other on your site and protect their profile information
-* [Real-time Notifications](https://ultimatemember.com/extensions/real-time-notifications/) - Add a notifications system to your site so users can receive real-time notifications
-* [Social Login](https://ultimatemember.com/extensions/social-login/) - Let users register & login to your site via Facebook, Twitter, G+, LinkedIn, Instagram and Vkontakte (VK.com)
-* [bbPress](https://ultimatemember.com/extensions/bbpress/) - With the bbPress extension you can beautifully integrate Ultimate Member with bbPress
-* [MailChimp](https://ultimatemember.com/extensions/mailchimp/) - Allow users to subscribe to your MailChimp lists when they signup on your site and sync user meta to MailChimp
-* [User Reviews](https://ultimatemember.com/extensions/user-reviews/) - Allow users to rate & review each other using a 5 star rate/review system
-* [Verified Users](https://ultimatemember.com/extensions/verified-users/) - Add a user verficiation system to your site so user accounts can be verified
-* [myCRED](https://ultimatemember.com/extensions/mycred/) - With the myCRED extension you can integrate Ultimate Member with the popular myCRED points management plugin
-* [Notices](https://ultimatemember.com/extensions/notices/) - Alert users to important information using conditional notices
-* [Profile Completeness](https://ultimatemember.com/extensions/profile-completeness/) - Encourage or force users to complete their profiles with the profile completeness extension
-* [Friends](https://ultimatemember.com/extensions/friends/) - Allows users to become friends by sending & accepting/rejecting friend requests
-* [User Photos](https://ultimatemember.com/extensions/user-photos/) - Allow users to upload photos to their profile
-* [Groups](https://ultimatemember.com/extensions/groups/) - Allow users to create and join groups around shared topics, interests etc.
+* [{addon title}](addon link) - addon description
 
-= Free Extensions =
+= Free Add-ons =
 
-* [Terms & Conditions](https://ultimatemember.com/extensions/terms-conditions/) - Add a terms and condition checkbox to your registration forms & require users to agree to your T&Cs before registering on your site.
-* [Google reCAPTCHA](https://ultimatemember.com/extensions/google-recaptcha/) - Stop bots on your registration & login forms with Google reCAPTCHA
-* [Online Users](https://ultimatemember.com/extensions/online-users/) - Display what users are online with this extension
-
-= Theme =
-
-Our official [theme](https://ultimatemember.com/theme/) is purpose built for websites that have logged in and out users. The [theme](https://ultimatemember.com/theme/) has deep integration with Ultimate Member plugin and the extensions, different header designs for logged-in/out users and works alongside the Beaver Builder and Elementor page builders.
+* [{addon title}](addon link) - addon description
 
 = Development * Translations =
 
-If you're a developer and would like to contribute to the source code of the plugin you can do so via our [GitHub Repository](https://github.com/ultimatemember/ultimatemember).
+If you're a developer and would like to contribute to the source code of the plugin you can do so via our [GitHub Repository](https://github.com/calumallison/ForumWP).
 
-Want to add a new language to Ultimate Member? Great! You can contribute via [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/ultimate-member).
-
-If you are a developer and you need to know the list of UM Hooks, make this via our [Hooks Documentation](https://docs.ultimatemember.com/article/1324-hooks-list).
-
-If you are a developer and you need to know the structure of our code, make this via our [Documentation API](https://ultimatemember.com/php-docs/).
+Want to add a new language to ForumWP? Great! You can contribute via [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/forumwp).
 
 = Documentation & Support =
 
-Got a problem or need help with Ultimate Member? Head over to our [documentation](http://docs.ultimatemember.com/) and perform a search of the knowledge base. If you can’t find a solution to your issue then you can create a topic on the [support forum](https://wordpress.org/support/plugin/ultimate-member).
+Got a problem or need help with ForumWP? Head over to our [documentation](http://docs.ultimatemember.com/) and perform a search of the knowledge base. If you can’t find a solution to your issue then you can create a topic on the [support forum](https://wordpress.org/support/plugin/ultimate-member).
 
 
 == Installation ==
@@ -130,8 +102,6 @@ The plugin works with popular caching plugins by automatically excluding Ultimat
 12. Screenshot 12
 
 == Changelog ==
-
-= Important: UM2.0+ is a significant update to the code base from 1.3.88. Please make sure you take a full-site backup with restore point before updating the plugin =
 
 = 2.0.34: December 7, 2018 =
 

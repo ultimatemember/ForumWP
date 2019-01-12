@@ -64,7 +64,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 				 *
 				 * @hooktype filter
 				 * @title fmwp_call_object_{$class_name}
-				 * @description Extend call classes of Extensions for use FMWP()->class_name()->method|function
+				 * @description Extend call classes of Addons for use FMWP()->class_name()->method|function
 				 * @input_vars
 				 * [{"var":"$class","type":"object","desc":"Class Instance"}]
 				 * @change_log
@@ -72,8 +72,8 @@ if ( ! class_exists( 'FMWP' ) ) {
 				 * @usage add_filter( 'fmwp_call_object_{$class_name}', 'function_name', 10, 1 );
 				 * @example
 				 * <?php
-				 * add_filter( 'fmwp_call_object_{$class_name}', 'my_extension_class', 10, 1 );
-				 * function my_extension_class( $class ) {
+				 * add_filter( 'fmwp_call_object_{$class_name}', 'my_addon_class', 10, 1 );
+				 * function my_addon_class( $class ) {
 				 *     // your code here
 				 *     return $class;
 				 * }
@@ -150,15 +150,13 @@ if ( ! class_exists( 'FMWP' ) ) {
 				$this->scrips_prefix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 
 				//run activation
-				register_activation_hook( fmwp_plugin, array( &$this, 'activation' ) );
+				register_activation_hook( fmwp_plugin, array( $this->install(), 'activation' ) );
 
 				// textdomain loading
 				$this->localize();
 
 				// include FMWP classes
 				$this->includes();
-
-
 
 				// init widgets
 				//add_action( 'widgets_init', array( &$this, 'widgets_init' ) );
@@ -279,52 +277,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 
 		/**
-		 * Plugin Activation
-		 *
-		 * @since 1.0
-		 */
-		function activation() {
-			if ( is_multisite() ) {
-				//get all blogs
-				$blogs = get_sites();
-				if ( ! empty( $blogs ) ) {
-					foreach ( $blogs as $blog ) {
-						switch_to_blog( $blog->blog_id );
-						//make activation script for each sites blog
-						$this->single_site_activation();
-						restore_current_blog();
-					}
-				}
-			} else {
-				$this->single_site_activation();
-			}
-		}
-
-
-		/**
-		 * Single site plugin activation handler
-		 */
-		function single_site_activation() {
-			//first install
-			$version = get_option( 'fmwp_version' );
-			if ( ! $version ) {
-				update_option( 'fmwp_last_version_upgrade', fmwp_version );
-				add_option( 'fmwp_first_activation_date', time() );
-			}
-
-			if ( $version != fmwp_version ) {
-				update_option( 'fmwp_version', fmwp_version );
-			}
-
-
-			//create custom roles + upgrade capabilities
-			FMWP()->roles()->create_custom_roles();
-
-			// @todo run first activation setup here
-		}
-
-
-		/**
 		 * Include required core files used in admin and on the frontend.
 		 *
 		 * @since 1.0
@@ -333,6 +285,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 */
 		public function includes() {
 			$this->common();
+			$this->rewrite();
 
 			if ( $this->is_request( 'ajax' ) ) {
 
@@ -347,7 +300,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 
 		/**
-		 * Get extension API
+		 * Get addons API
 		 *
 		 * @since 1.0
 		 *
@@ -355,7 +308,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @return fmwp_ext\fmwp_bbpress\Init
 		 */
-		function extension( $slug ) {
+		function addon( $slug ) {
 			if ( empty( $this->classes[ $slug ] ) ) {
 				$class = "fmwp_ext\fmwp_{$slug}\Init";
 
@@ -388,14 +341,14 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
-		 * @return fmwp\Extensions
+		 * @return fmwp\Addons
 		 */
-		function extensions() {
-			if ( empty( $this->classes['extensions'] ) ) {
-				$this->classes['extensions'] = new fmwp\Extensions();
+		function addons() {
+			if ( empty( $this->classes['addons'] ) ) {
+				$this->classes['addons'] = new fmwp\Addons();
 			}
 
-			return $this->classes['extensions'];
+			return $this->classes['addons'];
 		}
 
 
@@ -425,6 +378,19 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 			return $this->classes['setup'];
 		}*/
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return fmwp\common\Install()
+		 */
+		function install() {
+			if ( empty( $this->classes['fmwp\common\install'] ) ) {
+				$this->classes['fmwp\common\install'] = new fmwp\common\Install();
+			}
+			return $this->classes['fmwp\common\install'];
+		}
 
 
 		/**
@@ -537,6 +503,34 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
+		 * @return fmwp\common\Rewrite
+		 */
+		function rewrite() {
+			if ( empty( $this->classes['fmwp\common\rewrite'] ) ) {
+				$this->classes['fmwp\common\rewrite'] = new fmwp\common\Rewrite();
+			}
+
+			return $this->classes['fmwp\common\rewrite'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return fmwp\common\Mail
+		 */
+		function mail() {
+			if ( empty( $this->classes['fmwp\common\mail'] ) ) {
+				$this->classes['fmwp\common\mail'] = new fmwp\common\Mail();
+			}
+
+			return $this->classes['fmwp\common\mail'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
 		 * @return fmwp\frontend\Shortcodes
 		 */
 		function shortcodes() {
@@ -607,19 +601,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 				$this->classes['admin_navmenu'] = new um\admin\core\Admin_Navmenu();
 			}
 			return $this->classes['admin_navmenu'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return um\admin\core\Admin_Settings()
-		 */
-		function admin_settings() {
-			if ( empty( $this->classes['admin_settings'] ) ) {
-				$this->classes['admin_settings'] = new um\admin\core\Admin_Settings();
-			}
-			return $this->classes['admin_settings'];
 		}
 
 
@@ -755,18 +736,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 
 
-		/**
-		 * @since 1.0
-		 *
-		 * @return um\core\Rewrite
-		 */
-		function rewrite() {
-			if ( empty( $this->classes['rewrite'] ) ) {
-				$this->classes['rewrite'] = new um\core\Rewrite();
-			}
 
-			return $this->classes['rewrite'];
-		}
 
 
 
@@ -936,20 +906,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 			}
 
 			return $this->classes['permalinks'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return um\core\Mail
-		 */
-		function mail() {
-			if ( empty( $this->classes['mail'] ) ) {
-				$this->classes['mail'] = new um\core\Mail();
-			}
-
-			return $this->classes['mail'];
 		}
 
 

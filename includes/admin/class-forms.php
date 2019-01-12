@@ -105,10 +105,11 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 */
 		function render_form_row( $data ) {
 
-			if ( empty( $data['type'] ) )
+			if ( empty( $data['type'] ) ) {
 				return '';
+			}
 
-			if ( !empty( $data['value'] ) && $data['type'] != 'email_template' ) {
+			if ( ! empty( $data['value'] ) && $data['type'] != 'email_template' ) {
 				$data['value'] = wp_unslash( $data['value'] );
 
 				/*for multi_text*/
@@ -313,9 +314,10 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 			$label = $data['label'];
 			if ( isset( $data['required'] ) && $data['required'] )
-				$label = $label . '<span class="um-req" title="'.__('Required','ultimate-member').'">*</span>';
+				$label = $label . '<span class="um-req" title="'.__('Required','forumwp').'">*</span>';
 
-			$tooltip = ! empty( $data['tooltip'] ) ? UM()->tooltip( $data['tooltip'], false, false ) : '';
+			//$tooltip = ! empty( $data['tooltip'] ) ? UM()->tooltip( $data['tooltip'], false, false ) : '';
+			$tooltip = '';
 
 			return "<label $for_attr>$label $tooltip</label>";
 		}
@@ -404,6 +406,49 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 
 		/**
+		 * Render number field
+		 *
+		 * @param $field_data
+		 *
+		 * @return bool|string
+		 */
+		function render_number( $field_data ) {
+
+			if ( empty( $field_data['id'] ) )
+				return false;
+
+			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
+			$id_attr = ' id="' . $id . '" ';
+
+			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
+			$class .= ! empty( $field_data['size'] ) ? 'um-' . $field_data['size'] . '-field' : 'um-long-field';
+			$class_attr = ' class="um-forms-field ' . $class . '" ';
+
+			$data = array(
+				'field_id' => $field_data['id']
+			);
+
+			$data_attr = '';
+			foreach ( $data as $key => $value ) {
+				$data_attr .= " data-{$key}=\"{$value}\" ";
+			}
+
+			$placeholder_attr = ! empty( $field_data['placeholder'] ) ? ' placeholder="' . $field_data['placeholder'] . '"' : '';
+
+			$name = $field_data['id'];
+			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
+			$name_attr = ' name="' . $name . '" ';
+
+			$value = $this->get_field_value( $field_data );
+			$value_attr = ' value="' . esc_attr( $value ) . '" ';
+
+			$html = "<input type=\"number\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr />";
+
+			return $html;
+		}
+
+
+		/**
 		 * @param $field_data
 		 *
 		 * @return bool|string
@@ -466,13 +511,13 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . $value . '" ';
 
-			$html = '<a href="#" class="button" data-modal="UM_fonticons" data-modal-size="normal" data-dynamic-content="um_admin_fonticon_selector" data-arg1="" data-arg2="" data-back="">' . __( 'Choose Icon', 'ultimate-member' ) . '</a>
+			$html = '<a href="#" class="button" data-modal="UM_fonticons" data-modal-size="normal" data-dynamic-content="um_admin_fonticon_selector" data-arg1="" data-arg2="" data-back="">' . __( 'Choose Icon', 'forumwp' ) . '</a>
 				<span class="um-admin-icon-value">';
 
 			if ( ! empty( $value ) ) {
 				$html .= '<i class="' . $value . '"></i>';
 			} else {
-				$html .= __( 'No Icon', 'ultimate-member' );
+				$html .= __( 'No Icon', 'forumwp' );
 			}
 
 			$html .= '</span><input type="hidden" ' . $name_attr . ' ' . $id_attr . ' ' . $value_attr . ' />';
@@ -713,7 +758,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 			$value = $this->get_field_value( $field_data );
 
-			$upload_frame_title = ! empty( $field_data['upload_frame_title'] ) ? $field_data['upload_frame_title'] : __( 'Select media', 'ultimate-member' );
+			$upload_frame_title = ! empty( $field_data['upload_frame_title'] ) ? $field_data['upload_frame_title'] : __( 'Select media', 'forumwp' );
 
 			$image_id = ! empty( $value['id'] ) ? $value['id'] : '';
 			$image_width = ! empty( $value['width'] ) ? $value['width'] : '';
@@ -736,8 +781,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 				$html .= '<input type="text" class="um-media-upload-url" readonly value="' . $image_url . '" /><div style="clear:both;"></div>';
 			}
 
-			$html .= '<input type="button" class="um-set-image button button-primary" value="' . __( 'Select', 'ultimate-member' ) . '" data-upload_frame="' . $upload_frame_title . '" />
-					<input type="button" class="um-clear-image button" value="' . __( 'Clear', 'ultimate-member' ) . '" /></div>';
+			$html .= '<input type="button" class="um-set-image button button-primary" value="' . __( 'Select', 'forumwp' ) . '" data-upload_frame="' . $upload_frame_title . '" />
+					<input type="button" class="um-clear-image button" value="' . __( 'Clear', 'forumwp' ) . '" /></div>';
 
 			return $html;
 		}

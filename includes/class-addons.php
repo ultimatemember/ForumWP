@@ -5,21 +5,21 @@ namespace fmwp;
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 
-if ( ! class_exists( 'fmwp\Extensions' ) ) {
+if ( ! class_exists( 'fmwp\Addons' ) ) {
 
 
 	/**
-	 * Class Extensions
+	 * Class Addon
 	 *
 	 * @package fmwp
 	 *
 	 * @method void bbpress_activation()
 	 */
-	class Extensions {
+	class Addons {
 
 
 		/**
-		 * Extensions list
+		 * addons list
 		 *
 		 * @var array
 		 */
@@ -27,7 +27,7 @@ if ( ! class_exists( 'fmwp\Extensions' ) ) {
 
 
 		/**
-		 * Extensions data
+		 * Addons data
 		 *
 		 * @var array
 		 */
@@ -35,7 +35,7 @@ if ( ! class_exists( 'fmwp\Extensions' ) ) {
 
 
 		/**
-		 * Extensions constructor.
+		 * Addons constructor.
 		 */
 		function __construct() {
 
@@ -46,15 +46,15 @@ if ( ! class_exists( 'fmwp\Extensions' ) ) {
 		 *
 		 */
 		function check_dependencies() {
-			$extensions = $this->get_list();
+			$addons = $this->get_list();
 
-			foreach ( $extensions as $slug ) {
-				$extension = $this->get_info( $slug );
+			foreach ( $addons as $slug ) {
+				$addon = $this->get_info( $slug );
 
-				list( $run, $slug, $message ) = apply_filters_ref_array( 'fmwp_extension_custom_dependencies', array( true, $slug, '' ) );
+				list( $run, $slug, $message ) = apply_filters_ref_array( 'fmwp_addon_custom_dependencies', array( true, $slug, '' ) );
 
 				if ( $run ) {
-					$compare_version_result = FMWP()->dependencies()->compare_versions( $extension['min_core_version'], $extension['version'], $slug, $extension['title'] );
+					$compare_version_result = FMWP()->dependencies()->compare_versions( $addon['min_core_version'], $addon['version'], $slug, $addon['title'] );
 
 					if ( true !== $compare_version_result ) {
 						FMWP()->notices()->add_notice( "{$slug}_dependencies", array(
@@ -83,25 +83,25 @@ if ( ! class_exists( 'fmwp\Extensions' ) ) {
 		 */
 		function license_options( $settings ) {
 
-			$extensions = $this->get_list();
+			$addons = $this->get_list();
 
-			if ( empty( $extensions ) ) {
+			if ( empty( $addons ) ) {
 				return $settings;
 			}
 
-			foreach ( $extensions as $slug ) {
-				$extension = $this->get_info( $slug );
+			foreach ( $addons as $slug ) {
+				$addon = $this->get_info( $slug );
 
-				if ( isset( $extension['plan'] ) && $extension['plan'] == 'free' ) {
+				if ( isset( $addon['plan'] ) && $addon['plan'] == 'free' ) {
 					continue;
 				}
 
 				$settings['licenses']['fields'][] = array(
 					'id'        => "fmwp_{$slug}_license_key",
-					'label'     => sprintf( __( '%s License Key', 'forumwp' ), $extension['title'] ),
-					'item_name' => $extension['item_name'],
+					'label'     => sprintf( __( '%s License Key', 'forumwp' ), $addon['title'] ),
+					'item_name' => $addon['item_name'],
 					'author'    => 'ForumWP',
-					'version'   => $extension['version'],
+					'version'   => $addon['version'],
 				);
 			}
 
@@ -113,14 +113,14 @@ if ( ! class_exists( 'fmwp\Extensions' ) ) {
 		 * Loading Extensions localizations
 		 */
 		function localization() {
-			$extensions = $this->get_list();
+			$addons = $this->get_list();
 
-			foreach ( $extensions as $slug ) {
-				$extension = $this->get_info( $slug );
+			foreach ( $addons as $slug ) {
+				$addon = $this->get_info( $slug );
 
 				$locale = ( get_locale() != '' ) ? get_locale() : 'en_US';
-				load_textdomain( $extension['textdomain'], WP_LANG_DIR . '/plugins/' . $extension['textdomain'] . '-' . $locale . '.mo');
-				load_plugin_textdomain( $extension['textdomain'], false, dirname( $extension['plugin'] ) . '/languages/' );
+				load_textdomain( $addon['textdomain'], WP_LANG_DIR . '/plugins/' . $addon['textdomain'] . '-' . $locale . '.mo');
+				load_plugin_textdomain( $addon['textdomain'], false, dirname( $addon['plugin'] ) . '/languages/' );
 			}
 		}
 
@@ -164,7 +164,7 @@ if ( ! class_exists( 'fmwp\Extensions' ) ) {
 
 
 		/**
-		 * Activate Extension Process
+		 * Activate Addon Process
 		 * Common functions in activation
 		 *
 		 * @param $slug
@@ -191,7 +191,7 @@ if ( ! class_exists( 'fmwp\Extensions' ) ) {
 
 
 			//start setup
-			FMWP()->extension( $slug )->setup()->start();
+			FMWP()->addon( $slug )->setup()->start();
 		}
 
 

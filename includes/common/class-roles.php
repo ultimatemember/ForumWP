@@ -95,7 +95,10 @@ if ( ! class_exists( 'fmwp\common\Roles' ) ) {
 					'manage_fmwp_topic_tags',
 					'edit_fmwp_topic_tags',
 					'delete_fmwp_topic_tags',
-					'assign_fmwp_topic_tags',
+
+					'manage_fmwp_forum_categories',
+					'edit_fmwp_forum_categories',
+					'delete_fmwp_forum_categories',
 				),
 				'fmwp_moderator'    => array(
 					'read',
@@ -114,7 +117,7 @@ if ( ! class_exists( 'fmwp\common\Roles' ) ) {
 		/**
 		 *
 		 */
-		function create_custom_roles() {
+		function create_roles() {
 			global $wp_roles;
 
 			if ( ! class_exists( '\WP_Roles' ) ) {
