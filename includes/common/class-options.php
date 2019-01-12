@@ -55,7 +55,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 				 * @input_vars
 				 * [{"var":"$option","type":"array","desc":"Option Value"}]
 				 * @change_log
-				 * ["Since: 2.0"]
+				 * ["Since: 1.0"]
 				 * @usage
 				 * <?php add_filter( 'um_get_option_filter__{$option_id}', 'function_name', 10, 1 ); ?>
 				 * @example

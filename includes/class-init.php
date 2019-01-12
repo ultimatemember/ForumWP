@@ -68,7 +68,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 				 * @input_vars
 				 * [{"var":"$class","type":"object","desc":"Class Instance"}]
 				 * @change_log
-				 * ["Since: 2.0"]
+				 * ["Since: 1.0"]
 				 * @usage add_filter( 'fmwp_call_object_{$class_name}', 'function_name', 10, 1 );
 				 * @example
 				 * <?php
@@ -212,7 +212,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 			 * @input_vars
 			 * [{"var":"$locale","type":"string","desc":"FMWP language locale"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_filter( 'fmwp_language_locale', 'function_name', 10, 1 );
 			 * @example
 			 * <?php
@@ -235,7 +235,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 			 * @input_vars
 			 * [{"var":"$domain","type":"string","desc":"FMWP Textdomain"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_filter( 'fmwp_language_textdomain', 'function_name', 10, 1 );
 			 * @example
 			 * <?php
@@ -259,7 +259,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 			 * @input_vars
 			 * [{"var":"$language_file","type":"string","desc":"FMWP language file path"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_filter( 'fmwp_language_file', 'function_name', 10, 1 );
 			 * @example
 			 * <?php
@@ -293,6 +293,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 				FMWP()->admin_menu();
 				FMWP()->admin_metabox();
 				FMWP()->admin_enqueue();
+				FMWP()->admin()->actions();
 			} elseif ( $this->is_request( 'frontend' ) ) {
 				FMWP()->shortcodes();
 			}

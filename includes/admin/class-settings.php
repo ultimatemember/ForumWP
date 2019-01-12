@@ -52,16 +52,13 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		function __construct() {
 			$this->init_variables();
 
-			//settings structure handlers
-			/*
-
-			add_filter( 'um_change_settings_before_save', array( $this, 'save_email_templates' ) ); */
-
 			add_action( 'fmwp_before_settings_email__content', array( $this, 'email_templates_list_table' ), 10 );
 			add_filter( 'fmwp_section_fields', array( $this, 'email_template_fields' ), 10, 3 );
 
 			//save handlers
-			add_action( 'admin_init', array( $this, 'save_settings_handler' ), 10 );
+			add_filter( 'fmwp_change_settings_before_save', array( $this, 'save_email_templates' ) );
+
+			add_filter( 'fmwp_change_settings_before_save', array( $this, 'multi_checkbox_formatting' ) );
 
 			//save pages options
 			add_action( 'fmwp_settings_before_save', array( $this, 'check_permalinks_changes' ) );
@@ -99,7 +96,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			 * @input_vars
 			 * [{"var":"$settings","type":"array","desc":"FMWP Settings"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_filter( 'fmwp_settings', 'function_name', 10, 1 );
 			 * @example
 			 * <?php
@@ -357,7 +354,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			 * @input_vars
 			 * [{"var":"$emails","type":"array","desc":"FMWP email notifications"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage
 			 * <?php add_filter( 'fmwp_email_notifications', 'function_name', 10, 1 ); ?>
 			 * @example
@@ -367,9 +364,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			 *     // your code here
 			 *    $emails['my_email'] = array(
 			 *        'key'           => 'my_email',
-			 *        'title'         => __( 'my_email_title','ultimate-member' ),
-			 *        'subject'       => 'my_email_subject',
-			 *        'body'          => 'my_email_body',
+			 *        'title'         => __( 'my_email_title','textdomain' ),
 			 *        'description'   => 'my_email_description',
 			 *        'recipient'     => 'user', // set 'admin' for make administrator as recipient
 			 *        'default_active' => true // can be false for make disabled by default
@@ -485,10 +480,11 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		 *
 		 * @param string $tab
 		 * @param string $section
+		 * @param bool $assoc Return Associated array
 		 *
-		 * @return bool
+		 * @return bool|array
 		 */
-		function get_settings( $tab = '', $section = '' ) {
+		function get_settings( $tab = '', $section = '', $assoc = false ) {
 			if ( empty( $tab ) ) {
 				$tabs = array_keys( $this->config );
 				$tab = $tabs[0];
@@ -519,13 +515,18 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 			$fields = apply_filters( 'fmwp_section_fields', $fields, $tab, $section );
 
+			$assoc_fields = array();
 			foreach ( $fields as &$data ) {
 				if ( ! isset( $data['value'] ) ) {
 					$data['value'] = FMWP()->options()->get( $data['id'] );
 				}
+
+				if ( $assoc ) {
+					$assoc_fields[ $data['id'] ] = $data;
+				}
 			}
 
-			return $fields;
+			return $assoc ? $assoc_fields : $fields;
 		}
 
 
@@ -734,7 +735,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			 * [{"var":"$settings","type":"array","desc":"UM Email Settings"},
 			 * {"var":"$email_key","type":"string","desc":"Email Key"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_filter( 'um_admin_settings_email_section_fields', 'function_name', 10, 2 );
 			 * @example
 			 * <?php
@@ -747,7 +748,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			 */
 			$fields = apply_filters( 'fmwp_settings_email_section_fields', array(
 				array(
-					'id'            => 'um_email_template',
+					'id'            => 'fmwp_email_template',
 					'type'          => 'hidden',
 					'value'         => $email_key,
 				),
@@ -784,95 +785,101 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		 * when "Save Settings" button click
 		 *
 		 */
-		function save_settings_handler() {
-
-			if ( isset( $_POST['fmwp-settings-action'] ) && 'save' == $_POST['fmwp-settings-action'] && ! empty( $_POST['fmwp_options'] ) ) {
-
-				$nonce = ! empty( $_POST['__fmwpnonce'] ) ? $_POST['__fmwpnonce'] : '';
-
-				if ( ( ! wp_verify_nonce( $nonce, 'fmwp-settings-nonce' ) || empty( $nonce ) ) || ! current_user_can('manage_options') ) {
-					// This nonce is not valid.
-					wp_die( 'Security Check', 'forumwp' );
-				}
-
-				/**
-				 * FMWP hook
-				 *
-				 * @hooktype action
-				 * @title fmwp_settings_before_save
-				 * @description Before settings save action
-				 * @change_log
-				 * ["Since: 2.0"]
-				 * @usage add_action( 'fmwp_settings_before_save', 'function_name', 10 );
-				 * @example
-				 * <?php
-				 * add_action( 'fmwp_settings_before_save', 'my_settings_before_save', 10 );
-				 * function my_settings_before_save() {
-				 *     // your code here
-				 * }
-				 * ?>
-				 */
-				do_action( "fmwp_settings_before_save" );
-
-				/**
-				 * FMWP hook
-				 *
-				 * @hooktype filter
-				 * @title fmwp_change_settings_before_save
-				 * @description Change settings before save
-				 * @input_vars
-				 * [{"var":"$settings","type":"array","desc":"FMWP Settings on save"}]
-				 * @change_log
-				 * ["Since: 2.0"]
-				 * @usage add_filter( 'fmwp_change_settings_before_save', 'function_name', 10, 1 );
-				 * @example
-				 * <?php
-				 * add_filter( 'fmwp_change_settings_before_save', 'my_change_settings_before_save', 10, 1 );
-				 * function my_change_settings_before_save( $settings ) {
-				 *     // your code here
-				 *     return $settings;
-				 * }
-				 * ?>
-				 */
-				$settings = apply_filters( 'fmwp_change_settings_before_save', $_POST['fmwp_options'] );
-
-				foreach ( $settings as $key => $value ) {
-					FMWP()->options()->update( $key, $value );
-				}
-
-				/**
-				 * FMWP hook
-				 *
-				 * @hooktype action
-				 * @title fmwp_settings_save
-				 * @description After settings save action
-				 * @change_log
-				 * ["Since: 2.0"]
-				 * @usage add_action( 'fmwp_settings_save', 'function_name', 10 );
-				 * @example
-				 * <?php
-				 * add_action( 'fmwp_settings_save', 'my_settings_save', 10 );
-				 * function my_settings_save() {
-				 *     // your code here
-				 * }
-				 * ?>
-				 */
-				do_action( "fmwp_settings_save" );
-
-				//redirect after save settings
-				$arg = array(
-					'page' => 'forumwp-settings',
-				);
-
-				if ( ! empty( $_GET['tab'] ) ) {
-					$arg['tab'] = $_GET['tab'];
-				}
-				if ( ! empty( $_GET['section'] ) ) {
-					$arg['section'] = $_GET['section'];
-				}
-
-				FMWP()->admin()->js_redirect( add_query_arg( $arg, admin_url( 'admin.php' ) ) );
+		function save_settings() {
+			if ( ! isset( $_POST['fmwp-settings-action'] ) || 'save' !== $_POST['fmwp-settings-action'] ) {
+				return;
 			}
+
+			if ( empty( $_POST['fmwp_options'] ) ) {
+				return;
+			}
+
+			$nonce = ! empty( $_POST['__fmwpnonce'] ) ? $_POST['__fmwpnonce'] : '';
+			if ( ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'fmwp-settings-nonce' ) ) ||
+			     ! current_user_can( 'manage_options' ) ) {
+
+				// This nonce is not valid.
+				wp_die( 'Security Check', 'forumwp' );
+			}
+
+
+
+			/**
+			 * FMWP hook
+			 *
+			 * @hooktype action
+			 * @title fmwp_settings_before_save
+			 * @description Before settings save action
+			 * @change_log
+			 * ["Since: 1.0"]
+			 * @usage add_action( 'fmwp_settings_before_save', 'function_name', 10 );
+			 * @example
+			 * <?php
+			 * add_action( 'fmwp_settings_before_save', 'my_settings_before_save', 10 );
+			 * function my_settings_before_save() {
+			 *     // your code here
+			 * }
+			 * ?>
+			 */
+			do_action( 'fmwp_settings_before_save' );
+
+			/**
+			 * FMWP hook
+			 *
+			 * @hooktype filter
+			 * @title fmwp_change_settings_before_save
+			 * @description Change settings before save
+			 * @input_vars
+			 * [{"var":"$settings","type":"array","desc":"FMWP Settings on save"}]
+			 * @change_log
+			 * ["Since: 1.0"]
+			 * @usage add_filter( 'fmwp_change_settings_before_save', 'function_name', 10, 1 );
+			 * @example
+			 * <?php
+			 * add_filter( 'fmwp_change_settings_before_save', 'my_change_settings_before_save', 10, 1 );
+			 * function my_change_settings_before_save( $settings ) {
+			 *     // your code here
+			 *     return $settings;
+			 * }
+			 * ?>
+			 */
+			$settings = apply_filters( 'fmwp_change_settings_before_save', $_POST['fmwp_options'] );
+
+			foreach ( $settings as $key => $value ) {
+				FMWP()->options()->update( $key, $value );
+			}
+
+			/**
+			 * FMWP hook
+			 *
+			 * @hooktype action
+			 * @title fmwp_settings_save
+			 * @description After settings save action
+			 * @change_log
+			 * ["Since: 1.0"]
+			 * @usage add_action( 'fmwp_settings_save', 'function_name', 10 );
+			 * @example
+			 * <?php
+			 * add_action( 'fmwp_settings_save', 'my_settings_save', 10 );
+			 * function my_settings_save() {
+			 *     // your code here
+			 * }
+			 * ?>
+			 */
+			do_action( 'fmwp_settings_save' );
+
+
+			//redirect after save settings
+			$arg = array(
+				'page' => 'forumwp-settings',
+			);
+			if ( ! empty( $_GET['tab'] ) ) {
+				$arg['tab'] = $_GET['tab'];
+			}
+			if ( ! empty( $_GET['section'] ) ) {
+				$arg['section'] = $_GET['section'];
+			}
+			FMWP()->admin()->js_redirect( add_query_arg( $arg, admin_url( 'admin.php' ) ) );
 		}
 
 
@@ -908,24 +915,51 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		 */
 		function save_email_templates( $settings ) {
 
-			if ( empty( $settings['um_email_template'] ) ) {
+			if ( empty( $settings['fmwp_email_template'] ) ) {
 				return $settings;
 			}
 
-			$template = $settings['um_email_template'];
+			$template = $settings['fmwp_email_template'];
 			$content = stripslashes( $settings[ $template ] );
 
-			$theme_template_path = UM()->mail()->get_template_file( 'theme', $template );
+			$theme_template_path = FMWP()->mail()->get_template_file( 'theme', $template );
 
-			UM()->mail()->copy_email_template( $template );
+			FMWP()->mail()->copy_template( $template );
 
 			$fp = fopen( $theme_template_path, "w" );
 			$result = fputs( $fp, $content );
 			fclose( $fp );
 
 			if ( $result !== false ) {
-				unset( $settings['um_email_template'] );
+				unset( $settings['fmwp_email_template'] );
 				unset( $settings[ $template ] );
+			}
+
+			return $settings;
+		}
+
+
+		function multi_checkbox_formatting( $settings ) {
+			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( $_GET['tab'] );
+			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] );
+
+			$fields = $this->get_settings( $current_tab, $current_subtab, true );
+
+			if ( ! $fields ) {
+				return $settings;
+			}
+
+			foreach ( $settings as $key => &$value ) {
+
+				if ( ! isset( $fields[ $key ]['type'] ) || $fields[ $key ]['type'] !== 'multi_checkbox' ) {
+					continue;
+				}
+
+				if ( empty( $value ) ) {
+					continue;
+				}
+
+				$value = array_keys( $value );
 			}
 
 			return $settings;

@@ -43,7 +43,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * @input_vars
 			 * [{"var":"$paths","type":"array","desc":"Email slug -> Template Path"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage
 			 * <?php add_filter( 'fmwp_email_templates_extends', 'function_name', 10, 1 ); ?>
 			 * @example
@@ -114,7 +114,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * [{"var":"$template","type":"string","desc":"Template Path"},
 			 * {"var":"$template_name","type":"string","desc":"Template Name"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage
 			 * <?php add_filter( 'um_locate_email_template', 'function_name', 10, 2 ); ?>
 			 * @example
@@ -150,7 +150,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * {"var":"$slug","type":"string","desc":"Template Key"},
 			 * {"var":"$args","type":"array","desc":"Template settings"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage
 			 * <?php add_filter( 'um_email_template_path', 'function_name', 10, 3 ); ?>
 			 * @example
@@ -181,7 +181,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * {"var":"$located","type":"string","desc":"Email template location"},
 			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_action( 'um_before_email_template_part', 'function_name', 10, 3 );
 			 * @example
 			 * <?php
@@ -205,7 +205,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * {"var":"$located","type":"string","desc":"Email template location"},
 			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_action( 'um_after_email_template_part', 'function_name', 10, 3 );
 			 * @example
 			 * <?php
@@ -218,6 +218,129 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			do_action( 'um_after_email_template_part', $slug, $located, $args );
 
 			return ob_get_clean();
+		}
+
+
+		/**
+		 * Method returns expected path for template
+		 *
+		 * @access public
+		 *
+		 * @param string $location
+		 * @param string $template_name
+		 *
+		 * @return string
+		 */
+		function get_template_file( $location, $template_name ) {
+			$template_name_file = $this->get_template_filename( $template_name );
+
+			$template_path = '';
+			switch( $location ) {
+				case 'theme':
+					//save email template in blog ID folder if we use multisite
+					$blog_id = $this->get_blog_id();
+
+					$template_path = trailingslashit( get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR . 'email' . $blog_id ). $template_name_file . '.php';
+					break;
+				case 'plugin':
+					$path = ! empty( $this->path_by_slug[ $template_name ] ) ? $this->path_by_slug[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'email';
+					$template_path = trailingslashit( $path ) . $template_name . '.php';
+					break;
+			}
+
+			return $template_path;
+		}
+
+
+		/**
+		 * @param string $template_name
+		 *
+		 * @return string
+		 */
+		function get_template_filename( $template_name ) {
+			/**
+			 * UM hook
+			 *
+			 * @hooktype filter
+			 * @title um_change_email_template_file
+			 * @description Change email notification template path
+			 * @input_vars
+			 * [{"var":"$template_name","type":"string","desc":"Template Name"}]
+			 * @change_log
+			 * ["Since: 1.0"]
+			 * @usage
+			 * <?php add_filter( 'um_change_email_template_file', 'function_name', 10, 1 ); ?>
+			 * @example
+			 * <?php
+			 * add_filter( 'um_change_email_template_file', 'my_change_email_template_file', 10, 1 );
+			 * function my_change_email_template_file( $template, $template_name ) {
+			 *     // your code here
+			 *     return $template;
+			 * }
+			 * ?>
+			 */
+			return apply_filters( 'fmwp_change_email_template_file', $template_name );
+		}
+
+
+		/**
+		 * Ajax copy template to the theme
+		 *
+		 * @param string $template
+		 * @return bool
+		 */
+		function copy_template( $template ) {
+
+			$in_theme = $this->template_in_theme( $template );
+			if ( $in_theme ) {
+				return false;
+			}
+
+			$plugin_template_path = $this->get_template_file( 'plugin', $template );
+			$theme_template_path = $this->get_template_file( 'theme', $template );
+
+			$temp_path = str_replace( trailingslashit( get_stylesheet_directory() ), '', $theme_template_path );
+			$temp_path = str_replace( '/', DIRECTORY_SEPARATOR, $temp_path );
+			$folders = explode( DIRECTORY_SEPARATOR, $temp_path );
+			$folders = array_splice( $folders, 0, count( $folders ) - 1 );
+			$cur_folder = '';
+			$theme_dir = trailingslashit( get_stylesheet_directory() );
+
+			foreach ( $folders as $folder ) {
+				$prev_dir = $cur_folder;
+				$cur_folder .= $folder . DIRECTORY_SEPARATOR;
+				if ( ! is_dir( $theme_dir . $cur_folder ) && wp_is_writable( $theme_dir . $prev_dir ) ) {
+					mkdir( $theme_dir . $cur_folder, 0777 );
+				}
+			}
+
+			if ( file_exists( $plugin_template_path ) && copy( $plugin_template_path, $theme_template_path ) ) {
+				return true;
+			} else {
+				return false;
+			}
+		}
+
+
+		/**
+		 * Locate a template and return the path for inclusion.
+		 *
+		 * @access public
+		 * @param string $template_name
+		 * @return string
+		 */
+		function template_in_theme( $template_name ) {
+			$template_name_file = $this->get_template_filename( $template_name );
+
+			$blog_id = $this->get_blog_id();
+
+			// check if there is template at theme blog ID folder
+			$template = locate_template( array(
+				trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'email' . $blog_id ) . $template_name_file . '.php'
+			) );
+
+			// Return what we found.
+			return ! $template ? false : true;
 		}
 	}
 }

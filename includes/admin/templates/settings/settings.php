@@ -15,7 +15,7 @@ $current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] )
 	 * @title fmwp_settings_page_before_{$current_tab}_{$current_subtab}_content
 	 * @description Show some content before settings page content
 	 * @change_log
-	 * ["Since: 2.0"]
+	 * ["Since: 1.0"]
 	 * @usage add_action( 'fmwp_settings_page_before_{$current_tab}_{$current_subtab}_content', 'function_name', 10 );
 	 * @example
 	 * <?php
@@ -36,7 +36,7 @@ $current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] )
 		 * @title fmwp_settings_page_{$current_tab}_{$current_subtab}_before_section
 		 * @description Show some content before section content at settings page
 		 * @change_log
-		 * ["Since: 2.0"]
+		 * ["Since: 1.0"]
 		 * @usage add_action( 'fmwp_settings_page_{$current_tab}_{$current_subtab}_before_section', 'function_name', 10 );
 		 * @example
 		 * <?php
@@ -61,7 +61,7 @@ $current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] )
 		 * [{"var":"$content","type":"string","desc":"Section content"},
 		 * {"var":"$section_fields","type":"array","desc":"Section Fields"}]
 		 * @change_log
-		 * ["Since: 2.0"]
+		 * ["Since: 1.0"]
 		 * @usage add_filter( 'fmwp_settings_section_{$current_tab}_{$current_subtab}_content', 'function_name', 10, 2 );
 		 * @example
 		 * <?php
@@ -87,7 +87,7 @@ $current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] )
 			 * @title fmwp_settings_page_{$current_tab}_{$current_subtab}_before_section
 			 * @description Show some content before section content at settings page
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_action( 'fmwp_settings_page_{$current_tab}_{$current_subtab}_before_section', 'function_name', 10 );
 			 * @example
 			 * <?php
@@ -111,7 +111,7 @@ $current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] )
 			 * [{"var":"$content","type":"string","desc":"Section content"},
 			 * {"var":"$section_fields","type":"array","desc":"Section Fields"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_filter( 'fmwp_settings_section_{$current_tab}_{$current_subtab}_content', 'function_name', 10, 2 );
 			 * @example
 			 * <?php

@@ -75,5 +75,21 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 			}
 			return FMWP()->classes['fmwp\admin\settings'];
 		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Actions
+		 */
+		function actions() {
+			if ( empty( FMWP()->classes['fmwp\admin\actions'] ) ) {
+				FMWP()->classes['fmwp\admin\actions'] = new Actions();
+			}
+			return FMWP()->classes['fmwp\admin\actions'];
+		}
+
+
+
 	}
 }

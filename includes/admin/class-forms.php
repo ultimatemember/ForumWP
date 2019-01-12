@@ -284,7 +284,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			 * {"var":"$form_data","type":"array","desc":"Form data"},
 			 * {"var":"$admin_form","type":"object","desc":"Admin_Forms class object"}]
 			 * @change_log
-			 * ["Since: 2.0"]
+			 * ["Since: 1.0"]
 			 * @usage add_filter( 'um_render_field_type_{$type}', 'function_name', 10, 4 );
 			 * @example
 			 * <?php
@@ -698,7 +698,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$values = $this->get_field_value( $field_data );
 
 			$i = 0;
-			$html = '';
+			$html = "<input type=\"hidden\" name=\"$name\" value=\"\" />";
 
 			$columns = ( ! empty( $field_data['columns'] ) && is_numeric( $field_data['columns'] ) ) ? $field_data['columns'] : 1;
 			while ( $i < $columns ) {
@@ -819,7 +819,6 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			ob_start(); ?>
 
 			<div class="email_template_wrapper <?php echo $field_data['in_theme'] ? 'in_theme' : '' ?>" data-key="<?php echo $field_data['id'] ?>" style="position: relative;">
-
 				<?php wp_editor( $value,
 					$id,
 					array(
@@ -831,7 +830,6 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 						'editor_class'  => $class
 					)
 				); ?>
-				<span class="description">For default text for plain-text emails please see this <a href="https://docs.ultimatemember.com/article/1342-plain-text-email-default-templates#<?php echo $field_data['id'] ?>" target="_blank">doc</a></span>
 			</div>
 
 			<?php $html = ob_get_clean();

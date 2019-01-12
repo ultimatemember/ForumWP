@@ -286,7 +286,7 @@ $paged      = $ListTable->get_pagenum();
  * @input_vars
  * [{"var":"$columns","type":"array","desc":"Columns"}]
  * @change_log
- * ["Since: 2.0"]
+ * ["Since: 1.0"]
  * @usage add_filter( 'um_email_templates_columns', 'function_name', 10, 1 );
  * @example
  * <?php
