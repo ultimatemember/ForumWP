@@ -23,7 +23,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 
 		/**
-		 * Admin_Forms constructor.
+		 * Forms constructor.
 		 * @param bool $form_data
 		 */
 		function __construct( $form_data = false ) {
@@ -59,35 +59,35 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 				return '';
 			}
 
-			$class = 'form-table um-form-table ' . ( ! empty( $this->form_data['class'] ) ? $this->form_data['class'] : '' );
-			$class_attr = ' class="' . $class . '" ';
-
-			ob_start();
-
+			$hidden = '';
+			$fields = '';
 			foreach ( $this->form_data['fields'] as $field_data ) {
-				if ( isset( $field_data['type'] ) && 'hidden' == $field_data['type'] ) {
-					echo $this->render_form_row( $field_data );
+				if ( empty( $field_data['type'] ) ) {
+					continue;
+				}
+
+				if ( 'hidden' == $field_data['type'] ) {
+					$hidden .= $this->render_hidden( $field_data );
+				} else {
+					$fields .= $this->render_form_row( $field_data );
 				}
 			}
 
-			if ( empty( $this->form_data['without_wrapper'] ) ) { ?>
+			ob_start();
+
+			echo $hidden;
+
+			if ( empty( $this->form_data['without_wrapper'] ) ) {
+				$class = 'form-table fmwp-form-table ' . ( ! empty( $this->form_data['class'] ) ? $this->form_data['class'] : '' );
+				$class_attr = ' class="' . $class . '" '; ?>
 
 				<table <?php echo $class_attr ?>>
-				<tbody>
-
-			<?php }
-
-			foreach ( $this->form_data['fields'] as $field_data ) {
-				if ( isset( $field_data['type'] ) && 'hidden' != $field_data['type'] )
-					echo $this->render_form_row( $field_data );
-			}
-
-			if ( empty( $this->form_data['without_wrapper'] ) ) { ?>
-
-				</tbody>
+					<tbody><?php echo $fields; ?></tbody>
 				</table>
 
-			<?php }
+			<?php } else {
+				echo $fields;
+			}
 
 			if ( $echo ) {
 				ob_get_flush();
@@ -105,10 +105,6 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 */
 		function render_form_row( $data ) {
 
-			if ( empty( $data['type'] ) ) {
-				return '';
-			}
-
 			if ( ! empty( $data['value'] ) && $data['type'] != 'email_template' ) {
 				$data['value'] = wp_unslash( $data['value'] );
 
@@ -124,13 +120,33 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$type_attr = ' data-field_type="' . $data['type'] . '" ';
 
 			$html = '';
-			if ( $data['type'] != 'hidden' ) {
 
-				if ( ! empty( $this->form_data['div_line'] ) ) {
+			if ( ! empty( $this->form_data['div_line'] ) ) {
 
-					if ( strpos( $this->form_data['class'], 'um-top-label' ) !== false ) {
+				if ( strpos( $this->form_data['class'], 'fmwp-top-label' ) !== false ) {
 
-						$html .= '<div class="form-field um-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>' . $this->render_field_label( $data );
+					$html .= '<div class="form-field fmwp-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>' . $this->render_field_label( $data );
+
+					if ( method_exists( $this, 'render_' . $data['type'] ) ) {
+
+						$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+
+					} else {
+
+						$html .= $this->render_field_by_hook( $data );
+
+					}
+
+					if ( ! empty( $data['description'] ) )
+						$html .= '<p class="description">' . $data['description'] . '</p>';
+
+					$html .= '</div>';
+
+				} else {
+
+					if ( ! empty( $data['without_label'] ) ) {
+
+						$html .= '<div class="form-field fmwp-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>';
 
 						if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
@@ -149,52 +165,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 					} else {
 
-						if ( ! empty( $data['without_label'] ) ) {
-
-							$html .= '<div class="form-field um-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>';
-
-							if ( method_exists( $this, 'render_' . $data['type'] ) ) {
-
-								$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
-
-							} else {
-
-								$html .= $this->render_field_by_hook( $data );
-
-							}
-
-							if ( ! empty( $data['description'] ) )
-								$html .= '<p class="description">' . $data['description'] . '</p>';
-
-							$html .= '</div>';
-
-						} else {
-
-							$html .= '<div class="form-field um-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>' . $this->render_field_label( $data );
-
-							if ( method_exists( $this, 'render_' . $data['type'] ) ) {
-
-								$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
-
-							} else {
-
-								$html .= $this->render_field_by_hook( $data );
-
-							}
-
-							if ( ! empty( $data['description'] ) )
-								$html .= '<p class="description">' . $data['description'] . '</p>';
-
-							$html .= '</div>';
-
-						}
-					}
-
-				} else {
-					if ( strpos( $this->form_data['class'], 'um-top-label' ) !== false ) {
-
-						$html .= '<tr class="um-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>
-						<td>' . $this->render_field_label( $data );
+						$html .= '<div class="form-field fmwp-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>' . $this->render_field_label( $data );
 
 						if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
@@ -207,59 +178,79 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 						}
 
 						if ( ! empty( $data['description'] ) )
-							$html .= '<div class="um-admin-clear"></div><p class="description">' . $data['description'] . '</p>';
+							$html .= '<p class="description">' . $data['description'] . '</p>';
+
+						$html .= '</div>';
+
+					}
+				}
+
+			} else {
+				if ( strpos( $this->form_data['class'], 'fmwp-top-label' ) !== false ) {
+
+					$html .= '<tr class="fmwp-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>
+					<td>' . $this->render_field_label( $data );
+
+					if ( method_exists( $this, 'render_' . $data['type'] ) ) {
+
+						$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+
+					} else {
+
+						$html .= $this->render_field_by_hook( $data );
+
+					}
+
+					if ( ! empty( $data['description'] ) )
+						$html .= '<div class="clear"></div><p class="description">' . $data['description'] . '</p>';
+
+					$html .= '</td></tr>';
+
+				} else {
+
+					if ( ! empty( $data['without_label'] ) ) {
+
+						$html .= '<tr class="fmwp-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>
+						<td colspan="2">';
+
+						if ( method_exists( $this, 'render_' . $data['type'] ) ) {
+
+							$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+
+						} else {
+
+							$html .= $this->render_field_by_hook( $data );
+
+						}
+
+						if ( ! empty( $data['description'] ) )
+							$html .= '<div class="clear"></div><p class="description">' . $data['description'] . '</p>';
 
 						$html .= '</td></tr>';
 
 					} else {
 
-						if ( ! empty( $data['without_label'] ) ) {
+						$html .= '<tr class="fmwp-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>
+						<th>' . $this->render_field_label( $data ) . '</th>
+						<td>';
 
-							$html .= '<tr class="um-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>
-							<td colspan="2">';
+						if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
-							if ( method_exists( $this, 'render_' . $data['type'] ) ) {
-
-								$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
-
-							} else {
-
-								$html .= $this->render_field_by_hook( $data );
-
-							}
-
-							if ( ! empty( $data['description'] ) )
-								$html .= '<div class="um-admin-clear"></div><p class="description">' . $data['description'] . '</p>';
-
-							$html .= '</td></tr>';
+							$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
 
 						} else {
 
-							$html .= '<tr class="um-forms-line" ' . $conditional . $prefix_attr . $type_attr . '>
-							<th>' . $this->render_field_label( $data ) . '</th>
-							<td>';
-
-							if ( method_exists( $this, 'render_' . $data['type'] ) ) {
-
-								$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
-
-							} else {
-
-								$html .= $this->render_field_by_hook( $data );
-
-							}
-
-							if ( ! empty( $data['description'] ) )
-								$html .= '<div class="um-admin-clear"></div><p class="description">' . $data['description'] . '</p>';
-
-							$html .= '</td></tr>';
+							$html .= $this->render_field_by_hook( $data );
 
 						}
+
+						if ( ! empty( $data['description'] ) )
+							$html .= '<div class="clear"></div><p class="description">' . $data['description'] . '</p>';
+
+						$html .= '</td></tr>';
+
 					}
 				}
-
-			} else {
-				$html .= $this->render_hidden( $data );
 			}
 
 			return $html;
@@ -275,14 +266,14 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			/**
 			 * UM hook
 			 *
-			 * @type filter
+			 * @hooktype filter
 			 * @title um_render_field_type_{$type}
 			 * @description Render admin form field by hook
 			 * @input_vars
 			 * [{"var":"$html","type":"string","desc":"Field's HTML"},
 			 * {"var":"$data","type":"array","desc":"Field's data"},
 			 * {"var":"$form_data","type":"array","desc":"Form data"},
-			 * {"var":"$admin_form","type":"object","desc":"Admin_Forms class object"}]
+			 * {"var":"$admin_form","type":"object","desc":"Forms class object"}]
 			 * @change_log
 			 * ["Since: 1.0"]
 			 * @usage add_filter( 'um_render_field_type_{$type}', 'function_name', 10, 4 );
@@ -305,19 +296,19 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 * @return bool|string
 		 */
 		function render_field_label( $data ) {
-			if ( empty( $data['label'] ) )
-				return false;
+			if ( empty( $data['label'] ) ) {
+				return '';
+			}
 
-			$id = ! empty( $data['id1'] ) ? $data['id1'] : $data['id'];
-			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $id;
+			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $data['id'];
 			$for_attr = ' for="' . $id . '" ';
 
 			$label = $data['label'];
-			if ( isset( $data['required'] ) && $data['required'] )
-				$label = $label . '<span class="um-req" title="'.__('Required','forumwp').'">*</span>';
+			if ( ! empty( $data['required'] ) ) {
+				$label = $label . '<span class="fmwp-req" title="'. esc_attr( 'Required', 'forumwp' ).'">*</span>';
+			}
 
-			//$tooltip = ! empty( $data['tooltip'] ) ? UM()->tooltip( $data['tooltip'], false, false ) : '';
-			$tooltip = '';
+			$tooltip = ! empty( $data['tooltip'] ) ? $this->tooltip( $data['tooltip'], false, false ) : '';
 
 			return "<label $for_attr>$label $tooltip</label>";
 		}
@@ -338,7 +329,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id_attr = ' id="' . $id . '" ';
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class_attr = ' class="um-forms-field ' . $class . '" ';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
 			$data = array(
 				'field_id' => $field_data['id']
@@ -378,8 +369,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id_attr = ' id="' . $id . '" ';
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? 'um-' . $field_data['size'] . '-field' : 'um-long-field';
-			$class_attr = ' class="um-forms-field ' . $class . '" ';
+			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
 			$data = array(
 				'field_id' => $field_data['id']
@@ -421,8 +412,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id_attr = ' id="' . $id . '" ';
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? 'um-' . $field_data['size'] . '-field' : 'um-long-field';
-			$class_attr = ' class="um-forms-field ' . $class . '" ';
+			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
 			$data = array(
 				'field_id' => $field_data['id']
@@ -463,9 +454,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id_attr = ' id="' . $id . '" ';
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? ' um-' . $field_data['size'] . '-field ' : ' um-long-field ';
-			$class .= ' um-admin-colorpicker ';
-			$class_attr = ' class="um-forms-field ' . $class . '" ';
+			$class .= ! empty( $field_data['size'] ) ? ' fmwp-' . $field_data['size'] . '-field ' : ' fmwp-long-field ';
+			$class .= ' fmwp-admin-colorpicker ';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
 			$data = array(
 				'field_id' => $field_data['id']
@@ -512,7 +503,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value_attr = ' value="' . $value . '" ';
 
 			$html = '<a href="#" class="button" data-modal="UM_fonticons" data-modal-size="normal" data-dynamic-content="um_admin_fonticon_selector" data-arg1="" data-arg2="" data-back="">' . __( 'Choose Icon', 'forumwp' ) . '</a>
-				<span class="um-admin-icon-value">';
+				<span class="fmwp-admin-icon-value">';
 
 			if ( ! empty( $value ) ) {
 				$html .= '<i class="' . $value . '"></i>';
@@ -523,9 +514,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$html .= '</span><input type="hidden" ' . $name_attr . ' ' . $id_attr . ' ' . $value_attr . ' />';
 
 			if ( get_post_meta( get_the_ID(), '_um_icon', true ) ) {
-				$html .= '<span class="um-admin-icon-clear show"><i class="um-icon-android-cancel"></i></span>';
+				$html .= '<span class="fmwp-admin-icon-clear show"><i class="fmwp-icon-android-cancel"></i></span>';
 			} else {
-				$html .= '<span class="um-admin-icon-clear"><i class="um-icon-android-cancel"></i></span>';
+				$html .= '<span class="fmwp-admin-icon-clear"><i class="fmwp-icon-android-cancel"></i></span>';
 			}
 
 			$html .= '</span>';
@@ -548,8 +539,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id_attr = ' id="' . $id . '" ';
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'um-long-field';
-			$class_attr = ' class="um-forms-field ' . $class . '" ';
+			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
 			$data = array(
 				'field_id' => $field_data['id']
@@ -589,8 +580,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id_attr_hidden = ' id="' . $id . '_hidden" ';
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'um-long-field';
-			$class_attr = ' class="um-forms-field ' . $class . '" ';
+			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
 			$data = array(
 				'field_id' => $field_data['id']
@@ -631,8 +622,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id_attr = ' id="' . $id . '" ';
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? 'um-' . $field_data['size'] . '-field' : 'um-long-field';
-			$class_attr = ' class="um-forms-field ' . $class . '" ';
+			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
 			$data = array(
 				'field_id' => $field_data['id']
@@ -689,8 +680,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'um-long-field';
-			$class_attr = ' class="um-forms-field ' . $class . '" ';
+			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
 			$name = $field_data['id'];
 			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
@@ -704,7 +695,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			while ( $i < $columns ) {
 				$per_page = ceil( count( $field_data['options'] ) / $columns );
 				$section_fields_per_page = array_slice( $field_data['options'], $i*$per_page, $per_page );
-				$html .= '<span class="um-form-fields-section" style="width:' . floor( 100 / $columns ) . '% !important;">';
+				$html .= '<span class="fmwp-form-fields-section" style="width:' . floor( 100 / $columns ) . '% !important;">';
 
 				foreach ( $section_fields_per_page as $k => $title ) {
 					$id_attr = ' id="' . $id . '_' . $k . '" ';
@@ -738,8 +729,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'um-long-field';
-			$class_attr = ' class="um-forms-field um-media-upload-data-url ' . $class . '"';
+			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field fmwp-media-upload-data-url ' . $class . '"';
 
 			$data = array(
 				'field_id' => $field_data['id'] . '_url',
@@ -766,11 +757,11 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$image_thumbnail = ! empty( $value['thumbnail'] ) ? $value['thumbnail'] : '';
 			$image_url = ! empty( $value['url'] ) ? $value['url'] : '';
 
-			$html = "<div class=\"um-media-upload\">" .
-					"<input type=\"hidden\" class=\"um-media-upload-data-id\" name=\"{$name}[id]\" id=\"{$id}_id\" value=\"$image_id\">" .
-					"<input type=\"hidden\" class=\"um-media-upload-data-width\" name=\"{$name}[width]\" id=\"{$id}_width\" value=\"$image_width\">" .
-					"<input type=\"hidden\" class=\"um-media-upload-data-height\" name=\"{$name}[height]\" id=\"{$id}_height\" value=\"$image_height\">" .
-					"<input type=\"hidden\" class=\"um-media-upload-data-thumbnail\" name=\"{$name}[thumbnail]\" id=\"{$id}_thumbnail\" value=\"$image_thumbnail\">" .
+			$html = "<div class=\"fmwp-media-upload\">" .
+					"<input type=\"hidden\" class=\"fmwp-media-upload-data-id\" name=\"{$name}[id]\" id=\"{$id}_id\" value=\"$image_id\">" .
+					"<input type=\"hidden\" class=\"fmwp-media-upload-data-width\" name=\"{$name}[width]\" id=\"{$id}_width\" value=\"$image_width\">" .
+					"<input type=\"hidden\" class=\"fmwp-media-upload-data-height\" name=\"{$name}[height]\" id=\"{$id}_height\" value=\"$image_height\">" .
+					"<input type=\"hidden\" class=\"fmwp-media-upload-data-thumbnail\" name=\"{$name}[thumbnail]\" id=\"{$id}_thumbnail\" value=\"$image_thumbnail\">" .
 					"<input type=\"hidden\" $class_attr name=\"{$name}[url]\" id=\"{$id}_url\" value=\"$image_url\" $data_attr>";
 
 			if ( ! isset( $field_data['preview'] ) || $field_data['preview'] !== false ) {
@@ -778,11 +769,11 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			}
 
 			if ( ! empty( $field_data['url'] ) ) {
-				$html .= '<input type="text" class="um-media-upload-url" readonly value="' . $image_url . '" /><div style="clear:both;"></div>';
+				$html .= '<input type="text" class="fmwp-media-upload-url" readonly value="' . $image_url . '" /><div style="clear:both;"></div>';
 			}
 
-			$html .= '<input type="button" class="um-set-image button button-primary" value="' . __( 'Select', 'forumwp' ) . '" data-upload_frame="' . $upload_frame_title . '" />
-					<input type="button" class="um-clear-image button" value="' . __( 'Clear', 'forumwp' ) . '" /></div>';
+			$html .= '<input type="button" class="fmwp-set-image button button-primary" value="' . __( 'Select', 'forumwp' ) . '" data-upload_frame="' . $upload_frame_title . '" />
+					<input type="button" class="fmwp-clear-image button" value="' . __( 'Clear', 'forumwp' ) . '" /></div>';
 
 			return $html;
 		}
@@ -800,7 +791,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
 
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
-			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'um-long-field';
+			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
 
 			$data = array(
 				'field_id' => $field_data['id']
@@ -868,6 +859,51 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value = is_string( $value ) ? stripslashes( $value ) : $value;
 
 			return $value;
+		}
+
+
+		/**
+		 * Help Tip displaying
+		 *
+		 * Function for render/displaying UltimateMember help tip
+		 *
+		 * @since  2.0.0
+		 *
+		 * @param string $tip Help tip text
+		 * @param bool $allow_html Allow sanitized HTML if true or escape
+		 * @param bool $echo Return HTML or echo
+		 * @return string
+		 */
+		function tooltip( $tip, $allow_html = false, $echo = true ) {
+
+			if ( $allow_html ) {
+				$tip = htmlspecialchars( wp_kses( html_entity_decode( $tip ), array(
+					'br'     => array(),
+					'em'     => array(),
+					'strong' => array(),
+					'small'  => array(),
+					'span'   => array(),
+					'ul'     => array(),
+					'li'     => array(),
+					'ol'     => array(),
+					'p'      => array(),
+				) ) );
+
+			} else {
+				$tip = esc_attr( $tip );
+			}
+
+			ob_start(); ?>
+
+			<span class="fmwp-tooltip dashicons dashicons-editor-help" title="<?php echo $tip ?>"></span>
+
+			<?php if ( $echo ) {
+				ob_get_flush();
+				return '';
+			} else {
+				return ob_get_clean();
+			}
+
 		}
 	}
 }

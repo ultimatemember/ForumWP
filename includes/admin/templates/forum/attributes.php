@@ -4,7 +4,7 @@ global $post_id; ?>
 
 <div class="fmwp-admin-metabox">
 
-	<?php FMWP()->admin_forms( array(
+	<?php FMWP()->admin()->forms( array(
 		'class'     => 'fmwp-forum-attributes fmwp-top-label',
 		'prefix_id' => 'fmwp_metadata',
 		'fields'    => array(

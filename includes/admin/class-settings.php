@@ -683,7 +683,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				return '';
 			}
 
-			return FMWP()->admin_forms( array(
+			return FMWP()->admin()->forms( array(
 				'class'     => 'fmwp-options-' . $current_tab . '-' . $current_subtab . ' fmwp-third-column',
 				'prefix_id' => 'fmwp_options',
 				'fields'    => $fields,

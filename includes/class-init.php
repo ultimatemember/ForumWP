@@ -290,9 +290,9 @@ if ( ! class_exists( 'FMWP' ) ) {
 			if ( $this->is_request( 'ajax' ) ) {
 
 			} elseif ( $this->is_request( 'admin' ) ) {
-				FMWP()->admin_menu();
-				FMWP()->admin_metabox();
-				FMWP()->admin_enqueue();
+				FMWP()->admin()->menu();
+				FMWP()->admin()->metabox();
+				FMWP()->admin()->enqueue();
 				FMWP()->admin()->actions();
 			} elseif ( $this->is_request( 'frontend' ) ) {
 				FMWP()->shortcodes();
@@ -444,60 +444,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 				$this->classes['fmwp\admin\common'] = new fmwp\admin\Common();
 			}
 			return $this->classes['fmwp\admin\common'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return fmwp\admin\Menu
-		 */
-		function admin_menu() {
-			if ( empty( $this->classes['fmwp\admin\menu'] ) ) {
-				$this->classes['fmwp\admin\menu'] = new fmwp\admin\Menu();
-			}
-			return $this->classes['fmwp\admin\menu'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @param array|bool $data
-		 *
-		 * @return fmwp\admin\Forms()
-		 */
-		function admin_forms( $data = false ) {
-			if ( empty( $this->classes[ 'admin_forms_' . $data['class'] ] ) ) {
-				$this->classes[ 'admin_forms_' . $data['class'] ] = new fmwp\admin\Forms( $data );
-			}
-			return $this->classes[ 'admin_forms_' . $data['class'] ];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return fmwp\admin\Metabox()
-		 */
-		function admin_metabox() {
-			if ( empty( $this->classes['fmwp\admin\metabox'] ) ) {
-				$this->classes['fmwp\admin\metabox'] = new fmwp\admin\Metabox();
-			}
-			return $this->classes['fmwp\admin\metabox'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return fmwp\admin\Enqueue()
-		 */
-		function admin_enqueue() {
-			if ( empty( $this->classes['fmwp\admin\enqueue'] ) ) {
-				$this->classes['fmwp\admin\enqueue'] = new fmwp\admin\Enqueue();
-			}
-			return $this->classes['fmwp\admin\enqueue'];
 		}
 
 
@@ -701,20 +647,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 				$this->classes['admin_users'] = new um\admin\core\Admin_Users();
 			}
 			return $this->classes['admin_users'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @param $data array
-		 * @return um\admin\core\Admin_Forms_Settings()
-		 */
-		function admin_forms_settings( $data = false ) {
-			if ( empty( $this->classes['admin_forms_settings_' . $data['class']] ) ) {
-				$this->classes['admin_forms_settings_' . $data['class']] = new um\admin\core\Admin_Forms_Settings( $data );
-			}
-			return $this->classes['admin_forms_settings_' . $data['class']];
 		}
 
 

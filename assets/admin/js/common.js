@@ -1,5 +1,5 @@
 jQuery( document ).ready( function( $ ) {
-	var colorpicker = $('.um-admin-colorpicker');
+	var colorpicker = $('.fmwp-admin-colorpicker');
 
 	/**
 	 WP Color Picker

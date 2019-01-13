@@ -65,6 +65,51 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 
 
 		/**
+		 * Check if ForumWP screen is loaded
+		 *
+		 * @return bool
+		 */
+		function is_own_screen() {
+			global $current_screen;
+			$screen_id = $current_screen->id;
+
+			if ( strstr( $screen_id, 'forumwp' ) || strstr( $screen_id, 'fmwp_' ) ) {
+				return true;
+			}
+
+			if ( $this->is_own_post_type() ) {
+				return true;
+			}
+
+			return false;
+		}
+
+
+		/**
+		 * Check if current page load ForumWP CPT
+		 *
+		 * @return bool
+		 */
+		function is_own_post_type() {
+			$cpt = array_keys( FMWP()->get_cpt() );
+
+			if ( isset( $_REQUEST['post_type'] ) ) {
+				$post_type = $_REQUEST['post_type'];
+				if ( in_array( $post_type, $cpt ) ) {
+					return true;
+				}
+			} elseif ( isset( $_REQUEST['action'] ) && $_REQUEST['action'] == 'edit' ) {
+				$post_type = get_post_type();
+				if ( in_array( $post_type, $cpt ) ) {
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+
+		/**
 		 * @since 1.0
 		 *
 		 * @return Settings
@@ -90,6 +135,58 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 		}
 
 
+		/**
+		 * @since 1.0
+		 *
+		 * @return Enqueue
+		 */
+		function enqueue() {
+			if ( empty( FMWP()->classes['fmwp\admin\enqueue'] ) ) {
+				FMWP()->classes['fmwp\admin\enqueue'] = new Enqueue();
+			}
+			return FMWP()->classes['fmwp\admin\enqueue'];
+		}
 
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Menu
+		 */
+		function menu() {
+			if ( empty( FMWP()->classes['fmwp\admin\menu'] ) ) {
+				FMWP()->classes['fmwp\admin\menu'] = new Menu();
+			}
+			return FMWP()->classes['fmwp\admin\menu'];
+		}
+
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Metabox()
+		 */
+		function metabox() {
+			if ( empty( FMWP()->classes['fmwp\admin\metabox'] ) ) {
+				FMWP()->classes['fmwp\admin\metabox'] = new Metabox();
+			}
+			return FMWP()->classes['fmwp\admin\metabox'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @param array|bool $data
+		 *
+		 * @return Forms
+		 */
+		function forms( $data = false ) {
+			if ( empty( FMWP()->classes[ 'admin_forms_' . $data['class'] ] ) ) {
+				FMWP()->classes[ 'admin_forms_' . $data['class'] ] = new Forms( $data );
+			}
+			return FMWP()->classes[ 'admin_forms_' . $data['class'] ];
+		}
 	}
 }
