@@ -31,6 +31,21 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 
 
 		/**
+		 * Check backend nonce
+		 *
+		 * @param bool $action
+		 */
+		function check_ajax_nonce( $action = false ) {
+			$nonce = isset( $_REQUEST['nonce'] ) ? $_REQUEST['nonce'] : '';
+			$action = empty( $action ) ? 'fmwp-backend-nonce' : $action;
+
+			if ( ! wp_verify_nonce( $nonce, $action ) ) {
+				wp_send_json_error( __( 'Wrong Backend Nonce', 'forumwp' ) );
+			}
+		}
+
+
+		/**
 		 * JS redirect for some pages after headers loading
 		 *
 		 * @since 1.0
@@ -187,6 +202,44 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 				FMWP()->classes[ 'admin_forms_' . $data['class'] ] = new Forms( $data );
 			}
 			return FMWP()->classes[ 'admin_forms_' . $data['class'] ];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Notices()
+		 */
+		function notices() {
+			if ( empty( FMWP()->classes['fmwp\admin\notices'] ) ) {
+				FMWP()->classes['fmwp\admin\notices'] = new Notices();
+			}
+			return FMWP()->classes['fmwp\admin\notices'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 */
+		function ajax_hooks() {
+			if ( empty( FMWP()->classes['fmwp\admin\ajax_hooks'] ) ) {
+				FMWP()->classes['fmwp\admin\ajax_hooks'] = new Ajax_Hooks();
+			}
+			return FMWP()->classes['fmwp\admin\ajax_hooks'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Columns()
+		 */
+		function columns() {
+			if ( empty( FMWP()->classes['fmwp\admin\columns'] ) ) {
+				FMWP()->classes['fmwp\admin\columns'] = new Columns();
+			}
+
+			return FMWP()->classes['fmwp\admin\columns'];
 		}
 	}
 }

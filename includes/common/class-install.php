@@ -65,5 +65,75 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			FMWP()->admin()->settings()->set_defaults();
 			FMWP()->roles()->create_roles();
 		}
+
+
+		/**
+		 * Install Core Pages
+		 */
+		function core_pages() {
+			foreach ( FMWP()->admin()->settings()->core_pages as $slug => $array ) {
+
+				$page_id = FMWP()->options()->get( $slug . '_page' );
+				if ( ! empty( $page_id ) ) {
+					$page = get_post( $page_id );
+
+					if ( isset( $page->ID ) ) {
+						continue;
+					}
+				}
+
+				//If page does not exist - create it
+				if ( $slug == 'login' ) {
+					$content = '[fmwp_login_form /]';
+				} elseif ( $slug == 'registration' ) {
+					$content = '[fmwp_registration_form /]';
+				} elseif ( $slug == 'user_profile' ) {
+					$content = '[fmwp_user_profile /]';
+				}
+
+				$user_page = array(
+					'post_title'        => $array['title'],
+					'post_content'      => $content,
+					'post_name'         => $slug,
+					'post_type'         => 'page',
+					'post_status'       => 'publish',
+					'post_author'       => get_current_user_id(),
+					'comment_status'    => 'closed'
+				);
+
+				$post_id = wp_insert_post( $user_page );
+				if ( empty( $post_id ) || is_wp_error( $post_id ) ) {
+					continue;
+				}
+
+				FMWP()->options()->update( $slug . '_page', $post_id );
+			}
+		}
+
+
+		/**
+		 * Are FMWP pages installed
+		 *
+		 * @return bool
+		 */
+		function are_pages_installed() {
+			$installed = true;
+
+			$pages = FMWP()->options()->pages;
+			if ( empty( $pages ) ) {
+				$installed = false;
+			} else {
+				foreach ( $pages as $page_id ) {
+					$page = get_post( $page_id );
+
+					if ( ! isset( $page->ID ) ) {
+						$installed = false;
+						break;
+					}
+				}
+			}
+
+			return $installed;
+		}
 	}
 }

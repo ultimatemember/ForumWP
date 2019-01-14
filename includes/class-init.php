@@ -288,12 +288,15 @@ if ( ! class_exists( 'FMWP' ) ) {
 			$this->rewrite();
 
 			if ( $this->is_request( 'ajax' ) ) {
-
+				FMWP()->admin()->ajax_hooks();
+				FMWP()->admin()->columns();
 			} elseif ( $this->is_request( 'admin' ) ) {
 				FMWP()->admin()->menu();
 				FMWP()->admin()->metabox();
 				FMWP()->admin()->enqueue();
 				FMWP()->admin()->actions();
+				FMWP()->admin()->notices();
+				FMWP()->admin()->columns();
 			} elseif ( $this->is_request( 'frontend' ) ) {
 				FMWP()->shortcodes();
 			}
@@ -524,17 +527,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 		}
 
 
-		/**
-		 * @since 1.0
-		 */
-		function admin_ajax_hooks() {
-			if ( empty( $this->classes['admin_ajax_hooks'] ) ) {
-				$this->classes['admin_ajax_hooks'] = new um\admin\core\Admin_Ajax_Hooks();
-			}
-			return $this->classes['admin_ajax_hooks'];
-		}
-
-
 
 
 
@@ -604,36 +596,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 				$this->classes['gdpr'] = new um\core\GDPR();
 			}
 			return $this->classes['gdpr'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return um\admin\core\Admin_Columns()
-		 */
-		function columns() {
-			if ( empty( $this->classes['admin_columns'] ) ) {
-				$this->classes['admin_columns'] = new um\admin\core\Admin_Columns();
-			}
-
-			return $this->classes['admin_columns'];
-		}
-
-
-
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return um\admin\core\Admin_Notices()
-		 */
-		function notices() {
-			if ( empty( $this->classes['admin_notices'] ) ) {
-				$this->classes['admin_notices'] = new um\admin\core\Admin_Notices();
-			}
-			return $this->classes['admin_notices'];
 		}
 
 

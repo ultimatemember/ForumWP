@@ -47,6 +47,12 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 
 		/**
+		 * @var
+		 */
+		var $core_pages;
+
+
+		/**
 		 * Settings constructor.
 		 */
 		function __construct() {
@@ -72,6 +78,20 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		 * Set FMWP Settings
 		 */
 		function init_variables() {
+
+			$this->core_pages = apply_filters( 'fmwp_core_pages', array(
+				'login'     => array(
+					'title' => __( 'Login', 'forumwp' ),
+				),
+				'register'  => array(
+					'title' => __( 'Registration', 'forumwp' ),
+				),
+				'user'      => array(
+					'title' => __( 'User Profile', 'forumwp' ),
+				),
+			) );
+
+
 			$pages = get_posts(
 				array(
 					'post_type'         => 'page',
@@ -85,6 +105,20 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				foreach ( $pages as $page ) {
 					$page_options[ $page->ID ] = $page->post_title;
 				}
+			}
+
+			$general_pages_fields = array();
+			foreach ( $this->core_pages as $page_id => $page ) {
+				$page_title = ! empty( $page['title'] ) ? $page['title'] : '';
+
+				$general_pages_fields[] = array(
+					'id'            => $page_id . '_page',
+					'type'          => 'select',
+					'label'         => sprintf( __( '%s page', 'forumwp' ), $page_title ),
+					'options'       => $page_options,
+					'placeholder'   => __( 'Choose a page...', 'forumwp' ),
+					'size'          => 'small'
+				);
 			}
 
 			/**
@@ -111,6 +145,10 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'general'   => array(
 					'title'     => __( 'General', 'forumwp' ),
 					'sections'  => array(
+						'pages'   => array(
+							'title'     => __( 'Pages', 'forumwp' ),
+							'fields'    => $general_pages_fields,
+						),
 						'general_options'   => array(
 							'title'     => __( 'General Options', 'forumwp' ),
 							'fields'    => array(
@@ -126,14 +164,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 										'alerts'        => __( 'Alerts', 'forumwp' ),
 									),
 									'columns'       => 1,
-								),
-								array(
-									'id'        => 'profile_page',
-									'type'      => 'select',
-									'size'      => 'small',
-									'label'     => __( 'Profile Page', 'forumwp' ),
-									'tooltip'   => __( 'Page used to display a users profile', 'forumwp' ),
-									'options'   => $page_options,
 								),
 								array(
 									'id'        => 'default_role',
@@ -889,7 +919,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		function check_permalinks_changes() {
 			foreach ( $this->permalink_options as $option ) {
 				if ( ! empty( $_POST['fmwp_options'][ $option ] ) ) {
-					if ( UM()->options()->get( $option ) != $_POST['fmwp_options'][ $option ] ) {
+					if ( FMWP()->options()->get( $option ) != $_POST['fmwp_options'][ $option ] ) {
 						$this->need_change_permalinks = true;
 						break;
 					}

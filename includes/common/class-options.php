@@ -22,6 +22,10 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		var $options = array();
 
 
+
+		var $pages = array();
+
+
 		/**
 		 * Options constructor.
 		 */
@@ -35,6 +39,13 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function init_variables() {
 			$this->options = get_option( 'fmwp_options', array() );
+
+			$core_pages = array_keys( FMWP()->admin()->settings()->core_pages );
+			if ( ! empty( $core_pages ) ) {
+				foreach ( $core_pages as $page_key ) {
+					$this->pages[ $page_key ] = $this->get( $page_key . '_page' );
+				}
+			}
 		}
 
 
