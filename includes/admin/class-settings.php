@@ -156,7 +156,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'id'            => 'features',
 									'type'          => 'multi_checkbox',
 									'label'         => __( 'Enabled Features', 'forumwp' ),
-									'description'   => __( 'Some features may enable additional options', 'forumwp' ),
+									'tooltip'       => __( 'Some features may enable additional options', 'forumwp' ),
 									'options'       => array(
 										'bookmarks'     => __( 'Bookmarks', 'forumwp' ),
 										'likes'         => __( 'Likes', 'forumwp' ),
@@ -190,25 +190,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 						'pagination'        => array(
 							'title'     => __( 'Pagination', 'forumwp' ),
 							'fields'    => array(
-								array(
-									'id'        => 'pagination_layout',
-									'type'      => 'select',
-									'size'      => 'small',
-									'label'     => __( 'Layout', 'forumwp' ),
-									'options'   => array(
-										'1'     => __( 'Style 1', 'forumwp' ),
-										'2'     => __( 'Style 2', 'forumwp' ),
-										'3'     => __( 'Style 3', 'forumwp' ),
-										'4'     => __( 'Style 4', 'forumwp' ),
-										'5'     => __( 'Style 5', 'forumwp' ),
-										'6'     => __( 'Style 6', 'forumwp' ),
-										'7'     => __( 'Style 7', 'forumwp' ),
-										'8'     => __( 'Style 8', 'forumwp' ),
-										'9'     => __( 'Style 9', 'forumwp' ),
-										'10'    => __( 'Style 10', 'forumwp' ),
-										'11'    => __( 'Style 11', 'forumwp' ),
-									),
-								),
 								array(
 									'id'            => 'pagination_extra_pages',
 									'type'          => 'number',

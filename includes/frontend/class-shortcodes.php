@@ -84,7 +84,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function forums_list( $args ) {
-			return '';
+			ob_start();
+
+			$this->get_template_part( 'archive-forum' );
+
+			return ob_get_clean();
 		}
 
 

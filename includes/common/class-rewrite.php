@@ -79,7 +79,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			//$newrules['um-download/([^/]+)/([^/]+)/([^/]+)/([^/]+)/?$'] = 'index.php?um_action=download&um_form=$matches[1]&um_field=$matches[2]&um_user=$matches[3]&um_verify=$matches[4]';
 
-			if ( isset( UM()->config()->permalinks['user'] ) ) {
+			/*if ( isset( UM()->config()->permalinks['user'] ) ) {
 
 				$user_page_id = UM()->config()->permalinks['user'];
 				$user = get_post( $user_page_id );
@@ -114,7 +114,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 					$newrules[ $user_slug.'/([^/]+)/?$' ] = 'index.php?page_id='.$user_page_id.'&um_user=$matches[1]&lang='.$add_lang_code;
 				}
-			}
+			}*/
 
 			return $newrules + $rules;
 		}
