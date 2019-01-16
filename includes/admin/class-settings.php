@@ -190,13 +190,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 						'pagination'        => array(
 							'title'     => __( 'Pagination', 'forumwp' ),
 							'fields'    => array(
-								/*array(
-									'id'            => 'pagination_extra_pages',
-									'type'          => 'number',
-									'size'          => 'small',
-									'label'         => __( 'Range', 'forumwp' ),
-									'description'   => __( 'Extra Pages in Pagination', 'forumwp' ),
-								),*/
 								array(
 									'id'            => 'forums_per_page',
 									'type'          => 'number',

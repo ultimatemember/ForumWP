@@ -287,6 +287,9 @@ if ( ! class_exists( 'FMWP' ) ) {
 			$this->common();
 			$this->rewrite();
 
+			$this->topic();
+			$this->reply();
+
 			if ( $this->is_request( 'ajax' ) ) {
 				FMWP()->admin()->ajax_hooks();
 				FMWP()->ajax_hooks();
@@ -532,6 +535,34 @@ if ( ! class_exists( 'FMWP' ) ) {
 			}
 
 			return $this->classes['fmwp\common\forum'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return fmwp\common\Topic
+		 */
+		function topic() {
+			if ( empty( $this->classes['fmwp\common\topic'] ) ) {
+				$this->classes['fmwp\common\topic'] = new fmwp\common\Topic();
+			}
+
+			return $this->classes['fmwp\common\topic'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return fmwp\common\Reply
+		 */
+		function reply() {
+			if ( empty( $this->classes['fmwp\common\reply'] ) ) {
+				$this->classes['fmwp\common\reply'] = new fmwp\common\Reply();
+			}
+
+			return $this->classes['fmwp\common\reply'];
 		}
 
 

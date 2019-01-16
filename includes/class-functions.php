@@ -147,7 +147,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 						'feeds'      => true,
 					),
 					'query_var'           => true,
-					'supports'            => array( 'title', 'editor' ),
+					'supports'            => array( 'title', 'editor', 'author' ),
 					'has_archive'         => false,
 					'show_in_nav_menus'   => false,
 					'show_in_rest'        => true,
