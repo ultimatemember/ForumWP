@@ -190,12 +190,19 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 						'pagination'        => array(
 							'title'     => __( 'Pagination', 'forumwp' ),
 							'fields'    => array(
-								array(
+								/*array(
 									'id'            => 'pagination_extra_pages',
 									'type'          => 'number',
 									'size'          => 'small',
 									'label'         => __( 'Range', 'forumwp' ),
 									'description'   => __( 'Extra Pages in Pagination', 'forumwp' ),
+								),*/
+								array(
+									'id'            => 'forums_per_page',
+									'type'          => 'number',
+									'size'          => 'small',
+									'label'         => __( 'Forums Per Page', 'forumwp' ),
+									'description'   => __( 'Number of forums to load per page', 'forumwp' ),
 								),
 								array(
 									'id'            => 'topics_per_page',
@@ -422,6 +429,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'reply_notice_login'            => __( 'You need to login to reply to this topic', 'forumwp' ),
 				'pagination_layout'             => '1',
 				'pagination_extra_pages'        => 2,
+				'forums_per_page'               => 20,
 				'topics_per_page'               => 20,
 				'replies_per_page'              => 20,
 				'topic_tags'                    => true,

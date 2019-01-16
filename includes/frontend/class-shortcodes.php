@@ -84,6 +84,9 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function forums_list( $args ) {
+
+			wp_enqueue_script( 'fmwp-forums' );
+
 			ob_start();
 
 			$this->get_template_part( 'archive-forum' );

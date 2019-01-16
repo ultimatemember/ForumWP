@@ -289,6 +289,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 			if ( $this->is_request( 'ajax' ) ) {
 				FMWP()->admin()->ajax_hooks();
+				FMWP()->ajax_hooks();
 				FMWP()->admin()->columns();
 			} elseif ( $this->is_request( 'admin' ) ) {
 				FMWP()->admin()->menu();
@@ -298,6 +299,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 				FMWP()->admin()->notices();
 				FMWP()->admin()->columns();
 			} elseif ( $this->is_request( 'frontend' ) ) {
+				FMWP()->enqueue();
 				FMWP()->shortcodes();
 			}
 		}
@@ -440,6 +442,19 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
+		 * @return fmwp\frontend\Ajax_Hooks
+		 */
+		function ajax_hooks() {
+			if ( empty( $this->classes['fmwp\frontend\ajax_hooks'] ) ) {
+				$this->classes['fmwp\frontend\ajax_hooks'] = new fmwp\frontend\Ajax_Hooks();
+			}
+			return $this->classes['fmwp\frontend\ajax_hooks'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
 		 * @return fmwp\admin\Common()
 		 */
 		function admin() {
@@ -491,6 +506,33 @@ if ( ! class_exists( 'FMWP' ) ) {
 			return $this->classes['fmwp\frontend\shortcodes'];
 		}
 
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return fmwp\frontend\Enqueue
+		 */
+		function enqueue() {
+			if ( empty( $this->classes['fmwp\frontend\enqueue'] ) ) {
+				$this->classes['fmwp\frontend\enqueue'] = new fmwp\frontend\Enqueue();
+			}
+
+			return $this->classes['fmwp\frontend\enqueue'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return fmwp\common\Forum
+		 */
+		function forum() {
+			if ( empty( $this->classes['fmwp\common\forum'] ) ) {
+				$this->classes['fmwp\common\forum'] = new fmwp\common\Forum();
+			}
+
+			return $this->classes['fmwp\common\forum'];
+		}
 
 
 		/**
@@ -648,20 +690,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 			}
 
 			return $this->classes['fonticons'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return um\core\Enqueue
-		 */
-		function enqueue() {
-			if ( empty( $this->classes['enqueue'] ) ) {
-				$this->classes['enqueue'] = new um\core\Enqueue();
-			}
-
-			return $this->classes['enqueue'];
 		}
 
 
