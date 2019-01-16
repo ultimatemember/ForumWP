@@ -76,7 +76,7 @@ if ( ! class_exists( 'fmwp\admin\Enqueue' ) ) {
 				'nonce' => wp_create_nonce( 'fmwp-backend-nonce' )
 			) );
 
-			wp_localize_script( 'fmwp-global', 'fmwp-global', $localize_data );
+			wp_localize_script( 'fmwp-global', 'fmwp_admin_data', $localize_data );
 			wp_enqueue_script( 'fmwp-global' );
 
 			if ( FMWP()->admin()->is_own_screen() ) {

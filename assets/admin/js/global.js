@@ -5,7 +5,7 @@ jQuery( document ).ready( function() {
 		wp.ajax.send( 'fmwp_dismiss_notice', {
 			data: {
 				key: notice_key,
-				nonce: um_admin_scripts.nonce
+				nonce: fmwp_admin_data.nonce
 			},
 			success: function( data ) {
 				return true;

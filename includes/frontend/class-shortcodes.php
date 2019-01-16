@@ -111,7 +111,17 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function topics_list( $args ) {
-			return '';
+			global $wp_query;
+
+			wp_enqueue_script( 'fmwp-topics' );
+
+			$wp_query->query_vars[ 'shortcode_topics_list_args' ] = $args;
+
+			ob_start();
+
+			$this->get_template_part( 'archive-topic' );
+
+			return ob_get_clean();
 		}
 
 

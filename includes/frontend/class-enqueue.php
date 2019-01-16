@@ -69,6 +69,8 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			wp_register_script( 'fmwp-forums', $this->js_url . 'forums' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
 
+			wp_register_script( 'fmwp-topics', $this->js_url . 'topics' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
+
 
 			wp_register_style( 'fmwp-forums', $this->css_url .'forums' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 		}

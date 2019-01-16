@@ -31,7 +31,7 @@ $ip_address = get_post_meta( $post->ID, 'fmwp-author-ip', true ); ?>
 			<?php echo get_avatar( $author_id ); ?>
 		</div>
 		<div class="fmwp-metabox-label">
-			<a href="#" title="<?php echo esc_attr( $author->display_name ) ?>"><?php echo $author->display_name ?></a>&nbsp;&nbsp;(<strong><a href="#"><?php _e( 'Change', 'forumwp' ) ?></a></strong>)
+			<a href="#" title="<?php echo esc_attr( $author->display_name ) ?>"><?php echo $author->display_name ?></a>
 		</div>
 	</div>
 </div>

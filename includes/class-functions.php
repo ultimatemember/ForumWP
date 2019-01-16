@@ -45,6 +45,14 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 
 
 		/**
+		 * Get datetime format from WP native option
+		 */
+		function datetime_format() {
+			return get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+		}
+
+
+		/**
 		 * What type of request is this?
 		 *
 		 * @param string $type String containing name of request type (ajax, frontend, cron or admin)

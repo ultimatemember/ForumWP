@@ -138,7 +138,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 
 
 		/**
-		 * Save directory metabox
+		 * Save forum metabox
 		 *
 		 * @param $post_id
 		 * @param $post
@@ -172,7 +172,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 
 
 		/**
-		 * Save directory metabox
+		 * Save topic metabox
 		 *
 		 * @param $post_id
 		 * @param $post

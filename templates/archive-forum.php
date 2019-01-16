@@ -7,7 +7,7 @@
 			<div class="fmwp-forum-row">
 				<div class="fmwp-forum-avatar">{{{forum.author_avatar}}}</div>
 				<div class="fmwp-forum-data">
-					<h3>{{{forum.title}}}</h3>
+					<h3><a href="{{{forum.permalink}}}">{{{forum.title}}}</a></h3>
 					<div class="fmwp-forum-subdata fmwp-forum-author">{{{forum.author}}}</div>
 					<div class="fmwp-forum-subdata fmwp-forum-last-upgrade">{{{forum.last_upgrade}}}</div>
 					<div class="fmwp-forum-subdata fmwp-forum-topics">{{{forum.topics}}} <?php _e('Topics', 'forumwp' ) ?></div>
