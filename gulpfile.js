@@ -3,60 +3,55 @@
  *
  * @type {Gulp}
  */
+const { src, dest, parallel } = require( 'gulp' );
+const sass        = require( 'gulp-sass' );
+const uglify      = require( 'gulp-uglify' );
+const cleanCSS    = require( 'gulp-clean-css' );
+const rename      = require( 'gulp-rename' );
 
-var gulp        = require( 'gulp' ),
-	sass        = require( 'gulp-sass' ),
-	uglify      = require( 'gulp-uglify' ),
-	cleanCSS    = require( 'gulp-clean-css' ),
-	rename      = require( 'gulp-rename' );
+sass.compiler = require( 'node-sass' );
 
-gulp.task( 'minify-admin-js', function () {
-	return gulp.src( ['assets/admin/js/*.js', '!assets/admin/js/*.min.js'] )
-			   .pipe( uglify() )
-			   .pipe( rename( { suffix: '.min' } ) )
-			   .pipe( gulp.dest( 'assets/admin/js' ) );
-});
-
-gulp.task( 'compile-admin-css', function () {
-	sass.compiler = require( 'node-sass' );
-
-	return gulp.src( 'assets/admin/sass/*.sass' )
-			   .pipe( sass().on( 'error', sass.logError ) )
-			   .pipe( gulp.dest( 'assets/admin/css' ) );
-});
-
-gulp.task( 'minify-admin-css', ['compile-admin-css'], function () {
-	return gulp.src( [ 'assets/admin/css/*.css', '!assets/admin/css/*.min.css' ] )
-			   .pipe( cleanCSS() )
-			   .pipe( rename( { suffix: '.min' } ) )
-			   .pipe( gulp.dest( 'assets/admin/css' ) );
-});
-
-gulp.task( 'admin', ['minify-admin-js', 'minify-admin-css'] );
-
-
-gulp.task( 'minify-front-js', function () {
-	return gulp.src( ['assets/front/js/*.js', '!assets/front/js/*.min.js'] )
+function js( path ) {
+	return src( ['assets/' + path + '/js/*.js', '!assets/' + path + '/js/*.min.js'] )
 		.pipe( uglify() )
 		.pipe( rename( { suffix: '.min' } ) )
-		.pipe( gulp.dest( 'assets/front/js' ) );
-});
+		.pipe( dest( 'assets/' + path + '/js' ) );
+}
 
-gulp.task( 'compile-front-css', function () {
-	sass.compiler = require( 'node-sass' );
-
-	return gulp.src( 'assets/front/sass/*.sass' )
+function css( path ) {
+	return src( 'assets/' + path + '/sass/*.sass' )
 		.pipe( sass().on( 'error', sass.logError ) )
-		.pipe( gulp.dest( 'assets/front/css' ) );
-});
+		.pipe( dest( 'assets/' + path + '/css' ) );
+}
 
-gulp.task( 'minify-front-css', ['compile-front-css'], function () {
-	return gulp.src( [ 'assets/front/css/*.css', '!assets/front/css/*.min.css' ] )
+function min_css( path ) {
+	return src( 'assets/' + path + '/sass/*.sass' )
+		.pipe( sass().on( 'error', sass.logError ) )
 		.pipe( cleanCSS() )
 		.pipe( rename( { suffix: '.min' } ) )
-		.pipe( gulp.dest( 'assets/front/css' ) );
-});
+		.pipe( dest( 'assets/' + path + '/css' ) );
+}
 
-gulp.task( 'front', ['minify-front-js', 'minify-front-css'] );
+exports.admin_js = js( 'admin' );
+exports.admin_css = css( 'admin' );
+exports.admin_min_css = min_css( 'admin' );
+exports.front_js = js( 'front' );
+exports.front_css = css( 'front' );
+exports.front_min_css = min_css( 'front' );
 
-gulp.task( 'default', ['admin', 'front'] );
+function admin() {
+	parallel( js( 'admin' ), css( 'admin' ), min_css( 'admin' ) );
+}
+
+function front() {
+	parallel( js( 'front' ), css( 'front' ), min_css( 'front' ) );
+}
+
+exports.admin = admin;
+exports.front = front;
+
+function defaultTask( done ) {
+	parallel( admin, front );
+	done();
+}
+exports.default = defaultTask;
