@@ -27,25 +27,14 @@ foreach ( $forums as $forum ) {
 				'id'        => 'fmwp_type',
 				'type'      => 'select',
 				'label'     => __( 'Type', 'forumwp' ),
-				'options'   => array(
-					'normal'        => __( 'Normal', 'forumwp' ),
-					'pinned'        => __( 'Pinned', 'forumwp' ),
-					'announcement'  => __( 'Announcement', 'forumwp' ),
-					'global'        => __( 'Global', 'forumwp' ),
-				),
+				'options'   => FMWP()->topic()->types,
 				'value'     => get_post_meta( $post_id, 'fmwp_type', true ),
 			),
 			array(
 				'id'        => 'fmwp_status',
 				'type'      => 'select',
 				'label'     => __( 'Status', 'forumwp' ),
-				'options'   => array(
-					'open'      => __( 'Open', 'forumwp' ),
-					'locked'    => __( 'Locked', 'forumwp' ),
-					'pending'   => __( 'Pending', 'forumwp' ),
-					'spam'      => __( 'Spam', 'forumwp' ),
-					'trash'     => __( 'Trash', 'forumwp' )
-				),
+				'options'   => FMWP()->topic()->statuses,
 				'value'     => get_post_meta( $post_id, 'fmwp_status', true ),
 			),
 			array(

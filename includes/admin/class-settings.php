@@ -89,6 +89,12 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'user'      => array(
 					'title' => __( 'User Profile', 'forumwp' ),
 				),
+				'forums'      => array(
+					'title' => __( 'All Forums', 'forumwp' ),
+				),
+				'topics'      => array(
+					'title' => __( 'All Topics', 'forumwp' ),
+				),
 			) );
 
 

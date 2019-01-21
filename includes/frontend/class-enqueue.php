@@ -67,12 +67,14 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			) );
 			wp_localize_script( 'fmwp-front-global', 'fmwp_front_data', $localize_data );
 
-			wp_register_script( 'fmwp-forums', $this->js_url . 'forums' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
+			wp_register_script( 'fmwp-forums-list', $this->js_url . 'forums-list' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
 
 			wp_register_script( 'fmwp-topics', $this->js_url . 'topics' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
 
 
-			wp_register_style( 'fmwp-forums', $this->css_url .'forums' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
+			wp_register_style( 'fmwp-common', $this->css_url . 'common' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
+
+			wp_register_style( 'fmwp-forums-list', $this->css_url . 'forums-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 		}
 	}
 }

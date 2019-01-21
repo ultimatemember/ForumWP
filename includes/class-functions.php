@@ -53,6 +53,41 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 
 
 		/**
+		 * @param $array
+		 * @param $key
+		 * @param $insert_array
+		 *
+		 * @return mixed
+		 */
+		function array_insert_before( $array, $key, $insert_array ) {
+			$index = array_search( $key, array_keys( $array ) );
+			if ( $index === false ) {
+				return $array;
+			}
+
+			$array = array_slice( $array, 0, $index, true ) +
+			       $insert_array +
+			       array_slice( $array, $index, count( $array ) - 1, true );
+
+			return $array;
+		}
+
+
+		/**
+		 * @param \WP_User $user
+		 *
+		 * @return string
+		 */
+		function me_or_display_name( $user ) {
+			if ( is_user_logged_in() && $user->ID === get_current_user_id() ) {
+				return __( 'Me', 'forumwp' );
+			}
+
+			return $user->display_name;
+		}
+
+
+		/**
 		 * What type of request is this?
 		 *
 		 * @param string $type String containing name of request type (ajax, frontend, cron or admin)
@@ -180,6 +215,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					'public'              => true,
 					'show_ui'             => true,
 					'capability_type'     => array( 'fmwp_reply', 'fmwp_replies' ),
+					'capabilities'        => array( 'create_posts' => 'create_fmwp_replies' ), //add this capability to remove an ability to create Reply via wp-admin
 					'show_in_menu'        => false,
 					'map_meta_cap'        => true,
 					'publicly_queryable'  => true,
@@ -191,7 +227,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 						'feeds'      => true,
 					),
 					'query_var'           => true,
-					'supports'            => array( 'title', 'editor' ),
+					'supports'            => array( 'title', 'editor', 'author' ),
 					'has_archive'         => false,
 					'show_in_nav_menus'   => false,
 					'show_in_rest'        => true,

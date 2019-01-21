@@ -85,7 +85,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		function forums_list( $args ) {
 
-			wp_enqueue_script( 'fmwp-forums' );
+			wp_enqueue_script( 'fmwp-forums-list' );
+			wp_enqueue_style( 'fmwp-forums-list' );
 
 			ob_start();
 

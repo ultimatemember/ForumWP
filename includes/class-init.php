@@ -176,7 +176,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 				$array = explode( '\\', strtolower( $class ) );
 				$array[ count( $array ) - 1 ] = 'class-'. end( $array );
-				if ( strpos( $class, 'fmwp_ext' ) === 0 ) {
+				if ( strpos( $class, 'fmwpa' ) === 0 ) {
 					$full_path = str_replace( 'forumwp', '', untrailingslashit( fmwp_path ) ) . str_replace( '_', '-', $array[1] ) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR;
 					unset( $array[0], $array[1] );
 					$path = implode( DIRECTORY_SEPARATOR, $array );
@@ -315,14 +315,14 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @param $slug
 		 *
-		 * @return fmwp_ext\fmwp_bbpress\Init
+		 * @return fmwpa\fmwp_addon\Init
 		 */
 		function addon( $slug ) {
 			if ( empty( $this->classes[ $slug ] ) ) {
-				$class = "fmwp_ext\fmwp_{$slug}\Init";
+				$class = "fmwpa\fmwp_{$slug}\Init";
 
 				/**
-				 * @var $class fmwp_ext\fmwp_bbpress\Init
+				 * @var $class fmwpa\fmwp_addon\Init
 				 */
 				$this->classes[ $slug ] = $class::instance();
 			}
@@ -353,26 +353,26 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 * @return fmwp\Addons
 		 */
 		function addons() {
-			if ( empty( $this->classes['addons'] ) ) {
-				$this->classes['addons'] = new fmwp\Addons();
+			if ( empty( $this->classes['fmwp\addons'] ) ) {
+				$this->classes['fmwp\addons'] = new fmwp\Addons();
 			}
 
-			return $this->classes['addons'];
+			return $this->classes['fmwp\addons'];
 		}
 
 
 		/**
 		 * @since 1.0
 		 *
-		 * @return um\Dependencies
+		 * @return fmwp\Dependencies
 		 */
-		/*function dependencies() {
-			if ( empty( $this->classes['dependencies'] ) ) {
-				$this->classes['dependencies'] = new um\Dependencies();
+		function dependencies() {
+			if ( empty( $this->classes['fmwp\dependencies'] ) ) {
+				$this->classes['fmwp\dependencies'] = new fmwp\Dependencies();
 			}
 
-			return $this->classes['dependencies'];
-		}*/
+			return $this->classes['fmwp\dependencies'];
+		}
 
 
 		/**

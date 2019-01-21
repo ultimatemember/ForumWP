@@ -11,13 +11,6 @@
 					<div class="fmwp-reply-subdata fmwp-reply-last-upgrade">{{{reply.last_upgrade}}}</div>
 					<div class="fmwp-reply-subdata fmwp-reply-replys">{{{topic.replies}}} <?php _e('Replies', 'forumwp' ) ?></div>
 				</div>
-				<div class="fmwp-topic-subscribers">
-					<# if ( topic.subscribers.length > 0 ) { #>
-					<# _.each( topic.subscribers, function( subscriber, key, list ) { #>
-					{{{subscriber.avatar}}}
-					<# }); #>
-					<# } #>
-				</div>
 			</div>
 			<div class="clear"></div>
 		<# }); #>

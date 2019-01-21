@@ -1,0 +1,21 @@
+=flex ($direction, $justify, $align, $wrap)
+  display: flex
+  flex-direction: $direction
+  justify-content: $justify
+  align-items: $align
+  flex-wrap: $wrap
+
+=link ($link, $active-link)
+  color: $link
+  text-decoration: none
+  outline: none
+  cursor: pointer
+  transition: 0.2s
+  box-shadow: none
+  &:hover, &:focus, &:active
+    color: $active-link
+
+=border-box
+  box-sizing: border-box
+  -moz-box-sizing: border-box
+  -webkit-box-sizing: border-box

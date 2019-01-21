@@ -89,6 +89,10 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 					$content = '[fmwp_registration_form /]';
 				} elseif ( $slug == 'user_profile' ) {
 					$content = '[fmwp_user_profile /]';
+				} elseif ( $slug == 'forums' ) {
+					$content = '[fmwp_forums /]';
+				} elseif ( $slug == 'topics' ) {
+					$content = '[fmwp_topics /]';
 				}
 
 				$user_page = array(

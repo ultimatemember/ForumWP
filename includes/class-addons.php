@@ -57,20 +57,20 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 					$compare_version_result = FMWP()->dependencies()->compare_versions( $addon['min_core_version'], $addon['version'], $slug, $addon['title'] );
 
 					if ( true !== $compare_version_result ) {
-						FMWP()->notices()->add_notice( "{$slug}_dependencies", array(
+						FMWP()->admin()->notices()->add_notice( "{$slug}_dependencies", array(
 							'class'     => 'error',
 							'message'   => '<p>' . $compare_version_result . '</p>',
 						), 1 );
 					}
 				} elseif ( ! $run && ! empty( $message ) ) {
-					FMWP()->notices()->add_notice( "{$slug}_dependencies", array(
+					FMWP()->admin()->notices()->add_notice( "{$slug}_dependencies", array(
 						'class'     => 'error',
 						'message'   => $message,
 					), 1 );
 				}
 
 				if ( $run ) {
-					FMWP()->call_class( "fmwp_ext\fmwp_{$slug}\Init" );
+					FMWP()->call_class( "fmwpa\fmwp_{$slug}\Init" );
 				}
 			}
 		}
@@ -189,9 +189,8 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 				update_option( "fmwp_{$slug}_version", $plugin_data['version'] );
 			}
 
-
 			//start setup
-			FMWP()->addon( $slug )->setup()->start();
+			FMWP()->addon( $slug )->install()->start();
 		}
 
 
@@ -201,30 +200,5 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 		function get_list() {
 			return $this->list;
 		}
-
-
-		function get_packages( $slug ) {
-			$plugin_info = $this->get_info( $slug );
-			$packages_dir = $plugin_info['path'] . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR . 'admin' . DIRECTORY_SEPARATOR . 'core' . DIRECTORY_SEPARATOR . 'packages';
-
-			$update_versions = array();
-			$handle = opendir( $packages_dir );
-			if ( $handle ) {
-				while ( false !== ( $filename = readdir( $handle ) ) ) {
-					if ( $filename != '.' && $filename != '..' ) {
-						if ( is_dir( $packages_dir . DIRECTORY_SEPARATOR . $filename ) ) {
-							$update_versions[] = $filename;
-						}
-					}
-				}
-				closedir( $handle );
-
-				usort( $update_versions, array( FMWP()->admin_upgrade(), 'version_compare_sort' ) );
-			}
-
-			return $update_versions;
-		}
-
-
 	}
 }

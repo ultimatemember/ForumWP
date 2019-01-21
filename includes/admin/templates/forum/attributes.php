@@ -12,21 +12,14 @@ global $post_id; ?>
 				'id'        => 'fmwp_status',
 				'type'      => 'select',
 				'label'     => __( 'Status', 'forumwp' ),
-				'options'   => array(
-					'unlocked'  => __( 'Unlocked', 'forumwp' ),
-					'locked'    => __( 'Locked', 'forumwp' ),
-				),
+				'options'   => FMWP()->forum()->statuses,
 				'value'     => get_post_meta( $post_id, 'fmwp_status', true ),
 			),
 			array(
 				'id'        => 'fmwp_visibility',
 				'type'      => 'select',
 				'label'     => __( 'Visibility', 'forumwp' ),
-				'options'   => array(
-					'public'    => __( 'Public', 'forumwp' ),
-					'private'   => __( 'Private', 'forumwp' ),
-					'hidden'    => __( 'Hidden', 'forumwp' ),
-				),
+				'options'   => FMWP()->forum()->visibilities,
 				'value'     => get_post_meta( $post_id, 'fmwp_visibility', true ),
 			),
 		)

@@ -83,6 +83,7 @@ if ( ! class_exists( 'fmwp\common\Roles' ) ) {
 					'delete_fmwp_reply',
 					'edit_fmwp_replies',
 					'edit_others_fmwp_replies',
+					//'create_fmwp_replies', lock the creation of replies via wp-admin
 					'publish_fmwp_replies',
 					'read_private_fmwp_replies',
 					'delete_fmwp_replies',
