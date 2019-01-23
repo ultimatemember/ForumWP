@@ -1,2 +1,16 @@
 @import "color"
+@import "mixins"
 @import "selectors"
+
+.#{$button}
+  height: 52px
+  border-radius: (52px/2)
+  text-align: center
+  background-color: $button-bg
+  border: 0 solid transparent
+  padding: 12px 20px
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3)
+  +link( $button-color, $button-color )
+a
+  &.#{$button}
+    +link( $button-color, $button-color )

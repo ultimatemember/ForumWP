@@ -36,6 +36,40 @@ jQuery( document ).ready( function($) {
 			}
 		}
 	});
+
+
+	$('#fmwp-topic-tags').suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
+		multiple: true,
+		multipleSep: ",",
+		onSelect: function() {
+			var value = this.value;
+			$("#fmwp-topic-tags").val( value.substr( 0, value.indexOf( ' ' ) ) );
+		},
+		resultsClass: 'fmwp-ac-results',
+		selectClass: 'fmwp-ac-over',
+		matchClass: 'fmwp-ac-match'
+	});
+
+	$( document.body ).on( 'click', '#fmwp-create-topic-submit', function(e) {
+		e.preventDefault();
+
+		var serialize_data = $(this).parents( 'form' ).serializeArray();
+
+		var data = {};
+		$.each( serialize_data, function( i ) {
+			data[ serialize_data[ i ].name ] = serialize_data[ i ].value;
+		});
+
+		wp.ajax.send( 'fmwp_create_topic', {
+			data: data,
+			success: function( data ) {
+
+			},
+			error: function( data ) {
+				console.log( data );
+			}
+		});
+	});
 });
 
 

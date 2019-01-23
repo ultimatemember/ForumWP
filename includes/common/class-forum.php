@@ -50,19 +50,19 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			$response = array();
 
-			/*FMWP()->reply()->create(array(
-				'forum_id'  => 148,
-				'topic_id'  => 168,
-				'author_id' => 2,
-				'content'   => 'bjbnbmbmnbbmbmbmb',
-			));*/
-
-
+			//get all forums not hidden
 			$forums = get_posts( array(
 				'post_type'         => 'fmwp_forum',
-				'posts_per_page'    => FMWP()->options()->get( 'forums_per_page' ),
 				'post_status'       => 'publish',
-				'paged'             => $_REQUEST['page']
+				'meta_query'        => array(
+					array(
+						'key'       => 'fmwp_visibility',
+						'value'     => 'hidden',
+						'compare'   => '!=',
+					)
+				),
+				'posts_per_page'    => FMWP()->options()->get( 'forums_per_page' ),
+				'paged'             => $_REQUEST['page'],
 			) );
 
 			if ( ! empty( $forums ) ) {
@@ -109,6 +109,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						'title'         => $forum->post_title,
 						'permalink'     => get_permalink( $forum->ID ),
 						'author'        => FMWP()->me_or_display_name( $author ),
+						'author_url'    => FMWP()->user()->get_profile_link( $author->ID ),
 						'author_avatar' => get_avatar( $author->ID ),
 						'last_upgrade'  => date_i18n( FMWP()->datetime_format(), strtotime( $forum->post_date ) ),
 						'beauty_date'   => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $forum->post_date ) ) ),
@@ -120,6 +121,54 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			wp_send_json_success( $response );
+		}
+
+
+		/**
+		 * @param $forum_id
+		 * @param string $output
+		 *
+		 * @return bool
+		 */
+		function get_data( $forum_id, $output = ARRAY_A ) {
+			if ( empty( $forum_id ) ) {
+				return false;
+			}
+
+			$forum = get_post( $forum_id, $output );
+
+			if ( empty( $forum ) || is_wp_error( $forum ) ) {
+				return false;
+			}
+
+			return $forum;
+		}
+
+
+		/**
+		 * Get Forum subscribers
+		 *
+		 * @param $forum_id
+		 *
+		 * @return array
+		 */
+		function get_subscribers( $forum_id ) {
+			$users = get_users( array(
+				'meta_query'    => array(
+					array(
+						'key'      => 'fmwp_forum_subscriptions',
+						'value'    => serialize( strval( $forum_id ) ),
+						'compare'  => 'LIKE'
+					),
+				),
+				'fields'        => 'ids'
+			) );
+
+			if ( empty( $users ) || is_wp_error( $users ) ) {
+				return array();
+			}
+
+			return $users;
 		}
 	}
 }

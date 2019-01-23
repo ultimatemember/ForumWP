@@ -74,6 +74,8 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 
 
 		/**
+		 * Return username of $user or "Me" if it's my user ID
+		 *
 		 * @param \WP_User $user
 		 *
 		 * @return string

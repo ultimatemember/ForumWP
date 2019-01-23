@@ -1,0 +1,46 @@
+@import "color"
+@import "selectors"
+@import "mixins"
+@import "suggest"
+
+.#{$topics}wrapper
+  +flex( column, flex-start, stretch, nowrap )
+  .#{$topic}row
+    +flex( row, flex-start, stretch, nowrap )
+    margin-bottom: 15px
+  .#{$topic}avatar
+    +flex( row, flex-start, stretch, nowrap )
+    margin-right: 50px
+    img
+      width: 90px
+      height: 90px
+  .#{$topic}data
+    +flex( column, space-between, stretch, nowrap )
+    margin-right: 10px
+    font-size: 22px
+    h3
+      margin-top: 0
+      margin-bottom: 15px
+      font-size: 1em
+      a
+        +link( $link, $active_link )
+    .#{$topic}datalist
+      +flex( row, flex-start, stretch, nowrap )
+      .#{$topic}subdata
+        color: $sub-color
+        padding-right: 20px
+        font-size: 0.8em
+        +border-box
+  .#{$topic}respondents
+    flex: 0 1 150px
+    position: relative
+    img
+      position: absolute
+      z-index: 10
+    @for $i from 2 through 4
+      img:nth-child(n+#{$i})
+        position: absolute
+        left: ( 30px * $i ) - 30px
+        z-index: ceil( 100 / $i )
+        &:hover
+          z-index: 11

@@ -18,6 +18,6 @@
 </script>
 
 <div class="fmwp-breadcrubms"></div>
-<div class="fmwp-replies-wrapper" data-fmwp_topic_id="<?php echo esc_attr( $shortcode_topics_list_args['forum_id'] ) ?>">
+<div class="fmwp-replies-wrapper" data-fmwp_topic_id="<?php echo esc_attr( $fmwp_topics_list_args['forum_id'] ) ?>">
 </div>
 <div class="clear"></div>

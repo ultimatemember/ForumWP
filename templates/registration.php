@@ -21,17 +21,21 @@ $last_name = ! empty( $_POST['last_name'] ) ? $_POST['last_name'] : ''; ?>
 	</label>
 	</p>
 
-	<p>
-	<label><?php _e( 'First Name', 'forumwp' ) ?>
-	<input type="text" name="first_name" value="<?php echo esc_attr( $first_name ) ?>" />
-	</label>
-	</p>
+	<?php if ( 'hide' !== $fmwp_registration_args['first_name'] ) { ?>
+		<p>
+			<label><?php _e( 'First Name', 'forumwp' ) ?>
+				<input type="text" name="first_name" value="<?php echo esc_attr( $first_name ) ?>" />
+			</label>
+		</p>
+	<?php } ?>
 
-	<p>
-	<label><?php _e( 'Last Name', 'forumwp' ) ?>
-	<input type="text" name="last_name" value="<?php echo esc_attr( $last_name ) ?>" />
-	</label>
-	</p>
+	<?php if ( 'hide' !== $fmwp_registration_args['last_name'] ) { ?>
+		<p>
+			<label><?php _e( 'Last Name', 'forumwp' ) ?>
+				<input type="text" name="last_name" value="<?php echo esc_attr( $last_name ) ?>" />
+			</label>
+		</p>
+	<?php } ?>
 
 	<p>
 	<label><?php _e( 'Password', 'forumwp' ) ?>

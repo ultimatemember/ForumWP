@@ -594,6 +594,20 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 		/**
 		 * @since 1.0
+		 *
+		 * @return fmwp\common\User
+		 */
+		function user() {
+			if ( empty( $this->classes['fmwp\common\user'] ) ) {
+				$this->classes['fmwp\common\user'] = new fmwp\common\User();
+			}
+
+			return $this->classes['fmwp\common\user'];
+		}
+
+
+		/**
+		 * @since 1.0
 		 */
 		function ajax_init() {
 			new um\core\AJAX_Common();
@@ -752,18 +766,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 		}
 
 
-		/**
-		 * @since 1.0
-		 *
-		 * @return um\core\User
-		 */
-		function user() {
-			if ( empty( $this->classes['user'] ) ) {
-				$this->classes['user'] = new um\core\User();
-			}
 
-			return $this->classes['user'];
-		}
 
 
 		/**

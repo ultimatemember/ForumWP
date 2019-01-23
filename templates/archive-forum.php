@@ -9,7 +9,11 @@
 				<div class="fmwp-forum-data">
 					<h3><a href="{{{forum.permalink}}}">{{{forum.title}}}</a></h3>
 					<div class="fmwp-forum-datalist">
-						<div class="fmwp-forum-subdata fmwp-forum-author">{{{forum.author}}}</div>
+						<div class="fmwp-forum-subdata fmwp-forum-author">
+							<a href="{{{forum.author_url}}}" title="{{{forum.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+								{{{forum.author}}}
+							</a>
+						</div>
 						<div class="fmwp-forum-subdata fmwp-forum-last-upgrade" title="{{{forum.last_upgrade}}}">{{{forum.beauty_date}}}</div>
 						<div class="fmwp-forum-subdata fmwp-forum-topics">{{{forum.topics}}} <?php _e('topics', 'forumwp' ) ?></div>
 						<div class="fmwp-forum-subdata fmwp-forum-replies">{{{forum.replies}}} <?php _e('replies', 'forumwp' ) ?></div>

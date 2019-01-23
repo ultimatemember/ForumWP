@@ -11,6 +11,18 @@ const rename      = require( 'gulp-rename' );
 
 sass.compiler = require( 'node-sass' );
 
+function exclude_css( path ) {
+	var exclude = ['assets/' + path + '/sass/*.sass'];
+
+	if ( path === 'admin' ) {
+
+	} else if ( path === 'front' ) {
+		exclude.push( '!assets/' + path + '/sass/suggest.sass' )
+	}
+
+	return exclude;
+}
+
 function js( path ) {
 	return src( ['assets/' + path + '/js/*.js', '!assets/' + path + '/js/*.min.js'] )
 		.pipe( uglify() )
@@ -19,13 +31,15 @@ function js( path ) {
 }
 
 function css( path ) {
-	return src( 'assets/' + path + '/sass/*.sass' )
+	var src_array = exclude_css( path );
+	return src( src_array )
 		.pipe( sass().on( 'error', sass.logError ) )
 		.pipe( dest( 'assets/' + path + '/css' ) );
 }
 
 function min_css( path ) {
-	return src( 'assets/' + path + '/sass/*.sass' )
+	var src_array = exclude_css( path );
+	return src( src_array )
 		.pipe( sass().on( 'error', sass.logError ) )
 		.pipe( cleanCSS() )
 		.pipe( rename( { suffix: '.min' } ) )

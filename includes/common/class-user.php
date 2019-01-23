@@ -25,10 +25,216 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 
 		/**
-		 * @param int $user_id
+		 * @param $user_id
+		 *
+		 * @return string
 		 */
 		function get_profile_link( $user_id ) {
+			return 'url' . $user_id;
+		}
 
+
+		/**
+		 * @param $user_id
+		 * @param $forum_id
+		 *
+		 * @return bool
+		 */
+		function subscribe_forum( $user_id, $forum_id ) {
+			if ( empty( $user_id ) || empty( $forum_id ) ) {
+				return false;
+			}
+
+			$forum = FMWP()->forum()->get_data( $forum_id );
+			if ( empty( $forum ) ) {
+				return false;
+			}
+
+			$subscriptions = $this->subscription_forums( $user_id );
+			if ( ! in_array( $forum_id, $subscriptions ) ) {
+				$subscriptions[] = (string) $forum_id;
+				$subscriptions = array_filter( $subscriptions );
+				update_user_meta( $user_id, 'fmwp_forum_subscriptions', $subscriptions );
+			}
+
+			do_action( 'fmwp_add_user_forum_subscription', $user_id, $forum_id );
+			return true;
+		}
+
+
+		/**
+		 * @param $user_id
+		 * @param $topic_id
+		 *
+		 * @return bool
+		 */
+		function subscribe_topic( $user_id, $topic_id ) {
+			if ( empty( $user_id ) || empty( $topic_id ) ) {
+				return false;
+			}
+
+			$topic = FMWP()->topic()->get_data( $topic_id );
+			if ( empty( $topic ) ) {
+				return false;
+			}
+
+			$subscriptions = $this->subscription_topics( $user_id );
+			if ( ! in_array( $topic_id, $subscriptions ) ) {
+				$subscriptions[] = (string) $topic_id;
+				$subscriptions = array_filter( $subscriptions );
+				update_user_meta( $user_id, 'fmwp_topic_subscriptions', $subscriptions );
+			}
+
+			do_action( 'fmwp_add_user_topic_subscription', $user_id, $topic_id );
+			return true;
+		}
+
+
+		/**
+		 * @param $user_id
+		 * @param $forum_id
+		 *
+		 * @return bool
+		 */
+		function unsubscribe_forum( $user_id, $forum_id ) {
+			if ( empty( $user_id ) || empty( $forum_id ) ) {
+				return false;
+			}
+
+			$forum = FMWP()->forum()->get_data( $forum_id );
+			if ( empty( $forum ) ) {
+				return false;
+			}
+
+			$subscriptions = $this->subscription_forums( $user_id );
+			if ( ! in_array( $forum_id, $subscriptions ) ) {
+				return false;
+			}
+
+			unset( $subscriptions[ array_search( $forum_id, $subscriptions ) ] );
+			update_user_meta( $user_id, 'fmwp_forum_subscriptions', $subscriptions );
+
+			do_action( 'fmwp_remove_user_forum_subscription', $user_id, $forum_id );
+			return true;
+		}
+
+
+		/**
+		 * @param $user_id
+		 * @param $topic_id
+		 *
+		 * @return bool
+		 */
+		function unsubscribe_topic( $user_id, $topic_id ) {
+			if ( empty( $user_id ) || empty( $topic_id ) ) {
+				return false;
+			}
+
+			$topic = FMWP()->topic()->get_data( $topic_id );
+			if ( empty( $topic ) ) {
+				return false;
+			}
+
+			$subscriptions = $this->subscription_topics( $user_id );
+			if ( ! in_array( $topic_id, $subscriptions ) ) {
+				return false;
+			}
+
+			unset( $subscriptions[ array_search( $topic_id, $subscriptions ) ] );
+			update_user_meta( $user_id, 'fmwp_topic_subscriptions', $subscriptions );
+
+			do_action( 'fmwp_remove_user_topic_subscription', $user_id, $topic_id );
+			return true;
+		}
+
+
+		/**
+		 * Get a user's subscribed forum ids
+		 *
+		 * @param $user_id
+		 *
+		 * @return array
+		 */
+		function subscription_forums( $user_id ) {
+			if ( empty( $user_id ) ) {
+				return array();
+			}
+
+			$subscriptions = get_user_meta( $user_id, 'fmwp_forum_subscriptions', true );
+			if ( empty( $subscriptions ) ) {
+				$subscriptions = array();
+			}
+			$subscriptions = array_filter( $subscriptions );
+
+			return (array) apply_filters( 'fmwp_user_subscribed_forum_ids', $subscriptions, $user_id );
+		}
+
+
+		/**
+		 * Get a user's subscribed topics' ids
+		 *
+		 * @param $user_id
+		 *
+		 * @return array
+		 */
+		function subscription_topics( $user_id ) {
+			if ( empty( $user_id ) ) {
+				return array();
+			}
+
+			$subscriptions = get_user_meta( $user_id, 'fmwp_topic_subscriptions', true );
+			if ( empty( $subscriptions ) ) {
+				$subscriptions = array();
+			}
+			$subscriptions = array_filter( $subscriptions );
+
+			return (array) apply_filters( 'fmwp_user_subscribed_topic_ids', $subscriptions, $user_id );
+		}
+
+
+		/**
+		 * @param int|bool $user_id
+		 *
+		 * @return bool
+		 */
+		function can_create_forum( $user_id = false ) {
+			if ( ! $user_id ) {
+				$user_id = get_current_user_id();
+			}
+
+			return true;
+		}
+
+
+		/**
+		 * @param int|bool $user_id
+		 *
+		 * @return bool
+		 */
+		function can_create_topic( $user_id = false ) {
+			if ( ! $user_id ) {
+				$user_id = get_current_user_id();
+			}
+
+			if ( ! user_can( $user_id, 'manage_options' ) && ! user_can( $user_id, 'fmwp_participant' ) ) {
+				return false;
+			}
+
+			return true;
+		}
+
+
+		/**
+		 * @param int|bool $user_id
+		 *
+		 * @return bool
+		 */
+		function can_reply( $user_id = false ) {
+			if ( ! $user_id ) {
+				$user_id = get_current_user_id();
+			}
+
+			return true;
 		}
 	}
 }

@@ -40,12 +40,6 @@ get_header(); ?>
 						)
 					); ?>
 
-					<div>
-						<a href="javascript:void(0);" title="<?php esc_attr_e( 'Create New Topic', 'forumwp' ) ?>">
-							<?php esc_attr_e( 'Create New Topic', 'forumwp' ) ?>
-						</a>
-					</div>
-
 					<?php echo do_shortcode( '[fmwp_topics forum_id="' . get_the_ID() . '" /]' ); ?>
 				</div><!-- .entry-content -->
 			</article><!-- #post-${ID} -->

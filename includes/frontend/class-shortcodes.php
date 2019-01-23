@@ -102,6 +102,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function forum( $args ) {
+			wp_enqueue_style( 'fmwp-topics-list' );
+
 			return '';
 		}
 
@@ -114,9 +116,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function topics_list( $args ) {
 			global $wp_query;
 
-			wp_enqueue_script( 'fmwp-topics' );
+			wp_enqueue_script( 'fmwp-topics-list' );
+			wp_enqueue_style( 'fmwp-topics-list' );
 
-			$wp_query->query_vars[ 'shortcode_topics_list_args' ] = $args;
+			$wp_query->query_vars['fmwp_topics_list_args'] = $args;
 
 			ob_start();
 
@@ -132,7 +135,28 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function topic( $args ) {
-			return '';
+			global $wp_query;
+
+			$default_args = apply_filters( 'fmwp_topic_shortcode_default_args', array(
+				'id'    => '',
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			if ( empty( $args['id'] ) ) {
+				return '';
+			}
+
+			wp_enqueue_script( 'fmwp-topic' );
+			wp_enqueue_style( 'fmwp-topic' );
+
+			$wp_query->query_vars['fmwp_topic_args'] = $args;
+
+			ob_start();
+
+			$this->get_template_part( 'topic' );
+
+			return ob_get_clean();
 		}
 
 
@@ -178,6 +202,17 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( is_user_logged_in() ) {
 				return __( 'You have already logged in', 'forumwp' );
 			}
+
+			global $wp_query;
+
+			$default_args = apply_filters( 'fmwp_registration_shortcode_default_args', array(
+				'first_name'    => 'show',
+				'last_name'     => 'show',
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			$wp_query->query_vars['fmwp_registration_args'] = $args;
 
 			if ( ! empty( $_POST['fmwp-action'] ) && 'registration' === $_POST['fmwp-action'] ) {
 				if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-registration' ) ) {
@@ -243,7 +278,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				 * }
 				 * ?>
 				 */
-				do_action( 'fmwp_user_register', $user_id );
+				do_action( 'fmwp_user_register', $user_id, $args );
 			}
 
 			ob_start();
@@ -369,9 +404,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * Load template
 		 *
 		 * @param $slug
+		 * @param $args
 		 */
 		function get_template_part( $slug ) {
 			$template = $this->get_template( $slug );
+
 			load_template( $template );
 		}
 	}

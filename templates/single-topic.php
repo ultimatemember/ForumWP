@@ -40,7 +40,7 @@ get_header(); ?>
 							)
 						);
 
-						echo do_shortcode( '[fmwp_replies topic_id="' . get_the_ID() . '" /]' ); ?>
+						echo do_shortcode( '[fmwp_topic id="' . get_the_ID() . '" /]' ); ?>
 					</div><!-- .entry-content -->
 				</article><!-- #post-${ID} -->
 
