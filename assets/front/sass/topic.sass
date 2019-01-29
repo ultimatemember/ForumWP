@@ -2,3 +2,68 @@
 @import "selectors"
 @import "mixins"
 @import "suggest"
+
+.#{$topic}wrapper
+  +flex( column, flex-start, stretch, nowrap )
+  .#{$reply}row
+    +flex( row, flex-start, stretch, nowrap )
+    margin-bottom: 15px
+    border-bottom: solid 1px $border-color
+    padding-bottom: 10px
+    &:not(.#{$reply}child):not(:first-child)
+      margin-top: 15px
+    &.#{$reply}child
+      padding-left: 140px
+  .#{$reply}avatar
+    +flex( row, flex-start, stretch, nowrap )
+    margin-right: 33px
+    img
+      width: 60px
+      height: 60px
+      +box-shadow
+  .#{$reply}content
+    word-wrap: break-word
+  .#{$reply}data
+    +flex( column, space-between, stretch, nowrap )
+    font-size: 22px
+    width: calc( 100% - 93px )
+    .#{$reply}top
+      +flex( row, space-between, stretch, nowrap )
+      .#{$reply}head
+        margin-top: 0
+        margin-bottom: 15px
+        font-size: 1em
+        width: calc( 100% - 80px )
+        a
+          font-weight: bold
+          font-size: 1.1em
+          +link( $link, $active_link )
+        .#{$reply}subdata
+          color: $sub-color
+          padding-right: 20px
+          font-size: 0.8em
+          font-weight: normal
+          +border-box
+      span.#{$reply}like
+        cursor: pointer
+        color: $sub-color
+        &:hover
+          color: $active-like
+        &.#{$reply}liked
+          color: $like
+          &:hover
+            color: $active-like
+
+  .#{$reply}respondents
+    flex: 0 1 150px
+    position: relative
+    img
+      position: absolute
+      z-index: 10
+    @for $i from 2 through 4
+      img:nth-child(n+#{$i})
+        position: absolute
+        left: ( 30px * $i ) - 30px
+        z-index: ceil( 100 / $i )
+        &:hover
+          z-index: 11

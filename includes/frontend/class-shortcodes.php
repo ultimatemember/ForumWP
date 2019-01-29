@@ -63,6 +63,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			if ( $post->post_type == 'fmwp_forum' ) {
 				$single_template = $this->templates_path . 'single-forum.php';
+			} elseif ( $post->post_type == 'fmwp_topic' ) {
+				$single_template = $this->templates_path . 'single-topic.php';
 			}
 
 			return $single_template;
@@ -142,10 +144,37 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
-
 			if ( empty( $args['id'] ) ) {
 				return '';
 			}
+
+			/*function generateRandomString($length = 10) {
+				$characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+				$charactersLength = strlen($characters);
+				$randomString = '';
+				for ($i = 0; $i < $length; $i++) {
+					$randomString .= $characters[rand(0, $charactersLength - 1)];
+				}
+				return $randomString;
+			}
+
+			$replies = array();
+			$parent = array();
+			for ( $i = 0; $i < 100; $i++ ) {
+				$par = $parent[ rand( 0, count( $parent ) ) ];
+				$id = FMWP()->reply()->create( array(
+					'forum_id'      => 148,
+					'topic_id'      => 168,
+					'content'       => generateRandomString( rand( 10, 100 ) ),
+					'post_parent'   => $par,
+					'author_id'     => rand( 1, 4 ),
+				) );
+				$replies[] = $id;
+
+				if ( $par == 0 ) {
+					$parent[] = $id;
+				}
+			}*/
 
 			wp_enqueue_script( 'fmwp-topic' );
 			wp_enqueue_style( 'fmwp-topic' );
@@ -409,7 +438,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function get_template_part( $slug ) {
 			$template = $this->get_template( $slug );
 
-			load_template( $template );
+			load_template( $template, false );
 		}
 	}
 }

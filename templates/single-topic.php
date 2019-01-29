@@ -40,6 +40,13 @@ get_header(); ?>
 							)
 						);
 
+						/*FMWP()->reply()->create(array(
+							'post_parent'   => 184,
+							'topic_id'   => 168,
+							'forum_id'   => 148,
+							'content'   => 'hjhjhjhjhjhjhjhjhjh',
+						));*/
+
 						echo do_shortcode( '[fmwp_topic id="' . get_the_ID() . '" /]' ); ?>
 					</div><!-- .entry-content -->
 				</article><!-- #post-${ID} -->

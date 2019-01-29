@@ -26,11 +26,13 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_get_topics', array( FMWP()->topic(), 'ajax_get_topics' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_get_topics', array( FMWP()->topic(), 'ajax_get_topics' ) );
 
-			add_action( 'wp_ajax_fmwp_get_replies', array( FMWP()->topic(), 'ajax_get_replies' ) );
-			add_action( 'wp_ajax_nopriv_fmwp_get_replies', array( FMWP()->topic(), 'ajax_get_replies' ) );
+			add_action( 'wp_ajax_fmwp_get_replies', array( FMWP()->reply(), 'ajax_get_replies' ) );
+			add_action( 'wp_ajax_nopriv_fmwp_get_replies', array( FMWP()->reply(), 'ajax_get_replies' ) );
 
 			add_action( 'wp_ajax_fmwp_create_topic', array( FMWP()->topic(), 'ajax_create' ) );
 			add_action( 'wp_ajax_fmwp_create_reply', array( FMWP()->reply(), 'ajax_create' ) );
+
+			add_action( 'wp_ajax_fmwp_like_reply', array( FMWP()->reply(), 'ajax_like' ) );
 		}
 	}
 }
