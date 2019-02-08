@@ -85,7 +85,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 				return __( 'Me', 'forumwp' );
 			}
 
-			return $user->display_name;
+			return ! empty( $user->display_name ) ? $user->display_name : $user->user_login;
 		}
 
 
@@ -324,6 +324,224 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			);
 
 			return apply_filters( 'fmwp_custom_taxonomies_list', $taxonomies );
+		}
+
+
+		/**
+		 * Get content link
+		 *
+		 * @param $content
+		 *
+		 * @return |null
+		 */
+		function get_content_link( $content ) {
+
+			$arr_urls = wp_extract_urls( $content );
+			if ( ! empty( $arr_urls ) ) {
+				foreach ( $arr_urls as $key => $url ) {
+					if ( ! strstr( $url, 'vimeo' ) && ! strstr( $url, 'youtube' ) && ! strstr( $url, 'youtu.be' ) ) {
+						return $url;
+					}
+				}
+			}
+
+			return NULL;
+		}
+
+
+		/**
+		 * Check if URL is oEmbed supported
+		 *
+		 * @param $url
+		 *
+		 * @return bool|false|string
+		 */
+		function is_oEmbed( $url ) {
+
+			$providers = array(
+				'mixcloud.com'   => array( 'height' => 200 ),
+				'soundcloud.com' => array( 'height' => 200 ),
+				'instagram.com'  => array( 'height' => 500, 'width' => 500 ),
+				'twitter.com'    => array( 'height' => 500, 'width' => 700 ),
+				't.co'           => array( 'height' => 500, 'width' => 700 ),
+			);
+
+			$providers = apply_filters( 'fmwp_oembed_providers', $providers );
+			foreach ( $providers as $provider => $size ) {
+				if ( strstr( $url, $provider ) ) {
+					return wp_oembed_get( $url, $size );
+				}
+			}
+
+			return false;
+		}
+
+
+		/**
+		 * Set url meta
+		 *
+		 * @param $url
+		 * @param $post_id
+		 *
+		 * @return string
+		 */
+		function set_url_meta( $url, $post_id ) {
+
+			$request = wp_remote_get( $url );
+			$response = wp_remote_retrieve_body( $request );
+
+			$html = new DOMDocument();
+			@$html->loadHTML( mb_convert_encoding( $response, 'HTML-ENTITIES', 'UTF-8' ) );
+			$tags = NULL;
+
+			$title = $html->getElementsByTagName( 'title' );
+			$tags['title'] = $title->item( 0 )->nodeValue;
+
+			foreach ( $html->getElementsByTagName( 'meta' ) as $meta ) {
+				if ( $meta->getAttribute( 'property' ) == 'og:image' ) {
+					$src = trim( str_replace( '\\', '/', $meta->getAttribute( 'content' ) ) );
+					$data = $this->is_image( $src );
+					if ( is_array( $data ) ) {
+						$tags['image'] = $src;
+						$tags['image_width'] = $data[0];
+						$tags['image_height'] = $data[1];
+					}
+				}
+				if ( $meta->getAttribute( 'name' ) == 'description' ) {
+					$tags['description'] = trim( str_replace( '\\', '/', $meta->getAttribute( 'content' ) ) );
+				}
+			}
+
+			if ( ! isset( $tags['image'] ) ) {
+				$stop = false;
+				foreach ( $html->getElementsByTagName( 'img' ) as $img ) {
+					if ( $stop == true ) {
+						continue;
+					}
+					$src = trim( str_replace( '\\', '/', $img->getAttribute( 'src' ) ) );
+					$data = $this->is_image( $src );
+					if ( is_array( $data ) ) {
+						$tags['image'] = $src;
+						$tags['image_width'] = $data[0];
+						$tags['image_height'] = $data[1];
+						$stop = true;
+					}
+				}
+			}
+
+			/* Display the meta now */
+			if ( isset( $tags['image_width'] ) && $tags['image_width'] <= 400 ) {
+				$content = '<span class="post-meta" style="position:relative;min-height: ' . ( absint( $tags['image_height'] / 2 ) - 10 ) . 'px;padding-left:' . $tags['image_width'] / 2 . 'px;"><a href="{post_url}" target="_blank">{post_image} {post_title} {post_excerpt} {post_domain}</a></span>';
+			} else {
+				$content = '<span class="post-meta"><a href="{post_url}" target="_blank">{post_image} {post_title} {post_excerpt} {post_domain}</a></span>';
+			}
+
+			if ( isset( $tags['description'] ) ) {
+				if ( isset( $tags['image_width'] ) && $tags['image_width'] <= 400 ) {
+					$content = str_replace( '{post_excerpt}', '', $content );
+				} else {
+					$content = str_replace( '{post_excerpt}', '<span class="post-excerpt">' . $tags['description'] . '</span>', $content );
+				}
+			} else {
+				$content = str_replace( '{post_excerpt}', '', $content );
+			}
+
+			if ( isset( $tags['title'] ) ) {
+				$content = str_replace( '{post_title}', '<span class="post-title">' . mb_convert_encoding( $tags['title'], 'HTML-ENTITIES', 'UTF-8' ) . '</span>', $content );
+			} else {
+				$content = str_replace( '{post_title}', '<span class="post-title">' . __( 'Untitled', 'um-activity' ) . '</span>', $content );
+			}
+
+			if ( isset( $tags['image'] ) ) {
+				if ( isset( $tags['image_width'] ) && $tags['image_width'] <= 400 ) {
+					$content = str_replace( '{post_image}', '<span class="post-image" style="position:absolute;left:0;top:0;width:' . $tags['image_width'] / 2 . 'px;"><img src="' . $tags['image'] . '" alt="" title="" class="um-activity-featured-img" /></span>', $content );
+				} else {
+					$content = str_replace( '{post_image}', '<span class="post-image"><img src="' . $tags['image'] . '" alt="" title="" class="um-activity-featured-img" /></span>', $content );
+				}
+			} else {
+				$content = str_replace( '{post_image}', '', $content );
+			}
+
+			$parse = parse_url( $url );
+
+			$content = str_replace( '{post_url}', $url, $content );
+
+			$content = str_replace( '{post_domain}', '<span class="post-domain">' . strtoupper( $parse['host'] ) . '</span>', $content );
+
+			update_post_meta( $post_id, '_shared_link', trim( $content ) );
+
+			return trim( $content );
+		}
+
+
+		/**
+		 * Checks if image is valid
+		 *
+		 * @param $url
+		 *
+		 * @return array|bool|int
+		 */
+		function is_image( $url ) {
+			$size = @getimagesize( $url );
+			if ( isset( $size['mime'] ) && strstr( $size['mime'], 'image' ) &&
+			     ! strstr( $size['mime'], 'gif' ) &&
+			     ! strstr( $size['mime'], 'png' ) &&
+			     isset( $size[0] ) && absint( $size[0] ) > 100 &&
+			     isset( $size[1] ) && ( $size[0] / $size[1] >= 1 ) && ( $size[0] / $size[1] <= 3 ) ) {
+				return $size;
+			}
+
+			return 0;
+		}
+
+
+		/**
+		 * Convert hashtags
+		 *
+		 * @param $content
+		 *
+		 * @return mixed
+		 */
+		/*function hashtag_links( $content ) {
+			preg_match_all( '/#([\S]+)/', $content, $matches );
+
+			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
+				foreach ( $matches[1] as $match ) {
+					$link = '<a href="' . add_query_arg( 'hashtag', $match, um_get_core_page( 'activity' ) ) . '" class="fmwp-link">#' . $match . '</a>';
+					$content = str_replace( '#' . $match, $link, $content );
+				}
+			}
+
+			return $content;
+		}*/
+
+
+		/**
+		 * Convert mentions
+		 *
+		 * @param $content
+		 *
+		 * @return mixed
+		 */
+		function mention_links( $content ) {
+			preg_match_all( '/\@([\S]+)/', $content, $matches );
+
+			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
+				foreach ( $matches[1] as $match ) {
+					$user = get_user_by( 'login', $match );
+					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
+						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link">@' . $match . '</a>';
+						$content = str_replace( '@' . $match, $link, $content );
+					}
+				}
+			}
+
+			return $content;
+		}
+
+
+		function is_topic_page() {
+			return is_singular( array( 'fmwp_topic' ) );
 		}
 	}
 }

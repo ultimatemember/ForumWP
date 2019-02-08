@@ -1,0 +1,109 @@
+@import "color"
+@import "selectors"
+@import "mixins"
+@import "suggest"
+
+##{$reply}popup-wrapper
+  display: none
+  position: fixed
+  bottom: 0
+  z-index: 10
+  background: $white
+  left: 0
+  right: 0
+  height: 300px
+  border-top: 1px solid $border-color
+  padding: 15px 30px
+  font-size: 16px
+  &.#{$prefix}fullsize
+    top: 32px
+    height: auto
+  form
+    z-index: 1
+    height: 100%
+
+##{$reply}popup-toolbar
+  position: absolute
+  top: -16px
+  left: 0
+  right: 0
+  text-align: center
+  z-index: 0
+  .#{$reply}popup-action
+    border-radius: 16px
+    border: 1px solid $link
+    background-color: $link
+    color: $white
+    width: 32px
+    height: 32px
+    text-align: center
+    line-height: 32px
+    display: inline-block
+    cursor: pointer
+    &:hover
+      border-color: $active-link
+      background-color: $active-link
+
+##{$reply}popup-wrapper
+  ##{$reply}popup-fullsize
+    .#{$prefix}fa-expand-arrows-alt
+      display: inline
+    .#{$prefix}fa-compress-arrows-alt
+      display: none
+  &.#{$prefix}fullsize
+    ##{$reply}popup-fullsize
+      .#{$prefix}fa-expand-arrows-alt
+        display: none
+      .#{$prefix}fa-compress-arrows-alt
+        display: inline
+
+##{$reply}popup-editors
+  +flex( row, space-between, top, nowrap )
+  position: relative
+  height: calc( 100% - 60px )
+  ##{$reply}popup-preview-action
+    display: inline-block
+    position: absolute
+    top: 8px
+    right: 25px
+    cursor: pointer
+    color: $sub-color
+    font-size: 0.8em
+    text-transform: uppercase
+    z-index: 10
+  ##{$reply}popup-editor
+    padding: 0 10px 0 0
+    width: 50%
+    +border-box
+    #wp-fmwpreplycontent-wrap
+      height: 100%
+      #wp-fmwpreplycontent-editor-container
+        height: 100%
+        textarea
+          height: calc( 100% - 40px )
+  ##{$reply}popup-editor-preview
+    padding: 0 0 0 10px
+    width: 50%
+    +border-box
+    #fmwpreplycontent-preview
+      padding: 36px 5px 5px 5px
+      height: 100%
+      border: 1px solid $sub-color
+  &.#{$reply}popup-preview-hidden
+    ##{$reply}popup-editor
+      padding: 0
+      width: 100%
+    ##{$reply}popup-editor-preview
+      display: none
+
+##{$reply}popup-head
+  +flex( row, space-between, center, nowrap )
+  margin-bottom: 15px
+  ##{$reply}popup-quote
+    margin-left: 15px
+    width: calc( 85% - 65px )
+    font-size: 1.2em
+  ##{$reply}popup-actions
+    font-size: 1em
+    ##{$reply}popup-discard
+      margin-right: 10px

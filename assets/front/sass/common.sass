@@ -3,14 +3,35 @@
 @import "selectors"
 
 .#{$button}
-  height: 52px
+  height: 48px
   border-radius: (52px/2)
   text-align: center
-  background-color: $button-bg
-  border: 0 solid transparent
-  padding: 12px 20px
+  padding: 11px 20px
   +box-shadow
-  +link( $button-color, $button-color )
+  color: $sub-color
+  background-color: transparent
+  border: 1px solid $sub-color
+  +border-box
+  &.#{$primary-button}
+    height: 52px
+    border-radius: (52px/2)
+    padding: 12px 20px
+    background-color: $button-bg
+    color: $white
+    border: 0 solid transparent
+    &:hover
+      background-color: $button-bg-hover
+      color: $white
 a
   &.#{$button}
-    +link( $button-color, $button-color )
+    +link( $sub-color, $sub-color )
+    &.#{$primary-button}
+      +link( $button-color, $button-color )
+
+
+.#{$avatar}
+  +box-shadow
+  &.#{$prefix}inline
+    display: inline
+  &.#{$prefix}block
+    display: block

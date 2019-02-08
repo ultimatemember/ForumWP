@@ -114,7 +114,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						}
 
 						$respondents[ $reply->post_author ] = array(
-							'avatar' => get_avatar( $reply->post_author ),
+							'avatar' => FMWP()->user()->get_avatar( $reply->post_author, 'inline', 60 ),
 						);
 
 						if ( count( $respondents ) > 3 ) {
@@ -126,9 +126,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						'topic_id'      => $topic->ID,
 						'title'         => $topic->post_title,
 						'permalink'     => get_permalink( $topic->ID ),
-						'author'        => FMWP()->me_or_display_name( $author ),
+						'author'        => FMWP()->user()->display_name( $author ),
 						'author_url'    => FMWP()->user()->get_profile_link( $author->ID ),
-						'author_avatar' => get_avatar( $author->ID ),
+						'author_avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
 						'last_upgrade'  => date_i18n( FMWP()->datetime_format(), strtotime( $topic->post_date ) ),
 						'replies'       => $replies_count,
 						'respondents'   => array_values( $respondents )
@@ -288,6 +288,359 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			return $users;
+		}
+
+
+		/**
+		 * @param $topic_id
+		 *
+		 * @return bool|int
+		 */
+		function get_forum_id( $topic_id ) {
+			$forum_id = get_post_meta( $topic_id, 'fmwp_forum', true );
+			if ( empty( $forum_id ) ) {
+				$forum_id = false;
+			}
+			return (int) $forum_id;
+		}
+
+
+		/**
+		 * @param int $topic_id
+		 * @param string $key
+		 *
+		 * @return int|array
+		 */
+		function get_statistics( $topic_id, $key = 'all' ) {
+			$stats = array();
+
+			switch ( $key ) {
+				case 'replies':
+					$replies = get_posts( array(
+						'post_type'         => 'fmwp_reply',
+						'posts_per_page'    => -1,
+						'post_status'       => 'publish',
+						'meta_key'          => 'fmwp_topic',
+						'meta_value'        => $topic_id,
+						'fields'            => 'ids',
+					) );
+
+					$stats = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
+					break;
+				case 'likes':
+					$stats = 0;
+					$likes = get_post_meta( $topic_id, 'fmwp_likes', true );
+					if ( empty( $likes ) ) {
+						$likes = array();
+					}
+					$stats += count( $likes );
+
+					$replies = get_posts( array(
+						'post_type'         => 'fmwp_reply',
+						'posts_per_page'    => -1,
+						'post_status'       => 'publish',
+						'meta_key'          => 'fmwp_topic',
+						'meta_value'        => $topic_id,
+						'fields'            => 'ids',
+					) );
+
+					if ( ! empty( $replies ) && ! is_wp_error( $replies ) ) {
+						foreach ( $replies as $reply_id ) {
+							$likes = get_post_meta( $reply_id, 'fmwp_likes', true );
+							if ( empty( $likes ) ) {
+								$likes = array();
+							}
+							$stats += count( $likes );
+						}
+					}
+
+					break;
+				case 'views':
+					$views = get_post_meta( $topic_id, 'fmwp_views', true );
+					if ( empty( $views ) ) {
+						$views = array();
+					}
+
+					$stats = count( $views );
+					break;
+				case 'all':
+					$keys = array(
+						'replies',
+						'likes',
+						'views',
+					);
+					foreach ( $keys as $attr ) {
+						$stats[ $attr ] = $this->get_statistics( $topic_id, $attr );
+					}
+
+					break;
+			}
+
+			return $stats;
+		}
+
+
+		/**
+		 *
+		 */
+		function ajax_like() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Empty Topic ID', 'forumwp' ) );
+			}
+
+			if ( empty( $_POST['like_action'] ) || ! in_array( $_POST['like_action'], array( 'like', 'unlike' ) ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
+			$likes_author = get_current_user_id();
+			if ( 'like' === $_POST['like_action'] ) {
+				$this->like( $_POST['topic_id'], $likes_author );
+			} elseif ( 'unlike' === $_POST['like_action'] ) {
+				$this->unlike( $_POST['topic_id'], $likes_author );
+			}
+
+			$likes_count = count( $this->get_likes( $_POST['topic_id'] ) );
+
+			wp_send_json_success( array( 'count' => $likes_count ) );
+		}
+
+
+		/**
+		 *
+		 */
+		function ajax_bookmark() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Empty Topic ID', 'forumwp' ) );
+			}
+
+			if ( empty( $_POST['bookmark_action'] ) || ! in_array( $_POST['bookmark_action'], array( 'add', 'remove' ) ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
+			$user_id = get_current_user_id();
+			if ( 'add' === $_POST['bookmark_action'] ) {
+				$this->add_bookmark( $_POST['topic_id'], $user_id );
+			} elseif ( 'remove' === $_POST['bookmark_action'] ) {
+				$this->remove_bookmark( $_POST['topic_id'], $user_id );
+			}
+
+			wp_send_json_success();
+		}
+
+
+		/**
+		 *
+		 */
+		function ajax_flag() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Empty Reply ID', 'forumwp' ) );
+			}
+
+			if ( empty( $_POST['flag_action'] ) || ! in_array( $_POST['flag_action'], array( 'add', 'remove' ) ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
+			$user_id = get_current_user_id();
+			if ( 'add' === $_POST['flag_action'] ) {
+				$this->add_flag( $_POST['topic_id'], $user_id );
+			} elseif ( 'remove' === $_POST['flag_action'] ) {
+				$this->remove_flag( $_POST['topic_id'], $user_id );
+			}
+
+			wp_send_json_success();
+		}
+
+
+		/**
+		 *
+		 */
+		function ajax_subscribe() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Empty Reply ID', 'forumwp' ) );
+			}
+
+			if ( empty( $_POST['subscribe_action'] ) || ! in_array( $_POST['subscribe_action'], array( 'subscribe', 'unsubscribe' ) ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
+			$user_id = get_current_user_id();
+			if ( 'subscribe' === $_POST['subscribe_action'] ) {
+				FMWP()->user()->subscribe_topic( $user_id, $_POST['topic_id'] );
+			} elseif ( 'unsubscribe' === $_POST['subscribe_action'] ) {
+				FMWP()->user()->unsubscribe_topic( $user_id, $_POST['topic_id'] );
+			}
+
+			wp_send_json_success();
+		}
+
+
+
+
+		function get_likes( $topic_id ) {
+			$likes = get_post_meta( $topic_id, 'fmwp_likes', true );
+			if ( empty( $likes ) ) {
+				$likes = array();
+			}
+			return $likes;
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $user_id
+		 */
+		function like( $topic_id, $user_id ) {
+			$likes = $this->get_likes( $topic_id );
+			if ( ! in_array( $user_id, $likes ) ) {
+				$likes[] = $user_id;
+				$this->save_likes( $topic_id, $likes );
+			}
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $user_id
+		 */
+		function unlike( $topic_id, $user_id ) {
+			$likes = $this->get_likes( $topic_id );
+			if ( in_array( $user_id, $likes ) ) {
+				unset( $likes[ array_search( $user_id, $likes ) ] );
+				$this->save_likes( $topic_id, $likes );
+			}
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $likes
+		 */
+		function save_likes( $topic_id, $likes ) {
+			update_post_meta( $topic_id, 'fmwp_likes', $likes );
+		}
+
+		/**
+		 * @param int $topic_id
+		 * @param int $user_id
+		 *
+		 * @return bool
+		 */
+		function is_liked( $topic_id, $user_id ) {
+			$likes = get_post_meta( $topic_id, 'fmwp_likes', true );
+			return in_array( $user_id, $likes );
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $user_id
+		 */
+		function add_bookmark( $topic_id, $user_id ) {
+			$bookmarks = $this->get_bookmarks( $user_id );
+			if ( ! in_array( $topic_id, $bookmarks ) ) {
+				$bookmarks[] = $topic_id;
+				$this->save_bookmarks( $user_id, $bookmarks );
+			}
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $user_id
+		 */
+		function remove_bookmark( $topic_id, $user_id ) {
+			$bookmarks = $this->get_bookmarks( $user_id );
+			if ( in_array( $topic_id, $bookmarks ) ) {
+				unset( $bookmarks[ array_search( $topic_id, $bookmarks ) ] );
+				$this->save_bookmarks( $user_id, $bookmarks );
+			}
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $user_id
+		 *
+		 * @return bool
+		 */
+		function in_bookmarks( $topic_id, $user_id ) {
+			$bookmarks = $this->get_bookmarks( $user_id );
+			return in_array( $topic_id, $bookmarks );
+		}
+
+
+		/**
+		 * @param $user_id
+		 *
+		 * @return array
+		 */
+		function get_bookmarks( $user_id ) {
+			$bookmarks = get_user_meta( $user_id, 'fmwp_bookmarks', true );
+			if ( empty( $bookmarks ) ) {
+				$bookmarks = array();
+			}
+			return $bookmarks;
+		}
+
+
+		/**
+		 * @param $user_id
+		 * @param $bookmarks
+		 */
+		function save_bookmarks( $user_id, $bookmarks ) {
+			update_user_meta( $user_id, 'fmwp_bookmarks', $bookmarks );
+		}
+
+
+		/**
+		 * @param $topic_id
+		 *
+		 * @return bool
+		 */
+		function is_flagged( $topic_id ) {
+			$is_flagged = get_post_meta( $topic_id, 'fmwp_flagged', true );
+			return ! empty( $is_flagged );
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $user_id
+		 */
+		function add_flag( $topic_id, $user_id ) {
+			update_post_meta( $topic_id, 'fmwp_flagged', $user_id );
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $user_id
+		 */
+		function remove_flag( $topic_id, $user_id ) {
+			$flagged_by = get_post_meta( $topic_id, 'fmwp_flagged', true );
+			if ( $user_id == $flagged_by ) {
+				delete_post_meta( $topic_id, 'fmwp_flagged' );
+			}
+		}
+
+
+		/**
+		 * @param $topic_id
+		 * @param $user_id
+		 *
+		 * @return bool
+		 */
+		function is_subscribed( $topic_id, $user_id ) {
+			$subscribed_topics = FMWP()->user()->subscription_topics( $user_id );
+			return in_array( $topic_id, $subscribed_topics );
 		}
 	}
 }

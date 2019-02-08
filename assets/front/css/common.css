@@ -1,27 +1,50 @@
 .fmwp-button {
-  height: 52px;
+  height: 48px;
   border-radius: 26px;
   text-align: center;
-  background-color: #468cc7;
-  border: 0 solid transparent;
-  padding: 12px 20px;
+  padding: 11px 20px;
   box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
   -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
-  color: #e1edf6;
-  text-decoration: none;
-  outline: none;
-  cursor: pointer;
-  transition: 0.2s;
-  box-shadow: none; }
-  .fmwp-button:hover, .fmwp-button:focus, .fmwp-button:active {
-    color: #e1edf6; }
+  color: #a3a3a3;
+  background-color: transparent;
+  border: 1px solid #a3a3a3;
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box; }
+  .fmwp-button.fmwp-primary-button {
+    height: 52px;
+    border-radius: 26px;
+    padding: 12px 20px;
+    background-color: #266cf9;
+    color: #fff;
+    border: 0 solid transparent; }
+    .fmwp-button.fmwp-primary-button:hover {
+      background-color: #0f5df9;
+      color: #fff; }
 
 a.fmwp-button {
-  color: #e1edf6;
+  color: #a3a3a3;
   text-decoration: none;
   outline: none;
   cursor: pointer;
   transition: 0.2s;
   box-shadow: none; }
   a.fmwp-button:hover, a.fmwp-button:focus, a.fmwp-button:active {
-    color: #e1edf6; }
+    color: #a3a3a3; }
+  a.fmwp-button.fmwp-primary-button {
+    color: #e1edf6;
+    text-decoration: none;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: none; }
+    a.fmwp-button.fmwp-primary-button:hover, a.fmwp-button.fmwp-primary-button:focus, a.fmwp-button.fmwp-primary-button:active {
+      color: #e1edf6; }
+
+.fmwp-user-avatar {
+  box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+  -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }
+  .fmwp-user-avatar.fmwp-inline {
+    display: inline; }
+  .fmwp-user-avatar.fmwp-block {
+    display: block; }

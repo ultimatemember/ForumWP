@@ -29,10 +29,29 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_get_replies', array( FMWP()->reply(), 'ajax_get_replies' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_get_replies', array( FMWP()->reply(), 'ajax_get_replies' ) );
 
+			add_action( 'wp_ajax_fmwp_get_child_replies', array( FMWP()->reply(), 'ajax_get_child_replies' ) );
+			add_action( 'wp_ajax_nopriv_fmwp_get_child_replies', array( FMWP()->reply(), 'ajax_get_child_replies' ) );
+
 			add_action( 'wp_ajax_fmwp_create_topic', array( FMWP()->topic(), 'ajax_create' ) );
+
+			add_action( 'wp_ajax_fmwp_reply_build_preview', array( FMWP()->reply(), 'ajax_build_preview' ) );
 			add_action( 'wp_ajax_fmwp_create_reply', array( FMWP()->reply(), 'ajax_create' ) );
+			add_action( 'wp_ajax_fmwp_get_reply', array( FMWP()->reply(), 'ajax_get_reply' ) );
+			add_action( 'wp_ajax_fmwp_edit_reply', array( FMWP()->reply(), 'ajax_edit' ) );
+			add_action( 'wp_ajax_fmwp_flag_reply', array( FMWP()->reply(), 'ajax_flag' ) );
+			add_action( 'wp_ajax_fmwp_unflag_reply', array( FMWP()->reply(), 'ajax_unflag' ) );
+			add_action( 'wp_ajax_fmwp_trash_reply', array( FMWP()->reply(), 'ajax_trash' ) );
+			add_action( 'wp_ajax_fmwp_restore_reply', array( FMWP()->reply(), 'ajax_restore' ) );
+			add_action( 'wp_ajax_fmwp_delete_reply', array( FMWP()->reply(), 'ajax_delete' ) );
+
+
+			add_action( 'wp_ajax_fmwp_like_topic', array( FMWP()->topic(), 'ajax_like' ) );
+			add_action( 'wp_ajax_fmwp_bookmark_topic', array( FMWP()->topic(), 'ajax_bookmark' ) );
+			add_action( 'wp_ajax_fmwp_flag_topic', array( FMWP()->topic(), 'ajax_flag' ) );
+			add_action( 'wp_ajax_fmwp_subscribe_topic', array( FMWP()->topic(), 'ajax_subscribe' ) );
 
 			add_action( 'wp_ajax_fmwp_like_reply', array( FMWP()->reply(), 'ajax_like' ) );
+			add_action( 'wp_ajax_fmwp_bookmark_reply', array( FMWP()->reply(), 'ajax_bookmark' ) );
 		}
 	}
 }

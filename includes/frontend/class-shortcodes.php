@@ -30,6 +30,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
+		 * @var bool
+		 */
+		var $reply_popup_loaded = false;
+
+
+		/**
 		 * Shortcodes constructor.
 		 */
 		function __construct() {
@@ -141,6 +147,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$default_args = apply_filters( 'fmwp_topic_shortcode_default_args', array(
 				'id'    => '',
+				'order' => 'desc',
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -181,11 +188,34 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$wp_query->query_vars['fmwp_topic_args'] = $args;
 
+			add_action( 'wp_footer', array( &$this, 'reply_popup' ), -1 );
+
 			ob_start();
 
 			$this->get_template_part( 'topic' );
 
 			return ob_get_clean();
+		}
+
+
+		/**
+		 *
+		 */
+		function reply_popup() {
+			if ( $this->reply_popup_loaded ) {
+				return;
+			}
+
+			$this->reply_popup_loaded = true;
+
+			wp_enqueue_script( 'fmwp-reply-popup' );
+			wp_enqueue_style( 'fmwp-reply-popup' );
+
+			ob_start();
+
+			$this->get_template_part( 'reply-popup' );
+
+			ob_get_flush();
 		}
 
 
@@ -439,6 +469,29 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			$template = $this->get_template( $slug );
 
 			load_template( $template, false );
+		}
+
+
+		/**
+		 * New menu
+		 *
+		 * @param string $position
+		 * @param string $element
+		 * @param string $trigger
+		 * @param array $items
+		 */
+		function dropdown_menu( $element, $trigger, $items ) {
+			?>
+
+			<div class="fmwp-dropdown" data-element="<?php echo $element; ?>" data-trigger="<?php echo $trigger; ?>">
+				<ul>
+					<?php foreach ( $items as $k => $v ) { ?>
+						<li><?php echo $v; ?></li>
+					<?php } ?>
+				</ul>
+			</div>
+
+			<?php
 		}
 	}
 }

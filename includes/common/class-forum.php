@@ -96,7 +96,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						}
 
 						$respondents[ $reply->post_author ] = array(
-							'avatar' => get_avatar( $reply->post_author ),
+							'avatar' => FMWP()->user()->get_avatar( $reply->post_author, 'inline', 60 ),
 						);
 
 						if ( count( $respondents ) > 3 ) {
@@ -108,9 +108,9 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						'forum_id'      => $forum->ID,
 						'title'         => $forum->post_title,
 						'permalink'     => get_permalink( $forum->ID ),
-						'author'        => FMWP()->me_or_display_name( $author ),
+						'author'        => FMWP()->user()->display_name( $author ),
 						'author_url'    => FMWP()->user()->get_profile_link( $author->ID ),
-						'author_avatar' => get_avatar( $author->ID ),
+						'author_avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
 						'last_upgrade'  => date_i18n( FMWP()->datetime_format(), strtotime( $forum->post_date ) ),
 						'beauty_date'   => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $forum->post_date ) ) ),
 						'topics'        => $topics_count,

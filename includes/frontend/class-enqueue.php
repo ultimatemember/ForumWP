@@ -40,7 +40,11 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 
 		function register_scripts() {
-			wp_register_script( 'fmwp-front-global', $this->js_url . 'global' . FMWP()->scrips_prefix . '.js', array( 'jquery', 'wp-util' ), fmwp_version, true );
+			wp_register_script( 'fmwp-tipsy', fmwp_url . 'assets/common/libs/tipsy/js/tipsy' . FMWP()->scrips_prefix . '.js', array( 'jquery' ), fmwp_version, true );
+
+			wp_register_script( 'fmwp-dropdown', $this->js_url . 'dropdown' . FMWP()->scrips_prefix . '.js', array( 'jquery' ), fmwp_version, true );
+
+			wp_register_script( 'fmwp-front-global', $this->js_url . 'global' . FMWP()->scrips_prefix . '.js', array( 'jquery', 'wp-util', 'fmwp-tipsy' ), fmwp_version, true );
 
 			/**
 			 * FMWP hook
@@ -71,17 +75,26 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			wp_register_script( 'fmwp-topics-list', $this->js_url . 'topics-list' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'suggest' ), fmwp_version, true );
 
-			wp_register_script( 'fmwp-topic', $this->js_url . 'topic' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'suggest' ), fmwp_version, true );
+			wp_register_script( 'fmwp-topic', $this->js_url . 'topic' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'suggest', 'fmwp-dropdown' ), fmwp_version, true );
+
+			wp_register_script( 'fmwp-reply-popup', $this->js_url . 'reply-popup' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'suggest' ), fmwp_version, true );
 
 
 
+			wp_register_style( 'fmwp-tipsy', fmwp_url . 'assets/common/libs/tipsy/css/tipsy' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 
-			wp_register_style( 'fmwp-common', $this->css_url . 'common' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
+			wp_register_style( 'fmwp-far', fmwp_url . 'assets/common/libs/fontawesome/css/regular' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
+			wp_register_style( 'fmwp-fas', fmwp_url . 'assets/common/libs/fontawesome/css/solid' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
+			wp_register_style( 'fmwp-fa', fmwp_url . 'assets/common/libs/fontawesome/css/fontawesome' . FMWP()->scrips_prefix . '.css', array( 'fmwp-far', 'fmwp-fas' ), fmwp_version );
+
+			wp_register_style( 'fmwp-common', $this->css_url . 'common' . FMWP()->scrips_prefix . '.css', array( 'fmwp-tipsy', 'fmwp-fa' ), fmwp_version );
 
 			wp_register_style( 'fmwp-forums-list', $this->css_url . 'forums-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 			wp_register_style( 'fmwp-topics-list', $this->css_url . 'topics-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 
-			wp_register_style( 'fmwp-topic', $this->css_url . 'topic' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common', 'dashicons' ), fmwp_version );
+			wp_register_style( 'fmwp-topic', $this->css_url . 'topic' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
+
+			wp_register_style( 'fmwp-reply-popup', $this->css_url . 'reply-popup' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 		}
 	}
 }

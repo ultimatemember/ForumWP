@@ -5,7 +5,7 @@
   list-style: none;
   position: absolute;
   z-index: 10000;
-  border: 1px solid #6da4d3;
+  border: 1px solid #588efa;
   background-color: #fff; }
   .fmwp-ac-results li {
     margin: 0;
@@ -13,7 +13,7 @@
     white-space: nowrap;
     text-align: left; }
   .fmwp-ac-results .fmwp-ac-over, .fmwp-ac-results .fmwp-ac-match {
-    background-color: #468cc7;
+    background-color: #266cf9;
     color: #fff;
     cursor: pointer; }
 
@@ -32,7 +32,9 @@
     justify-content: flex-start;
     align-items: stretch;
     flex-wrap: nowrap;
-    margin-bottom: 15px; }
+    margin-bottom: 15px;
+    border-bottom: solid 1px #eee;
+    padding-bottom: 10px; }
   .fmwp-topics-wrapper .fmwp-topic-avatar {
     display: flex;
     flex-direction: row;
@@ -41,8 +43,8 @@
     flex-wrap: nowrap;
     margin-right: 50px; }
     .fmwp-topics-wrapper .fmwp-topic-avatar img {
-      width: 90px;
-      height: 90px; }
+      width: 50px;
+      height: 50px; }
   .fmwp-topics-wrapper .fmwp-topic-data {
     display: flex;
     flex-direction: column;

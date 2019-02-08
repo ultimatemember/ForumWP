@@ -9,7 +9,7 @@ const uglify      = require( 'gulp-uglify' );
 const cleanCSS    = require( 'gulp-clean-css' );
 const rename      = require( 'gulp-rename' );
 
-sass.compiler = require( 'node-sass' );
+//sass.compiler = require( 'node-sass' );
 
 function exclude_css( path ) {
 	var exclude = ['assets/' + path + '/sass/*.sass'];
@@ -17,7 +17,8 @@ function exclude_css( path ) {
 	if ( path === 'admin' ) {
 
 	} else if ( path === 'front' ) {
-		exclude.push( '!assets/' + path + '/sass/suggest.sass' )
+		exclude.push( '!assets/' + path + '/sass/suggest.sass' );
+		exclude.push( '!assets/' + path + '/sass/dropdown.sass' );
 	}
 
 	return exclude;
@@ -31,6 +32,8 @@ function js( path ) {
 }
 
 function css( path ) {
+	sass.compiler = require( 'node-sass' );
+
 	var src_array = exclude_css( path );
 	return src( src_array )
 		.pipe( sass().on( 'error', sass.logError ) )
@@ -38,6 +41,8 @@ function css( path ) {
 }
 
 function min_css( path ) {
+	sass.compiler = require( 'node-sass' );
+
 	var src_array = exclude_css( path );
 	return src( src_array )
 		.pipe( sass().on( 'error', sass.logError ) )
@@ -46,12 +51,27 @@ function min_css( path ) {
 		.pipe( dest( 'assets/' + path + '/css' ) );
 }
 
+function fontsmax() {
+	return src( 'assets/common/libs/fontawesome/scss/*.scss' )
+		.pipe( sass().on( 'error', sass.logError ) )
+		.pipe( dest( 'assets/common/libs/fontawesome/css' ) );
+}
+function fontsmin() {
+	return src( 'assets/common/libs/fontawesome/scss/*.scss' )
+		.pipe( sass().on( 'error', sass.logError ) )
+		.pipe( cleanCSS() )
+		.pipe( rename( { suffix: '.min' } ) )
+		.pipe( dest( 'assets/common/libs/fontawesome/css' ) );
+}
+
 exports.admin_js = js( 'admin' );
 exports.admin_css = css( 'admin' );
 exports.admin_min_css = min_css( 'admin' );
 exports.front_js = js( 'front' );
 exports.front_css = css( 'front' );
 exports.front_min_css = min_css( 'front' );
+exports.fontsmax = fontsmax;
+exports.fontsmin = fontsmin;
 
 function admin() {
 	parallel( js( 'admin' ), css( 'admin' ), min_css( 'admin' ) );
@@ -61,8 +81,13 @@ function front() {
 	parallel( js( 'front' ), css( 'front' ), min_css( 'front' ) );
 }
 
+function fonts() {
+	parallel( fontsmax, fontsmin );
+}
+
 exports.admin = admin;
 exports.front = front;
+exports.fonts = fonts;
 
 function defaultTask( done ) {
 	parallel( admin, front );

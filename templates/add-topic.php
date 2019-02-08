@@ -10,7 +10,7 @@ if ( ! is_user_logged_in() ) { ?>
 <?php } else { ?>
 
 	<div class="fmwp-topics-topnav">
-		<a href="javascript:void(0);" class="fmwp-button fmwp-create-topic" title="<?php esc_attr_e( 'Create new topic', 'forumwp' ) ?>">
+		<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'Create new topic', 'forumwp' ) ?>">
 			<?php _e( 'Create new topic', 'forumwp' ) ?>
 		</a>
 	</div>
@@ -78,7 +78,7 @@ if ( ! is_user_logged_in() ) { ?>
 				<?php _e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>
 			</label>
 			</p>
-			<input type="submit" id="fmwp-create-topic-submit" class="fmwp-button" name="fmwp-create-topic-submit" value="<?php esc_attr_e( 'Submit', 'forumwp' ) ?>" />
+			<input type="submit" id="fmwp-create-topic-submit" class="fmwp-button fmwp-primary-button" name="fmwp-create-topic-submit" value="<?php esc_attr_e( 'Submit', 'forumwp' ) ?>" />
 		</form>
 	</div>
 <?php }

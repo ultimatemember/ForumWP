@@ -236,5 +236,28 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			return true;
 		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param string $displaying
+		 * @param int $size
+		 *
+		 * @return bool|mixed
+		 */
+		function get_avatar( $user_id, $displaying = 'inline', $size = 50 ) {
+			return get_avatar( $user_id, $size, '', '', array( 'class' => "fmwp-user-avatar fmwp-$displaying" ) );
+		}
+
+
+
+		/**
+		 * @param \WP_User $user
+		 *
+		 * @return string
+		 */
+		function display_name( $user ) {
+			return ! empty( $user->display_name ) ? $user->display_name : $user->user_login;
+		}
 	}
 }

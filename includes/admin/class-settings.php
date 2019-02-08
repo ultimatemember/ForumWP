@@ -245,6 +245,16 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'size'          => 'small',
 									'label'         => __( 'Time between new replies', 'forumwp' ),
 								),
+								array(
+									'id'            => 'reply_delete',
+									'type'          => 'select',
+									'size'          => 'small',
+									'label'         => __( 'What do with sub-replies on delete?', 'forumwp' ),
+									'options'       => array(
+										'sub_delete'     => __( 'Delete all sub replies', 'forumwp' ),
+										'change_level'   => __( 'Change sub replies\' level', 'forumwp' ),
+									),
+								),
 							)
 						),
 						'mentions'          => array(

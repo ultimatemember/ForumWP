@@ -1,0 +1,207 @@
+<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+
+<script type="text/html" id="tmpl-fmwp-parent-reply">
+	<div class="fmwp-reply-row" data-reply_id="{{{data.reply_id}}}">
+		<div class="fmwp-reply-base">
+			<div class="fmwp-reply-avatar">{{{data.author_avatar}}}</div>
+			<div class="fmwp-reply-data">
+				<div class="fmwp-reply-top">
+					<span class="fmwp-reply-head">
+						<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+							{{{data.author}}}
+						</a>
+						<span class="fmwp-reply-subdata fmwp-reply-date">{{{data.beauty_date}}}</span>
+					</span>
+					<span class="fmwp-reply-top-actions">
+						<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-angle-down"></i>
+						</span>
+					</span>
+				</div>
+				<div class="fmwp-reply-content">
+					{{{data.content}}}
+				</div>
+				<div class="fmwp-reply-bottom">
+					<div class="fmwp-reply-left-panel">
+						<# if ( data.has_children ) { #>
+							<# if ( data.answers.length > 0 ) { #>
+								<span class="fmwp-reply-avatars">
+									<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ) ?>" class="fmwp-show-child-replies">
+										<span class="fmwp-replies-count">{{{data.total_replies}}}</span> <?php _e( 'replies', 'forumwp' ) ?>
+									</a>&nbsp;&nbsp;
+									<# _.each( data.answers, function( user, key, list ) { #>
+										{{{user.avatar}}}
+									<# }); #>
+									<# if ( data.more_answers ) { #>
+										<span class="fmwp-reply-more-answers">...</span>
+									<# } #>
+								</span>
+							<# } #>
+						<# } #>
+					</div>
+					<div class="fmwp-reply-right-panel">
+						<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
+							<i class="fas fmwp-fa-reply"></i>
+						</span>
+						<span class="fmwp-reply-likes-wrapper">
+							<span class="fmwp-reply-likes-counter">0</span>
+							<span class="fmwp-reply-like fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-heart"></i>
+								<i class="far fmwp-fa-heart"></i>
+							</span>
+						</span>
+						<span class="fmwp-reply-bookmark fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+							<i class="far fmwp-fa-bookmark"></i>
+							<i class="fas fmwp-fa-bookmark"></i>
+						</span>
+						<!--<span class="fmwp-reply-flag fmwp-tip-n" title="<?php /*esc_attr_e( 'Flag', 'forumwp' ) */?>">
+							<i class="far fmwp-fa-flag"></i>
+							<i class="fas fmwp-fa-flag"></i>
+						</span>-->
+						<span class="fmwp-reply-share fmwp-tip-n" title="<?php esc_attr_e( 'Share', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-share-alt"></i>
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="fmwp-reply-children"></div>
+		<div class="clear"></div>
+	</div>
+</script>
+
+
+<script type="text/html" id="tmpl-fmwp-child-reply">
+	<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{data.reply_id}}}">
+		<# if ( ! data.subsub ) { #>
+			<div class="fmwp-reply-child-connect"></div>
+		<# } #>
+		<div class="fmwp-reply-base">
+			<div class="fmwp-reply-avatar">{{{data.author_avatar}}}</div>
+			<div class="fmwp-reply-data">
+				<div class="fmwp-reply-top">
+					<span class="fmwp-reply-head">
+						<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+							{{{data.author}}}
+						</a>
+						<span class="fmwp-reply-subdata fmwp-reply-date">{{{data.beauty_date}}}</span>
+					</span>
+					<span class="fmwp-reply-top-actions">
+						<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-angle-down"></i>
+						</span>
+					</span>
+				</div>
+				<div class="fmwp-reply-content">
+					{{{data.content}}}
+				</div>
+				<div class="fmwp-reply-bottom">
+					<div class="fmwp-reply-left-panel">
+						<# if ( data.has_children ) { #>
+							<# if ( data.answers.length > 0 ) { #>
+								<span class="fmwp-reply-avatars">
+									<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ) ?>" class="fmwp-show-child-replies">
+										<span class="fmwp-replies-count">{{{data.total_replies}}}</span> <?php _e( 'replies', 'forumwp' ) ?>
+									</a>&nbsp;&nbsp;
+									<# _.each( data.answers, function( user, key, list ) { #>
+										{{{user.avatar}}}
+									<# }); #>
+									<# if ( data.more_answers ) { #>
+										<span class="fmwp-reply-more-answers">...</span>
+									<# } #>
+								</span>
+							<# } #>
+						<# } #>
+					</div>
+					<div class="fmwp-reply-right-panel">
+						<# if ( ! data.subsub ) { #>
+							<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
+								<i class="fas fmwp-fa-reply"></i>
+							</span>
+						<# } #>
+						<span class="fmwp-reply-likes-wrapper">
+							<span class="fmwp-reply-likes-counter">0</span>
+							<span class="fmwp-reply-like fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-heart"></i>
+								<i class="far fmwp-fa-heart"></i>
+							</span>
+						</span>
+						<span class="fmwp-reply-bookmark fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+							<i class="far fmwp-fa-bookmark"></i>
+							<i class="fas fmwp-fa-bookmark"></i>
+						</span>
+						<!--<span class="fmwp-reply-flag fmwp-tip-n" title="<?php /*esc_attr_e( 'Flag', 'forumwp' ) */?>">
+							<i class="far fmwp-fa-flag"></i>
+							<i class="fas fmwp-fa-flag"></i>
+						</span>-->
+						<span class="fmwp-reply-share fmwp-tip-n" title="<?php esc_attr_e( 'Share', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-share-alt"></i>
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="fmwp-reply-children"></div>
+		<div class="clear"></div>
+	</div>
+</script>
+
+
+<div id="fmwp-reply-popup-wrapper">
+	<span id="fmwp-reply-popup-toolbar">
+		<span id="fmwp-reply-popup-fullsize" class="fmwp-reply-popup-action">
+			<i class="fas fmwp-fa-expand-arrows-alt"></i>
+			<i class="fas fmwp-fa-compress-arrows-alt"></i>
+		</span>
+	</span>
+	<form action="" method="post" name="fmwp-create-reply">
+		<span id="fmwp-reply-popup-head">
+			<?php echo FMWP()->user()->get_avatar( get_current_user_id() ); ?>
+
+			<span id="fmwp-reply-popup-quote">
+				<i class="fas fmwp-fa-reply"></i>
+				<span><?php _e( 'Replying to:', 'forumwp' )?> "<?php the_title() ?>"</span>
+			</span>
+
+			<span id="fmwp-reply-popup-actions">
+				<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>">
+					<?php _e( 'Discard', 'forumwp' ) ?>
+				</a>
+				<a href="javascript:void(0);" id="fmwp-reply-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>">
+					<?php _e( 'Submit Reply', 'forumwp' ) ?>
+				</a>
+			</span>
+		</span>
+		<div class="clear"></div>
+
+		<input type="hidden" name="fmwp-action" value="create-reply" />
+		<input type="hidden" name="fmwp-reply[reply_id]" value="" />
+		<input type="hidden" name="fmwp-reply[topic_id]" value="<?php echo esc_attr( get_the_ID() ) ?>" />
+		<input type="hidden" name="fmwp-reply[parent_id]" value="" />
+		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-reply' ) ) ?>" />
+
+		<div id="fmwp-reply-popup-editors">
+			<span id="fmwp-reply-popup-preview-action" data-show_label="<?php esc_attr_e( 'Show preview', 'forumwp' ) ?>" data-hide_label="<?php esc_attr_e( 'Hide preview', 'forumwp' ) ?>">
+				<?php _e( 'Hide preview', 'forumwp' ) ?>
+			</span>
+			<div id="fmwp-reply-popup-editor">
+				<label>
+					<?php wp_editor( '', 'fmwpreplycontent', array(
+						'wpautop'       => true,
+						'media_buttons' => false,
+						'textarea_name' => 'fmwp-reply[content]',
+						'textarea_rows' => 5,
+						'teeny'         => true,
+						'dfw'           => 0,
+						'tinymce'       => false,
+						'quicktags'     => true,
+					) ) ?>
+				</label>
+			</div>
+			<div id="fmwp-reply-popup-editor-preview">
+				<div id="fmwpreplycontent-preview"></div>
+			</div>
+		</div>
+	</form>
+	<div class="clear"></div>
+</div>

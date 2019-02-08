@@ -25,29 +25,7 @@ get_header(); ?>
 					<?php twentynineteen_post_thumbnail(); ?>
 
 					<div class="entry-content">
-						<?php the_content(
-							sprintf(
-								wp_kses(
-								/* translators: %s: Name of current post. Only visible to screen readers */
-									__( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'twentynineteen' ),
-									array(
-										'span' => array(
-											'class' => array(),
-										),
-									)
-								),
-								get_the_title()
-							)
-						);
-
-						/*FMWP()->reply()->create(array(
-							'post_parent'   => 184,
-							'topic_id'   => 168,
-							'forum_id'   => 148,
-							'content'   => 'hjhjhjhjhjhjhjhjhjh',
-						));*/
-
-						echo do_shortcode( '[fmwp_topic id="' . get_the_ID() . '" /]' ); ?>
+						<?php echo do_shortcode( '[fmwp_topic id="' . get_the_ID() . '" /]' ); ?>
 					</div><!-- .entry-content -->
 				</article><!-- #post-${ID} -->
 
