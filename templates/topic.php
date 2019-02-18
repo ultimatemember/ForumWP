@@ -1,9 +1,18 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
+
+$unlogged_class = '';
+if ( ! is_user_logged_in() ) {
+	$unlogged_class = 'fmwp-login-to-action';
+} ?>
 
 <script type="text/html" id="tmpl-fmwp-replies-list">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row" data-reply_id="{{{reply.reply_id}}}" data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>" data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
+			<div class="fmwp-reply-row <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #>"
+			     data-reply_id="{{{reply.reply_id}}}"
+			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
+			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
+			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-base">
 					<div class="fmwp-reply-avatar">{{{reply.author_avatar}}}</div>
 					<div class="fmwp-reply-data">
@@ -15,9 +24,11 @@
 								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
-								<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-angle-down"></i>
-								</span>
+								<?php if ( is_user_logged_in() ) { ?>
+									<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+										<i class="fas fmwp-fa-angle-down"></i>
+									</span>
+								<?php } ?>
 							</span>
 						</div>
 						<div class="fmwp-reply-content">
@@ -42,29 +53,24 @@
 								<# } #>
 							</div>
 							<div class="fmwp-reply-right-panel">
-								<?php if ( is_user_logged_in() ) { ?>
-									<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{reply.reply_id}}}" data-mention="{{{reply.mention}}}">
-										<i class="fas fmwp-fa-reply"></i>
-									</span>
-								<?php } ?>
+								<span class="fmwp-write-reply fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{reply.reply_id}}}" data-mention="{{{reply.mention}}}">
+									<i class="fas fmwp-fa-reply"></i>
+								</span>
 								<span class="fmwp-reply-likes-wrapper">
 									<span class="fmwp-reply-likes-counter">{{{reply.likes}}}</span>
-									<span class="fmwp-reply-like <# if ( reply.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+									<span class="fmwp-reply-like <# if ( reply.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
 										<i class="fas fmwp-fa-heart"></i>
 										<i class="far fmwp-fa-heart"></i>
 									</span>
 								</span>
-								<span class="fmwp-reply-bookmark <# if ( reply.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+								<span class="fmwp-reply-bookmark <# if ( reply.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>"
+								      title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
 									<i class="far fmwp-fa-bookmark"></i>
 									<i class="fas fmwp-fa-bookmark"></i>
 								</span>
-								<!--<span class="fmwp-reply-flag <# if ( reply.is_flagged ) { #>fmwp-reply-flagged<# } #> fmwp-tip-n" title="<?php /*esc_attr_e( 'Flag', 'forumwp' ) */?>">
-									<i class="far fmwp-fa-flag"></i>
-									<i class="fas fmwp-fa-flag"></i>
-								</span>-->
-								<span class="fmwp-reply-share fmwp-tip-n" title="<?php esc_attr_e( 'Share', 'forumwp' ) ?>">
+								<!--<span class="fmwp-reply-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
 									<i class="fas fmwp-fa-share-alt"></i>
-								</span>
+								</span>-->
 							</div>
 						</div>
 					</div>
@@ -77,10 +83,33 @@
 </script>
 
 
+<script type="text/html" id="tmpl-fmwp-subreplies-list">
+	<# if ( data.has_children ) { #>
+		<# if ( data.answers.length > 0 ) { #>
+			<span class="fmwp-reply-avatars">
+				<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ) ?>" class="fmwp-show-child-replies fmwp-replies-loaded">
+					<span class="fmwp-replies-count">{{{data.total_replies}}}</span> <?php _e( 'replies', 'forumwp' ) ?>
+				</a>&nbsp;&nbsp;
+				<# _.each( data.answers, function( user, key, list ) { #>
+					{{{user.avatar}}}
+				<# }); #>
+				<# if ( data.more_answers ) { #>
+					<span class="fmwp-reply-more-answers">...</span>
+				<# } #>
+			</span>
+		<# } #>
+	<# } #>
+</script>
+
+
 <script type="text/html" id="tmpl-fmwp-child-replies">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{reply.reply_id}}}" data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>" data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
+			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #>"
+			     data-reply_id="{{{reply.reply_id}}}"
+			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
+			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
+			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-child-connect"></div>
 				<div class="fmwp-reply-base">
 					<div class="fmwp-reply-avatar">{{{reply.author_avatar}}}</div>
@@ -93,9 +122,11 @@
 								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
-								<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-angle-down"></i>
-								</span>
+								<?php if ( is_user_logged_in() ) { ?>
+									<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+										<i class="fas fmwp-fa-angle-down"></i>
+									</span>
+								<?php } ?>
 							</span>
 						</div>
 						<div class="fmwp-reply-content">
@@ -120,29 +151,24 @@
 								<# } #>
 							</div>
 							<div class="fmwp-reply-right-panel">
-								<?php if ( is_user_logged_in() ) { ?>
-									<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{reply.reply_id}}}" data-mention="{{{reply.mention}}}">
-										<i class="fas fmwp-fa-reply"></i>
-									</span>
-								<?php } ?>
+								<span class="fmwp-write-reply fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{reply.reply_id}}}" data-mention="{{{reply.mention}}}">
+									<i class="fas fmwp-fa-reply"></i>
+								</span>
 								<span class="fmwp-reply-likes-wrapper">
 									<span class="fmwp-reply-likes-counter">{{{reply.likes}}}</span>
-									<span class="fmwp-reply-like <# if ( reply.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+									<span class="fmwp-reply-like <# if ( reply.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
 										<i class="fas fmwp-fa-heart"></i>
 										<i class="far fmwp-fa-heart"></i>
 									</span>
 								</span>
-								<span class="fmwp-reply-bookmark <# if ( reply.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+								<span class="fmwp-reply-bookmark <# if ( reply.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>"
+								      title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
 									<i class="far fmwp-fa-bookmark"></i>
 									<i class="fas fmwp-fa-bookmark"></i>
 								</span>
-								<!--<span class="fmwp-reply-flag <# if ( reply.is_flagged ) { #>fmwp-reply-flagged<# } #> fmwp-tip-n" title="<?php /*esc_attr_e( 'Flag', 'forumwp' ) */?>">
-									<i class="far fmwp-fa-flag"></i>
-									<i class="fas fmwp-fa-flag"></i>
-								</span>-->
-								<span class="fmwp-reply-share fmwp-tip-n" title="<?php esc_attr_e( 'Share', 'forumwp' ) ?>">
+								<!--<span class="fmwp-reply-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
 									<i class="fas fmwp-fa-share-alt"></i>
-								</span>
+								</span>-->
 							</div>
 						</div>
 					</div>
@@ -158,7 +184,11 @@
 <script type="text/html" id="tmpl-fmwp-subsub-reply">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{reply.reply_id}}}" data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>" data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
+			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #>"
+			     data-reply_id="{{{reply.reply_id}}}"
+			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
+			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
+			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-base">
 					<div class="fmwp-reply-avatar">{{{reply.author_avatar}}}</div>
 					<div class="fmwp-reply-data">
@@ -170,9 +200,11 @@
 								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
-								<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-angle-down"></i>
-								</span>
+								<?php if ( is_user_logged_in() ) { ?>
+									<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+										<i class="fas fmwp-fa-angle-down"></i>
+									</span>
+								<?php } ?>
 							</span>
 						</div>
 						<div class="fmwp-reply-content">
@@ -183,22 +215,19 @@
 							<div class="fmwp-reply-right-panel">
 								<span class="fmwp-reply-likes-wrapper">
 									<span class="fmwp-reply-likes-counter">{{{reply.likes}}}</span>
-									<span class="fmwp-reply-like <# if ( reply.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+									<span class="fmwp-reply-like <# if ( reply.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
 										<i class="fas fmwp-fa-heart"></i>
 										<i class="far fmwp-fa-heart"></i>
 									</span>
 								</span>
-								<span class="fmwp-reply-bookmark <# if ( reply.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+								<span class="fmwp-reply-bookmark <# if ( reply.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>"
+								      title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
 									<i class="far fmwp-fa-bookmark"></i>
 									<i class="fas fmwp-fa-bookmark"></i>
 								</span>
-								<!--<span class="fmwp-reply-flag <# if ( reply.is_flagged ) { #>fmwp-reply-flagged<# } #> fmwp-tip-n" title="<?php /*esc_attr_e( 'Flag', 'forumwp' ) */?>">
-									<i class="far fmwp-fa-flag"></i>
-									<i class="fas fmwp-fa-flag"></i>
-								</span>-->
-								<span class="fmwp-reply-share fmwp-tip-n" title="<?php esc_attr_e( 'Share', 'forumwp' ) ?>">
+								<!--<span class="fmwp-reply-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
 									<i class="fas fmwp-fa-share-alt"></i>
-								</span>
+								</span>-->
 							</div>
 						</div>
 					</div>
@@ -235,11 +264,11 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 		</a>
 		<span class="fmwp-topic-stats">
 			<?php $replies = FMWP()->topic()->get_statistics( $fmwp_topic_args['id'], 'replies' );
-			printf( _n( '%s reply', '<span id="fmwp-replies-total">%s</span> replies', $replies, 'forumwp' ), $replies ); ?>
+			printf( _n( '<span id="fmwp-replies-total">%s</span> reply', '<span id="fmwp-replies-total">%s</span> replies', $replies, 'forumwp' ), $replies ); ?>
 		</span>
 		<span class="fmwp-topic-stats">
 			<?php $likes = FMWP()->topic()->get_statistics( $fmwp_topic_args['id'], 'likes' );
-			printf( _n( '%s like', '<span id="fmwp-likes-total">%s</span> likes', $likes, 'forumwp' ), $likes ); ?>
+			printf( _n( '<span id="fmwp-likes-total">%s</span> like', '<span id="fmwp-likes-total">%s</span> likes', $likes, 'forumwp' ), $likes ); ?>
 		</span>
 		<span class="fmwp-topic-stats">
 			<?php $views = FMWP()->topic()->get_statistics( $fmwp_topic_args['id'], 'views' );
@@ -248,18 +277,30 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 	</span>
 </div>
 <div class="fmwp-topic-content">
-	<div class="fmwp-topic-base" data-topic_id="<?php echo esc_attr( $fmwp_topic_args['id'] ) ?>">
+	<div class="fmwp-topic-base"
+	     data-topic_id="<?php echo esc_attr( $fmwp_topic_args['id'] ) ?>"
+	     data-flagged="<?php echo ( FMWP()->topic()->is_flagged( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
+	     data-trashed="<?php echo ( FMWP()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>">
 		<div class="fmwp-topic-base-header">
 			<div class="fmwp-topic-avatar">
 				<?php echo FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60 ) ?>
 			</div>
 			<div class="fmwp-topic-data">
 				<div class="fmwp-topic-data-top">
-					<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
-						<?php echo FMWP()->user()->display_name( $author ) ?>
-					</a>
-					<span class="fmwp-topic-subdata">
-						<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
+					<span class="fmwp-topic-data-head">
+						<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
+							<?php echo FMWP()->user()->display_name( $author ) ?>
+						</a>
+						<span class="fmwp-topic-subdata">
+							<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
+						</span>
+					</span>
+					<span class="fmwp-topic-top-actions">
+						<?php if ( is_user_logged_in() ) { ?>
+							<span class="fmwp-topic-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-angle-down"></i>
+							</span>
+						<?php } ?>
 					</span>
 				</div>
 				<div class="fmwp-topic-data-content">
@@ -274,36 +315,39 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 						<?php _e( 'Write a reply', 'forumwp' ) ?>
 					</a>
 				<?php } else { ?>
-					<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>">
+					<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>">
 						<?php _e( 'Login to reply', 'forumwp' ) ?>
 					</a>
 				<?php } ?>
 			</div>
 			<div class="fmwp-topic-right-panel">
-				<span class="fmwp-topic-share fmwp-tip-n" title="<?php esc_attr_e( 'Share', 'forumwp' ) ?>">
+				<!--<span class="fmwp-topic-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
 					<i class="fas fmwp-fa-share-alt"></i>
-				</span>
-				<span class="fmwp-topic-bookmark <?php if ( FMWP()->topic()->in_bookmarks( $fmwp_topic_args['id'], get_current_user_id() ) ) { ?>fmwp-topic-bookmarked<?php } ?> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+				</span>-->
+				<span class="fmwp-topic-action fmwp-topic-bookmark <?php if ( FMWP()->topic()->in_bookmarks( $fmwp_topic_args['id'], get_current_user_id() ) ) { ?>fmwp-topic-bookmarked<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
 					<i class="far fmwp-fa-bookmark"></i>
 					<i class="fas fmwp-fa-bookmark"></i>
 				</span>
-				<span class="fmwp-topic-subscribe <?php if ( FMWP()->topic()->is_subscribed( $fmwp_topic_args['id'], get_current_user_id() ) ) { ?>fmwp-topic-subscribed<?php } ?> fmwp-tip-n" title="<?php if ( FMWP()->topic()->is_subscribed( $fmwp_topic_args['id'], get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
+				<span class="fmwp-topic-action fmwp-topic-subscribe <?php if ( FMWP()->topic()->is_subscribed( $fmwp_topic_args['id'], get_current_user_id() ) ) { ?>fmwp-topic-subscribed<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php if ( FMWP()->topic()->is_subscribed( $fmwp_topic_args['id'], get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
 					<i class="far fmwp-fa-bell"></i>
 					<i class="far fmwp-fa-bell-slash"></i>
 				</span>
-				<span class="fmwp-topic-likes-wrapper">
+				<span class="fmwp-topic-action fmwp-topic-likes-wrapper">
 					<span class="fmwp-topic-likes-counter"><?php echo $likes_count ?></span>
-					<span class="fmwp-topic-like <?php if ( FMWP()->topic()->is_liked( $fmwp_topic_args['id'], get_current_user_id() ) ) { ?>fmwp-topic-liked<?php } ?> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+					<span class="fmwp-topic-like <?php if ( FMWP()->topic()->is_liked( $fmwp_topic_args['id'], get_current_user_id() ) ) { ?>fmwp-topic-liked<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
 						<i class="fas fmwp-fa-heart"></i>
 						<i class="far fmwp-fa-heart"></i>
 					</span>
 				</span>
-				<span class="fmwp-topic-flag <?php if ( FMWP()->topic()->is_flagged( $fmwp_topic_args['id'] ) ) { ?>fmwp-topic-flagged<?php } ?> fmwp-tip-n" title="<?php esc_attr_e( 'Flag', 'forumwp' ) ?>">
-					<i class="far fmwp-fa-flag"></i>
-					<i class="fas fmwp-fa-flag"></i>
-				</span>
-				<span class="fmwp-topic-sort fmwp-tip-n" title="<?php esc_attr_e( 'Sort', 'forumwp' ) ?>">
-					<i class="fas fmwp-fa-sort"></i>
+				<span>
+					<label>
+						<?php _e( 'Sort:', 'forumwp' ) ?>
+						<select class="fmwp-topic-sort">
+							<option value="date_asc" <?php selected( $fmwp_topic_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
+							<option value="date_desc" <?php selected( $fmwp_topic_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
+							<option value="likes_desc" <?php selected( $fmwp_topic_args['order'], 'likes_desc' ) ?>><?php _e( 'Most Likes', 'forumwp' ) ?></option>
+						</select>
+					</label>
 				</span>
 			</div>
 		</div>
@@ -311,7 +355,8 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 
 	<div class="clear"></div>
 	<div class="fmwp-topic-wrapper" data-fmwp_topic_id="<?php echo esc_attr( $fmwp_topic_args['id'] ) ?>"
-	     data-order="<?php echo esc_attr( $fmwp_topic_args['order'] ) ?>"></div>
+	     data-order="<?php echo esc_attr( $fmwp_topic_args['order'] ) ?>">
+	</div>
 </div>
 <div class="fmwp-topic-footer">
 	<?php if ( is_user_logged_in() ) { ?>
@@ -327,14 +372,45 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 
 <div class="clear"></div>
 
-<?php $items = array(
+<?php
+//Reply dropdown actions
+$items = array(
 	'<a href="javascript:void(0);" class="fmwp-edit-reply">' . __( 'Edit Reply', 'forumwp' ) . '</a>',
 	'<a href="javascript:void(0);" class="fmwp-report-reply">' . __( 'Report Reply', 'forumwp' ) . '</a>',
 	'<a href="javascript:void(0);" class="fmwp-unreport-reply">' . __( 'Un-report Reply', 'forumwp' ) . '</a>',
-	'<a href="javascript:void(0);" class="fmwp-trash-reply">' . __( 'Move to Trash', 'forumwp' ) . '</a>',
-	'<a href="javascript:void(0);" class="fmwp-restore-reply">' . __( 'Restore Reply', 'forumwp' ) . '</a>',
-	'<a href="javascript:void(0);" class="fmwp-remove-reply">' . __( 'Remove Reply', 'forumwp' ) . '</a>',
 );
+
+if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+	$items = array_merge( $items, array(
+		'<a href="javascript:void(0);" class="fmwp-trash-reply">' . __( 'Move to Trash', 'forumwp' ) . '</a>',
+		'<a href="javascript:void(0);" class="fmwp-restore-reply">' . __( 'Restore Reply', 'forumwp' ) . '</a>',
+		'<a href="javascript:void(0);" class="fmwp-remove-reply">' . __( 'Remove Reply', 'forumwp' ) . '</a>',
+	) );
+}
+
 FMWP()->shortcodes()->dropdown_menu( '.fmwp-reply-top-actions-dropdown', 'click', $items );
+
+
+//Topic dropdown actions
+$items = array();
+if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) || $topic->post_author == get_current_user_id() ) {
+	$items = array_merge( $items, array(
+		'<a href="javascript:void(0);" class="fmwp-edit-topic">' . __( 'Edit Topic', 'forumwp' ) . '</a>',
+	) );
+}
+
+$items = array_merge( $items, array(
+	'<a href="javascript:void(0);" class="fmwp-report-topic">' . __( 'Report Topic', 'forumwp' ) . '</a>',
+	'<a href="javascript:void(0);" class="fmwp-unreport-topic">' . __( 'Un-report Topic', 'forumwp' ) . '</a>',
+) );
+
+if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+	$items = array_merge( $items, array(
+		'<a href="javascript:void(0);" class="fmwp-trash-topic">' . __( 'Move to Trash', 'forumwp' ) . '</a>',
+		'<a href="javascript:void(0);" class="fmwp-restore-topic">' . __( 'Restore Topic', 'forumwp' ) . '</a>',
+		'<a href="javascript:void(0);" class="fmwp-remove-topic">' . __( 'Remove Topic', 'forumwp' ) . '</a>',
+	) );
+}
+FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-top-actions-dropdown', 'click', $items );
 
 wp_reset_postdata();

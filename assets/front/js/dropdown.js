@@ -19,7 +19,7 @@ jQuery( document ).ready( function($) {
 
 					dropdown_layout.css({
 						top : '20px',
-						width: '120px',
+						width: '150px',
 						right: 0
 					});
 

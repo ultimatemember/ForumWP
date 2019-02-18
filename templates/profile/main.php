@@ -1,42 +1,66 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
+$active_tab = get_query_var( 'fmwp_profiletab' );
+$active_tab = empty( $active_tab ) ? 'profile' : $active_tab;
+
+$user_login = get_query_var( 'fmwp_user' );
+$user = get_user_by( 'login', $user_login );
 
 $menu_items = array(
-	'profile'       => __( 'Profile', 'forumwp' ),
-	'topics'        => __( 'Topics', 'forumwp' ),
-	'replies'       => __( 'Replies', 'forumwp' ),
-	'likes'         => __( 'Likes', 'forumwp' ),
-	'bookmarks'     => __( 'Bookmarks', 'forumwp' ),
-	'edit_profile'  => __( 'Edit Profile', 'forumwp' ),
+	'profile'       => array(
+		'title' => __( 'Profile', 'forumwp' ),
+		'link'  => FMWP()->user()->get_profile_link( $user->ID ),
+	),
+	'topics'        => array(
+		'title' => __( 'Topics', 'forumwp' ),
+		'link' => FMWP()->user()->get_profile_link( $user->ID, 'topics' ),
+	),
+	'replies'       => array(
+		'title' => __( 'Replies', 'forumwp' ),
+		'link' => FMWP()->user()->get_profile_link( $user->ID, 'replies' ),
+	),
+	'likes'         => array(
+		'title' => __( 'Likes', 'forumwp' ),
+		'link' => FMWP()->user()->get_profile_link( $user->ID, 'likes' ),
+	),
+	'bookmarks'     => array(
+		'title' => __( 'Bookmarks', 'forumwp' ),
+		'link' => FMWP()->user()->get_profile_link( $user->ID, 'bookmarks' ),
+	),
 );
 
+if ( is_user_logged_in() && $user->ID == get_current_user_id() ) {
+	$menu_items['edit'] = array(
+		'title' => __( 'Edit Profile', 'forumwp' ),
+		'link' => FMWP()->user()->get_profile_link( $user->ID, 'edit' ),
+	);
+} ?>
 
-$user_id = get_query_var( 'fmwp-user' );
-if ( empty( $user_id ) ) {
-	$user_id = get_current_user_id();
-}
-
-$user = get_userdata( $user_id ); ?>
-
-<div>
-	<div class="">
-		<div>
-			<?php echo get_avatar( $user_id ) ?>
+<div class="fmwp-profile-wrapper">
+	<div class="fmwp-profile-nav">
+		<div class="fmwp-profile-avatar">
+			<?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 100 ) ?>
 		</div>
-		<div>
-			<ul>
-				<?php foreach ( $menu_items as $tab => $item ) { ?>
-					<li>
-						<a href="javascript:void(0);" data-tab="<?php echo esc_attr( $tab ) ?>" title="<?php echo esc_attr( $item ) ?>">
-							<?php echo $item ?>
-						</a>
-					</li>
-				<?php } ?>
-			</ul>
+		<ul class="fmwp-profile-menu">
+			<?php foreach ( $menu_items as $tab => $item ) { ?>
+				<li class="<?php if ( $tab == $active_tab ) { ?>fmwp-active-tab<?php } ?>">
+					<a href="<?php echo esc_attr( $item['link'] ) ?>" data-tab="<?php echo esc_attr( $tab ) ?>" title="<?php echo esc_attr( $item['title'] ) ?>">
+						<?php echo $item['title'] ?>
+					</a>
+				</li>
+			<?php } ?>
+		</ul>
+	</div>
+	<div class="fmwp-profile-content">
+		<span class="fmwp-profile-username"><?php echo $user->user_login ?></span>
+		<div id="fmwp-profile-<?php echo esc_attr( $active_tab ) ?>-content" class="fmwp-profile-tab-content">
+			<?php FMWP()->shortcodes()->get_template_part( 'profile/' . $active_tab ); ?>
 		</div>
+		<?php /*foreach ( $menu_items as $tab => $item ) { */?><!--
+			<div id="fmwp-profile-<?php /*echo esc_attr( $tab ) */?>-content" class="fmwp-profile-tab-content">
+				<?php /*FMWP()->shortcodes()->get_template_part( 'profile/' . $tab ); */?>
+			</div>
+		--><?php /*} */?>
 	</div>
-	<div class="">
-		<h2><?php echo $user->display_name ?></h2>
-		<div>Main Content</div>
-	</div>
+	<div class="clear"></div>
 </div>

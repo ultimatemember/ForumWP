@@ -1,7 +1,9 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 
 <script type="text/html" id="tmpl-fmwp-parent-reply">
-	<div class="fmwp-reply-row" data-reply_id="{{{data.reply_id}}}">
+	<div class="fmwp-reply-row" data-reply_id="{{{data.reply_id}}}" data-editable="1"
+	     data-flagged=""
+	     data-trashed="">
 		<div class="fmwp-reply-base">
 			<div class="fmwp-reply-avatar">{{{data.author_avatar}}}</div>
 			<div class="fmwp-reply-data">
@@ -44,23 +46,19 @@
 							<i class="fas fmwp-fa-reply"></i>
 						</span>
 						<span class="fmwp-reply-likes-wrapper">
-							<span class="fmwp-reply-likes-counter">0</span>
-							<span class="fmwp-reply-like fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+							<span class="fmwp-reply-likes-counter">{{{data.likes}}}</span>
+							<span class="fmwp-reply-like <# if ( data.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
 								<i class="fas fmwp-fa-heart"></i>
 								<i class="far fmwp-fa-heart"></i>
 							</span>
 						</span>
-						<span class="fmwp-reply-bookmark fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+						<span class="fmwp-reply-bookmark <# if ( data.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
 							<i class="far fmwp-fa-bookmark"></i>
 							<i class="fas fmwp-fa-bookmark"></i>
 						</span>
-						<!--<span class="fmwp-reply-flag fmwp-tip-n" title="<?php /*esc_attr_e( 'Flag', 'forumwp' ) */?>">
-							<i class="far fmwp-fa-flag"></i>
-							<i class="fas fmwp-fa-flag"></i>
-						</span>-->
-						<span class="fmwp-reply-share fmwp-tip-n" title="<?php esc_attr_e( 'Share', 'forumwp' ) ?>">
+						<!--<span class="fmwp-reply-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
 							<i class="fas fmwp-fa-share-alt"></i>
-						</span>
+						</span>-->
 					</div>
 				</div>
 			</div>
@@ -72,7 +70,9 @@
 
 
 <script type="text/html" id="tmpl-fmwp-child-reply">
-	<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{data.reply_id}}}">
+	<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{data.reply_id}}}" data-editable="1"
+	     data-flagged=""
+	     data-trashed="">
 		<# if ( ! data.subsub ) { #>
 			<div class="fmwp-reply-child-connect"></div>
 		<# } #>
@@ -130,13 +130,9 @@
 							<i class="far fmwp-fa-bookmark"></i>
 							<i class="fas fmwp-fa-bookmark"></i>
 						</span>
-						<!--<span class="fmwp-reply-flag fmwp-tip-n" title="<?php /*esc_attr_e( 'Flag', 'forumwp' ) */?>">
-							<i class="far fmwp-fa-flag"></i>
-							<i class="fas fmwp-fa-flag"></i>
-						</span>-->
-						<span class="fmwp-reply-share fmwp-tip-n" title="<?php esc_attr_e( 'Share', 'forumwp' ) ?>">
+						<!--<span class="fmwp-reply-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
 							<i class="fas fmwp-fa-share-alt"></i>
-						</span>
+						</span>-->
 					</div>
 				</div>
 			</div>

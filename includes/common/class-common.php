@@ -25,6 +25,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 
 			add_action( 'init',  array( &$this, 'create_post_types' ), 1 );
+			add_action( 'init',  array( &$this, 'register_post_statuses' ), 2 );
 		}
 
 
@@ -49,6 +50,38 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			foreach ( $taxonomies as $key => $taxonomy ) {
 				register_taxonomy( $key, $taxonomy['post_types'], $taxonomy['tax_args'] );
 			}
+		}
+
+
+		function register_post_statuses() {
+			$order_statuses = FMWP()->get_post_statuses();
+
+			foreach ( $order_statuses as $order_status => $values ) {
+				register_post_status( $order_status, $values );
+			}
+		}
+
+
+		/**
+		 * @param string $slug
+		 *
+		 * @return int
+		 */
+		function get_preset_page_id( $slug ) {
+			$page_id = FMWP()->options()->get( $slug . '_page' );
+
+			return (int) $page_id;
+		}
+
+
+		/**
+		 * @param $slug
+		 *
+		 * @return false|string
+		 */
+		function get_preset_page_link( $slug ) {
+			$page_id = $this->get_preset_page_id( $slug );
+			return get_permalink( $page_id );
 		}
 	}
 }

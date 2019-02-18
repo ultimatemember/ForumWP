@@ -25,12 +25,34 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 
 		/**
-		 * @param $user_id
+		 * @param int $user_id
+		 * @param bool|string $tab
 		 *
 		 * @return string
 		 */
-		function get_profile_link( $user_id ) {
-			return 'url' . $user_id;
+		function get_profile_link( $user_id, $tab = false ) {
+			$profile_page_link = FMWP()->common()->get_preset_page_link( 'user' );
+
+			$user = get_userdata( $user_id );
+
+			if ( FMWP()->is_permalinks ) {
+				$link = user_trailingslashit( $profile_page_link ) . urlencode( $user->user_login );
+				if ( ! empty( $tab ) ) {
+					$link .= '/' . $tab;
+				}
+			} else {
+				$args = array(
+					'fmwp_user' => urlencode( $user->user_login )
+				);
+
+				if ( ! empty( $tab ) ) {
+					$args['fmwp_profiletab'] = $tab;
+				}
+
+				$link = add_query_arg( $args, $profile_page_link );
+			}
+
+			return $link;
 		}
 
 
@@ -258,6 +280,100 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function display_name( $user ) {
 			return ! empty( $user->display_name ) ? $user->display_name : $user->user_login;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
+		function can_edit_reply( $user_id, $reply ) {
+			$can_edit = false;
+
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_edit = true;
+			} else {
+				if ( $user_id == $reply->post_author ) {
+					$can_edit = true;
+				}
+			}
+
+			return $can_edit;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
+		function can_delete_reply( $user_id, $reply ) {
+			$can_delete = false;
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_delete = true;
+			}
+
+			return $can_delete;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_edit_topic( $user_id, $topic ) {
+			$can_edit = false;
+
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_edit = true;
+			} else {
+				if ( $user_id == $topic->post_author ) {
+					$can_edit = true;
+				}
+			}
+
+			return $can_edit;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_delete_topic( $user_id, $topic ) {
+			$can_delete = false;
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_delete = true;
+			}
+
+			return $can_delete;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 *
+		 * @return integer
+		 */
+		function get_topics_count( $user_id ) {
+			return count_user_posts( $user_id , 'fmwp_topic' );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 *
+		 * @return integer
+		 */
+		function get_replies_count( $user_id ) {
+			return count_user_posts( $user_id , 'fmwp_reply' );
 		}
 	}
 }

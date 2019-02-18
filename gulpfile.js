@@ -19,6 +19,7 @@ function exclude_css( path ) {
 	} else if ( path === 'front' ) {
 		exclude.push( '!assets/' + path + '/sass/suggest.sass' );
 		exclude.push( '!assets/' + path + '/sass/dropdown.sass' );
+		exclude.push( '!assets/' + path + '/sass/notice.sass' );
 	}
 
 	return exclude;

@@ -1,0 +1,32 @@
+@import "color"
+@import "selectors"
+@import "mixins"
+
+##{$prefix}login-popup-wrapper
+  display: none
+  position: fixed
+  z-index: 20
+  background: $white
+  padding: 15px 30px
+  font-size: 16px
+  text-align: center
+  .#{$prefix}popup-topbar
+    text-align: right
+    .#{$prefix}popup-close
+      color: $sub-color
+      cursor: pointer
+      &:hover
+        color: $sub-color-hover
+  form
+    text-align: left
+
+
+##{$prefix}popup-overlay
+  display: none
+  position: fixed
+  top: 0
+  bottom: 0
+  left: 0
+  right: 0
+  z-index: 19
+  background: $overlay

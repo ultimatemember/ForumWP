@@ -36,6 +36,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
+		 * @var bool
+		 */
+		var $login_popup_loaded = false;
+
+
+		/**
 		 * Shortcodes constructor.
 		 */
 		function __construct() {
@@ -147,7 +153,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$default_args = apply_filters( 'fmwp_topic_shortcode_default_args', array(
 				'id'    => '',
-				'order' => 'desc',
+				'order' => 'date_desc',
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -183,12 +189,21 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				}
 			}*/
 
-			wp_enqueue_script( 'fmwp-topic' );
+			if ( is_user_logged_in() ) {
+				wp_enqueue_script( 'fmwp-topic-logged' );
+			} else {
+				wp_enqueue_script( 'fmwp-topic-unlogged' );
+			}
 			wp_enqueue_style( 'fmwp-topic' );
+
 
 			$wp_query->query_vars['fmwp_topic_args'] = $args;
 
 			add_action( 'wp_footer', array( &$this, 'reply_popup' ), -1 );
+
+			if ( ! is_user_logged_in() ) {
+				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+			}
 
 			ob_start();
 
@@ -214,6 +229,27 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			ob_start();
 
 			$this->get_template_part( 'reply-popup' );
+
+			ob_get_flush();
+		}
+
+
+		/**
+		 *
+		 */
+		function login_popup() {
+			if ( $this->login_popup_loaded ) {
+				return;
+			}
+
+			$this->login_popup_loaded = true;
+
+//			wp_enqueue_script( 'fmwp-login-popup' );
+			wp_enqueue_style( 'fmwp-login-popup' );
+
+			ob_start();
+
+			$this->get_template_part( 'login-popup' );
 
 			ob_get_flush();
 		}
@@ -247,6 +283,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			);
 
 			$content = wp_login_form( $args );
+
+			$content .= '<span><a href="' . wp_lostpassword_url( get_permalink() ) . '" title="' . esc_attr( 'Forgot Password?', 'forumwp' ) . '">' . __( 'Forgot Password?', 'forumwp' ) . '</a></span><div class="clear"></div>';
 
 			return $content;
 		}
@@ -364,9 +402,54 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function user_profile( $args ) {
-			if ( ! is_user_logged_in() ) {
+			/*if ( ! is_user_logged_in() ) {
 				return __( 'Please login first to see your profile', 'forumwp' );
+			}*/
+
+			if ( ! empty( $_POST['fmwp-action'] ) && 'edit-profile' === $_POST['fmwp-action'] ) {
+				if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-edit-profile' ) ) {
+					wp_die( __( 'Security Issue', 'forumwp' ) );
+				}
+
+				if ( empty( $_POST['user_id'] ) ) {
+					wp_die( __( 'Empty User', 'forumwp' ) );
+				}
+
+				$user_id = $_POST['user_id'];
+
+				$previous_data = get_userdata( $user_id );
+
+				if ( empty( $_POST['user_email'] ) ) {
+					wp_die( __( 'Empty Email', 'forumwp' ) );
+				}
+				$user_email = trim( $_POST['user_email'] );
+				if ( ! is_email( $user_email ) ) {
+					wp_die( __( 'Invalid email', 'forumwp' ) );
+				}
+				if ( $previous_data->user_email != $user_email && email_exists( $user_email ) ) {
+					wp_die( __( 'Email already exists', 'forumwp' ) );
+				}
+
+				if ( filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) === false ) {
+					wp_die( __( 'Invalid user URL', 'forumwp' ) );
+				}
+
+				$userdata = array(
+					'ID'            => $user_id,
+					'user_email'    => $user_email,
+					'first_name'    => ! empty( $_POST['first_name'] ) ? trim( $_POST['first_name'] ) : '',
+					'last_name'     => ! empty( $_POST['last_name'] ) ? trim( $_POST['last_name'] ) : '',
+					'user_url'      => ! empty( $_POST['user_url'] ) ? trim( $_POST['user_url'] ) : '',
+				);
+				wp_update_user( $userdata );
+
+				update_user_meta( $user_id, 'description', trim( $_POST['description'] ) );
+
+				do_action( 'fmwp_user_update_profile', $user_id, $args );
 			}
+
+			wp_enqueue_script( 'fmwp-profile' );
+			wp_enqueue_style( 'fmwp-profile' );
 
 			ob_start();
 

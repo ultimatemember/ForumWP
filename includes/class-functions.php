@@ -328,6 +328,29 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 
 
 		/**
+		 * Get FMWP Post Statuses
+		 *
+		 * @return array
+		 */
+		function get_post_statuses() {
+			$order_statuses = apply_filters( 'fmwp_custom_post_statuses',
+				array(
+					'fmwp-reported'    => array(
+						'label'                     => _x( 'Reported', 'Reply status', 'forumwp' ),
+						'public'                    => false,
+						'exclude_from_search'       => false,
+						'show_in_admin_all_list'    => true,
+						'show_in_admin_status_list' => true,
+						'label_count'               => _n_noop( 'Reported <span class="count">(%s)</span>', 'Reported <span class="count">(%s)</span>', 'forumwp' ),
+					),
+				)
+			);
+
+			return $order_statuses;
+		}
+
+
+		/**
 		 * Get content link
 		 *
 		 * @param $content

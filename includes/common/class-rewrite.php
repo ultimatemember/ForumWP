@@ -26,6 +26,9 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			add_filter( 'query_vars', array(&$this, 'query_vars'), 10, 1 );
 			add_filter( 'rewrite_rules_array', array( &$this, 'rewrite_rules' ), 10, 1 );
+
+			//empty profile redirect to current user
+			add_action( 'template_redirect', array( &$this, 'locate_user_profile' ), 9999 );
 		}
 
 
@@ -77,6 +80,17 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		function rewrite_rules( $rules ) {
 			$newrules = array();
 
+			$profile_page_id = FMWP()->common()->get_preset_page_id( 'user' );
+			if ( ! empty( $profile_page_id ) ) {
+				$profile_page = get_post( $profile_page_id );
+				if ( isset( $profile_page->post_name ) ) {
+					$user_slug = $profile_page->post_name;
+
+					$newrules[ $user_slug . '/([^/]+)/?$' ] = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]';
+					$newrules[ $user_slug . '/([^/]+)/([^/]+)/?$' ] = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]&fmwp_profiletab=$matches[2]';
+				}
+			}
+
 			//$newrules['um-download/([^/]+)/([^/]+)/([^/]+)/([^/]+)/?$'] = 'index.php?um_action=download&um_form=$matches[1]&um_field=$matches[2]&um_user=$matches[3]&um_verify=$matches[4]';
 
 			/*if ( isset( UM()->config()->permalinks['user'] ) ) {
@@ -117,6 +131,59 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 			}*/
 
 			return $newrules + $rules;
+		}
+
+
+		/**
+		 * Redirect to current user if empty query args
+		 */
+		function locate_user_profile() {
+			if ( ! $this->is_core_page( 'user' ) ) {
+				return;
+			}
+
+			if ( ! empty( get_query_var( 'fmwp_user' ) ) ) {
+				return;
+			}
+
+			if ( ! is_user_logged_in() ) {
+				//set 404 is user isn't logged in and user query var is empty
+				global $wp_query;
+				$wp_query->set_404();
+				status_header( 404 );
+				return;
+			}
+
+			$profile_link = FMWP()->user()->get_profile_link( get_current_user_id() );
+
+			wp_redirect( $profile_link );
+			exit;
+		}
+
+
+		/**
+		 * Check if we are on a FMWP Core Page or not
+		 *
+		 *'login', 'register', 'user', 'forums', 'topics'
+		 *
+		 * @param string $slug Page slug
+		 *
+		 * @return bool
+		 */
+		function is_core_page( $slug ) {
+			global $post;
+
+			if ( empty( $post ) ) {
+				return false;
+			}
+
+			$preset_page_id = FMWP()->common()->get_preset_page_id( $slug );
+
+			if ( isset( $post->ID ) && ! empty( $preset_page_id ) && $post->ID == $preset_page_id ) {
+				return true;
+			}
+
+			return false;
 		}
 	}
 }

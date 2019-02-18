@@ -3,6 +3,7 @@
 @import "mixins"
 @import "suggest"
 @import "dropdown"
+@import "notice"
 
 .#{$topic}head
   font-size: 16px
@@ -25,7 +26,7 @@
   margin: 0 0 15px 0
   .#{$topic}base
     border-top: 1px solid $border-color
-    padding: 15px 0
+    padding: 10px 15px 20px
     +flex( column, flex-start, stretch, nowrap )
     .#{$topic}base-header
       +flex( row, flex-start, stretch, nowrap )
@@ -39,17 +40,26 @@
         +flex( column, space-between, stretch, nowrap )
         width: calc( 100% - 93px )
         .#{$topic}data-top
+          +flex( row, space-between, stretch, nowrap )
           margin: 0 0 15px 0
-          a
-            font-weight: bold
-            font-size: 1.1em
-            +link( $link, $active_link )
-          .#{$topic}subdata
-            color: $sub-color
-            padding-right: 20px
-            font-size: 0.8em
-            font-weight: normal
-            +border-box
+          .#{$topic}data-head
+            a
+              font-weight: bold
+              font-size: 1.1em
+              +link( $link, $active_link )
+            .#{$topic}subdata
+              color: $sub-color
+              padding-right: 20px
+              font-size: 0.8em
+              font-weight: normal
+              +border-box
+          .#{$topic}top-actions
+            span
+              cursor: pointer
+              color: $sub-color
+              position: relative
+              &:hover
+                color: $sub-color-hover
         .#{$topic}data-content
           word-wrap: break-word
     .#{$topic}base-footer
@@ -59,7 +69,7 @@
           margin-left: 10px
           cursor: pointer
           color: $sub-color
-          &:hover
+          &.#{$topic}action:hover
             color: $sub-color-hover
       span.#{$topic}like
         &:hover
@@ -106,19 +116,38 @@
             display: none
           .#{$prefix}fa-bell
             display: inline
+      .#{$topic}sort
+        background: none
+        border: solid 1px #ddd
+      //span.#{$topic}sort
+      //  position: relative
+      //  .#{$topic}sort-change
+      //    .fmwp-fa-check
+      //      display: none
+      //      margin: 0 7px 0 0
+      //    &.fmwp-active-order .fmwp-fa-check
+      //      display: inline
 
 
 .#{$topic}wrapper
   border-top: 1px solid $border-color
   padding: 15px 0
   +flex( column, flex-start, stretch, nowrap )
+  .#{$topic}no-replies
+    text-align: center
+    width: 100%
+    color: $sub-color
   .#{$reply}row
     +flex( column, flex-start, stretch, nowrap )
     margin-bottom: 15px
     border-bottom: solid 1px $border-color
-    padding-bottom: 10px
+    padding: 10px 15px
+    +background-transition(250)
+    &.#{$reply}trashed
+      background-color: $trashed-row
+      border-radius: 10px
     &:not(:first-child)
-      margin-top: 15px
+      margin-top: 5px
     .#{$reply}base
       +flex( row, flex-start, stretch, nowrap )
       .#{$reply}avatar
@@ -216,16 +245,16 @@
                 display: block
               .#{$prefix}fa-bookmark.far
                 display: none
-          span.#{$reply}flag
-            .#{$prefix}fa-flag.far
-              display: block
-            .#{$prefix}fa-flag.fas
-              display: none
-            &.#{$reply}flagged
-              .#{$prefix}fa-flag.fas
-                display: block
-              .#{$prefix}fa-flag.far
-                display: none
+          //span.#{$reply}flag
+          //  .#{$prefix}fa-flag.far
+          //    display: block
+          //  .#{$prefix}fa-flag.fas
+          //    display: none
+          //  &.#{$reply}flagged
+          //    .#{$prefix}fa-flag.fas
+          //      display: block
+          //    .#{$prefix}fa-flag.far
+          //      display: none
     .#{$reply}children
       margin: 0
       padding: 15px 0 0 0
@@ -245,6 +274,23 @@
         border-left: 5px solid $border-color
         z-index: 0
         display: none
+      .#{$reply}children
+        padding: 0
+        .#{$prefix}child-reply
+          padding: 0
+          margin: 0
+          &.#{$reply}trashed
+            border-radius: 25px 10px 10px 10px
+        & > :first-child
+          margin: 15px 0 0 0
+        & > :not(:last-child)
+          background-color: transparent
+      &.#{$reply}trashed
+        background-color: $trashed-row
+        .#{$reply}child-connect
+          border-left: 5px solid desaturate( darken( $trashed-row, 10% ), 40% )
+        .#{$prefix}child-reply
+          border-radius: 25px 10px 10px 10px
       .#{$reply}base
         .#{$reply}avatar
           margin-right: 20px
@@ -263,15 +309,7 @@
                 font-size: 1em
           .#{$reply}content
             font-size: 0.9em
-      .#{$reply}children
-        padding: 0
-        .#{$prefix}child-reply
-          padding: 0
-          margin: 0
-        & > :first-child
-          margin: 15px 0 0 0
-        & > :not(:last-child)
-          background-color: transparent
 
 .#{$topic}footer
   font-size: 16px
+  padding: 10px 15px
