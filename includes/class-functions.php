@@ -46,9 +46,26 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 
 		/**
 		 * Get datetime format from WP native option
+		 *
+		 * @param string $data
+		 *
+		 * @return string
 		 */
-		function datetime_format() {
-			return get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+		function datetime_format( $data = 'all' ) {
+			switch ( $data ) {
+				case 'date':
+					$date = get_option( 'date_format' );
+					break;
+				case 'time':
+					$date = get_option( 'time_format' );
+					break;
+				case 'all':
+				default:
+					$date = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+					break;
+			}
+
+			return $date;
 		}
 
 
@@ -362,9 +379,9 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			$arr_urls = wp_extract_urls( $content );
 			if ( ! empty( $arr_urls ) ) {
 				foreach ( $arr_urls as $key => $url ) {
-					if ( ! strstr( $url, 'vimeo' ) && ! strstr( $url, 'youtube' ) && ! strstr( $url, 'youtu.be' ) ) {
-						return $url;
-					}
+//					if ( ! strstr( $url, 'vimeo' ) && ! strstr( $url, 'youtube' ) && ! strstr( $url, 'youtu.be' ) ) {
+					return $url;
+//					}
 				}
 			}
 
@@ -387,6 +404,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 				'instagram.com'  => array( 'height' => 500, 'width' => 500 ),
 				'twitter.com'    => array( 'height' => 500, 'width' => 700 ),
 				't.co'           => array( 'height' => 500, 'width' => 700 ),
+				'youtube.com'    => array( 'height' => 500, 'width' => 700 ),
 			);
 
 			$providers = apply_filters( 'fmwp_oembed_providers', $providers );
@@ -397,6 +415,31 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			}
 
 			return false;
+		}
+
+
+		/**
+		 * @param $content
+		 *
+		 * @return mixed
+		 */
+		function parse_embed( $content ) {
+			$arr_urls = wp_extract_urls( $content );
+			if ( ! empty( $arr_urls ) ) {
+				foreach ( $arr_urls as $key => $url ) {
+					$shared_link = FMWP()->get_content_link( $url );
+					if ( isset( $shared_link ) && $shared_link ) {
+						$has_oEmbed = FMWP()->is_oEmbed( $url );
+						if ( ! $has_oEmbed ) {
+							$content = str_replace( $shared_link, '', $content );
+						} else {
+							$content = str_replace( $shared_link, $has_oEmbed, $content );
+						}
+					}
+				}
+			}
+
+			return $content;
 		}
 
 
@@ -565,6 +608,41 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 
 		function is_topic_page() {
 			return is_singular( array( 'fmwp_topic' ) );
+		}
+
+
+		/**
+		 * @param int $size
+		 * @param string $display
+		 * @param bool $echo
+		 */
+		function ajax_loader( $size, $display = 'absolute_center', $echo = true ) {
+			$border = round( $size * 0.08 );
+			$font_size = round( $size * 0.7 );
+
+			$style = '';
+			if ( $display == 'absolute_center' ) {
+				$style = 'position:absolute;left: calc(50% - ' . $font_size . 'px);
+					top: calc(50% - ' . $font_size . 'px);';
+			}
+
+			ob_start(); ?>
+
+			<style type="text/css">
+				.fmwp-ajax-loading.fmwp-ajax-<?php echo $size ?> {
+					border-width: <?php echo $border ?>px;
+					font-size: <?php echo $font_size ?>px;
+					<?php echo $style ?>
+					width: <?php echo $size ?>px;
+					height: <?php echo $size ?>px;
+				}
+			</style>
+
+			<div class="fmwp-ajax-loading fmwp-ajax-<?php echo $size ?>"></div>
+
+			<?php if ( $echo ) {
+				ob_get_flush();
+			}
 		}
 	}
 }

@@ -170,5 +170,67 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			return $users;
 		}
+
+
+		/**
+		 * @param int $forum_id
+		 * @param int $user_id
+		 *
+		 * @return bool
+		 */
+		function is_subscribed( $forum_id, $user_id ) {
+			$subscribed_forums = FMWP()->user()->subscription_forums( $user_id );
+			return in_array( $forum_id, $subscribed_forums );
+		}
+
+
+		/**
+		 * @param int $forum_id
+		 * @param string $key
+		 *
+		 * @return int|array
+		 */
+		function get_statistics( $forum_id, $key = 'all' ) {
+			$stats = array();
+
+			switch ( $key ) {
+				case 'topics':
+					$topics = get_posts( array(
+						'post_type'         => 'fmwp_topic',
+						'posts_per_page'    => -1,
+						'post_status'       => 'publish',
+						'meta_key'          => 'fmwp_forum',
+						'meta_value'        => $forum_id,
+						'fields'            => 'ids',
+					) );
+
+					$stats = ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
+					break;
+				case 'posts':
+					$posts = get_posts( array(
+						'post_type'         => 'fmwp_reply',
+						'posts_per_page'    => -1,
+						'post_status'       => 'publish',
+						'meta_key'          => 'fmwp_forum',
+						'meta_value'        => $forum_id,
+						'fields'            => 'ids',
+					) );
+
+					$stats = ( ! empty( $posts ) && ! is_wp_error( $posts ) ) ? count( $posts ) : 0;
+					break;
+				case 'all':
+					$keys = array(
+						'topics',
+						'all',
+					);
+					foreach ( $keys as $attr ) {
+						$stats[ $attr ] = $this->get_statistics( $forum_id, $attr );
+					}
+
+					break;
+			}
+
+			return $stats;
+		}
 	}
 }

@@ -142,7 +142,28 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 				return;
 			}
 
-			if ( ! empty( get_query_var( 'fmwp_user' ) ) ) {
+			if ( ! empty( $user_login = get_query_var( 'fmwp_user' ) ) ) {
+
+				$user = get_user_by( 'login', $user_login );
+				if ( empty( $user ) || is_wp_error( $user ) ) {
+					//set 404 is user isn't logged in and user query var is empty
+					global $wp_query;
+					$wp_query->set_404();
+					status_header( 404 );
+					return;
+				}
+
+				$active_tab = get_query_var( 'fmwp_profiletab' );
+				$active_tab = empty( $active_tab ) ? 'profile' : $active_tab;
+				$menu_items = FMWP()->profile()->get_profile_tabs( $user );
+				if ( ! in_array( $active_tab, array_keys( $menu_items ) ) ) {
+					//set 404 is user isn't logged in and user query var is empty
+					global $wp_query;
+					$wp_query->set_404();
+					status_header( 404 );
+					return;
+				}
+
 				return;
 			}
 

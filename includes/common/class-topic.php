@@ -835,24 +835,89 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 
 		/**
-		 * @param $user_id
+		 * @param int $user_id
+		 * @param array $args
 		 *
 		 * @return array
 		 */
-		function get_topics_by_author( $user_id ) {
-			$topics = get_posts( array(
+		function get_topics_by_author( $user_id, $args = array() ) {
+
+			$args = array_merge( array(
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
 				'post_status'       => 'publish',
 				'author'            => $user_id,
 				'order'             => 'desc'
-			) );
+			), $args );
+
+			$topics = get_posts( $args );
 
 			if ( empty( $topics ) || is_wp_error( $topics ) ) {
 				$topics = array();
 			}
 
 			return $topics;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param array $args
+		 *
+		 * @return array
+		 */
+		function get_bookmarks_by_author( $user_id, $args ) {
+			$bookmarks = array();
+
+			$all_bookmark_ids = $this->get_bookmarks( $user_id );
+			if ( empty( $all_bookmark_ids ) ) {
+				return $bookmarks;
+			}
+
+			$args = array_merge( array(
+				'post_type'         => 'fmwp_topic',
+				'posts_per_page'    => -1,
+				'post_status'       => 'publish',
+				'include'           => $all_bookmark_ids,
+				'order'             => 'desc'
+			), $args );
+
+			$bookmarks = get_posts( $args );
+			if ( empty( $bookmarks ) || is_wp_error( $bookmarks ) ) {
+				$bookmarks = array();
+			}
+
+			return $bookmarks;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param array $args
+		 *
+		 * @return array
+		 */
+		function get_likes_by_author( $user_id, $args ) {
+			$args = array_merge( array(
+				'post_type'         => 'fmwp_topic',
+				'posts_per_page'    => -1,
+				'post_status'       => 'publish',
+				'meta_query'        => array(
+					array(
+						'key'       => 'fmwp_likes',
+						'value'     => serialize( intval( $user_id ) ),
+						'compare'   => 'LIKE'
+					)
+				),
+				'order'             => 'desc'
+			), $args );
+
+			$likes = get_posts( $args );
+			if ( empty( $likes ) || is_wp_error( $likes ) ) {
+				$likes = array();
+			}
+
+			return $likes;
 		}
 	}
 }

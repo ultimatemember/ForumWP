@@ -14,7 +14,11 @@ if ( ! is_user_logged_in() ) {
 			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
 			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-base">
-					<div class="fmwp-reply-avatar">{{{reply.author_avatar}}}</div>
+					<div class="fmwp-reply-avatar">
+						<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+							{{{reply.author_avatar}}}
+						</a>
+					</div>
 					<div class="fmwp-reply-data">
 						<div class="fmwp-reply-top">
 							<span class="fmwp-reply-head">
@@ -112,7 +116,11 @@ if ( ! is_user_logged_in() ) {
 			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-child-connect"></div>
 				<div class="fmwp-reply-base">
-					<div class="fmwp-reply-avatar">{{{reply.author_avatar}}}</div>
+					<div class="fmwp-reply-avatar">
+						<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+							{{{reply.author_avatar}}}
+						</a>
+					</div>
 					<div class="fmwp-reply-data">
 						<div class="fmwp-reply-top">
 							<span class="fmwp-reply-head">
@@ -190,7 +198,11 @@ if ( ! is_user_logged_in() ) {
 			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
 			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-base">
-					<div class="fmwp-reply-avatar">{{{reply.author_avatar}}}</div>
+					<div class="fmwp-reply-avatar">
+						<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+							{{{reply.author_avatar}}}
+						</a>
+					</div>
 					<div class="fmwp-reply-data">
 						<div class="fmwp-reply-top">
 							<span class="fmwp-reply-head">
@@ -283,7 +295,9 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 	     data-trashed="<?php echo ( FMWP()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>">
 		<div class="fmwp-topic-base-header">
 			<div class="fmwp-topic-avatar">
-				<?php echo FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60 ) ?>
+				<a href="<?php echo FMWP()->user()->get_profile_link( $topic->post_author ) ?>">
+					<?php echo FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60 ) ?>
+				</a>
 			</div>
 			<div class="fmwp-topic-data">
 				<div class="fmwp-topic-data-top">
@@ -364,7 +378,7 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 			<?php _e( 'Write a reply', 'forumwp' ) ?>
 		</a>
 	<?php } else { ?>
-		<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>">
+		<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>">
 			<?php _e( 'Login to reply', 'forumwp' ) ?>
 		</a>
 	<?php } ?>

@@ -569,6 +569,24 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
+		 * @return fmwp\common\Profile
+		 */
+		function profile() {
+			if ( empty( $this->classes['fmwp\common\profile'] ) ) {
+				$this->classes['fmwp\common\profile'] = new fmwp\common\Profile();
+			}
+
+			return $this->classes['fmwp\common\profile'];
+		}
+
+
+
+
+
+
+		/**
+		 * @since 1.0
+		 *
 		 * @return um\core\External_Integrations()
 		 */
 		function external_integrations() {
@@ -763,23 +781,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 			}
 
 			return $this->classes['form'];
-		}
-
-
-
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return um\core\Profile
-		 */
-		function profile() {
-			if ( empty( $this->classes['profile'] ) ) {
-				$this->classes['profile'] = new um\core\Profile();
-			}
-
-			return $this->classes['profile'];
 		}
 
 

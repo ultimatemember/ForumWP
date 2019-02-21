@@ -12,18 +12,22 @@
   font-size: 16px
   .#{$profile}nav
     +flex( column, flex-start, stretch, nowrap )
-    width: 150px
+    width: 130px
     text-align: left
     .#{$profile}avatar
-      height: 150px
+      //border-bottom: 1px solid $border-color
+      padding-bottom: 10px
       img
-        width: 120px
-        height: 120px
+        width: 100px
+        height: 100px
     .#{$profile}menu
+      //margin: 10px 0 0 0
       margin: 0
       padding: 0
       li
         list-style: none
+        border-bottom: 1px solid $border-color
+        padding: 3px 0
         a
           +link( $link, $active-link )
         &.#{$prefix}active-tab
@@ -32,16 +36,21 @@
 
   .#{$profile}content
     +flex( column, flex-start, stretch, nowrap )
+    width: calc( 100% - 130px )
+    position: relative
+    padding-left: 30px
     .#{$profile}username
       font-weight: bold
-      font-size: 1.3em
+      font-size: 1.5em
       margin: 0
       padding: 0
       text-align: left
     .#{$profile}tab-content
+      +flex( column, flex-start, stretch, nowrap )
       margin: 10px 0 0 0
       padding: 0
-      display: none
+      position: relative
+      min-height: 240px
       .#{$profile}user-stats
         +flex( row, flex-start, stretch, nowrap )
         span
@@ -50,7 +59,104 @@
         margin: 15px 0 0 0
       .#{$profile}user-top-info
         font-size: 1em
-        font-weight: bold
         color: $sub-color
-    ##{$profile}profile-content
-      +flex( column, flex-start, stretch, nowrap )
+
+      .#{$profile}topics-wrapper
+        +flex( column, flex-start, stretch, nowrap )
+        .#{$profile}topic-row
+          +flex( column, flex-start, stretch, nowrap )
+          width: 100%
+          margin: 0 0 15px 0
+          padding: 5px 10px 5px 0
+          border-bottom: 1px solid $border-color
+          .#{$profile}topic-title
+            +flex( row, flex-start, stretch, nowrap )
+            width: 100%
+            margin: 0
+            padding: 0
+            text-align: left
+            a
+              +link( $link, $active-link )
+              font-weight: bold
+              font-size: 1.2em
+          .#{$profile}topic-content
+            width: 100%
+          .#{$profile}topic-stats
+            +flex( row, flex-start, stretch, nowrap )
+            width: 100%
+            & > span
+              width: 25%
+            .#{$prefix}topic-stats
+              color: $sub-color
+
+
+      .#{$profile}replies-wrapper
+        +flex( column, flex-start, stretch, nowrap )
+        .#{$profile}reply-row
+          +flex( column, flex-start, stretch, nowrap )
+          width: 100%
+          margin: 0 0 15px 0
+          padding: 5px 10px 5px 0
+          border-bottom: 1px solid $border-color
+          .#{$profile}topic-title
+            +flex( row, flex-start, stretch, nowrap )
+            width: 100%
+            margin: 0
+            padding: 0
+            text-align: left
+            a
+              +link( $link, $active-link )
+              font-weight: bold
+              font-size: 1.2em
+          .#{$profile}forum-title
+            +flex( row, flex-start, stretch, nowrap )
+            width: 100%
+            margin: 0
+            padding: 0
+            text-align: left
+            a
+              +link( $link, $active-link )
+          .#{$profile}reply-content
+            width: 100%
+
+      .#{$profile}likes-wrapper
+        +flex( column, flex-start, stretch, nowrap )
+        .#{$profile}likes-section-title
+          font-size: 1.5em
+          margin: 0 0 10px 0
+        .#{$profile}topic-row
+          +flex( column, flex-start, stretch, nowrap )
+          width: 100%
+          margin: 0 0 15px 0
+          padding: 5px 10px 5px 0
+          border-bottom: 1px solid $border-color
+          .#{$profile}topic-title
+            +flex( row, flex-start, stretch, nowrap )
+            width: 100%
+            margin: 0
+            padding: 0
+            text-align: left
+            a
+              +link( $link, $active-link )
+              font-weight: bold
+              font-size: 1.2em
+          .#{$profile}topic-content
+            +flex( row, flex-start, stretch, nowrap )
+            width: 100%
+            .#{$profile}topic-stats
+              +flex( row, flex-start, stretch, nowrap )
+              width: 100%
+              & > span
+                width: 25%
+              .#{$prefix}topic-stats
+                color: $sub-color
+            .#{$profile}topic-stats
+              +flex( row, flex-start, stretch, nowrap )
+              width: 100%
+              & > span
+                width: 25%
+              .#{$prefix}topic-stats
+                color: $sub-color
+
+    .#{$prefix}ajax-loading
+      display: none

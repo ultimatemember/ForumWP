@@ -5,7 +5,11 @@
 	     data-flagged=""
 	     data-trashed="">
 		<div class="fmwp-reply-base">
-			<div class="fmwp-reply-avatar">{{{data.author_avatar}}}</div>
+			<div class="fmwp-reply-avatar">
+				<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+					{{{data.author_avatar}}}
+				</a>
+			</div>
 			<div class="fmwp-reply-data">
 				<div class="fmwp-reply-top">
 					<span class="fmwp-reply-head">
@@ -77,7 +81,11 @@
 			<div class="fmwp-reply-child-connect"></div>
 		<# } #>
 		<div class="fmwp-reply-base">
-			<div class="fmwp-reply-avatar">{{{data.author_avatar}}}</div>
+			<div class="fmwp-reply-avatar">
+				<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+					{{{data.author_avatar}}}
+				</a>
+			</div>
 			<div class="fmwp-reply-data">
 				<div class="fmwp-reply-top">
 					<span class="fmwp-reply-head">

@@ -514,13 +514,33 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$safe_content = FMWP()->mention_links( $safe_content );
 
 				// shared a link
-				$shared_link = FMWP()->get_content_link( $safe_content );
+				$safe_content = FMWP()->parse_embed( $safe_content );
+				/*$arr_urls = wp_extract_urls( $safe_content );
+				if ( ! empty( $arr_urls ) ) {
+					foreach ( $arr_urls as $key => $url ) {
+						$shared_link = FMWP()->get_content_link( $url );
+						if ( isset( $shared_link ) && $shared_link ) {
+							$has_oEmbed = FMWP()->is_oEmbed( $url );
+							if ( ! $has_oEmbed ) {
+								$safe_content = str_replace( $shared_link, '', $safe_content );
+							} else {
+								$safe_content = str_replace( $shared_link, $has_oEmbed, $safe_content );
+							}
+						}
+					}
+				}*/
+				/*$shared_link = FMWP()->get_content_link( $safe_content );
 				$has_oEmbed = FMWP()->is_oEmbed( $shared_link );
 
-				if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
-					$safe_content = str_replace( $shared_link, '', $safe_content );
-					$output['_shared_link'] = $shared_link;
-				}
+				if ( isset( $shared_link ) && $shared_link ) {
+					if ( ! $has_oEmbed ) {
+						$safe_content = str_replace( $shared_link, '', $safe_content );
+						$output['_shared_link'] = $shared_link;
+					} else {
+						$safe_content = str_replace( $shared_link, $has_oEmbed, $safe_content );
+						$output['_shared_link'] = $shared_link;
+					}
+				}*/
 
 				$args['post_content'] = $safe_content;
 			}
@@ -666,12 +686,33 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$safe_content = FMWP()->mention_links( $safe_content );
 
 				// shared a link
-				$shared_link = FMWP()->get_content_link( $safe_content );
+				$safe_content = FMWP()->parse_embed( $safe_content );
+				/*$arr_urls = wp_extract_urls( $safe_content );
+				if ( ! empty( $arr_urls ) ) {
+					foreach ( $arr_urls as $key => $url ) {
+						$shared_link = FMWP()->get_content_link( $url );
+						if ( isset( $shared_link ) && $shared_link ) {
+							$has_oEmbed = FMWP()->is_oEmbed( $url );
+							if ( ! $has_oEmbed ) {
+								$safe_content = str_replace( $shared_link, '', $safe_content );
+							} else {
+								$safe_content = str_replace( $shared_link, $has_oEmbed, $safe_content );
+							}
+						}
+					}
+				}*/
+				/*$shared_link = FMWP()->get_content_link( $safe_content );
 				$has_oEmbed = FMWP()->is_oEmbed( $shared_link );
 
-				if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
-					$safe_content = str_replace( $shared_link, '', $safe_content );
-				}
+				if ( isset( $shared_link ) && $shared_link ) {
+					if ( ! $has_oEmbed ) {
+						$safe_content = str_replace( $shared_link, '', $safe_content );
+						$output['_shared_link'] = $shared_link;
+					} else {
+						$safe_content = str_replace( $shared_link, $has_oEmbed, $safe_content );
+						$output['_shared_link'] = $shared_link;
+					}
+				}*/
 
 				$args['post_content'] = $safe_content;
 			}
@@ -957,13 +998,36 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$safe_content = FMWP()->mention_links( $safe_content );
 
 				// shared a link
-				$shared_link = FMWP()->get_content_link( $safe_content );
-				$has_oEmbed = FMWP()->is_oEmbed( $shared_link );
+				$safe_content = FMWP()->parse_embed( $safe_content );
+				/*$arr_urls = wp_extract_urls( $safe_content );
+				if ( ! empty( $arr_urls ) ) {
+					foreach ( $arr_urls as $key => $url ) {
+						$shared_link = FMWP()->get_content_link( $url );
+						if ( isset( $shared_link ) && $shared_link ) {
+							$has_oEmbed = FMWP()->is_oEmbed( $url );
+							if ( ! $has_oEmbed ) {
+								$safe_content = str_replace( $shared_link, '', $safe_content );
+							} else {
+								$safe_content = str_replace( $shared_link, $has_oEmbed, $safe_content );
+							}
+						}
+					}
+				}*/
 
-				if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
-					$safe_content = str_replace( $shared_link, '', $safe_content );
-					$output['_shared_link'] = $shared_link;
-				}
+				/*$has_oEmbed = FMWP()->is_oEmbed( $shared_link );
+
+				var_dump( $shared_link );
+				var_dump( $has_oEmbed );
+
+				if ( isset( $shared_link ) && $shared_link ) {
+					if ( ! $has_oEmbed ) {
+						$safe_content = str_replace( $shared_link, '', $safe_content );
+						$output['_shared_link'] = $shared_link;
+					} else {
+						$safe_content = str_replace( $shared_link, $has_oEmbed, $safe_content );
+						$output['_shared_link'] = $shared_link;
+					}
+				}*/
 			}
 
 			wp_send_json_success( nl2br( $safe_content ) );
@@ -1307,20 +1371,89 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		}
 
 
-		function get_replies_by_author( $user_id ) {
-			$replies = get_posts( array(
+		/**
+		 * @param int $user_id
+		 * @param array $args
+		 *
+		 * @return array
+		 */
+		function get_replies_by_author( $user_id, $args = array() ) {
+			$args = array_merge( array(
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
 				'post_status'       => 'publish',
 				'author'            => $user_id,
 				'order'             => 'desc'
-			) );
+			), $args );
+
+			$replies = get_posts( $args );
 
 			if ( empty( $replies ) || is_wp_error( $replies ) ) {
 				$replies = array();
 			}
 
 			return $replies;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param array $args
+		 *
+		 * @return array
+		 */
+		function get_bookmarks_by_author( $user_id, $args = array() ) {
+			$bookmarks = array();
+
+			$all_bookmark_ids = $this->get_bookmarks( $user_id );
+			if ( empty( $all_bookmark_ids ) ) {
+				return $bookmarks;
+			}
+
+			$args = array_merge( array(
+				'post_type'         => 'fmwp_reply',
+				'posts_per_page'    => -1,
+				'post_status'       => 'publish',
+				'include'           => $all_bookmark_ids,
+				'order'             => 'desc'
+			), $args );
+
+			$bookmarks = get_posts( $args );
+			if ( empty( $bookmarks ) || is_wp_error( $bookmarks ) ) {
+				$bookmarks = array();
+			}
+
+			return $bookmarks;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param array $args
+		 *
+		 * @return array
+		 */
+		function get_likes_by_author( $user_id, $args ) {
+			$args = array_merge( array(
+				'post_type'         => 'fmwp_reply',
+				'posts_per_page'    => -1,
+				'post_status'       => 'publish',
+				'meta_query'        => array(
+					array(
+						'key'       => 'fmwp_likes',
+						'value'     => serialize( intval( $user_id ) ),
+						'compare'   => 'LIKE'
+					)
+				),
+				'order'             => 'desc'
+			), $args );
+
+			$likes = get_posts( $args );
+			if ( empty( $likes ) || is_wp_error( $likes ) ) {
+				$likes = array();
+			}
+
+			return $likes;
 		}
 	}
 }

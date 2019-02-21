@@ -33,3 +33,21 @@
   -webkit-transition: background-color #{$time}ms ease-in
   -ms-transition: background-color #{$time}ms ease-in
   transition: background-color #{$time}ms ease-in
+
+=transition ($time,$action)
+  -webkit-transition: $time $action
+  -moz-transition: $time $action
+  -ms-transition: $time $action
+  -o-transition: $time $action
+  transition: $time $action
+
+
+=keyframes ($name)
+  @-webkit-keyframes #{$name}
+    @content
+  @-moz-keyframes #{$name}
+    @content
+  @-ms-keyframes #{$name}
+    @content
+  @keyframes #{$name}
+    @content
