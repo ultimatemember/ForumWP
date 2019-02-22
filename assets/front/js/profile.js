@@ -129,6 +129,129 @@ jQuery( document ).ready( function($) {
 		}
 	});
 
+
+	$( document.body ).on( 'click', '.fmwp-topic-like', function(e) {
+		e.preventDefault();
+
+		var obj = $(this);
+		var topic_id = $(this).parents('.fmwp-profile-liked-topic-row').data('topic_id');
+		var action = $(this).hasClass('fmwp-topic-liked') ? 'unlike' : 'like';
+
+		wp.ajax.send( 'fmwp_like_topic', {
+			data: {
+				topic_id: topic_id,
+				like_action: action,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				if ( action === 'unlike' ) {
+					obj.removeClass('fmwp-topic-liked');
+				} else if ( action === 'like' ) {
+					obj.addClass('fmwp-topic-liked');
+				}
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
+
+
+	$( document.body ).on( 'click', '.fmwp-reply-like', function(e) {
+		e.preventDefault();
+
+		var obj = $(this);
+		var reply_id = $(this).parents('.fmwp-profile-liked-reply-row').data('reply_id');
+		var action = $(this).hasClass('fmwp-reply-liked') ? 'unlike' : 'like';
+
+		wp.ajax.send( 'fmwp_like_reply', {
+			data: {
+				reply_id: reply_id,
+				like_action: action,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				if ( action === 'unlike' ) {
+					obj.removeClass('fmwp-reply-liked');
+				} else if ( action === 'like' ) {
+					obj.addClass('fmwp-reply-liked');
+				}
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
+
+
+	$( document.body ).on( 'click', '.fmwp-topic-bookmark', function(e) {
+		e.preventDefault();
+
+		var obj = $(this);
+		var topic_id = $(this).parents('.fmwp-profile-bookmark-topic-row').data('topic_id');
+		var action = $(this).hasClass('fmwp-topic-bookmarked') ? 'remove' : 'add';
+
+		wp.ajax.send( 'fmwp_bookmark_topic', {
+			data: {
+				topic_id: topic_id,
+				bookmark_action: action,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				if ( action === 'remove' ) {
+					obj.removeClass('fmwp-topic-bookmarked');
+				} else if ( action === 'add' ) {
+					obj.addClass('fmwp-topic-bookmarked');
+				}
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
+
+
+	$( document.body ).on( 'click', '.fmwp-reply-bookmark', function(e) {
+		e.preventDefault();
+
+		var obj = $(this);
+		var reply_id = $(this).parents('.fmwp-profile-bookmark-reply-row').data('reply_id');
+		var action = $(this).hasClass('fmwp-reply-bookmarked') ? 'remove' : 'add';
+
+		wp.ajax.send( 'fmwp_bookmark_reply', {
+			data: {
+				reply_id: reply_id,
+				bookmark_action: action,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				if ( action === 'remove' ) {
+					obj.removeClass('fmwp-reply-bookmarked');
+				} else if ( action === 'add' ) {
+					obj.addClass('fmwp-reply-bookmarked');
+				}
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
 });
 
 function fmwp_profile_show_loader( wrapper ) {

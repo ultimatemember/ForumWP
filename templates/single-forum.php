@@ -22,8 +22,6 @@ get_header(); ?>
 					?>
 				</header><!-- .entry-header -->
 
-				<?php twentynineteen_post_thumbnail(); ?>
-
 				<div class="entry-content">
 					<?php the_content(
 						sprintf(

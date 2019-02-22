@@ -262,7 +262,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		function login( $args ) {
 			if ( is_user_logged_in() ) {
-				return __( 'You have already logged in', 'forumwp' );
+				return __( 'You are already logged in', 'forumwp' );
 			}
 
 			$args = array(
@@ -297,7 +297,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		function registration( $args ) {
 			if ( is_user_logged_in() ) {
-				return __( 'You have already logged in', 'forumwp' );
+				return __( 'You are already logged in', 'forumwp' );
 			}
 
 			global $wp_query;

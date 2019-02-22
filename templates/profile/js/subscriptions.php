@@ -1,9 +1,19 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
+<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 
-FMWP()->shortcodes()->get_template_part( 'profile/js/replies-list' ); ?>
+<script type="text/html" id="tmpl-fmwp-profile-subscriptions">
+	<div class="fmwp-profile-subscriptions-wrapper">
+		<span class="fmwp-profile-subscriptions-section-title">
+			<?php _e( 'Subscribed Forums', 'forumwp' ) ?>
+		</span>
+		<div class="fmwp-profile-forums-subscriptions-wrapper">
+			<?php FMWP()->ajax_loader( 50 ); ?>
+		</div>
 
-<script type="text/html" id="tmpl-fmwp-profile-replies">
-	<div class="fmwp-profile-replies-wrapper">
-		<?php FMWP()->ajax_loader( 50 ); ?>
+		<span class="fmwp-profile-subscriptions-section-title">
+			<?php _e( 'Subscribed Topic', 'forumwp' ) ?>
+		</span>
+		<div class="fmwp-profile-topics-subscriptions-wrapper">
+			<?php FMWP()->ajax_loader( 50 ); ?>
+		</div>
 	</div>
 </script>

@@ -119,7 +119,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 
 
 		/**
-		 * @param $user
+		 * @param \WP_User $user
 		 *
 		 * @return array
 		 */
@@ -146,18 +146,122 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 
 
 		/**
+		 * @param $user
+		 *
 		 * @return array
 		 */
 		function get_edit_tab_data( $user ) {
 
 			$data = array(
-				'id'         => $user->ID,
+				'id'            => $user->ID,
 				'login'         => $user->user_login,
 				'email'         => $user->user_email,
 				'first_name'    => $user->first_name,
 				'last_name'     => $user->last_name,
 				'url'           => $user->user_url,
 				'description'   => get_user_meta( $user->ID, 'description', true )
+			);
+
+			return $data;
+		}
+
+
+		/**
+		 * @param \WP_User $user
+		 *
+		 * @return array
+		 */
+		function get_likes_tab_data( $user ) {
+
+			$topics = array();
+			$replies = array();
+
+			$topic_likes = FMWP()->topic()->get_likes_by_author( $user->ID, array(
+				'paged'             => 1,
+				'posts_per_page'    => FMWP()->options()->get( 'topics_per_page' ),
+			) );
+
+			if ( ! empty( $topic_likes ) ) {
+				foreach ( $topic_likes as $topic ) {
+					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
+					$forum = get_post( $forum_id );
+
+					$topics[] = array(
+						'id'            => $topic->ID,
+						'url'           => get_permalink( $topic->ID ),
+						'title'         => $topic->post_title,
+						'content'       => apply_filters( 'the_content', $topic->post_content, $topic->ID ),
+						'forum_url'     => get_permalink( $forum_id ),
+						'forum_title'   => $forum->post_title,
+						'replies'       => FMWP()->topic()->get_statistics( $topic->ID, 'replies' ),
+						'views'         => FMWP()->topic()->get_statistics( $topic->ID, 'views' ),
+						'date'          => human_time_diff( strtotime( $topic->post_date ) ),
+					);
+				}
+			}
+
+			$reply_likes = FMWP()->reply()->get_likes_by_author( $user->ID, array(
+				'paged'             => 1,
+				'posts_per_page'    => FMWP()->options()->get( 'replies_per_page' ),
+			) );
+
+			if ( ! empty( $reply_likes ) ) {
+				foreach ( $reply_likes as $reply ) {
+					$topic_id = FMWP()->reply()->get_topic_id( $reply->ID );
+					$topic = get_post( $topic_id );
+					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
+					$forum = get_post( $forum_id );
+
+					$replies[] = array(
+						'id' => $reply->ID,
+						'topic_url'     => get_permalink( $topic_id ),
+						'topic_title'   => $topic->post_title,
+						'forum_url'     => get_permalink( $forum_id ),
+						'forum_title'   => $forum->post_title,
+						'content'       => apply_filters( 'the_content', $reply->post_content, $reply->ID )
+					);
+				}
+			}
+
+			$data = array(
+				'topics'    => $topics,
+				'replies'   => $replies,
+			);
+
+			return $data;
+		}
+
+
+		/**
+		 * @param \WP_User $user
+		 *
+		 * @return array
+		 */
+		function get_bookmarks_tab_data( $user ) {
+			$topics = array();
+			$replies = array();
+
+			$data = array(
+				'topics'    => $topics,
+				'replies'   => $replies,
+			);
+
+			return $data;
+		}
+
+
+		/**
+		 * @param \WP_User $user
+		 *
+		 * @return array
+		 */
+		function get_subscriptions_tab_data( $user ) {
+			$forums = array();
+			$topics = array();
+
+			$data = array(
+				'forums'    => $forums,
+				'topics'    => $topics,
 			);
 
 			return $data;

@@ -26,6 +26,18 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			add_action( 'init',  array( &$this, 'create_post_types' ), 1 );
 			add_action( 'init',  array( &$this, 'register_post_statuses' ), 2 );
+
+			add_action( 'template_redirect', array( &$this, 'remove_wpautop' ), 9999 );
+		}
+
+
+		/**
+		 * Remove wpautop filter for post content if it's UM core page
+		 */
+		function remove_wpautop() {
+			if ( FMWP()->rewrite()->is_core_page( 'user' ) ) {
+				remove_filter( 'the_content', 'wpautop' );
+			}
 		}
 
 

@@ -404,7 +404,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 				'instagram.com'  => array( 'height' => 500, 'width' => 500 ),
 				'twitter.com'    => array( 'height' => 500, 'width' => 700 ),
 				't.co'           => array( 'height' => 500, 'width' => 700 ),
-				'youtube.com'    => array( 'height' => 500, 'width' => 700 ),
+				'youtube.com'    => array( 'width' => 640, 'height' => 360 ),
 			);
 
 			$providers = apply_filters( 'fmwp_oembed_providers', $providers );
