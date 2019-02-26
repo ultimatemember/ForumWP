@@ -27,6 +27,62 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 			add_filter( 'manage_edit-fmwp_topic_columns', array( &$this, 'topic_columns' ) );
 			add_action( 'manage_fmwp_topic_posts_custom_column', array( &$this, 'topic_columns_content' ), 10, 3 );
+
+
+			//add_filter( 'views_edit-fmwp_topic', array( &$this, 'add_reported_status_topic' ), 10, 1 );
+			//add_filter( 'views_edit-fmwp_reply', array( &$this, 'add_reported_status_reply' ), 10, 1 );
+			add_action( 'pre_get_posts', array( &$this, 'remove_post_status_all_edit_flow' ), 10, 1 );
+
+		}
+
+
+		function remove_post_status_all_edit_flow( $query ) {
+			global $pagenow;
+
+			if ( ! $query->is_admin ) {
+				return;
+			}
+
+			if ( $pagenow !== 'edit.php' ) {
+				return;
+			}
+
+			if ( $query->query['post_type'] !== 'fmwp_reply' && $query->query['post_type'] !== 'fmwp_topic' ) {
+				return;
+			}
+
+			if ( $query->query['post_status'] == 'all' || $query->query['post_status'] == '' ) {
+				$query->query_vars['post_status'] = 'any';
+				$query->query['post_status'] = 'any';
+			}
+		}
+
+
+		function add_reported_status_topic( $views ) {
+			$posts_count = 0;
+			$link = add_query_arg( array( 'post_status' => 'fmwp_reported' ) );
+
+			$current = '';
+			if ( isset( $_GET['post_status'] ) && $_GET['post_status'] === 'fmwp_reported' ) {
+				$current = 'class="current"';
+			}
+
+			$views['reported'] = sprintf( __( '<a href="%s" %s> Reported <span class="count">(%s)</span></a>', 'forumwp' ), $link, $current, $posts_count );
+			return $views;
+		}
+
+
+		function add_reported_status_reply( $views ) {
+			$posts_count = 0;
+			$link = add_query_arg( array( 'post_status' => 'fmwp_reported' ) );
+
+			$current = '';
+			if ( isset( $_GET['post_status'] ) && $_GET['post_status'] === 'fmwp_reported' ) {
+				$current = 'class="current"';
+			}
+
+			$views['reported'] = sprintf( __( '<a href="%s" %s> Reported <span class="count">(%s)</span></a>', 'forumwp' ), $link, $current, $posts_count );
+			return $views;
 		}
 
 
@@ -39,9 +95,17 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		 * @return mixed
 		 */
 		public function add_display_post_states( $post_states, $post ) {
-			foreach ( FMWP()->admin()->settings()->core_pages as $page_key => $page_value ) {
-				if ( FMWP()->options()->get( $page_key . '_page' ) == $post->ID ) {
-					$post_states[ 'fmwp_page_' . $page_key ] = sprintf( 'ForumWP %s', $page_value['title'] );
+			if ( $post->post_type == 'page' ) {
+				foreach ( FMWP()->admin()->settings()->core_pages as $page_key => $page_value ) {
+					if ( FMWP()->options()->get( $page_key . '_page' ) == $post->ID ) {
+						$post_states[ 'fmwp_page_' . $page_key ] = sprintf( 'ForumWP %s', $page_value['title'] );
+					}
+				}
+			} elseif ( $post->post_type == 'fmwp_topic' || $post->post_type == 'fmwp_reply' ) {
+				if ( ! isset( $_GET['post_status'] ) || 'fmwp_reported' != $_GET['post_status'] ) {
+					if ( $post->post_status == 'fmwp_reported' ) {
+						$post_states[ 'fmwp_status' ] = __( 'Reported', 'forumwp' );
+					}
 				}
 			}
 
@@ -58,6 +122,8 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		 */
 		function forum_columns( $columns ) {
 			$additional_columns = array(
+				'topics'        => __( 'Topics', 'forumwp' ),
+				'replies'       => __( 'Replies', 'forumwp' ),
 				'category'      => __( 'Category', 'forumwp' ),
 				'status'        => __( 'Status', 'forumwp' ),
 				'visibility'    => __( 'Visibility', 'forumwp' ),
@@ -75,6 +141,12 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		 */
 		function forum_columns_content( $column_name, $id ) {
 			switch ( $column_name ) {
+				case 'topics':
+					echo FMWP()->forum()->get_statistics( $id, 'topics' );
+					break;
+				case 'replies':
+					echo FMWP()->forum()->get_statistics( $id, 'posts' );
+					break;
 				case 'category':
 					$terms = wp_get_post_terms(
 						$id,

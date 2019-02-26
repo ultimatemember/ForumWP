@@ -41,6 +41,7 @@ if ( ! class_exists( 'fmwp\common\Roles' ) ) {
 		 */
 		function set_roles_capabilities() {
 			$this->custom_roles = apply_filters( 'fmwp_custom_roles_list', array(
+				'fmwp_keymaster'    => __( 'Keymaster', 'forumwp' ),
 				'fmwp_moderator'    => __( 'Moderator', 'forumwp' ),
 				'fmwp_participant'  => __( 'Participant', 'forumwp' ),
 				'fmwp_spectator'    => __( 'Spectator', 'forumwp' ),
@@ -100,6 +101,9 @@ if ( ! class_exists( 'fmwp\common\Roles' ) ) {
 					'manage_fmwp_forum_categories',
 					'edit_fmwp_forum_categories',
 					'delete_fmwp_forum_categories',
+				),
+				'fmwp_keymaster'    => array(
+					'manage_fmwp_forums',
 				),
 				'fmwp_moderator'    => array(
 					'read',

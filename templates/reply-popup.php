@@ -16,7 +16,24 @@
 						<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
 							{{{data.author}}}
 						</a>
+						<# if ( data.author_tags.length ) { #>
+							<span class="fmwp-reply-author-tags-wrapper">
+								<# _.each( data.author_tags, function( tag, key, list ) { #>
+									<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+										{{{tag.title}}}
+									</span>
+								<# }); #>
+							</span>
+						<# } #>
 						<span class="fmwp-reply-subdata fmwp-reply-date">{{{data.beauty_date}}}</span>
+						<span class="fmwp-reply-tags-wrapper">
+							<span class="fmwp-reply-tag fmwp-reply-tag-trashed">
+								<?php _e( 'Trashed', 'forumwp' ) ?>
+							</span>
+							<span class="fmwp-reply-tag fmwp-reply-tag-reported">
+								<?php _e( 'Reported', 'forumwp' ) ?>
+							</span>
+						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
 						<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
@@ -33,7 +50,12 @@
 							<# if ( data.answers.length > 0 ) { #>
 								<span class="fmwp-reply-avatars">
 									<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ) ?>" class="fmwp-show-child-replies">
-										<span class="fmwp-replies-count">{{{data.total_replies}}}</span> <?php _e( 'replies', 'forumwp' ) ?>
+										<span class="fmwp-replies-count">{{{data.total_replies}}}</span>
+										<# if ( data.total_replies == 1 ) { #>
+											 <?php _e( 'reply', 'forumwp' ) ?>
+										<# } else { #>
+											 <?php _e( 'replies', 'forumwp' ) ?>
+										<# } #>
 									</a>&nbsp;&nbsp;
 									<# _.each( data.answers, function( user, key, list ) { #>
 										{{{user.avatar}}}
@@ -92,7 +114,24 @@
 						<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
 							{{{data.author}}}
 						</a>
+						<# if ( data.author_tags.length ) { #>
+							<span class="fmwp-reply-author-tags-wrapper">
+								<# _.each( data.author_tags, function( tag, key, list ) { #>
+									<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+										{{{tag.title}}}
+									</span>
+								<# }); #>
+							</span>
+						<# } #>
 						<span class="fmwp-reply-subdata fmwp-reply-date">{{{data.beauty_date}}}</span>
+						<span class="fmwp-reply-tags-wrapper">
+							<span class="fmwp-reply-tag fmwp-reply-tag-trashed">
+								<?php _e( 'Trashed', 'forumwp' ) ?>
+							</span>
+							<span class="fmwp-reply-tag fmwp-reply-tag-reported">
+								<?php _e( 'Reported', 'forumwp' ) ?>
+							</span>
+						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
 						<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
@@ -109,7 +148,12 @@
 							<# if ( data.answers.length > 0 ) { #>
 								<span class="fmwp-reply-avatars">
 									<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ) ?>" class="fmwp-show-child-replies">
-										<span class="fmwp-replies-count">{{{data.total_replies}}}</span> <?php _e( 'replies', 'forumwp' ) ?>
+										<span class="fmwp-replies-count">{{{data.total_replies}}}</span>
+										<# if ( data.total_replies == 1 ) { #>
+											 <?php _e( 'reply', 'forumwp' ) ?>
+										<# } else { #>
+											 <?php _e( 'replies', 'forumwp' ) ?>
+										<# } #>
 									</a>&nbsp;&nbsp;
 									<# _.each( data.answers, function( user, key, list ) { #>
 										{{{user.avatar}}}

@@ -63,7 +63,8 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		function query_vars( $query_vars ) {
 			$query_vars = array_merge( $query_vars, array(
 				'fmwp_user',
-				'fmwp_profiletab'
+				'fmwp_profiletab',
+				'fmwp_profilesubtab',
 			) );
 
 			return $query_vars;
@@ -80,7 +81,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		function rewrite_rules( $rules ) {
 			$newrules = array();
 
-			$profile_page_id = FMWP()->common()->get_preset_page_id( 'user' );
+			$profile_page_id = FMWP()->common()->get_preset_page_id( 'profile' );
 			if ( ! empty( $profile_page_id ) ) {
 				$profile_page = get_post( $profile_page_id );
 				if ( isset( $profile_page->post_name ) ) {
@@ -88,6 +89,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 					$newrules[ $user_slug . '/([^/]+)/?$' ] = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]';
 					$newrules[ $user_slug . '/([^/]+)/([^/]+)/?$' ] = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]&fmwp_profiletab=$matches[2]';
+					$newrules[ $user_slug . '/([^/]+)/([^/]+)/([^/]+)/?$' ] = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]&fmwp_profiletab=$matches[2]&fmwp_profilesubtab=$matches[3]';
 				}
 			}
 
@@ -138,7 +140,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 * Redirect to current user if empty query args
 		 */
 		function locate_user_profile() {
-			if ( ! $this->is_core_page( 'user' ) ) {
+			if ( ! $this->is_core_page( 'profile' ) ) {
 				return;
 			}
 
@@ -154,7 +156,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 				}
 
 				$active_tab = get_query_var( 'fmwp_profiletab' );
-				$active_tab = empty( $active_tab ) ? 'profile' : $active_tab;
+				$active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
 				$menu_items = FMWP()->profile()->get_profile_tabs( $user );
 				if ( ! in_array( $active_tab, array_keys( $menu_items ) ) ) {
 					//set 404 is user isn't logged in and user query var is empty
@@ -168,11 +170,11 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 			}
 
 			if ( ! is_user_logged_in() ) {
-				//set 404 is user isn't logged in and user query var is empty
-				global $wp_query;
-				$wp_query->set_404();
-				status_header( 404 );
-				return;
+				$login_link = FMWP()->common()->get_preset_page_link( 'login' );
+				$login_link = add_query_arg( array( 'redirect_to' => urldecode( $this->get_current_url() ) ), $login_link );
+
+				wp_redirect( $login_link );
+				exit;
 			}
 
 			$profile_link = FMWP()->user()->get_profile_link( get_current_user_id() );
@@ -183,9 +185,51 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 
 		/**
+		 * Get current URL anywhere
+		 *
+		 * @param bool $no_query_params
+		 *
+		 * @return mixed|void
+		 */
+		function get_current_url( $no_query_params = false ) {
+			//use WP native function for fill $_SERVER variables by correct values
+			wp_fix_server_vars();
+
+			$page_url = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+
+			if ( $no_query_params == true ) {
+				$page_url = strtok( $page_url, '?' );
+			}
+
+			/**
+			 * UM hook
+			 *
+			 * @type filter
+			 * @title um_get_current_page_url
+			 * @description Change current page URL
+			 * @input_vars
+			 * [{"var":"$page_url","type":"string","desc":"Page URL"}]
+			 * @change_log
+			 * ["Since: 2.0"]
+			 * @usage
+			 * <?php add_filter( 'um_get_current_page_url', 'function_name', 10, 1 ); ?>
+			 * @example
+			 * <?php
+			 * add_filter( 'um_get_current_page_url', 'my_get_current_page_url', 10, 1 );
+			 * function my_get_current_page_url( $page_url ) {
+			 *     // your code here
+			 *     return $page_url;
+			 * }
+			 * ?>
+			 */
+			return apply_filters( 'fmwp_get_current_page_url', $page_url );
+		}
+
+
+		/**
 		 * Check if we are on a FMWP Core Page or not
 		 *
-		 *'login', 'register', 'user', 'forums', 'topics'
+		 *'login', 'register', 'profile', 'forums', 'topics'
 		 *
 		 * @param string $slug Page slug
 		 *

@@ -289,7 +289,7 @@ jQuery( document ).ready( function($) {
 				obj.parents('.fmwp-dropdown').find('.fmwp-unreport-reply').show();
 				obj.hide();
 				reply_row.data('flagged', true);
-				//reply_row.addClass('fmwp-reply-flagged');
+				reply_row.addClass('fmwp-reply-reported');
 			},
 			error: function( data ) {
 				console.log( data );
@@ -317,7 +317,7 @@ jQuery( document ).ready( function($) {
 				obj.parents('.fmwp-dropdown').find('.fmwp-report-reply').show();
 				obj.hide();
 				reply_row.data('flagged', false);
-				//reply_row.removeClass('fmwp-reply-flagged');
+				reply_row.removeClass('fmwp-reply-reported');
 			},
 			error: function( data ) {
 				console.log( data );
@@ -409,7 +409,7 @@ jQuery( document ).ready( function($) {
 				if ( data.sub_delete === 'sub_delete' ) {
 
 					if ( parseInt( data.statistic.replies ) === 0 ) {
-						obj.parents('.fmwp-topic-wrapper').html( '<span class="fmwp-topic-no-replies">' + wp.i18n.__( 'There is no replies, be the first!', 'forumwp' ) + '</span>' );
+						obj.parents('.fmwp-topic-wrapper').html( fmwp_no_replies_template );
 					}
 					reply_row.remove();
 
@@ -431,7 +431,7 @@ jQuery( document ).ready( function($) {
 						});
 
 						if ( parseInt( data.statistic.replies ) === 0 ) {
-							obj.parents('.fmwp-topic-wrapper').html( '<span class="fmwp-topic-no-replies">' + wp.i18n.__( 'There is no replies, be the first!', 'forumwp' ) + '</span>' );
+							obj.parents('.fmwp-topic-wrapper').html( fmwp_no_replies_template );
 						}
 						reply_row.replaceWith( replace_content );
 					}

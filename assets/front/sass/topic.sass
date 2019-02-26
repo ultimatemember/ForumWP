@@ -41,15 +41,27 @@
         width: calc( 100% - 93px )
         .#{$topic}data-top
           +flex( row, space-between, stretch, nowrap )
-          margin: 0 0 15px 0
+          //margin: 0 0 15px 0
           .#{$topic}data-head
+            +flex( row, space-between, center, nowrap )
             a
               font-weight: bold
               font-size: 1.1em
               +link( $link, $active_link )
+            .#{$topic}author-tags-wrapper
+              +flex( row, space-between, stretch, nowrap )
+              padding: 0 10px
+              .#{$topic}tag
+                border: 1px solid $border-color
+                +border-radius( 3px,3px,3px,3px )
+                font-size: 0.8em
+                padding: 3px 5px
+                margin-right: 3px
+                line-height: 1
+                cursor: default
             .#{$topic}subdata
               color: $sub-color
-              padding-right: 20px
+              padding: 0 10px
               font-size: 0.8em
               font-weight: normal
               +border-box
@@ -143,9 +155,6 @@
     border-bottom: solid 1px $border-color
     padding: 10px 15px
     +background-transition(250)
-    &.#{$reply}trashed
-      background-color: $trashed-row
-      border-radius: 10px
     &:not(:first-child)
       margin-top: 5px
     .#{$reply}base
@@ -154,6 +163,7 @@
         +flex( row, flex-start, stretch, nowrap )
         margin-right: 33px
         width: 60px
+        height: 60px
         img
           width: 60px
           height: 60px
@@ -164,22 +174,49 @@
       .#{$reply}data
         +flex( column, space-between, stretch, nowrap )
         width: calc( 100% - 93px )
-        .#{$reply}subdata
-          color: $sub-color
-          padding-right: 20px
-          font-size: 0.8em
-          font-weight: normal
-          +border-box
         .#{$reply}top
           +flex( row, space-between, stretch, nowrap )
           margin-top: 0
           margin-bottom: 15px
           .#{$reply}head
+            +flex( row, space-between, center, nowrap )
             font-size: 1em
             a
               font-weight: bold
               font-size: 1.1em
               +link( $link, $active_link )
+            .#{$reply}author-tags-wrapper
+              +flex( row, space-between, stretch, nowrap )
+              padding: 0 10px
+              .#{$reply}tag
+                border: 1px solid $border-color
+                +border-radius( 3px,3px,3px,3px )
+                font-size: 0.8em
+                padding: 3px 5px
+                margin-right: 3px
+                line-height: 1
+                cursor: default
+            .#{$reply}subdata
+              color: $sub-color
+              padding: 0 10px
+              font-size: 0.8em
+              font-weight: normal
+              +border-box
+            .#{$reply}tags-wrapper
+              +flex( row, space-between, stretch, nowrap )
+              padding: 0 10px
+              .#{$reply}tag
+                border: 1px solid $border-color
+                +border-radius( 3px,3px,3px,3px )
+                font-size: 0.8em
+                padding: 3px 5px
+                margin-right: 3px
+                line-height: 1
+                cursor: default
+                &.#{$reply}tag-trashed, &.#{$reply}tag-reported
+                  border-color: $trashed-row
+                  color: $trashed-row
+                  display: none
           .#{$reply}top-actions
             span
               cursor: pointer
@@ -268,7 +305,7 @@
       position: relative
       .#{$reply}child-connect
         position: absolute
-        left: 47px
+        left: 37px
         top: 15px
         bottom: 20px
         border-left: 5px solid $border-color
@@ -285,12 +322,6 @@
           margin: 15px 0 0 0
         & > :not(:last-child)
           background-color: transparent
-      &.#{$reply}trashed
-        background-color: $trashed-row
-        .#{$reply}child-connect
-          border-left: 5px solid desaturate( darken( $trashed-row, 10% ), 40% )
-        .#{$prefix}child-reply
-          border-radius: 25px 10px 10px 10px
       .#{$reply}base
         .#{$reply}avatar
           margin-right: 20px
@@ -309,7 +340,24 @@
                 font-size: 1em
           .#{$reply}content
             font-size: 0.9em
-
+    &.#{$reply}trashed
+      .#{$reply}base
+        .#{$reply}data
+          .#{$reply}top
+            .#{$reply}head
+              .#{$reply}tags-wrapper
+                .#{$reply}tag
+                  &.#{$reply}tag-trashed
+                    display: inline
+    &.#{$reply}reported
+      .#{$reply}base
+        .#{$reply}data
+          .#{$reply}top
+            .#{$reply}head
+              .#{$reply}tags-wrapper
+                .#{$reply}tag
+                  &.#{$reply}tag-reported
+                    display: inline
 .#{$topic}footer
   font-size: 16px
   padding: 10px 15px

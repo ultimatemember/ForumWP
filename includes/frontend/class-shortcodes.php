@@ -42,6 +42,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
+		 * @var array
+		 */
+		var $preloader_styles = array();
+
+		/**
 		 * Shortcodes constructor.
 		 */
 		function __construct() {
@@ -69,7 +74,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		}
 
 
-
 		function cpt_template( $single_template ) {
 			global $post;
 
@@ -89,6 +93,24 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function init_template_path() {
 			$this->templates_path = fmwp_path . 'templates' . DIRECTORY_SEPARATOR;
 			$this->theme_templates = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR . 'templates' . DIRECTORY_SEPARATOR;
+		}
+
+
+		/**
+		 * Check if preloader styles already loaded
+		 *
+		 * @param $size
+		 * @param $display
+		 *
+		 * @return bool
+		 */
+		function check_preloader_css( $size, $display ) {
+			if ( ! empty( $this->preloader_styles[ $size ][ $display ] ) ) {
+				return true;
+			} else {
+				$this->preloader_styles[ $size ][ $display ] = true;
+				return false;
+			}
 		}
 
 
@@ -265,10 +287,13 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				return __( 'You are already logged in', 'forumwp' );
 			}
 
+			$self_redirect = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+			$redirect = ! empty( $_GET['redirect_to'] ) ? urldecode( $_GET['redirect_to'] ) : $self_redirect;
+
 			$args = array(
 				'echo'           => false,
 				'remember'       => true,
-				'redirect'       => ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'],
+				'redirect'       => $redirect,
 				'form_id'        => 'loginform',
 				'id_username'    => 'user_login',
 				'id_password'    => 'user_pass',

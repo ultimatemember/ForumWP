@@ -28,6 +28,21 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		function __construct() {
 			add_action( 'load-post.php', array( &$this, 'add_metabox' ), 9 );
 			add_action( 'load-post-new.php', array( &$this, 'add_metabox' ), 9 );
+
+			add_action( 'wp_dashboard_setup', array( &$this, 'add_dashboard_widgets' ) );
+		}
+
+
+		function add_dashboard_widgets() {
+			wp_add_dashboard_widget( 'fmwp_stats', __( 'ForumWP', 'forumwp' ), array( &$this, 'fmwp_stats_cb' ) );
+		}
+
+		/**
+		 * Create the function to output the contents of our Dashboard Widget.
+		 */
+		function fmwp_stats_cb() {
+			// Display whatever it is you want to show.
+			echo __( 'There will be stats', 'forumwp' );
 		}
 
 

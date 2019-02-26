@@ -32,8 +32,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			$args = array(
 				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => FMWP()->options()->get( 'replies_per_page' ),
-				'post_status'       => 'publish',
+				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'post_parent'       => 0,
 			);
 
@@ -56,8 +56,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 					$child_replies = get_posts( array(
 						'post_parent'       => $reply->ID,
 						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => FMWP()->options()->get( 'replies_per_page' ),
-						'post_status'       => 'publish',
+						'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'order_by'          => 'post_date',
 						'order'             => 'desc',
 						'fields'            => array( 'post_author' )
@@ -140,8 +140,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$child_replies = get_posts( array(
 				'post_parent'       => $_REQUEST['reply_id'],
 				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => FMWP()->options()->get( 'replies_per_page' ),
-				'post_status'       => 'publish',
+				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'order_by'          => 'post_date',
 				'order'             => 'desc',
 			) );

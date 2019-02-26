@@ -103,8 +103,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			$args = array(
 				'post_type'         => 'fmwp_topic',
-				'posts_per_page'    => FMWP()->options()->get( 'topics_per_page' ),
-				'post_status'       => 'publish',
+				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'paged'             => $_REQUEST['page'],
 			);
 
@@ -129,7 +129,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_topic',
 						'meta_value'        => $topic->ID,
 						'fields'            => array('ID', 'post_author'),
@@ -348,7 +348,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_topic',
 						'meta_value'        => $topic_id,
 						'fields'            => 'ids',
@@ -367,7 +367,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_topic',
 						'meta_value'        => $topic_id,
 						'fields'            => 'ids',
@@ -505,7 +505,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			FMWP()->check_ajax_nonce();
 
 			if ( empty( $_POST['topic_id'] ) ) {
-				wp_send_json_error( __( 'Empty Reply ID', 'forumwp' ) );
+				wp_send_json_error( __( 'Empty Topic ID', 'forumwp' ) );
 			}
 
 			if ( empty( $_POST['subscribe_action'] ) || ! in_array( $_POST['subscribe_action'], array( 'subscribe', 'unsubscribe' ) ) ) {
@@ -785,8 +785,15 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return bool
 		 */
 		function is_flagged( $topic_id ) {
-			$is_flagged = get_post_meta( $topic_id, 'fmwp_flagged', true );
-			return ! empty( $is_flagged );
+			$post = get_post( $topic_id );
+
+			$is_flagged = false;
+			if ( $post->post_status == 'fmwp_reported' ) {
+				$is_flagged = true;
+			}
+
+			//$is_flagged = get_post_meta( $topic_id, 'fmwp_flagged', true );
+			return $is_flagged;
 		}
 
 
@@ -806,6 +813,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @param $user_id
 		 */
 		function add_flag( $topic_id, $user_id ) {
+			wp_update_post( array(
+				'ID'            => $topic_id,
+				'post_status'   => 'fmwp_reported',
+			) );
+
 			update_post_meta( $topic_id, 'fmwp_flagged', $user_id );
 		}
 
@@ -817,6 +829,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function remove_flag( $topic_id, $user_id ) {
 			$flagged_by = get_post_meta( $topic_id, 'fmwp_flagged', true );
 			if ( $user_id == $flagged_by ) {
+				wp_update_post( array(
+					'ID'            => $topic_id,
+					'post_status'   => 'publish',
+				) );
+
 				delete_post_meta( $topic_id, 'fmwp_flagged' );
 			}
 		}
@@ -845,7 +862,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'author'            => $user_id,
 				'order'             => 'desc'
 			), $args );
@@ -877,7 +894,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'include'           => $all_bookmark_ids,
 				'order'             => 'desc'
 			), $args );
@@ -901,7 +918,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'meta_query'        => array(
 					array(
 						'key'       => 'fmwp_likes',
@@ -918,6 +935,60 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			return $likes;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param array $args
+		 *
+		 * @return array
+		 */
+		function get_subscription_by_user( $user_id, $args ) {
+
+			$subscribed_topics = FMWP()->user()->subscription_topics( $user_id );
+
+			$args = array_merge( array(
+				'post_type'         => 'fmwp_topic',
+				'posts_per_page'    => -1,
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
+				'includes'          => $subscribed_topics,
+				'order'             => 'desc',
+			), $args );
+
+			$subscriptions = get_posts( $args );
+			if ( empty( $subscriptions ) || is_wp_error( $subscriptions ) ) {
+				$subscriptions = array();
+			}
+
+			return $subscriptions;
+		}
+
+
+		/**
+		 * @param \WP_Post $topic
+		 *
+		 * @return array
+		 */
+		function get_author_tags( $topic ) {
+			$tags = array();
+
+			if ( FMWP()->options()->get( 'reply_user_role' ) ) {
+				global $wp_roles;
+				$user = get_userdata( $topic->post_author );
+				$user_roles = FMWP()->user()->get_roles( $user );
+
+				if ( ! empty( $user_roles ) ) {
+					foreach ( $user_roles as $role ) {
+						$name = translate_user_role( $wp_roles->roles[ $role ]['name'] );
+						$tags[] = array(
+							'title' => $name,
+						);
+					}
+				}
+			}
+
+			return $tags;
 		}
 	}
 }

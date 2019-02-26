@@ -19,6 +19,7 @@ jQuery( document ).ready( function($) {
 	$(window).on( 'resize', function() {
 		fmwp_popup_resize( false );
 	});
+
 });
 
 function fmwp_popup_resize( animation ) {

@@ -1,3 +1,7 @@
+#wp-admin-bar-forumwp > .ab-item .ab-icon:before {
+  content: "\f125";
+  top: 2px; }
+
 .fmwp-button {
   height: 48px;
   border-radius: 26px;
@@ -32,14 +36,14 @@ a.fmwp-button {
   a.fmwp-button:hover, a.fmwp-button:focus, a.fmwp-button:active {
     color: #a3a3a3; }
   a.fmwp-button.fmwp-primary-button {
-    color: #e1edf6;
+    color: #fff;
     text-decoration: none;
     outline: none;
     cursor: pointer;
     transition: 0.2s;
     box-shadow: none; }
     a.fmwp-button.fmwp-primary-button:hover, a.fmwp-button.fmwp-primary-button:focus, a.fmwp-button.fmwp-primary-button:active {
-      color: #e1edf6; }
+      color: #fff; }
 
 .fmwp-user-avatar {
   box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);

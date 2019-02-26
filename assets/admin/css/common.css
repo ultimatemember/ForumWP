@@ -1,0 +1,3 @@
+#wp-admin-bar-forumwp > .ab-item .ab-icon:before {
+  content: "\f125";
+  top: 2px; }

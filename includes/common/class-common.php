@@ -28,6 +28,65 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'init',  array( &$this, 'register_post_statuses' ), 2 );
 
 			add_action( 'template_redirect', array( &$this, 'remove_wpautop' ), 9999 );
+
+			add_action( 'admin_bar_menu', array( &$this, 'toolbar_links' ), 999, 1 );
+		}
+
+
+		/**
+		 * @param \WP_Admin_Bar $wp_admin_bar
+		 */
+		function toolbar_links( $wp_admin_bar ) {
+			if ( ! is_user_logged_in() ) {
+				return;
+			}
+
+			if ( ! is_singular( array( 'fmwp_forum', 'fmwp_topic' ) ) ) {
+				return;
+			}
+
+
+			if ( ! current_user_can( 'manage_fmwp_forums' ) ) {
+				return;
+			}
+
+			$args = array(
+				'id'    => 'forumwp',
+				'title' => '<span class="ab-icon"></span>' . __( 'ForumWP', 'forumwp' ),
+				'meta'  => array(
+					'class' => 'fmwp-main-toolbar'
+				)
+			);
+
+			$wp_admin_bar->add_node( $args );
+
+			if ( is_singular( 'fmwp_forum' ) ) {
+
+				$args = array(
+					'parent'    => 'forumwp',
+					'id'        => 'fmwp_edit_forum',
+					'title'     => __( 'Edit Forum', 'forumwp' ),
+					'href'      => get_edit_post_link(),
+					'meta'      => array(
+						'class' => 'fmwp-child-toolbar'
+					)
+				);
+
+			} elseif ( is_singular( 'fmwp_topic' ) ) {
+
+				$args = array(
+					'parent'    => 'forumwp',
+					'id'        => 'fmwp_edit_topic',
+					'title'     => __( 'Edit Topic', 'forumwp' ),
+					'href'      => get_edit_post_link(),
+					'meta'      => array(
+						'class' => 'fmwp-child-toolbar'
+					)
+				);
+
+			}
+
+			$wp_admin_bar->add_node( $args );
 		}
 
 
@@ -35,7 +94,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * Remove wpautop filter for post content if it's UM core page
 		 */
 		function remove_wpautop() {
-			if ( FMWP()->rewrite()->is_core_page( 'user' ) ) {
+			if ( FMWP()->rewrite()->is_core_page( 'profile' ) ) {
 				remove_filter( 'the_content', 'wpautop' );
 			}
 		}

@@ -352,7 +352,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		function get_post_statuses() {
 			$order_statuses = apply_filters( 'fmwp_custom_post_statuses',
 				array(
-					'fmwp-reported'    => array(
+					'fmwp_reported'    => array(
 						'label'                     => _x( 'Reported', 'Reply status', 'forumwp' ),
 						'public'                    => false,
 						'exclude_from_search'       => false,
@@ -410,7 +410,13 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			$providers = apply_filters( 'fmwp_oembed_providers', $providers );
 			foreach ( $providers as $provider => $size ) {
 				if ( strstr( $url, $provider ) ) {
-					return wp_oembed_get( $url, $size );
+
+					$content = wp_oembed_get( $url, $size );
+					if ( 'youtube.com' === $provider ) {
+						$content = '<div class="fmwp-video-container">' . $content . '</div>';
+					}
+
+					return $content;
 				}
 			}
 
@@ -596,7 +602,15 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 				foreach ( $matches[1] as $match ) {
 					$user = get_user_by( 'login', $match );
 					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
-						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link">@' . $match . '</a>';
+
+						$args = apply_filters( 'fmwp_mention_link_args', array(), $user );
+						$tag_args = array();
+						foreach ( $args as $arg => $value ) {
+							$value = esc_attr( $value );
+							$tag_args[] = "{$arg}=\"{$value}\"";
+						}
+
+						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link" ' . implode( ' ', $tag_args ) . '>@' . $match . '</a>';
 						$content = str_replace( '@' . $match, $link, $content );
 					}
 				}
@@ -617,26 +631,27 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 * @param bool $echo
 		 */
 		function ajax_loader( $size, $display = 'absolute_center', $echo = true ) {
-			$border = round( $size * 0.08 );
-			$font_size = round( $size * 0.7 );
+			ob_start();
 
-			$style = '';
-			if ( $display == 'absolute_center' ) {
-				$style = 'position:absolute;left: calc(50% - ' . $font_size . 'px);
+			if ( ! FMWP()->shortcodes()->check_preloader_css( $size, $display ) ) {
+				$border = round( $size * 0.08 );
+				$font_size = round( $size * 0.7 );
+
+				$style = '';
+				if ( $display == 'absolute_center' ) {
+					$style = 'position:absolute;left: calc(50% - ' . $font_size . 'px);
 					top: calc(50% - ' . $font_size . 'px);';
-			}
-
-			ob_start(); ?>
-
-			<style type="text/css">
-				.fmwp-ajax-loading.fmwp-ajax-<?php echo $size ?> {
-					border-width: <?php echo $border ?>px;
-					font-size: <?php echo $font_size ?>px;
-					<?php echo $style ?>
-					width: <?php echo $size ?>px;
-					height: <?php echo $size ?>px;
 				}
-			</style>
+
+				$custom_css = '.fmwp-ajax-loading.fmwp-ajax-' . $size . ' {
+					border-width:' . $border . 'px;
+					font-size:' . $font_size . 'px;' . $style . '
+					width:' . $size . 'px;
+					height:' . $size . 'px;
+				}';
+
+				wp_add_inline_style( 'fmwp-common', $custom_css );
+			} ?>
 
 			<div class="fmwp-ajax-loading fmwp-ajax-<?php echo $size ?>"></div>
 

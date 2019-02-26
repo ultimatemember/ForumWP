@@ -88,8 +88,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$args = array_merge( $args, array(
 				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => FMWP()->options()->get( 'replies_per_page' ),
-				'post_status'       => 'publish',
+				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'post_parent'       => 0,
 				'paged'             => ! empty( $_POST['page'] ) ? $_POST['page'] : 1,
 				'orderby'           => $orderby,
@@ -133,7 +133,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'post_parent'       => $reply->ID,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'order_by'          => 'post_date',
 						'order'             => 'desc',
 						'fields'            => array( 'post_author' )
@@ -143,7 +143,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'post_parent'       => $reply->ID,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'fields'            => 'ids'
 					) );
 
@@ -155,7 +155,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 								'post_parent'       => $subpost_id,
 								'post_type'         => 'fmwp_reply',
 								'posts_per_page'    => -1,
-								'post_status'       => 'publish',
+								'post_status'       => array( 'publish', 'fmwp_reported' ),
 								'fields'            => 'ids'
 							) );
 
@@ -186,6 +186,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
 					}
 
+					$author_tags = $this->get_author_tags( $reply );
+
 					$reply_args = array(
 						'reply_id'          => $reply->ID,
 						'content'           => nl2br( $reply->post_content ),
@@ -207,6 +209,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'mention'           => '@' . $author->user_login,
 						'is_trashed'        => $this->is_trashed( $reply->ID ),
 						'can_edit'          => $can_edit,
+						'author_tags'       => $author_tags
 					);
 
 					$response[ $reply->ID ] = $reply_args;
@@ -269,7 +272,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'post_parent'       => $_REQUEST['reply_id'],
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'orderby'           => $orderby,
 				'order'             => $order,
 			) );
@@ -283,7 +286,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'post_parent'       => $reply->ID,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'order_by'          => 'post_date',
 						'order'             => 'desc',
 						'fields'            => array( 'post_author' )
@@ -311,6 +314,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
 					}
 
+					$author_tags = $this->get_author_tags( $reply );
+
 					$reply_args = array(
 						'reply_id'          => $reply->ID,
 						'content'           => nl2br( $reply->post_content ),
@@ -331,6 +336,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'total_replies'     => ! empty( $child_replies ) ? count( $child_replies ) : 0,
 						'mention'           => '@' . $author->user_login,
 						'can_edit'          => $can_edit,
+						'author_tags'       => $author_tags,
 					);
 
 					$response[ $reply->ID ] = $reply_args;
@@ -396,6 +402,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$parent_post = get_post( $reply->post_parent );
 			$subsub = ! empty( $parent_post->post_parent );
 
+			$author_tags = $this->get_author_tags( $reply );
+
 			$response = array(
 				'reply_id'          => $reply_id,
 				'post_parent'       => $reply->post_parent,
@@ -419,6 +427,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'total_replies'     => 0,
 				'is_trashed'        => false,
 				'can_edit'          => true,
+				'author_tags'       => $author_tags,
 			);
 
 			if ( ! empty( $reply->post_parent ) ) {
@@ -428,7 +437,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'post_parent'       => $reply->post_parent,
 					'post_type'         => 'fmwp_reply',
 					'posts_per_page'    => -1,
-					'post_status'       => 'publish',
+					'post_status'       => array( 'publish', 'fmwp_reported' ),
 					'order_by'          => 'post_date',
 					'order'             => 'desc',
 					'fields'            => array( 'post_author' )
@@ -438,7 +447,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'post_parent'       => $reply->post_parent,
 					'post_type'         => 'fmwp_reply',
 					'posts_per_page'    => -1,
-					'post_status'       => 'publish',
+					'post_status'       => array( 'publish', 'fmwp_reported' ),
 					'fields'            => 'ids'
 				) );
 
@@ -450,7 +459,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 							'post_parent'       => $subpost_id,
 							'post_type'         => 'fmwp_reply',
 							'posts_per_page'    => -1,
-							'post_status'       => 'publish',
+							'post_status'       => array( 'publish', 'fmwp_reported' ),
 							'fields'            => 'ids'
 						) );
 
@@ -552,14 +561,14 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			update_post_meta( $reply_id, 'fmwp_topic', $data['topic_id'] );
 
 			// Save item meta
-			update_post_meta( $reply_id, 'fmwp_oembed', $has_oEmbed );
+			//update_post_meta( $reply_id, 'fmwp_oembed', $has_oEmbed );
 
 			// shared a link
-			if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
+			/*if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
 				$output['link'] = FMWP()->set_url_meta( $shared_link, $reply_id );
 			} else {
 				delete_post_meta( $reply_id, 'fmwp_shared_link' );
-			}
+			}*/
 
 			if ( isset( $safe_content ) ) {
 				update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
@@ -615,7 +624,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'post_parent'       => $reply->ID,
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'order_by'          => 'post_date',
 				'order'             => 'desc',
 				'fields'            => array( 'post_author' )
@@ -637,6 +646,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$author = get_userdata( $reply->post_author );
 
+			$author_tags = $this->get_author_tags( $reply );
 			$response = array(
 				'reply_id'          => $reply_data['reply_id'],
 				'post_parent'       => $reply->post_parent,
@@ -660,6 +670,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'total_replies'     => count( $child_replies ),
 				'is_trashed'        => $this->is_trashed( $reply_data['reply_id'] ),
 				'can_edit'          => true,
+				'author_tags'       => $author_tags,
 			);
 
 			wp_send_json_success( $response );
@@ -722,14 +733,14 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			if ( ! is_wp_error( $reply_id ) ) {
 				// Save item meta
-				update_post_meta( $reply_id, 'fmwp_oembed', $has_oEmbed );
+				//update_post_meta( $reply_id, 'fmwp_oembed', $has_oEmbed );
 
 				// shared a link
-				if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
+				/*if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
 					FMWP()->set_url_meta( $shared_link, $reply_id );
 				} else {
 					delete_post_meta( $reply_id, 'fmwp_shared_link' );
-				}
+				}*/
 
 				if ( isset( $safe_content ) ) {
 					update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
@@ -830,7 +841,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'post_parent'       => $reply->ID,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'order_by'          => 'post_date',
 						'order'             => 'desc',
 						'fields'            => array( 'post_author' )
@@ -857,6 +868,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
 					}
 
+					$author_tags = $this->get_author_tags( $reply );
+
 					$child_replies[] = array(
 						'reply_id'          => $reply_id,
 						'post_parent'       => $reply->post_parent,
@@ -880,6 +893,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'total_replies'     => count( $subsub_replies ),
 						'is_trashed'        => $this->is_trashed( $reply_id ),
 						'can_edit'          => $can_edit,
+						'author_tags'       => $author_tags,
 					);
 				}
 			}
@@ -933,7 +947,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'post_parent'       => $reply_id,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'fields'            => 'ids'
 					) );
 
@@ -946,7 +960,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 									'post_parent'       => $sub_id,
 									'post_type'         => 'fmwp_reply',
 									'posts_per_page'    => -1,
-									'post_status'       => 'publish',
+									'post_status'       => array( 'publish', 'fmwp_reported' ),
 									'fields'            => 'ids'
 								) );
 
@@ -965,7 +979,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'post_parent'       => $reply_id,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'fields'            => 'ids'
 					) );
 
@@ -1334,8 +1348,14 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @return bool
 		 */
 		function is_flagged( $reply_id ) {
-			$is_flagged = get_post_meta( $reply_id, 'fmwp_flagged', true );
-			return ! empty( $is_flagged );
+			$post = get_post( $reply_id );
+
+			$is_flagged = false;
+			if ( $post->post_status == 'fmwp_reported' ) {
+				$is_flagged = true;
+			}
+			//$is_flagged = get_post_meta( $reply_id, 'fmwp_flagged', true );
+			return $is_flagged;
 		}
 
 
@@ -1355,6 +1375,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @param $user_id
 		 */
 		function add_flag( $reply_id, $user_id ) {
+
+			wp_update_post( array(
+				'ID'            => $reply_id,
+				'post_status'   => 'fmwp_reported',
+			) );
+
 			update_post_meta( $reply_id, 'fmwp_flagged', $user_id );
 		}
 
@@ -1366,6 +1392,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function remove_flag( $reply_id, $user_id ) {
 			$flagged_by = get_post_meta( $reply_id, 'fmwp_flagged', true );
 			if ( $user_id == $flagged_by ) {
+				wp_update_post( array(
+					'ID'            => $reply_id,
+					'post_status'   => 'publish',
+				) );
+
 				delete_post_meta( $reply_id, 'fmwp_flagged' );
 			}
 		}
@@ -1381,7 +1412,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'author'            => $user_id,
 				'order'             => 'desc'
 			), $args );
@@ -1413,7 +1444,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'include'           => $all_bookmark_ids,
 				'order'             => 'desc'
 			), $args );
@@ -1437,7 +1468,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'meta_query'        => array(
 					array(
 						'key'       => 'fmwp_likes',
@@ -1454,6 +1485,34 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			return $likes;
+		}
+
+
+
+		/**
+		 * @param \WP_Post $reply
+		 *
+		 * @return array
+		 */
+		function get_author_tags( $reply ) {
+			$tags = array();
+
+			if ( FMWP()->options()->get( 'reply_user_role' ) ) {
+				global $wp_roles;
+				$user = get_userdata( $reply->post_author );
+				$user_roles = FMWP()->user()->get_roles( $user );
+
+				if ( ! empty( $user_roles ) ) {
+					foreach ( $user_roles as $role ) {
+						$name = translate_user_role( $wp_roles->roles[ $role ]['name'] );
+						$tags[] = array(
+							'title' => $name,
+						);
+					}
+				}
+			}
+
+			return $tags;
 		}
 	}
 }

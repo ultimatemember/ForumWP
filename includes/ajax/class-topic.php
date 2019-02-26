@@ -32,8 +32,8 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$args = array(
 				'post_type'         => 'fmwp_topic',
-				'posts_per_page'    => FMWP()->options()->get( 'topics_per_page' ),
-				'post_status'       => 'publish',
+				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'paged'             => $_REQUEST['page'],
 			);
 
@@ -58,7 +58,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 					$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_topic',
 						'meta_value'        => $topic->ID,
 						'fields'            => array('ID', 'post_author'),

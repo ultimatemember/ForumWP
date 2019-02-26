@@ -35,7 +35,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			//get all forums not hidden
 			$forums = get_posts( array(
 				'post_type'         => 'fmwp_forum',
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'meta_query'        => array(
 					array(
 						'key'       => 'fmwp_visibility',
@@ -43,7 +43,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 						'compare'   => '!=',
 					)
 				),
-				'posts_per_page'    => FMWP()->options()->get( 'forums_per_page' ),
+				'posts_per_page'    => FMWP()->options()->get_variable( 'forums_per_page' ),
 				'paged'             => $_REQUEST['page'],
 			) );
 
@@ -54,7 +54,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 					$topics = get_posts( array(
 						'post_type'         => 'fmwp_topic',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum->ID,
 						'fields'            => 'ids'
@@ -64,7 +64,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 					$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum->ID,
 						'fields'            => array('ID', 'post_author'),

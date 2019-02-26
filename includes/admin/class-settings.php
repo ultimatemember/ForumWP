@@ -86,7 +86,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'register'  => array(
 					'title' => __( 'Registration', 'forumwp' ),
 				),
-				'user'      => array(
+				'profile'      => array(
 					'title' => __( 'User Profile', 'forumwp' ),
 				),
 				'forums'      => array(
@@ -193,7 +193,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 								),
 							),
 						),
-						'pagination'        => array(
+						/*'pagination'        => array(
 							'title'     => __( 'Pagination', 'forumwp' ),
 							'fields'    => array(
 								array(
@@ -218,7 +218,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'description'   => __( 'Number of replies to load per page', 'forumwp' ),
 								),
 							)
-						),
+						),*/
 						'topics'            => array(
 							'title'     => __( 'Topics', 'forumwp' ),
 							'fields'    => array(
@@ -226,7 +226,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'id'            => 'topic_tags',
 									'type'          => 'checkbox',
 									'label'         => __( 'Topic Tags', 'forumwp' ),
-									'description'   => __( 'Allow topics to have tags', 'forumwp' ),
+									'tooltip'   => __( 'Enable tags for topics', 'forumwp' ),
 								),
 								array(
 									'id'            => 'topic_throttle',
@@ -249,15 +249,22 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'id'            => 'reply_delete',
 									'type'          => 'select',
 									'size'          => 'small',
-									'label'         => __( 'What do with sub-replies on delete?', 'forumwp' ),
+									'label'         => __( 'Reply deletion: sub-reply action to take', 'forumwp' ),
 									'options'       => array(
 										'sub_delete'     => __( 'Delete all sub replies', 'forumwp' ),
 										'change_level'   => __( 'Change sub replies\' level', 'forumwp' ),
 									),
+									'tooltip'       => __( 'When a reply to a topic is removed/deleted, what would you like to happen to replies to that reply (sub replies)?', 'forumwp' ),
+								),
+								array(
+									'id'            => 'reply_user_role',
+									'type'          => 'checkbox',
+									'label'         => __( 'Show user role tag on replies', 'forumwp' ),
+									'tooltip'       => __( 'If turned on the role of the user will appear to the right of their name on topic page', 'forumwp' ),
 								),
 							)
 						),
-						'mentions'          => array(
+						/*'mentions'          => array(
 							'title'     => __( 'Mentions', 'forumwp' ),
 							'fields'    => array(
 								array(
@@ -266,7 +273,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'label'         => __( 'Open mention links in new tab?', 'forumwp' ),
 								),
 							)
-						),
+						),*/
 						'permalinks'        => array(
 							'title'     => __( 'Permalinks', 'forumwp' ),
 							'fields'    => array(
@@ -438,13 +445,10 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'reply_notice_login'            => __( 'You need to login to reply to this topic', 'forumwp' ),
 				'pagination_layout'             => '1',
 				'pagination_extra_pages'        => 2,
-				'forums_per_page'               => 20,
-				'topics_per_page'               => 20,
-				'replies_per_page'              => 20,
 				'topic_tags'                    => true,
 				'topic_throttle'                => 30,
 				'reply_throttle'                => 10,
-				'mentions_new_tab'              => false,
+//				'mentions_new_tab'              => false,
 				'forums_root'                   => 'forums',
 				'use_forums_root'               => true,
 				'forum_slug'                    => 'forum',

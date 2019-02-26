@@ -22,8 +22,16 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		var $options = array();
 
 
-
+		/**
+		 * @var array
+		 */
 		var $pages = array();
+
+
+		/**
+		 * @var array
+		 */
+		var $variables = array();
 
 
 		/**
@@ -31,6 +39,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function __construct() {
 			$this->init_variables();
+			$this->init_static_variables();
 		}
 
 
@@ -46,6 +55,18 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 					$this->pages[ $page_key ] = $this->get( $page_key . '_page' );
 				}
 			}
+		}
+
+
+		/**
+		 * Set variables
+		 */
+		function init_static_variables() {
+			$this->variables = apply_filters( 'fmwp_static_variables', array(
+				'forums_per_page'   => 20,
+				'topics_per_page'   => 20,
+				'replies_per_page'  => 20,
+			) );
 		}
 
 
@@ -135,6 +156,17 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 			return $settings_defaults[ $option_id ];
 		}
 
+
+		/**
+		 * @param string $key
+		 *
+		 * @return mixed
+		 */
+		function get_variable( $key ) {
+			$value = isset( $this->variables[ $key ] ) ? $this->variables[ $key ] : null;
+
+			return apply_filters( 'fmwp_get_variable', $value, $key );
+		}
 
 	}
 }

@@ -45,6 +45,31 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		}
 
 
+		/**
+		 *
+		 */
+		function ajax_subscribe() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['forum_id'] ) ) {
+				wp_send_json_error( __( 'Empty Forum ID', 'forumwp' ) );
+			}
+
+			if ( empty( $_POST['subscribe_action'] ) || ! in_array( $_POST['subscribe_action'], array( 'subscribe', 'unsubscribe' ) ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
+			$user_id = get_current_user_id();
+			if ( 'subscribe' === $_POST['subscribe_action'] ) {
+				FMWP()->user()->subscribe_forum( $user_id, $_POST['forum_id'] );
+			} elseif ( 'unsubscribe' === $_POST['subscribe_action'] ) {
+				FMWP()->user()->unsubscribe_forum( $user_id, $_POST['forum_id'] );
+			}
+
+			wp_send_json_success();
+		}
+
+
 		function ajax_get_forums() {
 			FMWP()->check_ajax_nonce();
 
@@ -53,7 +78,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			//get all forums not hidden
 			$forums = get_posts( array(
 				'post_type'         => 'fmwp_forum',
-				'post_status'       => 'publish',
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'meta_query'        => array(
 					array(
 						'key'       => 'fmwp_visibility',
@@ -61,7 +86,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						'compare'   => '!=',
 					)
 				),
-				'posts_per_page'    => FMWP()->options()->get( 'forums_per_page' ),
+				'posts_per_page'    => FMWP()->options()->get_variable( 'forums_per_page' ),
 				'paged'             => $_REQUEST['page'],
 			) );
 
@@ -72,7 +97,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					$topics = get_posts( array(
 						'post_type'         => 'fmwp_topic',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum->ID,
 						'fields'            => 'ids'
@@ -82,7 +107,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum->ID,
 						'fields'            => array('ID', 'post_author'),
@@ -198,7 +223,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					$topics = get_posts( array(
 						'post_type'         => 'fmwp_topic',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum_id,
 						'fields'            => 'ids',
@@ -210,7 +235,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					$posts = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => 'publish',
+						'post_status'       => array( 'publish', 'fmwp_reported' ),
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum_id,
 						'fields'            => 'ids',
@@ -231,6 +256,33 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			return $stats;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param array $args
+		 *
+		 * @return array
+		 */
+		function get_subscription_by_user( $user_id, $args ) {
+
+			$subscribed_forums = FMWP()->user()->subscription_forums( $user_id );
+
+			$args = array_merge( array(
+				'post_type'         => 'fmwp_forum',
+				'posts_per_page'    => -1,
+				'post_status'       => array( 'publish', 'fmwp_reported' ),
+				'includes'          => $subscribed_forums,
+				'order'             => 'desc',
+			), $args );
+
+			$subscriptions = get_posts( $args );
+			if ( empty( $subscriptions ) || is_wp_error( $subscriptions ) ) {
+				$subscriptions = array();
+			}
+
+			return $subscriptions;
 		}
 	}
 }

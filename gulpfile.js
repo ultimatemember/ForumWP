@@ -82,12 +82,36 @@ function front() {
 	parallel( js( 'front' ), css( 'front' ), min_css( 'front' ) );
 }
 
+function common_css() {
+	return src( ['assets/common/libs/tipsy/css/*.css', '!assets/common/tipsy/css/*.min.css'] )
+		.pipe( cleanCSS() )
+		.pipe( rename( { suffix: '.min' } ) )
+		.pipe( dest( 'assets/common/libs/tipsy/css' ) );
+}
+
+
+function common_js() {
+	return src( ['assets/common/libs/tipsy/js/*.js', '!assets/common/tipsy/js/*.min.js'] )
+		.pipe( uglify() )
+		.pipe( rename( { suffix: '.min' } ) )
+		.pipe( dest( 'assets/common/libs/tipsy/js' ) );
+}
+
+exports.common_css = common_css;
+exports.common_js = common_js;
+
+function common( done ) {
+	parallel( common_css, common_js );
+	done();
+}
+
 function fonts() {
 	parallel( fontsmax, fontsmin );
 }
 
 exports.admin = admin;
 exports.front = front;
+exports.common = common;
 exports.fonts = fonts;
 
 function defaultTask( done ) {

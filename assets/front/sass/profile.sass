@@ -45,21 +45,40 @@
       margin: 0
       padding: 0
       text-align: left
+    .#{$profile}user-stats
+      +flex( row, flex-start, stretch, nowrap )
+      span
+        margin-right: 10px
+    .#{$profile}user-top-info
+      font-size: 1em
+      color: $sub-color
+    .#{$profile}user-description
+      margin: 15px 0 0 0
     .#{$profile}tab-content
       +flex( column, flex-start, stretch, nowrap )
       margin: 10px 0 0 0
       padding: 0
       position: relative
       min-height: 240px
-      .#{$profile}user-stats
-        +flex( row, flex-start, stretch, nowrap )
-        span
-          margin-right: 10px
-      .#{$profile}user-description
-        margin: 15px 0 0 0
-      .#{$profile}user-top-info
-        font-size: 1em
-        color: $sub-color
+      .#{$profile}submenu
+        margin: 0 0 15px 0
+        padding: 0
+        +flex( row, flex-start, flex-end, nowrap )
+        li
+          list-style: none
+          border-bottom: 1px solid $border-color
+          padding: 3px 10px
+          a
+            +link( $link, $active-link )
+          &:hover
+            //background-color: $sub-color-hover
+          &.#{$prefix}active-tab, &.#{$prefix}trigger-active
+            //background-color: $sub-color
+            border: 1px solid $border-color
+            border-bottom: none
+            padding: 7px 10px 3px
+            a
+              font-weight: bold
 
       .#{$profile}topics-wrapper
         +flex( column, flex-start, stretch, nowrap )
@@ -122,10 +141,7 @@
 
       .#{$profile}likes-wrapper
         +flex( column, flex-start, stretch, nowrap )
-        .#{$profile}likes-section-title
-          font-size: 1.5em
-          margin: 0 0 10px 0
-        .#{$profile}topics-likes-wrapper
+        ##{$profile}topics-likes-wrapper
           margin: 0 0 20px 0
           .#{$profile}liked-topic-row
             +flex( column, flex-start, stretch, nowrap )
@@ -182,7 +198,7 @@
                       display: inline
                     .#{$prefix}fa-heart.far
                       display: none
-        .#{$profile}replies-likes-wrapper
+        ##{$profile}replies-likes-wrapper
           margin: 0 0 20px 0
           .#{$profile}liked-reply-row
             +flex( column, flex-start, stretch, nowrap )
@@ -234,13 +250,9 @@
                     .#{$prefix}fa-heart.far
                       display: none
 
-
       .#{$profile}bookmarks-wrapper
         +flex( column, flex-start, stretch, nowrap )
-        .#{$profile}bookmarks-section-title
-          font-size: 1.5em
-          margin: 0 0 10px 0
-        .#{$profile}topics-bookmarks-wrapper
+        ##{$profile}topics-bookmarks-wrapper
           margin: 0 0 20px 0
           .#{$profile}bookmark-topic-row
             +flex( column, flex-start, stretch, nowrap )
@@ -293,7 +305,7 @@
                       display: block
                     .#{$prefix}fa-bookmark.far
                       display: none
-        .#{$profile}replies-bookmarks-wrapper
+        ##{$profile}replies-bookmarks-wrapper
           margin: 0 0 20px 0
           .#{$profile}bookmark-reply-row
             +flex( column, flex-start, stretch, nowrap )
@@ -343,10 +355,7 @@
 
       .#{$profile}subscriptions-wrapper
         +flex( column, flex-start, stretch, nowrap )
-        .#{$profile}subscriptions-section-title
-          font-size: 1.5em
-          margin: 0 0 10px 0
-        .#{$profile}forums-subscriptions-wrapper
+        ##{$profile}forums-subscriptions-wrapper
           margin: 0 0 20px 0
           .#{$profile}subscription-forum-row
             +flex( column, flex-start, stretch, nowrap )
@@ -364,36 +373,35 @@
                 +link( $link, $active-link )
                 font-weight: bold
                 font-size: 1.2em
-            .#{$profile}bookmark-reply-forum-title
+            .#{$profile}subscription-forum-content-wrapper
               +flex( row, flex-start, stretch, nowrap )
-              width: 100%
-              margin: 0 0 10px 0
-              padding: 0
-              text-align: left
-              a
-                +link( $link, $active-link )
-            .#{$profile}bookmark-reply-content-wrapper
-              +flex( row, flex-start, stretch, nowrap )
-              .#{$profile}bookmark-reply-content
+              .#{$profile}subscription-forum-content
                 width: calc( 100% - 20px )
                 word-break: break-word
-              .#{$profile}bookmark-reply-bookmarks
+                .#{$profile}forum-stats
+                  +flex( row, flex-start, stretch, nowrap )
+                  width: 100%
+                  & > span
+                    width: 25%
+                  .#{$prefix}forum-stats
+                    color: $sub-color
+              .#{$profile}subscription-forum-subscribed
                 +flex( column, flex-start, stretch, nowrap )
                 text-align: right
                 width: 16px
                 margin-left: 4px
-                span.#{$topic}subscribe
+                span.#{$forum}subscribe
                   cursor: pointer
                   .#{$prefix}fa-bell
                     display: none
                   .#{$prefix}fa-bell-slash
                     display: inline
-                  &.#{$topic}subscribed
+                  &.#{$forum}subscribed
                     .#{$prefix}fa-bell-slash
                       display: none
                     .#{$prefix}fa-bell
                       display: inline
-        .#{$profile}topics-subscriptions-wrapper
+        ##{$profile}topics-subscriptions-wrapper
           margin: 0 0 20px 0
           .#{$profile}subscription-topic-row
             +flex( column, flex-start, stretch, nowrap )
@@ -416,13 +424,6 @@
               .#{$profile}subscription-topic-content
                 width: calc( 100% - 20px )
                 word-break: break-word
-                .#{$profile}topic-stats
-                  +flex( row, flex-start, stretch, nowrap )
-                  width: 100%
-                  & > span
-                    width: 25%
-                  .#{$prefix}topic-stats
-                    color: $sub-color
                 .#{$profile}topic-stats
                   +flex( row, flex-start, stretch, nowrap )
                   width: 100%

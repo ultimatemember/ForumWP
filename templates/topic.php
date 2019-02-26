@@ -8,7 +8,7 @@ if ( ! is_user_logged_in() ) {
 <script type="text/html" id="tmpl-fmwp-replies-list">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #>"
+			<div class="fmwp-reply-row <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_flagged ) { #>fmwp-reply-reported<# } #>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
 			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
@@ -25,7 +25,24 @@ if ( ! is_user_logged_in() ) {
 								<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
 									{{{reply.author}}}
 								</a>
+								<# if ( reply.author_tags.length ) { #>
+									<span class="fmwp-reply-author-tags-wrapper">
+										<# _.each( reply.author_tags, function( tag, key, list ) { #>
+											<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+												{{{tag.title}}}
+											</span>
+										<# }); #>
+									</span>
+								<# } #>
 								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
+								<span class="fmwp-reply-tags-wrapper">
+									<span class="fmwp-reply-tag fmwp-reply-tag-trashed">
+										<?php _e( 'Trashed', 'forumwp' ) ?>
+									</span>
+									<span class="fmwp-reply-tag fmwp-reply-tag-reported">
+										<?php _e( 'Reported', 'forumwp' ) ?>
+									</span>
+								</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
 								<?php if ( is_user_logged_in() ) { ?>
@@ -44,7 +61,12 @@ if ( ! is_user_logged_in() ) {
 									<# if ( reply.answers.length > 0 ) { #>
 										<span class="fmwp-reply-avatars">
 											<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ) ?>" class="fmwp-show-child-replies">
-												<span class="fmwp-replies-count">{{{reply.total_replies}}}</span> <?php _e( 'replies', 'forumwp' ) ?>
+												<span class="fmwp-replies-count">{{{reply.total_replies}}}</span>
+												<# if ( reply.total_replies == 1 ) { #>
+													 <?php _e( 'reply', 'forumwp' ) ?>
+												<# } else { #>
+													 <?php _e( 'replies', 'forumwp' ) ?>
+												<# } #>
 											</a>&nbsp;&nbsp;
 											<# _.each( reply.answers, function( user, key, list ) { #>
 												{{{user.avatar}}}
@@ -92,7 +114,12 @@ if ( ! is_user_logged_in() ) {
 		<# if ( data.answers.length > 0 ) { #>
 			<span class="fmwp-reply-avatars">
 				<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ) ?>" class="fmwp-show-child-replies fmwp-replies-loaded">
-					<span class="fmwp-replies-count">{{{data.total_replies}}}</span> <?php _e( 'replies', 'forumwp' ) ?>
+					<span class="fmwp-replies-count">{{{data.total_replies}}}</span>
+					<# if ( data.total_replies == 1 ) { #>
+						 <?php _e( 'reply', 'forumwp' ) ?>
+					<# } else { #>
+						 <?php _e( 'replies', 'forumwp' ) ?>
+					<# } #>
 				</a>&nbsp;&nbsp;
 				<# _.each( data.answers, function( user, key, list ) { #>
 					{{{user.avatar}}}
@@ -109,7 +136,7 @@ if ( ! is_user_logged_in() ) {
 <script type="text/html" id="tmpl-fmwp-child-replies">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #>"
+			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_flagged ) { #>fmwp-reply-reported<# } #>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
 			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
@@ -127,7 +154,24 @@ if ( ! is_user_logged_in() ) {
 								<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
 									{{{reply.author}}}
 								</a>
+								<# if ( reply.author_tags.length ) { #>
+									<span class="fmwp-reply-author-tags-wrapper">
+										<# _.each( reply.author_tags, function( tag, key, list ) { #>
+											<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+												{{{tag.title}}}
+											</span>
+										<# }); #>
+									</span>
+								<# } #>
 								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
+								<span class="fmwp-reply-tags-wrapper">
+									<span class="fmwp-reply-tag fmwp-reply-tag-trashed">
+										<?php _e( 'Trashed', 'forumwp' ) ?>
+									</span>
+									<span class="fmwp-reply-tag fmwp-reply-tag-reported">
+										<?php _e( 'Reported', 'forumwp' ) ?>
+									</span>
+								</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
 								<?php if ( is_user_logged_in() ) { ?>
@@ -146,7 +190,12 @@ if ( ! is_user_logged_in() ) {
 									<# if ( reply.answers.length > 0 ) { #>
 										<span class="fmwp-reply-avatars">
 											<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ) ?>" class="fmwp-show-child-replies">
-												<span class="fmwp-replies-count">{{{reply.total_replies}}}</span> <?php _e( 'replies', 'forumwp' ) ?>
+												<span class="fmwp-replies-count">{{{reply.total_replies}}}</span>
+												<# if ( reply.total_replies == 1 ) { #>
+													 <?php _e( 'reply', 'forumwp' ) ?>
+												<# } else { #>
+													 <?php _e( 'replies', 'forumwp' ) ?>
+												<# } #>
 											</a>&nbsp;&nbsp;
 											<# _.each( reply.answers, function( user, key, list ) { #>
 												{{{user.avatar}}}
@@ -192,7 +241,7 @@ if ( ! is_user_logged_in() ) {
 <script type="text/html" id="tmpl-fmwp-subsub-reply">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #>"
+			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_flagged ) { #>fmwp-reply-reported<# } #>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
 			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
@@ -209,7 +258,24 @@ if ( ! is_user_logged_in() ) {
 								<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
 									{{{reply.author}}}
 								</a>
+								<# if ( reply.author_tags.length ) { #>
+									<span class="fmwp-reply-author-tags-wrapper">
+										<# _.each( reply.author_tags, function( tag, key, list ) { #>
+											<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+												{{{tag.title}}}
+											</span>
+										<# }); #>
+									</span>
+								<# } #>
 								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
+								<span class="fmwp-reply-tags-wrapper">
+									<span class="fmwp-reply-tag fmwp-reply-tag-trashed">
+										<?php _e( 'Trashed', 'forumwp' ) ?>
+									</span>
+									<span class="fmwp-reply-tag fmwp-reply-tag-reported">
+										<?php _e( 'Reported', 'forumwp' ) ?>
+									</span>
+								</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
 								<?php if ( is_user_logged_in() ) { ?>
@@ -305,9 +371,22 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 						<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
 							<?php echo FMWP()->user()->display_name( $author ) ?>
 						</a>
+
+						<?php $topic_author_tags = FMWP()->topic()->get_author_tags( $topic );
+						if ( count( $topic_author_tags ) ) { ?>
+							<span class="fmwp-topic-author-tags-wrapper">
+								<?php foreach ( $topic_author_tags as $tag ) { ?>
+									<span class="fmwp-topic-tag <?php echo ! empty( $tag['class'] ) ? esc_attr( $tag['class'] ) : '' ?>">
+										<?php echo $tag['title'] ?>
+									</span>
+								<?php } ?>
+							</span>
+						<?php } ?>
+
 						<span class="fmwp-topic-subdata">
 							<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
 						</span>
+						<span class="fmwp-topic-tags-wrapper"></span>
 					</span>
 					<span class="fmwp-topic-top-actions">
 						<?php if ( is_user_logged_in() ) { ?>

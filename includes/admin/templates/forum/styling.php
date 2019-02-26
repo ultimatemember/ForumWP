@@ -29,5 +29,9 @@ global $post_id; ?>
 		)
 	) )->display(); ?>
 
+	<a href="https://docs.forumwpplugin.com/article/1475-creating-a-new-forum-in-wp-admin#forum-styling" target="_blank">
+		<?php _e( 'Learn more about forum styling', 'forumwp' ) ?>
+	</a>
+
 	<div class="clear"></div>
 </div>

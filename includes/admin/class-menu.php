@@ -23,6 +23,7 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 			add_action( 'admin_menu',  array( &$this, 'menu' ) );
 
 			add_action( 'admin_body_class', array( &$this, 'selected_menu' ) );
+			add_filter( 'submenu_file', array( &$this, 'wp_admin_submenu_filter' ) );
 		}
 
 
@@ -30,20 +31,52 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		 * Loaded core hook for external integrations
 		 */
 		function menu() {
-			add_menu_page( __( 'ForumWP', 'forumwp' ), __( 'ForumWP', 'forumwp' ), 'manage_options', 'forumwp', array( &$this, 'dashboard' ), 'dashicons-format-chat', 40 );
+			add_menu_page( __( 'ForumWP', 'forumwp' ), __( 'ForumWP', 'forumwp' ), 'manage_options', 'forumwp', '', 'dashicons-format-chat', 40 );
 
-			add_submenu_page( 'forumwp', __( 'Dashboard', 'forumwp' ), __( 'Dashboard', 'forumwp' ), 'manage_options', 'forumwp', array( &$this, 'dashboard' ) );
+			add_submenu_page( 'forumwp', __( 'Dashboard', 'forumwp' ), __( 'Dashboard', 'forumwp' ), 'manage_options', 'forumwp', '' );
 
 			add_submenu_page( 'forumwp', __( 'Forums', 'forumwp' ), __( 'Forums', 'forumwp' ), 'manage_options', 'edit.php?post_type=fmwp_forum' );
 			add_submenu_page( 'forumwp', __( 'Forum Categories', 'forumwp' ), __( 'Forum Categories', 'forumwp' ), 'manage_options', 'edit-tags.php?taxonomy=fmwp_forum_category&post_type=fmwp_forum' );
 			add_submenu_page( 'forumwp', __( 'Topics', 'forumwp' ), __( 'Topics', 'forumwp' ), 'manage_options', 'edit.php?post_type=fmwp_topic' );
-			add_submenu_page( 'forumwp', __( 'Topic Tags', 'forumwp' ), __( 'Topic Tags', 'forumwp' ), 'manage_options', 'edit-tags.php?taxonomy=fmwp_topic_tag&post_type=fmwp_topic' );
+
+			if ( FMWP()->options()->get( 'topic_tags' ) ) {
+				add_submenu_page( 'forumwp', __( 'Topic Tags', 'forumwp' ), __( 'Topic Tags', 'forumwp' ), 'manage_options', 'edit-tags.php?taxonomy=fmwp_topic_tag&post_type=fmwp_topic' );
+			}
+
 			add_submenu_page( 'forumwp', __( 'Replies', 'forumwp' ), __( 'Replies', 'forumwp' ), 'manage_options', 'edit.php?post_type=fmwp_reply' );
 
 			add_submenu_page( 'forumwp', __( 'Settings', 'forumwp' ), __( 'Settings', 'forumwp' ), 'manage_options', 'forumwp-settings', array( &$this, 'settings' ) );
 
 			add_submenu_page( 'forumwp', __( 'Add-ons', 'forumwp' ), __( 'Add-ons', 'forumwp' ), 'manage_options', 'forumwp-addons', array( &$this, 'addons' ) );
 		}
+
+
+		/**
+		 * Hide first submenu and replace to Forums
+		 * @param $submenu_file
+		 *
+		 * @return string
+		 */
+		function wp_admin_submenu_filter( $submenu_file ) {
+			global $plugin_page;
+
+			$hidden_submenus = array(
+				'forumwp',
+			);
+
+			// Select another submenu item to highlight (optional).
+			if ( $plugin_page && isset( $hidden_submenus[ $plugin_page ] ) ) {
+				$submenu_file = 'edit.php?post_type=fmwp_forum';
+			}
+
+			// Hide the submenu.
+			foreach ( $hidden_submenus as $submenu ) {
+				remove_submenu_page( 'forumwp', $submenu );
+			}
+
+			return $submenu_file;
+		}
+
 
 
 		/**
@@ -114,11 +147,9 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		}
 
 
-		function dashboard() {
-
-		}
-
-
+		/**
+		 * Settings page callback
+		 */
 		function settings() {
 			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( $_GET['tab'] );
 			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] );

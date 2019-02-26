@@ -5,7 +5,7 @@ $user = get_user_by( 'login', $user_login );
 
 $topics = FMWP()->topic()->get_topics_by_author( $user->ID, array(
 	'paged'             => 1,
-	'posts_per_page'    => FMWP()->options()->get( 'topics_per_page' ),
+	'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
 ) );
 
 FMWP()->shortcodes()->get_template_part( 'profile/js/topics-list' ); ?>

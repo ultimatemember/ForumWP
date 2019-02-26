@@ -5,7 +5,7 @@ $user = get_user_by( 'login', $user_login );
 
 $replies = FMWP()->reply()->get_replies_by_author( $user->ID, array(
 	'paged'             => 1,
-	'posts_per_page'    => FMWP()->options()->get( 'replies_per_page' ),
+	'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 ) );
 
 FMWP()->shortcodes()->get_template_part( 'profile/js/replies-list' ); ?>

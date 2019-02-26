@@ -27,11 +27,12 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		/**
 		 * @param int $user_id
 		 * @param bool|string $tab
+		 * @param bool|string $subtab
 		 *
 		 * @return string
 		 */
-		function get_profile_link( $user_id, $tab = false ) {
-			$profile_page_link = FMWP()->common()->get_preset_page_link( 'user' );
+		function get_profile_link( $user_id, $tab = false, $subtab = false ) {
+			$profile_page_link = FMWP()->common()->get_preset_page_link( 'profile' );
 
 			$user = get_userdata( $user_id );
 
@@ -39,6 +40,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$link = user_trailingslashit( $profile_page_link ) . urlencode( $user->user_login );
 				if ( ! empty( $tab ) ) {
 					$link .= '/' . $tab;
+
+					if ( ! empty( $subtab ) ) {
+						$link .= '/' . $subtab;
+					}
 				}
 			} else {
 				$args = array(
@@ -47,6 +52,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 				if ( ! empty( $tab ) ) {
 					$args['fmwp_profiletab'] = $tab;
+
+					if ( ! empty( $subtab ) ) {
+						$args['fmwp_profilesubtab'] = $subtab;
+					}
 				}
 
 				$link = add_query_arg( $args, $profile_page_link );
@@ -374,6 +383,26 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function get_replies_count( $user_id ) {
 			return count_user_posts( $user_id , 'fmwp_reply' );
+		}
+
+
+		/**
+		 * Get ForumWP user's role
+		 *
+		 *
+		 * @param int|\WP_User $user
+		 *
+		 * @return bool|string
+		 */
+		function get_roles( $user ) {
+			if ( is_numeric( $user ) ) {
+				$user = get_userdata( $user );
+				if ( empty( $user ) || is_wp_error( $user ) ) {
+					return false;
+				}
+			}
+
+			return $user->roles;
 		}
 	}
 }
