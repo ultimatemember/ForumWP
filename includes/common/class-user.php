@@ -301,7 +301,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_edit_reply( $user_id, $reply ) {
 			$can_edit = false;
 
-			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'editor' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 				$can_edit = true;
 			} else {
 				if ( $user_id == $reply->post_author ) {
@@ -321,7 +321,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_delete_reply( $user_id, $reply ) {
 			$can_delete = false;
-			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'editor' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 				$can_delete = true;
 			}
 
@@ -338,7 +338,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_edit_topic( $user_id, $topic ) {
 			$can_edit = false;
 
-			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'editor' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 				$can_edit = true;
 			} else {
 				if ( $user_id == $topic->post_author ) {
@@ -392,7 +392,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 *
 		 * @param int|\WP_User $user
 		 *
-		 * @return bool|string
+		 * @return bool|array
 		 */
 		function get_roles( $user ) {
 			if ( is_numeric( $user ) ) {
@@ -403,6 +403,23 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			}
 
 			return $user->roles;
+		}
+
+
+
+		function generate_card( $user_id ) {
+			$user = get_userdata( $user_id );
+
+			global $wp_query;
+
+			$wp_query->fmwp_user_card = $user;
+
+			ob_start();
+
+			FMWP()->shortcodes()->get_template_part( 'user_card' );
+
+			$content = ob_get_clean();
+			return $content;
 		}
 	}
 }

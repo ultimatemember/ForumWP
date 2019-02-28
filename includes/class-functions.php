@@ -213,7 +213,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					'has_archive'         => false,
 					'show_in_nav_menus'   => false,
 					'show_in_rest'        => true,
-					'taxonomies'            => array('fmwp_topic_tag')
+					'taxonomies'          => array( 'fmwp_topic_tag' )
 				),
 				'fmwp_reply' => array(
 					'labels'              => array(
@@ -252,6 +252,15 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					'show_in_rest'        => true,
 				)
 			);
+
+
+			if ( ! FMWP()->options()->get( 'forum_categories' ) ) {
+				unset( $cpt['fmwp_forum']['taxonomies'] );
+			}
+
+			if ( ! FMWP()->options()->get( 'topic_tags' ) ) {
+				unset( $cpt['fmwp_topic']['taxonomies'] );
+			}
 
 			return apply_filters( 'fmwp_cpt_list', $cpt );
 		}
@@ -339,6 +348,14 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					),
 				)
 			);
+
+			if ( ! FMWP()->options()->get( 'forum_categories' ) ) {
+				unset( $taxonomies['fmwp_forum_category'] );
+			}
+
+			if ( ! FMWP()->options()->get( 'topic_tags' ) ) {
+				unset( $taxonomies['fmwp_topic_tag'] );
+			}
 
 			return apply_filters( 'fmwp_custom_taxonomies_list', $taxonomies );
 		}
@@ -658,6 +675,17 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			<?php if ( $echo ) {
 				ob_get_flush();
 			}
+		}
+
+
+		/**
+		 * @param $key
+		 *
+		 * @return bool
+		 */
+		function is_feature_enabled( $key ) {
+			$features = FMWP()->options()->get( 'features' );
+			return in_array( $key, $features );
 		}
 	}
 }

@@ -4,6 +4,7 @@
 @import "suggest"
 @import "dropdown"
 @import "notice"
+@import "tooltip"
 
 .#{$topic}head
   font-size: 16px
@@ -26,16 +27,23 @@
   margin: 0 0 15px 0
   .#{$topic}base
     border-top: 1px solid $border-color
-    padding: 10px 15px 20px
+    padding: 10px 0 20px
     +flex( column, flex-start, stretch, nowrap )
     .#{$topic}base-header
       +flex( row, flex-start, stretch, nowrap )
       .#{$topic}avatar
         width: 60px
         margin-right: 33px
-        img
+        a
+          position: relative
+          display: block
           width: 60px
           height: 60px
+          img
+            width: 60px
+            height: 60px
+            &:hover
+              opacity: 0.85
       .#{$topic}data
         +flex( column, space-between, stretch, nowrap )
         width: calc( 100% - 93px )
@@ -153,7 +161,7 @@
     +flex( column, flex-start, stretch, nowrap )
     margin-bottom: 15px
     border-bottom: solid 1px $border-color
-    padding: 10px 15px
+    padding: 10px 0
     +background-transition(250)
     &:not(:first-child)
       margin-top: 5px
@@ -164,10 +172,17 @@
         margin-right: 33px
         width: 60px
         height: 60px
-        img
+        a
+          position: relative
+          display: block
           width: 60px
           height: 60px
-          +box-shadow
+          img
+            width: 60px
+            height: 60px
+            +box-shadow
+            &:hover
+              opacity: 0.85
       .#{$reply}content
         word-wrap: break-word
         margin-bottom: 15px
@@ -236,6 +251,9 @@
               height: 24px
               margin-right: 3px
               +box-shadow
+              cursor: pointer
+              &:hover
+                opacity: 0.85
             .#{$reply}more-answers
               border: 1px solid $border-color
               color: $border-color

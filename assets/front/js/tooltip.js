@@ -1,0 +1,49 @@
+jQuery( document ).ready( function() {
+    var offsetfromcursorY = 10;
+    var body = jQuery('body');
+
+    var hidetimeout;
+    var tooltip;
+
+    body.append( '<div id="fmwp-user-card-tooltip" class="fmwp-tooltip"></div>' );
+
+	jQuery( document.body ).on('mousemove', "[data-fmwp_tooltip]", function( eventObject ) {
+		var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
+
+		$data_tooltip = jQuery(this).attr( "data-fmwp_tooltip" );
+
+		var winheight = jQuery(window).innerHeight() - 20;
+
+		var coord = this.getBoundingClientRect();
+
+		if ( ! tipobj.is(':visible') ) {
+			var css = {};
+
+			css.left = 0;
+
+			if ( coord.y + tipobj.outerHeight()*1 + offsetfromcursorY < winheight ) {
+				css.top = parseInt( coord.height ) + offsetfromcursorY;
+				css.bottom = 'auto';
+			} else {
+				css.top = 'auto';
+				css.bottom = parseInt( coord.height ) + offsetfromcursorY;
+			}
+
+			tooltip = jQuery('<div>').append( tipobj.clone() );
+			tipobj.replaceWith('<div id="fmwp_tooltip_placeholder"></div>');
+
+			jQuery(this).append( tooltip.html() )
+				.find( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).html( $data_tooltip ).css( css ).show();
+		}
+
+		clearTimeout( hidetimeout );
+    }).on('mouseout', "[data-fmwp_tooltip]", function() {
+		var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
+
+		hidetimeout = setTimeout( function() {
+			tipobj.remove();
+			jQuery('#fmwp_tooltip_placeholder').replaceWith( jQuery( tooltip ).html() );
+
+		}, 100 );
+    });
+});

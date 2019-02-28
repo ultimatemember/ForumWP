@@ -44,11 +44,37 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_restore_reply', array( FMWP()->reply(), 'ajax_restore' ) );
 			add_action( 'wp_ajax_fmwp_delete_reply', array( FMWP()->reply(), 'ajax_delete' ) );
 
-			add_action( 'wp_ajax_fmwp_like_reply', array( FMWP()->reply(), 'ajax_like' ) );
-			add_action( 'wp_ajax_fmwp_bookmark_reply', array( FMWP()->reply(), 'ajax_bookmark' ) );
 
-			add_action( 'wp_ajax_fmwp_like_topic', array( FMWP()->topic(), 'ajax_like' ) );
-			add_action( 'wp_ajax_fmwp_bookmark_topic', array( FMWP()->topic(), 'ajax_bookmark' ) );
+			if ( FMWP()->is_feature_enabled( 'likes' ) ) {
+				add_action( 'wp_ajax_fmwp_like_reply', array( FMWP()->reply(), 'ajax_like' ) );
+				add_action( 'wp_ajax_fmwp_like_topic', array( FMWP()->topic(), 'ajax_like' ) );
+
+				add_action( 'wp_ajax_fmwp_profile_liked_topics', array( FMWP()->profile(), 'ajax_get_profile_liked_topics' ) );
+				add_action( 'wp_ajax_nopriv_fmwp_profile_liked_topics', array( FMWP()->profile(), 'ajax_get_profile_liked_topics' ) );
+				add_action( 'wp_ajax_fmwp_profile_liked_replies', array( FMWP()->profile(), 'ajax_get_profile_liked_replies' ) );
+				add_action( 'wp_ajax_nopriv_fmwp_profile_liked_replies', array( FMWP()->profile(), 'ajax_get_profile_liked_replies' ) );
+			}
+
+			if ( FMWP()->is_feature_enabled( 'bookmarks' ) ) {
+				add_action( 'wp_ajax_fmwp_bookmark_reply', array( FMWP()->reply(), 'ajax_bookmark' ) );
+				add_action( 'wp_ajax_fmwp_bookmark_topic', array( FMWP()->topic(), 'ajax_bookmark' ) );
+
+				add_action( 'wp_ajax_fmwp_profile_bookmarked_topics', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_topics' ) );
+				add_action( 'wp_ajax_nopriv_fmwp_profile_bookmarked_topics', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_topics' ) );
+				add_action( 'wp_ajax_fmwp_profile_bookmarked_replies', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_replies' ) );
+				add_action( 'wp_ajax_nopriv_fmwp_profile_bookmarked_replies', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_replies' ) );
+			}
+
+			if ( FMWP()->is_feature_enabled( 'subscriptions' ) ) {
+				add_action( 'wp_ajax_fmwp_subscribe_forum', array( FMWP()->forum(), 'ajax_subscribe' ) );
+
+				add_action( 'wp_ajax_fmwp_profile_subscribed_forums', array( FMWP()->profile(), 'ajax_get_profile_subscribed_forums' ) );
+				add_action( 'wp_ajax_nopriv_fmwp_profile_subscribed_forums', array( FMWP()->profile(), 'ajax_get_profile_subscribed_forums' ) );
+				add_action( 'wp_ajax_fmwp_profile_subscribed_topics', array( FMWP()->profile(), 'ajax_get_profile_subscribed_topics' ) );
+				add_action( 'wp_ajax_nopriv_fmwp_profile_subscribed_topics', array( FMWP()->profile(), 'ajax_get_profile_subscribed_topics' ) );
+			}
+
+
 			add_action( 'wp_ajax_fmwp_flag_topic', array( FMWP()->topic(), 'ajax_flag' ) );
 			add_action( 'wp_ajax_fmwp_unflag_topic', array( FMWP()->topic(), 'ajax_unflag' ) );
 			add_action( 'wp_ajax_fmwp_subscribe_topic', array( FMWP()->topic(), 'ajax_subscribe' ) );
@@ -57,9 +83,6 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_restore_topic', array( FMWP()->topic(), 'ajax_restore' ) );
 			add_action( 'wp_ajax_fmwp_delete_topic', array( FMWP()->topic(), 'ajax_delete' ) );
 
-			add_action( 'wp_ajax_fmwp_subscribe_forum', array( FMWP()->forum(), 'ajax_subscribe' ) );
-
-
 			add_action( 'wp_ajax_fmwp_profile_get_content', array( FMWP()->profile(), 'ajax_get_tab_content' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_profile_get_content', array( FMWP()->profile(), 'ajax_get_tab_content' ) );
 
@@ -67,21 +90,6 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_nopriv_fmwp_profile_topics', array( FMWP()->profile(), 'ajax_get_profile_topics' ) );
 			add_action( 'wp_ajax_fmwp_profile_replies', array( FMWP()->profile(), 'ajax_get_profile_replies' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_profile_replies', array( FMWP()->profile(), 'ajax_get_profile_replies' ) );
-
-			add_action( 'wp_ajax_fmwp_profile_liked_topics', array( FMWP()->profile(), 'ajax_get_profile_liked_topics' ) );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_liked_topics', array( FMWP()->profile(), 'ajax_get_profile_liked_topics' ) );
-			add_action( 'wp_ajax_fmwp_profile_liked_replies', array( FMWP()->profile(), 'ajax_get_profile_liked_replies' ) );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_liked_replies', array( FMWP()->profile(), 'ajax_get_profile_liked_replies' ) );
-
-			add_action( 'wp_ajax_fmwp_profile_bookmarked_topics', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_topics' ) );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_bookmarked_topics', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_topics' ) );
-			add_action( 'wp_ajax_fmwp_profile_bookmarked_replies', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_replies' ) );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_bookmarked_replies', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_replies' ) );
-
-			add_action( 'wp_ajax_fmwp_profile_subscribed_forums', array( FMWP()->profile(), 'ajax_get_profile_subscribed_forums' ) );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_subscribed_forums', array( FMWP()->profile(), 'ajax_get_profile_subscribed_forums' ) );
-			add_action( 'wp_ajax_fmwp_profile_subscribed_topics', array( FMWP()->profile(), 'ajax_get_profile_subscribed_topics' ) );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_subscribed_topics', array( FMWP()->profile(), 'ajax_get_profile_subscribed_topics' ) );
 		}
 	}
 }

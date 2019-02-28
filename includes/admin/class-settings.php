@@ -167,7 +167,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 										'bookmarks'     => __( 'Bookmarks', 'forumwp' ),
 										'likes'         => __( 'Likes', 'forumwp' ),
 										'subscriptions' => __( 'Subscriptions', 'forumwp' ),
-										'alerts'        => __( 'Alerts', 'forumwp' ),
 									),
 									'columns'       => 1,
 								),
@@ -219,6 +218,17 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 								),
 							)
 						),*/
+						'forums'            => array(
+							'title'     => __( 'Forums', 'forumwp' ),
+							'fields'    => array(
+								array(
+									'id'            => 'forum_categories',
+									'type'          => 'checkbox',
+									'label'         => __( 'Forum Categories', 'forumwp' ),
+									'tooltip'       => __( 'Enable categories for forums', 'forumwp' ),
+								)
+							)
+						),
 						'topics'            => array(
 							'title'     => __( 'Topics', 'forumwp' ),
 							'fields'    => array(
@@ -438,13 +448,13 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'bookmarks',
 					'likes',
 					'subscriptions',
-					'alerts'
 				),
 				'default_role'                  => 'participant',
 				'publish_notice_login'          => __( 'You need to login to create a topic', 'forumwp' ),
 				'reply_notice_login'            => __( 'You need to login to reply to this topic', 'forumwp' ),
 				'pagination_layout'             => '1',
 				'pagination_extra_pages'        => 2,
+				'forum_categories'              => true,
 				'topic_tags'                    => true,
 				'topic_throttle'                => 30,
 				'reply_throttle'                => 10,

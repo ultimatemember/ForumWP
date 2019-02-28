@@ -21,9 +21,7 @@ $replies = get_posts( array(
 	'fields'            => 'ids',
 	'author'            =>  $author_id,
 ) );
-$replies_count = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
-
-$ip_address = get_post_meta( $post->ID, 'fmwp-author-ip', true ); ?>
+$replies_count = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0; ?>
 
 	<div class="fmwp-metabox">
 		<div class="fmwp-metabox-card">
@@ -47,11 +45,3 @@ $ip_address = get_post_meta( $post->ID, 'fmwp-author-ip', true ); ?>
 		<label class="screen-reader-text" for="fmwp_type"><?php _e( 'Replies', 'forumwp' ) ?></label>
 		<span><?php echo $replies_count ?></span>
 	</p>
-
-<?php if ( ! empty( $ip_address ) ) { ?>
-	<p>
-		<strong class="label"><?php _e( 'IP address', 'forumwp' ) ?></strong>
-		<label class="screen-reader-text" for="fmwp_type"><?php _e( 'IP address', 'forumwp' ) ?></label>
-		<span><?php echo $ip_address ?></span>
-	</p>
-<?php } ?>

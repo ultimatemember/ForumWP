@@ -294,6 +294,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 				FMWP()->admin()->ajax_hooks();
 				FMWP()->ajax_hooks();
 				FMWP()->admin()->columns();
+				FMWP()->shortcodes();
 			} elseif ( $this->is_request( 'admin' ) ) {
 				FMWP()->admin()->menu();
 				FMWP()->admin()->metabox();

@@ -37,7 +37,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			update_user_meta( $post->post_author, 'fmwp_latest_reply_date', time() );
 
 			$ip = ! empty( $_SERVER['REMOTE_ADDR'] ) ? $_SERVER['REMOTE_ADDR'] : '';
-			update_post_meta( $post_ID, 'fmwp-author-ip', $ip );
 			update_post_meta( $post_ID, 'fmwp_likes', array() );
 			update_post_meta( $post_ID, 'fmwp_likes_count', 0 );
 		}
@@ -209,7 +208,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'mention'           => '@' . $author->user_login,
 						'is_trashed'        => $this->is_trashed( $reply->ID ),
 						'can_edit'          => $can_edit,
-						'author_tags'       => $author_tags
+						'author_tags'       => $author_tags,
+						'author_card'       => FMWP()->user()->generate_card( $author->ID )
 					);
 
 					$response[ $reply->ID ] = $reply_args;
@@ -337,6 +337,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'mention'           => '@' . $author->user_login,
 						'can_edit'          => $can_edit,
 						'author_tags'       => $author_tags,
+						'author_card'       => FMWP()->user()->generate_card( $author->ID )
 					);
 
 					$response[ $reply->ID ] = $reply_args;
@@ -428,6 +429,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'is_trashed'        => false,
 				'can_edit'          => true,
 				'author_tags'       => $author_tags,
+				'author_card'       => FMWP()->user()->generate_card( $author->ID )
 			);
 
 			if ( ! empty( $reply->post_parent ) ) {
@@ -671,6 +673,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'is_trashed'        => $this->is_trashed( $reply_data['reply_id'] ),
 				'can_edit'          => true,
 				'author_tags'       => $author_tags,
+				'author_card'       => FMWP()->user()->generate_card( $author->ID )
 			);
 
 			wp_send_json_success( $response );
@@ -894,6 +897,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'is_trashed'        => $this->is_trashed( $reply_id ),
 						'can_edit'          => $can_edit,
 						'author_tags'       => $author_tags,
+						'author_card'       => FMWP()->user()->generate_card( $author->ID )
 					);
 				}
 			}
@@ -1513,6 +1517,16 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			return $tags;
+		}
+
+
+		function status_tags() {
+			$statuses = apply_filters( 'fmwp_reply_status_tags', array(
+				'trashed'   => __( 'Trashed', 'forumwp' ),
+				'reported'  => __( 'Reported', 'forumwp' ),
+			) );
+
+			return $statuses;
 		}
 	}
 }

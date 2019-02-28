@@ -129,6 +129,10 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				'visibility'    => __( 'Visibility', 'forumwp' ),
 			);
 
+			if ( ! FMWP()->options()->get( 'forum_categories' ) ) {
+				unset( $additional_columns['category'] );
+			}
+
 			return FMWP()->array_insert_before( $columns, 'author', $additional_columns );
 		}
 
@@ -185,10 +189,15 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		 */
 		function topic_columns( $columns ) {
 			$additional_columns = array(
-				'forum'     => __( 'Forum', 'forumwp' ),
-				'type'      => __( 'Type', 'forumwp' ),
-				'status'    => __( 'Status', 'forumwp' ),
+				'forum'         => __( 'Forum', 'forumwp' ),
+				'type'          => __( 'Type', 'forumwp' ),
+				'topic_tags'    => __( 'Tags', 'forumwp' ),
+				'status'        => __( 'Status', 'forumwp' ),
 			);
+
+			if ( ! FMWP()->options()->get( 'topic_tags' ) ) {
+				unset( $additional_columns['topic_tags'] );
+			}
 
 			return FMWP()->array_insert_before( $columns, 'author', $additional_columns );
 		}
@@ -219,6 +228,21 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					$status = get_post_meta( $id, 'fmwp_status', true );
 					$status = ! empty( FMWP()->topic()->statuses[ $status ] ) ? FMWP()->topic()->statuses[ $status ] : $status;
 					echo $status;
+					break;
+				case 'topic_tags':
+					$terms = wp_get_post_terms(
+						$id,
+						'fmwp_topic_tag',
+						array(
+							'orderby'   => 'name',
+							'order'     => 'ASC',
+							'fields'    => 'names'
+						)
+					);
+
+					if ( ! empty( $terms ) ) {
+						echo implode( ',', $terms );
+					}
 					break;
 			}
 		}

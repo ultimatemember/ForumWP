@@ -1,3 +1,7 @@
-#wp-admin-bar-forumwp > .ab-item .ab-icon:before {
-  content: "\f125";
+#wp-admin-bar-fmwp_edit_topic > .ab-item .ab-icon:before {
+  content: "\f464";
+  top: 2px; }
+
+#wp-admin-bar-fmwp_edit_forum > .ab-item .ab-icon:before {
+  content: "\f464";
   top: 2px; }

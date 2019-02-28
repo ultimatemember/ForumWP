@@ -27,12 +27,11 @@
 						<# } #>
 						<span class="fmwp-reply-subdata fmwp-reply-date">{{{data.beauty_date}}}</span>
 						<span class="fmwp-reply-tags-wrapper">
-							<span class="fmwp-reply-tag fmwp-reply-tag-trashed">
-								<?php _e( 'Trashed', 'forumwp' ) ?>
-							</span>
-							<span class="fmwp-reply-tag fmwp-reply-tag-reported">
-								<?php _e( 'Reported', 'forumwp' ) ?>
-							</span>
+							<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
+								<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
+									<?php echo $label ?>
+								</span>
+							<?php } ?>
 						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
@@ -71,17 +70,23 @@
 						<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
 							<i class="fas fmwp-fa-reply"></i>
 						</span>
-						<span class="fmwp-reply-likes-wrapper">
-							<span class="fmwp-reply-likes-counter">{{{data.likes}}}</span>
-							<span class="fmwp-reply-like <# if ( data.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
-								<i class="fas fmwp-fa-heart"></i>
-								<i class="far fmwp-fa-heart"></i>
+
+						<?php if ( FMWP()->is_feature_enabled( 'likes' ) ) { ?>
+							<span class="fmwp-reply-likes-wrapper">
+								<span class="fmwp-reply-likes-counter">{{{data.likes}}}</span>
+								<span class="fmwp-reply-like <# if ( data.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+									<i class="fas fmwp-fa-heart"></i>
+									<i class="far fmwp-fa-heart"></i>
+								</span>
 							</span>
-						</span>
-						<span class="fmwp-reply-bookmark <# if ( data.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
-							<i class="far fmwp-fa-bookmark"></i>
-							<i class="fas fmwp-fa-bookmark"></i>
-						</span>
+						<?php }
+
+						if ( FMWP()->is_feature_enabled( 'bookmarks' ) ) { ?>
+							<span class="fmwp-reply-bookmark <# if ( data.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+								<i class="far fmwp-fa-bookmark"></i>
+								<i class="fas fmwp-fa-bookmark"></i>
+							</span>
+						<?php } ?>
 						<!--<span class="fmwp-reply-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
 							<i class="fas fmwp-fa-share-alt"></i>
 						</span>-->
@@ -125,12 +130,11 @@
 						<# } #>
 						<span class="fmwp-reply-subdata fmwp-reply-date">{{{data.beauty_date}}}</span>
 						<span class="fmwp-reply-tags-wrapper">
-							<span class="fmwp-reply-tag fmwp-reply-tag-trashed">
-								<?php _e( 'Trashed', 'forumwp' ) ?>
-							</span>
-							<span class="fmwp-reply-tag fmwp-reply-tag-reported">
-								<?php _e( 'Reported', 'forumwp' ) ?>
-							</span>
+							<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
+								<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
+									<?php echo $label ?>
+								</span>
+							<?php } ?>
 						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">

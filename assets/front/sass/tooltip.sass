@@ -1,0 +1,51 @@
+@import "color"
+@import "selectors"
+@import "mixins"
+
+.#{$prefix}tooltip
+  z-index: 200
+  display: none
+  background-color: $white
+  padding: 10px
+  +border-radius( 5px, 5px, 5px, 5px )
+  +box-shadow
+  word-wrap: break-word
+##{$user-card}tooltip
+  position: absolute
+  width: 170px
+  height: 170px
+
+.#{$user-card}wrapper
+  +flex( column, flex-start, center, nowrap )
+  margin: 0
+  width: 150px
+  height: 150px
+  font-size: 14px
+  color: $link
+  cursor: default
+  .#{$user-card}avatar
+    text-align: center
+    margin: 0 0 10px 0
+  .#{$user-card}content
+    +flex( column, flex-start, center, nowrap )
+    .#{$user-card}name
+      text-align: left
+    .#{$user-card}tags
+      +flex( row, space-between, stretch, nowrap )
+      padding: 0 10px
+      .#{$user-card}tag
+        border: 1px solid $border-color
+        +border-radius( 3px,3px,3px,3px )
+        font-size: 0.8em
+        padding: 3px 5px
+        margin-right: 3px
+        line-height: 1
+        cursor: default
+    .#{$user-card}description
+      text-align: center
+    .#{$user-card}stats
+      +flex( row, space-between, stretch, nowrap )
+      span
+        margin-right: 10px
+      & > :last-child
+        margin: 0

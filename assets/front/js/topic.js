@@ -158,6 +158,13 @@ jQuery( document ).ready( function($) {
 			} else {
 				data.dropdown_layout.find('.fmwp-edit-reply').hide();
 			}
+
+			if ( data.obj.closest( '.fmwp-reply-row' ).data('spam') ) {
+				data.dropdown_layout.find('.fmwp-mark-spam-reply').hide();
+			} else {
+				data.dropdown_layout.find('.fmwp-mark-spam-reply').show();
+			}
+
 		} else if ( data.element === '.fmwp-topic-top-actions-dropdown' && data.trigger === 'click' ) {
 			if ( data.obj.closest( '.fmwp-topic-base' ).data('flagged') ) {
 				data.dropdown_layout.find('.fmwp-report-topic').hide();
@@ -166,6 +173,7 @@ jQuery( document ).ready( function($) {
 				data.dropdown_layout.find('.fmwp-report-topic').show();
 				data.dropdown_layout.find('.fmwp-unreport-topic').hide();
 			}
+
 			if ( data.obj.closest( '.fmwp-topic-base' ).data('trashed') ) {
 				data.dropdown_layout.find('.fmwp-trash-topic').hide();
 				data.dropdown_layout.find('.fmwp-restore-topic').show();
@@ -174,6 +182,30 @@ jQuery( document ).ready( function($) {
 				data.dropdown_layout.find('.fmwp-trash-topic').show();
 				data.dropdown_layout.find('.fmwp-restore-topic').hide();
 				data.dropdown_layout.find('.fmwp-remove-topic').hide();
+			}
+
+
+			if ( data.obj.closest( '.fmwp-topic-base' ).data('spam') ) {
+				data.dropdown_layout.find('.fmwp-mark-spam-topic').hide();
+			} else {
+				data.dropdown_layout.find('.fmwp-mark-spam-topic').show();
+			}
+
+			if ( data.obj.closest( '.fmwp-topic-base' ).data('pin') ) {
+				data.dropdown_layout.find('.fmwp-pin-topic').hide();
+				data.dropdown_layout.find('.fmwp-unpin-topic').show();
+			} else {
+				data.dropdown_layout.find('.fmwp-pin-topic').show();
+				data.dropdown_layout.find('.fmwp-unpin-topic').hide();
+			}
+
+
+			if ( data.obj.closest( '.fmwp-topic-base' ).data('lock') ) {
+				data.dropdown_layout.find('.fmwp-lock-topic').hide();
+				data.dropdown_layout.find('.fmwp-unlock-topic').show();
+			} else {
+				data.dropdown_layout.find('.fmwp-lock-topic').show();
+				data.dropdown_layout.find('.fmwp-unlock-topic').hide();
 			}
 		} /*else if ( data.element === '.fmwp-topic-sort' && data.trigger === 'click' ) {
 			var current_order = data.obj.parents('.fmwp-topic-content').find('.fmwp-topic-wrapper').data('order');

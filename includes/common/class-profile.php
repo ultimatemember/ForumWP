@@ -393,33 +393,6 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 
 
 		/**
-		 * @param \WP_User $user
-		 *
-		 * @return array
-		 */
-/*		function get_profile_tab_data( $user ) {
-			/*$topics = FMWP()->user()->get_topics_count( $user->ID );
-			$replies = FMWP()->user()->get_replies_count( $user->ID );
-
-			$date = date_i18n( FMWP()->datetime_format( 'date' ), strtotime( $user->user_registered ) );
-			$url = $user->user_url;
-
-			$user_description = get_user_meta( $user->ID, 'description', true );
-			$user_description = nl2br( $user_description );
-
-			$data = array(
-				/*'topics'            => $topics,
-				'replies'           => $replies,
-				'user_registered'   => $date,
-				'url'               => $url,
-				'description'       => $user_description
-			);
-
-			return $data;
-		}*/
-
-
-		/**
 		 * @param $user
 		 *
 		 * @return array
@@ -446,75 +419,6 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 		 * @return array
 		 */
 		function get_likes_tab_data( $user ) {
-
-			/*$topics = array();
-			$replies = array();
-
-			$topic_likes = FMWP()->topic()->get_likes_by_author( $user->ID, array(
-				'paged'             => 1,
-				'posts_per_page'    => FMWP()->options()->get( 'topics_per_page' ),
-			) );
-
-			if ( ! empty( $topic_likes ) ) {
-				foreach ( $topic_likes as $topic ) {
-					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-					$forum = get_post( $forum_id );
-
-					$topics[] = array(
-						'id'            => $topic->ID,
-						'url'           => get_permalink( $topic->ID ),
-						'title'         => $topic->post_title,
-						'content'       => apply_filters( 'the_content', $topic->post_content, $topic->ID ),
-						'forum_url'     => get_permalink( $forum_id ),
-						'forum_title'   => $forum->post_title,
-						'replies'       => FMWP()->topic()->get_statistics( $topic->ID, 'replies' ),
-						'views'         => FMWP()->topic()->get_statistics( $topic->ID, 'views' ),
-						'date'          => human_time_diff( strtotime( $topic->post_date ) ),
-					);
-				}
-			}
-
-			$reply_likes = FMWP()->reply()->get_likes_by_author( $user->ID, array(
-				'paged'             => 1,
-				'posts_per_page'    => FMWP()->options()->get( 'replies_per_page' ),
-			) );
-
-			if ( ! empty( $reply_likes ) ) {
-				foreach ( $reply_likes as $reply ) {
-					$topic_id = FMWP()->reply()->get_topic_id( $reply->ID );
-					$topic = get_post( $topic_id );
-					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-					$forum = get_post( $forum_id );
-
-					$replies[] = array(
-						'id' => $reply->ID,
-						'topic_url'     => get_permalink( $topic_id ),
-						'topic_title'   => $topic->post_title,
-						'forum_url'     => get_permalink( $forum_id ),
-						'forum_title'   => $forum->post_title,
-						'content'       => apply_filters( 'the_content', $reply->post_content, $reply->ID )
-					);
-				}
-			}
-
-			$data = array(
-				'topics'    => $topics,
-				'replies'   => $replies,
-			);*/
-
-			/*$active_subtab = false;
-			$submenu_items = FMWP()->profile()->get_profile_subtabs( $user, 'likes' );
-			if ( ! empty( $submenu_items ) ) {
-				$slug_array = array_keys( $submenu_items );
-				$active_subtab = get_query_var( 'fmwp_profilesubtab' );
-				$active_subtab = empty( $active_subtab ) ? $slug_array[0] : $active_subtab;
-			}
-
-			$data = array(
-				'subtabs'       => empty( $submenu_items ) ? array() : $submenu_items,
-				'active_subtab' => $active_subtab,
-			);*/
-
 			$data = $this->get_ajax_subtabs_data( 'likes', $user );
 
 			return $data;
@@ -763,7 +667,6 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 		 */
 		function tabs_list() {
 			$tabs = array(
-//				'profile'       => __( 'Profile', 'forumwp' ),
 				'topics'        => __( 'Topics', 'forumwp' ),
 				'replies'       => __( 'Replies', 'forumwp' ),
 				'likes'         => __( 'Likes', 'forumwp' ),
@@ -771,6 +674,13 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'subscriptions' => __( 'Subscriptions', 'forumwp' ),
 				'edit'          => __( 'Edit Profile', 'forumwp' ),
 			);
+
+			$features = array( 'likes', 'bookmarks', 'subscriptions' );
+			foreach ( $features as $feature ) {
+				if ( ! FMWP()->is_feature_enabled( $feature ) ) {
+					unset( $tabs[ $feature ] );
+				}
+			}
 
 			$tabs = apply_filters( 'fmwp_profile_tabs', $tabs );
 			return $tabs;

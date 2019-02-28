@@ -35,10 +35,14 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 
 			add_submenu_page( 'forumwp', __( 'Dashboard', 'forumwp' ), __( 'Dashboard', 'forumwp' ), 'manage_options', 'forumwp', '' );
 
-			add_submenu_page( 'forumwp', __( 'Forums', 'forumwp' ), __( 'Forums', 'forumwp' ), 'manage_options', 'edit.php?post_type=fmwp_forum' );
-			add_submenu_page( 'forumwp', __( 'Forum Categories', 'forumwp' ), __( 'Forum Categories', 'forumwp' ), 'manage_options', 'edit-tags.php?taxonomy=fmwp_forum_category&post_type=fmwp_forum' );
-			add_submenu_page( 'forumwp', __( 'Topics', 'forumwp' ), __( 'Topics', 'forumwp' ), 'manage_options', 'edit.php?post_type=fmwp_topic' );
 
+			add_submenu_page( 'forumwp', __( 'Forums', 'forumwp' ), __( 'Forums', 'forumwp' ), 'manage_options', 'edit.php?post_type=fmwp_forum' );
+			if ( FMWP()->options()->get( 'forum_categories' ) ) {
+				add_submenu_page( 'forumwp', __( 'Forum Categories', 'forumwp' ), __( 'Forum Categories', 'forumwp' ), 'manage_options', 'edit-tags.php?taxonomy=fmwp_forum_category&post_type=fmwp_forum' );
+			}
+
+
+			add_submenu_page( 'forumwp', __( 'Topics', 'forumwp' ), __( 'Topics', 'forumwp' ), 'manage_options', 'edit.php?post_type=fmwp_topic' );
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
 				add_submenu_page( 'forumwp', __( 'Topic Tags', 'forumwp' ), __( 'Topic Tags', 'forumwp' ), 'manage_options', 'edit-tags.php?taxonomy=fmwp_topic_tag&post_type=fmwp_topic' );
 			}

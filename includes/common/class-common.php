@@ -50,7 +50,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				return;
 			}
 
-			$args = array(
+			/*$args = array(
 				'id'    => 'forumwp',
 				'title' => '<span class="ab-icon"></span>' . __( 'ForumWP', 'forumwp' ),
 				'meta'  => array(
@@ -58,14 +58,14 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				)
 			);
 
-			$wp_admin_bar->add_node( $args );
+			$wp_admin_bar->add_node( $args );*/
 
 			if ( is_singular( 'fmwp_forum' ) ) {
 
 				$args = array(
-					'parent'    => 'forumwp',
+//					'parent'    => 'forumwp',
 					'id'        => 'fmwp_edit_forum',
-					'title'     => __( 'Edit Forum', 'forumwp' ),
+					'title'     => '<span class="ab-icon"></span>' . __( 'Edit Forum', 'forumwp' ),
 					'href'      => get_edit_post_link(),
 					'meta'      => array(
 						'class' => 'fmwp-child-toolbar'
@@ -75,9 +75,9 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			} elseif ( is_singular( 'fmwp_topic' ) ) {
 
 				$args = array(
-					'parent'    => 'forumwp',
+//					'parent'    => 'forumwp',
 					'id'        => 'fmwp_edit_topic',
-					'title'     => __( 'Edit Topic', 'forumwp' ),
+					'title'     => '<span class="ab-icon"></span>' . __( 'Edit Topic', 'forumwp' ),
 					'href'      => get_edit_post_link(),
 					'meta'      => array(
 						'class' => 'fmwp-child-toolbar'
