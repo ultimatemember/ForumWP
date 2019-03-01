@@ -38,9 +38,23 @@ var fmwp_profile = {
 		}
 	}
 };
-
+var $allVideos, $fluidEl;
 
 jQuery( document ).ready( function($) {
+	$(window).on('resize', function() {
+
+		var newWidth = $fluidEl.width();
+		$allVideos.each(function() {
+			var $el = $(this);
+			$el
+				.width(newWidth)
+				.height(newWidth * $el.attr('data-aspectRatio'));
+
+		});
+	});
+
+	embed_responsive();
+
 	$( document.body ).on( 'click', '.fmwp-profile-load-content-link', function(e) {
 		e.preventDefault();
 
@@ -571,6 +585,8 @@ function fmwp_profile_replies( obj, args ) {
 
 				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
 
+				embed_responsive();
+
 				fmwp_profile.replies.page = parseInt( args.page ) + 1;
 			}
 			fmwp_profile.replies.loading = false;
@@ -620,6 +636,8 @@ function fmwp_profile_topics( obj, args ) {
 
 				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
 
+				embed_responsive();
+
 				fmwp_profile.topics.page = parseInt( args.page ) + 1;
 			}
 
@@ -667,6 +685,8 @@ function fmwp_profile_liked_topics( obj, args ) {
 				var template_content = template( data );
 
 				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
+
+				embed_responsive();
 
 				fmwp_profile.likes.topics.page = parseInt( args.page ) + 1;
 			}
@@ -716,6 +736,8 @@ function fmwp_profile_liked_replies( obj, args ) {
 
 				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
 
+				embed_responsive();
+
 				fmwp_profile.likes.replies.page = parseInt( args.page ) + 1;
 			}
 			fmwp_profile.likes.replies.loading = false;
@@ -764,6 +786,8 @@ function fmwp_profile_bookmarked_topics( obj, args ) {
 				});
 
 				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
+
+				embed_responsive();
 
 				fmwp_profile.topics.page = parseInt( args.page ) + 1;
 			}
@@ -815,6 +839,8 @@ function fmwp_profile_bookmarked_replies( obj, args ) {
 
 				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
 
+				embed_responsive();
+
 				fmwp_profile.replies.page = parseInt( args.page ) + 1;
 			}
 			fmwp_profile.replies.loading = false;
@@ -863,6 +889,8 @@ function fmwp_profile_subscribed_forums( obj, args ) {
 				});
 
 				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
+
+				embed_responsive();
 
 				fmwp_profile.replies.page = parseInt( args.page ) + 1;
 			}
@@ -913,6 +941,8 @@ function fmwp_profile_subscribed_topics( obj, args ) {
 
 				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
 
+				embed_responsive();
+
 				fmwp_profile.topics.page = parseInt( args.page ) + 1;
 			}
 
@@ -928,4 +958,40 @@ function fmwp_profile_subscribed_topics( obj, args ) {
 			fmwp_profile.topics.loading = false;
 		}
 	});
+}
+
+
+
+function embed_responsive() {
+	$allVideos = jQuery("iframe[src*='//player.vimeo.com'], iframe[src*='//www.youtube.com'], object, embed");
+
+	if ( jQuery(".fmwp-profile-reply-content:visible").length ) {
+		$fluidEl = jQuery(".fmwp-profile-reply-content");
+	} else if ( jQuery(".fmwp-profile-topic-content:visible").length ) {
+		$fluidEl = jQuery(".fmwp-profile-topic-content");
+	} else if ( jQuery(".fmwp-profile-liked-topic-content:visible").length ) {
+		$fluidEl = jQuery(".fmwp-profile-liked-topic-content");
+	} else if ( jQuery(".fmwp-profile-liked-reply-content:visible").length ) {
+		$fluidEl = jQuery(".fmwp-profile-liked-reply-content");
+	} else if ( jQuery(".fmwp-profile-bookmark-topic-content:visible").length ) {
+		$fluidEl = jQuery(".fmwp-profile-bookmark-topic-content");
+	} else if ( jQuery(".fmwp-profile-bookmark-reply-content:visible").length ) {
+		$fluidEl = jQuery(".fmwp-profile-bookmark-reply-content");
+	} else if ( jQuery(".fmwp-profile-subscription-forum-content:visible").length ) {
+		$fluidEl = jQuery(".fmwp-profile-subscription-forum-content");
+	} else if ( jQuery(".fmwp-profile-subscription-topic-content:visible").length ) {
+		$fluidEl = jQuery(".fmwp-profile-subscription-topic-content");
+	}
+
+	$allVideos.each(function() {
+
+		jQuery(this)
+		// jQuery .data does not work on object/embed elements
+			.attr('data-aspectRatio', this.height / this.width)
+			.removeAttr('height')
+			.removeAttr('width');
+
+	});
+
+	jQuery(window).trigger('resize');
 }

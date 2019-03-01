@@ -377,6 +377,22 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 						'show_in_admin_status_list' => true,
 						'label_count'               => _n_noop( 'Reported <span class="count">(%s)</span>', 'Reported <span class="count">(%s)</span>', 'forumwp' ),
 					),
+					'fmwp_locked'    => array(
+						'label'                     => _x( 'Locked', 'Locked status', 'forumwp' ),
+						'public'                    => false,
+						'exclude_from_search'       => false,
+						'show_in_admin_all_list'    => true,
+						'show_in_admin_status_list' => true,
+						'label_count'               => _n_noop( 'Locked <span class="count">(%s)</span>', 'Locked <span class="count">(%s)</span>', 'forumwp' ),
+					),
+					'fmwp_spam'    => array(
+						'label'                     => _x( 'Spam', 'Spam status', 'forumwp' ),
+						'public'                    => false,
+						'exclude_from_search'       => false,
+						'show_in_admin_all_list'    => true,
+						'show_in_admin_status_list' => true,
+						'label_count'               => _n_noop( 'Spam <span class="count">(%s)</span>', 'Spam <span class="count">(%s)</span>', 'forumwp' ),
+					),
 				)
 			);
 
@@ -416,12 +432,15 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		function is_oEmbed( $url ) {
 
 			$providers = array(
-				'mixcloud.com'   => array( 'height' => 200 ),
-				'soundcloud.com' => array( 'height' => 200 ),
-				'instagram.com'  => array( 'height' => 500, 'width' => 500 ),
-				'twitter.com'    => array( 'height' => 500, 'width' => 700 ),
-				't.co'           => array( 'height' => 500, 'width' => 700 ),
-				'youtube.com'    => array( 'width' => 640, 'height' => 360 ),
+				'mixcloud.com'      => array( 'height' => 200 ),
+				'soundcloud.com'    => array( 'height' => 200 ),
+				'instagram.com'     => array( 'height' => 500, 'width' => 500 ),
+				'twitter.com'       => array( 'height' => 500, 'width' => 700 ),
+				't.co'              => array( 'height' => 500, 'width' => 700 ),
+				'youtube.com'       => array( 'width' => 640, 'height' => 360 ),
+				'youtu.be'          => array( 'width' => 640, 'height' => 360 ),
+				'kck.st'            => array( 'width' => 640, 'height' => 360 ),
+				'imgur.com'         => array( 'width' => 500, 'height' => 500 ),
 			);
 
 			$providers = apply_filters( 'fmwp_oembed_providers', $providers );
@@ -453,9 +472,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					$shared_link = FMWP()->get_content_link( $url );
 					if ( isset( $shared_link ) && $shared_link ) {
 						$has_oEmbed = FMWP()->is_oEmbed( $url );
-						if ( ! $has_oEmbed ) {
-							$content = str_replace( $shared_link, '', $content );
-						} else {
+						if ( $has_oEmbed ) {
 							$content = str_replace( $shared_link, $has_oEmbed, $content );
 						}
 					}

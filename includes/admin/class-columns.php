@@ -230,15 +230,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					echo $status;
 					break;
 				case 'topic_tags':
-					$terms = wp_get_post_terms(
-						$id,
-						'fmwp_topic_tag',
-						array(
-							'orderby'   => 'name',
-							'order'     => 'ASC',
-							'fields'    => 'names'
-						)
-					);
+					$terms = FMWP()->topic()->get_tags( $id );
 
 					if ( ! empty( $terms ) ) {
 						echo implode( ',', $terms );

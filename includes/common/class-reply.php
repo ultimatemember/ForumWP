@@ -519,7 +519,14 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( trim( $data['content'] ) ) {
 				$orig_content = trim( $data['content'] );
 				$safe_content = wp_kses( $data['content'], array(
-					'br' => array()
+					'br' => array(),
+					'iframe'            => array(
+						'width'         => true,
+						'height'        => true,
+						'src'           => true,
+						'frameborder'   => true,
+						'scrolling'     => true,
+					)
 				) );
 
 				$safe_content = FMWP()->mention_links( $safe_content );
@@ -694,7 +701,14 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( trim( $data['content'] ) ) {
 				$orig_content = trim( $data['content'] );
 				$safe_content = wp_kses( $data['content'], array(
-					'br' => array()
+					'br' => array(),
+					'iframe'            => array(
+						'width'         => true,
+						'height'        => true,
+						'src'           => true,
+						'frameborder'   => true,
+						'scrolling'     => true,
+					),
 				) );
 
 				$safe_content = FMWP()->mention_links( $safe_content );
@@ -1010,9 +1024,28 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$safe_content = '';
 			if ( $orig_content = trim( $_POST['content'] ) ) {
 				$safe_content = wp_kses( $orig_content, array(
-					'br' => array()
+					'br'                => array(),
+					'iframe'            => array(
+						'width'         => true,
+						'height'        => true,
+						'src'           => true,
+						'frameborder'   => true,
+						'scrolling'     => true,
+					),
+					'blockquote' => array(
+						'class' => true,
+						'lang'  => true,
+						'data-id' => true,
+					),
+					'script' => array(
+						'src' => true,
+						'charset' => true,
+						'async' => true,
+					),
+					'a' => array(
+						'href' => true
+					)
 				) );
-
 				$safe_content = FMWP()->mention_links( $safe_content );
 
 				// shared a link

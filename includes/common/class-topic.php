@@ -975,6 +975,21 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		}
 
 
+		function get_tags( $id ) {
+			$terms = wp_get_post_terms(
+				$id,
+				'fmwp_topic_tag',
+				array(
+					'orderby'   => 'name',
+					'order'     => 'ASC',
+					'fields'    => 'names'
+				)
+			);
+
+			return $terms;
+		}
+
+
 		function status_tags() {
 
 		}

@@ -60,6 +60,8 @@ jQuery( document ).ready( function($) {
 				} else {
 					fmwp_create_reply_cb(data, topic_id);
 				}
+
+				embed_responsive();
 			},
 			error: function( data ) {
 				console.log( data );

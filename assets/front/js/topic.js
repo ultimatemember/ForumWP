@@ -121,6 +121,9 @@ jQuery( document ).ready( function($) {
 
 					child_wrapper.append( template_content );
 					obj.closest('.fmwp-reply-row').find('> .fmwp-reply-child-connect').show();
+
+					embed_responsive();
+
 					obj.addClass('fmwp-replies-loaded');
 				},
 				error: function( data ) {

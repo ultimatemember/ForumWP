@@ -94,13 +94,11 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			wp_register_style( 'fmwp-tipsy', fmwp_url . 'assets/common/libs/tipsy/css/tipsy' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 
-			wp_register_style( 'fmwp-tooltip', $this->css_url . 'tooltip' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
-
 			wp_register_style( 'fmwp-far', fmwp_url . 'assets/common/libs/fontawesome/css/regular' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 			wp_register_style( 'fmwp-fas', fmwp_url . 'assets/common/libs/fontawesome/css/solid' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 			wp_register_style( 'fmwp-fa', fmwp_url . 'assets/common/libs/fontawesome/css/fontawesome' . FMWP()->scrips_prefix . '.css', array( 'fmwp-far', 'fmwp-fas' ), fmwp_version );
 
-			wp_register_style( 'fmwp-common', $this->css_url . 'common' . FMWP()->scrips_prefix . '.css', array( 'fmwp-tipsy', 'fmwp-fa', 'fmwp-tooltip' ), fmwp_version );
+			wp_register_style( 'fmwp-common', $this->css_url . 'common' . FMWP()->scrips_prefix . '.css', array( 'fmwp-tipsy', 'fmwp-fa' ), fmwp_version );
 
 			wp_register_style( 'fmwp-forums-list', $this->css_url . 'forums-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 			wp_register_style( 'fmwp-topics-list', $this->css_url . 'topics-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );

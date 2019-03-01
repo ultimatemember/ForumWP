@@ -368,6 +368,19 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 			printf( _n( '%s view', '%s views', $views, 'forumwp' ), $views ); ?>
 		</span>
 	</span>
+
+	<?php if ( FMWP()->options()->get('topic_tags') ) {
+		$topic_tags = FMWP()->topic()->get_tags( $topic->ID );
+		if ( count( $topic_tags ) ) { ?>
+			<span class="fmwp-topic-tags">
+				<?php foreach ( $topic_tags as $tag_name ) { ?>
+					<span class="fmwp-topic-tag">
+						<?php echo $tag_name ?>
+					</span>
+				<?php } ?>
+			</span>
+		<?php }
+	} ?>
 </div>
 <div class="fmwp-topic-content">
 	<div class="fmwp-topic-base"

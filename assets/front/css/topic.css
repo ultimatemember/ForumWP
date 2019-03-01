@@ -189,6 +189,22 @@
       color: #a3a3a3;
       border-left: 1px solid #eee;
       line-height: 1; }
+  .fmwp-topic-head .fmwp-topic-tags {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    margin: 10px 0 0 0; }
+    .fmwp-topic-head .fmwp-topic-tags .fmwp-topic-tag {
+      border: 1px solid #eee;
+      border-radius: 3px 3px 3px 3px;
+      -moz-border-radius: 3px 3px 3px 3px;
+      -webkit-border-radius: 3px 3px 3px 3px;
+      padding: 3px 5px;
+      margin-right: 3px;
+      line-height: 1;
+      cursor: default; }
 
 .fmwp-topic-content {
   font-size: 16px;
@@ -407,7 +423,7 @@
           align-items: stretch;
           flex-wrap: nowrap;
           margin-top: 0;
-          margin-bottom: 15px; }
+          margin-bottom: 5px; }
           .fmwp-topic-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head {
             display: flex;
             flex-direction: row;
