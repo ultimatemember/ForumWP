@@ -659,6 +659,11 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		}
 
 
+		function is_forum_page() {
+			return is_singular( array( 'fmwp_forum' ) );
+		}
+
+
 		/**
 		 * @param int $size
 		 * @param string $display

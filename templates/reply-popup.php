@@ -1,7 +1,9 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 
 <script type="text/html" id="tmpl-fmwp-parent-reply">
-	<div class="fmwp-reply-row" data-reply_id="{{{data.reply_id}}}" data-editable="1"
+	<div class="fmwp-reply-row" data-reply_id="{{{data.reply_id}}}"
+	     data-editable="1"
+	     data-unreport="<# if ( data.can_unreport ) { #>1<# } #>"
 	     data-flagged=""
 	     data-trashed="">
 		<div class="fmwp-reply-base">
@@ -35,9 +37,11 @@
 						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
-						<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-							<i class="fas fmwp-fa-angle-down"></i>
-						</span>
+						<# if ( data.can_actions > 0 ) { #>
+							<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-angle-down"></i>
+							</span>
+						<# } #>
 					</span>
 				</div>
 				<div class="fmwp-reply-content">
@@ -102,6 +106,7 @@
 
 <script type="text/html" id="tmpl-fmwp-child-reply">
 	<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{data.reply_id}}}" data-editable="1"
+	     data-unreport="<# if ( data.can_unreport ) { #>1<# } #>"
 	     data-flagged=""
 	     data-trashed="">
 		<# if ( ! data.subsub ) { #>
@@ -138,9 +143,11 @@
 						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
-						<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-							<i class="fas fmwp-fa-angle-down"></i>
-						</span>
+						<# if ( data.can_actions > 0 ) { #>
+							<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-angle-down"></i>
+							</span>
+						<# } #>
 					</span>
 				</div>
 				<div class="fmwp-reply-content">

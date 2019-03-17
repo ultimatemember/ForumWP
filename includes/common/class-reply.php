@@ -185,6 +185,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
 					}
 
+					$can_unreport = false;
+					if ( is_user_logged_in() ) {
+						$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
+					}
+
 					$author_tags = $this->get_author_tags( $reply );
 
 					$reply_args = array(
@@ -209,7 +214,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'is_trashed'        => $this->is_trashed( $reply->ID ),
 						'can_edit'          => $can_edit,
 						'author_tags'       => $author_tags,
-						'author_card'       => FMWP()->user()->generate_card( $author->ID )
+						'author_card'       => FMWP()->user()->generate_card( $author->ID ),
+						'can_unreport'      => $can_unreport,
+						'can_actions'       => count( $this->actions_list( $reply, get_current_user_id() ) ),
 					);
 
 					$response[ $reply->ID ] = $reply_args;
@@ -314,6 +321,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
 					}
 
+					$can_unreport = false;
+					if ( is_user_logged_in() ) {
+						$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
+					}
+
 					$author_tags = $this->get_author_tags( $reply );
 
 					$reply_args = array(
@@ -337,7 +349,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'mention'           => '@' . $author->user_login,
 						'can_edit'          => $can_edit,
 						'author_tags'       => $author_tags,
-						'author_card'       => FMWP()->user()->generate_card( $author->ID )
+						'author_card'       => FMWP()->user()->generate_card( $author->ID ),
+						'can_unreport'      => $can_unreport,
+						'can_actions'       => count( $this->actions_list( $reply, get_current_user_id() ) ),
 					);
 
 					$response[ $reply->ID ] = $reply_args;
@@ -405,6 +419,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$author_tags = $this->get_author_tags( $reply );
 
+			$can_unreport = false;
+			if ( is_user_logged_in() ) {
+				$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
+			}
+
 			$response = array(
 				'reply_id'          => $reply_id,
 				'post_parent'       => $reply->post_parent,
@@ -429,7 +448,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'is_trashed'        => false,
 				'can_edit'          => true,
 				'author_tags'       => $author_tags,
-				'author_card'       => FMWP()->user()->generate_card( $author->ID )
+				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
+				'can_unreport'      => $can_unreport,
+				'can_actions'       => count( $this->actions_list( $reply, get_current_user_id() ) ),
 			);
 
 			if ( ! empty( $reply->post_parent ) ) {
@@ -653,6 +674,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 			$child = array_values( $child );
 
+			$can_unreport = false;
+			if ( is_user_logged_in() ) {
+				$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
+			}
+
 			$author = get_userdata( $reply->post_author );
 
 			$author_tags = $this->get_author_tags( $reply );
@@ -680,7 +706,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'is_trashed'        => $this->is_trashed( $reply_data['reply_id'] ),
 				'can_edit'          => true,
 				'author_tags'       => $author_tags,
-				'author_card'       => FMWP()->user()->generate_card( $author->ID )
+				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
+				'can_unreport'      => $can_unreport,
+				'can_actions'       => count( $this->actions_list( $reply, get_current_user_id() ) ),
 			);
 
 			wp_send_json_success( $response );
@@ -885,6 +913,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
 					}
 
+					$can_unreport = false;
+					if ( is_user_logged_in() ) {
+						$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
+					}
+
 					$author_tags = $this->get_author_tags( $reply );
 
 					$child_replies[] = array(
@@ -911,7 +944,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'is_trashed'        => $this->is_trashed( $reply_id ),
 						'can_edit'          => $can_edit,
 						'author_tags'       => $author_tags,
-						'author_card'       => FMWP()->user()->generate_card( $author->ID )
+						'author_card'       => FMWP()->user()->generate_card( $author->ID ),
+						'can_unreport'      => $can_unreport,
+						'can_actions'       => count( $this->actions_list( $reply, get_current_user_id() ) ),
 					);
 				}
 			}
@@ -1220,6 +1255,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			$user_id = get_current_user_id();
+			if ( ! FMWP()->user()->can_unreport( $user_id, $_POST['reply_id'] ) ) {
+				wp_send_json_error( __( 'Security Issue', 'forumwp' ) );
+			}
+
 			$this->remove_flag( $_POST['reply_id'], $user_id );
 
 			wp_send_json_success();
@@ -1427,8 +1466,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @param $user_id
 		 */
 		function remove_flag( $reply_id, $user_id ) {
-			$flagged_by = get_post_meta( $reply_id, 'fmwp_flagged', true );
-			if ( $user_id == $flagged_by ) {
+			if ( FMWP()->user()->can_unreport( $user_id, $_POST['reply_id'] ) ) {
 				wp_update_post( array(
 					'ID'            => $reply_id,
 					'post_status'   => 'publish',
@@ -1560,6 +1598,42 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			) );
 
 			return $statuses;
+		}
+
+
+
+		/**
+		 *
+		 * @param $reply_id
+		 * @param $user_id
+		 *
+		 * @return array
+		 */
+		function actions_list( $reply, $user_id ) {
+			$actions = array();
+
+			if ( FMWP()->user()->can_edit_reply( $user_id, $reply ) ) {
+				$actions[] = 'edit';
+			}
+
+			if ( $this->is_flagged( $reply->ID ) ) {
+				if ( FMWP()->user()->can_unreport( $user_id, $reply->ID ) ) {
+					$actions[] = 'unreport';
+				}
+			} else {
+				$actions[] = 'report';
+			}
+
+			if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+				if ( $this->is_trashed( $reply->ID ) ) {
+					$actions[] = 'restore';
+					$actions[] = 'delete';
+				} else {
+					$actions[] = 'move_to_trash';
+				}
+			}
+
+			return $actions;
 		}
 	}
 }

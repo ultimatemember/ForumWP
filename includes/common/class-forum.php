@@ -75,8 +75,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			$response = array();
 
-			//get all forums not hidden
-			$forums = get_posts( array(
+			$query_args = array(
 				'post_type'         => 'fmwp_forum',
 				'post_status'       => array( 'publish', 'fmwp_reported' ),
 				'meta_query'        => array(
@@ -88,7 +87,24 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				),
 				'posts_per_page'    => FMWP()->options()->get_variable( 'forums_per_page' ),
 				'paged'             => $_REQUEST['page'],
-			) );
+			);
+
+			if ( ! empty( $_POST['search'] ) ) {
+				$query_args['s'] = $_POST['search'];
+			}
+
+			if ( ! empty( $_POST['category'] ) ) {
+				$query_args['tax_query'] = array(
+					array(
+						'taxonomy'  => 'fmwp_forum_category',
+						'field'     => 'id',
+						'terms'     => $_POST['category'],
+					),
+				);
+			}
+
+			//get all forums not hidden
+			$forums = get_posts( $query_args );
 
 			if ( ! empty( $forums ) ) {
 				foreach ( $forums as $forum ) {
@@ -140,7 +156,9 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						'beauty_date'   => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $forum->post_date ) ) ),
 						'topics'        => $topics_count,
 						'replies'       => $replies_count,
-						'respondents'   => array_values( $respondents )
+						'respondents'   => array_values( $respondents ),
+						'content'       => apply_filters( 'the_content', $forum->post_content, $forum->ID ),
+						'thumbnail'     => get_the_post_thumbnail( $forum, 'thumbnail' ),
 					);
 				}
 			}
@@ -283,6 +301,31 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			return $subscriptions;
+		}
+
+
+		/**
+		 * @param int $forum_id
+		 * @param bool|string $data
+		 *
+		 * @return array|\WP_Error
+		 */
+		function get_categories( $forum_id, $data = false ) {
+			$args = array(
+				'orderby'   => 'name',
+				'order'     => 'ASC',
+			);
+			if ( $data === 'names' ) {
+				$args['fields'] = 'names';
+			}
+
+			$terms = wp_get_post_terms(
+				$forum_id,
+				'fmwp_forum_category',
+				$args
+			);
+
+			return $terms;
 		}
 	}
 }

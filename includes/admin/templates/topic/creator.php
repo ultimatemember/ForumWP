@@ -1,6 +1,6 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-global $post;
+global $post, $post_id;
 
 $author_id = $post->post_author;
 $author = get_userdata( $author_id );
@@ -45,3 +45,30 @@ $replies_count = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $
 	<label class="screen-reader-text" for="fmwp_type"><?php _e( 'Replies', 'forumwp' ) ?></label>
 	<span><?php echo $replies_count ?></span>
 </p>
+
+<?php $users = get_users( array(
+	'fields'    => array( 'ID', 'user_login' ),
+	'number'    => -1,
+) );
+
+$users_options = array( ''  => __( '- No User -', 'forumwp' ) );
+foreach ( $users as $user ) {
+	$users_options[ $user->ID ] = $user->user_login;
+} ?>
+<div class="fmwp-admin-metabox">
+	<?php FMWP()->admin()->forms( array(
+		'class'     => 'fmwp-topic-creator fmwp-top-label',
+		'prefix_id' => 'fmwp_metadata',
+		'fields'    => array(
+			array(
+				'id'        => 'fmwp_assign_user',
+				'type'      => 'select',
+				'label'     => __( 'Assign User', 'forumwp' ),
+				'options'   => $users_options,
+				'value'     => get_post_meta( $post_id, 'fmwp_assign_user', true ),
+			),
+		)
+	) )->display(); ?>
+
+	<div class="clear"></div>
+</div>

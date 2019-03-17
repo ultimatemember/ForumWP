@@ -12,17 +12,17 @@
   word-wrap: break-word
 ##{$user-card}tooltip
   position: absolute
-  width: 170px
-  height: 170px
+  width: 300px
+  +border-box
 
 .#{$user-card}wrapper
   +flex( column, flex-start, center, nowrap )
   margin: 0
-  width: 150px
-  height: 150px
+  width: 100%
   font-size: 14px
   color: $link
   cursor: default
+  +border-box
   .#{$user-card}avatar
     text-align: center
     margin: 0 0 10px 0

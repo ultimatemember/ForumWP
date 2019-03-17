@@ -1,0 +1,141 @@
+.fmwp-ac-results {
+  display: none;
+  margin: -1px 0 0;
+  padding: 0;
+  list-style: none;
+  position: absolute;
+  z-index: 10000;
+  border: 1px solid #588efa;
+  background-color: #fff; }
+  .fmwp-ac-results li {
+    margin: 0;
+    padding: 5px 10px;
+    white-space: nowrap;
+    text-align: left; }
+  .fmwp-ac-results .fmwp-ac-over, .fmwp-ac-results .fmwp-ac-match {
+    background-color: #266cf9;
+    color: #fff;
+    cursor: pointer; }
+
+.fmwp-ac-match {
+  text-decoration: underline; }
+
+#fmwp-topic-popup-wrapper {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  z-index: 10;
+  background: #fff;
+  left: 0;
+  right: 0;
+  height: 370px;
+  border-top: 1px solid #eee;
+  padding: 15px 30px;
+  font-size: 16px; }
+  #fmwp-topic-popup-wrapper.fmwp-fullsize {
+    top: 32px;
+    height: auto; }
+  #fmwp-topic-popup-wrapper form {
+    z-index: 1;
+    height: 100%; }
+
+#fmwp-topic-popup-toolbar {
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 0; }
+  #fmwp-topic-popup-toolbar .fmwp-topic-popup-action {
+    border-radius: 16px;
+    border: 1px solid #000;
+    background-color: #000;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    text-align: center;
+    line-height: 32px;
+    display: inline-block;
+    cursor: pointer; }
+    #fmwp-topic-popup-toolbar .fmwp-topic-popup-action:hover {
+      border-color: rgba(0, 0, 0, 0.8);
+      background-color: rgba(0, 0, 0, 0.8); }
+
+#fmwp-topic-popup-wrapper #fmwp-topic-popup-fullsize .fmwp-fa-expand-arrows-alt {
+  display: inline; }
+
+#fmwp-topic-popup-wrapper #fmwp-topic-popup-fullsize .fmwp-fa-compress-arrows-alt {
+  display: none; }
+
+#fmwp-topic-popup-wrapper.fmwp-fullsize #fmwp-topic-popup-fullsize .fmwp-fa-expand-arrows-alt {
+  display: none; }
+
+#fmwp-topic-popup-wrapper.fmwp-fullsize #fmwp-topic-popup-fullsize .fmwp-fa-compress-arrows-alt {
+  display: inline; }
+
+#fmwp-topic-popup-editors {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: top;
+  flex-wrap: nowrap;
+  position: relative;
+  height: calc( 100% - 60px); }
+  #fmwp-topic-popup-editors #fmwp-topic-popup-preview-action {
+    display: inline-block;
+    position: absolute;
+    top: 8px;
+    right: 25px;
+    cursor: pointer;
+    color: #a3a3a3;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    z-index: 10; }
+  #fmwp-topic-popup-editors #fmwp-topic-popup-editor {
+    padding: 0 10px 0 0;
+    width: 50%;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box; }
+    #fmwp-topic-popup-editors #fmwp-topic-popup-editor #wp-fmwptopiccontent-wrap {
+      height: 100%; }
+      #fmwp-topic-popup-editors #fmwp-topic-popup-editor #wp-fmwptopiccontent-wrap #wp-fmwptopiccontent-editor-container {
+        height: 100%; }
+        #fmwp-topic-popup-editors #fmwp-topic-popup-editor #wp-fmwptopiccontent-wrap #wp-fmwptopiccontent-editor-container textarea {
+          height: calc( 100% - 40px); }
+  #fmwp-topic-popup-editors #fmwp-topic-popup-editor-preview {
+    padding: 0 0 0 10px;
+    width: 50%;
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box; }
+    #fmwp-topic-popup-editors #fmwp-topic-popup-editor-preview #fmwptopiccontent-preview {
+      padding: 36px 5px 5px 5px;
+      height: 100%;
+      border: 1px solid #a3a3a3; }
+  #fmwp-topic-popup-editors.fmwp-topic-popup-preview-hidden #fmwp-topic-popup-editor {
+    padding: 0;
+    width: 100%; }
+  #fmwp-topic-popup-editors.fmwp-topic-popup-preview-hidden #fmwp-topic-popup-editor-preview {
+    display: none; }
+
+#fmwp-topic-popup-head {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-bottom: 15px; }
+  #fmwp-topic-popup-head #fmwp-topic-popup-quote {
+    margin-left: 15px;
+    width: calc( 85% - 100px);
+    font-size: 1.2em; }
+    #fmwp-topic-popup-head #fmwp-topic-popup-quote input#fmwp-topic-title {
+      width: 75%; }
+    #fmwp-topic-popup-head #fmwp-topic-popup-quote input#fmwp-topic-tags {
+      width: 24%; }
+  #fmwp-topic-popup-head #fmwp-topic-popup-actions {
+    margin-left: 15px;
+    font-size: 1em; }
+    #fmwp-topic-popup-head #fmwp-topic-popup-actions #fmwp-topic-popup-discard {
+      margin-right: 10px; }

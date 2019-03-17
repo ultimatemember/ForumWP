@@ -406,7 +406,11 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		}
 
 
-
+		/**
+		 * @param $user_id
+		 *
+		 * @return false|string
+		 */
 		function generate_card( $user_id ) {
 			$user = get_userdata( $user_id );
 
@@ -420,6 +424,28 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			$content = ob_get_clean();
 			return $content;
+		}
+
+
+		/**
+		 * @param $user_id
+		 * @param $post_id
+		 *
+		 * @return bool
+		 */
+		function can_unreport( $user_id, $post_id ) {
+			$can_unreport = false;
+
+			if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+				$can_unreport = true;
+			} else {
+				$reported_by = get_post_meta( $post_id, 'fmwp_flagged', true );
+				if ( $user_id == $reported_by ) {
+					$can_unreport = true;
+				}
+			}
+
+			return $can_unreport;
 		}
 	}
 }

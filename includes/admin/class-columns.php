@@ -105,6 +105,8 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				if ( ! isset( $_GET['post_status'] ) || 'fmwp_reported' != $_GET['post_status'] ) {
 					if ( $post->post_status == 'fmwp_reported' ) {
 						$post_states[ 'fmwp_status' ] = __( 'Reported', 'forumwp' );
+					} elseif ( $post->post_status == 'fmwp_locked' ) {
+						$post_states[ 'fmwp_status' ] = __( 'Locked', 'forumwp' );
 					}
 				}
 			}
@@ -230,7 +232,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					echo $status;
 					break;
 				case 'topic_tags':
-					$terms = FMWP()->topic()->get_tags( $id );
+					$terms = FMWP()->topic()->get_tags( $id, 'names' );
 
 					if ( ! empty( $terms ) ) {
 						echo implode( ',', $terms );

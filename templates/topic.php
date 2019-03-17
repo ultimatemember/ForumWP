@@ -11,6 +11,7 @@ if ( ! is_user_logged_in() ) {
 			<div class="fmwp-reply-row <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_flagged ) { #>fmwp-reply-reported<# } #>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
+			     data-unreport="<# if ( reply.can_unreport ) { #>1<# } #>"
 			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
 			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-base">
@@ -45,9 +46,11 @@ if ( ! is_user_logged_in() ) {
 							</span>
 							<span class="fmwp-reply-top-actions">
 								<?php if ( is_user_logged_in() ) { ?>
-									<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-										<i class="fas fmwp-fa-angle-down"></i>
-									</span>
+									<# if ( reply.can_actions > 0 ) { #>
+										<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+											<i class="fas fmwp-fa-angle-down"></i>
+										</span>
+									<# } #>
 								<?php } ?>
 							</span>
 						</div>
@@ -143,6 +146,7 @@ if ( ! is_user_logged_in() ) {
 			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_flagged ) { #>fmwp-reply-reported<# } #>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
+			     data-unreport="<# if ( reply.can_unreport ) { #>1<# } #>"
 			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
 			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-child-connect"></div>
@@ -178,9 +182,11 @@ if ( ! is_user_logged_in() ) {
 							</span>
 							<span class="fmwp-reply-top-actions">
 								<?php if ( is_user_logged_in() ) { ?>
-									<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-										<i class="fas fmwp-fa-angle-down"></i>
-									</span>
+									<# if ( reply.can_actions > 0 ) { #>
+										<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+											<i class="fas fmwp-fa-angle-down"></i>
+										</span>
+									<# } #>
 								<?php } ?>
 							</span>
 						</div>
@@ -253,6 +259,7 @@ if ( ! is_user_logged_in() ) {
 			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_flagged ) { #>fmwp-reply-reported<# } #>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
+			     data-unreport="<# if ( reply.can_unreport ) { #>1<# } #>"
 			     data-flagged="<# if ( reply.is_flagged ) { #>1<# } #>"
 			     data-trashed="<# if ( reply.is_trashed ) { #>1<# } #>">
 				<div class="fmwp-reply-base">
@@ -287,9 +294,11 @@ if ( ! is_user_logged_in() ) {
 							</span>
 							<span class="fmwp-reply-top-actions">
 								<?php if ( is_user_logged_in() ) { ?>
-									<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-										<i class="fas fmwp-fa-angle-down"></i>
-									</span>
+									<# if ( reply.can_actions > 0 ) { #>
+										<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+											<i class="fas fmwp-fa-angle-down"></i>
+										</span>
+									<# } #>
 								<?php } ?>
 							</span>
 						</div>
@@ -373,9 +382,11 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 		$topic_tags = FMWP()->topic()->get_tags( $topic->ID );
 		if ( count( $topic_tags ) ) { ?>
 			<span class="fmwp-topic-tags">
-				<?php foreach ( $topic_tags as $tag_name ) { ?>
+				<?php foreach ( $topic_tags as $tag ) { ?>
 					<span class="fmwp-topic-tag">
-						<?php echo $tag_name ?>
+						<a href="<?php echo esc_attr( get_term_link( $tag->term_id, 'fmwp_topic_tag' ) ) ?>">
+							<?php echo $tag->name ?>
+						</a>
 					</span>
 				<?php } ?>
 			</span>
@@ -385,6 +396,7 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 <div class="fmwp-topic-content">
 	<div class="fmwp-topic-base"
 	     data-topic_id="<?php echo esc_attr( $fmwp_topic_args['id'] ) ?>"
+	     data-unreport="<?php echo ( FMWP()->user()->can_unreport( get_current_user_id(), $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
 	     data-flagged="<?php echo ( FMWP()->topic()->is_flagged( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
 	     data-trashed="<?php echo ( FMWP()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>">
 		<div class="fmwp-topic-base-header">
@@ -431,15 +443,23 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 		</div>
 		<div class="fmwp-topic-base-footer">
 			<div class="fmwp-topic-left-panel">
-				<?php if ( is_user_logged_in() ) { ?>
-					<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-write-reply" title="<?php esc_attr_e( 'Write a reply', 'forumwp' ) ?>">
-						<?php _e( 'Write a reply', 'forumwp' ) ?>
-					</a>
-				<?php } else { ?>
-					<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>">
-						<?php _e( 'Login to reply', 'forumwp' ) ?>
-					</a>
-				<?php } ?>
+				<?php if ( $topic->post_status != 'fmwp_locked' ) {
+
+					if ( is_user_logged_in() ) { ?>
+						<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-write-reply" title="<?php esc_attr_e( 'Write a reply', 'forumwp' ) ?>">
+							<?php _e( 'Write a reply', 'forumwp' ) ?>
+						</a>
+					<?php } else { ?>
+						<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>">
+							<?php _e( 'Login to reply', 'forumwp' ) ?>
+						</a>
+					<?php }
+
+				} else {
+
+					 _e( 'This topic is closed to new replies', 'forumwp' );
+
+				} ?>
 			</div>
 			<div class="fmwp-topic-right-panel">
 				<!--<span class="fmwp-topic-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
@@ -535,8 +555,14 @@ if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' )
 
 $items = array_merge( $items, array(
 	'<a href="javascript:void(0);" class="fmwp-report-topic">' . __( 'Report Topic', 'forumwp' ) . '</a>',
-	'<a href="javascript:void(0);" class="fmwp-unreport-topic">' . __( 'Un-report Topic', 'forumwp' ) . '</a>',
 ) );
+
+if ( FMWP()->user()->can_unreport( get_current_user_id(), $topic->ID ) ) {
+	$items = array_merge( $items, array(
+		'<a href="javascript:void(0);" class="fmwp-unreport-topic">' . __( 'Un-report Topic', 'forumwp' ) . '</a>',
+	) );
+}
+
 
 if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
 	$items = array_merge( $items, array(

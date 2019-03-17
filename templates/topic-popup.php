@@ -1,0 +1,141 @@
+<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+
+<script type="text/html" id="tmpl-fmwp-topic">
+	<div class="fmwp-topic-row <# if ( data.is_trashed ) { #>fmwp-topic-trashed<# } #> <# if ( data.is_reported ) { #>fmwp-topic-reported<# } #>"
+	     data-topic_id="{{{data.topic_id}}}"
+	     data-flagged="<# if ( data.is_reported ) { #>1<# } #>"
+	     data-trashed="<# if ( data.is_trashed ) { #>1<# } #>">
+		<div class="fmwp-topic-avatar">{{{data.author_avatar}}}</div>
+
+		<div class="fmwp-topic-data">
+			<span class="fmwp-topic-data-line">
+				<# if ( data.locked ) { #>
+					<span class="fmwp-topic-locked fmwp-tip-n" title="<?php esc_attr_e( 'Locked Topic', 'forumwp' ) ?>">
+						<i class="fas fmwp-fa-lock"></i>
+					</span>
+				<# } #>
+				<h3><a href="{{{data.permalink}}}">{{{data.title}}}</a></h3>
+			</span>
+			<span class="fmwp-topic-tags-wrapper">
+				<?php if ( FMWP()->options()->get('topic_tags') ) { ?>
+					<# if ( data.tags.length > 0 ) { #>
+						<# _.each( data.tags, function( tag, key, list ) { #>
+							<span class="fmwp-topic-tag"><a href="{{{tag.href}}}">{{{tag.name}}}</a></span>
+						<# }); #>
+					<# } #>
+				<?php }
+
+				foreach ( FMWP()->topic()->status_tags() as $class => $label ) { ?>
+					<span class="fmwp-topic-tag fmwp-topic-tag-<?php echo esc_attr( $class ) ?>">
+						<?php echo $label ?>
+					</span>
+				<?php } ?>
+			</span>
+		</div>
+
+		<div class="fmwp-topic-replies">
+			<span class="fmwp-topic-replies-count fmwp-tip-n" title="<?php esc_attr_e( 'Replies', 'forumwp' ) ?>">
+				{{{data.replies}}}
+			</span>
+			<# if ( data.replies > 0 ) { #>
+				<div class="fmwp-topic-respondents fmwp-tip-n" title="<?php esc_attr_e( '{{{data.respondents_count}}} people have replied', 'forumwp' ) ?>">
+					<# if ( data.respondents.length > 0 ) { #>
+						<# _.each( data.respondents, function( user, key, list ) { #>
+							{{{user.avatar}}}
+						<# }); #>
+					<# } #>
+				</div>
+			<# } #>
+		</div>
+
+		<div class="fmwp-topic-likes fmwp-tip-n" title="<?php esc_attr_e( '{{{data.likes}}} people like this', 'forumwp' ) ?>">
+			{{{data.likes}}}
+		</div>
+
+		<div class="fmwp-topic-views fmwp-tip-n" title="<?php esc_attr_e( 'Views', 'forumwp' ) ?>">
+			{{{data.views}}}
+		</div>
+
+		<div class="fmwp-topic-last-upgrade fmwp-tip-n" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
+			{{{data.last_upgrade}}}
+		</div>
+
+		<div class="fmwp-topic-actions">
+			<?php if ( is_user_logged_in() ) { ?>
+				<# if ( data.can_actions > 0 ) { #>
+					<span class="fmwp-topic-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+						<i class="fas fmwp-fa-angle-down"></i>
+					</span>
+				<# } #>
+			<?php } ?>
+		</div>
+	</div>
+	<div class="clear"></div>
+</script>
+
+<div id="fmwp-topic-popup-wrapper">
+	<span id="fmwp-topic-popup-toolbar">
+		<span id="fmwp-topic-popup-fullsize" class="fmwp-topic-popup-action">
+			<i class="fas fmwp-fa-expand-arrows-alt"></i>
+			<i class="fas fmwp-fa-compress-arrows-alt"></i>
+		</span>
+	</span>
+	<form action="" method="post" name="fmwp-create-topic">
+		<span id="fmwp-topic-popup-head">
+			<?php echo FMWP()->user()->get_avatar( get_current_user_id() ); ?>
+
+			<span id="fmwp-topic-popup-quote">
+				<label class="fmwp-topic-popup-label fmwp-topic-title-label">
+					<input type="text" id="fmwp-topic-title" name="fmwp-topic[title]" placeholder="<?php esc_attr_e( 'Topic Title', 'forumwp' ) ?>" />
+				</label>
+				<?php if ( FMWP()->options()->get( 'topic_tags' ) ) { ?>
+					<label class="fmwp-topic-popup-label fmwp-topic-tags-label">
+						<input type="text" id="fmwp-topic-tags" name="fmwp-topic[tags]" placeholder="<?php esc_attr_e( 'Topic Tags', 'forumwp' ) ?>" />
+					</label>
+				<?php } ?>
+			</span>
+
+			<span id="fmwp-topic-popup-actions">
+				<label class="fmwp-topic-popup-label fmwp-topic-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
+					<input type="checkbox" id="fmwp-topic-subscribe" name="fmwp-topic[subscribe]" value="1" />
+					<?php _e( 'Notify me', 'forumwp' ) ?>
+				</label>
+				<a href="javascript:void(0);" id="fmwp-topic-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to Forum', 'forumwp' ) ?>">
+					<?php _e( 'Discard', 'forumwp' ) ?>
+				</a>
+				<a href="javascript:void(0);" id="fmwp-topic-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Create a Topic', 'forumwp' ) ?>">
+					<?php _e( 'Create a Topic', 'forumwp' ) ?>
+				</a>
+			</span>
+		</span>
+		<div class="clear"></div>
+
+		<input type="hidden" name="fmwp-action" value="create-topic" />
+		<input type="hidden" name="fmwp-topic[forum_id]" value="<?php echo esc_attr( get_the_ID() ) ?>" />
+		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-topic' ) ) ?>" />
+
+		<div id="fmwp-topic-popup-editors">
+			<span id="fmwp-topic-popup-preview-action" data-show_label="<?php esc_attr_e( 'Show preview', 'forumwp' ) ?>" data-hide_label="<?php esc_attr_e( 'Hide preview', 'forumwp' ) ?>">
+				<?php _e( 'Hide preview', 'forumwp' ) ?>
+			</span>
+			<div id="fmwp-topic-popup-editor">
+				<label>
+					<?php wp_editor( '', 'fmwptopiccontent', array(
+						'wpautop'       => true,
+						'media_buttons' => false,
+						'textarea_name' => 'fmwp-topic[content]',
+						'textarea_rows' => 5,
+						'teeny'         => true,
+						'dfw'           => 0,
+						'tinymce'       => false,
+						'quicktags'     => true,
+					) ) ?>
+				</label>
+			</div>
+			<div id="fmwp-topic-popup-editor-preview">
+				<div id="fmwptopiccontent-preview"></div>
+			</div>
+		</div>
+	</form>
+	<div class="clear"></div>
+</div>

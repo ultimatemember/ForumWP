@@ -1,6 +1,7 @@
 var fmwp_topics_page = 2;
 var fmwp_topics_loading = false;
 
+var fmwp_no_topics_template = '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'It looks like nothing was found at this location.', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
 
@@ -38,37 +39,28 @@ jQuery( document ).ready( function($) {
 	});
 
 
-	$('#fmwp-topic-tags').suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
-		multiple: true,
-		multipleSep: ",",
-		onSelect: function() {
-			var value = this.value;
-			$("#fmwp-topic-tags").val( value.substr( 0, value.indexOf( ' ' ) ) );
-		},
-		resultsClass: 'fmwp-ac-results',
-		selectClass: 'fmwp-ac-over',
-		matchClass: 'fmwp-ac-match'
-	});
-
-	$( document.body ).on( 'click', '#fmwp-create-topic-submit', function(e) {
+	$( document.body ).on( 'click', '.fmwp-search-topic', function(e) {
 		e.preventDefault();
 
-		var serialize_data = $(this).parents( 'form' ).serializeArray();
+		var search_line = $(this).siblings('.fmwp-topics-search-line').val();
+		var search_data = $(this).parents('.fmwp-topics-list-head').data( 'fmwp_search' );
+		if ( typeof search_data == 'undefined' && search_line === '' || search_data === search_line ) {
+			return false;
+		}
 
-		var data = {};
-		$.each( serialize_data, function( i ) {
-			data[ serialize_data[ i ].name ] = serialize_data[ i ].value;
+		$(this).parents('.fmwp-topics-list-head').data( 'fmwp_search', search_line );
+
+		fmwp_get_topics( $(this).parents('.fmwp-topics-list-head').siblings('.fmwp-topics-wrapper'), {
+			page: 1,
+			search: search_line
 		});
+	});
 
-		wp.ajax.send( 'fmwp_create_topic', {
-			data: data,
-			success: function( data ) {
 
-			},
-			error: function( data ) {
-				console.log( data );
-			}
-		});
+	$( document.body ).on( 'keypress', '.fmwp-topics-search-line', function(e) {
+		if ( e.which === 13 ) {
+			$(this).siblings('.fmwp-search-topic').trigger('click');
+		}
 	});
 });
 
@@ -82,15 +74,24 @@ jQuery( document ).ready( function($) {
 function fmwp_get_topics( obj, args ) {
 	fmwp_topics_loading = true;
 
+	var ajax_data = {
+		tag: obj.data('topic_tag_id'),
+		page: args.page,
+		nonce: fmwp_front_data.nonce
+	};
+
+	if ( args.search ) {
+		ajax_data.search = args.search;
+	}
+
 	wp.ajax.send( 'fmwp_get_topics', {
-		data: {
-			forum_id: obj.data( 'fmwp_forum_id' ),
-			page: args.page,
-			nonce: fmwp_front_data.nonce
-		},
+		data: ajax_data,
 		success: function( data ) {
 			if ( ! data.length ) {
 				obj.find( '.fmwp-load-more' ).remove();
+				if ( args.page === 1 ) {
+					obj.html( fmwp_no_topics_template );
+				}
 			} else {
 				var template = wp.template( 'fmwp-topics-list' );
 				var template_content = template({
@@ -98,7 +99,11 @@ function fmwp_get_topics( obj, args ) {
 				});
 
 				obj.find( '.fmwp-load-more' ).remove();
-				obj.append( template_content + '<span class="fmwp-load-more"></span>' );
+				if ( args.page === 1 ) {
+					obj.html( template_content + '<span class="fmwp-load-more"></span>' );
+				} else {
+					obj.append( template_content + '<span class="fmwp-load-more"></span>' );
+				}
 
 				fmwp_topics_page = parseInt( args.page ) + 1;
 			}
@@ -108,24 +113,5 @@ function fmwp_get_topics( obj, args ) {
 		error: function( data ) {
 			console.log( data );
 		}
-	});
-}
-
-
-/**
- * Init tags suggestions
- * @param obj
- */
-function fmwp_init_tags_suggest( obj ) {
-	obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
-		multiple: true,
-		multipleSep: ",",
-		onSelect: function() {
-			var value = this.value;
-			obj.val( value.substr( 0, value.indexOf( ' ' ) ) );
-		},
-		resultsClass: 'fmwp-ac-results',
-		selectClass: 'fmwp-ac-over',
-		matchClass: 'fmwp-ac-match'
 	});
 }
