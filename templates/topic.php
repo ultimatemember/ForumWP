@@ -424,7 +424,7 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 		<?php } ?>
 		<span class="fmwp-topic-stats">
 			<?php $views = FMWP()->topic()->get_statistics( $fmwp_topic_args['id'], 'views' );
-			printf( _n( '%s view', '%s views', $views, 'forumwp' ), $views ); ?>
+			printf( _n( '<span id="fmwp-views-total">%s</span> view', '<span id="fmwp-views-total">%s</span> views', $views, 'forumwp' ), $views ); ?>
 		</span>
 	</span>
 

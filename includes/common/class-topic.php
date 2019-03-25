@@ -67,25 +67,29 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			add_action( 'save_post_fmwp_topic', array( &$this, 'save_post' ), 10, 3 );
 
 			add_action( 'wp_head', array( &$this, 'views_increment' ) );
+			add_action( 'template_redirect', array( &$this, 'cookies_for_views' ) );
 		}
 
 
+		/**
+		 *
+		 */
 		function ajax_increment_views() {
-			if ( empty( $_GET['postviews_id'] ) ) {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_REQUEST['post_id'] ) ) {
 				wp_send_json_error();
 			}
 
-			if ( !defined( 'WP_CACHE' ) || ! WP_CACHE ) {
+			if ( ! defined( 'WP_CACHE' ) || ! WP_CACHE ) {
 				wp_send_json_error();
 			}
 
-			$views_options = get_option( 'views_options' );
-
-			if ( isset( $views_options['use_ajax'] ) && (int) $views_options['use_ajax'] === 0 ) {
+			if ( ! FMWP()->options()->get( 'ajax_increment_views' ) ) {
 				wp_send_json_error();
 			}
 
-			$post_id = (int) sanitize_key( $_GET['postviews_id'] );
+			$post_id = (int) sanitize_key( $_REQUEST['post_id'] );
 			$post = get_post( $post_id );
 			if ( $post_id > 0 && $post->post_type == 'fmwp_topic' ) {
 				if ( ! $post_views = get_post_meta( $post_id, 'fmwp_views', true ) ) {
@@ -93,14 +97,21 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 
 				update_post_meta( $post_id, 'fmwp_views', ( $post_views + 1 ) );
-				do_action( 'postviews_increment_views_ajax', ( $post_views + 1 ) );
 				wp_send_json_success( $post_views + 1 );
 			}
 
 			wp_send_json_error();
 		}
 
+
+		/**
+		 *
+		 */
 		function views_increment() {
+			if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
+				return;
+			}
+
 			global $post;
 			if ( is_int( $post ) ) {
 				$post = get_post( $post );
@@ -113,7 +124,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 
 					$should_count = true;
-					if ( ! empty( (int) FMWP()->options()->get('exclude_bot_views') ) ) {
+					if ( ! empty( (int) FMWP()->options()->get( 'exclude_bot_views' ) ) ) {
 						$bots = array(
 							'Google Bot' => 'google'
 						, 'MSN' => 'msnbot'
@@ -152,11 +163,52 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 							}
 						}
 					}
-					$should_count = apply_filters( 'postviews_should_count', $should_count, $id );
-					if ( $should_count  ) {
-						update_post_meta( $id, 'fmwp_views', $post_views + 1 );
-						do_action( 'postviews_increment_views', $post_views + 1 );
+
+					if ( ! is_user_logged_in() ) {
+						if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
+							$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
+
+							if ( is_array( $views ) && in_array( $id, $views ) ) {
+								$should_count = false;
+							}
+						}
 					}
+
+					$should_count = apply_filters( 'postviews_should_count', $should_count, $id );
+					if ( $should_count ) {
+						update_post_meta( $id, 'fmwp_views', $post_views + 1 );
+					}
+				}
+			}
+		}
+
+
+		function cookies_for_views() {
+			if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
+				return;
+			}
+
+			if ( is_user_logged_in() ) {
+				setcookie( 'fmwp_topic_views', ' ', time() - YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+				return;
+			}
+
+			global $post;
+			if ( is_int( $post ) ) {
+				$post = get_post( $post );
+			}
+			if ( ! wp_is_post_revision( $post ) && ! is_preview() ) {
+				if ( is_singular( 'fmwp_topic' ) ) {
+					$id = (int) $post->ID;
+
+					$views = array();
+					if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
+						$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
+					}
+					$views[] = $id;
+					$views = array_unique( $views );
+
+					setcookie( 'fmwp_topic_views', serialize( $views ), time() + YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
 				}
 			}
 		}
@@ -366,12 +418,33 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$args['meta_query']['relation'] = 'AND';
 				$args['meta_query']['type_order'] = array(
 					'key'       => 'fmwp_type_order',
-					'compare' => 'EXISTS',
+					'compare'   => 'EXISTS',
 				);
 			}
 
 
 			if ( ! empty( $_REQUEST['status'] ) ) {
+				switch ( $_REQUEST['status'] ) {
+					case 'open':
+						$_REQUEST['status'] = 'publish';
+						break;
+					case 'pending':
+						$_REQUEST['status'] = 'pending';
+						break;
+					case 'trash':
+						$_REQUEST['status'] = 'trash';
+						break;
+					case 'spam':
+						$_REQUEST['status'] = 'fmwp_spam';
+						break;
+					case 'locked':
+						$_REQUEST['status'] = 'fmwp_locked';
+						break;
+					default:
+						$_REQUEST['status'] = 'publish';
+						break;
+				}
+
 				$post_status = array( $_REQUEST['status'] );
 			} else {
 				$post_status = array( 'publish', 'fmwp_locked' );
@@ -416,12 +489,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$args['orderby'] = $new_orderby;
 
 					unset( $args['order'] );
-				}
-			}
-
-			if ( empty( $_REQUEST['type'] ) ) {
-				if ( is_array( $args['orderby'] ) ) {
-					$args['orderby'] = FMWP()->array_insert_before( $args['orderby'], $orderby, array( 'is_pinned' => 'ASC', 'is_announcement' => 'ASC' ) );
 				}
 			}
 
@@ -824,7 +891,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'forum_id'  => $request['forum_id'],
 				'title'     => $request['title'],
 				'content'   => $request['content'],
-				'type'      => $request['type'],
+				'type'      => 'normal',
 				'status'    => $request['status'],
 				'tags'      => $request['tags']
 			) );

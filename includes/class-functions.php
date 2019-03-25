@@ -461,12 +461,9 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			$arr_urls = wp_extract_urls( $content );
 			if ( ! empty( $arr_urls ) ) {
 				foreach ( $arr_urls as $key => $url ) {
-					$shared_link = FMWP()->get_content_link( $url );
-					if ( isset( $shared_link ) && $shared_link ) {
-						$has_oEmbed = FMWP()->is_oEmbed( $url );
-						if ( $has_oEmbed ) {
-							$content = str_replace( $shared_link, $has_oEmbed, $content );
-						}
+					$has_oEmbed = wp_oembed_get( $url );
+					if ( $has_oEmbed ) {
+						$content = str_replace( $url, $has_oEmbed, $content );
 					}
 				}
 			}

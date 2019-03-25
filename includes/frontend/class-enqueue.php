@@ -75,6 +75,23 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			) );
 			wp_localize_script( 'fmwp-front-global', 'fmwp_front_data', $localize_data );
 
+			if ( defined( 'WP_CACHE' ) && WP_CACHE ) {
+				global $post;
+
+				if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
+					if ( ! wp_is_post_revision( $post ) && is_singular( 'fmwp_topic' ) ) {
+						$should_count = true;
+						$should_count = apply_filters( 'postviews_should_count', $should_count, (int) $post->ID );
+						if ( $should_count ) {
+							wp_enqueue_script( 'fmwp-topic-views-cache', $this->js_url . 'topic-views-cache' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
+							wp_localize_script( 'fmwp-topic-views-cache', 'fmwp_topic_views', array( 'post_id' => (int) $post->ID ) );
+						}
+					}
+				}
+			}
+
+
+
 			wp_register_script( 'fmwp-forums-list', $this->js_url . 'forums-list' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'wp-i18n' ), fmwp_version, true );
 
 			wp_register_script( 'fmwp-topics-list', $this->js_url . 'topics-list' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'suggest', 'wp-i18n' ), fmwp_version, true );

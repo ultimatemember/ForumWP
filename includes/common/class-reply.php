@@ -683,13 +683,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				wp_send_json_error( __( 'Something wrong with data', 'forumwp' ) );
 			}
 
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-			}*/
 			$post_status = array( 'publish' );
 
 			$reply = get_post( $reply_data['reply_id'] );
-
 
 			$parent_post = get_post( $reply->post_parent );
 			$subsub = ! empty( $parent_post->post_parent );
@@ -805,33 +801,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
-				/*$arr_urls = wp_extract_urls( $safe_content );
-				if ( ! empty( $arr_urls ) ) {
-					foreach ( $arr_urls as $key => $url ) {
-						$shared_link = FMWP()->get_content_link( $url );
-						if ( isset( $shared_link ) && $shared_link ) {
-							$has_oEmbed = FMWP()->is_oEmbed( $url );
-							if ( ! $has_oEmbed ) {
-								$safe_content = str_replace( $shared_link, '', $safe_content );
-							} else {
-								$safe_content = str_replace( $shared_link, $has_oEmbed, $safe_content );
-							}
-						}
-					}
-				}*/
-				/*$shared_link = FMWP()->get_content_link( $safe_content );
-				$has_oEmbed = FMWP()->is_oEmbed( $shared_link );
-
-				if ( isset( $shared_link ) && $shared_link ) {
-					if ( ! $has_oEmbed ) {
-						$safe_content = str_replace( $shared_link, '', $safe_content );
-						$output['_shared_link'] = $shared_link;
-					} else {
-						$safe_content = str_replace( $shared_link, $has_oEmbed, $safe_content );
-						$output['_shared_link'] = $shared_link;
-					}
-				}*/
-
 				$args['post_content'] = $safe_content;
 			}
 
@@ -839,16 +808,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$reply_id = wp_update_post( $args );
 
 			if ( ! is_wp_error( $reply_id ) ) {
-				// Save item meta
-				//update_post_meta( $reply_id, 'fmwp_oembed', $has_oEmbed );
-
-				// shared a link
-				/*if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
-					FMWP()->set_url_meta( $shared_link, $reply_id );
-				} else {
-					delete_post_meta( $reply_id, 'fmwp_shared_link' );
-				}*/
-
 				if ( isset( $safe_content ) ) {
 					update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
 				}

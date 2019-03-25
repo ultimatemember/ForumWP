@@ -127,6 +127,45 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				);
 			}
 
+			$topic_fields = array(
+				array(
+					'id'            => 'topic_tags',
+					'type'          => 'checkbox',
+					'label'         => __( 'Topic Tags', 'forumwp' ),
+					'tooltip'   => __( 'Enable tags for topics', 'forumwp' ),
+				),
+				array(
+					'id'            => 'topic_throttle',
+					'type'          => 'number',
+					'size'          => 'small',
+					'label'         => __( 'Time between new topics (seconds)', 'forumwp' ),
+				),
+				array(
+					'id'            => 'exclude_bot_views',
+					'type'          => 'checkbox',
+					'label'         => __( 'Exclude Bot views', 'forumwp' ),
+					'tooltip'       => __( 'Include/Exclude Bot views', 'forumwp' ),
+				),
+			);
+
+
+			if ( defined( 'WP_CACHE' ) && WP_CACHE ) {
+				$topic_fields[] = array(
+					'id'            => 'ajax_increment_views',
+					'type'          => 'checkbox',
+					'label'         => __( 'Use AJAX To Update Views', 'forumwp' ),
+					'tooltip'       => __( 'There is an ability to count views via AJAX in some cases when WP cache is active', 'forumwp' ),
+				);
+			} else {
+				$topic_fields[] = array(
+					'id'            => 'ajax_increment_views',
+					'type'          => 'hidden',
+					'value'         => 0,
+				); ?>
+			<?php }
+
+
+
 			/**
 			 * FMWP hook
 			 *
@@ -231,31 +270,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 						),
 						'topics'            => array(
 							'title'     => __( 'Topics', 'forumwp' ),
-							'fields'    => array(
-								array(
-									'id'            => 'topic_tags',
-									'type'          => 'checkbox',
-									'label'         => __( 'Topic Tags', 'forumwp' ),
-									'tooltip'   => __( 'Enable tags for topics', 'forumwp' ),
-								),
-								array(
-									'id'            => 'topic_throttle',
-									'type'          => 'number',
-									'size'          => 'small',
-									'label'         => __( 'Time between new topics (seconds)', 'forumwp' ),
-								),
-								array(
-									'id'            => 'exclude_bot_views',
-									'type'          => 'select',
-									'size'          => 'small',
-									'label'         => __( 'Exclude Bot views', 'forumwp' ),
-									'options'       => array(
-										'0' => __( 'No', 'forumwp' ),
-										'1' => __( 'Yes', 'forumwp' ),
-									),
-									'tooltip'       => __( 'Include/Exclude Bot views', 'forumwp' ),
-								),
-							)
+							'fields'    => $topic_fields
 						),
 						'replies'           => array(
 							'title'     => __( 'Replies', 'forumwp' ),
@@ -468,6 +483,8 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'forum_categories'              => true,
 				'topic_tags'                    => true,
 				'topic_throttle'                => 30,
+				'exclude_bot_views'             => true,
+				'ajax_increment_views'          => false,
 				'reply_throttle'                => 10,
 //				'mentions_new_tab'              => false,
 				'forums_root'                   => 'forums',
