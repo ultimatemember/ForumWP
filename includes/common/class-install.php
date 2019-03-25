@@ -64,6 +64,8 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			//create custom roles + upgrade capabilities
 			FMWP()->admin()->settings()->set_defaults();
 			FMWP()->roles()->create_roles();
+
+			$this->db_create();
 		}
 
 
@@ -138,6 +140,36 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			}
 
 			return $installed;
+		}
+
+
+		/**
+		 *
+		 */
+		function db_create() {
+			global $wpdb;
+
+			require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
+
+			$charset_collate = '';
+			if ( ! empty( $wpdb->charset ) ) {
+				$charset_collate = "DEFAULT CHARACTER SET $wpdb->charset";
+			}
+
+			if ( ! empty( $wpdb->collate ) ) {
+				$charset_collate .= " COLLATE $wpdb->collate";
+			}
+
+			// specific tables.
+			$tables = "CREATE TABLE {$wpdb->prefix}fmwp_reports (
+id int(11) NOT NULL auto_increment,
+post_id int(11) NOT NULL,
+user_id int(11) NOT NULL,
+creation_date varchar(25) NULL,
+PRIMARY KEY  (id)
+) $charset_collate;";
+
+			dbDelta( $tables );
 		}
 	}
 }

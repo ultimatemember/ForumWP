@@ -76,6 +76,8 @@ function fmwp_get_topics( obj, args ) {
 
 	var ajax_data = {
 		tag: obj.data('topic_tag_id'),
+		status: obj.data('status'),
+		type: obj.data('type'),
 		page: args.page,
 		nonce: fmwp_front_data.nonce
 	};

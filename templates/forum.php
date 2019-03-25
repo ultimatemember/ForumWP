@@ -18,21 +18,36 @@ setup_postdata( $forum_id ); ?>
 <script type="text/html" id="tmpl-fmwp-topics-list">
 	<# if ( data.topics.length > 0 ) { #>
 		<# _.each( data.topics, function( topic, key, list ) { #>
-			<div class="fmwp-topic-row <# if ( topic.is_trashed ) { #>fmwp-topic-trashed<# } #> <# if ( topic.is_reported ) { #>fmwp-topic-reported<# } #>"
+			<div class="fmwp-topic-row
+			<# if ( topic.is_trashed ) { #>fmwp-topic-trashed<# } #>
+			<# if ( topic.is_pending ) { #>fmwp-topic-pending<# } #>
+			<# if ( topic.is_reported ) { #>fmwp-topic-reported<# } #>
+			<# if ( topic.is_locked ) { #>fmwp-topic-locked<# } #>
+			<# if ( topic.is_pinned ) { #>fmwp-topic-pinned<# } #>
+			<# if ( topic.is_announcement ) { #>fmwp-topic-announcement<# } #>"
 			     data-topic_id="{{{topic.topic_id}}}"
-			     data-flagged="<# if ( topic.is_reported ) { #>1<# } #>"
-			     data-trashed="<# if ( topic.is_trashed ) { #>1<# } #>">
+			     data-editable="<# if ( topic.can_edit ) { #>1<# } #>"
+			     data-is_author="<# if ( topic.is_author ) { #>1<# } #>"
+			     data-reported="<# if ( topic.is_reported_ms ) { #>1<# } #>"
+			     data-trashed="<# if ( topic.is_trashed ) { #>1<# } #>"
+			     data-locked="<# if ( topic.is_locked ) { #>1<# } #>"
+			     data-pinned="<# if ( topic.is_pinned ) { #>1<# } #>"
+			     data-announcement="<# if ( topic.is_announcement ) { #>1<# } #>">
 				<div class="fmwp-topic-avatar" data-fmwp_tooltip="{{topic.avatar_tooltip}}" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
 					{{{topic.author_avatar}}}
 				</div>
 
 				<div class="fmwp-topic-data">
 					<span class="fmwp-topic-data-line">
-						<# if ( topic.locked ) { #>
-							<span class="fmwp-topic-locked fmwp-tip-n" title="<?php esc_attr_e( 'Locked Topic', 'forumwp' ) ?>">
-								<i class="fas fmwp-fa-lock"></i>
-							</span>
-						<# } #>
+						<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked Topic', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-lock"></i>
+						</span>
+						<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned Topic', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-thumbtack"></i>
+						</span>
+						<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement Topic', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-bullhorn"></i>
+						</span>
 						<h3><a href="{{{topic.permalink}}}">{{{topic.title}}}</a></h3>
 					</span>
 					<span class="fmwp-topic-tags-wrapper">
@@ -52,19 +67,21 @@ setup_postdata( $forum_id ); ?>
 					</span>
 				</div>
 
-				<div class="fmwp-topic-replies">
-					<span class="fmwp-topic-replies-count fmwp-tip-n" title="<?php esc_attr_e( 'Replies', 'forumwp' ) ?>">
-						{{{topic.replies}}}
-					</span>
+				<div class="fmwp-topic-replies fmwp-tip-n" title="<?php esc_attr_e( '{{{topic.respondents_count}}} people have replied', 'forumwp' ) ?>">
 					<# if ( topic.replies > 0 ) { #>
-						<div class="fmwp-topic-respondents fmwp-tip-n" title="<?php esc_attr_e( '{{{topic.respondents_count}}} people have replied', 'forumwp' ) ?>">
-							<# if ( topic.respondents.length > 0 ) { #>
-								<# _.each( topic.respondents, function( user, key, list ) { #>
-									{{{user.avatar}}}
-								<# }); #>
-							<# } #>
-						</div>
+						<# _.each( topic.respondents, function( user, key, list ) { #>
+							{{{user.avatar}}}
+						<# }); #>
+						<# if ( topic.more_answers ) { #>
+							<span class="fmwp-topic-more-respondents">
+								<i class="fas fmwp-fa-ellipsis-h"></i>
+							</span>
+						<# } #>
 					<# } #>
+				</div>
+
+				<div class="fmwp-topic-replies-count fmwp-tip-n" title="<?php esc_attr_e( 'Replies', 'forumwp' ) ?>">
+					{{{topic.replies}}}
 				</div>
 
 				<div class="fmwp-topic-likes fmwp-tip-n" title="<?php esc_attr_e( '{{{topic.likes}}} people like this', 'forumwp' ) ?>">
@@ -81,9 +98,16 @@ setup_postdata( $forum_id ); ?>
 
 				<div class="fmwp-topic-actions">
 					<?php if ( is_user_logged_in() ) { ?>
-						<# if ( topic.can_actions > 0 ) { #>
+						<# if ( Object.keys( topic.dropdown_actions ).length > 0 ) { #>
 							<span class="fmwp-topic-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
 								<i class="fas fmwp-fa-angle-down"></i>
+								<div class="fmwp-dropdown" data-element=".fmwp-topic-actions-dropdown" data-trigger="click">
+									<ul>
+										<# _.each( topic.dropdown_actions, function( title, key, list ) { #>
+											<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+										<# }); #>
+									</ul>
+								</div>
 							</span>
 						<# } #>
 					<?php } ?>
@@ -94,37 +118,42 @@ setup_postdata( $forum_id ); ?>
 	<# } #>
 </script>
 
-<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum_args['id'] ) ?>">
-	<span class="fmwp-forum-info">
-		<span class="fmwp-forum-avatar">
-			<?php the_post_thumbnail( 'thumbnail' ) ?>
-		</span>
-		<span class="fmwp-forum-data">
-			<span class="fmwp-forum-data-line">
-				<h3><?php echo $forum->post_title ?></h3>
-				<?php if ( FMWP()->options()->get( 'forum_categories' ) ) {
-					$forum_categories = FMWP()->forum()->get_categories( $forum->ID );
-					if ( count( $forum_categories ) ) { ?>
-						<span class="fmwp-forum-categories">
-							<?php foreach ( $forum_categories as $category ) { ?>
-								<span class="fmwp-forum-category">
-									<a href="<?php echo esc_attr( get_term_link( $category->term_id, 'fmwp_forum_category' ) ) ?>">
-										<?php echo $category->name ?>
-									</a>
-								</span>
-							<?php } ?>
-						</span>
-					<?php }
-				} ?>
-			</span>
-			<span class="fmwp-forum-data-line fmwp-forum-content"><?php the_content() ?></span>
-		</span>
-	</span>
+<?php $featured = get_the_post_thumbnail( $forum_id, 'thumbnail' ); ?>
 
+<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum_args['id'] ) ?>">
+	<?php if ( ! FMWP()->is_forum_page() ) { ?>
+		<span class="fmwp-forum-info">
+			<?php if ( ! empty( $featured ) ) { ?>
+				<span class="fmwp-forum-avatar">
+					<?php echo $featured; ?>
+				</span>
+			<?php } ?>
+			<span class="fmwp-forum-data">
+				<span class="fmwp-forum-data-line">
+					<h3><?php echo $forum->post_title ?></h3>
+					<?php if ( FMWP()->options()->get( 'forum_categories' ) ) {
+						$forum_categories = FMWP()->forum()->get_categories( $forum->ID );
+						if ( count( $forum_categories ) ) { ?>
+							<span class="fmwp-forum-categories">
+								<?php foreach ( $forum_categories as $category ) { ?>
+									<span class="fmwp-forum-category">
+										<a href="<?php echo esc_attr( get_term_link( $category->term_id, 'fmwp_forum_category' ) ) ?>">
+											<?php echo $category->name ?>
+										</a>
+									</span>
+								<?php } ?>
+							</span>
+						<?php }
+					} ?>
+				</span>
+				<span class="fmwp-forum-data-line fmwp-forum-content"><?php the_content() ?></span>
+			</span>
+		</span>
+	<?php } ?>
 	<span class="fmwp-forum-nav-bar">
 		<?php if ( is_user_logged_in() ) { ?>
 			<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>">
-				<?php _e( 'Create a new topic', 'forumwp' ) ?>
+				<?php _e( 'New topic', 'forumwp' ) ?>
 			</a>
 		<?php } else { ?>
 			<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>">
@@ -133,7 +162,7 @@ setup_postdata( $forum_id ); ?>
 		<?php } ?>
 		<span class="fmwp-forum-search-bar">
 			<label>
-				<input type="text" value="" class="fmwp-forum-search-line" />
+				<input type="text" value="" class="fmwp-forum-search-line" placeholder="<?php esc_attr_e( 'Search forum topics', 'forumwp' ) ?>" />
 				<a href="javascript:void(0);" class="fmwp-button fmwp-search-topic" title="<?php esc_attr_e( 'Search in Forum', 'forumwp' ) ?>">
 					<?php _e( 'Search', 'forumwp' ) ?>
 				</a>
@@ -141,9 +170,14 @@ setup_postdata( $forum_id ); ?>
 		</span>
 		<span class="fmwp-forum-sort-wrapper">
 			<label>
+				<?php _e( 'Sort:', 'forumwp' ) ?>
 				<select class="fmwp-forum-sort">
 					<option value="date_asc" <?php selected( $fmwp_forum_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
 					<option value="date_desc" <?php selected( $fmwp_forum_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
+					<option value="update_desc" <?php selected( $fmwp_forum_args['order'], 'update_desc' ) ?>><?php _e( 'Recently updated', 'forumwp' ) ?></option>
+					<option value="views_desc" <?php selected( $fmwp_forum_args['order'], 'views_desc' ) ?>><?php _e( 'Most views', 'forumwp' ) ?></option>
+					<option value="replies_desc" <?php selected( $fmwp_forum_args['order'], 'replies_desc' ) ?>><?php _e( 'Most replies', 'forumwp' ) ?></option>
+					<option value="likes_desc" <?php selected( $fmwp_forum_args['order'], 'likes_desc' ) ?>><?php _e( 'Most likes', 'forumwp' ) ?></option>
 				</select>
 			</label>
 		</span>
@@ -165,7 +199,7 @@ setup_postdata( $forum_id ); ?>
 <div class="fmwp-forum-footer">
 	<?php if ( is_user_logged_in() ) { ?>
 		<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>">
-			<?php _e( 'Create a new topic', 'forumwp' ) ?>
+			<?php _e( 'New topic', 'forumwp' ) ?>
 		</a>
 	<?php } else { ?>
 		<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>">
@@ -177,4 +211,11 @@ setup_postdata( $forum_id ); ?>
 <div class="clear"></div>
 
 <?php
+//Topics dropdown actions
+$items = FMWP()->topic()->all_actions( get_current_user_id() );
+foreach ( $items as $key => &$value ) {
+	$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
+}
+FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click', $items );
+
 wp_reset_postdata();

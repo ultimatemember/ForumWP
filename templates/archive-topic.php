@@ -5,7 +5,7 @@
 		<# _.each( data.topics, function( topic, key, list ) { #>
 			<div class="fmwp-topic-row <# if ( topic.is_trashed ) { #>fmwp-topic-trashed<# } #> <# if ( topic.is_reported ) { #>fmwp-topic-reported<# } #>"
 			     data-topic_id="{{{topic.topic_id}}}"
-			     data-flagged="<# if ( topic.is_reported ) { #>1<# } #>"
+			     data-reported="<# if ( topic.is_reported_ms ) { #>1<# } #>"
 			     data-trashed="<# if ( topic.is_trashed ) { #>1<# } #>">
 
 				<div class="fmwp-topic-avatar" data-fmwp_tooltip="{{topic.avatar_tooltip}}" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
@@ -67,10 +67,17 @@
 
 				<div class="fmwp-topic-actions">
 					<?php if ( is_user_logged_in() ) { ?>
-						<# if ( topic.can_actions > 0 ) { #>
-						<span class="fmwp-topic-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-										<i class="fas fmwp-fa-angle-down"></i>
-									</span>
+						<# if ( Object.keys( topic.dropdown_actions ).length > 0 ) { #>
+							<span class="fmwp-topic-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-angle-down"></i>
+								<div class="fmwp-dropdown" data-element=".fmwp-topic-actions-dropdown" data-trigger="click">
+									<ul>
+										<# _.each( topic.dropdown_actions, function( title, key, list ) { #>
+											<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+										<# }); #>
+									</ul>
+								</div>
+							</span>
 						<# } #>
 					<?php } ?>
 				</div>
@@ -114,7 +121,9 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 	<?php } ?>
 </div>
 <div class="fmwp-topics-wrapper" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_topics_list_args['forum_id'] ) ?>"
-     data-topic_tag_id="<?php if ( isset( $fmwp_topics_list_args['tag'] ) ) { echo esc_attr( $fmwp_topics_list_args['tag'] ); } ?>">
+     data-topic_tag_id="<?php if ( isset( $fmwp_topics_list_args['tag'] ) ) { echo esc_attr( $fmwp_topics_list_args['tag'] ); } ?>"
+     data-status="<?php if ( isset( $fmwp_topics_list_args['status'] ) ) { echo esc_attr( $fmwp_topics_list_args['status'] ); } ?>"
+     data-type="<?php if ( isset( $fmwp_topics_list_args['type'] ) ) { echo esc_attr( $fmwp_topics_list_args['type'] ); } ?>">
 </div>
 
 <div class="fmwp-topics-list-footer">

@@ -33,8 +33,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 */
 		function __construct() {
 			$this->statuses = array(
-				'unlocked'  => __( 'Unlocked', 'forumwp' ),
-				'locked'    => __( 'Locked', 'forumwp' ),
+				'publish'       => __( 'Unlocked', 'forumwp' ),
+				'fmwp_locked'   => __( 'Locked', 'forumwp' ),
 			);
 
 			$this->visibilities = array(
@@ -75,9 +75,15 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			$response = array();
 
+			/*$post_status = array( 'publish' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'fmwp_locked';
+			}*/
+			$post_status = array( 'publish', 'fmwp_locked' );
+
 			$query_args = array(
 				'post_type'         => 'fmwp_forum',
-				'post_status'       => array( 'publish', 'fmwp_reported' ),
+				'post_status'       => $post_status,
 				'meta_query'        => array(
 					array(
 						'key'       => 'fmwp_visibility',
@@ -113,7 +119,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					$topics = get_posts( array(
 						'post_type'         => 'fmwp_topic',
 						'posts_per_page'    => -1,
-						'post_status'       => array( 'publish', 'fmwp_reported' ),
+						'post_status'       => $post_status,
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum->ID,
 						'fields'            => 'ids'
@@ -123,7 +129,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => array( 'publish', 'fmwp_reported' ),
+						'post_status'       => $post_status,
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum->ID,
 						'fields'            => array('ID', 'post_author'),
@@ -236,12 +242,18 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		function get_statistics( $forum_id, $key = 'all' ) {
 			$stats = array();
 
+			/*$post_status = array( 'publish' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'fmwp_locked';
+			}*/
+			$post_status = array( 'publish', 'fmwp_locked' );
+
 			switch ( $key ) {
 				case 'topics':
 					$topics = get_posts( array(
 						'post_type'         => 'fmwp_topic',
 						'posts_per_page'    => -1,
-						'post_status'       => array( 'publish', 'fmwp_reported' ),
+						'post_status'       => $post_status,
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum_id,
 						'fields'            => 'ids',
@@ -253,7 +265,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					$posts = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => array( 'publish', 'fmwp_reported' ),
+						'post_status'       => $post_status,
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum_id,
 						'fields'            => 'ids',
@@ -285,12 +297,18 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 */
 		function get_subscription_by_user( $user_id, $args ) {
 
+			/*$post_status = array( 'publish' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'fmwp_locked';
+			}*/
+			$post_status = array( 'publish', 'fmwp_locked' );
+
 			$subscribed_forums = FMWP()->user()->subscription_forums( $user_id );
 
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_forum',
 				'posts_per_page'    => -1,
-				'post_status'       => array( 'publish', 'fmwp_reported' ),
+				'post_status'       => $post_status,
 				'includes'          => $subscribed_forums,
 				'order'             => 'desc',
 			), $args );

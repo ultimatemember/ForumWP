@@ -12,13 +12,38 @@ get_header(); ?>
 					<header class="entry-header">
 						<?php if ( is_sticky() && is_home() && ! is_paged() ) {
 							printf( '<span class="sticky-post">%s</span>', _x( 'Featured', 'post', 'twentynineteen' ) );
-						}
-						if ( is_singular() ) :
-							the_title( '<h1 class="entry-title">', '</h1>' );
-						else :
-							the_title( sprintf( '<h2 class="entry-title"><a href="%s" rel="bookmark">', esc_url( get_permalink() ) ), '</a></h2>' );
-						endif;
-						?>
+						} ?>
+
+						<span class="fmwp-forum-info">
+							<?php $featured = get_the_post_thumbnail( get_the_ID(), 'thumbnail' );
+							if ( ! empty( $featured ) ) { ?>
+								<span class="fmwp-forum-avatar">
+									<?php echo $featured; ?>
+								</span>
+							<?php } ?>
+							<span class="fmwp-forum-data">
+								<span class="fmwp-forum-data-line">
+									<?php the_title( '<h1 class="entry-title">', '</h1>' );
+
+									if ( FMWP()->options()->get( 'forum_categories' ) ) {
+										$forum_categories = FMWP()->forum()->get_categories( get_the_ID() );
+
+										if ( count( $forum_categories ) ) { ?>
+											<span class="fmwp-forum-categories">
+												<?php foreach ( $forum_categories as $category ) { ?>
+													<span class="fmwp-forum-category">
+														<a href="<?php echo esc_attr( get_term_link( $category->term_id, 'fmwp_forum_category' ) ) ?>">
+															<?php echo $category->name ?>
+														</a>
+													</span>
+												<?php } ?>
+											</span>
+										<?php }
+									} ?>
+								</span>
+								<span class="fmwp-forum-data-line fmwp-forum-content"><?php the_content() ?></span>
+							</span>
+						</span>
 					</header><!-- .entry-header -->
 
 					<div class="entry-content">

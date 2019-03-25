@@ -47,6 +47,9 @@
   .fmwp-notice-message.fmwp-notice-message-warning .fmwp-notice-message-progress {
     border-bottom-color: rgba(255, 204, 0, 0.7); }
 
+*[data-fmwp_tooltip] {
+  cursor: pointer; }
+
 .fmwp-tooltip {
   z-index: 200;
   display: none;

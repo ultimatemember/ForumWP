@@ -29,33 +29,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			//empty profile redirect to current user
 			add_action( 'template_redirect', array( &$this, 'locate_user_profile' ), 9999 );
-
-			//add_action( 'pre_get_posts', array( &$this, 'pre_get_posts' ), 10, 1 );
 		}
-
-//		function pre_get_posts( &$query ) {
-//			if ( is_main_query() && ! is_admin() && ! is_post_type_archive( 'fmwp_topic' ) ) {
-//
-//				if ( $query->query['post_type'] === 'fmwp_topic' ) {
-//var_dump('12313123');
-//					$query->query['post_status'] = 'any';
-//
-//					/*if ( empty( $query->query['post_status'] ) ) {
-//						$query->query['post_status'] = array( 'publish' );
-//					}
-//					$post_status = is_array( $query->query['post_status'] ) ? $query->query['post_status'] : array( $query->query['post_status'] );
-//					$query->query['post_status'] = array_merge( $post_status, array( 'fmwp_locked' ) );
-//
-//					var_dump($query);*/
-//				}
-//			}
-//
-//			/*var_dump( is_singular( 'fmwp_topic' ) );
-//			if ( is_singular( 'fmwp_topic' ) ) {
-//				var_dump('312312312312');
-//				exit;
-//			}*/
-//		}
 
 
 		/**

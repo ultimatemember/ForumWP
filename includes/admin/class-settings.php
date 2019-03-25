@@ -244,6 +244,17 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'size'          => 'small',
 									'label'         => __( 'Time between new topics (seconds)', 'forumwp' ),
 								),
+								array(
+									'id'            => 'exclude_bot_views',
+									'type'          => 'select',
+									'size'          => 'small',
+									'label'         => __( 'Exclude Bot views', 'forumwp' ),
+									'options'       => array(
+										'0' => __( 'No', 'forumwp' ),
+										'1' => __( 'Yes', 'forumwp' ),
+									),
+									'tooltip'       => __( 'Include/Exclude Bot views', 'forumwp' ),
+								),
 							)
 						),
 						'replies'           => array(

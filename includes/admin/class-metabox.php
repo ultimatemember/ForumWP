@@ -213,6 +213,17 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			foreach ( $_POST['fmwp_metadata'] as $k => $v ) {
 				if ( strstr( $k, 'fmwp_' ) ) {
 					update_post_meta( $post_id, $k, $v );
+					if ( $k == 'fmwp_type' ) {
+						update_post_meta( $post_id, 'fmwp_type_order', FMWP()->topic()->types[ $v ]['order'] );
+					}
+				} elseif ( $k === 'post_status' ) {
+					global $wpdb;
+					$wpdb->update("{$wpdb->posts}", array( 'post_status' => $v ), array( 'ID' => $post_id ) );
+
+					/*wp_update_post( array(
+						'ID'            => $post_id,
+						'post_status'   => $v
+					) );*/
 				}
 			}
 		}

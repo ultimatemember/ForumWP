@@ -1,0 +1,179 @@
+<?php
+namespace fmwp\common;
+
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
+if ( ! class_exists( 'fmwp\common\Reports' ) ) {
+
+
+	/**
+	 * Class Reports
+	 * @package fmwp\common
+	 */
+	class Reports {
+
+
+		/**
+		 * Reports constructor.
+		 */
+		function __construct() {
+		}
+
+
+		/**
+		 * @param int $post_id
+		 *
+		 * @return string|null
+		 */
+		function get_count( $post_id ) {
+			global $wpdb;
+
+			$count = $wpdb->get_var( $wpdb->prepare(
+				"SELECT COUNT( id ) 
+				FROM {$wpdb->prefix}fmwp_reports
+				WHERE post_id = %d",
+				$post_id
+			) );
+
+			$count = ! empty( $count ) ? (int) $count : 0;
+			return $count;
+		}
+
+
+		/**
+		 * @param int $post_id
+		 *
+		 * @return array
+		 */
+		function get_list( $post_id ) {
+			global $wpdb;
+
+			$reports = $wpdb->get_results( $wpdb->prepare(
+				"SELECT * 
+				FROM {$wpdb->prefix}fmwp_reports
+				WHERE post_id = %d",
+				$post_id
+			), ARRAY_A );
+
+			$reports = ! empty( $reports ) ? $reports : array();
+			return $reports;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 *
+		 * @return array
+		 */
+		function get_by_user( $user_id ) {
+			global $wpdb;
+
+			$reports = $wpdb->get_results( $wpdb->prepare(
+				"SELECT * 
+				FROM {$wpdb->prefix}fmwp_reports
+				WHERE user_id = %d",
+				$user_id
+			), ARRAY_A );
+
+			$reports = ! empty( $reports ) ? $reports : array();
+			return $reports;
+		}
+
+
+		/**
+		 * @param int $post_id
+		 *
+		 * @return bool
+		 */
+		function is_reported( $post_id ) {
+			$reports_count = $this->get_count( $post_id );
+
+			return $reports_count > 0;
+		}
+
+
+		/**
+		 * @param int $post_id
+		 * @param int $user_id
+		 *
+		 * @return bool
+		 */
+		function is_reported_by_user( $post_id, $user_id ) {
+			global $wpdb;
+
+			$report = $wpdb->get_var( $wpdb->prepare(
+				"SELECT id 
+				FROM {$wpdb->prefix}fmwp_reports
+				WHERE post_id = %d AND 
+				      user_id = %d",
+				$post_id,
+				$user_id
+			) );
+
+			return ! empty( $report );
+		}
+
+
+		/**
+		 * Add post report
+		 *
+		 * @param int $post_id
+		 * @param int $user_id
+		 *
+		 * @return int
+		 */
+		function add( $post_id, $user_id ) {
+			global $wpdb;
+
+			$wpdb->insert(
+				"{$wpdb->prefix}fmwp_reports",
+				array(
+					'post_id'       => $post_id,
+					'user_id'       => $user_id,
+					'creation_date' => time(),
+				),
+				array(
+					'%d',
+					'%d',
+					'%d',
+				)
+			);
+
+			return $wpdb->insert_id;
+		}
+
+
+		/**
+		 * Remove post report
+		 *
+		 * @param int $post_id
+		 * @param int $user_id
+		 *
+		 * @return bool
+		 */
+		function remove( $post_id, $user_id ) {
+			global $wpdb;
+
+			if ( ! FMWP()->user()->can_unreport( $user_id, $post_id ) ) {
+				return false;
+			}
+
+			$deleted = $wpdb->delete(
+				"{$wpdb->prefix}fmwp_reports",
+				array(
+					'post_id'       => $post_id,
+					'user_id'       => $user_id,
+				),
+				array(
+					'%d',
+					'%d',
+				)
+			);
+
+			return ! empty( $deleted );
+		}
+	}
+}

@@ -10,8 +10,8 @@ if ( ! is_user_logged_in() ) { ?>
 <?php } else { ?>
 
 	<div class="fmwp-topics-topnav">
-		<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'Create new topic', 'forumwp' ) ?>">
-			<?php _e( 'Create new topic', 'forumwp' ) ?>
+		<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>">
+			<?php _e( 'New topic', 'forumwp' ) ?>
 		</a>
 	</div>
 	<div>
@@ -52,9 +52,9 @@ if ( ! is_user_logged_in() ) { ?>
 			<label>
 				<?php _e( 'Topic Type', 'forumwp' ) ?>
 				<select id="fmwp-topic-type" name="fmwp-topic[type]">
-					<?php foreach ( FMWP()->topic()->types as $key => $title ) { ?>
+					<?php foreach ( FMWP()->topic()->types as $key => $type ) { ?>
 						<option value="<?php echo esc_attr( $key ) ?>">
-							<?php echo $title ?>
+							<?php echo $type['title'] ?>
 						</option>
 					<?php } ?>
 				</select>

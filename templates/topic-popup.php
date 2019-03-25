@@ -3,7 +3,7 @@
 <script type="text/html" id="tmpl-fmwp-topic">
 	<div class="fmwp-topic-row <# if ( data.is_trashed ) { #>fmwp-topic-trashed<# } #> <# if ( data.is_reported ) { #>fmwp-topic-reported<# } #>"
 	     data-topic_id="{{{data.topic_id}}}"
-	     data-flagged="<# if ( data.is_reported ) { #>1<# } #>"
+	     data-reported="<# if ( data.is_reported_ms ) { #>1<# } #>"
 	     data-trashed="<# if ( data.is_trashed ) { #>1<# } #>">
 		<div class="fmwp-topic-avatar">{{{data.author_avatar}}}</div>
 
@@ -62,9 +62,16 @@
 
 		<div class="fmwp-topic-actions">
 			<?php if ( is_user_logged_in() ) { ?>
-				<# if ( data.can_actions > 0 ) { #>
+				<# if ( Object.keys( data.dropdown_actions ).length > 0 ) { #>
 					<span class="fmwp-topic-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
 						<i class="fas fmwp-fa-angle-down"></i>
+						<div class="fmwp-dropdown" data-element=".fmwp-topic-actions-dropdown" data-trigger="click">
+							<ul>
+								<# _.each( data.dropdown_actions, function( title, key, list ) { #>
+									<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+								<# }); #>
+							</ul>
+						</div>
 					</span>
 				<# } #>
 			<?php } ?>

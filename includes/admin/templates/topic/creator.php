@@ -46,6 +46,12 @@ $replies_count = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $
 	<span><?php echo $replies_count ?></span>
 </p>
 
+<p>
+	<a href="javascript:void(0);" title="<?php esc_attr_e( 'Change the topic\'s author', 'forumwp' ) ?>">
+		<?php _e( 'Change', 'forumwp' ) ?>
+	</a>
+</p>
+
 <?php $users = get_users( array(
 	'fields'    => array( 'ID', 'user_login' ),
 	'number'    => -1,

@@ -7,7 +7,16 @@
   font-size: 16px;
   text-align: center; }
   #fmwp-login-popup-wrapper .fmwp-popup-topbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
     text-align: right; }
+    #fmwp-login-popup-wrapper .fmwp-popup-topbar .fmwp-popup-header {
+      text-align: left;
+      font-size: 1.2em;
+      font-weight: bold; }
     #fmwp-login-popup-wrapper .fmwp-popup-topbar .fmwp-popup-close {
       color: #a3a3a3;
       cursor: pointer; }

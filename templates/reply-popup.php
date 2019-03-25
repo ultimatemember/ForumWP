@@ -3,8 +3,9 @@
 <script type="text/html" id="tmpl-fmwp-parent-reply">
 	<div class="fmwp-reply-row" data-reply_id="{{{data.reply_id}}}"
 	     data-editable="1"
+	     data-is_author="1"
 	     data-unreport="<# if ( data.can_unreport ) { #>1<# } #>"
-	     data-flagged=""
+	     data-reported=""
 	     data-trashed="">
 		<div class="fmwp-reply-base">
 			<div class="fmwp-reply-avatar">
@@ -37,9 +38,16 @@
 						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
-						<# if ( data.can_actions > 0 ) { #>
+						<# if ( Object.keys( data.dropdown_actions ).length > 0 ) { #>
 							<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
 								<i class="fas fmwp-fa-angle-down"></i>
+								<div class="fmwp-dropdown" data-element=".fmwp-reply-top-actions-dropdown" data-trigger="click">
+									<ul>
+										<# _.each( data.dropdown_actions, function( title, key, list ) { #>
+											<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+										<# }); #>
+									</ul>
+								</div>
 							</span>
 						<# } #>
 					</span>
@@ -64,16 +72,20 @@
 										{{{user.avatar}}}
 									<# }); #>
 									<# if ( data.more_answers ) { #>
-										<span class="fmwp-reply-more-answers">...</span>
+										<span class="fmwp-reply-more-answers">
+											<i class="fas fmwp-fa-ellipsis-h"></i>
+										</span>
 									<# } #>
 								</span>
 							<# } #>
 						<# } #>
 					</div>
 					<div class="fmwp-reply-right-panel">
-						<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
-							<i class="fas fmwp-fa-reply"></i>
-						</span>
+						<# if ( ! data.is_locked ) { #>
+							<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
+								<i class="fas fmwp-fa-reply"></i>
+							</span>
+						<# } #>
 
 						<?php if ( FMWP()->is_feature_enabled( 'likes' ) ) { ?>
 							<span class="fmwp-reply-likes-wrapper">
@@ -105,9 +117,9 @@
 
 
 <script type="text/html" id="tmpl-fmwp-child-reply">
-	<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{data.reply_id}}}" data-editable="1"
+	<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{data.reply_id}}}" data-editable="1" data-is_author="1"
 	     data-unreport="<# if ( data.can_unreport ) { #>1<# } #>"
-	     data-flagged=""
+	     data-reported=""
 	     data-trashed="">
 		<# if ( ! data.subsub ) { #>
 			<div class="fmwp-reply-child-connect"></div>
@@ -143,9 +155,16 @@
 						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
-						<# if ( data.can_actions > 0 ) { #>
+						<# if ( Object.keys( data.dropdown_actions ).length > 0 ) { #>
 							<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
 								<i class="fas fmwp-fa-angle-down"></i>
+								<div class="fmwp-dropdown" data-element=".fmwp-reply-top-actions-dropdown" data-trigger="click">
+									<ul>
+										<# _.each( data.dropdown_actions, function( title, key, list ) { #>
+											<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+										<# }); #>
+									</ul>
+								</div>
 							</span>
 						<# } #>
 					</span>
@@ -170,17 +189,21 @@
 										{{{user.avatar}}}
 									<# }); #>
 									<# if ( data.more_answers ) { #>
-										<span class="fmwp-reply-more-answers">...</span>
+										<span class="fmwp-reply-more-answers">
+											<i class="fas fmwp-fa-ellipsis-h"></i>
+										</span>
 									<# } #>
 								</span>
 							<# } #>
 						<# } #>
 					</div>
 					<div class="fmwp-reply-right-panel">
-						<# if ( ! data.subsub ) { #>
-							<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
-								<i class="fas fmwp-fa-reply"></i>
-							</span>
+						<# if ( ! data.is_locked ) { #>
+							<# if ( ! data.subsub ) { #>
+								<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
+									<i class="fas fmwp-fa-reply"></i>
+								</span>
+							<# } #>
 						<# } #>
 						<span class="fmwp-reply-likes-wrapper">
 							<span class="fmwp-reply-likes-counter">0</span>

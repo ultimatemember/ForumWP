@@ -434,15 +434,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return bool
 		 */
 		function can_unreport( $user_id, $post_id ) {
-			$can_unreport = false;
-
-			if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 				$can_unreport = true;
 			} else {
-				$reported_by = get_post_meta( $post_id, 'fmwp_flagged', true );
-				if ( $user_id == $reported_by ) {
-					$can_unreport = true;
-				}
+				$can_unreport = FMWP()->reports()->is_reported_by_user( $post_id, $user_id );
 			}
 
 			return $can_unreport;

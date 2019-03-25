@@ -1,6 +1,6 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-global $post_id;
+global $post_id, $post;
 
 $forums = get_posts( array(
 	'post_type'         => 'fmwp_forum',
@@ -15,6 +15,11 @@ $forum_options = array();
 $forums = ( ! empty( $forums ) && ! is_wp_error( $forums ) ) ? $forums : array();
 foreach ( $forums as $forum ) {
 	$forum_options[ $forum->ID ] = $forum->post_title;
+}
+$types = array();
+
+foreach ( FMWP()->topic()->types as $value => $type ) {
+	$types[ $value ] = $type['title'];
 } ?>
 
 <div class="fmwp-admin-metabox">
@@ -27,15 +32,15 @@ foreach ( $forums as $forum ) {
 				'id'        => 'fmwp_type',
 				'type'      => 'select',
 				'label'     => __( 'Type', 'forumwp' ),
-				'options'   => FMWP()->topic()->types,
+				'options'   => $types,
 				'value'     => get_post_meta( $post_id, 'fmwp_type', true ),
 			),
 			array(
-				'id'        => 'fmwp_status',
+				'id'        => 'post_status',
 				'type'      => 'select',
 				'label'     => __( 'Status', 'forumwp' ),
 				'options'   => FMWP()->topic()->statuses,
-				'value'     => get_post_meta( $post_id, 'fmwp_status', true ),
+				'value'     => $post->post_status,
 			),
 			array(
 				'id'        => 'fmwp_forum',

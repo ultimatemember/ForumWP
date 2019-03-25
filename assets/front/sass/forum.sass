@@ -6,6 +6,45 @@
 @import "notice"
 @import "tooltip"
 
+article.fmwp_forum
+  header.entry-header
+    +flex( column, flex-start, stretch, nowrap )
+    font-size: 16px
+    margin-bottom: 7px
+    .#{$forum}info
+      +flex( row, flex-start, stretch, nowrap )
+      padding: 0 0 7px 0
+      margin: 0 0 7px 0
+      .#{$forum}avatar
+        width: 60px
+        margin-right: 33px
+        img
+          border-radius: 100%
+          +box-shadow
+      .#{$forum}data
+        +flex( column, flex-start, stretch, nowrap )
+        width: calc( 100% - 93px )
+        .#{$forum}data-line
+          +flex( row, flex-start, stretch, nowrap )
+          margin: 0 0 10px 0
+          padding: 0
+          h1
+            margin: 0 10px 0 0
+            padding: 0
+            &:before
+              content: none
+          .#{$forum}categories
+            +flex( row, flex-start, center, nowrap )
+            margin: 0
+            .#{$forum}category
+              border: 1px solid $border-color
+              +border-radius( 3px,3px,3px,3px )
+              padding: 3px 5px
+              margin-right: 3px
+              line-height: 1
+              cursor: default
+
+
 .#{$forum}head
   +flex( column, flex-start, stretch, nowrap )
   font-size: 16px
@@ -13,7 +52,6 @@
   .#{$forum}info
     +flex( row, flex-start, stretch, nowrap )
     padding: 0 0 7px 0
-    border-bottom: 1px solid $border-color
     margin: 0 0 7px 0
     .#{$forum}avatar
       width: 60px
@@ -29,11 +67,11 @@
         margin: 0 0 10px 0
         padding: 0
         h3
-          margin: 0
+          margin: 0 10px 0 0
           padding: 0
         .#{$forum}categories
           +flex( row, flex-start, center, nowrap )
-          margin: 0 0 0 10px
+          margin: 0
           .#{$forum}category
             border: 1px solid $border-color
             +border-radius( 3px,3px,3px,3px )
@@ -42,21 +80,23 @@
             line-height: 1
             cursor: default
   .#{$forum}nav-bar
-    +flex( row, space-between, center, nowrap )
-    padding: 0 0 7px 0
+    +flex( row, flex-start, center, nowrap )
+    padding: 7px 0
+    border-top: 1px solid $border-color
     border-bottom: 1px solid $border-color
     margin: 0 0 7px 0
     .#{$forum}search-bar
       margin: 0 0 0 10px
     .#{$forum}sort-wrapper
       margin: 0 0 0 10px
+      padding: 0 2px
     .#{$forum}subscribe
       margin: 0 0 0 10px
       text-align: center
-      width: 40px
+      width: 25px
       cursor: pointer
       i
-        font-size: 32px
+        font-size: 20px
         color: $sub-color
         &:hover
           color: $sub-color-hover
@@ -83,31 +123,35 @@
       color: $sub-color
     .#{$topic}row
       +flex( row, space-between, stretch, nowrap )
-      margin-bottom: 15px
       border-bottom: solid 1px $border-color
-      padding-bottom: 10px
+      padding: 8px 0
       .#{$topic}avatar
         margin-right: 20px
-        width: 60px
+        width: 45px
         position: relative
+        height: 45px
         img
-          width: 60px
-          height: 60px
+          width: 45px
+          height: 45px
       .#{$topic}data
-        +flex( column, space-between, stretch, nowrap )
+        +flex( row, flex-start, center, nowrap )
         margin-right: 5px
         width: calc( 100% - 445px )
         .#{$topic}data-line
           +flex( row, flex-start, center, nowrap )
-          margin-bottom: 15px
-          .#{$topic}locked
-            margin: 0 5px 0 0
+          margin: 0 5px 0 0
+          .#{$topic}status-marker
+            margin: 0 7px 0 0
+            font-size: 12px
+            display: none
           h3
             margin: 0
             font-size: 1em
             line-height: 1
             a
               +link( $link, $active_link )
+              &:visited
+                color: $visited-link
         .#{$topic}tags-wrapper
           +flex( row, flex-start, stretch, nowrap )
           padding: 0 10px 0 0
@@ -119,14 +163,44 @@
             margin-right: 3px
             line-height: 1
             cursor: default
-            &.#{$topic}tag-reported
+            &.#{$topic}tag-reported, &.#{$topic}tag-trashed
               border-color: $trashed-row
               color: $trashed-row
               display: none
+            &.#{$topic}tag-pending
+              border-color: $pending-row
+              color: $pending-row
+              display: none
       .#{$topic}replies
-        +flex( row, space-between, center, nowrap )
+        width: 120px
+        +flex( row, flex-start, center, nowrap )
+        flex: 0 1 100px
+        position: relative
+        margin: 0 5px 0 0
+        img
+          width: 30px
+          height: 30px
+          margin-right: 3px
+          +box-shadow
+          cursor: pointer
+          &:hover
+            opacity: 0.85
+        .#{$topic}more-respondents
+          border: 1px solid $border-color
+          color: $border-color
+          font-size: 0.9em
+          border-radius: 100%
+          width: 30px
+          height: 30px
+          line-height: 32px
+          text-align: center
+          +box-shadow
+      .#{$topic}replies-count
+        display: flex
+        align-items: center
+        justify-content: center
         margin-right: 5px
-        width: 150px
+        width: 30px
       .#{$topic}likes
         display: flex
         align-items: center
@@ -144,24 +218,8 @@
         align-items: center
         margin-right: 5px
         width: 120px
-      .#{$topic}respondents
-        +flex( row, flex-start, center, nowrap )
-        flex: 0 1 100px
-        position: relative
-        margin: 0 0 0 10px
-        img
-          position: absolute
-          z-index: 10
-          width: 40px
-          height: 40px
-        @for $i from 2 through 4
-          img:nth-child(n+#{$i})
-            position: absolute
-            left: ( 20px * $i ) - 20px
-            z-index: ceil( 10 / $i )
-            &:hover
-              z-index: 11
       .#{$topic}actions
+        position: relative
         width: 10px
         display: flex
         align-items: center
@@ -172,11 +230,19 @@
           color: $sub-color
           &:hover
             color: $sub-color-hover
+        .#{$prefix}dropdown
+          top: 40px !important
       &.#{$topic}trashed
         .#{$topic}data
           .#{$topic}tags-wrapper
             .#{$topic}tag
               &.#{$topic}tag-trashed
+                display: inline
+      &.#{$topic}pending
+        .#{$topic}data
+          .#{$topic}tags-wrapper
+            .#{$topic}tag
+              &.#{$topic}tag-pending
                 display: inline
       &.#{$topic}reported
         .#{$topic}data
@@ -184,6 +250,21 @@
             .#{$topic}tag
               &.#{$topic}tag-reported
                 display: inline
+      &.#{$topic}pinned
+        .#{$topic}data
+          .#{$topic}data-line
+            .#{$topic}pinned-marker
+              display: inline
+      &.#{$topic}locked
+        .#{$topic}data
+          .#{$topic}data-line
+            .#{$topic}locked-marker
+              display: inline
+      &.#{$topic}announcement
+        .#{$topic}data
+          .#{$topic}data-line
+            .#{$topic}announcement-marker
+              display: inline
 .#{$forum}footer
   margin: 0 0 10px 0
   font-size: 16px

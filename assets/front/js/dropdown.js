@@ -29,7 +29,11 @@ jQuery( document ).ready( function($) {
 
 					dropdown_layout.show();
 				} else {
-					obj.find( '.fmwp-dropdown' ).show();
+					obj.find( '.fmwp-dropdown' ).css({
+						top : '20px',
+						width: '150px',
+						right: 0
+					}).show();
 				}
 
 				obj.data( 'fmwp-dropdown-show', true );

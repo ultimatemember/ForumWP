@@ -154,5 +154,19 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$page_id = $this->get_preset_page_id( $slug );
 			return get_permalink( $page_id );
 		}
+
+
+		/**
+		 * @param $type
+		 *
+		 * @return int
+		 */
+		function get_type_order( $type ) {
+			if ( ! in_array( $type, array_keys( FMWP()->topic()->types ) ) ) {
+				return 0;
+			}
+
+			return FMWP()->topic()->types[ $type ]['order'];
+		}
 	}
 }

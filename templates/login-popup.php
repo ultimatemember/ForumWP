@@ -3,6 +3,7 @@
 <div id="fmwp-popup-overlay"></div>
 <div id="fmwp-login-popup-wrapper" class="fmwp-popup">
 	<div class="fmwp-popup-topbar">
+		<div class="fmwp-popup-header"></div>
 		<span class="fmwp-popup-close fmwp-tip-n" title="<?php esc_attr_e( 'Close', 'forumwp' ) ?>">
 			<i class="fas fmwp-fa-times"></i>
 		</span>

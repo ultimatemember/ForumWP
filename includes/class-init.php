@@ -486,6 +486,20 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
+		 * @return fmwp\common\Reports
+		 */
+		function reports() {
+			if ( empty( $this->classes['fmwp\common\reports'] ) ) {
+				$this->classes['fmwp\common\reports'] = new fmwp\common\Reports();
+			}
+
+			return $this->classes['fmwp\common\reports'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
 		 * @return fmwp\common\Mail
 		 */
 		function mail() {

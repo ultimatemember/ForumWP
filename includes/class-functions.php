@@ -369,17 +369,9 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		function get_post_statuses() {
 			$order_statuses = apply_filters( 'fmwp_custom_post_statuses',
 				array(
-					'fmwp_reported'    => array(
-						'label'                     => _x( 'Reported', 'Reply status', 'forumwp' ),
-						'public'                    => false,
-						'exclude_from_search'       => false,
-						'show_in_admin_all_list'    => true,
-						'show_in_admin_status_list' => true,
-						'label_count'               => _n_noop( 'Reported <span class="count">(%s)</span>', 'Reported <span class="count">(%s)</span>', 'forumwp' ),
-					),
 					'fmwp_locked'    => array(
 						'label'                     => _x( 'Locked', 'Locked status', 'forumwp' ),
-						'public'                    => false,
+						'public'                    => true,
 						'exclude_from_search'       => false,
 						'show_in_admin_all_list'    => true,
 						'show_in_admin_status_list' => true,

@@ -228,6 +228,17 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		/**
 		 * @param $args
 		 *
+		 *
+		 * search yes|no
+		 * new_topic yes|no
+		 *
+		 * tag Topic Tag ID
+		 *
+		 * status open|pending|locked|spam|trash <- these values need to be operated via WP native Post Status
+		 * type normal|pinned|announcement|global <- these values from meta
+		 *
+		 * order any value from sort dropdown
+		 *
 		 * @return string
 		 */
 		function topics_list( $args ) {
@@ -237,6 +248,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				'search'    => 'yes',
 				'new_topic' => 'yes',
 				'tag'       => '',
+				'status'    => '',
+				'type'      => '',
 				'order'     => 'date_desc',
 			) );
 
@@ -311,7 +324,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$wp_query->query_vars['fmwp_topic_args'] = $args;
 
-			add_action( 'wp_footer', array( &$this, 'reply_popup' ), -1 );
+			$topic = get_post( $args['id'] );
+			if ( $topic->post_status != 'fmwp_locked' ) {
+				add_action( 'wp_footer', array( &$this, 'reply_popup' ), -1 );
+			}
 
 			if ( ! is_user_logged_in() ) {
 				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );

@@ -62,6 +62,10 @@
           //margin: 0 0 15px 0
           .#{$topic}data-head
             +flex( row, space-between, center, nowrap )
+            .#{$topic}status-marker
+              font-size: 12px
+              margin: 0 7px 0 0
+              display: none
             a
               font-weight: bold
               font-size: 1.1em
@@ -126,16 +130,6 @@
             display: inline
           .#{$prefix}fa-bookmark.far
             display: none
-      span.#{$topic}flag
-        .#{$prefix}fa-flag.far
-          display: inline
-        .#{$prefix}fa-flag.fas
-          display: none
-        &.#{$topic}flagged
-          .#{$prefix}fa-flag.fas
-            display: inline
-          .#{$prefix}fa-flag.far
-            display: none
       span.#{$topic}subscribe
         .#{$prefix}fa-bell
           display: none
@@ -149,6 +143,27 @@
       .#{$topic}sort
         background: none
         border: solid 1px #ddd
+    &.#{$topic}pinned
+      .#{$topic}base-header
+        .#{$topic}data
+          .#{$topic}data-top
+            .#{$topic}data-head
+              .#{$topic}pinned-marker
+                display: inline
+    &.#{$topic}locked
+      .#{$topic}base-header
+        .#{$topic}data
+          .#{$topic}data-top
+            .#{$topic}data-head
+              .#{$topic}locked-marker
+                display: inline
+    &.#{$topic}announcement
+      .#{$topic}base-header
+        .#{$topic}data
+          .#{$topic}data-top
+            .#{$topic}data-head
+              .#{$topic}announcement-marker
+                display: inline
       //span.#{$topic}sort
       //  position: relative
       //  .#{$topic}sort-change
@@ -310,16 +325,6 @@
                 display: block
               .#{$prefix}fa-bookmark.far
                 display: none
-          //span.#{$reply}flag
-          //  .#{$prefix}fa-flag.far
-          //    display: block
-          //  .#{$prefix}fa-flag.fas
-          //    display: none
-          //  &.#{$reply}flagged
-          //    .#{$prefix}fa-flag.fas
-          //      display: block
-          //    .#{$prefix}fa-flag.far
-          //      display: none
     .#{$reply}children
       margin: 0
       padding: 15px 0 0 0

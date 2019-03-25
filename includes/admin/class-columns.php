@@ -28,11 +28,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			add_filter( 'manage_edit-fmwp_topic_columns', array( &$this, 'topic_columns' ) );
 			add_action( 'manage_fmwp_topic_posts_custom_column', array( &$this, 'topic_columns_content' ), 10, 3 );
 
-
-			//add_filter( 'views_edit-fmwp_topic', array( &$this, 'add_reported_status_topic' ), 10, 1 );
-			//add_filter( 'views_edit-fmwp_reply', array( &$this, 'add_reported_status_reply' ), 10, 1 );
 			add_action( 'pre_get_posts', array( &$this, 'remove_post_status_all_edit_flow' ), 10, 1 );
-
 		}
 
 
@@ -58,34 +54,6 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		}
 
 
-		function add_reported_status_topic( $views ) {
-			$posts_count = 0;
-			$link = add_query_arg( array( 'post_status' => 'fmwp_reported' ) );
-
-			$current = '';
-			if ( isset( $_GET['post_status'] ) && $_GET['post_status'] === 'fmwp_reported' ) {
-				$current = 'class="current"';
-			}
-
-			$views['reported'] = sprintf( __( '<a href="%s" %s> Reported <span class="count">(%s)</span></a>', 'forumwp' ), $link, $current, $posts_count );
-			return $views;
-		}
-
-
-		function add_reported_status_reply( $views ) {
-			$posts_count = 0;
-			$link = add_query_arg( array( 'post_status' => 'fmwp_reported' ) );
-
-			$current = '';
-			if ( isset( $_GET['post_status'] ) && $_GET['post_status'] === 'fmwp_reported' ) {
-				$current = 'class="current"';
-			}
-
-			$views['reported'] = sprintf( __( '<a href="%s" %s> Reported <span class="count">(%s)</span></a>', 'forumwp' ), $link, $current, $posts_count );
-			return $views;
-		}
-
-
 		/**
 		 * Add a post display state for special ForumWP pages in the page list table.
 		 *
@@ -102,10 +70,8 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					}
 				}
 			} elseif ( $post->post_type == 'fmwp_topic' || $post->post_type == 'fmwp_reply' ) {
-				if ( ! isset( $_GET['post_status'] ) || 'fmwp_reported' != $_GET['post_status'] ) {
-					if ( $post->post_status == 'fmwp_reported' ) {
-						$post_states[ 'fmwp_status' ] = __( 'Reported', 'forumwp' );
-					} elseif ( $post->post_status == 'fmwp_locked' ) {
+				if ( ! isset( $_GET['post_status'] ) || 'fmwp_locked' != $_GET['post_status'] ) {
+					if ( $post->post_status == 'fmwp_locked' ) {
 						$post_states[ 'fmwp_status' ] = __( 'Locked', 'forumwp' );
 					}
 				}
@@ -169,8 +135,8 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					}
 					break;
 				case 'status':
-					$status = get_post_meta( $id, 'fmwp_status', true );
-					$status = ! empty( FMWP()->forum()->statuses[ $status ] ) ? FMWP()->forum()->statuses[ $status ] : $status;
+					$post = get_post( $id );
+					$status = ! empty( FMWP()->forum()->statuses[ $post->post_status ] ) ? FMWP()->forum()->statuses[ $post->post_status ] : $post->post_status;
 					echo $status;
 					break;
 				case 'visibility':
@@ -223,12 +189,12 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					break;
 				case 'type':
 					$type = get_post_meta( $id, 'fmwp_type', true );
-					$type = ! empty( FMWP()->topic()->types[ $type ] ) ? FMWP()->topic()->types[ $type ] : $type;
+					$type = ! empty( FMWP()->topic()->types[ $type ]['title'] ) ? FMWP()->topic()->types[ $type ]['title'] : $type;
 					echo $type;
 					break;
 				case 'status':
-					$status = get_post_meta( $id, 'fmwp_status', true );
-					$status = ! empty( FMWP()->topic()->statuses[ $status ] ) ? FMWP()->topic()->statuses[ $status ] : $status;
+					$post = get_post( $id );
+					$status = ! empty( FMWP()->topic()->statuses[ $post->post_status ] ) ? FMWP()->topic()->statuses[ $post->post_status ] : $post->post_status;
 					echo $status;
 					break;
 				case 'topic_tags':
