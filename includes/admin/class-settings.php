@@ -78,7 +78,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		 * Set FMWP Settings
 		 */
 		function init_variables() {
-
 			$this->core_pages = apply_filters( 'fmwp_core_pages', array(
 				'login'     => array(
 					'title' => __( 'Login', 'forumwp' ),
@@ -96,7 +95,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'title' => __( 'All Topics', 'forumwp' ),
 				),
 			) );
-
 
 			$pages = get_posts(
 				array(
@@ -148,7 +146,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				),
 			);
 
-
 			if ( defined( 'WP_CACHE' ) && WP_CACHE ) {
 				$topic_fields[] = array(
 					'id'            => 'ajax_increment_views',
@@ -161,10 +158,8 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'id'            => 'ajax_increment_views',
 					'type'          => 'hidden',
 					'value'         => 0,
-				); ?>
-			<?php }
-
-
+				);
+			}
 
 			/**
 			 * FMWP hook

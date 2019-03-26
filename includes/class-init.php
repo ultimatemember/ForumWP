@@ -379,20 +379,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
-		 * @return um\core\Setup
-		 */
-		/*function setup() {
-			if ( empty( $this->classes['setup'] ) ) {
-				$this->classes['setup'] = new um\core\Setup();
-			}
-
-			return $this->classes['setup'];
-		}*/
-
-
-		/**
-		 * @since 1.0
-		 *
 		 * @return fmwp\common\Install()
 		 */
 		function install() {
@@ -593,9 +579,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 			return $this->classes['fmwp\common\profile'];
 		}
-
-
-
 
 
 
