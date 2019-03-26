@@ -343,7 +343,8 @@ article.fmwp_forum header.entry-header {
     align-items: stretch;
     flex-wrap: nowrap;
     margin: 0;
-    padding: 0; }
+    padding: 0;
+    font-size: 16px; }
     .fmwp-forum-content .fmwp-topics-wrapper .fmwp-forum-no-topics {
       text-align: center;
       width: 100%;

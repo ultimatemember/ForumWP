@@ -8,28 +8,77 @@ if ( ! is_user_logged_in() ) {
 <script type="text/html" id="tmpl-fmwp-forums-list">
 	<# if ( data.forums.length > 0 ) { #>
 		<# _.each( data.forums, function( forum, key, list ) { #>
-			<div class="fmwp-forum-row">
-				<div class="fmwp-forum-avatar">{{{forum.thumbnail}}}</div>
+			<div class="fmwp-forum-row" data-forum_id="{{{forum.forum_id}}}">
+				<# if ( forum.thumbnail ) { #>
+					<div class="fmwp-forum-avatar">{{{forum.thumbnail}}}</div>
+				<# } else { #>
+					<div class="fmwp-forum-avatar fmwp-forum-no-image"><?php _e('No Image', 'forumwp' ) ?></div>
+				<# } #>
 				<div class="fmwp-forum-data">
-					<h3><a href="{{{forum.permalink}}}">{{{forum.title}}}</a></h3>
-					<div class="fmwp-forum-description">{{{forum.content}}}</div>
-					<div class="fmwp-forum-datalist">
-						<div class="fmwp-forum-subdata fmwp-forum-author">
-							<a href="{{{forum.author_url}}}" title="{{{forum.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
-								{{{forum.author}}}
-							</a>
+					<span class="fmwp-forum-first-line">
+						<h3><a href="{{{forum.permalink}}}">{{{forum.title}}}</a></h3>
+						<span class="fmwp-forum-categories-wrapper">
+						<?php if ( FMWP()->options()->get('forum_categories') ) { ?>
+							<# if ( forum.categories.length > 0 ) { #>
+								<# _.each( forum.categories, function( category, key, list ) { #>
+									<span class="fmwp-forum-category"><a href="{{{category.href}}}">{{{category.name}}}</a></span>
+								<# }); #>
+							<# } #>
+						<?php }
+
+						foreach ( FMWP()->forum()->status_tags() as $class => $label ) { ?>
+							<span class="fmwp-forum-category fmwp-forum-category-<?php echo esc_attr( $class ) ?>">
+								<?php echo $label ?>
+							</span>
+						<?php } ?>
+					</span>
+					</span>
+					<div class="fmwp-forum-description">{{{forum.strip_content}}}</div>
+					<# if ( forum.latest_topic ) { #>
+						<div class="fmwp-forum-latest-topic">
+							<strong><?php _e('Latest topic:', 'forumwp' ) ?></strong> <a href="{{{forum.latest_topic_url}}}">{{{forum.latest_topic}}}</a>
 						</div>
-						<div class="fmwp-forum-subdata fmwp-forum-last-upgrade" title="{{{forum.last_upgrade}}}">{{{forum.beauty_date}}}</div>
-						<div class="fmwp-forum-subdata fmwp-forum-topics">{{{forum.topics}}} <?php _e('topics', 'forumwp' ) ?></div>
-						<div class="fmwp-forum-subdata fmwp-forum-replies">{{{forum.replies}}} <?php _e('replies', 'forumwp' ) ?></div>
-					</div>
+					<# } #>
 				</div>
-				<div class="fmwp-forum-respondents">
-					<# if ( forum.respondents.length > 0 ) { #>
+				<div class="fmwp-forum-replies fmwp-tip-n" title="<?php esc_attr_e( '{{{forum.respondents_count}}} people have replied', 'forumwp' ) ?>">
+					<# if ( forum.replies > 0 ) { #>
 						<# _.each( forum.respondents, function( user, key, list ) { #>
 							{{{user.avatar}}}
 						<# }); #>
+						<# if ( forum.more_answers ) { #>
+							<span class="fmwp-forum-more-respondents">
+								<i class="fas fmwp-fa-ellipsis-h"></i>
+							</span>
+						<# } #>
 					<# } #>
+				</div>
+
+				<div class="fmwp-forum-topics fmwp-tip-n" title="<?php esc_attr_e( '{{{forum.topics}}} topics', 'forumwp' ) ?>">
+					{{{forum.topics}}}
+				</div>
+				<div class="fmwp-forum-replies-count fmwp-tip-n" title="<?php esc_attr_e( '{{{forum.replies}}} people have replied', 'forumwp' ) ?>">
+					{{{forum.replies}}}
+				</div>
+
+				<div class="fmwp-forum-last-upgrade fmwp-tip-n" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
+					{{{forum.beauty_date}}}
+				</div>
+
+				<div class="fmwp-forum-actions">
+					<?php if ( is_user_logged_in() ) { ?>
+						<# if ( Object.keys( forum.dropdown_actions ).length > 0 ) { #>
+							<span class="fmwp-forum-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-angle-down"></i>
+								<div class="fmwp-dropdown" data-element=".fmwp-forum-actions-dropdown" data-trigger="click">
+									<ul>
+										<# _.each( forum.dropdown_actions, function( title, key, list ) { #>
+											<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+										<# }); #>
+									</ul>
+								</div>
+							</span>
+						<# } #>
+					<?php } ?>
 				</div>
 			</div>
 			<div class="clear"></div>
@@ -87,3 +136,10 @@ if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_ar
 	<?php } ?>
 </div>
 <div class="clear"></div>
+
+<?php //Topics dropdown actions
+$items = FMWP()->forum()->all_actions( get_current_user_id() );
+foreach ( $items as $key => &$value ) {
+	$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
+}
+FMWP()->shortcodes()->dropdown_menu( '.fmwp-forum-actions-dropdown', 'click', $items );

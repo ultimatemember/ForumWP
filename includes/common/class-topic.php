@@ -108,6 +108,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 *
 		 */
 		function views_increment() {
+			if ( is_admin() ) {
+				return;
+			}
+
 			if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
 				return;
 			}
@@ -174,7 +178,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						}
 					}
 
-					$should_count = apply_filters( 'postviews_should_count', $should_count, $id );
 					if ( $should_count ) {
 						update_post_meta( $id, 'fmwp_views', $post_views + 1 );
 					}
@@ -183,13 +186,16 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		}
 
 
+		/**
+		 *
+		 */
 		function cookies_for_views() {
-			if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
+			if ( is_user_logged_in() ) {
+				setcookie( 'fmwp_topic_views', ' ', time() - YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
 				return;
 			}
 
-			if ( is_user_logged_in() ) {
-				setcookie( 'fmwp_topic_views', ' ', time() - YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+			if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
 				return;
 			}
 
@@ -220,14 +226,17 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @param bool $update
 		 */
 		function save_post( $post_ID, $post, $update ) {
+			update_post_meta( $post_ID, 'fmwp_last_update', time() );
+
 			if ( $update ) {
 				return;
 			}
 
+			update_user_meta( $post->post_author, 'fmwp_latest_topic_date', time() );
+
 			update_post_meta( $post_ID, 'fmwp_likes', array() );
 			update_post_meta( $post_ID, 'fmwp_likes_count', 0 );
 			update_post_meta( $post_ID, 'fmwp_views', 0 );
-			update_post_meta( $post_ID, 'fmwp_last_update', time() );
 			update_post_meta( $post_ID, 'fmwp_count_replies', 0 );
 		}
 
@@ -773,6 +782,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			if ( empty( $request['title'] ) ) {
 				wp_send_json_error( __( 'Title is required', 'forumwp' ) );
+			}
+
+			$last_topic_time = get_user_meta( get_current_user_id(), 'fmwp_latest_topic_date', true );
+			$topic_delay = FMWP()->options()->get( 'topic_throttle' );
+			if ( ! empty( $last_topic_time ) && $last_topic_time + $topic_delay > time() ) {
+				wp_send_json_error( sprintf( __( 'You cannot create topics faster than %s seconds', 'forumwp' ), $topic_delay ) );
 			}
 
 			/*$post_status = array( 'publish' );
@@ -1392,7 +1407,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$replies = $this->get_replies( $topic_id );
 
 				foreach ( $replies as $reply_id ) {
-					wp_delete_post( $reply_id );
+					FMWP()->reply()->delete( $reply_id );
 				}
 
 				wp_delete_post( $topic_id );

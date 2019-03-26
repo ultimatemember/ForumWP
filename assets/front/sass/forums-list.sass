@@ -3,56 +3,20 @@
 @import "mixins"
 @import "notice"
 @import "tooltip"
+@import "dropdown"
+@import "forums-wrapper"
 
 .#{$forums}list-head
-  +flex( row, flex-start, stretch, nowrap )
+  +flex( row, space-between, stretch, nowrap )
   font-size: 16px
+  border-bottom: 1px solid $border-color
+  margin: 0
+  padding: 0 0 8px 0
   &.#{$prefix}align-right
     +flex( row, flex-end, stretch, nowrap )
 
-.#{$forums}wrapper
-  +flex( column, flex-start, stretch, nowrap )
++forums-wrapper
+
+.#{$forums}list-footer
+  +flex( row, flex-start, stretch, nowrap )
   font-size: 16px
-  .#{$prefix}no-forums
-    text-align: center
-    width: 100%
-    color: $sub-color
-  .#{$forum}row
-    +flex( row, flex-start, stretch, nowrap )
-    margin-bottom: 15px
-  .#{$forum}avatar
-    +flex( row, flex-start, stretch, nowrap )
-    margin-right: 50px
-    img
-      width: 90px
-      height: 90px
-  .#{$forum}data
-    +flex( column, space-between, stretch, nowrap )
-    margin-right: 10px
-    font-size: 22px
-    h3
-      margin-top: 0
-      margin-bottom: 15px
-      font-size: 1em
-      a
-        +link( $link, $active_link )
-    .#{$forum}datalist
-      +flex( row, flex-start, stretch, nowrap )
-      .#{$forum}subdata
-        color: $sub-color
-        padding-right: 20px
-        font-size: 0.8em
-        +border-box
-  .#{$forum}respondents
-    flex: 0 1 150px
-    position: relative
-    img
-      position: absolute
-      z-index: 10
-    @for $i from 2 through 4
-      img:nth-child(n+#{$i})
-        position: absolute
-        left: ( 30px * $i ) - 30px
-        z-index: ceil( 100 / $i )
-        &:hover
-          z-index: 11

@@ -173,11 +173,11 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 						'feeds'      => true,
 					),
 					'query_var'           => true,
-					'supports'            => array( 'title', 'editor', 'thumbnail', 'author' ),
+					'supports'            => array( 'title', 'editor', 'thumbnail', 'author', 'excerpt' ),
 					'has_archive'         => false,
 					'show_in_nav_menus'   => false,
 					'show_in_rest'        => true,
-					'taxonomies'            => array('fmwp_forum_category')
+					'taxonomies'          => array( 'fmwp_forum_category' )
 				),
 				'fmwp_topic' => array(
 					'labels'              => array(

@@ -2,123 +2,14 @@
 @import "selectors"
 @import "mixins"
 @import "suggest"
+@import "dropdown"
 @import "notice"
 @import "tooltip"
+@import "topics-wrapper"
 
 .#{$topics}list-head
   +flex( row, flex-start, stretch, nowrap )
   font-size: 16px
   &.#{$prefix}align-right
     +flex( row, flex-end, stretch, nowrap )
-.#{$topics}wrapper
-  +flex( column, flex-start, stretch, nowrap )
-  font-size: 16px
-  margin: 0
-  padding: 0
-  .#{$forum}no-topics
-    text-align: center
-    width: 100%
-    color: $sub-color
-  .#{$topic}row
-    +flex( row, space-between, stretch, nowrap )
-    margin-bottom: 15px
-    border-bottom: solid 1px $border-color
-    padding-bottom: 10px
-    .#{$topic}avatar
-      margin-right: 20px
-      width: 60px
-      position: relative
-      img
-        width: 60px
-        height: 60px
-    .#{$topic}data
-      +flex( column, space-between, stretch, nowrap )
-      margin-right: 5px
-      width: calc( 100% - 445px )
-      .#{$topic}data-line
-        +flex( row, flex-start, center, nowrap )
-        margin-bottom: 15px
-        .#{$topic}locked
-          margin: 0 5px 0 0
-        h3
-          margin: 0
-          font-size: 1em
-          line-height: 1
-          a
-            +link( $link, $active_link )
-      .#{$topic}tags-wrapper
-        +flex( row, flex-start, stretch, nowrap )
-        padding: 0 10px 0 0
-        .#{$topic}tag
-          border: 1px solid $border-color
-          +border-radius( 3px,3px,3px,3px )
-          font-size: 0.8em
-          padding: 3px 5px
-          margin-right: 3px
-          line-height: 1
-          cursor: default
-          &.#{$topic}tag-reported
-            border-color: $trashed-row
-            color: $trashed-row
-            display: none
-    .#{$topic}replies
-      +flex( row, space-between, center, nowrap )
-      margin-right: 5px
-      width: 150px
-    .#{$topic}likes
-      display: flex
-      align-items: center
-      justify-content: center
-      margin-right: 5px
-      width: 30px
-    .#{$topic}views
-      display: flex
-      align-items: center
-      justify-content: center
-      margin-right: 5px
-      width: 30px
-    .#{$topic}last-upgrade
-      display: flex
-      align-items: center
-      margin-right: 5px
-      width: 120px
-    .#{$topic}respondents
-      +flex( row, flex-start, center, nowrap )
-      flex: 0 1 100px
-      position: relative
-      margin: 0 0 0 10px
-      img
-        position: absolute
-        z-index: 10
-        width: 40px
-        height: 40px
-      @for $i from 2 through 4
-        img:nth-child(n+#{$i})
-          position: absolute
-          left: ( 20px * $i ) - 20px
-          z-index: ceil( 10 / $i )
-          &:hover
-            z-index: 11
-    .#{$topic}actions
-      width: 10px
-      display: flex
-      align-items: center
-      .#{$topic}actions-dropdown
-        display: flex
-        align-items: center
-        cursor: pointer
-        color: $sub-color
-        &:hover
-          color: $sub-color-hover
-    &.#{$topic}trashed
-      .#{$topic}data
-        .#{$topic}tags-wrapper
-          .#{$topic}tag
-            &.#{$topic}tag-trashed
-              display: inline
-    &.#{$topic}reported
-      .#{$topic}data
-        .#{$topic}tags-wrapper
-          .#{$topic}tag
-            &.#{$topic}tag-reported
-              display: inline
++topics-wrapper

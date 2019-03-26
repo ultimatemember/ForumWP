@@ -356,6 +356,43 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 *
 		 * @return bool
 		 */
+		function can_edit_forum( $user_id, $forum ) {
+			$can_edit = false;
+
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'editor' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_edit = true;
+			} else {
+				if ( $user_id == $forum->post_author ) {
+					$can_edit = true;
+				}
+			}
+
+			return $can_edit;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $forum
+		 *
+		 * @return bool
+		 */
+		function can_delete_forum( $user_id, $forum ) {
+			$can_delete = false;
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_delete = true;
+			}
+
+			return $can_delete;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
 		function can_delete_topic( $user_id, $topic ) {
 			$can_delete = false;
 			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
