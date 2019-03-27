@@ -1,0 +1,40 @@
+@import "color"
+@import "selectors"
+
+=flex ($direction, $justify, $align, $wrap)
+  display: flex
+  flex-direction: $direction
+  justify-content: $justify
+  align-items: $align
+  flex-wrap: $wrap
+
+#fmwp_stats .inside
+  +flex( column, flex-start, stretch, nowrap )
+  .#{$prefix}widget-block
+    +flex( column, flex-start, stretch, nowrap )
+    margin: 0 0 8px 0
+    padding: 0 0 8px 0
+    border-bottom: 1px solid $border-color
+    .#{$prefix}widget-block-title
+      font-weight: bold
+      font-size: 1.1em
+      margin: 0 0 15px 0
+    .#{$prefix}widget-block-content
+      +flex( row, space-between, flex-start, nowrap )
+      .#{$prefix}widget-block-content-section
+        border-right: 1px solid $border-color
+        padding: 0 10px
+        margin: 0
+        text-align: center
+      & > :last-child
+        border-right: none
+      .#{$prefix}widget-section-counter
+        font-size: 1.5em
+        margin-bottom: 10px
+        display: inline-block
+
+##{$prefix}topics-stats
+  .#{$prefix}widget-block-content
+    margin: 0 0 15px 0
+  & > :last-child
+    margin: 0

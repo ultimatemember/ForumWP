@@ -571,17 +571,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$output['link'] = '';
 			if ( trim( $data['content'] ) ) {
 				$orig_content = trim( $data['content'] );
-				$safe_content = wp_kses( $data['content'], array(
-					'br' => array(),
-					'iframe'            => array(
-						'width'         => true,
-						'height'        => true,
-						'src'           => true,
-						'frameborder'   => true,
-						'scrolling'     => true,
-					)
-				) );
 
+				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+					$safe_content = stripslashes( $orig_content );
+				} else {
+					$safe_content = wp_kses( $orig_content, 'post' );
+				}
 				$safe_content = FMWP()->mention_links( $safe_content );
 
 				// shared a link
@@ -628,9 +623,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$replies_count = get_post_meta( $data['topic_id'], 'fmwp_count_replies', true );
 			$replies_count = empty( $replies_count ) ? 0 : $replies_count;
 			update_post_meta( $data['topic_id'], 'fmwp_count_replies', $replies_count + 1 );
-
-			// Save item meta
-			//update_post_meta( $reply_id, 'fmwp_oembed', $has_oEmbed );
 
 			// shared a link
 			/*if ( isset( $shared_link ) && $shared_link && ! $has_oEmbed ) {
@@ -786,16 +778,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			if ( trim( $data['content'] ) ) {
 				$orig_content = trim( $data['content'] );
-				$safe_content = wp_kses( $data['content'], array(
-					'br' => array(),
-					'iframe'            => array(
-						'width'         => true,
-						'height'        => true,
-						'src'           => true,
-						'frameborder'   => true,
-						'scrolling'     => true,
-					),
-				) );
+				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+					$safe_content = stripslashes( $orig_content );
+				} else {
+					$safe_content = wp_kses( $orig_content, 'post' );
+				}
 
 				$safe_content = FMWP()->mention_links( $safe_content );
 
@@ -1167,7 +1154,13 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$safe_content = '';
 			if ( $orig_content = trim( $_POST['content'] ) ) {
-				$safe_content = wp_kses( $orig_content, array(
+				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+					$safe_content = stripslashes( $orig_content );
+				} else {
+					$safe_content = wp_kses( $orig_content, 'post' );
+				}
+
+				/*$safe_content = wp_kses( $orig_content, array(
 					'br'                => array(),
 					'iframe'            => array(
 						'width'         => true,
@@ -1189,7 +1182,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'a' => array(
 						'href' => true
 					)
-				) );
+				) );*/
 				$safe_content = FMWP()->mention_links( $safe_content );
 
 				// shared a link

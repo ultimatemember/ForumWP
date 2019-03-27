@@ -43,6 +43,29 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		}
 
 
+		function get_all_reports_count( $post_type = false ) {
+			global $wpdb;
+
+			if ( ! $post_type ) {
+				$count = $wpdb->get_var(
+					"SELECT COUNT( DISTINCT post_id ) 
+					FROM {$wpdb->prefix}fmwp_reports"
+				);
+			} else {
+				$count = $wpdb->get_var( $wpdb->prepare(
+					"SELECT COUNT( DISTINCT post_id ) 
+					FROM {$wpdb->prefix}fmwp_reports r
+					LEFT JOIN {$wpdb->posts} p ON p.ID = r.post_id
+					WHERE p.post_type = %s",
+					$post_type
+				) );
+			}
+
+			$count = ! empty( $count ) ? (int) $count : 0;
+			return $count;
+		}
+
+
 		/**
 		 * @param int $post_id
 		 *

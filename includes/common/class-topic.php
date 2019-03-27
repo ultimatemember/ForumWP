@@ -340,7 +340,15 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			$safe_content = '';
 			if ( $orig_content = trim( $_POST['content'] ) ) {
-				$safe_content = wp_kses( $orig_content, array(
+				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+					$safe_content = stripslashes( $orig_content );
+				} else {
+					$safe_content = wp_kses( $orig_content, 'post' );
+				}
+
+				//var_dump( $safe_content );
+
+				/*$safe_content = wp_kses( $orig_content, array(
 					'br'                => array(),
 					'iframe'            => array(
 						'width'         => true,
@@ -362,7 +370,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					'a' => array(
 						'href' => true
 					)
-				) );
+				) );*/
 				$safe_content = FMWP()->mention_links( $safe_content );
 
 				// shared a link

@@ -29,6 +29,12 @@ if ( ! class_exists( 'fmwp\admin\Enqueue' ) ) {
 
 
 		/**
+		 * @var bool
+		 */
+		var $admin_dashboard = false;
+
+
+		/**
 		 * Enqueue constructor.
 		 */
 		function __construct() {
@@ -51,6 +57,11 @@ if ( ! class_exists( 'fmwp\admin\Enqueue' ) ) {
 			wp_register_style( 'fmwp-common', $this->css_url .'common' . FMWP()->scrips_prefix . '.css', array( 'wp-color-picker' ), fmwp_version );
 			wp_register_style( 'fmwp-forms', $this->css_url . 'forms' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 
+			wp_register_style( 'fmwp-dashboard-general', $this->css_url . 'dashboard.general' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
+
+			if ( $this->admin_dashboard ) {
+				wp_enqueue_style( 'fmwp-dashboard-general' );
+			}
 
 			/**
 			 * FMWP hook

@@ -34,6 +34,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 
 
 		function add_dashboard_widgets() {
+			FMWP()->admin()->enqueue()->admin_dashboard = true;
 			wp_add_dashboard_widget( 'fmwp_stats', __( 'ForumWP', 'forumwp' ), array( &$this, 'fmwp_stats_cb' ) );
 		}
 
@@ -42,7 +43,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 */
 		function fmwp_stats_cb() {
 			// Display whatever it is you want to show.
-			echo __( 'There will be stats', 'forumwp' );
+			require_once FMWP()->admin()->templates_path . 'dashboard' . DIRECTORY_SEPARATOR . 'general.php';
 		}
 
 
@@ -218,12 +219,8 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 					}
 				} elseif ( $k === 'post_status' ) {
 					global $wpdb;
+					//direct post status upgrade because wp_update_post makes a loop
 					$wpdb->update("{$wpdb->posts}", array( 'post_status' => $v ), array( 'ID' => $post_id ) );
-
-					/*wp_update_post( array(
-						'ID'            => $post_id,
-						'post_status'   => $v
-					) );*/
 				}
 			}
 		}

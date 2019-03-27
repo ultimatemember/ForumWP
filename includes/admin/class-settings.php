@@ -205,6 +205,12 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'columns'       => 1,
 								),
 								array(
+									'id'            => 'raw_html_enabled',
+									'type'          => 'checkbox',
+									'label'         => __( 'Enable raw HTML in topic/reply content', 'forumwp' ),
+									'tooltip'       => __( 'If enabled can be un-secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
+								),
+								array(
 									'id'        => 'default_role',
 									'type'      => 'select',
 									'size'      => 'small',
@@ -477,6 +483,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'pagination_extra_pages'        => 2,
 				'forum_categories'              => true,
 				'topic_tags'                    => true,
+				'raw_html_enabled'              => false,
 				'topic_throttle'                => 30,
 				'exclude_bot_views'             => true,
 				'ajax_increment_views'          => false,
