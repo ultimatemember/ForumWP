@@ -151,14 +151,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 
 			require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
 
-			$charset_collate = '';
-			if ( ! empty( $wpdb->charset ) ) {
-				$charset_collate = "DEFAULT CHARACTER SET $wpdb->charset";
-			}
-
-			if ( ! empty( $wpdb->collate ) ) {
-				$charset_collate .= " COLLATE $wpdb->collate";
-			}
+			$charset_collate = $wpdb->get_charset_collate();
 
 			// specific tables.
 			$tables = "CREATE TABLE {$wpdb->prefix}fmwp_reports (

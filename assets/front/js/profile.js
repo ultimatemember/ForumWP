@@ -41,7 +41,12 @@ var fmwp_profile = {
 var $allVideos, $fluidEl;
 
 jQuery( document ).ready( function($) {
+	embed_responsive();
+
 	$(window).on('resize', function() {
+		if ( typeof $fluidEl === 'undefined' || typeof $allVideos === 'undefined' ) {
+			return;
+		}
 
 		var newWidth = $fluidEl.width();
 		$allVideos.each(function() {
@@ -52,8 +57,6 @@ jQuery( document ).ready( function($) {
 
 		});
 	});
-
-	embed_responsive();
 
 	$( document.body ).on( 'click', '.fmwp-profile-load-content-link', function(e) {
 		e.preventDefault();

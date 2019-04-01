@@ -137,6 +137,10 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			if ( ! is_user_logged_in() ) {
 				wp_register_style( 'fmwp-login-popup', $this->css_url . 'login-popup' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 			}
+
+			wp_register_style( 'fmwp-forms', $this->css_url . 'forms' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
+			wp_register_style( 'fmwp-login', $this->css_url . 'login' . FMWP()->scrips_prefix . '.css', array( 'fmwp-forms' ), fmwp_version );
+			wp_register_style( 'fmwp-register', $this->css_url . 'register' . FMWP()->scrips_prefix . '.css', array( 'fmwp-forms' ), fmwp_version );
 		}
 	}
 }

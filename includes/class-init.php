@@ -528,6 +528,20 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
+		 * @return fmwp\frontend\Forms
+		 */
+		function forms() {
+			if ( empty( $this->classes['fmwp\frontend\forms'] ) ) {
+				$this->classes['fmwp\frontend\forms'] = new fmwp\frontend\Forms();
+			}
+
+			return $this->classes['fmwp\frontend\forms'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
 		 * @return fmwp\common\Forum
 		 */
 		function forum() {

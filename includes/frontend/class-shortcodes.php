@@ -64,6 +64,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function __construct() {
 			add_action( 'init', array( $this, 'init_template_path' ), 1 );
 
+			add_filter( 'body_class', array( &$this, 'body_class' ), 0, 1 );
+
 			add_shortcode( 'fmwp_forums', array( &$this, 'forums_list' ) );
 			add_shortcode( 'fmwp_forum', array( &$this, 'forum' ) );
 			add_shortcode( 'fmwp_topics', array( &$this, 'topics_list' ) );
@@ -84,6 +86,55 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			add_filter( 'single_template', array( &$this, 'cpt_template' ) );
 			add_filter( 'taxonomy_template', array( &$this, 'cpt_tax_template' ) );
+
+
+			//filter edit/show profile handler
+			add_action( 'init', array( &$this, 'submit_form_handler' ) );
+
+
+			//filter login/logout URLs
+			add_action( 'wp_logout', array( &$this, 'logout' ) );
+			add_filter( 'logout_url', array( &$this, 'logout_url' ), 10, 2 );
+			add_filter( 'authenticate', array( &$this, 'verify_username_password' ), 1, 3 );
+			add_action( 'wp_login_failed', array( &$this, 'login_failed' ) );
+
+
+			add_filter( 'login_redirect', array( &$this, 'after_login_redirect' ), 10, 3 );
+			add_action( 'template_redirect', array( &$this, 'custom_logout_handler' ), 1 );
+		}
+
+
+		/**
+		 * Extend body classes
+		 *
+		 * @param $classes
+		 *
+		 * @return array
+		 */
+		function body_class( $classes ) {
+
+			$preset_pages = FMWP()->admin()->settings()->core_pages;
+
+			if ( ! count( $preset_pages ) ) {
+				return $classes;
+			}
+
+			$preset_pages = array_keys( $preset_pages );
+			foreach ( $preset_pages as $slug ) {
+				if ( ! FMWP()->is_core_page( $slug ) ) {
+					continue;
+				}
+
+				$classes[] = 'fmwp-page-' . $slug;
+
+				if ( is_user_logged_in() ) {
+					$classes[] = 'fmwp-page-loggedin';
+				} else {
+					$classes[] = 'fmwp-page-loggedout';
+				}
+			}
+
+			return $classes;
 		}
 
 
@@ -431,10 +482,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function login( $args ) {
-			if ( is_user_logged_in() ) {
-				return __( 'You are already logged in', 'forumwp' );
-			}
+			wp_enqueue_style( 'fmwp-login' );
 
+			/*if ( is_user_logged_in() ) {
+				return __( 'You are already logged in', 'forumwp' );
+			}*/
 			$self_redirect = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
 			$redirect = ! empty( $_GET['redirect_to'] ) ? urldecode( $_GET['redirect_to'] ) : $self_redirect;
 
@@ -442,7 +494,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				'echo'           => false,
 				'remember'       => true,
 				'redirect'       => $redirect,
-				'form_id'        => 'loginform',
+				'form_id'        => 'fmwp-loginform',
 				'id_username'    => 'user_login',
 				'id_password'    => 'user_pass',
 				'id_remember'    => 'rememberme',
@@ -457,7 +509,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$content = wp_login_form( $args );
 
-			$content .= '<span><a href="' . wp_lostpassword_url( get_permalink() ) . '" title="' . esc_attr( 'Forgot Password?', 'forumwp' ) . '">' . __( 'Forgot Password?', 'forumwp' ) . '</a></span><div class="clear"></div>';
+			$content .= '<span id="fmwp-rp-link"><a href="' . wp_lostpassword_url( get_permalink() ) . '" title="' . esc_attr( 'Forgot Password?', 'forumwp' ) . '">' . __( 'Forgot Password?', 'forumwp' ) . '</a></span><div class="clear"></div>';
 
 			return $content;
 		}
@@ -469,6 +521,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function registration( $args ) {
+			wp_enqueue_style( 'fmwp-register' );
+
 			if ( is_user_logged_in() ) {
 				return __( 'You are already logged in', 'forumwp' );
 			}
@@ -483,73 +537,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			$args = shortcode_atts( $default_args, $args );
 
 			$wp_query->query_vars['fmwp_registration_args'] = $args;
-
-			if ( ! empty( $_POST['fmwp-action'] ) && 'registration' === $_POST['fmwp-action'] ) {
-				if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-registration' ) ) {
-					wp_die( __( 'Security Issue', 'forumwp' ) );
-				}
-
-				if ( empty( $_POST['user_login'] ) ) {
-					wp_die( __( 'Empty Login', 'forumwp' ) );
-				}
-				$user_login = trim( $_POST['user_login'] );
-				if ( username_exists( $user_login ) ) {
-					wp_die( __( 'User already exists', 'forumwp' ) );
-				}
-
-
-				if ( empty( $_POST['user_email'] ) ) {
-					wp_die( __( 'Empty Email', 'forumwp' ) );
-				}
-				$user_email = trim( $_POST['user_email'] );
-				if ( ! is_email( $user_email ) ) {
-					wp_die( __( 'Invalid email', 'forumwp' ) );
-				}
-				if ( email_exists( $user_email ) ) {
-					wp_die( __( 'Email already exists', 'forumwp' ) );
-				}
-
-
-				if ( empty( $_POST['user_pass'] ) || empty( $_POST['user_pass2'] ) ) {
-					wp_die( __( 'Empty Password', 'forumwp' ) );
-				}
-				$user_pass = trim( $_POST['user_pass'] );
-				$user_pass2 = trim( $_POST['user_pass2'] );
-				if ( $user_pass != $user_pass2 ) {
-					wp_die( __( 'Sorry, Passwords are not matched!', 'forumwp' ) );
-				}
-
-				$userdata = array(
-					'user_login'    => $user_login,
-					'user_pass'     => $user_pass,
-					'user_email'    => $user_email,
-					'first_name'    => ! empty( $_POST['first_name'] ) ? trim( $_POST['first_name'] ) : '',
-					'last_name'     => ! empty( $_POST['last_name'] ) ? trim( $_POST['last_name'] ) : '',
-					'role'          => FMWP()->options()->get( 'default_role' ),
-				);
-				$user_id = wp_insert_user( $userdata );
-
-				/**
-				 * FMPW hook
-				 *
-				 * @hooktype action
-				 * @title fmwp_user_register
-				 * @description After complete FMWP user registration.
-				 * @input_vars
-				 * [{"var":"$user_id","type":"int","desc":"User ID"}]
-				 * @change_log
-				 * ["Since: 2.0"]
-				 * @usage add_action( 'fmwp_user_register', 'function_name', 10, 2 );
-				 * @example
-				 * <?php
-				 * add_action( 'fmwp_user_register', 'my_user_register', 10, 2 );
-				 * function my_user_register( $user_id, $args ) {
-				 *     // your code here
-				 * }
-				 * ?>
-				 */
-				do_action( 'fmwp_user_register', $user_id, $args );
-			}
 
 			ob_start();
 
@@ -575,52 +562,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function user_profile( $args ) {
-			/*if ( ! is_user_logged_in() ) {
-				return __( 'Please login first to see your profile', 'forumwp' );
-			}*/
-
-			if ( ! empty( $_POST['fmwp-action'] ) && 'edit-profile' === $_POST['fmwp-action'] ) {
-				if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-edit-profile' ) ) {
-					wp_die( __( 'Security Issue', 'forumwp' ) );
-				}
-
-				if ( empty( $_POST['user_id'] ) ) {
-					wp_die( __( 'Empty User', 'forumwp' ) );
-				}
-
-				$user_id = $_POST['user_id'];
-
-				$previous_data = get_userdata( $user_id );
-
-				if ( empty( $_POST['user_email'] ) ) {
-					wp_die( __( 'Empty Email', 'forumwp' ) );
-				}
-				$user_email = trim( $_POST['user_email'] );
-				if ( ! is_email( $user_email ) ) {
-					wp_die( __( 'Invalid email', 'forumwp' ) );
-				}
-				if ( $previous_data->user_email != $user_email && email_exists( $user_email ) ) {
-					wp_die( __( 'Email already exists', 'forumwp' ) );
-				}
-
-				if ( filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) === false ) {
-					wp_die( __( 'Invalid user URL', 'forumwp' ) );
-				}
-
-				$userdata = array(
-					'ID'            => $user_id,
-					'user_email'    => $user_email,
-					'first_name'    => ! empty( $_POST['first_name'] ) ? trim( $_POST['first_name'] ) : '',
-					'last_name'     => ! empty( $_POST['last_name'] ) ? trim( $_POST['last_name'] ) : '',
-					'user_url'      => ! empty( $_POST['user_url'] ) ? trim( $_POST['user_url'] ) : '',
-				);
-				wp_update_user( $userdata );
-
-				update_user_meta( $user_id, 'description', trim( $_POST['description'] ) );
-
-				do_action( 'fmwp_user_update_profile', $user_id, $args );
-			}
-
 			wp_enqueue_script( 'fmwp-profile' );
 			wp_enqueue_style( 'fmwp-profile' );
 
@@ -748,6 +689,240 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			</div>
 
 			<?php
+		}
+
+
+		/**
+		 * Handler $_POST forms to avoid headers already sent after wp_redirect function
+		 */
+		function submit_form_handler() {
+			if ( ! empty( $_POST['fmwp-action'] ) && 'registration' === $_POST['fmwp-action'] ) {
+				FMWP()->forms()->flush_errors();
+
+				if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-registration' ) ) {
+					FMWP()->forms()->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
+				}
+
+				if ( empty( $_POST['user_login'] ) ) {
+					FMWP()->forms()->add_error( 'user_login', __( 'Login is empty', 'forumwp' ) );
+				}
+				$user_login = trim( $_POST['user_login'] );
+				if ( username_exists( $user_login ) ) {
+					FMWP()->forms()->add_error( 'user_login', __( 'The user with such username is already exists', 'forumwp' ) );
+				}
+
+
+				if ( empty( $_POST['user_email'] ) ) {
+					FMWP()->forms()->add_error( 'user_email', __( 'Email is empty', 'forumwp' ) );
+				}
+				$user_email = trim( $_POST['user_email'] );
+				if ( ! is_email( $user_email ) ) {
+					FMWP()->forms()->add_error( 'user_email', __( 'Email is invalid', 'forumwp' ) );
+				}
+				if ( email_exists( $user_email ) ) {
+					FMWP()->forms()->add_error( 'user_email', __( 'The user with such email is already exists', 'forumwp' ) );
+				}
+
+
+				if ( empty( $_POST['user_pass'] ) ) {
+					FMWP()->forms()->add_error( 'user_pass', __( 'Password cannot be an empty', 'forumwp' ) );
+				}
+				if ( empty( $_POST['user_pass2'] ) ) {
+					FMWP()->forms()->add_error( 'user_pass2', __( 'Please confirm the password', 'forumwp' ) );
+				}
+				$user_pass = trim( $_POST['user_pass'] );
+				$user_pass2 = trim( $_POST['user_pass2'] );
+				if ( $user_pass != $user_pass2 ) {
+					FMWP()->forms()->add_error( 'user_pass2', __( 'Sorry, Passwords are not matched!', 'forumwp' ) );
+				}
+
+				if ( ! FMWP()->forms()->has_errors() ) {
+					$userdata = array(
+						'user_login'    => $user_login,
+						'user_pass'     => $user_pass,
+						'user_email'    => $user_email,
+						'first_name'    => ! empty( $_POST['first_name'] ) ? trim( $_POST['first_name'] ) : '',
+						'last_name'     => ! empty( $_POST['last_name'] ) ? trim( $_POST['last_name'] ) : '',
+						'role'          => FMWP()->options()->get( 'default_role' ),
+					);
+					$user_id = wp_insert_user( $userdata );
+
+					do_action( 'fmwp_user_register', $user_id );
+
+					//login after registration
+					wp_signon( array( 'user_login' => $user_login, 'user_password' => $user_pass ) );
+
+					//redirect to profile page
+					$profile_link = FMWP()->user()->get_profile_link( get_current_user_id() );
+					wp_redirect( $profile_link );
+					exit;
+				}
+			}
+
+
+			if ( ! empty( $_POST['fmwp-action'] ) && 'edit-profile' === $_POST['fmwp-action'] ) {
+				FMWP()->forms()->flush_errors();
+
+				if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-edit-profile' ) ) {
+					FMWP()->forms()->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
+				}
+
+				if ( empty( $_POST['user_id'] ) ) {
+					FMWP()->forms()->add_error( 'global', __( 'Empty User', 'forumwp' ) );
+				}
+
+				$user_id = $_POST['user_id'];
+
+				$previous_data = get_userdata( $user_id );
+
+				if ( empty( $_POST['user_email'] ) ) {
+					FMWP()->forms()->add_error( 'user_email', __( 'Empty Email', 'forumwp' ) );
+				}
+				$user_email = trim( $_POST['user_email'] );
+				if ( ! is_email( $user_email ) ) {
+					FMWP()->forms()->add_error( 'user_email', __( 'Invalid email', 'forumwp' ) );
+				}
+				if ( $previous_data->user_email != $user_email && email_exists( $user_email ) ) {
+					FMWP()->forms()->add_error( 'user_email', __( 'Email already exists', 'forumwp' ) );
+				}
+
+				if ( filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) === false ) {
+					FMWP()->forms()->add_error( 'user_url', __( 'Invalid user URL', 'forumwp' ) );
+				}
+
+				if ( ! FMWP()->forms()->has_errors() ) {
+					$userdata = array(
+						'ID'            => $user_id,
+						'user_email'    => $user_email,
+						'first_name'    => ! empty( $_POST['first_name'] ) ? trim( $_POST['first_name'] ) : '',
+						'last_name'     => ! empty( $_POST['last_name'] ) ? trim( $_POST['last_name'] ) : '',
+						'user_url'      => ! empty( $_POST['user_url'] ) ? trim( $_POST['user_url'] ) : '',
+					);
+					wp_update_user( $userdata );
+
+					update_user_meta( $user_id, 'description', trim( $_POST['description'] ) );
+
+					do_action( 'fmwp_user_update_profile', $user_id );
+
+					//redirect to profile page
+					$profile_link = FMWP()->user()->get_profile_link( get_current_user_id(), 'edit' );
+					wp_redirect( $profile_link );
+					exit;
+				}
+			}
+		}
+
+
+		/**
+		 * Change logout URL
+		 */
+		public function logout() {
+			$logout_link = add_query_arg( array( 'logout' => 'success' ), FMWP()->common()->get_preset_page_link( 'login' ) );
+			wp_redirect( $logout_link );
+			exit();
+		}
+
+
+		/**
+		 * Change logout URL
+		 *
+		 * @param $logout_url
+		 * @param $redirect
+		 *
+		 * @return string
+		 */
+		public function logout_url( $logout_url, $redirect ) {
+
+			$args = array( 'action' => 'logout' );
+			if ( ! empty( $redirect ) ) {
+				$args['redirect_to'] = urlencode( $redirect );
+			}
+
+			$logout_url = add_query_arg( $args, FMWP()->common()->get_preset_page_link( 'login' ) );
+			$logout_url = wp_nonce_url( $logout_url, 'log-out' );
+
+			return $logout_url;
+		}
+
+
+		/**
+		 * Verifies username and password. Redirects visitor
+		 * to the login page with login empty status if
+		 * eather username or password is empty.
+		 *
+		 * @param mixed $user
+		 * @param string $username
+		 * @param string $password
+		 */
+		public function verify_username_password( $user, $username, $password ) {
+			if ( $username == "" || $password == "" ) {
+				$logout_link = add_query_arg( array( 'login' => 'empty' ), FMWP()->common()->get_preset_page_link( 'login' ) );
+				wp_redirect( $logout_link );
+				exit();
+			}
+		}
+		/**
+		 * Redirects visitor to the login page with login
+		 * failed status.
+		 *
+		 * @return void
+		 */
+		public function login_failed() {
+			$logout_link = add_query_arg( array( 'login' => 'failed' ), FMWP()->common()->get_preset_page_link( 'login' ) );
+			wp_redirect( $logout_link );
+			exit();
+		}
+
+
+		/**
+		 * @param $redirect_to
+		 * @param $requested_redirect_to
+		 * @param $user
+		 *
+		 * @return string
+		 */
+		function after_login_redirect( $redirect_to, $requested_redirect_to, $user ) {
+			if ( user_can( $user, 'administrator' ) || user_can( $user, 'fmwp_moderator' ) ) {
+				return get_admin_url();
+			} else {
+				return FMWP()->user()->get_profile_link( $user->ID );
+			}
+		}
+
+
+		/**
+		 *
+		 */
+		function custom_logout_handler() {
+			if ( FMWP()->is_core_page( 'login' ) ) {
+				if ( is_user_logged_in() && isset( $_GET['action'] ) && 'logout' == $_GET['action'] ) {
+					check_admin_referer( 'log-out' );
+
+					$user = wp_get_current_user();
+
+					wp_logout();
+
+					if ( ! empty( $_REQUEST['redirect_to'] ) ) {
+						$redirect_to = $requested_redirect_to = $_REQUEST['redirect_to'];
+					} else {
+						$redirect_to           = 'wp-login.php?loggedout=true';
+						$requested_redirect_to = '';
+					}
+
+					/**
+					 * Filters the log out redirect URL.
+					 *
+					 * @since 4.2.0
+					 *
+					 * @param string  $redirect_to           The redirect destination URL.
+					 * @param string  $requested_redirect_to The requested redirect destination URL passed as a parameter.
+					 * @param WP_User $user                  The WP_User object for the user that's logging out.
+					 */
+					$redirect_to = apply_filters( 'logout_redirect', $redirect_to, $requested_redirect_to, $user );
+					wp_safe_redirect( $redirect_to );
+					exit();
+				}
+			}
 		}
 	}
 }

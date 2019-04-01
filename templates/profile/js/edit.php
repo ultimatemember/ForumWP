@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 
 <script type="text/html" id="tmpl-fmwp-profile-edit">
-	<form action="" method="post" name="fmwp-edit-profile">
+	<form action="" method="post" name="fmwp-edit-profile" id="fmwp-edit-profile">
 		<input type="hidden" name="fmwp-action" value="edit-profile" />
 		<input type="hidden" name="user_id" value="{{{data.id}}}" />
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-edit-profile' ) ) ?>" />
@@ -41,7 +41,8 @@
 				<textarea name="description">{{{data.description}}}</textarea>
 			</label>
 		</p>
-
-		<input type="submit" value="<?php esc_attr_e( 'Update', 'forumwp' ) ?>" name="submit" />
+		<p class="fmwp-submit-row">
+			<input type="submit" value="<?php esc_attr_e( 'Update', 'forumwp' ) ?>" name="submit" />
+		</p>
 	</form>
 </script>

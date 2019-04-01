@@ -22,8 +22,23 @@
       cursor: pointer
       &:hover
         color: $sub-color-hover
-  form
+  ##{$prefix}loginform
+    +flex( column, flex-start, stretch, nowrap )
+    margin: 10px 0 0 0
+    padding: 0
     text-align: left
+    min-width: 320px
+    p
+      +flex( column, flex-start, stretch, nowrap )
+      line-height: 1.5
+      font-size: 1em
+      margin: 0 0 10px 0
+      padding: 0
+      label
+        cursor: pointer
+        vertical-align: middle
+  ##{$prefix}rp-link
+    font-size: 16px
 
 
 ##{$prefix}popup-overlay

@@ -1,0 +1,13 @@
+@import "color"
+@import "selectors"
+@import "mixins"
+@import "notice"
+@import "tooltip"
+
+p.#{$prefix}form-error-row
+  input
+    border: 1px solid red
+  .#{$prefix}form-field-error
+    color: red
+    font-style: italic
+    font-size: 0.9em

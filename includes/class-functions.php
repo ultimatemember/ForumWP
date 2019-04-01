@@ -505,5 +505,26 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			$features = FMWP()->options()->get( 'features' );
 			return in_array( $key, $features );
 		}
+
+
+		/**
+		 * @param $page
+		 *
+		 * @return bool
+		 */
+		function is_core_page( $page ) {
+			global $post;
+
+			if ( empty( $post ) ) {
+				return false;
+			}
+
+			$preset_page_id = FMWP()->common()->get_preset_page_id( $page );
+			if ( isset( $post->ID ) && ! empty( $preset_page_id ) && $post->ID == $preset_page_id ) {
+				return true;
+			}
+
+			return false;
+		}
 	}
 }

@@ -51,6 +51,12 @@ foreach ( $menu_items as $tab => $item ) {
 					</a>
 				</li>
 			<?php } ?>
+
+			<li>
+				<a href="<?php echo esc_attr( wp_logout_url( $redirect ) ); ?> " class="fmwp-profile-tab-link" title="<?php esc_attr_e( 'Logout', 'forumwp' ) ?>">
+					<?php _e( 'Logout', 'forumwp' ) ?>
+				</a>
+			</li>
 		</ul>
 	</div>
 	<div class="fmwp-profile-content">
