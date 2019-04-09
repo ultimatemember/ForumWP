@@ -229,7 +229,7 @@
 </script>
 
 
-<div id="fmwp-reply-popup-wrapper">
+<div id="fmwp-reply-popup-wrapper" class="fmwp">
 	<span id="fmwp-reply-popup-toolbar">
 		<span id="fmwp-reply-popup-fullsize" class="fmwp-reply-popup-action">
 			<i class="fas fmwp-fa-expand-arrows-alt"></i>
@@ -238,14 +238,16 @@
 	</span>
 	<form action="" method="post" name="fmwp-create-reply">
 		<span id="fmwp-reply-popup-head">
-			<?php echo FMWP()->user()->get_avatar( get_current_user_id() ); ?>
+			<span id="fmwp-reply-popup-avatar">
+				<?php echo FMWP()->user()->get_avatar( get_current_user_id() ); ?>
+			</span>
 
 			<span id="fmwp-reply-popup-quote">
 				<i class="fas fmwp-fa-reply"></i>
 				<span><?php _e( 'Replying to:', 'forumwp' )?> "<?php the_title() ?>"</span>
 			</span>
 
-			<span id="fmwp-reply-popup-actions">
+			<span id="fmwp-reply-popup-actions" class="fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 				<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>">
 					<?php _e( 'Discard', 'forumwp' ) ?>
 				</a>
@@ -263,9 +265,6 @@
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-reply' ) ) ?>" />
 
 		<div id="fmwp-reply-popup-editors">
-			<span id="fmwp-reply-popup-preview-action" data-show_label="<?php esc_attr_e( 'Show preview', 'forumwp' ) ?>" data-hide_label="<?php esc_attr_e( 'Hide preview', 'forumwp' ) ?>">
-				<?php _e( 'Hide preview', 'forumwp' ) ?>
-			</span>
 			<div id="fmwp-reply-popup-editor">
 				<label>
 					<?php wp_editor( '', 'fmwpreplycontent', array(
@@ -280,10 +279,22 @@
 					) ) ?>
 				</label>
 			</div>
+			<span id="fmwp-reply-popup-preview-action" data-show_label="<?php esc_attr_e( 'Show preview', 'forumwp' ) ?>" data-hide_label="<?php esc_attr_e( 'Hide preview', 'forumwp' ) ?>">
+				<?php _e( 'Hide preview', 'forumwp' ) ?>
+			</span>
 			<div id="fmwp-reply-popup-editor-preview">
 				<div id="fmwpreplycontent-preview"></div>
 			</div>
 		</div>
+
+		<span class="fmwp-reply-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+			<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>">
+				<?php _e( 'Discard', 'forumwp' ) ?>
+			</a>
+			<a href="javascript:void(0);" id="fmwp-reply-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>">
+				<?php _e( 'Submit Reply', 'forumwp' ) ?>
+			</a>
+		</span>
 	</form>
 	<div class="clear"></div>
 </div>

@@ -18,9 +18,15 @@ jQuery( document ).ready( function($) {
 
 	$(window).on( 'resize', function() {
 		fmwp_popup_resize( false );
+
+		fmwp_responsive();
 	});
 
+	$( window ).on( 'load',function() {
+		fmwp_responsive();
+	});
 });
+
 
 function fmwp_popup_resize( animation ) {
 
@@ -85,4 +91,48 @@ function fmwp_popup_resize( animation ) {
 
 	}
 
+}
+
+//important order by ASC
+var fmwp_resolutions = {
+	xs: 320,
+	s:  576,
+	m:  768,
+	l:  992,
+	xl: 1024
+};
+
+function fmwp_get_size( number ) {
+	for ( var key in fmwp_resolutions ) {
+		if ( fmwp_resolutions.hasOwnProperty( key ) && fmwp_resolutions[ key ] === number ) {
+			return key;
+		}
+	}
+
+	return false;
+}
+
+
+function fmwp_responsive() {
+
+	var $resolutions = Object.values( fmwp_resolutions );
+	$resolutions.sort( function(a, b){ return b-a; });
+
+	jQuery('.fmwp').each( function() {
+		var obj = jQuery(this);
+		var element_width = obj.outerWidth();
+
+		jQuery.each( $resolutions, function( index ) {
+			var $class = fmwp_get_size( $resolutions[ index ] );
+			obj.removeClass('fmwp-ui-' + $class );
+		});
+
+		jQuery.each( $resolutions, function( index ) {
+			if ( element_width > $resolutions[ index ] ) {
+				var $class = fmwp_get_size( $resolutions[ index ] );
+				obj.addClass('fmwp-ui-' + $class );
+				return false;
+			}
+		});
+	});
 }

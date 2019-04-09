@@ -3,6 +3,7 @@ var fmwp_replies_loading = false;
 var $allVideos, $fluidEl;
 
 var fmwp_no_replies_template = '<span class="fmwp-topic-no-replies">' + wp.i18n.__( 'No one has replied to this topic. Be the first and <a href="javascript:void(0);" class="fmwp-write-reply fmwp-login-to-action">leave a reply</a>.', 'forumwp' ) + '</span>';
+var fmwp_no_replies_locked_template = '<span class="fmwp-topic-no-replies">' + wp.i18n.__( 'No one has replied to this topic.', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
 

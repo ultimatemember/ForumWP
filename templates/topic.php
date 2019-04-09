@@ -24,25 +24,35 @@ if ( ! is_user_logged_in() ) {
 					<div class="fmwp-reply-data">
 						<div class="fmwp-reply-top">
 							<span class="fmwp-reply-head">
-								<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
-									{{{reply.author}}}
-								</a>
-								<# if ( reply.author_tags.length ) { #>
-									<span class="fmwp-reply-author-tags-wrapper">
-										<# _.each( reply.author_tags, function( tag, key, list ) { #>
-											<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
-												{{{tag.title}}}
-											</span>
-										<# }); #>
+								<span class="fmwp-reply-data-head-line1">
+									<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+										{{{reply.author}}}
+									</a>
+
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+										{{{reply.beauty_date}}}
 									</span>
-								<# } #>
-								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
-								<span class="fmwp-reply-tags-wrapper">
-									<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
-										<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
-											<?php echo $label ?>
+								</span>
+								<span class="fmwp-reply-data-head-line2">
+									<# if ( reply.author_tags.length ) { #>
+										<span class="fmwp-reply-author-tags-wrapper">
+											<# _.each( reply.author_tags, function( tag, key, list ) { #>
+												<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+													{{{tag.title}}}
+												</span>
+											<# }); #>
 										</span>
-									<?php } ?>
+									<# } #>
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+										{{{reply.beauty_date}}}
+									</span>
+									<span class="fmwp-reply-tags-wrapper">
+										<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
+											<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
+												<?php echo $label ?>
+											</span>
+										<?php } ?>
+									</span>
 								</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
@@ -181,25 +191,35 @@ if ( ! is_user_logged_in() ) {
 					<div class="fmwp-reply-data">
 						<div class="fmwp-reply-top">
 							<span class="fmwp-reply-head">
-								<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
-									{{{reply.author}}}
-								</a>
-								<# if ( reply.author_tags.length ) { #>
-									<span class="fmwp-reply-author-tags-wrapper">
-										<# _.each( reply.author_tags, function( tag, key, list ) { #>
-											<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
-												{{{tag.title}}}
-											</span>
-										<# }); #>
+								<span class="fmwp-reply-data-head-line1">
+									<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+										{{{reply.author}}}
+									</a>
+
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+										{{{reply.beauty_date}}}
 									</span>
-								<# } #>
-								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
-								<span class="fmwp-reply-tags-wrapper">
-									<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
-										<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
-											<?php echo $label ?>
+								</span>
+								<span class="fmwp-reply-data-head-line2">
+									<# if ( reply.author_tags.length ) { #>
+										<span class="fmwp-reply-author-tags-wrapper">
+											<# _.each( reply.author_tags, function( tag, key, list ) { #>
+												<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+													{{{tag.title}}}
+												</span>
+											<# }); #>
 										</span>
-									<?php } ?>
+									<# } #>
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+										{{{reply.beauty_date}}}
+									</span>
+									<span class="fmwp-reply-tags-wrapper">
+										<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
+											<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
+												<?php echo $label ?>
+											</span>
+										<?php } ?>
+									</span>
 								</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
@@ -311,25 +331,35 @@ if ( ! is_user_logged_in() ) {
 					<div class="fmwp-reply-data">
 						<div class="fmwp-reply-top">
 							<span class="fmwp-reply-head">
-								<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
-									{{{reply.author}}}
-								</a>
-								<# if ( reply.author_tags.length ) { #>
-									<span class="fmwp-reply-author-tags-wrapper">
-										<# _.each( reply.author_tags, function( tag, key, list ) { #>
-											<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
-												{{{tag.title}}}
-											</span>
-										<# }); #>
+								<span class="fmwp-reply-data-head-line1">
+									<a href="{{{reply.author_url}}}" title="{{{reply.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+										{{{reply.author}}}
+									</a>
+
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+										{{{reply.beauty_date}}}
 									</span>
-								<# } #>
-								<span class="fmwp-reply-subdata fmwp-reply-date">{{{reply.beauty_date}}}</span>
-								<span class="fmwp-reply-tags-wrapper">
-									<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
-										<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
-											<?php echo $label ?>
+								</span>
+								<span class="fmwp-reply-data-head-line2">
+									<# if ( reply.author_tags.length ) { #>
+										<span class="fmwp-reply-author-tags-wrapper">
+											<# _.each( reply.author_tags, function( tag, key, list ) { #>
+												<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+													{{{tag.title}}}
+												</span>
+											<# }); #>
 										</span>
-									<?php } ?>
+									<# } #>
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+										{{{reply.beauty_date}}}
+									</span>
+									<span class="fmwp-reply-tags-wrapper">
+										<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
+											<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
+												<?php echo $label ?>
+											</span>
+										<?php } ?>
+									</span>
 								</span>
 							</span>
 							<span class="fmwp-reply-top-actions">
@@ -404,6 +434,8 @@ $likes_count = count( $likes );
 
 setup_postdata( $fmwp_topic_args['id'] ); ?>
 
+<div class="fmwp fmwp-topic-main-wrapper">
+
 <div class="fmwp-topic-head">
 	<?php if ( ! FMWP()->is_topic_page() ) { ?>
 		<h3><?php echo $topic->post_title ?></h3>
@@ -473,55 +505,7 @@ if ( is_user_logged_in() ) {
 $topic_dropdown_items = FMWP()->topic()->actions_list( $topic );
 foreach ( $topic_dropdown_items as $key => &$value ) {
 	$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
-}
-
-/*$topic_dropdown_items = array();
-if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
-	if ( $topic->post_status != 'trash' ) {
-		$topic_dropdown_items = array_merge( $topic_dropdown_items, array(
-			'<a href="javascript:void(0);" class="fmwp-edit-topic">' . __( 'Edit Topic', 'forumwp' ) . '</a>',
-		) );
-	}
-} elseif ( $topic->post_author == get_current_user_id() ) {
-	if ( $topic->post_status != 'trash' && $topic->post_status != 'fmwp_locked' ) {
-		$topic_dropdown_items = array_merge( $topic_dropdown_items, array(
-			'<a href="javascript:void(0);" class="fmwp-edit-topic">' . __( 'Edit Topic', 'forumwp' ) . '</a>',
-		) );
-	}
-}
-
-if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
-	$topic_dropdown_items = array_merge( $topic_dropdown_items, array(
-		'<a href="javascript:void(0);" class="fmwp-pin-topic">' . __( 'Pin Topic', 'forumwp' ) . '</a>',
-		'<a href="javascript:void(0);" class="fmwp-unpin-topic">' . __( 'Unpin Topic', 'forumwp' ) . '</a>',
-		'<a href="javascript:void(0);" class="fmwp-lock-topic">' . __( 'Lock Topic', 'forumwp' ) . '</a>',
-		'<a href="javascript:void(0);" class="fmwp-unlock-topic">' . __( 'Unlock Topic', 'forumwp' ) . '</a>',
-	) );
-}
-
-if ( get_current_user_id() != $topic->post_author ) {
-	$topic_dropdown_items = array_merge( $topic_dropdown_items, array(
-		'<a href="javascript:void(0);" class="fmwp-report-topic">' . __( 'Report Topic', 'forumwp' ) . '</a>',
-	) );
-
-	if ( FMWP()->user()->can_unreport( get_current_user_id(), $topic->ID ) ) {
-		$topic_dropdown_items = array_merge( $topic_dropdown_items, array(
-			'<a href="javascript:void(0);" class="fmwp-unreport-topic">' . __( 'Un-report Topic', 'forumwp' ) . '</a>',
-		) );
-	}
-}
-
-if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
-	$topic_dropdown_items = array_merge( $topic_dropdown_items, array(
-		'<a href="javascript:void(0);" class="fmwp-trash-topic">' . __( 'Move to Trash', 'forumwp' ) . '</a>',
-		'<a href="javascript:void(0);" class="fmwp-restore-topic">' . __( 'Restore Topic', 'forumwp' ) . '</a>',
-		'<a href="javascript:void(0);" class="fmwp-remove-topic">' . __( 'Remove Topic', 'forumwp' ) . '</a>',
-	) );
-
-	if ( get_current_user_id() != $topic->post_author ) {
-		$topic_dropdown_items[] = '<a href="javascript:void(0);" class="fmwp-mark-spam-topic">' . __( 'Mark as spam', 'forumwp' ) . '</a>';
-	}
-}*/ ?>
+} ?>
 
 <div class="fmwp-topic-content">
 	<div class="fmwp-topic-base <?php echo esc_attr( $status_classes ) ?>"
@@ -540,36 +524,43 @@ if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' )
 			<div class="fmwp-topic-data">
 				<div class="fmwp-topic-data-top">
 					<span class="fmwp-topic-data-head">
-						<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked Topic', 'forumwp' ) ?>">
-							<i class="fas fmwp-fa-lock"></i>
-						</span>
-						<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned Topic', 'forumwp' ) ?>">
-							<i class="fas fmwp-fa-thumbtack"></i>
-						</span>
-						<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement Topic', 'forumwp' ) ?>">
-							<i class="fas fmwp-fa-bullhorn"></i>
-						</span>
-
-						<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
-							<?php echo FMWP()->user()->display_name( $author ) ?>
-						</a>
-
-						<?php $topic_author_tags = FMWP()->topic()->get_author_tags( $topic );
-						if ( count( $topic_author_tags ) ) { ?>
-							<span class="fmwp-topic-author-tags-wrapper">
-								<?php foreach ( $topic_author_tags as $tag ) { ?>
-									<span class="fmwp-topic-tag <?php echo ! empty( $tag['class'] ) ? esc_attr( $tag['class'] ) : '' ?>">
-										<?php echo $tag['title'] ?>
-									</span>
-								<?php } ?>
+						<span class="fmwp-topic-data-head-line1">
+							<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked Topic', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-lock"></i>
 							</span>
-						<?php } ?>
+							<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned Topic', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-thumbtack"></i>
+							</span>
+							<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement Topic', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-bullhorn"></i>
+							</span>
 
-						<span class="fmwp-topic-subdata">
-							<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
+							<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
+								<?php echo FMWP()->user()->display_name( $author ) ?>
+							</a>
+
+							<span class="fmwp-topic-subdata fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+								<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
+							</span>
 						</span>
-						<span class="fmwp-topic-tags-wrapper"></span>
+						<span class="fmwp-topic-data-head-line2">
+							<?php $topic_author_tags = FMWP()->topic()->get_author_tags( $topic );
+							if ( count( $topic_author_tags ) ) { ?>
+								<span class="fmwp-topic-author-tags-wrapper">
+									<?php foreach ( $topic_author_tags as $tag ) { ?>
+										<span class="fmwp-topic-tag <?php echo ! empty( $tag['class'] ) ? esc_attr( $tag['class'] ) : '' ?>">
+											<?php echo $tag['title'] ?>
+										</span>
+									<?php } ?>
+								</span>
+							<?php } ?>
+
+							<span class="fmwp-topic-subdata fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+								<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
+							</span>
+						</span>
 					</span>
+
 					<span class="fmwp-topic-top-actions">
 						<?php if ( is_user_logged_in() && count( $topic_dropdown_items ) > 0 ) { ?>
 							<span class="fmwp-topic-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
@@ -640,7 +631,7 @@ if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' )
 						</span>
 					</span>
 				<?php } ?>
-				<span>
+				<span class="fmwp-topic-action fmwp-topic-sort-wrapper">
 					<label>
 						<?php _e( 'Sort:', 'forumwp' ) ?>
 						<select class="fmwp-topic-sort">
@@ -671,6 +662,8 @@ if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' )
 			</a>
 		<?php }
 	} ?>
+</div>
+	<div class="clear"></div>
 </div>
 
 <div class="clear"></div>

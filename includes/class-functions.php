@@ -399,8 +399,14 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 */
 		function parse_embed( $content ) {
 			$arr_urls = wp_extract_urls( $content );
+			$site_url = get_site_url( get_current_blog_id() );
+
 			if ( ! empty( $arr_urls ) ) {
 				foreach ( $arr_urls as $key => $url ) {
+					if ( false !== strpos( $url, $site_url ) ) {
+						continue;
+					}
+
 					$has_oEmbed = wp_oembed_get( $url );
 					if ( $has_oEmbed ) {
 						$content = str_replace( $url, $has_oEmbed, $content );

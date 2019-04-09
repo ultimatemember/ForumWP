@@ -197,6 +197,7 @@ jQuery( document ).ready( function($) {
 		}
 
 		popup.show( 1, function() {
+			fmwp_responsive();
 			popup_textarea.focus();
 		});
 	});

@@ -95,10 +95,9 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			//filter login/logout URLs
 			add_action( 'wp_logout', array( &$this, 'logout' ) );
 			add_filter( 'logout_url', array( &$this, 'logout_url' ), 10, 2 );
-			add_filter( 'authenticate', array( &$this, 'verify_username_password' ), 1, 3 );
 			add_action( 'wp_login_failed', array( &$this, 'login_failed' ) );
 
-
+			add_filter( 'authenticate', array( &$this, 'verify_username_password' ), 1, 3 );
 			add_filter( 'login_redirect', array( &$this, 'after_login_redirect' ), 10, 3 );
 			add_action( 'template_redirect', array( &$this, 'custom_logout_handler' ), 1 );
 		}
@@ -484,11 +483,17 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function login( $args ) {
 			wp_enqueue_style( 'fmwp-login' );
 
-			/*if ( is_user_logged_in() ) {
+			if ( is_user_logged_in() ) {
 				return __( 'You are already logged in', 'forumwp' );
-			}*/
+			}
 			$self_redirect = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
 			$redirect = ! empty( $_GET['redirect_to'] ) ? urldecode( $_GET['redirect_to'] ) : $self_redirect;
+
+			$content = '<div id="fmwp-login-form-wrapper">';
+
+			if ( isset( $_GET['login'] ) && 'failed' === $_GET['login'] ) {
+				$content .= '<span id="fmwp-login-form-notice">' . __( 'Invalid username, email address or incorrect password.', 'forumwp' ) . '</span>';
+			}
 
 			$args = array(
 				'echo'           => false,
@@ -507,9 +512,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				'value_remember' => false
 			);
 
-			$content = wp_login_form( $args );
+			$content .= wp_login_form( $args );
 
 			$content .= '<span id="fmwp-rp-link"><a href="' . wp_lostpassword_url( get_permalink() ) . '" title="' . esc_attr( 'Forgot Password?', 'forumwp' ) . '">' . __( 'Forgot Password?', 'forumwp' ) . '</a></span><div class="clear"></div>';
+
+			$content .= '</div>';
 
 			return $content;
 		}
@@ -853,14 +860,24 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @param mixed $user
 		 * @param string $username
 		 * @param string $password
+		 *
+		 * @return \WP_Error
 		 */
 		public function verify_username_password( $user, $username, $password ) {
-			if ( $username == "" || $password == "" ) {
-				$logout_link = add_query_arg( array( 'login' => 'empty' ), FMWP()->common()->get_preset_page_link( 'login' ) );
-				wp_redirect( $logout_link );
-				exit();
+			if ( isset( $_SERVER['HTTP_REFERER'] ) ) {
+				$postid = url_to_postid( $_SERVER['HTTP_REFERER'] );
+
+				if ( ! empty( $postid ) && $postid == FMWP()->common()->get_preset_page_id( 'login' ) ) {
+					if ( $user === null && ( $username == "" || $password == "" ) ) {
+						return new \WP_Error( 'authentication_failed', __( '<strong>ERROR</strong>: Invalid username, email address or incorrect password.' ) );
+					}
+				}
 			}
+
+			return $user;
 		}
+
+
 		/**
 		 * Redirects visitor to the login page with login
 		 * failed status.
@@ -868,9 +885,14 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return void
 		 */
 		public function login_failed() {
-			$logout_link = add_query_arg( array( 'login' => 'failed' ), FMWP()->common()->get_preset_page_link( 'login' ) );
-			wp_redirect( $logout_link );
-			exit();
+			if ( isset( $_SERVER['HTTP_REFERER'] ) ) {
+				$postid = url_to_postid( $_SERVER['HTTP_REFERER'] );
+
+				if ( ! empty( $postid ) && $postid == FMWP()->common()->get_preset_page_id( 'login' ) ) {
+					$logout_link = add_query_arg( array( 'login' => 'failed' ), FMWP()->common()->get_preset_page_link( 'login' ) );
+					exit( wp_redirect( $logout_link ) );
+				}
+			}
 		}
 
 
@@ -882,10 +904,14 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function after_login_redirect( $redirect_to, $requested_redirect_to, $user ) {
-			if ( user_can( $user, 'administrator' ) || user_can( $user, 'fmwp_moderator' ) ) {
-				return get_admin_url();
+			if ( is_wp_error( $user ) ) {
+				return $redirect_to;
 			} else {
-				return FMWP()->user()->get_profile_link( $user->ID );
+				if ( user_can( $user, 'administrator' ) || user_can( $user, 'fmwp_moderator' ) ) {
+					return get_admin_url();
+				} else {
+					return FMWP()->user()->get_profile_link( $user->ID );
+				}
 			}
 		}
 
