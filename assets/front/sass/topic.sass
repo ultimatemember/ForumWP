@@ -61,7 +61,7 @@
           .#{$topic}data-top
             +flex( row, space-between, stretch, nowrap )
             .#{$topic}data-head
-              +flex( row, space-between, center, nowrap )
+              +flex( row, flex-start, center, nowrap )
               width: calc( 100% - 10px )
               .#{$topic}data-head-line1
                 +flex( row, flex-start, center, nowrap )
@@ -222,7 +222,7 @@
             margin-top: 0
             margin-bottom: 5px
             .#{$reply}head
-              +flex( row, space-between, center, nowrap )
+              +flex( row, flex-start, center, nowrap )
               width: calc( 100% - 10px )
               font-size: 1em
               .#{$reply}data-head-line1
@@ -405,7 +405,8 @@
     font-size: 16px
     padding: 10px 15px
 
-  &.#{$prefix}ui-xs, &.#{$prefix}ui-s
+  //&.#{$prefix}ui-xs, &.#{$prefix}ui-s
+  &.#{$prefix}ui-xs
     .#{$topic}content
       .#{$topic}base
         .#{$topic}base-header
@@ -428,14 +429,20 @@
                 padding: 0
 
         .#{$topic}base-footer
+          +flex( column-reverse, flex-start, stretch, nowrap )
+
           .#{$topic}left-panel
-            font-size: 12px
+            width: 100%
+            padding: 20px 0 0 0
+            //font-size: 12px
           .#{$topic}right-panel
-            padding: 0 0 0 10px
+            +flex( row, space-between, center, nowrap )
+            width: 100%
+            padding: 0
             > span
-              margin-left: 6px
+              //margin-left: 6px
             span.#{$topic}sort-wrapper
-              font-size: 12px
+              //font-size: 12px
     .#{$topic}wrapper
       .#{$reply}row
         .#{$reply}base
@@ -457,19 +464,19 @@
                   font-size: 1em
                 .#{$reply}author-tags-wrapper
                   padding: 0
-      &.#{$prefix}child-reply
-        .#{$reply}child-connect
-          left: 30px
-        .#{$reply}base
-          .#{$reply}avatar
-            width: 35px
-            height: 35px
-            margin-right: 10px
-            img
+        &.#{$prefix}child-reply
+          .#{$reply}child-connect
+            left: 30px
+          .#{$reply}base
+            .#{$reply}avatar
               width: 35px
               height: 35px
-          .#{$reply}data
-            width: calc( 100% - 45px )
+              margin-right: 10px
+              img
+                width: 35px
+                height: 35px
+            .#{$reply}data
+              width: calc( 100% - 45px )
     .#{$topic}footer
       a
         font-size: 12px

@@ -38,10 +38,15 @@ foreach ( $menu_items as $tab => $item ) {
 	}
 } ?>
 
-<div class="fmwp-profile-wrapper" data-user_id="<?php echo esc_attr( $user->ID ) ?>">
-	<div class="fmwp-profile-nav">
+<div class="fmwp fmwp-profile-wrapper" data-user_id="<?php echo esc_attr( $user->ID ) ?>">
+
+	<?php FMWP()->shortcodes()->get_template_part( 'profile/main-mobile' ); ?>
+
+	<div class="fmwp-profile-nav fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 		<div class="fmwp-profile-avatar">
-			<a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>"><?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 100 ) ?></a>
+			<a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>">
+				<?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 100 ) ?>
+			</a>
 		</div>
 		<ul class="fmwp-profile-menu">
 			<?php foreach ( $menu_items as $tab => $item ) { ?>
@@ -53,7 +58,7 @@ foreach ( $menu_items as $tab => $item ) {
 			<?php } ?>
 		</ul>
 	</div>
-	<div class="fmwp-profile-content">
+	<div class="fmwp-profile-content fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 		<span class="fmwp-profile-username"><?php echo $user->user_login ?></span>
 		<span class="fmwp-profile-user-stats fmwp-profile-user-top-info">
 			<span>
@@ -67,8 +72,8 @@ foreach ( $menu_items as $tab => $item ) {
 		</span>
 
 		<span class="fmwp-profile-user-top-info">
-				<?php printf( __( 'Joined: %s', 'forumwp' ), date_i18n( FMWP()->datetime_format( 'date' ), strtotime( $user->user_registered ) ) ) ?>
-			</span>
+			<?php printf( __( 'Joined: %s', 'forumwp' ), date_i18n( FMWP()->datetime_format( 'date' ), strtotime( $user->user_registered ) ) ) ?>
+		</span>
 
 		<?php if ( ! empty( $user->user_url ) ) { ?>
 			<span class="fmwp-profile-user-top-info">
@@ -103,5 +108,6 @@ foreach ( $menu_items as $tab => $item ) {
 		<?php FMWP()->ajax_loader( 50 ); ?>
 
 	</div>
+
 	<div class="clear"></div>
 </div>

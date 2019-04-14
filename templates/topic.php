@@ -29,7 +29,7 @@ if ( ! is_user_logged_in() ) {
 										{{{reply.author}}}
 									</a>
 
-									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs">
 										{{{reply.beauty_date}}}
 									</span>
 								</span>
@@ -43,15 +43,15 @@ if ( ! is_user_logged_in() ) {
 											<# }); #>
 										</span>
 									<# } #>
-									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-										{{{reply.beauty_date}}}
-									</span>
 									<span class="fmwp-reply-tags-wrapper">
 										<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
 											<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
 												<?php echo $label ?>
 											</span>
 										<?php } ?>
+									</span>
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+										{{{reply.beauty_date}}}
 									</span>
 								</span>
 							</span>
@@ -196,7 +196,7 @@ if ( ! is_user_logged_in() ) {
 										{{{reply.author}}}
 									</a>
 
-									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs">
 										{{{reply.beauty_date}}}
 									</span>
 								</span>
@@ -210,15 +210,15 @@ if ( ! is_user_logged_in() ) {
 											<# }); #>
 										</span>
 									<# } #>
-									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-										{{{reply.beauty_date}}}
-									</span>
 									<span class="fmwp-reply-tags-wrapper">
 										<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
 											<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
 												<?php echo $label ?>
 											</span>
 										<?php } ?>
+									</span>
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+										{{{reply.beauty_date}}}
 									</span>
 								</span>
 							</span>
@@ -336,7 +336,7 @@ if ( ! is_user_logged_in() ) {
 										{{{reply.author}}}
 									</a>
 
-									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs">
 										{{{reply.beauty_date}}}
 									</span>
 								</span>
@@ -350,15 +350,15 @@ if ( ! is_user_logged_in() ) {
 											<# }); #>
 										</span>
 									<# } #>
-									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-										{{{reply.beauty_date}}}
-									</span>
 									<span class="fmwp-reply-tags-wrapper">
 										<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
 											<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
 												<?php echo $label ?>
 											</span>
 										<?php } ?>
+									</span>
+									<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+										{{{reply.beauty_date}}}
 									</span>
 								</span>
 							</span>
@@ -539,7 +539,7 @@ foreach ( $topic_dropdown_items as $key => &$value ) {
 								<?php echo FMWP()->user()->display_name( $author ) ?>
 							</a>
 
-							<span class="fmwp-topic-subdata fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+							<span class="fmwp-topic-subdata fmwp-responsive fmwp-ui-xs">
 								<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
 							</span>
 						</span>
@@ -555,7 +555,7 @@ foreach ( $topic_dropdown_items as $key => &$value ) {
 								</span>
 							<?php } ?>
 
-							<span class="fmwp-topic-subdata fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+							<span class="fmwp-topic-subdata fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 								<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
 							</span>
 						</span>

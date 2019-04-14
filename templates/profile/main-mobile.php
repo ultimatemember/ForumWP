@@ -1,0 +1,102 @@
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
+
+$user_login = get_query_var( 'fmwp_user' );
+$user = get_user_by( 'login', $user_login );
+
+$active_tab = get_query_var( 'fmwp_profiletab' );
+$active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
+
+$active_subtab = false;
+$submenu_items = FMWP()->profile()->get_profile_subtabs( $user, $active_tab );
+if ( ! empty( $submenu_items ) ) {
+	$slug_array = array_keys( $submenu_items );
+	$active_subtab = get_query_var( 'fmwp_profilesubtab' );
+	$active_subtab = empty( $active_subtab ) ? $slug_array[0] : $active_subtab;
+}
+
+$menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
+
+<div class="fmwp-responsive fmwp-ui-xs">
+	<div class="fmwp-profile-general-info">
+
+		<div class="fmwp-profile-info-line">
+			<div class="fmwp-profile-avatar">
+				<a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>">
+					<?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 100 ) ?>
+				</a>
+			</div>
+			<div class="fmwp-profile-info-wrapper">
+					<span class="fmwp-profile-info-subline">
+						<span class="fmwp-profile-username"><?php echo $user->user_login ?></span>
+						<span class="fmwp-profile-user-stats fmwp-profile-user-top-info">
+							<span>
+								<?php $topics = FMWP()->user()->get_topics_count( $user->ID );
+								printf( _n( '%s topic', '%s topics', $topics, 'forumwp' ), $topics ); ?>
+							</span>
+							<span>
+								<?php $replies = FMWP()->user()->get_replies_count( $user->ID );
+								printf( _n( '%s reply', '%s replies', $replies, 'forumwp' ), $replies ); ?>
+							</span>
+						</span>
+					</span>
+				<span class="fmwp-profile-info-subline fmwp-profile-user-top-info">
+						<?php printf( __( 'Joined: %s', 'forumwp' ), date_i18n( FMWP()->datetime_format( 'date' ), strtotime( $user->user_registered ) ) ) ?>
+					</span>
+			</div>
+		</div>
+
+		<?php if ( ! empty( $user->user_url ) ) { ?>
+			<div class="fmwp-profile-info-line fmwp-profile-user-top-info">
+				<?php _e( 'Website:', 'forumwp' ) ?>&nbsp;<a href="<?php echo esc_attr( $user->user_url ) ?>"><?php echo $user->user_url ?></a>
+			</div>
+		<?php } ?>
+
+		<?php $user_description = get_user_meta( $user->ID, 'description', true );
+		if ( ! empty( $user_description ) ) { ?>
+			<div class="fmwp-profile-info-line fmwp-profile-user-top-info">
+				<?php echo nl2br( $user_description ) ?>
+			</div>
+		<?php } ?>
+	</div>
+	<nav>
+		<ul class="fmwp-profile-menu">
+			<?php foreach ( $menu_items as $tab => $item ) { ?>
+				<li class="<?php if ( $tab == $active_tab ) { ?>fmwp-active-tab<?php } ?>">
+					<a href="<?php echo esc_attr( $item['link'] ) ?>" class="fmwp-profile-mobile-tab-link" data-tab="<?php echo esc_attr( $tab ) ?>" title="<?php echo esc_attr( $item['title'] ) ?>">
+						<?php echo $item['title'] ?>
+					</a>
+				</li>
+			<?php } ?>
+			<li class="fmwp-profile-menu-indicator"></li>
+		</ul>
+	</nav>
+	<div class="fmwp-profile-scroll-content">
+		<?php foreach ( $menu_items as $tab => $item ) { ?>
+			<div id="fmwp-profile-<?php echo esc_attr( $tab ) ?>-content" data-tab="<?php echo esc_attr( $tab ) ?>" class="fmwp-profile-tab-content <?php echo ( $tab != $active_tab ) ? 'fmwp-profile-blank-content' : '' ?>">
+				<?php if ( $tab == $active_tab ) {
+
+					if ( ! empty( $submenu_items ) ) { ?>
+						<ul class="fmwp-profile-submenu">
+							<?php foreach ( $submenu_items as $subtab => $subitem ) { ?>
+								<li class="<?php if ( $subtab == $active_subtab ) { ?>fmwp-active-tab<?php } ?>">
+									<a href="<?php echo esc_attr( $subitem['link'] ) ?>" class="fmwp-profile-load-content-link fmwp-profile-subtab-link" data-tab="<?php echo esc_attr( $subtab ) ?>" title="<?php echo esc_attr( $subitem['title'] ) ?>">
+										<?php echo $subitem['title'] ?>
+									</a>
+								</li>
+							<?php } ?>
+						</ul>
+					<?php }
+
+					if ( empty( $submenu_items ) ) {
+						FMWP()->shortcodes()->get_template_part( 'profile/' . $active_tab );
+					} else {
+						FMWP()->shortcodes()->get_template_part( 'profile/' . $active_tab . '/main' );
+					}
+
+				} else {
+					FMWP()->ajax_loader( 50 );
+				} ?>
+			</div>
+		<?php } ?>
+	</div>
+</div>
