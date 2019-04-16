@@ -33,7 +33,7 @@ if ( ! class_exists( 'fmwp\Dependencies' ) ) {
 		 * @var array
 		 */
 		public $compatible_addons = array(
-			'addon' => '1.0',
+			'private-replies' => '1.0.0',
 		);
 
 
@@ -106,10 +106,10 @@ if ( ! class_exists( 'fmwp\Dependencies' ) ) {
 				//check correct folder name for extensions
 				if ( ! self::$active_plugins ) self::init();
 
-				if ( ! in_array( "um-{$ext_key}/um-{$ext_key}.php", self::$active_plugins ) && ! array_key_exists( "um-{$ext_key}/um-{$ext_key}.php", self::$active_plugins ) ) {
+				if ( ! in_array( "fmwp-{$ext_key}/fmwp-{$ext_key}.php", self::$active_plugins ) && ! array_key_exists( "fmwp-{$ext_key}/fmwp-{$ext_key}.php", self::$active_plugins ) ) {
 					$message = sprintf( __( 'Please check <strong>"%s" %s</strong> extension\'s folder name.', 'forumwp' ), $ext_title, $ext_ver ) .
 					           '<br />' .
-					           sprintf( __( 'Correct folder name is <strong>"%s"</strong>', 'forumwp' ), "um-{$ext_key}" );
+					           sprintf( __( 'Correct folder name is <strong>"%s"</strong>', 'forumwp' ), "fmwp-{$ext_key}" );
 
 					return $message;
 				}

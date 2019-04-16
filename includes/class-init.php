@@ -177,7 +177,13 @@ if ( ! class_exists( 'FMWP' ) ) {
 				$array = explode( '\\', strtolower( $class ) );
 				$array[ count( $array ) - 1 ] = 'class-'. end( $array );
 				if ( strpos( $class, 'fmwpa' ) === 0 ) {
-					$full_path = str_replace( 'forumwp', '', untrailingslashit( fmwp_path ) ) . str_replace( '_', '-', $array[1] ) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR;
+
+					$subject = untrailingslashit( fmwp_path );
+					$pos = strrpos( $subject, 'forumwp' );
+					if ( $pos !== false ) {
+						$subject = substr_replace( untrailingslashit( fmwp_path ), '', $pos, strlen( 'forumwp' ) );
+					}
+					$full_path = $subject . str_replace( '_', '-', $array[1] ) . DIRECTORY_SEPARATOR . 'includes' . DIRECTORY_SEPARATOR;
 					unset( $array[0], $array[1] );
 					$path = implode( DIRECTORY_SEPARATOR, $array );
 					$path = str_replace( '_', '-', $path );
@@ -318,14 +324,14 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @param $slug
 		 *
-		 * @return fmwpa\fmwp_addon\Init | fmwpa\fmwp_private_replies\Init
+		 * @return fmwpa\fmwp_private_replies\Init
 		 */
 		function addon( $slug ) {
 			$class = 'fmwpa\fmwp_' . $slug . '\Init';
 
 			if ( empty( $this->classes[ strtolower( $class ) ] ) ) {
 				/**
-				 * @var $class fmwpa\fmwp_addon\Init | fmwpa\fmwp_private_replies\Init
+				 * @var $class fmwpa\fmwp_private_replies\Init
 				 */
 				$this->classes[ strtolower( $class ) ] = $class::instance();
 			}

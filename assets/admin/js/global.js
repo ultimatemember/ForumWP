@@ -1,6 +1,6 @@
 jQuery( document ).ready( function() {
 	jQuery(document.body).on( 'click', '.fmwp-admin-notice.is-dismissible .notice-dismiss', function() {
-		var notice_key = jQuery(this).parents('.um-admin-notice').data('key');
+		var notice_key = jQuery(this).parents('.fmwp-admin-notice').data('key');
 
 		wp.ajax.send( 'fmwp_dismiss_notice', {
 			data: {

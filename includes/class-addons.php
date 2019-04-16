@@ -42,6 +42,12 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 		}
 
 
+		function undash( $slug ) {
+			$slug = str_replace( '-', '_', $slug );
+			return $slug;
+		}
+
+
 		/**
 		 *
 		 */
@@ -53,26 +59,26 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 
 				list( $run, $slug, $message ) = apply_filters_ref_array( 'fmwp_addon_custom_dependencies', array( true, $slug, '' ) );
 
-				$slug = str_replace( '-', '_', $slug );
+				$undash_slug = $this->undash( $slug );
 
 				if ( $run ) {
 					$compare_version_result = FMWP()->dependencies()->compare_versions( $addon['min_core_version'], $addon['version'], $slug, $addon['title'] );
 
 					if ( true !== $compare_version_result ) {
-						FMWP()->admin()->notices()->add_notice( "{$slug}_dependencies", array(
+						FMWP()->admin()->notices()->add_notice( "{$undash_slug}_dependencies", array(
 							'class'     => 'error',
 							'message'   => '<p>' . $compare_version_result . '</p>',
 						), 1 );
 					}
 				} elseif ( ! $run && ! empty( $message ) ) {
-					FMWP()->admin()->notices()->add_notice( "{$slug}_dependencies", array(
+					FMWP()->admin()->notices()->add_notice( "{$undash_slug}_dependencies", array(
 						'class'     => 'error',
 						'message'   => $message,
 					), 1 );
 				}
 
 				if ( $run ) {
-					FMWP()->call_class( 'fmwpa\fmwp_' . $slug . '\Init' );
+					FMWP()->call_class( 'fmwpa\fmwp_' . $undash_slug . '\Init' );
 				}
 			}
 		}
@@ -84,7 +90,6 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 		 * @return mixed
 		 */
 		function license_options( $settings ) {
-
 			$addons = $this->get_list();
 
 			if ( empty( $addons ) ) {
@@ -98,8 +103,10 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 					continue;
 				}
 
+				$undash_slug = $this->undash( $slug );
+
 				$settings['licenses']['fields'][] = array(
-					'id'        => "fmwp_{$slug}_license_key",
+					'id'        => "fmwp_{$undash_slug}_license_key",
 					'label'     => sprintf( __( '%s License Key', 'forumwp' ), $addon['title'] ),
 					'item_name' => $addon['item_name'],
 					'author'    => 'ForumWP',
@@ -172,33 +179,34 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 		 * @param $slug
 		 */
 		function activate( $slug ) {
+			$undash_slug = $this->undash( $slug );
 			$plugin_data = $this->get_info( $slug );
+
+			//if extension wasn't inited, init it firstly via "fmwp_{$slug}_add" function
+			//"fmwp_{$slug}_add" must be in the preset structure of FMWP extension
+			if ( empty( $plugin_data ) && function_exists( "fmwp_{$undash_slug}_add" ) ) {
+				call_user_func( "fmwp_{$undash_slug}_add" );
+				$plugin_data = $this->get_info( $slug );
+			}
+
 			if ( empty( $plugin_data ) ) {
-				$slug = str_replace( '-', '_', $slug );
-				$var = "fmwp_{$slug}_data";
+				$var = "fmwp_{$undash_slug}_data";
 				global $$var;
 				$plugin_data = $$var;
 			}
 
-			//if extension wasn't inited, init it firstly via "fmwp_{$slug}_add" function
-			//"fmwp_{$slug}_add" must be in the preset structure of FMWP extension
-			if ( empty( $plugin_data ) && function_exists( "fmwp_{$slug}_add" ) ) {
-				call_user_func( "fmwp_{$slug}_add" );
-				$plugin_data = $this->get_info( $slug );
-			}
-
 			//first install
-			$version = get_option( "fmwp_{$slug}_version" );
+			$version = get_option( "fmwp_{$undash_slug}_version" );
 			if ( ! $version ) {
-				update_option( "fmwp_{$slug}_last_version_upgrade", $plugin_data['version'] );
+				update_option( "fmwp_{$undash_slug}_last_version_upgrade", $plugin_data['version'] );
 			}
 
 			if ( $version != $plugin_data['version'] ) {
-				update_option( "fmwp_{$slug}_version", $plugin_data['version'] );
+				update_option( "fmwp_{$undash_slug}_version", $plugin_data['version'] );
 			}
 
 			//start setup
-			FMWP()->addon( $slug )->install()->start();
+			FMWP()->addon( $undash_slug )->install()->start();
 		}
 
 
