@@ -91,14 +91,14 @@ if ( ! class_exists( 'fmwp\Dependencies' ) ) {
 			     || version_compare( $this->compatible_addons[ $ext_key ], $ext_ver, '>' ) ) {
 
 				$message = '';
-				if ( version_compare( ultimatemember_version, $um_required_ver, '<' ) ) {
-					$message = sprintf( __( 'This version of <strong>"%s"</strong> requires the core <strong>%s</strong> plugin to be <strong>%s</strong> or higher.', 'forumwp' ), $ext_title, ultimatemember_plugin_name, $um_required_ver ) .
+				if ( version_compare( fmwp_version, $um_required_ver, '<' ) ) {
+					$message = sprintf( __( 'This version of <strong>"%s"</strong> requires the core <strong>%s</strong> plugin to be <strong>%s</strong> or higher.', 'forumwp' ), $ext_title, fmwp_plugin_name, $um_required_ver ) .
 					           '<br />' .
-					           sprintf( __( 'Please update <strong>%s</strong> to the latest version.', 'forumwp' ), ultimatemember_plugin_name );
+					           sprintf( __( 'Please update <strong>%s</strong> to the latest version.', 'forumwp' ), fmwp_plugin_name );
 				} elseif ( empty( $this->compatible_addons[$ext_key] ) || version_compare( $this->compatible_addons[$ext_key], $ext_ver, '>' ) ) {
-					$message = sprintf( __( 'Sorry, but this version of <strong>%s</strong> does not work with extension <strong>"%s" %s</strong> version.', 'forumwp' ), ultimatemember_plugin_name, $ext_title, $ext_ver ) .
+					$message = sprintf( __( 'Sorry, but this version of <strong>%s</strong> does not work with extension <strong>"%s" %s</strong> version.', 'forumwp' ), fmwp_plugin_name, $ext_title, $ext_ver ) .
 					           '<br />' .
-					           sprintf( __( 'Please update extension <strong>"%s"</strong> to the latest version, or install previous versions of <strong>%s</strong>.', 'forumwp' ), $ext_title, ultimatemember_plugin_name );
+					           sprintf( __( 'Please update extension <strong>"%s"</strong> to the latest version, or install previous versions of <strong>%s</strong>.', 'forumwp' ), $ext_title, fmwp_plugin_name );
 				}
 
 				return $message;

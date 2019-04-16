@@ -113,13 +113,16 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			$response = array();
+
+			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args );
+
 			$replies = get_posts( $args );
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
 
 					$total_child = 0;
 
-					$child_replies = get_posts( array(
+					$args = array(
 						'post_parent'       => $reply->ID,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
@@ -127,27 +130,34 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'order_by'          => 'post_date',
 						'order'             => 'desc',
 						'fields'            => array( 'post_author' )
-					) );
+					);
+					$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+					$child_replies = get_posts( $args );
 
-					$subreplies = get_posts( array(
+					$args = array(
 						'post_parent'       => $reply->ID,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
 						'post_status'       => $post_status,
 						'fields'            => 'ids'
-					) );
+					);
+					$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+					$subreplies = get_posts( $args );
 
 					if ( ! empty( $subreplies ) && ! is_wp_error( $subreplies ) ) {
 						$total_child += count( $subreplies );
 
 						foreach ( $subreplies as $subpost_id ) {
-							$subsubreplies = get_posts( array(
+
+							$args = array(
 								'post_parent'       => $subpost_id,
 								'post_type'         => 'fmwp_reply',
 								'posts_per_page'    => -1,
 								'post_status'       => $post_status,
 								'fields'            => 'ids'
-							) );
+							);
+							$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
+							$subsubreplies = get_posts( $args );
 
 							if ( ! empty( $subsubreplies ) && ! is_wp_error( $subsubreplies ) ) {
 								$total_child += count( $subsubreplies );
@@ -288,13 +298,15 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'orderby'           => $orderby,
 				'order'             => $order,
 			) );
+
+			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+
 			$replies = get_posts( $args );
 
 			$response = array();
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
-
-					$child_replies = get_posts( array(
+					$args = array(
 						'post_parent'       => $reply->ID,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
@@ -302,7 +314,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'order_by'          => 'post_date',
 						'order'             => 'desc',
 						'fields'            => array( 'post_author' )
-					) );
+					);
+					$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
+
+					$child_replies = get_posts( $args );
 
 					$child = array();
 					if ( ! empty( $child_replies ) ) {
@@ -436,6 +451,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				}
 			}
 
+			$args = apply_filters( 'fmwp_ajax_create_reply_args', $args, $reply_data );
+
 			$reply_id = $this->create( $args );
 
 			$reply = get_post( $reply_id );
@@ -487,8 +504,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			if ( ! empty( $reply->post_parent ) ) {
 				$total_child = 0;
-
-				$child_replies = get_posts( array(
+				$args = array(
 					'post_parent'       => $reply->post_parent,
 					'post_type'         => 'fmwp_reply',
 					'posts_per_page'    => -1,
@@ -496,27 +512,37 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'order_by'          => 'post_date',
 					'order'             => 'desc',
 					'fields'            => array( 'post_author' )
-				) );
+				);
+				$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
 
-				$subreplies = get_posts( array(
+				$child_replies = get_posts( $args );
+
+				$args = array(
 					'post_parent'       => $reply->post_parent,
 					'post_type'         => 'fmwp_reply',
 					'posts_per_page'    => -1,
 					'post_status'       => $post_status,
 					'fields'            => 'ids'
-				) );
+				);
+				$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+
+				$subreplies = get_posts( $args );
 
 				if ( ! empty( $subreplies ) && ! is_wp_error( $subreplies ) ) {
 					$total_child += count( $subreplies );
 
 					foreach ( $subreplies as $subpost_id ) {
-						$subsubreplies = get_posts( array(
+
+						$args = array(
 							'post_parent'       => $subpost_id,
 							'post_type'         => 'fmwp_reply',
 							'posts_per_page'    => -1,
 							'post_status'       => $post_status,
 							'fields'            => 'ids'
-						) );
+						);
+						$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
+
+						$subsubreplies = get_posts( $args );
 
 						if ( ! empty( $subsubreplies ) && ! is_wp_error( $subsubreplies ) ) {
 							$total_child += count( $subsubreplies );
@@ -618,6 +644,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			update_post_meta( $reply_id, 'fmwp_topic', $data['topic_id'] );
 
 
+			do_action( 'fmwp_reply_created', $reply_id, $data );
+
 			update_post_meta( $data['topic_id'], 'fmwp_last_update', time() );
 
 			$replies_count = get_post_meta( $data['topic_id'], 'fmwp_count_replies', true );
@@ -682,7 +710,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$parent_post = get_post( $reply->post_parent );
 			$subsub = ! empty( $parent_post->post_parent );
 
-			$child_replies = get_posts( array(
+			$args = array(
 				'post_parent'       => $reply->ID,
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
@@ -690,7 +718,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'order_by'          => 'post_date',
 				'order'             => 'desc',
 				'fields'            => array( 'post_author' )
-			) );
+			);
+			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+			$child_replies = get_posts( $args );
 
 			$child = array();
 			if ( ! empty( $child_replies ) ) {

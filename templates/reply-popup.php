@@ -248,6 +248,8 @@
 			</span>
 
 			<span id="fmwp-reply-popup-actions" class="fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+				<?php do_action( 'fmwp_reply_popup_actions' ); ?>
+
 				<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>">
 					<?php _e( 'Discard', 'forumwp' ) ?>
 				</a>
@@ -288,6 +290,8 @@
 		</div>
 
 		<span class="fmwp-reply-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+			<?php do_action( 'fmwp_reply_popup_actions' ); ?>
+
 			<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>">
 				<?php _e( 'Discard', 'forumwp' ) ?>
 			</a>

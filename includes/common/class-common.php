@@ -105,6 +105,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 */
 		function core_loaded() {
 			do_action( 'fmwp_core_loaded' );
+
+			FMWP()->addons();
 		}
 
 

@@ -38,7 +38,7 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 		 * Addons constructor.
 		 */
 		function __construct() {
-
+			add_action( 'fmwp_core_loaded', array( $this, 'check_dependencies' ) );
 		}
 
 
@@ -52,6 +52,8 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 				$addon = $this->get_info( $slug );
 
 				list( $run, $slug, $message ) = apply_filters_ref_array( 'fmwp_addon_custom_dependencies', array( true, $slug, '' ) );
+
+				$slug = str_replace( '-', '_', $slug );
 
 				if ( $run ) {
 					$compare_version_result = FMWP()->dependencies()->compare_versions( $addon['min_core_version'], $addon['version'], $slug, $addon['title'] );
@@ -70,7 +72,7 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 				}
 
 				if ( $run ) {
-					FMWP()->call_class( "fmwpa\fmwp_{$slug}\Init" );
+					FMWP()->call_class( 'fmwpa\fmwp_' . $slug . '\Init' );
 				}
 			}
 		}
@@ -171,6 +173,12 @@ if ( ! class_exists( 'fmwp\Addons' ) ) {
 		 */
 		function activate( $slug ) {
 			$plugin_data = $this->get_info( $slug );
+			if ( empty( $plugin_data ) ) {
+				$slug = str_replace( '-', '_', $slug );
+				$var = "fmwp_{$slug}_data";
+				global $$var;
+				$plugin_data = $$var;
+			}
 
 			//if extension wasn't inited, init it firstly via "fmwp_{$slug}_add" function
 			//"fmwp_{$slug}_add" must be in the preset structure of FMWP extension

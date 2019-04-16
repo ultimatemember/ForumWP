@@ -290,6 +290,8 @@ if ( ! class_exists( 'FMWP' ) ) {
 			$this->topic();
 			$this->reply();
 
+			$this->addons();
+
 			if ( $this->is_request( 'ajax' ) ) {
 				FMWP()->admin()->ajax_hooks();
 				FMWP()->ajax_hooks();
@@ -316,19 +318,19 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @param $slug
 		 *
-		 * @return fmwpa\fmwp_addon\Init
+		 * @return fmwpa\fmwp_addon\Init | fmwpa\fmwp_private_replies\Init
 		 */
 		function addon( $slug ) {
-			if ( empty( $this->classes[ $slug ] ) ) {
-				$class = "fmwpa\fmwp_{$slug}\Init";
+			$class = 'fmwpa\fmwp_' . $slug . '\Init';
 
+			if ( empty( $this->classes[ strtolower( $class ) ] ) ) {
 				/**
-				 * @var $class fmwpa\fmwp_addon\Init
+				 * @var $class fmwpa\fmwp_addon\Init | fmwpa\fmwp_private_replies\Init
 				 */
-				$this->classes[ $slug ] = $class::instance();
+				$this->classes[ strtolower( $class ) ] = $class::instance();
 			}
 
-			return $this->classes[ $slug ];
+			return $this->classes[ strtolower( $class ) ];
 		}
 
 
