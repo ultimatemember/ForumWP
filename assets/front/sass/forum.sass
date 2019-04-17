@@ -6,6 +6,7 @@
 @import "notice"
 @import "tooltip"
 @import "topics-wrapper"
+@import "topics-wrapper-mobile"
 
 article.fmwp_forum
   header.entry-header
@@ -49,7 +50,7 @@ article.fmwp_forum
 .#{$forum}head
   +flex( column, flex-start, stretch, nowrap )
   font-size: 16px
-  margin: 0 0 15px 0
+  margin: 0 0 7px 0
   .#{$forum}info
     +flex( row, flex-start, stretch, nowrap )
     padding: 0 0 7px 0
@@ -110,6 +111,32 @@ article.fmwp_forum
           display: none
         .#{$prefix}fa-bell
           display: inline
+
+
+.#{$forum}wrapper.#{$prefix}ui-xs
+  .#{$forum}head
+    .#{$forum}nav-bar
+      +flex( column, flex-start, stretch, nowrap )
+      .#{$forum}nav-line
+        +flex( row, flex-start, center, nowrap )
+        margin: 0 0 7px 0
+        width: 100%
+        .#{$forum}search-bar
+          +flex( row, flex-start, center, nowrap )
+          width: 100%
+          margin: 0
+          label
+            min-width: calc( 100% - 190px )
+            width: calc( 100% - 90px )
+            margin: 0 10px 0 0
+            input
+              width: 100%
+          .#{$prefix}search-topic
+            width: 90px
+            max-width: 180px
+            line-height: 24px
+
+
 .#{$forum}content
   +flex( column, flex-start, stretch, nowrap )
   font-size: 16px
@@ -118,3 +145,5 @@ article.fmwp_forum
 .#{$forum}footer
   margin: 0 0 10px 0
   font-size: 16px
+
++topics-wrapper-mobile

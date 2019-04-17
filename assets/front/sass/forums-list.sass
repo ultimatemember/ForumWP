@@ -15,8 +15,36 @@
   &.#{$prefix}align-right
     +flex( row, flex-end, stretch, nowrap )
 
+.#{$prefix}archive-forums-wrapper.#{$prefix}ui-xs
+  .#{$forums}list-head
+    +flex( column, flex-start, baseline, nowrap )
+    margin: 0 0 10px 0
+    .#{$prefix}create-forum
+      max-width: 180px
+      margin-bottom: 5px
+    .#{$forums}search
+      +flex( row, space-between, center, nowrap )
+      width: 100%
+      label
+        min-width: calc( 100% - 190px )
+        width: calc( 100% - 90px )
+        margin: 0 10px 0 0
+        input
+          width: 100%
+      .#{$prefix}search-forum
+        width: 90px
+        max-width: 180px
+        line-height: 24px
+    &.#{$prefix}align-right
+      .#{$forums}search
+        +flex( row, flex-end, stretch, nowrap )
+        width: 100%
+        .#{$prefix}search-forum
+          line-height: 27px
+
 +forums-wrapper
 
 .#{$forums}list-footer
   +flex( row, flex-start, stretch, nowrap )
   font-size: 16px
+  margin: 7px 0 0 0

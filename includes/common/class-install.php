@@ -85,11 +85,12 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 				}
 
 				//If page does not exist - create it
+				$content = '';
 				if ( $slug == 'login' ) {
 					$content = '[fmwp_login_form /]';
-				} elseif ( $slug == 'registration' ) {
+				} elseif ( $slug == 'register' ) {
 					$content = '[fmwp_registration_form /]';
-				} elseif ( $slug == 'user_profile' ) {
+				} elseif ( $slug == 'profile' ) {
 					$content = '[fmwp_user_profile /]';
 				} elseif ( $slug == 'forums' ) {
 					$content = '[fmwp_forums /]';

@@ -11,90 +11,100 @@
       margin: 0
       padding: 8px 0
       border-bottom: 1px solid $border-color
-    .#{$forum}avatar
-      +flex( row, flex-start, center, nowrap )
-      margin-right: 30px
-      height: 60px
-      width: 60px
-      border-radius: 100%
-      border: 1px solid transparent
-      overflow: hidden
-      +box-shadow
-      img
-        width: 60px
-        height: 60px
-      &.#{$forum}no-image
-        justify-content: center
-        border-color: $border-color
-        color: $sub-color
-        font-size: 0.8em
-    .#{$forum}data
-      +flex( column, space-between, stretch, nowrap )
-      margin-right: 5px
-      width: calc( 100% - 405px )
-      .#{$forum}first-line
-        +flex( row, flex-start, baseline, nowrap )
-        h3
-          margin: 0 7px 10px 0
-          font-size: 1em
-          a
-            +link( $link, $active_link )
-        .#{$forum}categories-wrapper
-          +flex( row, flex-start, stretch, nowrap )
-          padding: 0 10px 0 0
-          .#{$forum}category
-            border: 1px solid $border-color
-            +border-radius( 3px,3px,3px,3px )
-            font-size: 0.8em
-            padding: 3px 5px
-            margin-right: 3px
-            line-height: 1
-            cursor: default
-            &.#{$forum}category-trashed
-              border-color: $trashed-row
-              color: $trashed-row
-              display: none
-    .#{$forum}replies
-      width: 120px
-      +flex( row, flex-start, center, nowrap )
-      flex: 0 1 100px
-      position: relative
-      margin: 0 5px 0 0
-      img
-        width: 30px
-        height: 30px
-        margin-right: 3px
-        +box-shadow
-        cursor: pointer
-        &:hover
-          opacity: 0.85
-      .#{$forum}more-respondents
-        border: 1px solid $border-color
-        color: $border-color
-        font-size: 0.9em
-        border-radius: 100%
-        width: 30px
-        height: 30px
-        line-height: 32px
-        text-align: center
-        +box-shadow
-    .#{$forum}replies-count
-      display: flex
-      align-items: center
-      justify-content: center
-      margin-right: 5px
-      width: 30px
-    .#{$forum}topics
-      display: flex
-      align-items: center
-      justify-content: center
-      margin-right: 5px
-      width: 30px
-    .#{$forum}last-upgrade
-      display: flex
-      align-items: center
-      margin-right: 5px
-      width: 120px
+      .#{$forum}row-lines
+        +flex( row, flex-start, center, nowrap )
+        width: calc( 100% - 10px )
+        .#{$forum}row-line
+          +flex( row, flex-start, center, nowrap )
+          &.#{$forum}primary-data
+            width: 55%
+          &.#{$forum}statistics-data
+            width: 45%
+          .#{$forum}avatar
+            +flex( row, flex-start, center, nowrap )
+            margin-right: 30px
+            height: 60px
+            width: 60px
+            border-radius: 100%
+            border: 1px solid transparent
+            overflow: hidden
+            +box-shadow
+            img
+              width: 60px
+              height: 60px
+            &.#{$forum}no-image
+              justify-content: center
+              border-color: $border-color
+              color: $sub-color
+              font-size: 0.8em
+          .#{$forum}data
+            +flex( column, space-between, stretch, nowrap )
+            margin-right: 5px
+            width: calc( 100% - 95px )
+            .#{$forum}first-line
+              +flex( row, flex-start, baseline, nowrap )
+              h3
+                margin: 0 7px 10px 0
+                font-size: 1em
+                a
+                  +link( $link, $active_link )
+              .#{$forum}categories-wrapper
+                +flex( row, flex-start, stretch, nowrap )
+                padding: 0 10px 0 0
+                .#{$forum}category
+                  border: 1px solid $border-color
+                  +border-radius( 3px,3px,3px,3px )
+                  font-size: 0.8em
+                  padding: 3px 5px
+                  margin-right: 3px
+                  line-height: 1
+                  cursor: default
+                  &.#{$forum}category-trashed
+                    border-color: $trashed-row
+                    color: $trashed-row
+                    display: none
+          .#{$forum}replies
+            width: 120px
+            +flex( row, flex-start, center, nowrap )
+            flex: 0 1 100px
+            position: relative
+            margin: 0 5px 0 0
+            img
+              width: 30px
+              height: 30px
+              margin-right: 3px
+              +box-shadow
+              cursor: pointer
+              &:hover
+                opacity: 0.85
+            .#{$forum}more-respondents
+              border: 1px solid $border-color
+              color: $border-color
+              font-size: 0.9em
+              border-radius: 100%
+              width: 30px
+              height: 30px
+              line-height: 32px
+              text-align: center
+              +box-shadow
+          .#{$forum}replies-count
+            display: flex
+            align-items: center
+            justify-content: center
+            margin-right: 5px
+            width: 30px
+          .#{$forum}topics
+            display: flex
+            align-items: center
+            justify-content: center
+            margin-right: 5px
+            width: 30px
+          .#{$forum}last-upgrade
+            display: flex
+            align-items: center
+            margin-right: 5px
+            width: 120px
+
     .#{$forum}actions
       position: relative
       width: 10px
@@ -107,3 +117,89 @@
         color: $sub-color
         &:hover
           color: $sub-color-hover
+
+  .#{$prefix}archive-forums-wrapper.#{$prefix}ui-xs
+    .#{$forums}wrapper
+      .#{$forum}row
+        +flex( row, flex-start, end, nowrap )
+        .#{$forum}row-lines
+          +flex( column, flex-start, stretch, nowrap )
+          .#{$forum}row-line
+            +flex( row, flex-start, flex-start, nowrap )
+            width: 100%
+            .#{$forum}avatar
+              margin-right: 10px
+              width: 45px
+              height: 45px
+              img
+                width: 45px
+                height: 45px
+              &.#{$forum}no-image
+                justify-content: center
+                border-color: $border-color
+                color: $sub-color
+                font-size: 0.5em
+                height: 44px
+            .#{$forum}data
+              margin: 0
+              width: calc( 100% - 55px )
+
+            .#{$forum}replies
+              width: 80px
+              +flex( row, flex-start, center, nowrap )
+              flex: 0 1 75px
+              position: relative
+              margin: 0 5px 0 0
+              img
+                width: 20px
+                height: 20px
+                margin-right: 3px
+                +box-shadow
+                cursor: pointer
+                &:hover
+                  opacity: 0.85
+              .#{$forum}more-respondents
+                border: 1px solid $border-color
+                color: $border-color
+                font-size: 0.6em
+                border-radius: 100%
+                width: 20px
+                height: 20px
+                line-height: 19px
+                text-align: center
+                +box-shadow
+            .#{$forum}replies-count
+              display: flex
+              align-items: center
+              justify-content: center
+              margin-right: 5px
+              width: 30px
+            .#{$forum}topics
+              display: flex
+              align-items: center
+              justify-content: center
+              margin-right: 5px
+              width: 30px
+            .#{$forum}last-upgrade
+              display: flex
+              align-items: center
+              margin-right: 5px
+              width: 120px
+            .#{$forum}actions
+              position: relative
+              width: 10px
+              display: flex
+              align-items: center
+              .#{$forum}actions-dropdown
+                display: flex
+                align-items: center
+                cursor: pointer
+                color: $sub-color
+                &:hover
+                  color: $sub-color-hover
+          & > :nth-child(2)
+            padding-left: 55px
+            flex-direction: row-reverse
+            align-items: center
+            justify-content: flex-end
+            margin: 4px 0 0 0

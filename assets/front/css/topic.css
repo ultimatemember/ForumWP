@@ -750,5 +750,5 @@
 .fmwp-topic-main-wrapper.fmwp-ui-xs .fmwp-topic-wrapper .fmwp-reply-row.fmwp-child-reply .fmwp-reply-base .fmwp-reply-data {
   width: calc( 100% - 45px); }
 
-.fmwp-topic-main-wrapper.fmwp-ui-xs .fmwp-topic-footer a {
-  font-size: 12px; }
+.fmwp-topic-main-wrapper.fmwp-ui-xs .fmwp-topic-footer {
+  padding: 0; }

@@ -180,7 +180,7 @@
 .fmwp-topics-list-head {
   display: flex;
   flex-direction: row;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: stretch;
   flex-wrap: nowrap;
   font-size: 16px; }
@@ -191,6 +191,41 @@
     align-items: stretch;
     flex-wrap: nowrap;
     width: 100%; }
+
+.fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  margin: 0 0 10px 0; }
+  .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head .fmwp-create-topic {
+    max-width: 180px;
+    margin-bottom: 5px; }
+  .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head .fmwp-topics-search {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    width: 100%; }
+    .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head .fmwp-topics-search .fmwp-topics-search-line {
+      min-width: calc( 100% - 190px);
+      width: calc( 100% - 90px);
+      margin: 0 10px 0 0; }
+    .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head .fmwp-topics-search .fmwp-search-topic {
+      width: 90px;
+      max-width: 180px;
+      line-height: 24px; }
+  .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head.fmwp-align-right .fmwp-topics-search {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    width: 100%; }
+    .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head.fmwp-align-right .fmwp-topics-search .fmwp-search-topic {
+      line-height: 27px; }
 
 .fmwp-topics-wrapper {
   display: flex;
@@ -225,8 +260,11 @@
         flex-direction: row;
         justify-content: flex-start;
         align-items: center;
-        flex-wrap: nowrap;
-        width: 50%; }
+        flex-wrap: nowrap; }
+        .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data {
+          width: 55%; }
+        .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-statistics-data {
+          width: 45%; }
         .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-avatar {
           margin-right: 20px;
           width: 45px;
@@ -241,8 +279,8 @@
           justify-content: flex-start;
           align-items: center;
           flex-wrap: nowrap;
-          margin-right: 5px;
-          width: calc( 100% - 445px); }
+          margin: 0;
+          width: calc( 100% - 65px); }
           .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-data .fmwp-topic-data-line {
             display: flex;
             flex-direction: row;
@@ -301,7 +339,6 @@
           justify-content: flex-start;
           align-items: center;
           flex-wrap: nowrap;
-          flex: 0 1 100px;
           position: relative;
           margin: 0 5px 0 0; }
           .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies img {
@@ -346,7 +383,7 @@
           display: flex;
           align-items: center;
           margin-right: 5px;
-          width: 120px; }
+          width: 110px; }
     .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-actions {
       position: relative;
       width: 10px;
@@ -374,36 +411,36 @@
     .fmwp-topics-wrapper .fmwp-topic-row.fmwp-topic-announcement .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-data .fmwp-topic-data-line .fmwp-topic-announcement-marker {
       display: inline; }
 
-.fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row {
+.fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row {
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
   align-items: end;
   flex-wrap: nowrap; }
-  .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines {
+  .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: stretch;
     flex-wrap: nowrap; }
-    .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line {
+    .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line {
       display: flex;
       flex-direction: row;
       justify-content: flex-start;
       align-items: flex-start;
       flex-wrap: nowrap;
       width: 100%; }
-      .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-avatar {
+      .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-avatar, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-avatar {
         margin-right: 10px;
         width: 35px;
         height: 35px; }
-        .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-avatar img {
+        .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-avatar img, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-avatar img {
           width: 35px;
           height: 35px; }
-      .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-data {
+      .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-data, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-data {
         margin: 0;
         width: calc( 100% - 45px); }
-      .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies {
+      .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies {
         width: 80px;
         display: flex;
         flex-direction: row;
@@ -413,32 +450,33 @@
         flex: 0 1 75px;
         position: relative;
         margin: 0 5px 0 0; }
-        .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies img {
+        .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies img, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies img {
           width: 20px;
           height: 20px;
           margin-right: 3px;
           box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
           -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
           cursor: pointer; }
-          .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies img:hover {
+          .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies img:hover, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies img:hover {
             opacity: 0.85; }
-        .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies .fmwp-topic-more-respondents {
+        .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies .fmwp-topic-more-respondents, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies .fmwp-topic-more-respondents {
           border: 1px solid #eee;
           color: #eee;
-          font-size: 0.8em;
+          font-size: 0.6em;
           border-radius: 100%;
           width: 20px;
           height: 20px;
-          line-height: 22px;
+          line-height: 19px;
           text-align: center;
           box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
           -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }
-      .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies-count {
+      .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies-count, .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-replies-count {
         display: flex;
         align-items: center;
         justify-content: center;
         margin-right: 5px;
         width: 30px; }
-    .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines > :nth-child(2) {
+    .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines > :nth-child(2), .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines > :nth-child(2) {
       padding-left: 45px;
-      flex-direction: row-reverse; }
+      flex-direction: row-reverse;
+      align-items: center; }

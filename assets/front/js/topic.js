@@ -306,10 +306,8 @@ function fmwp_get_replies( obj, args ) {
 				}
 
 				fmwp_replies_page = parseInt( args.page ) + 1;
-
-				embed_responsive();
 			}
-
+            embed_responsive();
 			fmwp_replies_loading = false;
 		},
 		error: function( data ) {

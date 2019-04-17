@@ -6,12 +6,42 @@
 @import "notice"
 @import "tooltip"
 @import "topics-wrapper"
+@import "topics-wrapper-mobile"
 
 .#{$topics}list-head
-  +flex( row, flex-start, stretch, nowrap )
+  +flex( row, space-between, stretch, nowrap )
   font-size: 16px
   &.#{$prefix}align-right
     .#{$topics}search
       +flex( row, flex-end, stretch, nowrap )
       width: 100%
+
+.#{$prefix}archive-topics-wrapper.#{$prefix}ui-xs
+  .#{$topics}list-head
+    +flex( column, flex-start, baseline, nowrap )
+    margin: 0 0 10px 0
+    .#{$prefix}create-topic
+      max-width: 180px
+      margin-bottom: 5px
+    .#{$topics}search
+      +flex( row, space-between, center, nowrap )
+      width: 100%
+      .#{$topics}search-line
+        min-width: calc( 100% - 190px )
+        width: calc( 100% - 90px )
+        margin: 0 10px 0 0
+      .#{$prefix}search-topic
+        width: 90px
+        max-width: 180px
+        line-height: 24px
+    &.#{$prefix}align-right
+      .#{$topics}search
+        +flex( row, flex-end, stretch, nowrap )
+        width: 100%
+        .#{$prefix}search-topic
+          line-height: 27px
+
+
+
 +topics-wrapper
++topics-wrapper-mobile

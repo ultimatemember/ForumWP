@@ -20,7 +20,7 @@
 			     data-announcement="<# if ( topic.is_announcement ) { #>1<# } #>">
 
 				<div class="fmwp-topic-row-lines">
-					<div class="fmwp-topic-row-line">
+					<div class="fmwp-topic-row-line fmwp-topic-primary-data">
 						<div class="fmwp-topic-avatar" data-fmwp_tooltip="{{topic.avatar_tooltip}}" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
 							{{{topic.author_avatar}}}
 						</div>
@@ -56,7 +56,7 @@
 						</div>
 					</div>
 
-					<div class="fmwp-topic-row-line">
+					<div class="fmwp-topic-row-line fmwp-topic-statistics-data">
 						<div class="fmwp-topic-replies fmwp-tip-n" title="<?php esc_attr_e( '{{{topic.respondents_count}}} people have replied', 'forumwp' ) ?>">
 							<# if ( topic.replies > 0 ) { #>
 								<# _.each( topic.respondents, function( user, key, list ) { #>

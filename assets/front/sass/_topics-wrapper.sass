@@ -17,7 +17,10 @@
         width: calc( 100% - 10px )
         .#{$topic}row-line
           +flex( row, flex-start, center, nowrap )
-          width: 50%
+          &.#{$topic}primary-data
+            width: 55%
+          &.#{$topic}statistics-data
+            width: 45%
           .#{$topic}avatar
             margin-right: 20px
             width: 45px
@@ -28,8 +31,8 @@
               height: 45px
           .#{$topic}data
             +flex( row, flex-start, center, nowrap )
-            margin-right: 5px
-            width: calc( 100% - 445px )
+            margin: 0
+            width: calc( 100% - 65px )
             .#{$topic}data-line
               +flex( row, flex-start, center, nowrap )
               margin: 0 5px 0 0
@@ -67,7 +70,6 @@
           .#{$topic}replies
             width: 120px
             +flex( row, flex-start, center, nowrap )
-            flex: 0 1 100px
             position: relative
             margin: 0 5px 0 0
             img
@@ -110,7 +112,7 @@
             display: flex
             align-items: center
             margin-right: 5px
-            width: 120px
+            width: 110px
 
       .#{$topic}actions
         position: relative
@@ -174,57 +176,3 @@
               .#{$topic}data-line
                 .#{$topic}announcement-marker
                   display: inline
-
-  .#{$prefix}archive-topics-wrapper.#{$prefix}ui-xs
-    .#{$topics}wrapper
-      .#{$topic}row
-        +flex( row, flex-start, end, nowrap )
-        .#{$topic}row-lines
-          +flex( column, flex-start, stretch, nowrap )
-          .#{$topic}row-line
-            +flex( row, flex-start, flex-start, nowrap )
-            width: 100%
-            .#{$topic}avatar
-              margin-right: 10px
-              width: 35px
-              height: 35px
-              img
-                width: 35px
-                height: 35px
-            .#{$topic}data
-              margin: 0
-              width: calc( 100% - 45px )
-
-            .#{$topic}replies
-              width: 80px
-              +flex( row, flex-start, center, nowrap )
-              flex: 0 1 75px
-              position: relative
-              margin: 0 5px 0 0
-              img
-                width: 20px
-                height: 20px
-                margin-right: 3px
-                +box-shadow
-                cursor: pointer
-                &:hover
-                  opacity: 0.85
-              .#{$topic}more-respondents
-                border: 1px solid $border-color
-                color: $border-color
-                font-size: 0.8em
-                border-radius: 100%
-                width: 20px
-                height: 20px
-                line-height: 22px
-                text-align: center
-                +box-shadow
-            .#{$topic}replies-count
-              display: flex
-              align-items: center
-              justify-content: center
-              margin-right: 5px
-              width: 30px
-          & > :nth-child(2)
-            padding-left: 45px
-            flex-direction: row-reverse
