@@ -2,9 +2,9 @@
 
 <script type="text/html" id="tmpl-fmwp-topic">
 	<div class="fmwp-topic-row <# if ( data.is_trashed ) { #>fmwp-topic-trashed<# } #> <# if ( data.is_reported ) { #>fmwp-topic-reported<# } #>"
-	     data-topic_id="{{{data.topic_id}}}"
-	     data-reported="<# if ( data.is_reported_ms ) { #>1<# } #>"
-	     data-trashed="<# if ( data.is_trashed ) { #>1<# } #>">
+		 data-topic_id="{{{data.topic_id}}}"
+		 data-reported="<# if ( data.is_reported_ms ) { #>1<# } #>"
+		 data-trashed="<# if ( data.is_trashed ) { #>1<# } #>">
 		<div class="fmwp-topic-avatar">{{{data.author_avatar}}}</div>
 
 		<div class="fmwp-topic-data">
@@ -80,7 +80,7 @@
 	<div class="clear"></div>
 </script>
 
-<div id="fmwp-topic-popup-wrapper">
+<div id="fmwp-topic-popup-wrapper" class="fmwp">
 	<span id="fmwp-topic-popup-toolbar">
 		<span id="fmwp-topic-popup-fullsize" class="fmwp-topic-popup-action">
 			<i class="fas fmwp-fa-expand-arrows-alt"></i>
@@ -89,7 +89,10 @@
 	</span>
 	<form action="" method="post" name="fmwp-create-topic">
 		<span id="fmwp-topic-popup-head">
-			<?php echo FMWP()->user()->get_avatar( get_current_user_id() ); ?>
+
+			<span id="fmwp-topic-popup-avatar">
+				<?php echo FMWP()->user()->get_avatar( get_current_user_id() ); ?>
+			</span>
 
 			<span id="fmwp-topic-popup-quote">
 				<label class="fmwp-topic-popup-label fmwp-topic-title-label">
@@ -102,7 +105,7 @@
 				<?php } ?>
 			</span>
 
-			<span id="fmwp-topic-popup-actions">
+			<span id="fmwp-topic-popup-actions" class="fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 				<label class="fmwp-topic-popup-label fmwp-topic-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
 					<input type="checkbox" id="fmwp-topic-subscribe" name="fmwp-topic[subscribe]" value="1" />
 					<?php _e( 'Notify me', 'forumwp' ) ?>
@@ -122,9 +125,6 @@
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-topic' ) ) ?>" />
 
 		<div id="fmwp-topic-popup-editors">
-			<span id="fmwp-topic-popup-preview-action" data-show_label="<?php esc_attr_e( 'Show preview', 'forumwp' ) ?>" data-hide_label="<?php esc_attr_e( 'Hide preview', 'forumwp' ) ?>">
-				<?php _e( 'Hide preview', 'forumwp' ) ?>
-			</span>
 			<div id="fmwp-topic-popup-editor">
 				<label>
 					<?php wp_editor( '', 'fmwptopiccontent', array(
@@ -139,10 +139,26 @@
 					) ) ?>
 				</label>
 			</div>
+			<span id="fmwp-topic-popup-preview-action" data-show_label="<?php esc_attr_e( 'Show preview', 'forumwp' ) ?>" data-hide_label="<?php esc_attr_e( 'Hide preview', 'forumwp' ) ?>">
+				<?php _e( 'Hide preview', 'forumwp' ) ?>
+			</span>
 			<div id="fmwp-topic-popup-editor-preview">
 				<div id="fmwptopiccontent-preview"></div>
 			</div>
 		</div>
+
+		<span class="fmwp-topic-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
+			<label class="fmwp-topic-popup-label fmwp-topic-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
+				<input type="checkbox" id="fmwp-topic-subscribe" name="fmwp-topic[subscribe]" value="1" />
+				<?php _e( 'Notify me', 'forumwp' ) ?>
+			</label>
+			<a href="javascript:void(0);" id="fmwp-topic-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to Forum', 'forumwp' ) ?>">
+				<?php _e( 'Discard', 'forumwp' ) ?>
+			</a>
+			<a href="javascript:void(0);" id="fmwp-topic-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Create a Topic', 'forumwp' ) ?>">
+				<?php _e( 'Create a Topic', 'forumwp' ) ?>
+			</a>
+		</span>
 	</form>
 	<div class="clear"></div>
 </div>

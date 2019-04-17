@@ -8,7 +8,7 @@ $topic_likes = FMWP()->topic()->get_likes_by_author( $user->ID, array(
 	'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
 ) ); ?>
 
-<div id="fmwp-profile-topics-likes-wrapper" class="fmwp-profile-subtab-content">
+<div class="fmwp-profile-subtab-content fmwp-profile-topics-likes-wrapper">
 	<?php if ( ! empty( $topic_likes ) ) {
 		foreach ( $topic_likes as $topic ) {
 			$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );

@@ -17,7 +17,8 @@ if ( ! empty( $submenu_items ) ) {
 $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 
 <div class="fmwp-responsive fmwp-ui-xs">
-	<div class="fmwp-profile-general-info">
+
+    <div class="fmwp-profile-general-info">
 
 		<div class="fmwp-profile-info-line">
 			<div class="fmwp-profile-avatar">
@@ -58,6 +59,8 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 			</div>
 		<?php } ?>
 	</div>
+
+
 	<nav>
 		<ul class="fmwp-profile-menu">
 			<?php foreach ( $menu_items as $tab => $item ) { ?>
@@ -70,9 +73,11 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 			<li class="fmwp-profile-menu-indicator"></li>
 		</ul>
 	</nav>
+
+
 	<div class="fmwp-profile-scroll-content">
 		<?php foreach ( $menu_items as $tab => $item ) { ?>
-			<div id="fmwp-profile-<?php echo esc_attr( $tab ) ?>-content" data-tab="<?php echo esc_attr( $tab ) ?>" class="fmwp-profile-tab-content <?php echo ( $tab != $active_tab ) ? 'fmwp-profile-blank-content' : '' ?>">
+			<div data-tab="<?php echo esc_attr( $tab ) ?>" class="fmwp-profile-tab-content fmwp-profile-<?php echo esc_attr( $tab ) ?>-content <?php echo ( $tab != $active_tab ) ? 'fmwp-profile-blank-content' : '' ?>">
 				<?php if ( $tab == $active_tab ) {
 
 					if ( ! empty( $submenu_items ) ) { ?>

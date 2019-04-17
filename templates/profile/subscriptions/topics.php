@@ -5,7 +5,7 @@ $user = get_user_by( 'login', $user_login );
 
 $subscribed_topic = FMWP()->user()->subscription_topics( $user->ID ); ?>
 
-<div id="fmwp-profile-topics-subscriptions-wrapper" class="fmwp-profile-subtab-content">
+<div class="fmwp-profile-subtab-content fmwp-profile-topics-subscriptions-wrapper">
 	<?php if ( ! empty( $subscribed_topic ) ) {
 		foreach ( $subscribed_topic as $topic_id ) {
 			$topic = get_post( $topic_id );

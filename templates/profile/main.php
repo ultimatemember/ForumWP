@@ -40,9 +40,11 @@ foreach ( $menu_items as $tab => $item ) {
 
 <div class="fmwp fmwp-profile-wrapper" data-user_id="<?php echo esc_attr( $user->ID ) ?>">
 
+    <!-- Mobile -->
 	<?php FMWP()->shortcodes()->get_template_part( 'profile/main-mobile' ); ?>
 
-	<div class="fmwp-profile-nav fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+	<!-- Desktop -->
+    <div class="fmwp-profile-nav fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 		<div class="fmwp-profile-avatar">
 			<a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>">
 				<?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 100 ) ?>
@@ -58,6 +60,8 @@ foreach ( $menu_items as $tab => $item ) {
 			<?php } ?>
 		</ul>
 	</div>
+
+
 	<div class="fmwp-profile-content fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 		<span class="fmwp-profile-username"><?php echo $user->user_login ?></span>
 		<span class="fmwp-profile-user-stats fmwp-profile-user-top-info">
@@ -85,7 +89,7 @@ foreach ( $menu_items as $tab => $item ) {
 
 		<span class="fmwp-profile-user-description fmwp-profile-user-top-info"><?php echo nl2br( $user_description ) ?></span>
 
-		<div id="fmwp-profile-<?php echo esc_attr( $active_tab ) ?>-content" class="fmwp-profile-tab-content">
+		<div class="fmwp-profile-tab-content fmwp-profile-<?php echo esc_attr( $active_tab ) ?>-content" data-tab="<?php echo esc_attr( $active_tab ) ?>">
 			<?php if ( ! empty( $submenu_items ) ) { ?>
 				<ul class="fmwp-profile-submenu">
 					<?php foreach ( $submenu_items as $tab => $item ) { ?>

@@ -8,7 +8,7 @@ $topic_bookmarks = FMWP()->topic()->get_bookmarks_by_author( $user->ID, array(
 	'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
 ) ); ?>
 
-<div id="fmwp-profile-topics-bookmarks-wrapper" class="fmwp-profile-subtab-content">
+<div class="fmwp-profile-subtab-content fmwp-profile-topics-bookmarks-wrapper">
 	<?php if ( ! empty( $topic_bookmarks ) ) {
 		foreach ( $topic_bookmarks as $topic ) {
 			$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );

@@ -8,7 +8,7 @@ $reply_bookmarks = FMWP()->reply()->get_bookmarks_by_author( $user->ID, array(
 	'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 ) ); ?>
 
-<div id="fmwp-profile-replies-bookmarks-wrapper" class="fmwp-profile-subtab-content">
+<div class="fmwp-profile-subtab-content fmwp-profile-replies-bookmarks-wrapper">
 	<?php if ( ! empty( $reply_bookmarks ) ) {
 		foreach ( $reply_bookmarks as $reply ) {
 			$topic_id = FMWP()->reply()->get_topic_id( $reply->ID );

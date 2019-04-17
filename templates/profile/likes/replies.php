@@ -8,7 +8,7 @@ $reply_likes = FMWP()->reply()->get_likes_by_author( $user->ID, array(
 	'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 ) ); ?>
 
-<div id="fmwp-profile-replies-likes-wrapper" class="fmwp-profile-subtab-content">
+<div class="fmwp-profile-subtab-content fmwp-profile-replies-likes-wrapper">
 	<?php if ( ! empty( $reply_likes ) ) {
 		foreach ( $reply_likes as $reply ) {
 			$topic_id = FMWP()->reply()->get_topic_id( $reply->ID );

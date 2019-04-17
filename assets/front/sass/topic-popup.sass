@@ -18,97 +18,168 @@
   &.#{$prefix}fullsize
     top: 32px
     height: auto
-  form
-    z-index: 1
-    height: 100%
-
-##{$topic}popup-toolbar
-  position: absolute
-  top: -16px
-  left: 0
-  right: 0
-  text-align: center
-  z-index: 0
-  .#{$topic}popup-action
-    border-radius: 16px
-    border: 1px solid $link
-    background-color: $link
-    color: $white
-    width: 32px
-    height: 32px
-    text-align: center
-    line-height: 32px
-    display: inline-block
-    cursor: pointer
-    &:hover
-      border-color: $active-link
-      background-color: $active-link
-
-##{$topic}popup-wrapper
-  ##{$topic}popup-fullsize
-    .#{$prefix}fa-expand-arrows-alt
-      display: inline
-    .#{$prefix}fa-compress-arrows-alt
-      display: none
-  &.#{$prefix}fullsize
     ##{$topic}popup-fullsize
       .#{$prefix}fa-expand-arrows-alt
         display: none
       .#{$prefix}fa-compress-arrows-alt
         display: inline
-
-##{$topic}popup-editors
-  +flex( row, space-between, top, nowrap )
-  position: relative
-  height: calc( 100% - 60px )
-  ##{$topic}popup-preview-action
-    display: inline-block
-    position: absolute
-    top: 8px
-    right: 25px
-    cursor: pointer
-    color: $sub-color
-    font-size: 0.8em
-    text-transform: uppercase
-    z-index: 10
-  ##{$topic}popup-editor
-    padding: 0 10px 0 0
-    width: 50%
-    +border-box
-    #wp-fmwptopiccontent-wrap
-      height: 100%
-      #wp-fmwptopiccontent-editor-container
-        height: 100%
-        textarea
-          height: calc( 100% - 40px )
-  ##{$topic}popup-editor-preview
-    padding: 0 0 0 10px
-    width: 50%
-    +border-box
-    #fmwptopiccontent-preview
-      padding: 36px 5px 5px 5px
-      height: 100%
-      border: 1px solid $sub-color
-  &.#{$topic}popup-preview-hidden
-    ##{$topic}popup-editor
-      padding: 0
-      width: 100%
-    ##{$topic}popup-editor-preview
+  ##{$topic}popup-fullsize
+    .#{$prefix}fa-expand-arrows-alt
+      display: inline
+    .#{$prefix}fa-compress-arrows-alt
       display: none
+  ##{$topic}popup-toolbar
+    position: absolute
+    top: -16px
+    left: 0
+    right: 0
+    text-align: center
+    z-index: 0
+    .#{$topic}popup-action
+      border-radius: 16px
+      border: 1px solid $link
+      background-color: $link
+      color: $white
+      width: 32px
+      height: 32px
+      text-align: center
+      line-height: 32px
+      display: inline-block
+      cursor: pointer
+      &:hover
+        border-color: $active-link
+        background-color: $active-link
 
-##{$topic}popup-head
-  +flex( row, space-between, center, nowrap )
-  margin-bottom: 15px
-  ##{$topic}popup-quote
-    margin-left: 15px
-    width: calc( 85% - 100px )
-    font-size: 1.2em
-    input##{$topic}title
-      width: 75%
-    input##{$topic}tags
-      width: 24%
-  ##{$topic}popup-actions
-    margin-left: 15px
-    font-size: 1em
-    ##{$topic}popup-discard
-      margin-right: 10px
+
+  form
+    z-index: 1
+    height: 100%
+    ##{$topic}popup-head
+      +flex( row, flex-start, center, nowrap )
+      margin-bottom: 15px
+      ##{$topic}popup-avatar
+        width: 50px
+        height: 50px
+        img
+          width: 50px
+          height: 50px
+      ##{$topic}popup-quote
+        +flex( row, flex-start, center, nowrap )
+        margin-left: 15px
+        width: calc( 75% - 65px )
+        font-size: 1.2em
+        label.#{$topic}title-label
+          width: calc( 75% - 5px )
+          margin: 0 5px 0 0
+          input##{$topic}title
+            width: 100%
+        label.#{$topic}tags-label
+          width: 25%
+          input##{$topic}tags
+            width: 100%
+      ##{$topic}popup-actions
+        width: 25%
+        margin-left: 15px
+        font-size: 1em
+        text-align: right
+        ##{$topic}popup-discard
+          margin-right: 10px
+    ##{$topic}popup-editors
+      +flex( row, space-between, top, nowrap )
+      position: relative
+      height: calc( 100% - 60px )
+      ##{$topic}popup-preview-action
+        display: inline-block
+        position: absolute
+        top: 8px
+        right: 25px
+        cursor: pointer
+        color: $sub-color
+        font-size: 0.8em
+        text-transform: uppercase
+        z-index: 10
+      ##{$topic}popup-editor
+        padding: 0 10px 0 0
+        width: 50%
+        +border-box
+        #wp-fmwptopiccontent-wrap
+          height: 100%
+          #wp-fmwptopiccontent-editor-container
+            height: 100%
+            textarea
+              height: calc( 100% - 40px )
+      ##{$topic}popup-editor-preview
+        padding: 0 0 0 10px
+        width: 50%
+        +border-box
+        #fmwptopiccontent-preview
+          padding: 36px 5px 5px 5px
+          height: 100%
+          border: 1px solid $sub-color
+      &.#{$topic}popup-preview-hidden
+        ##{$topic}popup-editor
+          padding: 0
+          width: 100%
+        ##{$topic}popup-editor-preview
+          display: none
+
+  &.#{$prefix}ui-xs, &.#{$prefix}ui-s
+    padding: 15px 5px
+    height: 500px
+    form
+      ##{$topic}popup-head
+        +flex( row, flex-start, center, nowrap )
+        ##{$topic}popup-avatar
+          width: 35px
+          height: 35px
+          img
+            width: 35px
+            height: 35px
+        ##{$topic}popup-quote
+          margin-left: 10px
+          width: calc( 68% - 45px )
+          font-size: 0.9em
+          label.#{$topic}title-label
+            width: 54%
+            input##{$topic}title
+              width: 100%
+          label.#{$topic}tags-label
+            width: 45%
+            input##{$topic}tags
+              width: 100%
+        ##{$topic}popup-actions ##{$topic}popup-discard
+          margin-right: 4px
+      ##{$topic}popup-editors
+        +flex( column, flex-start, top, nowrap )
+        height: calc( 100% - 100px )
+        ##{$topic}popup-preview-action
+          top: -48px
+        ##{$topic}popup-editor
+          width: 100%
+          padding: 0
+          height: 70%
+          #wp-fmwptopiccontent-wrap
+            width: 100%
+            #wp-fmwptopiccontent-editor-container textarea
+              height: calc( 100% - 120px )
+        ##{$topic}popup-editor-preview
+          width: 100%
+          padding: 10px 0 10px 0
+          height: 30%
+          #fmwptopiccontent-preview
+            padding: 5px
+        &.#{$topic}popup-preview-hidden ##{$topic}popup-editor
+          height: 100%
+          padding: 0 0 10px 0
+  &.#{$prefix}ui-m, &.#{$prefix}ui-l
+    form
+      ##{$topic}popup-head
+        ##{$topic}popup-quote
+          width: calc( 50% - 45px )
+        ##{$topic}popup-actions
+          width: 50%
+
+.#{$topic}popup-actions-bottom
+  +flex( row, flex-end, center, nowrap )
+  a
+    margin: 0 0 0 10px

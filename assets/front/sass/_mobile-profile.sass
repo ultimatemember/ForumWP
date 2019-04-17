@@ -119,3 +119,6 @@
         padding: 0
         overflow: hidden
         vertical-align: top
+        &:not(.#{$profile}blank-content)
+          .#{$prefix}ajax-loading
+            display: none

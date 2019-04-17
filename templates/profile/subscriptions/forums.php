@@ -5,7 +5,7 @@ $user = get_user_by( 'login', $user_login );
 
 $subscribed_forums = FMWP()->user()->subscription_forums( $user->ID ); ?>
 
-<div id="fmwp-profile-forums-subscriptions-wrapper" class="fmwp-profile-subtab-content">
+<div class="fmwp-profile-subtab-content fmwp-profile-forums-subscriptions-wrapper">
 	<?php if ( ! empty( $subscribed_forums ) ) {
 		foreach ( $subscribed_forums as $forum_id ) {
 			$forum = get_post( $forum_id );
