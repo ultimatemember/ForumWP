@@ -134,7 +134,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						'post_status'       => $post_status,
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum->ID,
-						'fields'            => array('ID', 'post_author'),
+						'fields'            => array( 'ID', 'post_author' ),
 					) );
 					$replies_count = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
 
@@ -165,6 +165,22 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 					$dropdown_actions = $this->actions_list( $forum, get_current_user_id() );
 
+					$thumbnail = get_the_post_thumbnail( $forum, 'thumbnail' );
+					$icon = false;
+					$icon_color = false;
+					$icon_bgcolor = false;
+
+					if ( empty( $thumbnail ) ) {
+						$icon = get_post_meta( $forum->ID, 'fmwp_icon', true );
+						if ( ! empty( $icon ) ) {
+							$icon_bgcolor = get_post_meta( $forum->ID, 'fmwp_icon_bgcolor', true );
+							$icon_bgcolor = empty( $icon_bgcolor ) ? '#000' : $icon_bgcolor;
+
+							$icon_color = get_post_meta( $forum->ID, 'fmwp_icon_color', true );
+							$icon_color = empty( $icon_color ) ? '#fff' : $icon_color;
+						}
+					}
+
 					$forum_args = array(
 						'forum_id'      => $forum->ID,
 						'title'         => $forum->post_title,
@@ -179,7 +195,10 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						'content'       => apply_filters( 'the_content', $forum->post_content, $forum->ID ),
 						'strip_content' => wp_strip_all_tags( apply_filters( 'the_content', $forum->post_content, $forum->ID ) ),
 						'excerpt'       => get_the_excerpt( $forum ),
-						'thumbnail'     => get_the_post_thumbnail( $forum, 'thumbnail' ),
+						'thumbnail'     => $thumbnail,
+						'icon'          => $icon,
+						'icon_color'    => $icon_color,
+						'icon_bgcolor'  => $icon_bgcolor,
 						'dropdown_actions' => $dropdown_actions,
 						'respondents'       => array_values( $respondents ),
 						'respondents_count' => $respondents_count,
@@ -209,6 +228,9 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		}
 
 
+		/**
+		 * @return array
+		 */
 		function status_tags() {
 			$tags = array();
 			if ( is_user_logged_in() ) {

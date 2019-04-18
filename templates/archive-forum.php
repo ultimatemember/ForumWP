@@ -15,10 +15,12 @@ if ( ! is_user_logged_in() ) {
 
                         <# if ( forum.thumbnail ) { #>
                             <div class="fmwp-forum-avatar">{{{forum.thumbnail}}}</div>
-                        <# } else { #>
-                            <div class="fmwp-forum-avatar fmwp-forum-no-image"><?php _e('No Image', 'forumwp' ) ?></div>
+                        <# } else if ( forum.icon ) { #>
+                            <div class="fmwp-forum-avatar fmwp-forum-icon" style="color: {{{forum.icon_color}}}; background-color: {{{forum.icon_bgcolor}}};">
+                                <i class="fas fmwp-fa-{{{forum.icon}}}"></i>
+                            </div>
                         <# } #>
-                        <div class="fmwp-forum-data">
+                        <div class="fmwp-forum-data <# if ( ! forum.thumbnail && ! forum.icon ) { #>fmwp-forum-fullwidth-data<# } #>">
                             <span class="fmwp-forum-first-line">
                                 <h3><a href="{{{forum.permalink}}}">{{{forum.title}}}</a></h3>
                                 <span class="fmwp-forum-categories-wrapper">

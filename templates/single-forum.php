@@ -16,10 +16,29 @@ get_header(); ?>
 
 						<span class="fmwp-forum-info">
 							<?php $featured = get_the_post_thumbnail( get_the_ID(), 'thumbnail' );
+
+							$icon = false;
+							$icon_color = false;
+							$icon_bgcolor = false;
+							if ( empty( $featured ) ) {
+								$icon = get_post_meta( get_the_ID(), 'fmwp_icon', true );
+								if ( ! empty( $icon ) ) {
+									$icon_bgcolor = get_post_meta( get_the_ID(), 'fmwp_icon_bgcolor', true );
+									$icon_bgcolor = empty( $icon_bgcolor ) ? '#000' : $icon_bgcolor;
+
+									$icon_color = get_post_meta( get_the_ID(), 'fmwp_icon_color', true );
+									$icon_color = empty( $icon_color ) ? '#fff' : $icon_color;
+								}
+							}
+
 							if ( ! empty( $featured ) ) { ?>
 								<span class="fmwp-forum-avatar">
 									<?php echo $featured; ?>
 								</span>
+							<?php } elseif ( ! empty( $icon ) ) { ?>
+                                <span class="fmwp-forum-avatar fmwp-forum-icon" style="color: <?php echo esc_attr( $icon_color ) ?>; background-color: <?php echo esc_attr( $icon_bgcolor ) ?>;">
+                                    <i class="fas fmwp-fa-<?php echo esc_attr( $icon ) ?>"></i>
+                                </span>
 							<?php } ?>
 							<span class="fmwp-forum-data">
 								<span class="fmwp-forum-data-line">

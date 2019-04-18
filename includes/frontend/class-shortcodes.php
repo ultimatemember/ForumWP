@@ -371,6 +371,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			}
 			wp_enqueue_style( 'fmwp-topic' );
 
+			do_action( 'fmwp_on_topic_shortcode_init' );
 
 			$wp_query->query_vars['fmwp_topic_args'] = $args;
 

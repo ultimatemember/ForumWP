@@ -281,20 +281,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 					$child = $this->build_replies_avatars( $reply );
 
-					/*$child = array();
-					if ( ! empty( $child_replies ) ) {
-						foreach ( $child_replies as $child_reply ) {
-
-							$author = get_userdata( $child_reply->post_author );
-							$child[ $author->ID ] = array( 'avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 24 ) );
-
-							if ( count( $child ) === 2 ) {
-								break;
-							}
-						}
-					}
-					$child = array_values( $child );*/
-
 					$author = get_userdata( $reply->post_author );
 
 					$can_edit = false;
@@ -354,6 +340,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 							}
 						}
 					}
+
+					$reply_args = apply_filters( 'fmwp_ajax_response_reply_args', $reply_args, $reply );
 
 					$response[ $reply->ID ] = $reply_args;
 				}
@@ -428,20 +416,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 					$child_replies = get_posts( $args );
 
-					$child = array();
-					if ( ! empty( $child_replies ) ) {
-						foreach ( $child_replies as $child_reply ) {
-
-							$author = get_userdata( $child_reply->post_author );
-							$child[ $author->ID ] = array( 'avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 24 ) );
-
-							if ( count( $child ) === 2 ) {
-								break;
-							}
-						}
-					}
-					$child = array_values( $child );
-
+					$child = $this->build_replies_avatars( $reply );
 
 					$author = get_userdata( $reply->post_author );
 
@@ -499,6 +474,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 							}
 						}
 					}
+
+					$reply_args = apply_filters( 'fmwp_ajax_response_subreply_args', $reply_args, $reply );
 
 					$response[ $reply->ID ] = $reply_args;
 				}
@@ -659,19 +636,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					}
 				}
 
-				$child = array();
-				if ( ! empty( $child_replies ) ) {
-					foreach ( $child_replies as $child_reply ) {
-
-						$author = get_userdata( $child_reply->post_author );
-						$child[ $author->ID ] = array( 'avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 24 ) );
-
-						if ( count( $child ) === 2 ) {
-							break;
-						}
-					}
-				}
-				$child = array_values( $child );
+				$child = $this->build_replies_avatars( $reply );
 
 				$response['parent_data'] = array(
 					'has_children'  => true,
@@ -798,19 +763,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
 			$child_replies = get_posts( $args );
 
-			$child = array();
-			if ( ! empty( $child_replies ) ) {
-				foreach ( $child_replies as $child_reply ) {
-
-					$author = get_userdata( $child_reply->post_author );
-					$child[ $author->ID ] = array( 'avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 24 ) );
-
-					if ( count( $child ) === 2 ) {
-						break;
-					}
-				}
-			}
-			$child = array_values( $child );
+			$child = $this->build_replies_avatars( $reply );
 
 			$can_unreport = false;
 			if ( is_user_logged_in() ) {
@@ -1014,19 +967,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'fields'            => array( 'post_author' )
 					) );
 
-					$child = array();
-					if ( ! empty( $subsub_replies ) ) {
-						foreach ( $subsub_replies as $child_reply ) {
-
-							$author = get_userdata( $child_reply->post_author );
-							$child[ $author->ID ] = array( 'avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 24 ) );
-
-							if ( count( $child ) === 2 ) {
-								break;
-							}
-						}
-					}
-					$child = array_values( $child );
+					$child = $this->build_replies_avatars( $reply );
 
 					$author = get_userdata( $reply->post_author );
 

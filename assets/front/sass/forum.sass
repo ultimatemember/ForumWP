@@ -14,14 +14,23 @@ article.fmwp_forum
     font-size: 16px
     margin-bottom: 7px
     .#{$forum}info
-      +flex( row, flex-start, stretch, nowrap )
+      +flex( row, flex-start, flex-start, nowrap )
       padding: 0 0 7px 0
       margin: 0 0 7px 0
       .#{$forum}avatar
         width: 60px
+        height: 60px
         margin-right: 33px
+        border-radius: 100%
         img
           border-radius: 100%
+          width: 60px
+          height: 60px
+          +box-shadow
+        &.#{$forum}icon
+          text-align: center
+          font-size: 1.6em
+          line-height: 58px
           +box-shadow
       .#{$forum}data
         +flex( column, flex-start, stretch, nowrap )

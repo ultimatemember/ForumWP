@@ -1,3 +1,8 @@
+.fmwp-popup {
+  border-radius: 5px 5px 5px 5px;
+  -moz-border-radius: 5px 5px 5px 5px;
+  -webkit-border-radius: 5px 5px 5px 5px; }
+
 #fmwp-login-popup-wrapper {
   display: none;
   position: fixed;

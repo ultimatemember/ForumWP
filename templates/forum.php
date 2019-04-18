@@ -41,18 +41,18 @@ setup_postdata( $forum_id ); ?>
 						</div>
 
 						<div class="fmwp-topic-data">
-							<span class="fmwp-topic-data-line">
+							<div class="fmwp-topic-data-line">
 								<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked Topic', 'forumwp' ) ?>">
 									<i class="fas fmwp-fa-lock"></i>
 								</span>
 								<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned Topic', 'forumwp' ) ?>">
 									<i class="fas fmwp-fa-thumbtack"></i>
 								</span>
-								<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement Topic', 'forumwp' ) ?>">
+								<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
 									<i class="fas fmwp-fa-bullhorn"></i>
 								</span>
 								<h3><a href="{{{topic.permalink}}}">{{{topic.title}}}</a></h3>
-							</span>
+							</div>
 							<span class="fmwp-topic-tags-wrapper">
 								<?php if ( FMWP()->options()->get('topic_tags') ) { ?>
 									<# if ( topic.tags.length > 0 ) { #>
@@ -123,7 +123,21 @@ setup_postdata( $forum_id ); ?>
 	<# } #>
 </script>
 
-<?php $featured = get_the_post_thumbnail( $forum_id, 'thumbnail' ); ?>
+<?php $featured = get_the_post_thumbnail( $forum_id, 'thumbnail' );
+
+$icon = false;
+$icon_color = false;
+$icon_bgcolor = false;
+if ( empty( $featured ) ) {
+	$icon = get_post_meta( $forum_id, 'fmwp_icon', true );
+	if ( ! empty( $icon ) ) {
+		$icon_bgcolor = get_post_meta( $forum_id, 'fmwp_icon_bgcolor', true );
+		$icon_bgcolor = empty( $icon_bgcolor ) ? '#000' : $icon_bgcolor;
+
+		$icon_color = get_post_meta( $forum_id, 'fmwp_icon_color', true );
+		$icon_color = empty( $icon_color ) ? '#fff' : $icon_color;
+	}
+} ?>
 
 <div class="fmwp fmwp-forum-wrapper">
 	<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum_args['id'] ) ?>">
@@ -133,6 +147,10 @@ setup_postdata( $forum_id ); ?>
 					<span class="fmwp-forum-avatar">
 						<?php echo $featured; ?>
 					</span>
+				<?php } elseif ( ! empty( $icon ) ) { ?>
+                    <div class="fmwp-forum-avatar fmwp-forum-icon" style="color: <?php echo esc_attr( $icon_color ) ?>; background-color: <?php echo esc_attr( $icon_bgcolor ) ?>;">
+                        <i class="fas fmwp-fa-<?php echo esc_attr( $icon ) ?>"></i>
+                    </div>
 				<?php } ?>
 				<span class="fmwp-forum-data">
 					<span class="fmwp-forum-data-line">

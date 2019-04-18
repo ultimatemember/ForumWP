@@ -32,6 +32,10 @@
             img
               width: 60px
               height: 60px
+            &.#{$forum}icon
+              justify-content: center
+              border-color: transparent
+              font-size: 1.2em
             &.#{$forum}no-image
               justify-content: center
               border-color: $border-color
@@ -41,6 +45,8 @@
             +flex( column, space-between, stretch, nowrap )
             margin-right: 5px
             width: calc( 100% - 95px )
+            &.#{$forum}fullwidth-data
+              width: 100%
             .#{$forum}first-line
               +flex( row, flex-start, baseline, nowrap )
               h3
@@ -134,6 +140,11 @@
               img
                 width: 45px
                 height: 45px
+              &.#{$forum}icon
+                justify-content: center
+                border-color: transparent
+                font-size: 1em
+                height: 44px
               &.#{$forum}no-image
                 justify-content: center
                 border-color: $border-color

@@ -5,59 +5,72 @@
 		 data-topic_id="{{{data.topic_id}}}"
 		 data-reported="<# if ( data.is_reported_ms ) { #>1<# } #>"
 		 data-trashed="<# if ( data.is_trashed ) { #>1<# } #>">
-		<div class="fmwp-topic-avatar">{{{data.author_avatar}}}</div>
 
-		<div class="fmwp-topic-data">
-			<span class="fmwp-topic-data-line">
-				<# if ( data.locked ) { #>
-					<span class="fmwp-topic-locked fmwp-tip-n" title="<?php esc_attr_e( 'Locked Topic', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-lock"></i>
+		<div class="fmwp-topic-row-lines">
+			<div class="fmwp-topic-row-line fmwp-topic-primary-data">
+				<div class="fmwp-topic-avatar" data-fmwp_tooltip="{{data.avatar_tooltip}}" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
+					{{{data.author_avatar}}}
+				</div>
+				<div class="fmwp-topic-data">
+					<div class="fmwp-topic-data-line">
+						<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked Topic', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-lock"></i>
+						</span>
+						<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned Topic', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-thumbtack"></i>
+						</span>
+						<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-bullhorn"></i>
+						</span>
+						<h3><a href="{{{data.permalink}}}">{{{data.title}}}</a></h3>
+					</div>
+					<span class="fmwp-topic-tags-wrapper">
+						<?php if ( FMWP()->options()->get('topic_tags') ) { ?>
+							<# if ( data.tags.length > 0 ) { #>
+								<# _.each( data.tags, function( tag, key, list ) { #>
+									<span class="fmwp-topic-tag"><a href="{{{tag.href}}}">{{{tag.name}}}</a></span>
+								<# }); #>
+							<# } #>
+						<?php }
+
+						foreach ( FMWP()->topic()->status_tags() as $class => $label ) { ?>
+							<span class="fmwp-topic-tag fmwp-topic-tag-<?php echo esc_attr( $class ) ?>">
+								<?php echo $label ?>
+							</span>
+						<?php } ?>
 					</span>
-				<# } #>
-				<h3><a href="{{{data.permalink}}}">{{{data.title}}}</a></h3>
-			</span>
-			<span class="fmwp-topic-tags-wrapper">
-				<?php if ( FMWP()->options()->get('topic_tags') ) { ?>
-					<# if ( data.tags.length > 0 ) { #>
-						<# _.each( data.tags, function( tag, key, list ) { #>
-							<span class="fmwp-topic-tag"><a href="{{{tag.href}}}">{{{tag.name}}}</a></span>
-						<# }); #>
-					<# } #>
-				<?php }
-
-				foreach ( FMWP()->topic()->status_tags() as $class => $label ) { ?>
-					<span class="fmwp-topic-tag fmwp-topic-tag-<?php echo esc_attr( $class ) ?>">
-						<?php echo $label ?>
-					</span>
-				<?php } ?>
-			</span>
-		</div>
-
-		<div class="fmwp-topic-replies">
-			<span class="fmwp-topic-replies-count fmwp-tip-n" title="<?php esc_attr_e( 'Replies', 'forumwp' ) ?>">
-				{{{data.replies}}}
-			</span>
-			<# if ( data.replies > 0 ) { #>
-				<div class="fmwp-topic-respondents fmwp-tip-n" title="<?php esc_attr_e( '{{{data.respondents_count}}} people have replied', 'forumwp' ) ?>">
-					<# if ( data.respondents.length > 0 ) { #>
+				</div>
+			</div>
+			<div class="fmwp-topic-row-line fmwp-topic-statistics-data">
+				<div class="fmwp-topic-replies fmwp-tip-n" title="<?php esc_attr_e( '{{{data.respondents_count}}} people have replied', 'forumwp' ) ?>">
+					<# if ( data.replies > 0 ) { #>
 						<# _.each( data.respondents, function( user, key, list ) { #>
 							{{{user.avatar}}}
 						<# }); #>
+						<# if ( data.more_answers ) { #>
+							<span class="fmwp-topic-more-respondents">
+								<i class="fas fmwp-fa-ellipsis-h"></i>
+							</span>
+						<# } #>
 					<# } #>
 				</div>
-			<# } #>
-		</div>
 
-		<div class="fmwp-topic-likes fmwp-tip-n" title="<?php esc_attr_e( '{{{data.likes}}} people like this', 'forumwp' ) ?>">
-			{{{data.likes}}}
-		</div>
+				<div class="fmwp-topic-replies-count fmwp-tip-n" title="<?php esc_attr_e( 'Replies', 'forumwp' ) ?>">
+					{{{data.replies}}}
+				</div>
 
-		<div class="fmwp-topic-views fmwp-tip-n" title="<?php esc_attr_e( 'Views', 'forumwp' ) ?>">
-			{{{data.views}}}
-		</div>
+				<div class="fmwp-topic-likes fmwp-tip-n" title="<?php esc_attr_e( '{{{data.likes}}} people like this', 'forumwp' ) ?>">
+					{{{data.likes}}}
+				</div>
 
-		<div class="fmwp-topic-last-upgrade fmwp-tip-n" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
-			{{{data.last_upgrade}}}
+				<div class="fmwp-topic-views fmwp-tip-n" title="<?php esc_attr_e( 'Views', 'forumwp' ) ?>">
+					{{{data.views}}}
+				</div>
+
+				<div class="fmwp-topic-last-upgrade fmwp-tip-n" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
+					{{{data.last_upgrade}}}
+				</div>
+			</div>
 		</div>
 
 		<div class="fmwp-topic-actions">

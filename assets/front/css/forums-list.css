@@ -263,6 +263,10 @@
           .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar img {
             width: 60px;
             height: 60px; }
+          .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar.fmwp-forum-icon {
+            justify-content: center;
+            border-color: transparent;
+            font-size: 1.2em; }
           .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar.fmwp-forum-no-image {
             justify-content: center;
             border-color: #eee;
@@ -276,6 +280,8 @@
           flex-wrap: nowrap;
           margin-right: 5px;
           width: calc( 100% - 95px); }
+          .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data.fmwp-forum-fullwidth-data {
+            width: 100%; }
           .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line {
             display: flex;
             flex-direction: row;
@@ -401,6 +407,11 @@
         .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar img {
           width: 45px;
           height: 45px; }
+        .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar.fmwp-forum-icon {
+          justify-content: center;
+          border-color: transparent;
+          font-size: 1em;
+          height: 44px; }
         .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar.fmwp-forum-no-image {
           justify-content: center;
           border-color: #eee;

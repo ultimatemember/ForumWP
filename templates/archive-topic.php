@@ -33,7 +33,7 @@
 								<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned Topic', 'forumwp' ) ?>">
 									<i class="fas fmwp-fa-thumbtack"></i>
 								</span>
-								<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement Topic', 'forumwp' ) ?>">
+								<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
 									<i class="fas fmwp-fa-bullhorn"></i>
 								</span>
 								<h3><a href="{{{topic.permalink}}}">{{{topic.title}}}</a></h3>

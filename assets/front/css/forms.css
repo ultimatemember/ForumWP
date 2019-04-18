@@ -103,9 +103,8 @@
         margin: 0; }
 
 p.fmwp-form-error-row input {
-  border: 1px solid red; }
+  border: 1px solid #c72f38; }
 
 p.fmwp-form-error-row .fmwp-form-field-error {
-  color: red;
-  font-style: italic;
+  color: #c72f38;
   font-size: 0.9em; }

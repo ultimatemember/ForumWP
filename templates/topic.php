@@ -8,7 +8,7 @@ if ( ! is_user_logged_in() ) {
 <script type="text/html" id="tmpl-fmwp-replies-list">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_reported ) { #>fmwp-reply-reported<# } #>"
+			<div class="fmwp-reply-row <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_reported ) { #>fmwp-reply-reported<# } #> <?php do_action( 'fmwp_js_template_reply_row_classes' ) ?>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
 			     data-is_author="<# if ( reply.is_author ) { #>1<# } #>"
@@ -174,7 +174,7 @@ if ( ! is_user_logged_in() ) {
 <script type="text/html" id="tmpl-fmwp-child-replies">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_reported ) { #>fmwp-reply-reported<# } #>"
+			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_reported ) { #>fmwp-reply-reported<# } #> <?php do_action( 'fmwp_js_template_subreply_row_classes' ) ?>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
 			     data-is_author="<# if ( reply.is_author ) { #>1<# } #>"
@@ -315,7 +315,7 @@ if ( ! is_user_logged_in() ) {
 <script type="text/html" id="tmpl-fmwp-subsub-reply">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
-			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_reported ) { #>fmwp-reply-reported<# } #>"
+			<div class="fmwp-reply-row fmwp-child-reply <# if ( reply.is_trashed ) { #>fmwp-reply-trashed<# } #> <# if ( reply.is_reported ) { #>fmwp-reply-reported<# } #> <?php do_action( 'fmwp_js_template_subsubreply_row_classes' ) ?>"
 			     data-reply_id="{{{reply.reply_id}}}"
 			     data-editable="<# if ( reply.can_edit ) { #>1<# } #>"
 			     data-is_author="<# if ( reply.is_author ) { #>1<# } #>"
@@ -531,7 +531,7 @@ foreach ( $topic_dropdown_items as $key => &$value ) {
 							<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned Topic', 'forumwp' ) ?>">
 								<i class="fas fmwp-fa-thumbtack"></i>
 							</span>
-							<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement Topic', 'forumwp' ) ?>">
+							<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
 								<i class="fas fmwp-fa-bullhorn"></i>
 							</span>
 
@@ -614,7 +614,7 @@ foreach ( $topic_dropdown_items as $key => &$value ) {
 					      title="<?php if ( FMWP()->topic()->is_subscribed( $fmwp_topic_args['id'], get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>"
 					      data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>"
 					      data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>"
-					      data-fmwp_popup_title="<?php esc_attr_e( 'Login to subscribe this topic', 'forumwp' ) ?>">
+					      data-fmwp_popup_title="<?php esc_attr_e( 'Login to subscribe to this topic', 'forumwp' ) ?>">
 						<i class="far fmwp-fa-bell"></i>
 						<i class="far fmwp-fa-bell-slash"></i>
 					</span>

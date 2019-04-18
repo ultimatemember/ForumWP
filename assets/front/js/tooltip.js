@@ -7,7 +7,7 @@ jQuery( document ).ready( function() {
 
     body.append( '<div id="fmwp-user-card-tooltip" class="fmwp-tooltip"></div>' );
 
-/*	jQuery( document.body ).on('mousemove', "[data-fmwp_tooltip]", function( eventObject ) {
+	jQuery( document.body ).on('mousemove', "[data-fmwp_tooltip]", function( eventObject ) {
 		var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
 
 		$data_tooltip = jQuery(this).attr( "data-fmwp_tooltip" );
@@ -45,10 +45,10 @@ jQuery( document ).ready( function() {
 			jQuery('#fmwp_tooltip_placeholder').replaceWith( jQuery( tooltip ).html() );
 
 		}, 100 );
-    });*/
+    });
 
 
-	jQuery( document.body ).on('click', "[data-fmwp_tooltip]", function( eventObject ) {
+	/*jQuery( document.body ).on('click', "[data-fmwp_tooltip]", function( eventObject ) {
 		var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
 
 		$data_tooltip = jQuery(this).attr( "data-fmwp_tooltip" );
@@ -79,5 +79,5 @@ jQuery( document ).ready( function() {
 			tipobj.remove();
 			jQuery('#fmwp_tooltip_placeholder').replaceWith( jQuery( tooltip ).html() );
 		}
-    });
+    });*/
 });

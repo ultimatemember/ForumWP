@@ -1,12 +1,13 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 
 <script type="text/html" id="tmpl-fmwp-parent-reply">
-	<div class="fmwp-reply-row" data-reply_id="{{{data.reply_id}}}"
-	     data-editable="1"
-	     data-is_author="1"
-	     data-unreport="<# if ( data.can_unreport ) { #>1<# } #>"
-	     data-reported=""
-	     data-trashed="">
+	<div class="fmwp-reply-row <?php do_action( 'fmwp_js_template_new_reply_row_classes' ) ?>"
+		 data-reply_id="{{{data.reply_id}}}"
+		 data-editable="1"
+		 data-is_author="1"
+		 data-unreport="<# if ( data.can_unreport ) { #>1<# } #>"
+		 data-reported=""
+		 data-trashed="">
 		<div class="fmwp-reply-base">
 			<div class="fmwp-reply-avatar">
 				<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
@@ -16,25 +17,34 @@
 			<div class="fmwp-reply-data">
 				<div class="fmwp-reply-top">
 					<span class="fmwp-reply-head">
-						<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
-							{{{data.author}}}
-						</a>
-						<# if ( data.author_tags.length ) { #>
-							<span class="fmwp-reply-author-tags-wrapper">
-								<# _.each( data.author_tags, function( tag, key, list ) { #>
-									<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
-										{{{tag.title}}}
-									</span>
-								<# }); #>
+						<span class="fmwp-reply-data-head-line1">
+							<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+								{{{data.author}}}
+							</a>
+							<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs">
+								{{{data.beauty_date}}}
 							</span>
-						<# } #>
-						<span class="fmwp-reply-subdata fmwp-reply-date">{{{data.beauty_date}}}</span>
-						<span class="fmwp-reply-tags-wrapper">
-							<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
-								<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
-									<?php echo $label ?>
+						</span>
+						<span class="fmwp-reply-data-head-line2">
+							<# if ( data.author_tags.length ) { #>
+								<span class="fmwp-reply-author-tags-wrapper">
+									<# _.each( data.author_tags, function( tag, key, list ) { #>
+										<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+											{{{tag.title}}}
+										</span>
+									<# }); #>
 								</span>
-							<?php } ?>
+							<# } #>
+							<span class="fmwp-reply-tags-wrapper">
+								<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
+									<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
+										<?php echo $label ?>
+									</span>
+								<?php } ?>
+							</span>
+							<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+								{{{data.beauty_date}}}
+							</span>
 						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
@@ -117,10 +127,13 @@
 
 
 <script type="text/html" id="tmpl-fmwp-child-reply">
-	<div class="fmwp-reply-row fmwp-child-reply" data-reply_id="{{{data.reply_id}}}" data-editable="1" data-is_author="1"
-	     data-unreport="<# if ( data.can_unreport ) { #>1<# } #>"
-	     data-reported=""
-	     data-trashed="">
+	<div class="fmwp-reply-row fmwp-child-reply <?php do_action( 'fmwp_js_template_new_subreply_row_classes' ) ?>"
+		 data-reply_id="{{{data.reply_id}}}"
+		 data-editable="1"
+		 data-is_author="1"
+		 data-unreport="<# if ( data.can_unreport ) { #>1<# } #>"
+		 data-reported=""
+		 data-trashed="">
 		<# if ( ! data.subsub ) { #>
 			<div class="fmwp-reply-child-connect"></div>
 		<# } #>
@@ -133,25 +146,34 @@
 			<div class="fmwp-reply-data">
 				<div class="fmwp-reply-top">
 					<span class="fmwp-reply-head">
-						<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
-							{{{data.author}}}
-						</a>
-						<# if ( data.author_tags.length ) { #>
-							<span class="fmwp-reply-author-tags-wrapper">
-								<# _.each( data.author_tags, function( tag, key, list ) { #>
-									<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
-										{{{tag.title}}}
-									</span>
-								<# }); #>
+						<span class="fmwp-reply-data-head-line1">
+							<a href="{{{data.author_url}}}" title="{{{data.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+								{{{data.author}}}
+							</a>
+							<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs">
+								{{{data.beauty_date}}}
 							</span>
-						<# } #>
-						<span class="fmwp-reply-subdata fmwp-reply-date">{{{data.beauty_date}}}</span>
-						<span class="fmwp-reply-tags-wrapper">
+						</span>
+						<span class="fmwp-reply-data-head-line2">
+							<# if ( data.author_tags.length ) { #>
+								<span class="fmwp-reply-author-tags-wrapper">
+									<# _.each( data.author_tags, function( tag, key, list ) { #>
+										<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+											{{{tag.title}}}
+										</span>
+									<# }); #>
+								</span>
+							<# } #>
+							<span class="fmwp-reply-tags-wrapper">
 							<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
 								<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
 									<?php echo $label ?>
 								</span>
 							<?php } ?>
+							</span>
+							<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+								{{{data.beauty_date}}}
+							</span>
 						</span>
 					</span>
 					<span class="fmwp-reply-top-actions">
