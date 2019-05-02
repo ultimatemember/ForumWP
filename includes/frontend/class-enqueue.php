@@ -89,6 +89,7 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 
 			wp_register_script( 'fmwp-forums-list', $this->js_url . 'forums-list' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'wp-i18n', 'fmwp-dropdown' ), fmwp_version, true );
+			wp_register_script( 'fmwp-forum-categories-list', $this->js_url . 'forum-categories-list' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'wp-i18n', 'fmwp-dropdown' ), fmwp_version, true );
 
 			wp_register_script( 'fmwp-topics-list', $this->js_url . 'topics-list' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'wp-i18n', 'fmwp-dropdown' ), fmwp_version, true );
 
@@ -123,6 +124,7 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			wp_register_style( 'fmwp-common', $this->css_url . 'common' . FMWP()->scrips_prefix . '.css', array( 'fmwp-tipsy', 'fmwp-fa' ), fmwp_version );
 
 			wp_register_style( 'fmwp-forums-list', $this->css_url . 'forums-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
+			wp_register_style( 'fmwp-forum-categories-list', $this->css_url . 'forum-categories-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 			wp_register_style( 'fmwp-topics-list', $this->css_url . 'topics-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 
 			wp_register_style( 'fmwp-topic', $this->css_url . 'topic' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );

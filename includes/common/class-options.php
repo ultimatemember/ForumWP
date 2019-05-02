@@ -63,9 +63,10 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function init_static_variables() {
 			$this->variables = apply_filters( 'fmwp_static_variables', array(
-				'forums_per_page'   => 20,
-				'topics_per_page'   => 20,
-				'replies_per_page'  => 20,
+				'forums_per_page'               => 20,
+				'forum_categories_per_page'     => 20,
+				'topics_per_page'               => 20,
+				'replies_per_page'              => 20,
 			) );
 		}
 

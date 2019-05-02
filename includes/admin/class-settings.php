@@ -94,6 +94,9 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'topics'      => array(
 					'title' => __( 'All Topics', 'forumwp' ),
 				),
+				'forum_categories'      => array(
+					'title' => __( 'Forum Categories', 'forumwp' ),
+				),
 			) );
 
 			$pages = get_posts(

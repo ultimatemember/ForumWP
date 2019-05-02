@@ -228,6 +228,8 @@ jQuery( document ).ready( function($) {
 				popup_textarea.val( data.orig_content ).trigger('keyup');
 				$('#fmwpreplycontent-preview').html( data.content );
 
+				popup.trigger( 'fmwp_reply_popup_loaded', {data:data} );
+
 				popup.show( 1, function() {
 					popup_textarea.focus();
 				});

@@ -34,6 +34,8 @@ jQuery( document ).ready( function($) {
 			var editors_button = popup.find( '#fmwp-reply-popup-preview-action' );
 			editors_button.html( editors_button.data( 'hide_label' ) );
 			popup.find( '#fmwp-reply-popup-editors' ).removeClass( 'fmwp-reply-popup-preview-hidden' );
+
+			popup.trigger( 'fmwp_reply_popup_discart' );
 		});
 	});
 

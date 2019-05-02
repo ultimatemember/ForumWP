@@ -96,6 +96,8 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 					$content = '[fmwp_forums /]';
 				} elseif ( $slug == 'topics' ) {
 					$content = '[fmwp_topics /]';
+				} elseif ( $slug == 'forum_categories' ) {
+					$content = '[fmwp_forum_categories /]';
 				}
 
 				$user_page = array(

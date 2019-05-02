@@ -28,6 +28,10 @@ jQuery( document ).ready( function($) {
 });
 
 
+/**
+ *
+ * @param animation
+ */
 function fmwp_popup_resize( animation ) {
 
 	var w = window.innerWidth
@@ -93,6 +97,7 @@ function fmwp_popup_resize( animation ) {
 
 }
 
+
 //important order by ASC
 var fmwp_resolutions = {
 	xs: 320,
@@ -102,6 +107,12 @@ var fmwp_resolutions = {
 	xl: 1024
 };
 
+
+/**
+ *
+ * @param number
+ * @returns {*}
+ */
 function fmwp_get_size( number ) {
 	for ( var key in fmwp_resolutions ) {
 		if ( fmwp_resolutions.hasOwnProperty( key ) && fmwp_resolutions[ key ] === number ) {
@@ -113,6 +124,9 @@ function fmwp_get_size( number ) {
 }
 
 
+/**
+ *
+ */
 function fmwp_responsive() {
 
 	var $resolutions = Object.values( fmwp_resolutions );

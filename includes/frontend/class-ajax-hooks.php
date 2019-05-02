@@ -23,6 +23,9 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_get_forums', array( FMWP()->forum(), 'ajax_get_forums' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_get_forums', array( FMWP()->forum(), 'ajax_get_forums' ) );
 
+			add_action( 'wp_ajax_fmwp_get_forum_categories', array( FMWP()->forum_category(), 'ajax_get_categories' ) );
+			add_action( 'wp_ajax_nopriv_fmwp_get_forum_categories', array( FMWP()->forum_category(), 'ajax_get_categories' ) );
+
 			add_action( 'wp_ajax_fmwp_get_topics', array( FMWP()->topic(), 'ajax_get_topics' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_get_topics', array( FMWP()->topic(), 'ajax_get_topics' ) );
 

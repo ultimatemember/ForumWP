@@ -564,6 +564,20 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
+		 * @return fmwp\common\Forum_Category
+		 */
+		function forum_category() {
+			if ( empty( $this->classes['fmwp\common\forum_category'] ) ) {
+				$this->classes['fmwp\common\forum_category'] = new fmwp\common\Forum_Category();
+			}
+
+			return $this->classes['fmwp\common\forum_category'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
 		 * @return fmwp\common\Topic
 		 */
 		function topic() {

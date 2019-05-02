@@ -128,70 +128,7 @@ jQuery( document ).ready( function($) {
 
 
 	$( document ).on( 'fmwp_dropdown_render', function(e, data) {
-		/*if ( data.element === '.fmwp-reply-top-actions-dropdown' && data.trigger === 'click' ) {
-
-			if ( data.obj.closest( '.fmwp-reply-row' ).data('trashed') ) {
-				data.dropdown_layout.find('.fmwp-report-reply').hide();
-				data.dropdown_layout.find('.fmwp-unreport-reply').hide();
-			} else if ( data.obj.closest( '.fmwp-reply-row' ).data('is_author') ) {
-				data.dropdown_layout.find('.fmwp-report-reply').hide();
-				data.dropdown_layout.find('.fmwp-unreport-reply').hide();
-			} else {
-				if ( data.obj.closest( '.fmwp-reply-row' ).data('reported') ) {
-					data.dropdown_layout.find('.fmwp-report-reply').hide();
-
-					if ( data.obj.closest( '.fmwp-reply-row' ).data('unreport') ) {
-						data.dropdown_layout.find('.fmwp-unreport-reply').show();
-					} else {
-						data.dropdown_layout.find('.fmwp-unreport-reply').hide();
-					}
-
-				} else {
-					data.dropdown_layout.find('.fmwp-report-reply').show();
-					data.dropdown_layout.find('.fmwp-unreport-reply').hide();
-				}
-
-				//for admin if reply reported
-				if ( data.dropdown_layout.find('.fmwp-trash-reply').length > 0 ) {
-					if ( data.obj.closest( '.fmwp-reply-row' ).hasClass('fmwp-reply-reported') ) {
-						data.dropdown_layout.find('.fmwp-report-reply').hide();
-					}
-				}
-			}
-
-			if ( data.obj.closest( '.fmwp-reply-row' ).data('trashed') ) {
-				data.dropdown_layout.find('.fmwp-trash-reply').hide();
-				data.dropdown_layout.find('.fmwp-restore-reply').show();
-				data.dropdown_layout.find('.fmwp-remove-reply').show();
-			} else {
-				data.dropdown_layout.find('.fmwp-trash-reply').show();
-				data.dropdown_layout.find('.fmwp-restore-reply').hide();
-				data.dropdown_layout.find('.fmwp-remove-reply').hide();
-			}
-
-			if ( data.obj.closest( '.fmwp-reply-row' ).data('trashed') ) {
-				data.dropdown_layout.find('.fmwp-edit-reply').hide();
-			} else {
-				if ( data.obj.closest( '.fmwp-reply-row' ).data('editable') ) {
-					data.dropdown_layout.find('.fmwp-edit-reply').show();
-				} else {
-					data.dropdown_layout.find('.fmwp-edit-reply').hide();
-				}
-			}
-
-			if ( data.obj.closest( '.fmwp-reply-row' ).data('trashed') ) {
-				data.dropdown_layout.find('.fmwp-mark-spam-reply').hide();
-			} else if ( data.obj.closest( '.fmwp-reply-row' ).data('is_author') ) {
-				data.dropdown_layout.find('.fmwp-mark-spam-reply').hide();
-			} else {
-				if ( data.obj.closest( '.fmwp-reply-row' ).data('spam') ) {
-					data.dropdown_layout.find('.fmwp-mark-spam-reply').hide();
-				} else {
-					data.dropdown_layout.find('.fmwp-mark-spam-reply').show();
-				}
-			}
-
-		} else */if ( data.element === '.fmwp-topic-top-actions-dropdown' && data.trigger === 'click' ) {
+		if ( data.element === '.fmwp-topic-top-actions-dropdown' && data.trigger === 'click' ) {
 
 			if ( data.obj.closest( '.fmwp-topic-base' ).data('trashed') ) {
 				data.dropdown_layout.find('.fmwp-report-topic').hide();
@@ -321,10 +258,12 @@ function fmwp_get_replies( obj, args ) {
 }
 
 
-
+/**
+ *
+ */
 function embed_responsive() {
 	$allVideos = jQuery("iframe[src*='//player.vimeo.com'], iframe[src*='//www.youtube.com'], object, embed");
-	$fluidEl = jQuery(".fmwp-reply-content");
+	$fluidEl = jQuery(".fmwp-reply-content, .fmwp-topic-data-content");
 
 	$allVideos.each(function() {
 

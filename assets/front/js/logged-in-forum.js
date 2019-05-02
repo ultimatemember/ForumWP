@@ -1,17 +1,25 @@
-jQuery( document ).ready( function($) {
-
-	$('#fmwp-topic-tags').suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
+/**
+ * Init tags suggestions
+ * @param obj
+ */
+function fmwp_init_tags_suggest( obj ) {
+	obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
 		multiple: true,
 		multipleSep: ",",
 		onSelect: function() {
 			var value = this.value;
-			$("#fmwp-topic-tags").val( value.substr( 0, value.indexOf( ' ' ) ) );
+			obj.val( value.substr( 0, value.indexOf( ' ' ) ) );
 		},
 		resultsClass: 'fmwp-ac-results',
 		selectClass: 'fmwp-ac-over',
 		matchClass: 'fmwp-ac-match'
 	});
+}
 
+
+jQuery( document ).ready( function($) {
+
+	fmwp_init_tags_suggest( $('#fmwp-topic-tags') );
 
 	$( document.body ).on( 'click', '#fmwp-create-topic-submit', function(e) {
 		e.preventDefault();

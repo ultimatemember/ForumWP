@@ -1044,21 +1044,19 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function get_statistics( $topic_id, $key = 'all' ) {
 			$stats = array();
 
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-			}*/
-			$post_status = array( 'publish' );
-
 			switch ( $key ) {
 				case 'replies':
-					$replies = get_posts( array(
+					$args = array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => $post_status,
+						'post_status'       => FMWP()->reply()->post_status,
 						'meta_key'          => 'fmwp_topic',
 						'meta_value'        => $topic_id,
 						'fields'            => 'ids',
-					) );
+					);
+					$args = apply_filters( 'fmwp_ajax_get_replies_args', $args );
+
+					$replies = get_posts( $args );
 
 					$stats = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
 					break;
@@ -1073,7 +1071,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => $post_status,
+						'post_status'       => FMWP()->reply()->post_status,
 						'meta_key'          => 'fmwp_topic',
 						'meta_value'        => $topic_id,
 						'fields'            => 'ids',

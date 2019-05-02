@@ -66,6 +66,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			add_filter( 'body_class', array( &$this, 'body_class' ), 0, 1 );
 
+			add_shortcode( 'fmwp_forum_categories', array( &$this, 'forum_categories_list' ) );
+
 			add_shortcode( 'fmwp_forums', array( &$this, 'forums_list' ) );
 			add_shortcode( 'fmwp_forum', array( &$this, 'forum' ) );
 			add_shortcode( 'fmwp_topics', array( &$this, 'topics_list' ) );
@@ -195,6 +197,40 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				$this->preloader_styles[ $size ][ $display ] = true;
 				return false;
 			}
+		}
+
+
+		/**
+		 * @param $args
+		 *
+		 * @return string
+		 */
+		function forum_categories_list( $args ) {
+			global $wp_query;
+
+			$default_args = apply_filters( 'fmwp_forum_categories_list_shortcode_default_args', array(
+				'search'    => 'yes',
+				'order'     => 'date_desc',
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			$wp_query->query_vars['fmwp_forum_categories_list_args'] = $args;
+
+			/*add_action( 'wp_footer', array( &$this, 'forum_popup' ), -1 );
+
+			if ( ! is_user_logged_in() ) {
+				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+			}*/
+
+			wp_enqueue_script( 'fmwp-forum-categories-list' );
+			wp_enqueue_style( 'fmwp-forum-categories-list' );
+
+			ob_start();
+
+			$this->get_template_part( 'archive-forum-category' );
+
+			return ob_get_clean();
 		}
 
 
