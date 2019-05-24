@@ -33,7 +33,8 @@ if ( ! class_exists( 'fmwp\Dependencies' ) ) {
 		 * @var array
 		 */
 		public $compatible_addons = array(
-			'private-replies' => '1.0.0',
+			'private-replies'   => '1.0.0',
+			'vote'              => '1.0.0',
 		);
 
 

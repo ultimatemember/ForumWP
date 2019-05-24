@@ -703,7 +703,7 @@ function fmwp_profile_replies( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-no-replies">' + wp.i18n.__( 'There is no replies', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-no-replies">' + wp.i18n.__( 'You have no replies', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-profile-replies-list' );
@@ -754,7 +754,7 @@ function fmwp_profile_topics( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-no-topics">' + wp.i18n.__( 'There is no topics', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-no-topics">' + wp.i18n.__( 'You have no topics', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-profile-topics-list' );
@@ -806,7 +806,7 @@ function fmwp_profile_liked_topics( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-topics-no-likes">' + wp.i18n.__( 'There is no liked topics', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-topics-no-likes">' + wp.i18n.__( 'You have not liked any topics', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-profile-topics-likes' );
@@ -856,7 +856,7 @@ function fmwp_profile_liked_replies( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-replies-no-likes">' + wp.i18n.__( 'There is no liked replies', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-replies-no-likes">' + wp.i18n.__( 'You have not liked any replies', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-profile-replies-likes' );
@@ -905,7 +905,7 @@ function fmwp_profile_bookmarked_topics( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-no-topics">' + wp.i18n.__( 'There is no topics', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-no-topics">' + wp.i18n.__( 'You have not bookmarked any topics', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-profile-topics-list' );
@@ -957,7 +957,7 @@ function fmwp_profile_bookmarked_replies( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-no-replies">' + wp.i18n.__( 'There is no replies', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-no-replies">' + wp.i18n.__( 'You have not bookmarked any replies', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-profile-replies-list' );
@@ -1008,7 +1008,7 @@ function fmwp_profile_subscribed_forums( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-no-replies">' + wp.i18n.__( 'There is no replies', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-no-replies">' + wp.i18n.__( 'You have not subscribed to any forums', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-profile-replies-list' );
@@ -1059,7 +1059,7 @@ function fmwp_profile_subscribed_topics( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-no-topics">' + wp.i18n.__( 'There is no topics', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-no-topics">' + wp.i18n.__( 'You have not subscribed to any topics', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-profile-topics-list' );

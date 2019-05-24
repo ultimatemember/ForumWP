@@ -706,6 +706,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
 				$output['orig_content'] = stripslashes_deep( $orig_content );
 			}
+			
+			//FMWP()->mail()->send();
 
 			return $reply_id;
 		}
@@ -1599,6 +1601,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'order'             => 'desc'
 			), $args );
 
+			$args = apply_filters( 'fmwp_ajax_get_replies_by_author_args', $args );
+
 			$replies = get_posts( $args );
 
 			if ( empty( $replies ) || is_wp_error( $replies ) ) {
@@ -1706,9 +1710,13 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$tags = array();
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
-					$tags['trashed'] = __( 'Trashed', 'forumwp' );
+					$tags['trashed'] = array(
+						'title' => __( 'Trashed', 'forumwp' )
+					);
 				}
-				$tags['reported'] = __( 'Reported', 'forumwp' );
+				$tags['reported'] = array(
+					'title' => __( 'Reported', 'forumwp' )
+				);
 			}
 
 			$statuses = apply_filters( 'fmwp_reply_status_tags', $tags );
@@ -1730,16 +1738,16 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			//Reply dropdown actions
 			$actions = array(
-				'fmwp-edit-reply'       => __( 'Edit Reply', 'forumwp' ),
-				'fmwp-report-reply'     => __( 'Report Reply', 'forumwp' ),
-				'fmwp-unreport-reply'   => __( 'Un-report Reply', 'forumwp' ),
+				'fmwp-edit-reply'       => __( 'Edit reply', 'forumwp' ),
+				'fmwp-report-reply'     => __( 'Report reply', 'forumwp' ),
+				'fmwp-unreport-reply'   => __( 'Un-report reply', 'forumwp' ),
 			);
 
 			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 				$actions = array_merge( $actions, array(
-					'fmwp-trash-reply'      => __( 'Move to Trash', 'forumwp' ),
-					'fmwp-restore-reply'    => __( 'Restore Reply', 'forumwp' ),
-					'fmwp-remove-reply'     => __( 'Remove Reply', 'forumwp' ),
+					'fmwp-trash-reply'      => __( 'Move to trash', 'forumwp' ),
+					'fmwp-restore-reply'    => __( 'Restore reply', 'forumwp' ),
+					'fmwp-remove-reply'     => __( 'Remove reply', 'forumwp' ),
 					'fmwp-mark-spam-reply'  => __( 'Mark as spam', 'forumwp' ),
 				) );
 			}
@@ -1776,19 +1784,19 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 						if ( $topic->post_status != 'fmwp_locked' ) {
 							$items = array_merge( $items, array(
-								'fmwp-edit-reply' => __( 'Edit Reply', 'forumwp' )
+								'fmwp-edit-reply' => __( 'Edit reply', 'forumwp' )
 							) );
 						}
 					} else {
 						$items = array_merge( $items, array(
-							'fmwp-edit-reply'   => __( 'Edit Reply', 'forumwp' ),
+							'fmwp-edit-reply'   => __( 'Edit reply', 'forumwp' ),
 						) );
 					}
 				}
 
 				if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 					$items = array_merge( $items, array(
-						'fmwp-trash-reply'  => __( 'Move to Trash', 'forumwp' ),
+						'fmwp-trash-reply'  => __( 'Move to trash', 'forumwp' ),
 					) );
 
 					if ( $user_id != $reply->post_author ) {
@@ -1799,19 +1807,19 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				if ( $user_id != $reply->post_author ) {
 					if ( ! FMWP()->reports()->is_reported( $reply->ID ) ) {
 						$items = array_merge( $items, array(
-							'fmwp-report-reply' => __( 'Report Reply', 'forumwp' ),
+							'fmwp-report-reply' => __( 'Report reply', 'forumwp' ),
 						) );
 					} elseif ( FMWP()->user()->can_unreport( $user_id, $reply->ID ) ) {
 						$items = array_merge( $items, array(
-							'fmwp-unreport-reply' => __( 'Un-report Reply', 'forumwp' ),
+							'fmwp-unreport-reply' => __( 'Un-report reply', 'forumwp' ),
 						) );
 					}
 				}
 			} else {
 				if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 					$items = array_merge( $items, array(
-						'fmwp-restore-reply'    => __( 'Restore Reply', 'forumwp' ),
-						'fmwp-remove-reply'     => __( 'Remove Reply', 'forumwp' ),
+						'fmwp-restore-reply'    => __( 'Restore reply', 'forumwp' ),
+						'fmwp-remove-reply'     => __( 'Remove reply', 'forumwp' ),
 					) );
 				}
 			}

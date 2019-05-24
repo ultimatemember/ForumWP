@@ -44,6 +44,6 @@ $reply_likes = FMWP()->reply()->get_likes_by_author( $user->ID, array(
 		<?php FMWP()->ajax_loader( 50 );
 
 	} else { ?>
-		<span class="fmwp-profile-replies-no-likes"><?php _e( 'There is no liked replies', 'forumwp' ) ?></span>
+		<span class="fmwp-profile-replies-no-likes"><?php _e( 'You have not liked any replies', 'forumwp' ) ?></span>
 	<?php } ?>
 </div>

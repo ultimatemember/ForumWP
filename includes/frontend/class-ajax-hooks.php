@@ -26,6 +26,9 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_get_forum_categories', array( FMWP()->forum_category(), 'ajax_get_categories' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_get_forum_categories', array( FMWP()->forum_category(), 'ajax_get_categories' ) );
 
+			add_action( 'wp_ajax_fmwp_get_forum', array( FMWP()->forum(), 'ajax_get_forum' ) );
+			add_action( 'wp_ajax_fmwp_get_topic', array( FMWP()->topic(), 'ajax_get_topic' ) );
+
 			add_action( 'wp_ajax_fmwp_get_topics', array( FMWP()->topic(), 'ajax_get_topics' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_get_topics', array( FMWP()->topic(), 'ajax_get_topics' ) );
 
@@ -37,6 +40,9 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 
 			add_action( 'wp_ajax_fmwp_create_topic', array( FMWP()->topic(), 'ajax_create' ) );
 			add_action( 'wp_ajax_fmwp_edit_topic', array( FMWP()->topic(), 'ajax_edit' ) );
+
+			add_action( 'wp_ajax_fmwp_create_forum', array( FMWP()->forum(), 'ajax_create' ) );
+			add_action( 'wp_ajax_fmwp_edit_forum', array( FMWP()->forum(), 'ajax_edit' ) );
 
 			add_action( 'wp_ajax_fmwp_reply_build_preview', array( FMWP()->reply(), 'ajax_build_preview' ) );
 			add_action( 'wp_ajax_fmwp_create_reply', array( FMWP()->reply(), 'ajax_create' ) );
@@ -102,6 +108,8 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_nopriv_fmwp_profile_replies', array( FMWP()->profile(), 'ajax_get_profile_replies' ) );
 
 			add_action( 'wp_ajax_fmwp_topic_build_preview', array( FMWP()->topic(), 'ajax_build_preview' ) );
+
+			add_action( 'wp_ajax_fmwp_forum_build_preview', array( FMWP()->forum(), 'ajax_build_preview' ) );
 
 
 			### Function: Increment Topic Views

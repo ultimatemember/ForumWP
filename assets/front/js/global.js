@@ -150,3 +150,35 @@ function fmwp_responsive() {
 		});
 	});
 }
+
+
+/**
+ * Init tags suggestions
+ * @param obj
+ */
+function fmwp_init_tags_suggest( obj ) {
+    obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
+        multiple: true,
+        multipleSep: ",",
+        onSelect: function() {},
+        resultsClass: 'fmwp-ac-results',
+        selectClass: 'fmwp-ac-over',
+        matchClass: 'fmwp-ac-match'
+    });
+}
+
+
+/**
+ * Init tags suggestions
+ * @param obj
+ */
+function fmwp_init_categories_suggest( obj ) {
+    obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_forum_category", {
+        multiple: true,
+        multipleSep: ",",
+        onSelect: function() {},
+        resultsClass: 'fmwp-ac-results',
+        selectClass: 'fmwp-ac-over',
+        matchClass: 'fmwp-ac-match'
+    });
+}

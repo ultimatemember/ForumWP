@@ -24,7 +24,8 @@ setup_postdata( $forum_id ); ?>
 			<# if ( topic.is_reported ) { #>fmwp-topic-reported<# } #>
 			<# if ( topic.is_locked ) { #>fmwp-topic-locked<# } #>
 			<# if ( topic.is_pinned ) { #>fmwp-topic-pinned<# } #>
-			<# if ( topic.is_announcement ) { #>fmwp-topic-announcement<# } #>"
+			<# if ( topic.is_announcement ) { #>fmwp-topic-announcement<# } #>
+			<# if ( topic.is_global ) { #>fmwp-topic-global<# } #>"
 				 data-topic_id="{{{topic.topic_id}}}"
 				 data-editable="<# if ( topic.can_edit ) { #>1<# } #>"
 				 data-is_author="<# if ( topic.is_author ) { #>1<# } #>"
@@ -32,7 +33,8 @@ setup_postdata( $forum_id ); ?>
 				 data-trashed="<# if ( topic.is_trashed ) { #>1<# } #>"
 				 data-locked="<# if ( topic.is_locked ) { #>1<# } #>"
 				 data-pinned="<# if ( topic.is_pinned ) { #>1<# } #>"
-				 data-announcement="<# if ( topic.is_announcement ) { #>1<# } #>">
+				 data-announcement="<# if ( topic.is_announcement ) { #>1<# } #>"
+				 data-global="<# if ( topic.is_global ) { #>1<# } #>">
 
 				<div class="fmwp-topic-row-lines">
 					<div class="fmwp-topic-row-line fmwp-topic-primary-data">
@@ -51,6 +53,9 @@ setup_postdata( $forum_id ); ?>
 								<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
 									<i class="fas fmwp-fa-bullhorn"></i>
 								</span>
+								<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
+									<i class="fas fmwp-fa-globe-americas"></i>
+								</span>
 								<h3><a href="{{{topic.permalink}}}">{{{topic.title}}}</a></h3>
 							</div>
 							<span class="fmwp-topic-tags-wrapper">
@@ -62,11 +67,7 @@ setup_postdata( $forum_id ); ?>
 									<# } #>
 								<?php }
 
-								foreach ( FMWP()->topic()->status_tags() as $class => $label ) { ?>
-									<span class="fmwp-topic-tag fmwp-topic-tag-<?php echo esc_attr( $class ) ?>">
-										<?php echo $label ?>
-									</span>
-								<?php } ?>
+								FMWP()->shortcodes()->get_template_part( 'topic-status-tags' ); ?>
 							</span>
 						</div>
 					</div>
@@ -148,9 +149,9 @@ if ( empty( $featured ) ) {
 						<?php echo $featured; ?>
 					</span>
 				<?php } elseif ( ! empty( $icon ) ) { ?>
-                    <div class="fmwp-forum-avatar fmwp-forum-icon" style="color: <?php echo esc_attr( $icon_color ) ?>; background-color: <?php echo esc_attr( $icon_bgcolor ) ?>;">
-                        <i class="fas fmwp-fa-<?php echo esc_attr( $icon ) ?>"></i>
-                    </div>
+					<div class="fmwp-forum-avatar fmwp-forum-icon" style="color: <?php echo esc_attr( $icon_color ) ?>; background-color: <?php echo esc_attr( $icon_bgcolor ) ?>;">
+						<i class="fas fmwp-fa-<?php echo esc_attr( $icon ) ?>"></i>
+					</div>
 				<?php } ?>
 				<span class="fmwp-forum-data">
 					<span class="fmwp-forum-data-line">
@@ -176,47 +177,45 @@ if ( empty( $featured ) ) {
 		<?php } ?>
 		<span class="fmwp-forum-nav-bar">
 			<span class="fmwp-forum-nav-line">
-                <?php if ( is_user_logged_in() ) { ?>
-                    <a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>">
-                        <?php _e( 'New topic', 'forumwp' ) ?>
-                    </a>
-                <?php } else { ?>
-                    <a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>">
-                        <?php _e( 'Login to create', 'forumwp' ) ?>
-                    </a>
-                <?php } ?>
-            </span>
-            <span class="fmwp-forum-nav-line">
-                <span class="fmwp-forum-search-bar">
-                    <label>
-                        <input type="text" value="" class="fmwp-forum-search-line" placeholder="<?php esc_attr_e( 'Search forum topics', 'forumwp' ) ?>" />
-                    </label>
-                    <a href="javascript:void(0);" class="fmwp-button fmwp-search-topic" title="<?php esc_attr_e( 'Search in Forum', 'forumwp' ) ?>">
-                        <?php _e( 'Search', 'forumwp' ) ?>
-                    </a>
-                </span>
+				<span class="fmwp-forum-nav-subline">
+					<?php if ( is_user_logged_in() ) { ?>
+						<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
+					<?php } else { ?>
+						<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
+					<?php } ?>
+				</span>
+				<span class="fmwp-forum-nav-subline">
+					<span class="fmwp-forum-search-bar">
+						<label>
+							<input type="text" value="" class="fmwp-forum-search-line" placeholder="<?php esc_attr_e( 'Search forum topics', 'forumwp' ) ?>" />
+						</label>
+						<input type="button" class="fmwp-search-topic" title="<?php esc_attr_e( 'Search in Forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Search', 'forumwp' ) ?>" />
+					</span>
+				</span>
 			</span>
-            <span class="fmwp-forum-nav-line">
-                <span class="fmwp-forum-sort-wrapper">
-                    <label>
-                        <?php _e( 'Sort:', 'forumwp' ) ?>
-                        <select class="fmwp-forum-sort">
-                            <option value="date_asc" <?php selected( $fmwp_forum_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
-                            <option value="date_desc" <?php selected( $fmwp_forum_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
-                            <option value="update_desc" <?php selected( $fmwp_forum_args['order'], 'update_desc' ) ?>><?php _e( 'Recently updated', 'forumwp' ) ?></option>
-                            <option value="views_desc" <?php selected( $fmwp_forum_args['order'], 'views_desc' ) ?>><?php _e( 'Most views', 'forumwp' ) ?></option>
-                            <option value="replies_desc" <?php selected( $fmwp_forum_args['order'], 'replies_desc' ) ?>><?php _e( 'Most replies', 'forumwp' ) ?></option>
-                            <option value="likes_desc" <?php selected( $fmwp_forum_args['order'], 'likes_desc' ) ?>><?php _e( 'Most likes', 'forumwp' ) ?></option>
-                        </select>
-                    </label>
-                </span>
-                <?php if ( FMWP()->is_feature_enabled( 'subscriptions' ) ) { ?>
-                    <span class="fmwp-forum-subscribe <?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { ?>fmwp-forum-subscribed<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
-                        <i class="far fmwp-fa-bell"></i>
-                        <i class="far fmwp-fa-bell-slash"></i>
-                    </span>
-                <?php } ?>
-		    </span>
+			<span class="fmwp-forum-nav-line">
+					<span class="fmwp-forum-nav-subline">
+					<span class="fmwp-forum-sort-wrapper">
+						<label>
+							<?php _e( 'Sort:', 'forumwp' ) ?>
+							<select class="fmwp-forum-sort">
+								<option value="date_asc" <?php selected( $fmwp_forum_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
+								<option value="date_desc" <?php selected( $fmwp_forum_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
+								<option value="update_desc" <?php selected( $fmwp_forum_args['order'], 'update_desc' ) ?>><?php _e( 'Recently updated', 'forumwp' ) ?></option>
+								<option value="views_desc" <?php selected( $fmwp_forum_args['order'], 'views_desc' ) ?>><?php _e( 'Most views', 'forumwp' ) ?></option>
+								<option value="replies_desc" <?php selected( $fmwp_forum_args['order'], 'replies_desc' ) ?>><?php _e( 'Most replies', 'forumwp' ) ?></option>
+								<option value="likes_desc" <?php selected( $fmwp_forum_args['order'], 'likes_desc' ) ?>><?php _e( 'Most likes', 'forumwp' ) ?></option>
+							</select>
+						</label>
+					</span>
+					<?php if ( FMWP()->is_feature_enabled( 'subscriptions' ) ) { ?>
+						<span class="fmwp-forum-subscribe <?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { ?>fmwp-forum-subscribed<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
+							<i class="far fmwp-fa-bell"></i>
+							<i class="far fmwp-fa-bell-slash"></i>
+						</span>
+					<?php } ?>
+				</span>
+			</span>
 		</span>
 	</div>
 
@@ -228,13 +227,9 @@ if ( empty( $featured ) ) {
 
 	<div class="fmwp-forum-footer">
 		<?php if ( is_user_logged_in() ) { ?>
-			<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>">
-				<?php _e( 'New topic', 'forumwp' ) ?>
-			</a>
+			<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
 		<?php } else { ?>
-			<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>">
-				<?php _e( 'Login to create', 'forumwp' ) ?>
-			</a>
+			<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
 		<?php } ?>
 	</div>
 </div>

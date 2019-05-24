@@ -217,11 +217,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$wp_query->query_vars['fmwp_forum_categories_list_args'] = $args;
 
-			/*add_action( 'wp_footer', array( &$this, 'forum_popup' ), -1 );
+			add_action( 'wp_footer', array( &$this, 'forum_popup' ), -1 );
 
 			if ( ! is_user_logged_in() ) {
 				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
-			}*/
+			}
 
 			wp_enqueue_script( 'fmwp-forum-categories-list' );
 			wp_enqueue_style( 'fmwp-forum-categories-list' );
@@ -259,7 +259,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
 			}
 
-			wp_enqueue_script( 'fmwp-forums-list' );
+			if ( is_user_logged_in() ) {
+				wp_enqueue_script( 'fmwp-forums-logged' );
+			} else {
+				wp_enqueue_script( 'fmwp-forums-unlogged' );
+			}
 			wp_enqueue_style( 'fmwp-forums-list' );
 
 			ob_start();
@@ -343,8 +347,18 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$wp_query->query_vars['fmwp_topics_list_args'] = $args;
 
-			wp_enqueue_script( 'fmwp-topics-list' );
+			if ( is_user_logged_in() ) {
+				wp_enqueue_script( 'fmwp-topics-logged' );
+			} else {
+				wp_enqueue_script( 'fmwp-topics-unlogged' );
+			}
 			wp_enqueue_style( 'fmwp-topics-list' );
+
+			add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
+
+			if ( ! is_user_logged_in() ) {
+				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+			}
 
 			ob_start();
 
@@ -364,7 +378,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$default_args = apply_filters( 'fmwp_topic_shortcode_default_args', array(
 				'id'    => '',
-				'order' => 'date_desc',
+				'order' => 'date_asc',
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -415,6 +429,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( $topic->post_status != 'fmwp_locked' ) {
 				add_action( 'wp_footer', array( &$this, 'reply_popup' ), -1 );
 			}
+
+			add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
 
 			if ( ! is_user_logged_in() ) {
 				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );

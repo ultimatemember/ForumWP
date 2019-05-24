@@ -55,6 +55,6 @@ $subscribed_topic = FMWP()->user()->subscription_topics( $user->ID ); ?>
 		<?php FMWP()->ajax_loader( 50 );
 
 	} else { ?>
-		<span class="fmwp-profile-topics-no-subscriptions"><?php _e( 'There is no subscribed topics', 'forumwp' ) ?></span>
+		<span class="fmwp-profile-topics-no-subscriptions"><?php _e( 'You have not subscribed to any topics', 'forumwp' ) ?></span>
 	<?php } ?>
 </div>

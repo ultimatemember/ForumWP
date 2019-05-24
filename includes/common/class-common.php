@@ -30,6 +30,39 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'template_redirect', array( &$this, 'remove_wpautop' ), 9999 );
 
 			add_action( 'admin_bar_menu', array( &$this, 'toolbar_links' ), 999, 1 );
+			add_action( 'admin_bar_menu', array( &$this, 'new_cpt_links' ), 999, 1 );
+		}
+
+
+		/**
+		 * @param \WP_Admin_Bar $wp_admin_bar
+		 */
+		function new_cpt_links( $wp_admin_bar ) {
+			if ( ! is_user_logged_in() ) {
+				return;
+			}
+
+			if ( ! current_user_can( 'manage_fmwp_forums' ) ) {
+				return;
+			}
+
+			$wp_admin_bar->add_menu(
+				array(
+					'parent'    => 'new-content',
+					'id'        => 'new-fmwp_forum',
+					'title'     => __( 'Forum', 'forumwp' ),
+					'href'      => add_query_arg( array( 'post_type' => 'fmwp_forum' ), admin_url( 'post-new.php' ) ),
+				)
+			);
+
+			$wp_admin_bar->add_menu(
+				array(
+					'parent'    => 'new-content',
+					'id'        => 'new-fmwp_topic',
+					'title'     => __( 'Topic', 'forumwp' ),
+					'href'      => add_query_arg( array( 'post_type' => 'fmwp_topic' ), admin_url( 'post-new.php' ) ),
+				)
+			);
 		}
 
 
@@ -50,20 +83,11 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				return;
 			}
 
-			/*$args = array(
-				'id'    => 'forumwp',
-				'title' => '<span class="ab-icon"></span>' . __( 'ForumWP', 'forumwp' ),
-				'meta'  => array(
-					'class' => 'fmwp-main-toolbar'
-				)
-			);
-
-			$wp_admin_bar->add_node( $args );*/
+			$args = array();
 
 			if ( is_singular( 'fmwp_forum' ) ) {
 
 				$args = array(
-//					'parent'    => 'forumwp',
 					'id'        => 'fmwp_edit_forum',
 					'title'     => '<span class="ab-icon"></span>' . __( 'Edit Forum', 'forumwp' ),
 					'href'      => get_edit_post_link(),
@@ -75,7 +99,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			} elseif ( is_singular( 'fmwp_topic' ) ) {
 
 				$args = array(
-//					'parent'    => 'forumwp',
 					'id'        => 'fmwp_edit_topic',
 					'title'     => '<span class="ab-icon"></span>' . __( 'Edit Topic', 'forumwp' ),
 					'href'      => get_edit_post_link(),

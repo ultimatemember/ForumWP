@@ -86,11 +86,11 @@
           height: 50px; }
       #fmwp-reply-popup-wrapper form #fmwp-reply-popup-head #fmwp-reply-popup-quote {
         margin-left: 15px;
-        width: calc( 75% - 65px);
+        width: calc( 70% - 65px);
         font-size: 1.2em; }
       #fmwp-reply-popup-wrapper form #fmwp-reply-popup-head #fmwp-reply-popup-actions {
         font-size: 1em;
-        width: 25%;
+        width: 30%;
         text-align: right; }
         #fmwp-reply-popup-wrapper form #fmwp-reply-popup-head #fmwp-reply-popup-actions #fmwp-reply-popup-discard {
           margin-right: 10px; }

@@ -27,7 +27,7 @@
 			</div>
 		<# }); #>
 	<# } else { #>
-	<span class="fmwp-profile-replies-no-bookmarks"><?php _e( 'There is no bookmarked replies', 'forumwp' ) ?></span>
+	<span class="fmwp-profile-replies-no-bookmarks"><?php _e( 'You have not bookmarked any replies', 'forumwp' ) ?></span>
 	<# } #>
 
 	<?php FMWP()->ajax_loader( 50 ); ?>

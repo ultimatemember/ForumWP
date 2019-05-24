@@ -1,0 +1,184 @@
+@import "color"
+@import "selectors"
+@import "mixins"
+@import "suggest"
+
+##{$forum}popup-wrapper
+  display: none
+  position: fixed
+  bottom: 0
+  z-index: 10
+  background: $white
+  left: 0
+  right: 0
+  height: 370px
+  border-top: 1px solid $border-color
+  padding: 15px 30px
+  font-size: 16px
+  &.#{$prefix}fullsize
+    top: 32px
+    height: auto
+    ##{$forum}popup-fullsize
+      .#{$prefix}fa-expand-arrows-alt
+        display: none
+      .#{$prefix}fa-compress-arrows-alt
+        display: inline
+  ##{$forum}popup-fullsize
+    .#{$prefix}fa-expand-arrows-alt
+      display: inline
+    .#{$prefix}fa-compress-arrows-alt
+      display: none
+  ##{$forum}popup-toolbar
+    position: absolute
+    top: -16px
+    left: 0
+    right: 0
+    text-align: center
+    z-index: 0
+    .#{$forum}popup-action
+      border-radius: 16px
+      border: 1px solid $link
+      background-color: $link
+      color: $white
+      width: 32px
+      height: 32px
+      text-align: center
+      line-height: 32px
+      display: inline-block
+      cursor: pointer
+      &:hover
+        border-color: $active-link
+        background-color: $active-link
+
+
+  form
+    z-index: 1
+    height: 100%
+    ##{$forum}popup-head
+      +flex( row, space-between, baseline, nowrap )
+      margin-bottom: 15px
+      ##{$forum}popup-avatar
+        width: 50px
+        height: 50px
+        img
+          width: 50px
+          height: 50px
+      ##{$forum}popup-quote
+        +flex( row, flex-start, center, nowrap )
+        margin: 0
+        width: calc( 60% - 65px )
+        font-size: 1.2em
+        label.#{$forum}title-label
+          width: calc( 75% - 5px )
+          margin: 0 5px 0 0
+          input##{$forum}title
+            width: 100%
+        label.#{$forum}tags-label
+          width: 25%
+          input##{$forum}tags
+            width: 100%
+      ##{$forum}popup-actions
+        width: 40%
+        margin-left: 15px
+        font-size: 1em
+        text-align: right
+        ##{$forum}popup-discard
+          margin-right: 10px
+    ##{$forum}popup-editors
+      +flex( row, space-between, top, nowrap )
+      position: relative
+      height: calc( 100% - 60px )
+      ##{$forum}popup-preview-action
+        display: inline-block
+        position: absolute
+        top: 8px
+        right: 25px
+        cursor: pointer
+        color: $sub-color
+        font-size: 0.8em
+        text-transform: uppercase
+        z-index: 10
+      ##{$forum}popup-editor
+        padding: 0 10px 0 0
+        width: 50%
+        +border-box
+        #wp-fmwpforumcontent-wrap
+          height: 100%
+          #wp-fmwpforumcontent-editor-container
+            height: 100%
+            textarea
+              height: calc( 100% - 40px )
+      ##{$forum}popup-editor-preview
+        padding: 0 0 0 10px
+        width: 50%
+        +border-box
+        #fmwpforumcontent-preview
+          padding: 36px 5px 5px 5px
+          height: 100%
+          border: 1px solid $sub-color
+      &.#{$forum}popup-preview-hidden
+        ##{$forum}popup-editor
+          padding: 0
+          width: 100%
+        ##{$forum}popup-editor-preview
+          display: none
+
+  &.#{$prefix}ui-xs, &.#{$prefix}ui-s
+    padding: 15px 5px
+    height: 500px
+    form
+      ##{$forum}popup-head
+        +flex( row, flex-start, center, nowrap )
+        ##{$forum}popup-avatar
+          width: 35px
+          height: 35px
+          img
+            width: 35px
+            height: 35px
+        ##{$forum}popup-quote
+          width: calc( 68% - 45px )
+          font-size: 0.9em
+          label.#{$forum}title-label
+            width: 54%
+            input##{$forum}title
+              width: 100%
+          label.#{$forum}tags-label
+            width: 45%
+            input##{$forum}tags
+              width: 100%
+        ##{$forum}popup-actions ##{$forum}popup-discard
+          margin-right: 4px
+      ##{$forum}popup-editors
+        +flex( column, flex-start, top, nowrap )
+        height: calc( 100% - 100px )
+        ##{$forum}popup-preview-action
+          top: -48px
+        ##{$forum}popup-editor
+          width: 100%
+          padding: 0
+          height: 70%
+          #wp-fmwpforumcontent-wrap
+            width: 100%
+            #wp-fmwpforumcontent-editor-container textarea
+              height: calc( 100% - 120px )
+        ##{$forum}popup-editor-preview
+          width: 100%
+          padding: 10px 0 10px 0
+          height: 30%
+          #fmwpforumcontent-preview
+            padding: 5px
+        &.#{$forum}popup-preview-hidden ##{$forum}popup-editor
+          height: 100%
+          padding: 0 0 10px 0
+  &.#{$prefix}ui-m, &.#{$prefix}ui-l
+    form
+      ##{$forum}popup-head
+        ##{$forum}popup-quote
+          width: calc( 50% - 45px )
+        ##{$forum}popup-actions
+          width: 50%
+
+.#{$forum}popup-actions-bottom
+  +flex( row, flex-end, center, nowrap )
+  a
+    margin: 0 0 0 10px

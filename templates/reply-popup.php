@@ -35,13 +35,9 @@
 									<# }); #>
 								</span>
 							<# } #>
-							<span class="fmwp-reply-tags-wrapper">
-								<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
-									<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
-										<?php echo $label ?>
-									</span>
-								<?php } ?>
-							</span>
+
+							<?php FMWP()->shortcodes()->get_template_part( 'reply-status-tags' ); ?>
+
 							<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 								{{{data.beauty_date}}}
 							</span>
@@ -92,7 +88,7 @@
 					</div>
 					<div class="fmwp-reply-right-panel">
 						<# if ( ! data.is_locked ) { #>
-							<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
+							<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
 								<i class="fas fmwp-fa-reply"></i>
 							</span>
 						<# } #>
@@ -100,7 +96,7 @@
 						<?php if ( FMWP()->is_feature_enabled( 'likes' ) ) { ?>
 							<span class="fmwp-reply-likes-wrapper">
 								<span class="fmwp-reply-likes-counter">{{{data.likes}}}</span>
-								<span class="fmwp-reply-like <# if ( data.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+								<span class="fmwp-reply-like fmwp-reply-action-link <# if ( data.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
 									<i class="fas fmwp-fa-heart"></i>
 									<i class="far fmwp-fa-heart"></i>
 								</span>
@@ -108,7 +104,7 @@
 						<?php }
 
 						if ( FMWP()->is_feature_enabled( 'bookmarks' ) ) { ?>
-							<span class="fmwp-reply-bookmark <# if ( data.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+							<span class="fmwp-reply-bookmark fmwp-reply-action-link <# if ( data.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
 								<i class="far fmwp-fa-bookmark"></i>
 								<i class="fas fmwp-fa-bookmark"></i>
 							</span>
@@ -164,13 +160,9 @@
 									<# }); #>
 								</span>
 							<# } #>
-							<span class="fmwp-reply-tags-wrapper">
-							<?php foreach ( FMWP()->reply()->status_tags() as $class => $label ) { ?>
-								<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?>">
-									<?php echo $label ?>
-								</span>
-							<?php } ?>
-							</span>
+
+							<?php FMWP()->shortcodes()->get_template_part( 'reply-status-tags' ); ?>
+
 							<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 								{{{data.beauty_date}}}
 							</span>
@@ -222,19 +214,19 @@
 					<div class="fmwp-reply-right-panel">
 						<# if ( ! data.is_locked ) { #>
 							<# if ( ! data.subsub ) { #>
-								<span class="fmwp-write-reply fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
+								<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n" title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>" data-reply_id="{{{data.reply_id}}}" data-mention="{{{data.mention}}}">
 									<i class="fas fmwp-fa-reply"></i>
 								</span>
 							<# } #>
 						<# } #>
 						<span class="fmwp-reply-likes-wrapper">
 							<span class="fmwp-reply-likes-counter">0</span>
-							<span class="fmwp-reply-like fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
+							<span class="fmwp-reply-like fmwp-reply-action-link fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
 								<i class="fas fmwp-fa-heart"></i>
 								<i class="far fmwp-fa-heart"></i>
 							</span>
 						</span>
-						<span class="fmwp-reply-bookmark fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
+						<span class="fmwp-reply-bookmark fmwp-reply-action-link fmwp-tip-n" title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
 							<i class="far fmwp-fa-bookmark"></i>
 							<i class="fas fmwp-fa-bookmark"></i>
 						</span>
@@ -272,12 +264,14 @@
 			<span id="fmwp-reply-popup-actions" class="fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 				<?php do_action( 'fmwp_reply_popup_actions' ); ?>
 
-				<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>">
-					<?php _e( 'Discard', 'forumwp' ) ?>
-				</a>
-				<a href="javascript:void(0);" id="fmwp-reply-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>">
-					<?php _e( 'Submit Reply', 'forumwp' ) ?>
-				</a>
+                <input type="button" id="fmwp-reply-popup-discard" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>" value="<?php _e( 'Discard', 'forumwp' ) ?>" />
+				<!--<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php /*esc_attr_e( 'Back to topic', 'forumwp' ) */?>">
+					<?php /*_e( 'Discard', 'forumwp' ) */?>
+				</a>-->
+                <input type="button" id="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
+				<!--<a href="javascript:void(0);" id="fmwp-reply-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php /*esc_attr_e( 'Submit Reply', 'forumwp' ) */?>">
+					<?php /*_e( 'Submit Reply', 'forumwp' ) */?>
+				</a>-->
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -314,12 +308,14 @@
 		<span class="fmwp-reply-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
 			<?php do_action( 'fmwp_reply_popup_actions' ); ?>
 
-			<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>">
-				<?php _e( 'Discard', 'forumwp' ) ?>
-			</a>
-			<a href="javascript:void(0);" id="fmwp-reply-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>">
-				<?php _e( 'Submit Reply', 'forumwp' ) ?>
-			</a>
+            <input type="button" id="fmwp-reply-popup-discard" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>" value="<?php _e( 'Discard', 'forumwp' ) ?>" />
+			<!--<a href="javascript:void(0);" id="fmwp-reply-popup-discard" class="fmwp-button" title="<?php /*esc_attr_e( 'Back to topic', 'forumwp' ) */?>">
+				<?php /*_e( 'Discard', 'forumwp' ) */?>
+			</a>-->
+            <input type="button" id="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
+			<!--<a href="javascript:void(0);" id="fmwp-reply-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php /*esc_attr_e( 'Submit Reply', 'forumwp' ) */?>">
+				<?php /*_e( 'Submit Reply', 'forumwp' ) */?>
+			</a>-->
 		</span>
 	</form>
 	<div class="clear"></div>

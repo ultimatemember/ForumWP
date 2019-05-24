@@ -54,6 +54,6 @@ $topic_bookmarks = FMWP()->topic()->get_bookmarks_by_author( $user->ID, array(
 		<?php FMWP()->ajax_loader( 50 );
 
 	} else { ?>
-		<span class="fmwp-profile-topics-no-bookmarks"><?php _e( 'There is no bookmarked topics', 'forumwp' ) ?></span>
+		<span class="fmwp-profile-topics-no-bookmarks"><?php _e( 'You have not bookmarked any topics', 'forumwp' ) ?></span>
 	<?php } ?>
 </div>

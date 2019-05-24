@@ -87,7 +87,7 @@
         align-items: center;
         flex-wrap: nowrap;
         margin-left: 15px;
-        width: calc( 75% - 65px);
+        width: calc( 60% - 65px);
         font-size: 1.2em; }
         #fmwp-topic-popup-wrapper form #fmwp-topic-popup-head #fmwp-topic-popup-quote label.fmwp-topic-title-label {
           width: calc( 75% - 5px);
@@ -99,7 +99,7 @@
           #fmwp-topic-popup-wrapper form #fmwp-topic-popup-head #fmwp-topic-popup-quote label.fmwp-topic-tags-label input#fmwp-topic-tags {
             width: 100%; }
       #fmwp-topic-popup-wrapper form #fmwp-topic-popup-head #fmwp-topic-popup-actions {
-        width: 25%;
+        width: 40%;
         margin-left: 15px;
         font-size: 1em;
         text-align: right; }

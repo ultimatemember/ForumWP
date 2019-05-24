@@ -330,8 +330,54 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		}
 
 
+		/**
+		 * @param int|\WP_Post $topic
+		 *
+		 * @return bool|null
+		 */
+		function is_global( $topic ) {
+			if ( is_numeric( $topic ) ) {
+				$topic = get_post( $topic );
+
+				if ( empty( $topic ) || is_wp_error( $topic ) ) {
+					return null;
+				}
+			}
+
+			$type = get_post_meta( $topic->ID, 'fmwp_type', true );
+			$type = ! empty( $type ) ? $type : 'normal';
+
+			return $type === 'global';
+		}
+
+
 		function ajax_build_preview() {
 			FMWP()->check_ajax_nonce();
+
+			/*$safe_content = wp_kses( $orig_content, array(
+				'br'                => array(),
+				'iframe'            => array(
+					'width'         => true,
+					'height'        => true,
+					'src'           => true,
+					'frameborder'   => true,
+					'scrolling'     => true,
+				),
+				'blockquote' => array(
+					'class' => true,
+					'lang'  => true,
+					'data-id' => true,
+				),
+				'script' => array(
+					'src' => true,
+					'charset' => true,
+					'async' => true,
+				),
+				'a' => array(
+					'href' => true
+				)
+			) );*/
+
 
 			$safe_content = '';
 			if ( $orig_content = trim( $_POST['content'] ) ) {
@@ -341,29 +387,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$safe_content = wp_kses( $orig_content, 'post' );
 				}
 
-				/*$safe_content = wp_kses( $orig_content, array(
-					'br'                => array(),
-					'iframe'            => array(
-						'width'         => true,
-						'height'        => true,
-						'src'           => true,
-						'frameborder'   => true,
-						'scrolling'     => true,
-					),
-					'blockquote' => array(
-						'class' => true,
-						'lang'  => true,
-						'data-id' => true,
-					),
-					'script' => array(
-						'src' => true,
-						'charset' => true,
-						'async' => true,
-					),
-					'a' => array(
-						'href' => true
-					)
-				) );*/
 				$safe_content = FMWP()->mention_links( $safe_content );
 
 				// shared a link
@@ -371,6 +394,45 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			wp_send_json_success( nl2br( $safe_content ) );
+		}
+
+
+		/**
+		 * AJAX handler for get topic edit
+		 *
+		 */
+		function ajax_get_topic() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Invalid topic ID', 'forumwp' ) );
+			}
+
+			$topic = get_post( $_POST['topic_id'] );
+			if ( empty( $topic ) || is_wp_error( $topic ) ) {
+				wp_send_json_error( __( 'Invalid reply', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You haven\'t an ability to edit this topic', 'forumwp' ) );
+			}
+
+			$original_content = get_post_meta( $topic->ID, 'fmwp_original_content', true );
+			$original_content = empty( $original_content ) ? $topic->post_content : $original_content;
+
+			$response = array(
+				'id'            => $topic->ID,
+				'parent_id'     => $topic->post_parent,
+				'orig_content'  => $original_content,
+				'content'       => nl2br( $topic->post_content ),
+				'title'         => $topic->post_title,
+				'subscribe'     => $this->is_subscribed( $topic->ID, get_current_user_id() ),
+				'tags'          => $this->get_tags( $topic->ID, 'names' ),
+			);
+
+			$response = apply_filters( 'fmwp_ajax_get_topic_args', $response, $topic );
+
+			wp_send_json_success( $response );
 		}
 
 
@@ -569,6 +631,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						'more_answers'      => $respondents_count > 2 ? true : false,
 						'is_pinned'         => $this->is_pinned( $topic->ID ),
 						'is_announcement'   => $this->is_announcement( $topic->ID ),
+						'is_global'         => $this->is_global( $topic->ID ),
 						'can_edit'          => FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ),
 						'is_author'         => ( is_user_logged_in() && $author->ID === get_current_user_id() ),
 						'dropdown_actions'  => $dropdown_actions,
@@ -646,20 +709,20 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			//Topics dropdown actions
 			$actions = array(
-				'fmwp-edit-topic'       => __( 'Edit Topic', 'forumwp' ),
-				'fmwp-report-topic'     => __( 'Report Topic', 'forumwp' ),
-				'fmwp-unreport-topic'   => __( 'Un-report Topic', 'forumwp' ),
+				'fmwp-edit-topic'       => __( 'Edit topic', 'forumwp' ),
+				'fmwp-report-topic'     => __( 'Report topic', 'forumwp' ),
+				'fmwp-unreport-topic'   => __( 'Un-report topic', 'forumwp' ),
 			);
 
 			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 				$actions = array_merge( $actions, array(
-					'fmwp-pin-topic'        => __( 'Pin Topic', 'forumwp' ),
-					'fmwp-unpin-topic'      => __( 'Unpin Topic', 'forumwp' ),
-					'fmwp-lock-topic'       => __( 'Lock Topic', 'forumwp' ),
-					'fmwp-unlock-topic'     => __( 'Unlock Topic', 'forumwp' ),
-					'fmwp-trash-topic'      => __( 'Move to Trash', 'forumwp' ),
-					'fmwp-restore-topic'    => __( 'Restore Topic', 'forumwp' ),
-					'fmwp-remove-topic'     => __( 'Remove Topic', 'forumwp' ),
+					'fmwp-pin-topic'        => __( 'Pin topic', 'forumwp' ),
+					'fmwp-unpin-topic'      => __( 'Unpin topic', 'forumwp' ),
+					'fmwp-lock-topic'       => __( 'Lock topic', 'forumwp' ),
+					'fmwp-unlock-topic'     => __( 'Unlock topic', 'forumwp' ),
+					'fmwp-trash-topic'      => __( 'Move to trash', 'forumwp' ),
+					'fmwp-restore-topic'    => __( 'Restore topic', 'forumwp' ),
+					'fmwp-remove-topic'     => __( 'Remove topic', 'forumwp' ),
 					'fmwp-mark-spam-topic'  => __( 'Mark as spam', 'forumwp' ),
 				) );
 			}
@@ -692,12 +755,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					if ( $topic->post_author == $user_id ) {
 						if ( $topic->post_status != 'fmwp_locked' ) {
 							$items = array_merge( $items, array(
-								'fmwp-edit-topic' => __( 'Edit Topic', 'forumwp' )
+								'fmwp-edit-topic' => __( 'Edit topic', 'forumwp' )
 							) );
 						}
 					} else {
 						$items = array_merge( $items, array(
-							'fmwp-edit-topic'   => __( 'Edit Topic', 'forumwp' ),
+							'fmwp-edit-topic'   => __( 'Edit topic', 'forumwp' ),
 						) );
 					}
 				}
@@ -706,26 +769,26 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 					if ( $this->is_pinned( $topic ) ) {
 						$items = array_merge( $items, array(
-							'fmwp-unpin-topic'  => __( 'Unpin Topic', 'forumwp' ),
+							'fmwp-unpin-topic'  => __( 'Unpin topic', 'forumwp' ),
 						) );
 					} else {
 						$items = array_merge( $items, array(
-							'fmwp-pin-topic'    => __( 'Pin Topic', 'forumwp' ),
+							'fmwp-pin-topic'    => __( 'Pin topic', 'forumwp' ),
 						) );
 					}
 
 					if ( $this->is_locked( $topic ) ) {
 						$items = array_merge( $items, array(
-							'fmwp-unlock-topic' => __( 'Unlock Topic', 'forumwp' ),
+							'fmwp-unlock-topic' => __( 'Unlock topic', 'forumwp' ),
 						) );
 					} else {
 						$items = array_merge( $items, array(
-							'fmwp-lock-topic'   => __( 'Lock Topic', 'forumwp' ),
+							'fmwp-lock-topic'   => __( 'Lock topic', 'forumwp' ),
 						) );
 					}
 
 					$items = array_merge( $items, array(
-						'fmwp-trash-topic'  => __( 'Move to Trash', 'forumwp' ),
+						'fmwp-trash-topic'  => __( 'Move to trash', 'forumwp' ),
 					) );
 
 					if ( $user_id != $topic->post_author ) {
@@ -736,19 +799,19 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				if ( $user_id != $topic->post_author ) {
 					if ( ! FMWP()->reports()->is_reported( $topic->ID ) ) {
 						$items = array_merge( $items, array(
-							'fmwp-report-topic' => __( 'Report Topic', 'forumwp' ),
+							'fmwp-report-topic' => __( 'Report topic', 'forumwp' ),
 						) );
 					} elseif ( FMWP()->user()->can_unreport( $user_id, $topic->ID ) ) {
 						$items = array_merge( $items, array(
-							'fmwp-unreport-topic' => __( 'Un-report Topic', 'forumwp' ),
+							'fmwp-unreport-topic' => __( 'Un-report topic', 'forumwp' ),
 						) );
 					}
 				}
 			} else {
 				if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 					$items = array_merge( $items, array(
-						'fmwp-restore-topic'    => __( 'Restore Topic', 'forumwp' ),
-						'fmwp-remove-topic'     => __( 'Remove Topic', 'forumwp' ),
+						'fmwp-restore-topic'    => __( 'Restore topic', 'forumwp' ),
+						'fmwp-remove-topic'     => __( 'Remove topic', 'forumwp' ),
 					) );
 				}
 			}
@@ -790,9 +853,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				wp_send_json_error( sprintf( __( 'You cannot create topics faster than %s seconds', 'forumwp' ), $topic_delay ) );
 			}
 
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-			}*/
 			$post_status = array( 'publish' );
 
 			$topic_id = $this->create( array(
@@ -808,8 +868,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				FMWP()->user()->subscribe_forum( get_current_user_id(), $request['forum_id'] );
 				FMWP()->user()->subscribe_topic( get_current_user_id(), $topic_id );
 			}
-
-			//$response = $this->get_data( $topic_id );
 
 			$topic = get_post( $topic_id );
 
@@ -869,7 +927,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			);
 
 			if ( FMWP()->options()->get('topic_tags') ) {
-				$topic_tags = FMWP()->topic()->get_tags( $topic->ID );
+				$topic_tags = $this->get_tags( $topic->ID );
 				$response['tags'] = $topic_tags;
 			}
 
@@ -884,41 +942,197 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function ajax_edit() {
 			FMWP()->check_ajax_nonce( 'fmwp-create-topic' );
 
-			if ( ! FMWP()->user()->can_create_topic() ) {
-				wp_send_json_error( __( 'You haven\'t capabilities to make this action', 'forumwp' ) );
-			}
-
 			if ( empty( $_POST['fmwp-topic'] ) ) {
-				wp_send_json_error( __( 'Invalid Data', 'forumwp' ) );
+				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
 			}
 
-			$request = $_POST['fmwp-topic'];
+			$topic_data = $_POST['fmwp-topic'];
 
-			if ( empty( $request['forum_id'] ) ) {
-				wp_send_json_error( __( 'Empty Forum ID', 'forumwp' ) );
+			if ( empty( $topic_data['topic_id'] ) ) {
+				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
 			}
 
-			if ( empty( $request['title'] ) ) {
+			$topic = get_post( $topic_data['topic_id'] );
+			if ( ! FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You haven\'t an ability to edit this topic', 'forumwp' ) );
+			}
+
+			if ( empty( $topic_data['title'] ) ) {
 				wp_send_json_error( __( 'Title is required', 'forumwp' ) );
 			}
 
-			$topic_id = $this->create( array(
-				'forum_id'  => $request['forum_id'],
-				'title'     => $request['title'],
-				'content'   => $request['content'],
-				'type'      => 'normal',
-				'status'    => $request['status'],
-				'tags'      => $request['tags']
-			) );
-
-			if ( ! empty( $request['subscribe'] ) ) {
-				FMWP()->user()->subscribe_forum( get_current_user_id(), $request['forum_id'] );
-				FMWP()->user()->subscribe_topic( get_current_user_id(), $topic_id );
+			if ( empty( $topic_data['content'] ) ) {
+				wp_send_json_error( __( 'Content is required', 'forumwp' ) );
 			}
 
-			$response = $this->get_data( $topic_id );
+			$args = array(
+				'topic_id'  => $topic_data['topic_id'],
+				'title'     => $topic_data['title'],
+				'content'   => $topic_data['content'],
+				'tags'      => $topic_data['tags']
+			);
+
+			if ( ! $this->edit( $args ) ) {
+				wp_send_json_error( __( 'Something wrong with data', 'forumwp' ) );
+			} else {
+				do_action( 'fmwp_topic_edited', $topic_data['topic_id'], $topic_data );
+			}
+
+			if ( ! empty( $topic_data['subscribe'] ) ) {
+				FMWP()->user()->subscribe_forum( get_current_user_id(), $topic_data['forum_id'] );
+				FMWP()->user()->subscribe_topic( get_current_user_id(), $topic->ID );
+			} else {
+				FMWP()->user()->unsubscribe_topic( get_current_user_id(), $topic->ID );
+			}
+
+			$topic = get_post( $topic_data['topic_id'] );
+
+			$author = get_userdata( $topic->post_author );
+
+			$post_status = array( 'publish' );
+			$replies = get_posts( array(
+				'post_type'         => 'fmwp_reply',
+				'posts_per_page'    => -1,
+				'post_status'       => $post_status,
+				'meta_key'          => 'fmwp_topic',
+				'meta_value'        => $topic->ID,
+			) );
+
+			$respondents = array();
+			foreach ( $replies as $reply ) {
+				if ( isset( $respondents[ $reply->post_author ] ) ) {
+					continue;
+				}
+
+				if ( count( $respondents ) < 3 ) {
+					$respondents[ $reply->post_author ] = array(
+						'avatar' => FMWP()->user()->get_avatar( $reply->post_author, 'inline', 60 ),
+					);
+				} else {
+					$respondents[ $reply->post_author ] = true;
+				}
+			}
+
+			$respondents_count = count( $respondents );
+			$respondents = array_slice( $respondents, 0, 3 );
+
+			$dropdown_actions = $this->actions_list( $topic, get_current_user_id() );
+
+			$response = array(
+				'topic_id'          => $topic->ID,
+				'title'             => $topic->post_title,
+				'permalink'         => get_permalink( $topic->ID ),
+				'author'            => FMWP()->user()->display_name( $author ),
+				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
+				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
+				'last_upgrade'      => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ),
+				'replies'           => $this->get_statistics( $topic->ID, 'replies' ),
+				'respondents'       => array_values( $respondents ),
+				'respondents_count' => $respondents_count,
+				'likes'             => $this->get_statistics( $topic->ID, 'likes' ),
+				'views'             => $this->get_statistics( $topic->ID, 'views' ),
+				'is_locked'         => $this->is_locked( $topic ),
+				'is_reported'       => false,
+				'is_reported_ms'    => false,
+				'is_trashed'        => $this->is_trashed( $topic->ID ),
+				'avatar_tooltip'    => FMWP()->user()->generate_card( $topic->post_author ),
+				'can_edit'          => true,
+				'is_author'         => true,
+				'dropdown_actions'  => $dropdown_actions,
+				'can_actions'       => count( $dropdown_actions ),
+				'is_pending'        => $this->is_pending( $topic->ID ),
+				'content'           => apply_filters( 'the_content', $topic->post_content, $topic->ID ),
+				'is_subscribed'     => $this->is_subscribed( $topic->ID, get_current_user_id() ),
+			);
+
+			if ( FMWP()->options()->get('topic_tags') ) {
+				$topic_tags = $this->get_tags( $topic->ID );
+				$response['tags'] = $topic_tags;
+			}
 
 			wp_send_json_success( $response );
+		}
+
+
+		/**
+		 * @param array $data
+		 *
+		 * @return int
+		 */
+		function edit( $data ) {
+			$args = array(
+				'ID'            => $data['topic_id'],
+				'post_title'    => $data['title'],
+				'post_content'  => $data['content'],
+			);
+
+			if ( trim( $data['content'] ) ) {
+				$orig_content = trim( $data['content'] );
+				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+					$safe_content = stripslashes( $orig_content );
+				} else {
+					$safe_content = wp_kses( $orig_content, 'post' );
+				}
+
+				$safe_content = FMWP()->mention_links( $safe_content );
+
+				// shared a link
+				$safe_content = FMWP()->parse_embed( $safe_content );
+				$args['post_content'] = $safe_content;
+			}
+
+			$args = apply_filters( 'fmwp_edit_topic_args', $args );
+			$topic_id = wp_update_post( $args );
+
+			if ( ! is_wp_error( $topic_id ) ) {
+
+				if ( ! empty( $data['tags'] ) ) {
+
+					$terms = $this->get_tags( $topic_id );
+
+					$terms_ids = array();
+					foreach ( $terms as $term ) {
+						$terms_ids[] = $term->term_id;
+					}
+
+					wp_remove_object_terms( $topic_id, $terms_ids, 'fmwp_topic_tag' );
+
+					if ( ! is_array( $data['tags'] ) ) {
+						$list = explode( ',', trim( $data['tags'], ', ' ) );
+						$list = array_map( 'trim', $list );
+						if ( is_array( $list ) ) {
+							$data['tags'] = array_filter( $list );
+						}
+					} else {
+						$data['tags'] = array_filter( $data['tags'] );
+					}
+
+					$ids = array();
+					foreach ( $data['tags'] as $name ) {
+						$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
+						if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
+							$ids[] = $term->term_id;
+						}
+					}
+
+					wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
+				} else {
+					$terms = $this->get_tags( $topic_id );
+					$terms_ids = array();
+					foreach ( $terms as $term ) {
+						$terms_ids[] = $term->term_id;
+					}
+					wp_remove_object_terms( $topic_id, $terms_ids, 'fmwp_topic_tag' );
+				}
+
+				if ( isset( $safe_content ) ) {
+					update_post_meta( $topic_id, 'fmwp_original_content', $orig_content );
+				}
+
+				update_post_meta( $topic_id, 'fmwp_last_update', time() );
+			}
+
+			return $topic_id;
 		}
 
 
@@ -932,24 +1146,43 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function create( $data ) {
 			$author = ! empty( $data['author_id'] ) ? $data['author_id'] : get_current_user_id();
 
-			$topic_id = wp_insert_post( array(
+			$args = array(
 				'post_type'     => 'fmwp_topic',
 				'post_status'   => 'publish',
 				'post_title'    => $data['title'],
 				'post_content'  => $data['content'],
 				'post_author'   => $author,
-			) );
+			);
+
+			if ( trim( $data['content'] ) ) {
+				$orig_content = trim( $data['content'] );
+
+				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+					$safe_content = stripslashes( $orig_content );
+				} else {
+					$safe_content = wp_kses( $orig_content, 'post' );
+				}
+				$safe_content = FMWP()->mention_links( $safe_content );
+
+				// shared a link
+				$safe_content = FMWP()->parse_embed( $safe_content );
+
+				$args['post_content'] = $safe_content;
+			}
+
+			$topic_id = wp_insert_post( $args );
 
 			update_post_meta( $topic_id, 'fmwp_forum', $data['forum_id'] );
 
 			update_post_meta( $topic_id, 'fmwp_type', $data['type'] );
-			update_post_meta( $topic_id, 'fmwp_type_order', FMWP()->topic()->types[ $data['type'] ]['order'] );
+			update_post_meta( $topic_id, 'fmwp_type_order', $this->types[ $data['type'] ]['order'] );
 
 			update_post_meta( $topic_id, 'fmwp_status', $data['status'] );
 
 			if ( ! empty( $data['tags'] ) ) {
 				if ( ! is_array( $data['tags'] ) ) {
-					$list = preg_split( '/[\s,]+/', trim( $data['tags'] ) );
+					$list = explode( ',', trim( $data['tags'], ', ' ) );
+					$list = array_map( 'trim', $list );
 					if ( is_array( $list ) ) {
 						$data['tags'] = array_filter( $list );
 					}
@@ -966,6 +1199,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 
 				wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
+			}
+
+			if ( isset( $safe_content ) ) {
+				update_post_meta( $topic_id, 'fmwp_original_content', $orig_content );
 			}
 
 			return $topic_id;
@@ -1138,7 +1375,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			wp_send_json_success( array(
 				'count' => $likes_count,
-				'likes' => FMWP()->topic()->get_statistics( $_POST['topic_id'], 'likes' )
+				'likes' => $this->get_statistics( $_POST['topic_id'], 'likes' )
 			) );
 		}
 
@@ -1772,6 +2009,14 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$args
 			);
 
+			if ( empty( $data ) ) {
+				if ( count( $terms ) ) {
+					foreach ( $terms as $k => $tag ) {
+						$terms[ $k ]->permalink = get_term_link( $tag->term_id, 'fmwp_topic_tag' );
+					}
+				}
+			}
+
 			return $terms;
 		}
 
@@ -1849,7 +2094,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			update_post_meta( $topic->ID, 'fmwp_type', 'pinned' );
-			update_post_meta( $topic->ID, 'fmwp_type_order', FMWP()->topic()->types['pinned']['order'] );
+			update_post_meta( $topic->ID, 'fmwp_type_order', $this->types['pinned']['order'] );
 
 			$topic = get_post( $_POST['topic_id'] );
 			wp_send_json_success( array(
@@ -1875,7 +2120,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			update_post_meta( $topic->ID, 'fmwp_type', 'normal' );
-			update_post_meta( $topic->ID, 'fmwp_type_order', FMWP()->topic()->types['normal']['order'] );
+			update_post_meta( $topic->ID, 'fmwp_type_order', $this->types['normal']['order'] );
 
 			$topic = get_post( $_POST['topic_id'] );
 			wp_send_json_success( array(

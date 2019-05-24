@@ -26,7 +26,7 @@
 			</div>
 		<# }); #>
 	<# } else { #>
-		<span class="fmwp-profile-replies-no-likes"><?php _e( 'There is no liked replies', 'forumwp' ) ?></span>
+		<span class="fmwp-profile-replies-no-likes"><?php _e( 'You have not liked any replies', 'forumwp' ) ?></span>
 	<# } #>
 
 	<?php FMWP()->ajax_loader( 50 ); ?>

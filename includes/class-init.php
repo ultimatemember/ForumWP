@@ -325,6 +325,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 * @param $slug
 		 *
 		 * @return fmwpa\fmwp_private_replies\Init
+		 * @return fmwpa\fmwp_vote\Init
 		 */
 		function addon( $slug ) {
 			$class = 'fmwpa\fmwp_' . $slug . '\Init';
@@ -332,6 +333,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 			if ( empty( $this->classes[ strtolower( $class ) ] ) ) {
 				/**
 				 * @var $class fmwpa\fmwp_private_replies\Init
+				 * @var $class fmwpa\fmwp_vote\Init
 				 */
 				$this->classes[ strtolower( $class ) ] = $class::instance();
 			}

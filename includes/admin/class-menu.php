@@ -51,7 +51,7 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 
 			add_submenu_page( 'forumwp', __( 'Settings', 'forumwp' ), __( 'Settings', 'forumwp' ), 'manage_options', 'forumwp-settings', array( &$this, 'settings' ) );
 
-			add_submenu_page( 'forumwp', __( 'Add-ons', 'forumwp' ), __( 'Add-ons', 'forumwp' ), 'manage_options', 'forumwp-addons', array( &$this, 'addons' ) );
+//			add_submenu_page( 'forumwp', __( 'Add-ons', 'forumwp' ), __( 'Add-ons', 'forumwp' ), 'manage_options', 'forumwp-addons', array( &$this, 'addons' ) );
 		}
 
 

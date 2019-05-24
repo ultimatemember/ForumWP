@@ -1,5 +1,59 @@
 jQuery( document ).ready( function($) {
 
+	$( document.body ).on( 'click', '.fmwp-edit-topic', function(e) {
+		e.preventDefault();
+
+		var popup = $('#fmwp-topic-popup-wrapper');
+		var popup_textarea = $('#fmwptopiccontent');
+
+		if ( popup.is(':visible') ) {
+			popup_textarea.focus();
+			return;
+		}
+
+		var topic_id = $(this).closest('.fmwp-topic-base').data('topic_id');
+
+		wp.ajax.send( 'fmwp_get_topic', {
+			data: {
+				topic_id: topic_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+                fmwp_init_tags_suggest( $('input[name="fmwp-topic[tags]"]') );
+
+				popup.find('input[name="fmwp-action"]').val( 'edit-topic' );
+				popup.find('input[name="fmwp-topic[topic_id]"]').val( topic_id );
+
+				popup.find('input[name="fmwp-topic[title]"]').val( data.title );
+				popup.find('input[name="fmwp-topic[tags]"]').val( data.tags );
+
+				if ( data.subscribe ) {
+					popup.find('input[name="fmwp-topic[subscribe]"]').prop( 'checked', true ).attr( 'checked', true );
+				} else {
+					popup.find('input[name="fmwp-topic[subscribe]"]').prop( 'checked', false ).attr( 'checked', false );
+				}
+
+				popup_textarea.val( data.orig_content ).trigger('keyup');
+				$('#fmwptopiccontent-preview').html( data.content );
+
+				popup.trigger( 'fmwp_topic_popup_loaded', {data:data} );
+
+				popup.show( 1, function() {
+					popup_textarea.focus();
+				});
+
+                popup.data( 'fmwp-target', 'topic-page' );
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
+
 	$( document.body ).on( 'click', '.fmwp-topic-like', function(e) {
 		e.preventDefault();
 

@@ -41,7 +41,7 @@
   word-wrap: break-word; }
 
 #fmwp-user-card-tooltip {
-  position: absolute;
+  position: fixed;
   width: 300px;
   box-sizing: border-box;
   -moz-box-sizing: border-box;
@@ -103,6 +103,7 @@
         margin: 0; }
 
 .fmwp-dropdown {
+  font-size: 16px;
   margin: 0;
   position: absolute;
   height: auto;
@@ -215,7 +216,7 @@
   justify-content: flex-start;
   align-items: stretch;
   flex-wrap: nowrap;
-  font-size: 16px; }
+  font-size: 14px; }
   .fmwp-forums-wrapper .fmwp-no-forums {
     text-align: center;
     width: 100%;
@@ -245,7 +246,8 @@
         .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-primary-data {
           width: 55%; }
         .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-statistics-data {
-          width: 45%; }
+          width: 45%;
+          justify-content: flex-end; }
         .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar {
           display: flex;
           flex-direction: row;
@@ -256,7 +258,6 @@
           height: 60px;
           width: 60px;
           border-radius: 100%;
-          border: 1px solid transparent;
           overflow: hidden;
           box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
           -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }
@@ -322,13 +323,12 @@
                   color: #ff787b;
                   display: none; }
         .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies {
-          width: 120px;
           display: flex;
           flex-direction: row;
           justify-content: flex-start;
           align-items: center;
           flex-wrap: nowrap;
-          flex: 0 1 100px;
+          min-width: 105px;
           position: relative;
           margin: 0 5px 0 0; }
           .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies img {
@@ -367,7 +367,7 @@
           display: flex;
           align-items: center;
           margin-right: 5px;
-          width: 120px; }
+          min-width: 85px; }
   .fmwp-forums-wrapper .fmwp-forum-actions {
     position: relative;
     width: 10px;

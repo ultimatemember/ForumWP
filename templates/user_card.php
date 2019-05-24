@@ -12,7 +12,9 @@ $user = $wp_query->fmwp_user_card ?>
 	</div>
 	<div class="fmwp-user-card-content">
 		<div class="fmwp-user-card-name">
-			<?php echo FMWP()->user()->display_name( $user ) . ' <span class="fmwp-mention">@' . $user->user_login . '</span>' ?>
+			<a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>" title="<?php esc_attr_e( 'User Profile', 'forumwp' ) ?>">
+				<?php echo FMWP()->user()->display_name( $user ) . ' <span class="fmwp-mention">@' . $user->user_login . '</span>' ?>
+			</a>
 		</div>
 		<div class="fmwp-user-card-role">
 			<?php global $wp_roles;
@@ -43,12 +45,16 @@ $user = $wp_query->fmwp_user_card ?>
 
 		<span class="fmwp-user-card-stats">
 			<span>
+                <a href="<?php echo FMWP()->user()->get_profile_link( $user->ID, 'topics' ) ?>" title="<?php esc_attr_e( 'User Topics', 'forumwp' ) ?>">
 				<?php $topics = FMWP()->user()->get_topics_count( $user->ID );
 				printf( _n( '%s topic', '%s topics', $topics, 'forumwp' ), $topics ); ?>
+                </a>
 			</span>
 			<span>
-				<?php $replies = FMWP()->user()->get_replies_count( $user->ID );
-				printf( _n( '%s reply', '%s replies', $replies, 'forumwp' ), $replies ); ?>
+                <a href="<?php echo FMWP()->user()->get_profile_link( $user->ID, 'replies' ) ?>" title="<?php esc_attr_e( 'User Replies', 'forumwp' ) ?>">
+                    <?php $replies = FMWP()->user()->get_replies_count( $user->ID );
+                    printf( _n( '%s reply', '%s replies', $replies, 'forumwp' ), $replies ); ?>
+                </a>
 			</span>
 		</span>
 	</div>

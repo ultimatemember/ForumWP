@@ -23,7 +23,7 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 		<div class="fmwp-profile-info-line">
 			<div class="fmwp-profile-avatar">
 				<a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>">
-					<?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 100 ) ?>
+					<?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 300 ) ?>
 				</a>
 			</div>
 			<div class="fmwp-profile-info-wrapper">

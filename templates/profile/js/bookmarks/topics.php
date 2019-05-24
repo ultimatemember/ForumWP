@@ -45,7 +45,7 @@
 			</div>
 		<# }); #>
 	<# } else { #>
-		<span class="fmwp-profile-topics-no-bookmarks"><?php _e( 'There is no bookmarked topics', 'forumwp' ) ?></span>
+		<span class="fmwp-profile-topics-no-bookmarks"><?php _e( 'You have not bookmarked any topics', 'forumwp' ) ?></span>
 	<# } #>
 
 	<?php FMWP()->ajax_loader( 50 ); ?>

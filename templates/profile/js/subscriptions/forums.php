@@ -40,7 +40,7 @@
 			</div>
 		<# }); #>
 	<# } else { #>
-		<span class="fmwp-profile-forums-no-subscriptions"><?php _e( 'There is no subscribed forums', 'forumwp' ) ?></span>
+		<span class="fmwp-profile-forums-no-subscriptions"><?php _e( 'You have not subscribed to any forums', 'forumwp' ) ?></span>
 	<# } #>
 
 	<?php FMWP()->ajax_loader( 50 ); ?>

@@ -22,6 +22,9 @@
 						<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
 							<i class="fas fmwp-fa-bullhorn"></i>
 						</span>
+						<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
+							<i class="fas fmwp-fa-globe-americas"></i>
+						</span>
 						<h3><a href="{{{data.permalink}}}">{{{data.title}}}</a></h3>
 					</div>
 					<span class="fmwp-topic-tags-wrapper">
@@ -33,11 +36,7 @@
 							<# } #>
 						<?php }
 
-						foreach ( FMWP()->topic()->status_tags() as $class => $label ) { ?>
-							<span class="fmwp-topic-tag fmwp-topic-tag-<?php echo esc_attr( $class ) ?>">
-								<?php echo $label ?>
-							</span>
-						<?php } ?>
+						FMWP()->shortcodes()->get_template_part( 'topic-status-tags' ); ?>
 					</span>
 				</div>
 			</div>
@@ -120,21 +119,25 @@
 
 			<span id="fmwp-topic-popup-actions" class="fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 				<label class="fmwp-topic-popup-label fmwp-topic-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
-					<input type="checkbox" id="fmwp-topic-subscribe" name="fmwp-topic[subscribe]" value="1" />
+					<input type="checkbox" class="fmwp-topic-subscribe-checkbox" name="fmwp-topic[subscribe]" value="1" />
 					<?php _e( 'Notify me', 'forumwp' ) ?>
 				</label>
-				<a href="javascript:void(0);" id="fmwp-topic-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to Forum', 'forumwp' ) ?>">
-					<?php _e( 'Discard', 'forumwp' ) ?>
-				</a>
-				<a href="javascript:void(0);" id="fmwp-topic-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Create a Topic', 'forumwp' ) ?>">
-					<?php _e( 'Create a Topic', 'forumwp' ) ?>
-				</a>
+				<input type="button" id="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
+				<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
 			</span>
 		</span>
 		<div class="clear"></div>
 
 		<input type="hidden" name="fmwp-action" value="create-topic" />
-		<input type="hidden" name="fmwp-topic[forum_id]" value="<?php echo esc_attr( get_the_ID() ) ?>" />
+
+		<?php if ( FMWP()->is_forum_page() ) {
+			$forum_id = get_the_ID();
+		} elseif ( FMWP()->is_topic_page() ) {
+			$forum_id = FMWP()->topic()->get_forum_id( get_the_ID() );
+		} ?>
+
+        <input type="hidden" name="fmwp-topic[topic_id]" value="" />
+		<input type="hidden" name="fmwp-topic[forum_id]" value="<?php echo esc_attr( $forum_id ) ?>" />
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-topic' ) ) ?>" />
 
 		<div id="fmwp-topic-popup-editors">
@@ -162,15 +165,11 @@
 
 		<span class="fmwp-topic-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
 			<label class="fmwp-topic-popup-label fmwp-topic-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
-				<input type="checkbox" id="fmwp-topic-subscribe" name="fmwp-topic[subscribe]" value="1" />
+				<input type="checkbox" class="fmwp-topic-subscribe-checkbox" name="fmwp-topic[subscribe]" value="1" />
 				<?php _e( 'Notify me', 'forumwp' ) ?>
 			</label>
-			<a href="javascript:void(0);" id="fmwp-topic-popup-discard" class="fmwp-button" title="<?php esc_attr_e( 'Back to Forum', 'forumwp' ) ?>">
-				<?php _e( 'Discard', 'forumwp' ) ?>
-			</a>
-			<a href="javascript:void(0);" id="fmwp-topic-popup-submit" class="fmwp-button fmwp-primary-button" title="<?php esc_attr_e( 'Create a Topic', 'forumwp' ) ?>">
-				<?php _e( 'Create a Topic', 'forumwp' ) ?>
-			</a>
+			<input type="button" id="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to Forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
+			<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
 		</span>
 	</form>
 	<div class="clear"></div>

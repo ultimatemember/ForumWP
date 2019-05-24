@@ -47,7 +47,7 @@ foreach ( $menu_items as $tab => $item ) {
     <div class="fmwp-profile-nav fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 		<div class="fmwp-profile-avatar">
 			<a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>">
-				<?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 100 ) ?>
+				<?php echo FMWP()->user()->get_avatar( $user->ID, 'inline', 300 ) ?>
 			</a>
 		</div>
 		<ul class="fmwp-profile-menu">

@@ -21,6 +21,7 @@
   text-decoration: underline; }
 
 .fmwp-dropdown {
+  font-size: 16px;
   margin: 0;
   position: absolute;
   height: auto;
@@ -116,7 +117,7 @@
   word-wrap: break-word; }
 
 #fmwp-user-card-tooltip {
-  position: absolute;
+  position: fixed;
   width: 300px;
   box-sizing: border-box;
   -moz-box-sizing: border-box;

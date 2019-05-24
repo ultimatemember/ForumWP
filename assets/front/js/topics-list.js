@@ -42,7 +42,7 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-search-topic', function(e) {
 		e.preventDefault();
 
-		var search_line = $(this).siblings('.fmwp-topics-search-line').val();
+		var search_line = $(this).siblings('label').find('.fmwp-topics-search-line').val();
 		var search_data = $(this).parents('.fmwp-topics-list-head').data( 'fmwp_search' );
 		if ( typeof search_data == 'undefined' && search_line === '' || search_data === search_line ) {
 			return false;

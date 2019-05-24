@@ -8,43 +8,44 @@
 
 .#{$topic}main-wrapper
   .#{$topic}head
-    font-size: 16px
+    font-size: 14px
     margin: 0 0 15px 0
     .#{$topic}info
-      +flex( row, flex-start, stretch, nowrap )
+      +flex( row, flex-start, baseline, nowrap )
       .#{$topic}forum-link
         margin: 0 10px 0 0
         padding: 0
         line-height: 1
       .#{$topic}stats
+        display: inline
         padding: 0 10px
         margin: 0
-        color: $sub-color
+        //color: $sub-color
         border-left: 1px solid $border-color
         line-height: 1
-    .#{$topic}tags
-      +flex( row, flex-start, stretch, nowrap )
-      margin: 10px 0 0 0
-      .#{$topic}tag
-        border: 1px solid $border-color
-        +border-radius( 3px,3px,3px,3px )
-        padding: 3px 5px
-        margin-right: 3px
-        line-height: 1
-        cursor: default
+        .#{$topic}tags
+          +flex( row, flex-start, baseline, nowrap )
+          .#{$topic}tag
+            border: 1px solid $border-color
+            +border-radius( 3px,3px,3px,3px )
+            padding: 3px 5px
+            margin-right: 3px
+            line-height: 1
+            cursor: default
 
   .#{$topic}content
-    font-size: 16px
-    margin: 0 0 15px 0
+    font-size: 14px
+    margin: 0
     .#{$topic}base
       border-top: 1px solid $border-color
-      padding: 10px 0 20px
+      padding: 25px 0 20px
       +flex( column, flex-start, stretch, nowrap )
       .#{$topic}base-header
         +flex( row, flex-start, stretch, nowrap )
+        width: 100%
         .#{$topic}avatar
           width: 60px
-          margin-right: 33px
+          margin-right: 23px
           a
             position: relative
             display: block
@@ -57,16 +58,21 @@
                 opacity: 0.85
         .#{$topic}data
           +flex( column, space-between, stretch, nowrap )
-          width: calc( 100% - 93px )
+          width: calc( 100% - 83px )
           .#{$topic}data-top
-            +flex( row, space-between, stretch, nowrap )
+            +flex( row, space-between, baseline, nowrap )
+            width: 100%
+            line-height: 1
             .#{$topic}data-head
-              +flex( row, flex-start, center, nowrap )
+              +flex( row, flex-start, baseline, nowrap )
               width: calc( 100% - 10px )
               .#{$topic}data-head-line1
-                +flex( row, flex-start, center, nowrap )
+                +flex( row, flex-start, baseline, nowrap )
+                margin: 0 10px 0 0
+                line-height: 1
               .#{$topic}data-head-line2
-                +flex( row, flex-start, stretch, nowrap )
+                +flex( row, flex-start, baseline, nowrap )
+                line-height: 1
               .#{$topic}status-marker
                 font-size: 12px
                 margin: 0 7px 0 0
@@ -76,8 +82,9 @@
                 font-size: 1.1em
                 +link( $link, $active_link )
               .#{$topic}author-tags-wrapper
-                +flex( row, space-between, stretch, nowrap )
-                padding: 0 10px
+                +flex( row, space-between, baseline, nowrap )
+                padding: 0 10px 0 0
+                line-height: 1
                 .#{$topic}tag
                   border: 1px solid $border-color
                   +border-radius( 3px,3px,3px,3px )
@@ -88,7 +95,7 @@
                   cursor: default
               .#{$topic}subdata
                 color: $sub-color
-                padding: 0 10px
+                padding: 0 10px 0 0
                 font-size: 0.8em
                 font-weight: normal
                 +border-box
@@ -101,19 +108,25 @@
                 &:hover
                   color: $sub-color-hover
           .#{$topic}data-content
+            width: 100%
             word-wrap: break-word
       .#{$topic}base-footer
-        +flex( row, space-between, center, nowrap )
+        +flex( row, space-between, baseline, nowrap )
+        width: 100%
         .#{$topic}left-panel
-          width: 130px
+          +flex( row, flex-start, baseline, nowrap )
+          min-width: 130px
         .#{$topic}right-panel
-          +flex( row, flex-end, center, nowrap )
-          width: calc( 100% - 130px )
+          +flex( row, flex-end, baseline, nowrap )
+          max-width: calc( 100% - 130px )
+          line-height: 1
           > span
             margin-left: 10px
             cursor: pointer
             color: $sub-color
-            &.#{$topic}action:hover
+          span.#{$topic}action
+            font-size: 16px
+            &:hover
               color: $sub-color-hover
           span.#{$topic}like
             &:hover
@@ -175,6 +188,13 @@
               .#{$topic}data-head
                 .#{$topic}announcement-marker
                   display: inline
+      &.#{$topic}global
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                .#{$topic}global-marker
+                  display: inline
 
   .#{$topic}wrapper
     border-top: 1px solid $border-color
@@ -197,7 +217,7 @@
         +border-box
         .#{$reply}avatar
           +flex( row, flex-start, stretch, nowrap )
-          margin-right: 33px
+          margin-right: 23px
           width: 60px
           height: 60px
           a
@@ -216,26 +236,29 @@
           margin-bottom: 15px
         .#{$reply}data
           +flex( column, space-between, stretch, nowrap )
-          width: calc( 100% - 93px )
+          width: calc( 100% - 83px )
           .#{$reply}top
-            +flex( row, space-between, stretch, nowrap )
+            +flex( row, space-between, baseline, nowrap )
             margin-top: 0
             margin-bottom: 5px
+            line-height: 1
             .#{$reply}head
-              +flex( row, flex-start, center, nowrap )
+              +flex( row, flex-start, baseline, nowrap )
               width: calc( 100% - 10px )
               font-size: 1em
+              line-height: 1
               .#{$reply}data-head-line1
-                +flex( row, flex-start, center, nowrap )
+                +flex( row, flex-start, baseline, nowrap )
+                margin: 0 10px 0 0
               .#{$reply}data-head-line2
-                +flex( row, flex-start, stretch, nowrap )
+                +flex( row, flex-start, baseline, nowrap )
               a
                 font-weight: bold
                 font-size: 1.1em
                 +link( $link, $active_link )
               .#{$reply}author-tags-wrapper
-                +flex( row, space-between, stretch, nowrap )
-                padding: 0 10px
+                +flex( row, space-between, baseline, nowrap )
+                padding: 0 10px 0 0
                 .#{$reply}tag
                   border: 1px solid $border-color
                   +border-radius( 3px,3px,3px,3px )
@@ -246,13 +269,13 @@
                   cursor: default
               .#{$reply}subdata
                 color: $sub-color
-                padding: 0 10px
+                padding: 0 10px 0 0
                 font-size: 0.8em
                 font-weight: normal
                 +border-box
               .#{$reply}tags-wrapper
-                +flex( row, space-between, stretch, nowrap )
-                padding: 0 10px
+                +flex( row, space-between, baseline, nowrap )
+                padding: 0 10px 0 0
                 .#{$reply}tag
                   border: 1px solid $border-color
                   +border-radius( 3px,3px,3px,3px )
@@ -302,13 +325,15 @@
               width: calc( 100% - 150px )
               font-size: 0.8em
           .#{$reply}right-panel
-            +flex( row, space-between, center, nowrap )
+            +flex( row, space-between, baseline, nowrap )
             > span
               margin-left: 10px
               cursor: pointer
               color: $sub-color
               &:hover
                 color: $sub-color-hover
+            span.#{$reply}action-link
+              font-size: 16px
             span.#{$reply}like
               &:hover
                 color: $active-like
@@ -401,9 +426,17 @@
                   .#{$reply}tag
                     &.#{$reply}tag-reported
                       display: inline
+      &:not(.#{$reply}reported):not(.#{$reply}trashed)
+        .#{$reply}base
+          .#{$reply}data
+            .#{$reply}top
+              .#{$reply}head
+                .#{$reply}tags-wrapper
+                  display: none
   .#{$topic}footer
-    font-size: 16px
-    padding: 10px 15px
+    +flex( row, flex-start, baseline, nowrap )
+    font-size: 14px
+    padding: 0
 
   //&.#{$prefix}ui-xs, &.#{$prefix}ui-s
   &.#{$prefix}ui-xs
@@ -423,8 +456,12 @@
             width: calc( 100% - 50px )
             .#{$topic}data-top .#{$topic}data-head
               +flex( column, flex-start, stretch, nowrap )
+              .#{$topic}data-head-line2
+                margin-top: 4px
               a
                 font-size: 1em
+              .#{$topic}subdata
+                padding: 0 10px
               .#{$topic}author-tags-wrapper
                 padding: 0
 
@@ -433,11 +470,13 @@
 
           .#{$topic}left-panel
             width: 100%
+            min-width: auto
             padding: 20px 0 0 0
             //font-size: 12px
           .#{$topic}right-panel
             +flex( row, space-between, center, nowrap )
             width: 100%
+            max-width: none
             padding: 0
             > span
               //margin-left: 6px
@@ -460,6 +499,12 @@
             .#{$reply}top
               .#{$reply}head
                 +flex( column, flex-start, stretch, nowrap )
+                .#{$reply}data-head-line2
+                  margin-top: 4px
+                .#{$reply}tags-wrapper
+                  padding: 0 10px
+                .#{$reply}subdata
+                  padding: 0 10px
                 a
                   font-size: 1em
                 .#{$reply}author-tags-wrapper
@@ -477,5 +522,3 @@
                 height: 35px
             .#{$reply}data
               width: calc( 100% - 45px )
-    .#{$topic}footer
-      padding: 0

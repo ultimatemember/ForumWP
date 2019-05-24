@@ -145,7 +145,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'id'            => 'exclude_bot_views',
 					'type'          => 'checkbox',
 					'label'         => __( 'Exclude Bot views', 'forumwp' ),
-					'tooltip'       => __( 'Include/Exclude Bot views', 'forumwp' ),
+					'tooltip'       => __( 'Check this if you don\'t like to count visits including bots like Google, MSN, Yahoo, Yandex etc.', 'forumwp' ),
 				),
 			);
 

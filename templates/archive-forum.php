@@ -112,26 +112,25 @@ if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_ar
 	<div class="fmwp-forums-list-head <?php echo esc_attr( $align ) ?>">
 		<?php if ( isset( $fmwp_forums_list_args['new_forum'] ) && 'yes' === $fmwp_forums_list_args['new_forum'] ) { ?>
 			<?php if ( is_user_logged_in() ) { ?>
-				<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-forum" title="<?php esc_attr_e( 'Create a new forum', 'forumwp' ) ?>">
-					<?php _e( 'New Forum', 'forumwp' ) ?>
-				</a>
+                <input type="button" class="fmwp-create-forum" title="<?php esc_attr_e( 'Create a new forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New Forum', 'forumwp' ) ?>" />
+				<!--<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-forum" title="<?php /*esc_attr_e( 'Create a new forum', 'forumwp' ) */?>">
+					<?php /*_e( 'New Forum', 'forumwp' ) */?>
+				</a>-->
 			<?php } else { ?>
-				<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>">
-					<?php _e( 'Login to create', 'forumwp' ) ?>
-				</a>
+                <input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New Forum', 'forumwp' ) ?>" />
+				<!--<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php /*echo $unlogged_class */?>" title="<?php /*esc_attr_e( 'Login to create', 'forumwp' ) */?>">
+					<?php /*_e( 'Login to create', 'forumwp' ) */?>
+				</a>-->
 			<?php } ?>
 		<?php }
 
-		if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_args['search'] ) {
-			$primary = '';
-			if ( ! isset( $fmwp_forums_list_args['new_forum'] ) || 'yes' !== $fmwp_forums_list_args['new_forum'] ) {
-				$primary = 'fmwp-primary-button';
-			} ?>
+		if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_args['search'] ) { ?>
 			<div class="fmwp-forums-search">
 				<label><input type="text" value="" class="fmwp-forums-search-line" /></label>
-				<a href="javascript:void(0);" class="fmwp-button <?php echo esc_attr( $primary ) ?> fmwp-search-forum" title="<?php esc_attr_e( 'Search Forums', 'forumwp' ) ?>">
-					<?php _e( 'Search', 'forumwp' ) ?>
-				</a>
+                <input type="button" class="fmwp-search-forum" title="<?php esc_attr_e( 'Search Forums', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Search', 'forumwp' ) ?>" />
+				<!--<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-search-forum" title="<?php /*esc_attr_e( 'Search Forums', 'forumwp' ) */?>">
+					<?php /*_e( 'Search', 'forumwp' ) */?>
+				</a>-->
 			</div>
 		<?php } ?>
 	</div>
@@ -141,13 +140,15 @@ if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_ar
 	<div class="fmwp-forums-list-footer">
 		<?php if ( isset( $fmwp_forums_list_args['new_forum'] ) && 'yes' === $fmwp_forums_list_args['new_forum'] ) { ?>
 			<?php if ( is_user_logged_in() ) { ?>
-				<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-forum" title="<?php esc_attr_e( 'Create a new forum', 'forumwp' ) ?>">
-					<?php _e( 'New Forum', 'forumwp' ) ?>
-				</a>
+                <input type="button" class="fmwp-create-forum" title="<?php esc_attr_e( 'Create a new forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New Forum', 'forumwp' ) ?>" />
+                <!--<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-forum" title="<?php /*esc_attr_e( 'Create a new forum', 'forumwp' ) */?>">
+					<?php /*_e( 'New Forum', 'forumwp' ) */?>
+				</a>-->
 			<?php } else { ?>
-				<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>">
-					<?php _e( 'Login to create', 'forumwp' ) ?>
-				</a>
+                <input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New Forum', 'forumwp' ) ?>" />
+				<!--<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php /*echo $unlogged_class */?>" title="<?php /*esc_attr_e( 'Login to create', 'forumwp' ) */?>">
+					<?php /*_e( 'Login to create', 'forumwp' ) */?>
+				</a>-->
 			<?php } ?>
 		<?php } ?>
 	</div>

@@ -1,4 +1,9 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
+
+$unlogged_class = '';
+if ( ! is_user_logged_in() ) {
+	$unlogged_class = 'fmwp-login-to-action';
+} ?>
 
 <script type="text/html" id="tmpl-fmwp-topics-list">
 	<# if ( data.topics.length > 0 ) { #>
@@ -9,15 +14,17 @@
 				<# if ( topic.is_reported ) { #>fmwp-topic-reported<# } #>
 				<# if ( topic.is_locked ) { #>fmwp-topic-locked<# } #>
 				<# if ( topic.is_pinned ) { #>fmwp-topic-pinned<# } #>
-				<# if ( topic.is_announcement ) { #>fmwp-topic-announcement<# } #>"
-			     data-topic_id="{{{topic.topic_id}}}"
-			     data-editable="<# if ( topic.can_edit ) { #>1<# } #>"
-			     data-is_author="<# if ( topic.is_author ) { #>1<# } #>"
-			     data-reported="<# if ( topic.is_reported_ms ) { #>1<# } #>"
-			     data-trashed="<# if ( topic.is_trashed ) { #>1<# } #>"
-			     data-locked="<# if ( topic.is_locked ) { #>1<# } #>"
-			     data-pinned="<# if ( topic.is_pinned ) { #>1<# } #>"
-			     data-announcement="<# if ( topic.is_announcement ) { #>1<# } #>">
+				<# if ( topic.is_announcement ) { #>fmwp-topic-announcement<# } #>
+				<# if ( topic.is_global ) { #>fmwp-topic-global<# } #>"
+				 data-topic_id="{{{topic.topic_id}}}"
+				 data-editable="<# if ( topic.can_edit ) { #>1<# } #>"
+				 data-is_author="<# if ( topic.is_author ) { #>1<# } #>"
+				 data-reported="<# if ( topic.is_reported_ms ) { #>1<# } #>"
+				 data-trashed="<# if ( topic.is_trashed ) { #>1<# } #>"
+				 data-locked="<# if ( topic.is_locked ) { #>1<# } #>"
+				 data-pinned="<# if ( topic.is_pinned ) { #>1<# } #>"
+				 data-announcement="<# if ( topic.is_announcement ) { #>1<# } #>"
+				 data-global="<# if ( topic.is_global ) { #>1<# } #>">
 
 				<div class="fmwp-topic-row-lines">
 					<div class="fmwp-topic-row-line fmwp-topic-primary-data">
@@ -36,6 +43,9 @@
 								<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
 									<i class="fas fmwp-fa-bullhorn"></i>
 								</span>
+								<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
+									<i class="fas fmwp-fa-globe-americas"></i>
+								</span>
 								<h3><a href="{{{topic.permalink}}}">{{{topic.title}}}</a></h3>
 							</div>
 							<span class="fmwp-topic-tags-wrapper">
@@ -47,11 +57,7 @@
 									<# } #>
 								<?php }
 
-								foreach ( FMWP()->topic()->status_tags() as $class => $label ) { ?>
-									<span class="fmwp-topic-tag fmwp-topic-tag-<?php echo esc_attr( $class ) ?>">
-										<?php echo $label ?>
-									</span>
-								<?php } ?>
+								FMWP()->shortcodes()->get_template_part( 'topic-status-tags' ); ?>
 							</span>
 						</div>
 					</div>
@@ -121,45 +127,31 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 	<div class="fmwp-topics-list-head <?php echo esc_attr( $align ) ?>">
 		<?php if ( isset( $fmwp_topics_list_args['new_topic'] ) && 'yes' === $fmwp_topics_list_args['new_topic'] ) { ?>
 			<?php if ( is_user_logged_in() ) { ?>
-				<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>">
-					<?php _e( 'New Topic', 'forumwp' ) ?>
-				</a>
+				<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
 			<?php } else { ?>
-				<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>">
-					<?php _e( 'Login to create', 'forumwp' ) ?>
-				</a>
+				<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
 			<?php } ?>
 		<?php }
 
-		if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_args['search'] ) {
-			$primary = '';
-			if ( ! isset( $fmwp_topics_list_args['new_topic'] ) || 'yes' !== $fmwp_topics_list_args['new_topic'] ) {
-				$primary = 'fmwp-primary-button';
-			} ?>
+		if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_args['search'] ) { ?>
 			<div class="fmwp-topics-search">
-				<input type="text" value="" class="fmwp-topics-search-line" />
-				<a href="javascript:void(0);" class="fmwp-button <?php echo esc_attr( $primary ) ?> fmwp-search-topic" title="<?php esc_attr_e( 'Search Topics', 'forumwp' ) ?>">
-					<?php _e( 'Search', 'forumwp' ) ?>
-				</a>
+				<label><input type="text" value="" class="fmwp-topics-search-line" /></label>
+				<input type="button" class="fmwp-search-topic" title="<?php esc_attr_e( 'Search Topics', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Search', 'forumwp' ) ?>" />
 			</div>
 		<?php } ?>
 	</div>
 	<div class="fmwp-topics-wrapper" data-fmwp_forum_id="<?php echo ( ! empty( $fmwp_topics_list_args['forum_id'] ) ) ? esc_attr( $fmwp_topics_list_args['forum_id'] ) : '' ?>"
-	     data-topic_tag_id="<?php if ( isset( $fmwp_topics_list_args['tag'] ) ) { echo esc_attr( $fmwp_topics_list_args['tag'] ); } ?>"
-	     data-status="<?php if ( isset( $fmwp_topics_list_args['status'] ) ) { echo esc_attr( $fmwp_topics_list_args['status'] ); } ?>"
-	     data-type="<?php if ( isset( $fmwp_topics_list_args['type'] ) ) { echo esc_attr( $fmwp_topics_list_args['type'] ); } ?>">
+		 data-topic_tag_id="<?php if ( isset( $fmwp_topics_list_args['tag'] ) ) { echo esc_attr( $fmwp_topics_list_args['tag'] ); } ?>"
+		 data-status="<?php if ( isset( $fmwp_topics_list_args['status'] ) ) { echo esc_attr( $fmwp_topics_list_args['status'] ); } ?>"
+		 data-type="<?php if ( isset( $fmwp_topics_list_args['type'] ) ) { echo esc_attr( $fmwp_topics_list_args['type'] ); } ?>">
 	</div>
 
 	<div class="fmwp-topics-list-footer">
 		<?php if ( isset( $fmwp_topics_list_args['new_forum'] ) && 'yes' === $fmwp_topics_list_args['new_forum'] ) { ?>
 			<?php if ( is_user_logged_in() ) { ?>
-				<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>">
-					<?php _e( 'New Topic', 'forumwp' ) ?>
-				</a>
+				<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
 			<?php } else { ?>
-				<a href="javascript:void(0);" class="fmwp-button fmwp-primary-button <?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>">
-					<?php _e( 'Login to create', 'forumwp' ) ?>
-				</a>
+				<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
 			<?php } ?>
 		<?php } ?>
 	</div>

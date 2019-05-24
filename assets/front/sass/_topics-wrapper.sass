@@ -3,7 +3,7 @@
     +flex( column, flex-start, stretch, nowrap )
     margin: 0
     padding: 0
-    font-size: 16px
+    font-size: 14px
     .#{$forum}no-topics
       text-align: center
       width: 100%
@@ -21,6 +21,7 @@
             width: 55%
           &.#{$topic}statistics-data
             width: 45%
+            justify-content: flex-end
           .#{$topic}avatar
             margin-right: 20px
             width: 45px
@@ -112,7 +113,7 @@
             display: flex
             align-items: center
             margin-right: 5px
-            width: 110px
+            min-width: 85px
 
       .#{$topic}actions
         position: relative
@@ -175,4 +176,11 @@
             .#{$topic}data
               .#{$topic}data-line
                 .#{$topic}announcement-marker
+                  display: inline
+      &.#{$topic}global
+        .#{$topic}row-lines
+          .#{$topic}row-line
+            .#{$topic}data
+              .#{$topic}data-line
+                .#{$topic}global-marker
                   display: inline

@@ -43,6 +43,6 @@ $reply_bookmarks = FMWP()->reply()->get_bookmarks_by_author( $user->ID, array(
 		<?php FMWP()->ajax_loader( 50 );
 
 	} else { ?>
-		<span class="fmwp-profile-replies-no-bookmarks"><?php _e( 'There is no bookmarked replies', 'forumwp' ) ?></span>
+		<span class="fmwp-profile-replies-no-bookmarks"><?php _e( 'You have not bookmarked any replies', 'forumwp' ) ?></span>
 	<?php } ?>
 </div>
