@@ -53,7 +53,7 @@ jQuery( document ).ready( function($) {
 					fmwp_create_reply_cb( data, topic_id );
 				}
 
-				embed_responsive();
+                fmwp_embed_resize_async();
 			},
 			error: function( data ) {
 				console.log( data );

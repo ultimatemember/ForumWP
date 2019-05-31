@@ -65,7 +65,7 @@ jQuery( document ).ready( function($) {
 					fmwp_create_forum_cb( data, forum_id );
 				}
 
-				embed_responsive();
+                fmwp_embed_resize_async();
 			},
 			error: function( data ) {
 				console.log( data );

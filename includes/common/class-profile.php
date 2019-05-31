@@ -63,11 +63,18 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 
 			$topics = FMWP()->topic()->get_topics_by_author( $_POST['user_id'], array(
 				'paged'             => $_POST['page'],
-				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
+				'posts_per_page'    => 5,
 			) );
 
+			$post_status = array( 'publish', 'fmwp_locked' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'pending';
+				$post_status[] = 'fmwp_spam';
+				$post_status[] = 'trash';
+			}
+
 			foreach ( $topics as $topic ) {
-				$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
+				/*$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
 				$forum = get_post( $forum_id );
 
 				$data[] = array(
@@ -79,7 +86,10 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 					'replies'       => FMWP()->topic()->get_statistics( $topic->ID, 'replies' ),
 					'views'         => FMWP()->topic()->get_statistics( $topic->ID, 'views' ),
 					'date'          => human_time_diff( strtotime( $topic->post_date ) ),
-				);
+				);*/
+
+
+				$data[] = FMWP()->topic()->response_data( $topic, $post_status );
 			}
 
 			wp_send_json_success( $data );

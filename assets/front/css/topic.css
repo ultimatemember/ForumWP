@@ -258,7 +258,8 @@
           align-items: baseline;
           flex-wrap: nowrap;
           width: 100%;
-          line-height: 1; }
+          line-height: 1;
+          margin-bottom: 5px; }
           .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-header .fmwp-topic-data .fmwp-topic-data-top .fmwp-topic-data-head {
             display: flex;
             flex-direction: row;
@@ -340,7 +341,7 @@
       align-items: baseline;
       flex-wrap: nowrap;
       width: 100%;
-      margin: 10px 0 0 0; }
+      margin: 5px 0 0 0; }
       .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-left-panel {
         display: flex;
         flex-direction: row;

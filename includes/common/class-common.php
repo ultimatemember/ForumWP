@@ -33,10 +33,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'admin_bar_menu', array( &$this, 'new_cpt_links' ), 999, 1 );
 
 
-			//use other hook for create topic/reply via AJAX
-			//add_action( 'wp_insert_post', array( &$this, 'auto_notifications' ), 10, 3 );
-
-
 			add_action( 'fmwp_reply_create_completed', array( &$this, 'topic_subscribers' ), 10, 3 );
 //			add_action( 'fmwp_reply_edit_completed', array( &$this, 'topic_subscribers' ), 10, 3 );
 
@@ -138,6 +134,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 							'forum_url'         => get_permalink( $forum_id ),
 							'topic_url'         => get_permalink( $topic_id ),
 							'login_url'         => $this->get_preset_page_link( 'login' ),
+							'site_name'         => get_bloginfo( 'name' ),
+							'site_url'      => get_bloginfo( 'url' ),
 						);
 						FMWP()->mail()->send( $userdata->user_email, 'new_reply', $args );
 					}
@@ -173,6 +171,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 							'forum_name'        => $forum->post_title,
 							'forum_url'         => get_permalink( $forum_id ),
 							'login_url'         => $this->get_preset_page_link( 'login' ),
+							'site_name'     => get_bloginfo( 'name' ),
+							'site_url'      => get_bloginfo( 'url' ),
 						);
 						FMWP()->mail()->send( $userdata->user_email, 'new_topic', $args );
 					}
@@ -203,79 +203,11 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 							'topic_title'   => $topic->post_title,
 							'reply_content' => $post->post_content,
 							'login_url'     => $this->get_preset_page_link( 'login' ),
+							'site_name'     => get_bloginfo( 'name' ),
+							'site_url'      => get_bloginfo( 'url' ),
 						) );
 					}
 				}
-			}
-		}
-
-
-		/**
-		 * @param int $post_ID
-		 * @param \WP_Post $post
-		 * @param $update
-		 */
-		function auto_notifications( $post_ID, $post, $update ) {
-			if ( ! $update ) {
-				if ( $post->post_type == 'fmwp_topic' ) {
-
-					$send = apply_filters( 'fmwp_send_new_topic_email', true, $post_ID, $post );
-					if ( $send ) {
-						$author = get_userdata( $post->post_author );
-
-						$forum_id = FMWP()->topic()->get_forum_id( $post_ID );
-						$forum = get_post( $forum_id );
-
-						$args = array(
-							'topic_author_name' => FMWP()->user()->display_name( $author ),
-							'topic_author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
-							'topic_content'     => $post->post_content,
-							'topic_url'         => get_permalink( $post_ID ),
-							'topic_title'       => $post->post_title,
-							'forum_name'        => $forum->post_title,
-							'forum_url'         => get_permalink( $forum_id ),
-							'login_url'         => $this->get_preset_page_link( 'login' ),
-						);
-						FMWP()->mail()->send( 'nsinelnikov.work@gmail.com', 'new_topic', $args );
-					}
-
-				} elseif ( $post->post_type == 'fmwp_reply' ) {
-
-					$send = apply_filters( 'fmwp_send_new_reply_email', true, $post_ID, $post );
-					if ( $send ) {
-						$author = get_userdata( $post->post_author );
-
-						$topic_id = FMWP()->reply()->get_topic_id( $post_ID );
-						$topic = get_post( $topic_id );
-
-						$forum_id = FMWP()->topic()->get_forum_id( $topic_id );
-						$forum = get_post( $forum_id );
-
-						$args = array(
-							'reply_author_name' => FMWP()->user()->display_name( $author ),
-							'reply_author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
-							'reply_content'     => $post->post_content,
-							'reply_url'         => get_permalink( $post_ID ),
-							'topic_title'       => $topic->post_title,
-							'forum_name'        => $forum->post_title,
-							'forum_url'         => get_permalink( $forum_id ),
-							'topic_url'         => get_permalink( $topic_id ),
-							'login_url'         => $this->get_preset_page_link( 'login' ),
-						);
-						FMWP()->mail()->send( 'nsinelnikov.work@gmail.com', 'new_reply', $args );
-					}
-
-				}
-			}
-
-
-			if ( in_array( $post->post_type, array( 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ) ) ) {
-
-				$send = apply_filters( 'fmwp_send_mention_email', true, $post_ID, $post );
-				if ( $send ) {
-					FMWP()->mail()->send( 'nsinelnikov.work@gmail.com', 'mention' );
-				}
-
 			}
 		}
 

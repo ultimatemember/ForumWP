@@ -481,7 +481,7 @@ jQuery( document ).ready( function($) {
 						reply_row.replaceWith( replace_content );
 					}
 
-					embed_responsive();
+                    fmwp_embed_resize_async();
 				}
 
 				$('#fmwp-replies-total').html( data.statistic.replies );

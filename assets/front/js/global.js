@@ -1,3 +1,6 @@
+var fmwp_embed_selector = "iframe[src*='//player.vimeo.com'], iframe[src*='//www.youtube.com'], object, embed";
+var fmwp_embed_containers = [];
+
 jQuery( document ).ready( function($) {
 
 	$('.fmwp-tip-n').tipsy({gravity: 'n', opacity: 1, live: 'a.live', offset: 3 });
@@ -16,16 +19,70 @@ jQuery( document ).ready( function($) {
 		$(this).parents('.fmwp-popup').hide();
 	});
 
-	$(window).on( 'resize', function() {
+	$( window ).on( 'resize', function() {
 		fmwp_popup_resize( false );
-
 		fmwp_responsive();
+		fmwp_embed_resize();
 	});
 
 	$( window ).on( 'load',function() {
 		fmwp_responsive();
 	});
 });
+
+
+/**
+ *
+ */
+function fmwp_embed_resize() {
+	jQuery.each( fmwp_embed_containers, function( i ) {
+		var containers = jQuery( fmwp_embed_containers[ i ] );
+		if ( ! containers.is(':visible') ) {
+			return;
+		}
+
+		containers.each( function() {
+			var container = jQuery(this);
+			var newWidth = container.width();
+
+			var fmwp_embed_elements = container.find( fmwp_embed_selector );
+			fmwp_embed_elements.each( function() {
+				var $el = jQuery(this);
+				$el.width( newWidth ).height( newWidth * $el.attr( 'data-fmwp-aspectratio' ) );
+			});
+		});
+	});
+}
+
+
+/**
+ *
+ */
+function fmwp_set_embed_size() {
+	jQuery.each( fmwp_embed_containers, function( i ) {
+		var container = jQuery( fmwp_embed_containers[ i ] );
+		if ( ! container.is(':visible') ) {
+			return;
+		}
+
+		var fmwp_embed_elements = container.find( fmwp_embed_selector );
+		fmwp_embed_elements.each( function() {
+			// jQuery .data does not work on object/embed elements
+			if ( ! this.hasAttribute( 'data-fmwp-aspectratio' ) ) {
+				jQuery(this).attr( 'data-fmwp-aspectratio', this.height / this.width ).removeAttr( 'height' ).removeAttr( 'width' );
+			}
+		});
+	});
+}
+
+
+/**
+ *
+ */
+function fmwp_embed_resize_async() {
+	fmwp_set_embed_size();
+	fmwp_embed_resize();
+}
 
 
 /**
@@ -120,14 +177,14 @@ function fmwp_responsive() {
  * @param obj
  */
 function fmwp_init_tags_suggest( obj ) {
-    obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
-        multiple: true,
-        multipleSep: ",",
-        onSelect: function() {},
-        resultsClass: 'fmwp-ac-results',
-        selectClass: 'fmwp-ac-over',
-        matchClass: 'fmwp-ac-match'
-    });
+	obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
+		multiple: true,
+		multipleSep: ",",
+		onSelect: function() {},
+		resultsClass: 'fmwp-ac-results',
+		selectClass: 'fmwp-ac-over',
+		matchClass: 'fmwp-ac-match'
+	});
 }
 
 
@@ -136,14 +193,14 @@ function fmwp_init_tags_suggest( obj ) {
  * @param obj
  */
 function fmwp_init_categories_suggest( obj ) {
-    obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_forum_category", {
-        multiple: true,
-        multipleSep: ",",
-        onSelect: function() {},
-        resultsClass: 'fmwp-ac-results',
-        selectClass: 'fmwp-ac-over',
-        matchClass: 'fmwp-ac-match'
-    });
+	obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_forum_category", {
+		multiple: true,
+		multipleSep: ",",
+		onSelect: function() {},
+		resultsClass: 'fmwp-ac-results',
+		selectClass: 'fmwp-ac-over',
+		matchClass: 'fmwp-ac-match'
+	});
 }
 
 
@@ -154,9 +211,9 @@ function fmwp_init_categories_suggest( obj ) {
  * @param obj
  */
 function fmwp_rebuild_dropdown( data, obj ) {
-    var dropdown_html = '';
-    jQuery.each( data.dropdown_actions, function( key ) {
-        dropdown_html += '<li><a href="javascript:void(0);" class="' + key + '">' + data.dropdown_actions[ key ] + '</a></li>';
-    });
-    obj.parents('.fmwp-dropdown ul').html( dropdown_html );
+	var dropdown_html = '';
+	jQuery.each( data.dropdown_actions, function( key ) {
+		dropdown_html += '<li><a href="javascript:void(0);" class="' + key + '">' + data.dropdown_actions[ key ] + '</a></li>';
+	});
+	obj.parents('.fmwp-dropdown ul').html( dropdown_html );
 }

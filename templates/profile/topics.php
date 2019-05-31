@@ -5,55 +5,60 @@ $user = get_user_by( 'login', $user_login );
 
 $topics = FMWP()->topic()->get_topics_by_author( $user->ID, array(
 	'paged'             => 1,
-	'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
+	'posts_per_page'    => 5,
 ) );
 
-FMWP()->get_template_part( 'profile/js/topics-list' ); ?>
+//FMWP()->get_template_part( 'profile/js/topics-list' );
+
+FMWP()->get_template_part( 'js/topics-list' ); ?>
 
 <div class="fmwp-profile-topics-wrapper">
 
-	<?php global $post;
+    <div class="fmwp-topics-wrapper">
 
-    if ( ! empty( $topics ) ) {
+        <?php global $post;
 
-		foreach ( $topics as $topic ) {
-			$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-			$forum = get_post( $forum_id );
+        if ( ! empty( $topics ) ) {
 
-			$post = $topic;
-			setup_postdata( $post ); ?>
+            foreach ( $topics as $topic ) {
+                $forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
+                $forum = get_post( $forum_id );
 
-			<div class="fmwp-profile-topic-row">
-				<span class="fmwp-profile-topic-title"><a href="<?php echo get_permalink( $topic->ID ) ?>"><?php the_title() ?></a></span>
-				<span class="fmwp-profile-topic-content"><?php the_content() ?></span>
-				<span class="fmwp-profile-topic-stats">
-					<span>
-						<a href="<?php echo get_permalink( $forum_id ) ?>"><?php echo $forum->post_title ?></a>
-					</span>
-					<span class="fmwp-topic-stats">
-						<?php $replies = FMWP()->topic()->get_statistics( $topic->ID, 'replies' );
-						printf( _n( '%s reply', '%s replies', $replies, 'forumwp' ), $replies ); ?>
-					</span>
-					<span class="fmwp-topic-stats">
-						<?php $views = FMWP()->topic()->get_statistics( $topic->ID, 'views' );
-						printf( _n( '%s view', '%s views', $views, 'forumwp' ), $views ); ?>
-					</span>
-					<span class="fmwp-topic-stats">
-						<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
-					</span>
-				</span>
-			</div>
-		<?php }
+                $post = $topic;
+                setup_postdata( $post ); ?>
 
-		wp_reset_postdata();
+                <div class="fmwp-profile-topic-row">
+                    <span class="fmwp-profile-topic-title"><a href="<?php echo get_permalink( $topic->ID ) ?>"><?php the_title() ?></a></span>
+                    <span class="fmwp-profile-topic-content"><?php the_content() ?></span>
+                    <span class="fmwp-profile-topic-stats">
+                        <span>
+                            <a href="<?php echo get_permalink( $forum_id ) ?>"><?php echo $forum->post_title ?></a>
+                        </span>
+                        <span class="fmwp-topic-stats">
+                            <?php $replies = FMWP()->topic()->get_statistics( $topic->ID, 'replies' );
+                            printf( _n( '%s reply', '%s replies', $replies, 'forumwp' ), $replies ); ?>
+                        </span>
+                        <span class="fmwp-topic-stats">
+                            <?php $views = FMWP()->topic()->get_statistics( $topic->ID, 'views' );
+                            printf( _n( '%s view', '%s views', $views, 'forumwp' ), $views ); ?>
+                        </span>
+                        <span class="fmwp-topic-stats">
+                            <?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
+                        </span>
+                    </span>
+                </div>
+            <?php }
 
-		FMWP()->ajax_loader( 50 ); ?>
+            wp_reset_postdata();
 
-		<span class="fmwp-load-more"></span>
+            FMWP()->ajax_loader( 50 ); ?>
 
-	<?php } else { ?>
+            <span class="fmwp-load-more"></span>
 
-		<span class="fmwp-profile-no-topics"><?php _e( 'You have no topics', 'forumwp' ) ?></span>
+        <?php } else { ?>
 
-	<?php } ?>
+            <span class="fmwp-profile-no-topics"><?php _e( 'You have no topics', 'forumwp' ) ?></span>
+
+        <?php } ?>
+    </div>
 </div>

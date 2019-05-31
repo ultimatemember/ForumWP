@@ -6,6 +6,8 @@ var fmwp_no_topics_search_template = '<span class="fmwp-forum-no-topics">' + wp.
 
 jQuery( document ).ready( function($) {
 
+    fmwp_embed_containers.push( ".fmwp-forum-content" );
+
 	$('.fmwp-topics-wrapper').each( function() {
 		fmwp_get_topics( $(this), {
 			page: 1,

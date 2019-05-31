@@ -224,7 +224,7 @@ article.fmwp_forum header.entry-header {
         justify-content: flex-start;
         align-items: stretch;
         flex-wrap: nowrap;
-        margin: 0;
+        margin: 0 0 5px 0;
         padding: 0; }
         article.fmwp_forum header.entry-header .fmwp-forum-info .fmwp-forum-data .fmwp-forum-data-line h1 {
           margin: 0 10px 0 0;
@@ -291,7 +291,7 @@ article.fmwp_forum.type-fmwp_forum .fmwp-forum-wrapper {
         justify-content: flex-start;
         align-items: stretch;
         flex-wrap: nowrap;
-        margin: 0;
+        margin: 0 0 5px 0;
         padding: 0; }
         .fmwp-forum-head .fmwp-forum-info .fmwp-forum-data .fmwp-forum-data-line h3 {
           margin: 0 10px 0 0;

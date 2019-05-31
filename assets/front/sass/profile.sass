@@ -4,7 +4,8 @@
 @import "suggest"
 @import "dropdown"
 @import "notice"
-
+@import "topics-wrapper"
+@import "topics-wrapper-mobile"
 
 body.#{$prefix}page-profile
   .#{$profile}wrapper
@@ -84,6 +85,9 @@ body.#{$prefix}page-profile
 
   .#{$profile}topics-wrapper
     +flex( column, flex-start, stretch, nowrap )
+    +topics-wrapper
+    +topics-wrapper-mobile
+
     .#{$profile}topic-row
       +flex( column, flex-start, stretch, nowrap )
       width: 100%

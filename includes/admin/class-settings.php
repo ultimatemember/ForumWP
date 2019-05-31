@@ -526,9 +526,9 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'new_topic_on'                  => true,
 				'new_topic_sub'                 => 'New Topic: {{topic_title}}',
 				'new_reply_on'                  => true,
-				'new_reply_sub'                 => 'New Reply {{topic_title}}',
+				'new_reply_sub'                 => 'New Reply in {{topic_title}}',
 				'mention_on'                    => true,
-				'mention_sub'                   => 'Mention',
+				'mention_sub'                   => 'Mention in {{topic_title}}',
 			) );
 
 
