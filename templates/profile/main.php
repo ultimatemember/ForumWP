@@ -21,7 +21,7 @@ foreach ( $menu_items as $tab => $item ) {
 	if ( $tab == $active_tab ) {
 		if ( ! empty( $submenus ) ) {
 			foreach ( $submenus as $subtab => $subitem ) {
-				FMWP()->shortcodes()->get_template_part( 'profile/js/' . $tab . '/' . $subtab );
+				FMWP()->get_template_part( 'profile/js/' . $tab . '/' . $subtab );
 			}
 		}
 
@@ -29,11 +29,11 @@ foreach ( $menu_items as $tab => $item ) {
 	}
 
 	if ( empty( $submenus ) ) {
-		FMWP()->shortcodes()->get_template_part( 'profile/js/' . $tab );
+		FMWP()->get_template_part( 'profile/js/' . $tab );
 	} else {
-		FMWP()->shortcodes()->get_template_part( 'profile/js/' . $tab . '/main' );
+		FMWP()->get_template_part( 'profile/js/' . $tab . '/main' );
 		foreach ( $submenus as $subtab => $subitem ) {
-			FMWP()->shortcodes()->get_template_part( 'profile/js/' . $tab . '/' . $subtab );
+			FMWP()->get_template_part( 'profile/js/' . $tab . '/' . $subtab );
 		}
 	}
 } ?>
@@ -41,7 +41,7 @@ foreach ( $menu_items as $tab => $item ) {
 <div class="fmwp fmwp-profile-wrapper" data-user_id="<?php echo esc_attr( $user->ID ) ?>">
 
     <!-- Mobile -->
-	<?php FMWP()->shortcodes()->get_template_part( 'profile/main-mobile' ); ?>
+	<?php FMWP()->get_template_part( 'profile/main-mobile' ); ?>
 
 	<!-- Desktop -->
     <div class="fmwp-profile-nav fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
@@ -103,9 +103,9 @@ foreach ( $menu_items as $tab => $item ) {
 			<?php }
 
 			if ( empty( $submenu_items ) ) {
-				FMWP()->shortcodes()->get_template_part( 'profile/' . $active_tab );
+				FMWP()->get_template_part( 'profile/' . $active_tab );
 			} else {
-				FMWP()->shortcodes()->get_template_part( 'profile/' . $active_tab . '/main' );
+				FMWP()->get_template_part( 'profile/' . $active_tab . '/main' );
 			} ?>
 		</div>
 

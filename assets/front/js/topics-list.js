@@ -2,6 +2,7 @@ var fmwp_topics_page = 2;
 var fmwp_topics_loading = false;
 
 var fmwp_no_topics_template = '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'It looks like nothing was found at this location.', 'forumwp' ) + '</span>';
+var fmwp_no_topics_search_template = '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'No results found.', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
 
@@ -59,7 +60,7 @@ jQuery( document ).ready( function($) {
 
 	$( document.body ).on( 'keypress', '.fmwp-topics-search-line', function(e) {
 		if ( e.which === 13 ) {
-			$(this).siblings('.fmwp-search-topic').trigger('click');
+			$(this).parents('label').siblings('.fmwp-search-topic').trigger('click');
 		}
 	});
 });
@@ -92,7 +93,11 @@ function fmwp_get_topics( obj, args ) {
 			if ( ! data.length ) {
 				obj.find( '.fmwp-load-more' ).remove();
 				if ( args.page === 1 ) {
-					obj.html( fmwp_no_topics_template );
+                    if ( args.search ) {
+                        obj.html( fmwp_no_topics_search_template );
+                    } else {
+                        obj.html( fmwp_no_topics_template );
+                    }
 				}
 			} else {
 				var template = wp.template( 'fmwp-topics-list' );

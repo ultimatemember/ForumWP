@@ -37,7 +37,7 @@ $subscribed_forums = FMWP()->user()->subscription_forums( $user->ID ); ?>
 					<span class="fmwp-profile-subscription-forum-subscribed">
 						<span class="fmwp-forum-subscribe fmwp-forum-subscribed fmwp-tip-n" title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ); ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
 							<i class="far fmwp-fa-bell"></i>
-							<i class="far fmwp-fa-bell-slash"></i>
+							<i class="fas fmwp-fa-bell"></i>
 						</span>
 					</span>
 				</span>

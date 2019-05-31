@@ -2,6 +2,7 @@ var fmwp_forums_page = 2;
 var fmwp_forums_loading = false;
 
 var fmwp_no_forums_template = '<span class="fmwp-no-forums">' + wp.i18n.__( 'It looks like nothing was found at this location.', 'forumwp' ) + '</span>';
+var fmwp_no_forums_search_template = '<span class="fmwp-no-forums">' + wp.i18n.__( 'No results found.', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
 	$('.fmwp-forums-wrapper').each( function() {
@@ -40,17 +41,13 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-search-forum', function(e) {
 		e.preventDefault();
 
-		var search_line = $(this).siblings('.fmwp-forums-search-line').val();
+		var search_line = $(this).siblings('label').find('.fmwp-forums-search-line').val();
 		var search_data = $(this).parents('.fmwp-forums-list-head').data( 'fmwp_search' );
 		if ( typeof search_data == 'undefined' && search_line === '' || search_data === search_line ) {
 			return false;
 		}
 
 		$(this).parents('.fmwp-forums-list-head').data( 'fmwp_search', search_line );
-
-		var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');
-		var wrapper = $('.fmwp-topics-wrapper[data-fmwp_forum_id="' + forum_id + '"]');
-		var order = $(this).parents('.fmwp-forum-head').find('.fmwp-forum-sort').val();
 
 		fmwp_get_forums( $(this).parents('.fmwp-forums-list-head').siblings('.fmwp-forums-wrapper'), {
 			page: 1,
@@ -61,7 +58,7 @@ jQuery( document ).ready( function($) {
 
 	$( document.body ).on( 'keypress', '.fmwp-forums-search-line', function(e) {
 		if ( e.which === 13 ) {
-			$(this).siblings('.fmwp-search-forum').trigger('click');
+			$(this).parents('label').siblings('.fmwp-search-forum').trigger('click');
 		}
 	});
 });
@@ -92,7 +89,11 @@ function fmwp_get_forums( obj, args ) {
 			if ( ! data.length ) {
 				obj.find( '.fmwp-load-more' ).remove();
 				if ( args.page === 1 ) {
-					obj.html( fmwp_no_forums_template );
+                    if ( args.search ) {
+                        obj.html( fmwp_no_forums_search_template );
+                    } else {
+                        obj.html( fmwp_no_forums_template );
+                    }
 				}
 			} else {
 				var template = wp.template( 'fmwp-forums-list' );

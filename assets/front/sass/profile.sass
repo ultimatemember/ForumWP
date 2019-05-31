@@ -11,7 +11,7 @@ body.#{$prefix}page-profile
     +flex( row, flex-start, stretch, nowrap )
     margin: 0
     padding: 0
-    font-size: 16px
+    font-size: 14px
     .#{$profile}nav
       +flex( column, flex-start, stretch, nowrap )
       width: 130px
@@ -51,7 +51,6 @@ body.#{$prefix}page-profile
           margin-right: 10px
       .#{$profile}user-top-info
         font-size: 1em
-        color: $sub-color
       .#{$profile}user-description
         margin: 15px 0 0 0
       .#{$profile}tab-content
@@ -397,14 +396,14 @@ body.#{$prefix}page-profile
             margin-left: 4px
             span.#{$forum}subscribe
               cursor: pointer
-              .#{$prefix}fa-bell
+              .fas.#{$prefix}fa-bell
                 display: none
-              .#{$prefix}fa-bell-slash
+              .far.#{$prefix}fa-bell
                 display: inline
               &.#{$forum}subscribed
-                .#{$prefix}fa-bell-slash
+                .far.#{$prefix}fa-bell
                   display: none
-                .#{$prefix}fa-bell
+                .fas.#{$prefix}fa-bell
                   display: inline
     .#{$profile}topics-subscriptions-wrapper
       margin: 0 0 20px 0
@@ -443,14 +442,14 @@ body.#{$prefix}page-profile
             text-align: right
             span.#{$topic}subscribe
               cursor: pointer
-              .#{$prefix}fa-bell
+              .fas.#{$prefix}fa-bell
                 display: none
-              .#{$prefix}fa-bell-slash
+              .far.#{$prefix}fa-bell
                 display: inline
               &.#{$topic}subscribed
-                .#{$prefix}fa-bell-slash
+                .far.#{$prefix}fa-bell
                   display: none
-                .#{$prefix}fa-bell
+                .fas.#{$prefix}fa-bell
                   display: inline
 
 

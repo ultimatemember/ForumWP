@@ -98,15 +98,21 @@ jQuery( document ).ready( function($) {
 				},
 				success: function( data ) {
 
-					if ( obj.closest('.fmwp-reply-row').hasClass('fmwp-child-reply') ) {
-						var template = wp.template( 'fmwp-subsub-reply' );
-					} else {
-						var template = wp.template( 'fmwp-child-replies' );
-					}
 
-					var template_content = template({
-						replies: data
-					});
+
+					if ( obj.closest('.fmwp-reply-row').hasClass('fmwp-child-reply') ) {
+						var template = wp.template( 'fmwp-replies-list' );
+						var template_content = template({
+							replies: data,
+                            sub_template: true
+						});
+					} else {
+						var template = wp.template( 'fmwp-replies-list' );
+						var template_content = template({
+							replies: data,
+							sub_template: true
+						});
+					}
 
 					child_wrapper.append( template_content );
 					obj.closest('.fmwp-reply-row').find('> .fmwp-reply-child-connect').show();
@@ -230,7 +236,8 @@ function fmwp_get_replies( obj, args ) {
 			} else {
 				var template = wp.template( 'fmwp-replies-list' );
 				var template_content = template({
-					replies: data
+					replies: data,
+					sub_template: false
 				});
 
 				obj.data( 'order', args.order );
@@ -244,7 +251,7 @@ function fmwp_get_replies( obj, args ) {
 
 				fmwp_replies_page = parseInt( args.page ) + 1;
 			}
-            embed_responsive();
+			embed_responsive();
 			fmwp_replies_loading = false;
 		},
 		error: function( data ) {

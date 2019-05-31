@@ -158,9 +158,21 @@ if ( ! class_exists( 'FMWP' ) ) {
 				// include FMWP classes
 				$this->includes();
 
+				//init template path
+				add_action( 'plugins_loaded', array( $this, 'init_template_path' ), 10 );
+
 				// init widgets
 				//add_action( 'widgets_init', array( &$this, 'widgets_init' ) );
 			}
+		}
+
+
+		/**
+		 * Init variables for getting templates
+		 */
+		function init_template_path() {
+			$this->templates_path = fmwp_path . 'templates' . DIRECTORY_SEPARATOR;
+			$this->theme_templates = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR . 'templates' . DIRECTORY_SEPARATOR;
 		}
 
 

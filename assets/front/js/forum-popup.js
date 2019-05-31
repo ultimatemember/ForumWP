@@ -1,15 +1,5 @@
 jQuery( document ).ready( function($) {
 
-	$( document.body ).on( 'click', '#fmwp-forum-popup-fullsize', function() {
-		var popup = $(this).parents( '#fmwp-forum-popup-wrapper' );
-		if ( popup.hasClass( 'fmwp-fullsize' ) ) {
-			popup.removeClass( 'fmwp-fullsize' );
-		} else {
-			popup.addClass( 'fmwp-fullsize' );
-		}
-	});
-
-
 	$( document.body ).on( 'click', '#fmwp-forum-popup-preview-action', function() {
 		var editors = $(this).parents( '#fmwp-forum-popup-editors' );
 		if ( editors.hasClass( 'fmwp-forum-popup-preview-hidden' ) ) {
@@ -96,12 +86,6 @@ jQuery( document ).ready( function($) {
 
 		var wrapper = $('.fmwp-forums-wrapper');
         wrapper.prepend( layout );
-		/*var order = wrapper.data('order');
-		if ( order === 'date_desc' ) {
-			wrapper.prepend( layout );
-		} else if( order === 'date_asc' ) {
-			wrapper.append( layout );
-		}*/
 
 		if ( wrapper.find('.fmwp-no-forums').length ) {
 			wrapper.find('.fmwp-no-forums').remove();

@@ -130,14 +130,14 @@ article.fmwp_forum
           color: $sub-color
           &:hover
             color: $sub-color-hover
-        .#{$prefix}fa-bell
+        .fas.#{$prefix}fa-bell
           display: none
-        .#{$prefix}fa-bell-slash
+        .far.#{$prefix}fa-bell
           display: inline
         &.#{$forum}subscribed
-          .#{$prefix}fa-bell-slash
+          .far.#{$prefix}fa-bell
             display: none
-          .#{$prefix}fa-bell
+          .fas.#{$prefix}fa-bell
             display: inline
 
 
@@ -202,7 +202,7 @@ article.fmwp_forum
 
 .#{$forum}content
   +flex( column, flex-start, stretch, nowrap )
-  font-size: 16px
+  font-size: 14px
   margin: 0 0 15px 0
   +topics-wrapper
 .#{$forum}footer

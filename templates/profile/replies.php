@@ -8,7 +8,7 @@ $replies = FMWP()->reply()->get_replies_by_author( $user->ID, array(
 	'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 ) );
 
-FMWP()->shortcodes()->get_template_part( 'profile/js/replies-list' ); ?>
+FMWP()->get_template_part( 'profile/js/replies-list' ); ?>
 
 <div class="fmwp-profile-replies-wrapper">
 	<?php global $post;

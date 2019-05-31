@@ -352,83 +352,14 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		function get_email_template( $slug, $args = array() ) {
 			$located = $this->locate_template( $slug );
 
-			/**
-			 * UM hook
-			 *
-			 * @type filter
-			 * @title um_email_template_path
-			 * @description Change email template location
-			 * @input_vars
-			 * [{"var":"$located","type":"string","desc":"Template Location"},
-			 * {"var":"$slug","type":"string","desc":"Template Key"},
-			 * {"var":"$args","type":"array","desc":"Template settings"}]
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage
-			 * <?php add_filter( 'um_email_template_path', 'function_name', 10, 3 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'um_email_template_path', 'my_email_send_subject', 10, 3 );
-			 * function my_email_send_subject( $located, $slug, $args ) {
-			 *     // your code here
-			 *     return $located;
-			 * }
-			 * ?>
-			 */
-			$located = apply_filters( 'um_email_template_path', $located, $slug, $args );
-
 			if ( ! file_exists( $located ) ) {
 				_doing_it_wrong( __FUNCTION__, sprintf( '<code>%s</code> does not exist.', $located ), '2.1' );
 				return false;
 			}
 
 			ob_start();
-			/**
-			 * UM hook
-			 *
-			 * @type action
-			 * @title um_before_email_template_part
-			 * @description Action before email template loading
-			 * @input_vars
-			 * [{"var":"$slug","type":"string","desc":"Email template slug"},
-			 * {"var":"$located","type":"string","desc":"Email template location"},
-			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage add_action( 'um_before_email_template_part', 'function_name', 10, 3 );
-			 * @example
-			 * <?php
-			 * add_action( 'um_before_email_template_part', 'my_before_email_template_part', 10, 3 );
-			 * function my_before_email_template_part( $slug, $located, $args ) {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
-			do_action( 'um_before_email_template_part', $slug, $located, $args );
 
 			include( $located );
-			/**
-			 * UM hook
-			 *
-			 * @type action
-			 * @title um_after_email_template_part
-			 * @description Action after email template loading
-			 * @input_vars
-			 * [{"var":"$slug","type":"string","desc":"Email template slug"},
-			 * {"var":"$located","type":"string","desc":"Email template location"},
-			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage add_action( 'um_after_email_template_part', 'function_name', 10, 3 );
-			 * @example
-			 * <?php
-			 * add_action( 'um_after_email_template_part', 'my_after_email_template_part', 10, 3 );
-			 * function my_after_email_template_part( $slug, $located, $args ) {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
-			do_action( 'um_after_email_template_part', $slug, $located, $args );
 
 			return ob_get_clean();
 		}
@@ -442,90 +373,16 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @return mixed|string
 		 */
 		function prepare_template( $slug, $args = array() ) {
+			global $wp_query;
+
+			$args['slug'] = $slug;
+			$wp_query->query_vars['fmwp_email_content'] = $args;
+
 			ob_start();
 
-			/**
-			 * UM hook
-			 *
-			 * @type filter
-			 * @title um_email_template_html_formatting
-			 * @description Change email notification template header
-			 * @input_vars
-			 * [{"var":"$header","type":"string","desc":"Email notification header. '<html>' by default"},
-			 * {"var":"$slug","type":"string","desc":"Template Key"},
-			 * {"var":"$args","type":"array","desc":"Template settings"}]
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage
-			 * <?php add_filter( 'um_email_template_html_formatting', 'function_name', 10, 3 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'um_email_template_html_formatting', 'my_email_template_html_formatting', 10, 3 );
-			 * function my_email_template_html_formatting( $header, $slug, $args ) {
-			 *     // your code here
-			 *     return $header;
-			 * }
-			 * ?>
-			 */
-			echo apply_filters( 'um_email_template_html_formatting', '<html>', $slug, $args );
+			FMWP()->get_template_part( 'email/base_wrapper' );
 
-			/**
-			 * UM hook
-			 *
-			 * @type action
-			 * @title um_before_email_template_body
-			 * @description Action before email template body display
-			 * @input_vars
-			 * [{"var":"$slug","type":"string","desc":"Email template slug"},
-			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage add_action( 'um_before_email_template_body', 'function_name', 10, 2 );
-			 * @example
-			 * <?php
-			 * add_action( 'um_before_email_template_body', 'my_before_email_template_body', 10, 2 );
-			 * function my_before_email_template_body( $slug, $args ) {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
-			do_action( 'um_before_email_template_body', $slug, $args );
-
-			/**
-			 * UM hook
-			 *
-			 * @type filter
-			 * @title um_email_template_body_attrs
-			 * @description Change email notification template body additional attributes
-			 * @input_vars
-			 * [{"var":"$body_atts","type":"string","desc":"Email notification body attributes"},
-			 * {"var":"$slug","type":"string","desc":"Template Key"},
-			 * {"var":"$args","type":"array","desc":"Template settings"}]
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage
-			 * <?php add_filter( 'um_email_template_body_attrs', 'function_name', 10, 3 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'um_email_template_body_attrs', 'my_email_template_body_attrs', 10, 3 );
-			 * function my_email_template_body_attrs( $body_atts, $slug, $args ) {
-			 *     // your code here
-			 *     return $body_atts;
-			 * }
-			 * ?>
-			 */
-			$body_attrs = apply_filters( 'um_email_template_body_attrs', 'style="background: #f2f2f2;-webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: grayscale;"', $slug, $args );
-			?>
-
-
-			<body <?php echo $body_attrs ?>>
-
-			<?php echo $this->get_email_template( $slug, $args ); ?>
-
-			</body>
-			</html>
-
-			<?php $message = ob_get_clean();
+			$message = ob_get_clean();
 
 			/**
 			 * UM hook
@@ -550,10 +407,11 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * }
 			 * ?>
 			 */
-			$message = apply_filters( 'um_email_send_message_content', $message, $slug, $args );
+			$message = apply_filters( 'fmwp_email_template_content', $message, $slug, $args );
 
 			// Convert tags in email template
-			return um_convert_tags( $message, $args );
+			$message = $this->replace_placeholders( $message, $args );
+			return $message;
 		}
 
 
@@ -573,19 +431,38 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 				return;
 			}
 
-			$this->attachments = null;
-			$this->headers = 'From: '. FMWP()->options()->get('mail_from') .' <'. FMWP()->options()->get('mail_from_addr') .'>' . "\r\n";
-
-			$subject = apply_filters( 'fmwp_email_send_subject', FMWP()->options()->get( $template . '_sub' ), $template );
-			$this->subject = um_convert_tags( $subject , $args );
-
-			$this->message = $this->prepare_template( $template, $args );
-
+			$attachments = null;
 			$content_type = apply_filters( 'fmwp_email_template_content_type', 'text/html', $template, $args, $email );
-			$this->headers .= "Content-Type: {$content_type}\r\n";
+
+			$headers = 'From: '. FMWP()->options()->get( 'mail_from' ) .' <'. FMWP()->options()->get( 'mail_from_addr' ) .'>' . "\r\n";
+			$headers .= "Content-Type: {$content_type}\r\n";
+
+			$subject = apply_filters( 'fmwp_email_send_subject', FMWP()->options()->get( $template . '_sub' ), $template, $email );
+			$subject = $this->replace_placeholders( $subject, $args );
+
+			$message = $this->prepare_template( $template, $args );
 
 			// Send mail
-			wp_mail( $email, $this->subject, $this->message, $this->headers, $this->attachments );
+			wp_mail( $email, $subject, $message, $headers, $attachments );
+		}
+
+
+		/**
+		 * Replace placeholders
+		 *
+		 * @param $content
+		 * @param $args
+		 *
+		 * @return mixed
+		 */
+		function replace_placeholders( $content, $args ) {
+			$tags = array_map( function( $item ) {
+				return '{{' . $item . '}}';
+			}, array_keys( $args ) );
+			$tags_replace = array_values( $args );
+
+			$content = str_replace( $tags, $tags_replace, $content );
+			return $content;
 		}
 	}
 }

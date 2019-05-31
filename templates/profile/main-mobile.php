@@ -93,9 +93,9 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 					<?php }
 
 					if ( empty( $submenu_items ) ) {
-						FMWP()->shortcodes()->get_template_part( 'profile/' . $active_tab );
+						FMWP()->get_template_part( 'profile/' . $active_tab );
 					} else {
-						FMWP()->shortcodes()->get_template_part( 'profile/' . $active_tab . '/main' );
+						FMWP()->get_template_part( 'profile/' . $active_tab . '/main' );
 					}
 
 				} else {

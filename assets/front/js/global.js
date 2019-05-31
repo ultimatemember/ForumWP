@@ -45,7 +45,6 @@ function fmwp_popup_resize( animation ) {
 	var popup = jQuery('.fmwp-popup:visible');
 
 	if ( popup.length ) {
-
 		if ( animation ) {
 			popup.animate({
 				'left': ( w - popup.width() ) / 2 + 'px',
@@ -57,42 +56,6 @@ function fmwp_popup_resize( animation ) {
 				'top': ( h - popup.height() ) / 2 + 'px'
 			});
 		}
-
-		/*popup.css({
-			'left': ( w - popup.width() ) / 2 + 'px',
-			'top': ( h - popup.height() ) / 2 + 'px'
-		});*/
-
-		/*popup.removeClass('uimob340');
-		popup.removeClass('uimob500');
-
-		if ( w <= 340 ) {
-
-			popup.addClass('uimob340');
-			popup.animate({ 'bottom' : 0 }, 300);
-
-		} else if ( w <= 500 ) {
-
-			popup.addClass('uimob500');
-			popup.animate({ 'bottom' : 0 }, 300);
-
-		} else if ( w <= 800 ) {
-
-			var half_gap = ( h - popup.innerHeight() ) / 2 + 'px';
-			popup.animate({ 'bottom' : half_gap }, 300);
-
-		} else if ( w <= 960 ) {
-
-			var half_gap = ( h - popup.innerHeight() ) / 2 + 'px';
-			popup.animate({ 'bottom' : half_gap }, 300);
-
-		} else if ( w > 960 ) {
-
-			var half_gap = ( h - popup.innerHeight() ) / 2 + 'px';
-			popup.animate({ 'bottom' : half_gap }, 300);
-
-		}*/
-
 	}
 
 }
@@ -181,4 +144,19 @@ function fmwp_init_categories_suggest( obj ) {
         selectClass: 'fmwp-ac-over',
         matchClass: 'fmwp-ac-match'
     });
+}
+
+
+/**
+ * Rebuild dropdown actions for post row in templates
+ *
+ * @param data
+ * @param obj
+ */
+function fmwp_rebuild_dropdown( data, obj ) {
+    var dropdown_html = '';
+    jQuery.each( data.dropdown_actions, function( key ) {
+        dropdown_html += '<li><a href="javascript:void(0);" class="' + key + '">' + data.dropdown_actions[ key ] + '</a></li>';
+    });
+    obj.parents('.fmwp-dropdown ul').html( dropdown_html );
 }

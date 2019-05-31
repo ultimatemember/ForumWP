@@ -113,6 +113,7 @@
       .#{$topic}base-footer
         +flex( row, space-between, baseline, nowrap )
         width: 100%
+        margin: 10px 0 0 0
         .#{$topic}left-panel
           +flex( row, flex-start, baseline, nowrap )
           min-width: 130px
@@ -154,14 +155,14 @@
               .#{$prefix}fa-bookmark.far
                 display: none
           span.#{$topic}subscribe
-            .#{$prefix}fa-bell
+            .fas.#{$prefix}fa-bell
               display: none
-            .#{$prefix}fa-bell-slash
+            .far.#{$prefix}fa-bell
               display: inline
             &.#{$topic}subscribed
-              .#{$prefix}fa-bell-slash
+              .far.#{$prefix}fa-bell
                 display: none
-              .#{$prefix}fa-bell
+              .fas.#{$prefix}fa-bell
                 display: inline
           span.#{$topic}sort-wrapper
             .#{$topic}sort
@@ -299,8 +300,6 @@
         .#{$reply}bottom
           +flex( row, space-between, center, nowrap )
           .#{$reply}left-panel
-            a
-              font-size: 0.8em
             .#{$reply}avatars
               +flex( row, space-between, center, nowrap )
               img
@@ -382,7 +381,7 @@
           padding: 0
           .#{$prefix}child-reply
             padding: 0
-            margin: 0
+            margin: 7px 0 0 0
             &.#{$reply}trashed
               border-radius: 25px 10px 10px 10px
           & > :first-child
@@ -403,11 +402,8 @@
               font-size: 0.7em
             .#{$reply}top
               .#{$reply}head
-                font-size: 0.9em
                 a
                   font-size: 1em
-            .#{$reply}content
-              font-size: 0.9em
       &.#{$reply}trashed
         .#{$reply}base
           .#{$reply}data
@@ -467,11 +463,10 @@
 
         .#{$topic}base-footer
           +flex( column-reverse, flex-start, stretch, nowrap )
-
           .#{$topic}left-panel
             width: 100%
             min-width: auto
-            padding: 20px 0 0 0
+            padding: 10px 0 0 0
             //font-size: 12px
           .#{$topic}right-panel
             +flex( row, space-between, center, nowrap )

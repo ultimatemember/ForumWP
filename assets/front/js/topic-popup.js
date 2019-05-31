@@ -1,15 +1,5 @@
 jQuery( document ).ready( function($) {
 
-	$( document.body ).on( 'click', '#fmwp-topic-popup-fullsize', function() {
-		var popup = $(this).parents( '#fmwp-topic-popup-wrapper' );
-		if ( popup.hasClass( 'fmwp-fullsize' ) ) {
-			popup.removeClass( 'fmwp-fullsize' );
-		} else {
-			popup.addClass( 'fmwp-fullsize' );
-		}
-	});
-
-
 	$( document.body ).on( 'click', '#fmwp-topic-popup-preview-action', function() {
 		var editors = $(this).parents( '#fmwp-topic-popup-editors' );
 		if ( editors.hasClass( 'fmwp-topic-popup-preview-hidden' ) ) {

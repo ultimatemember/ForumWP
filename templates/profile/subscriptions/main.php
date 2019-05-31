@@ -13,7 +13,7 @@ if ( ! empty( $submenu_items ) ) {
 
 
 <div class="fmwp-profile-subscriptions-wrapper">
-	<?php FMWP()->shortcodes()->get_template_part( 'profile/subscriptions/' . $active_subtab );
+	<?php FMWP()->get_template_part( 'profile/subscriptions/' . $active_subtab );
 
 	FMWP()->ajax_loader( 50 ); ?>
 </div>

@@ -141,12 +141,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'size'          => 'small',
 					'label'         => __( 'Time between new topics (seconds)', 'forumwp' ),
 				),
-				array(
-					'id'            => 'exclude_bot_views',
-					'type'          => 'checkbox',
-					'label'         => __( 'Exclude Bot views', 'forumwp' ),
-					'tooltip'       => __( 'Check this if you don\'t like to count visits including bots like Google, MSN, Yahoo, Yandex etc.', 'forumwp' ),
-				),
 			);
 
 			if ( defined( 'WP_CACHE' ) && WP_CACHE ) {
@@ -162,6 +156,20 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'type'          => 'hidden',
 					'value'         => 0,
 				);
+			}
+
+			$forums = get_posts( array(
+				'post_type'         => 'fmwp_forum',
+				'posts_per_page'    => -1,
+				'post_status'       => 'publish',
+				'fields'            => array( 'ID', 'post_title' ),
+			) );
+
+			$forum_options = array( '' => __( 'None', 'forumwp' ) );
+			if ( ! empty( $forums ) && ! is_wp_error( $forums ) ) {
+				foreach ( $forums as $forum ) {
+					$forum_options[ $forum->ID ] = $forum->post_title;
+				}
 			}
 
 			/**
@@ -269,7 +277,15 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'type'          => 'checkbox',
 									'label'         => __( 'Forum Categories', 'forumwp' ),
 									'tooltip'       => __( 'Enable categories for forums', 'forumwp' ),
-								)
+								),
+								array(
+									'id'            => 'default_forum',
+									'type'          => 'select',
+									'size'          => 'medium',
+									'options'       => $forum_options,
+									'label'         => __( 'Default Forum', 'forumwp' ),
+									'tooltip'       => __( 'When you create a topic from all topics list it will be added to the default forum', 'forumwp' ),
+								),
 							)
 						),
 						'topics'            => array(
@@ -485,10 +501,10 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'pagination_layout'             => '1',
 				'pagination_extra_pages'        => 2,
 				'forum_categories'              => true,
+				'default_forum'                 => '',
 				'topic_tags'                    => true,
 				'raw_html_enabled'              => false,
 				'topic_throttle'                => 30,
-				'exclude_bot_views'             => true,
 				'ajax_increment_views'          => false,
 				'reply_throttle'                => 10,
 //				'mentions_new_tab'              => false,

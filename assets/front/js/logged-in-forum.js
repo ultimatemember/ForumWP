@@ -2,59 +2,72 @@ jQuery( document ).ready( function($) {
 
 	fmwp_init_tags_suggest( $('#fmwp-topic-tags') );
 
-    $( document.body ).on( 'click', '.fmwp-edit-topic', function(e) {
-        e.preventDefault();
+	$( document.body ).on( 'click', '.fmwp-edit-topic', function(e) {
+		e.preventDefault();
 
-        var popup = $('#fmwp-topic-popup-wrapper');
-        var popup_textarea = $('#fmwptopiccontent');
+		var popup = $('#fmwp-topic-popup-wrapper');
+		var popup_textarea = $('#fmwptopiccontent');
 
-        if ( popup.is(':visible') ) {
-            popup_textarea.focus();
-            return;
-        }
+		if ( popup.is(':visible') ) {
+			popup_textarea.focus();
 
-        var topic_id = $(this).closest('.fmwp-topic-row').data('topic_id');
-
-        wp.ajax.send( 'fmwp_get_topic', {
-            data: {
-                topic_id: topic_id,
-                nonce: fmwp_front_data.nonce
-            },
-            success: function( data ) {
-                fmwp_init_tags_suggest( $('input[name="fmwp-topic[tags]"]') );
-
-                popup.find('input[name="fmwp-action"]').val( 'edit-topic' );
-                popup.find('input[name="fmwp-topic[topic_id]"]').val( topic_id );
-
-                popup.find('input[name="fmwp-topic[title]"]').val( data.title );
-                popup.find('input[name="fmwp-topic[tags]"]').val( data.tags );
-
-                if ( data.subscribe ) {
-                    popup.find('input[name="fmwp-topic[subscribe]"]').prop( 'checked', true ).attr( 'checked', true );
-                } else {
-                    popup.find('input[name="fmwp-topic[subscribe]"]').prop( 'checked', false ).attr( 'checked', false );
-                }
-
-                popup_textarea.val( data.orig_content ).trigger('keyup');
-                $('#fmwptopiccontent-preview').html( data.content );
-
-                popup.trigger( 'fmwp_topic_popup_loaded', {data:data} );
-
-                popup.show( 1, function() {
-                    popup_textarea.focus();
-                });
-
-                popup.data( 'fmwp-target', 'forum-page' );
-            },
-            error: function( data ) {
-                console.log( data );
-                $(this).fmwp_notice({
-                    message: data,
-                    type: 'error'
-                });
+            if ( typeof tinymce != "undefined" ) {
+                tinymce.execCommand('mceFocus',false,'fmwptopiccontent');
             }
-        });
-    });
+			return;
+		}
+
+		var topic_id = $(this).closest('.fmwp-topic-row').data('topic_id');
+
+		wp.ajax.send( 'fmwp_get_topic', {
+			data: {
+				topic_id: topic_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				fmwp_init_tags_suggest( $('input[name="fmwp-topic[tags]"]') );
+
+				popup.find('input[name="fmwp-action"]').val( 'edit-topic' );
+				popup.find('input[name="fmwp-topic[topic_id]"]').val( topic_id );
+
+				popup.find('input[name="fmwp-topic[title]"]').val( data.title );
+				popup.find('input[name="fmwp-topic[tags]"]').val( data.tags );
+
+				if ( data.subscribe ) {
+					popup.find('input[name="fmwp-topic[subscribe]"]').prop( 'checked', true ).attr( 'checked', true );
+				} else {
+					popup.find('input[name="fmwp-topic[subscribe]"]').prop( 'checked', false ).attr( 'checked', false );
+				}
+
+				if ( typeof tinymce != "undefined" ) {
+					var editor = tinymce.get( 'fmwptopiccontent' );
+					if( editor && editor instanceof tinymce.Editor ) {
+						editor.setContent( data.orig_content, {format : 'html'} );
+					}
+
+                    tinymce.execCommand('mceFocus',false,'fmwptopiccontent');
+				}
+
+				popup_textarea.val( data.orig_content ).trigger('keyup');
+				$('#fmwptopiccontent-preview').html( data.content );
+
+				popup.trigger( 'fmwp_topic_popup_loaded', {data:data} );
+
+				popup.show( 1, function() {
+					popup_textarea.focus();
+				});
+
+				popup.data( 'fmwp-target', 'forum-page' );
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
 
 	$( document.body ).on( 'click', '#fmwp-create-topic-submit', function(e) {
 		e.preventDefault();
@@ -384,13 +397,4 @@ jQuery( document ).ready( function($) {
 			}
 		});
 	});
-
-
-	function fmwp_rebuild_dropdown( data, obj ) {
-		var dropdown_html = '';
-		jQuery.each( data.dropdown_actions, function( key ) {
-			dropdown_html += '<li><a href="javascript:void(0);" class="' + key + '">' + data.dropdown_actions[ key ] + '</a></li>';
-		});
-		obj.parents('.fmwp-dropdown ul').html( dropdown_html );
-	}
 });

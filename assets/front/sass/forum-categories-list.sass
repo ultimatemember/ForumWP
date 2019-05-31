@@ -9,7 +9,7 @@
 
 .#{$prefix}archive-forum-categories-wrapper
   +flex( column, flex-start, stretch, nowrap )
-  font-size: 16px
+  font-size: 14px
   .#{$prefix}forum-categories-list-head
     +flex( row, flex-start, stretch, nowrap )
     .#{$prefix}forum-categories-search
@@ -45,7 +45,7 @@
             width: calc( 100% - 5px )
             .#{$prefix}forum-category-first-line
               +flex( row, flex-start, baseline, nowrap )
-              h3
+              .#{$prefix}forum-category-title
                 margin: 0 7px 10px 0
                 font-size: 1em
                 a

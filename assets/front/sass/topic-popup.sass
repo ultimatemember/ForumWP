@@ -4,86 +4,21 @@
 @import "suggest"
 
 ##{$topic}popup-wrapper
-  display: none
-  position: fixed
-  bottom: 0
-  z-index: 10
-  background: $white
-  left: 0
-  right: 0
-  height: 370px
-  border-top: 1px solid $border-color
-  padding: 15px 30px
-  font-size: 16px
-  &.#{$prefix}fullsize
-    top: 32px
-    height: auto
-    ##{$topic}popup-fullsize
-      .#{$prefix}fa-expand-arrows-alt
-        display: none
-      .#{$prefix}fa-compress-arrows-alt
-        display: inline
-  ##{$topic}popup-fullsize
-    .#{$prefix}fa-expand-arrows-alt
-      display: inline
-    .#{$prefix}fa-compress-arrows-alt
-      display: none
-  ##{$topic}popup-toolbar
-    position: absolute
-    top: -16px
-    left: 0
-    right: 0
-    text-align: center
-    z-index: 0
-    .#{$topic}popup-action
-      border-radius: 16px
-      border: 1px solid $link
-      background-color: $link
-      color: $white
-      width: 32px
-      height: 32px
-      text-align: center
-      line-height: 32px
-      display: inline-block
-      cursor: pointer
-      &:hover
-        border-color: $active-link
-        background-color: $active-link
-
-
   form
     z-index: 1
     height: 100%
     ##{$topic}popup-head
-      +flex( row, flex-start, center, nowrap )
-      margin-bottom: 15px
-      ##{$topic}popup-avatar
-        width: 50px
-        height: 50px
-        img
-          width: 50px
-          height: 50px
-      ##{$topic}popup-quote
-        +flex( row, flex-start, center, nowrap )
-        margin-left: 15px
-        width: calc( 60% - 65px )
-        font-size: 1.2em
-        label.#{$topic}title-label
-          width: calc( 75% - 5px )
-          margin: 0 5px 0 0
-          input##{$topic}title
-            width: 100%
-        label.#{$topic}tags-label
-          width: 25%
-          input##{$topic}tags
-            width: 100%
-      ##{$topic}popup-actions
-        width: 40%
-        margin-left: 15px
-        font-size: 1em
-        text-align: right
-        ##{$topic}popup-discard
-          margin-right: 10px
+      & > :not(:last-child)
+        min-width: 55%
+      label.#{$topic}title-label
+        width: calc( 75% - 5px )
+        margin: 0 5px 0 0
+        input##{$topic}title
+          width: 100%
+      label.#{$topic}tags-label
+        width: 25%
+        input##{$topic}tags
+          width: 100%
     ##{$topic}popup-editors
       +flex( row, space-between, top, nowrap )
       position: relative
@@ -124,21 +59,11 @@
           display: none
 
   &.#{$prefix}ui-xs, &.#{$prefix}ui-s
-    padding: 15px 5px
-    height: 500px
     form
       ##{$topic}popup-head
         +flex( row, flex-start, center, nowrap )
-        ##{$topic}popup-avatar
-          width: 35px
-          height: 35px
-          img
-            width: 35px
-            height: 35px
-        ##{$topic}popup-quote
-          margin-left: 10px
-          width: calc( 68% - 45px )
-          font-size: 0.9em
+        .#{$popup}header-section
+          min-width: auto
           label.#{$topic}title-label
             width: 54%
             input##{$topic}title
@@ -147,8 +72,17 @@
             width: 45%
             input##{$topic}tags
               width: 100%
-        ##{$topic}popup-actions ##{$topic}popup-discard
-          margin-right: 4px
+        //##{$topic}popup-avatar
+        //  width: 35px
+        //  height: 35px
+        //  img
+        //    width: 35px
+        //    height: 35px
+        //##{$topic}popup-quote
+        //  margin-left: 10px
+        //  width: calc( 68% - 45px )
+        //  font-size: 0.9em
+
       ##{$topic}popup-editors
         +flex( column, flex-start, top, nowrap )
         height: calc( 100% - 100px )
@@ -171,15 +105,15 @@
         &.#{$topic}popup-preview-hidden ##{$topic}popup-editor
           height: 100%
           padding: 0 0 10px 0
-  &.#{$prefix}ui-m, &.#{$prefix}ui-l
+  &.#{$prefix}ui-m
     form
       ##{$topic}popup-head
-        ##{$topic}popup-quote
-          width: calc( 50% - 45px )
-        ##{$topic}popup-actions
-          width: 50%
-
-.#{$topic}popup-actions-bottom
-  +flex( row, flex-end, center, nowrap )
-  a
-    margin: 0 0 0 10px
+        .#{$popup}header-section
+          min-width: auto
+          .#{$topic}subscribe-label
+            font-size: 14px
+  &.#{$prefix}ui-l
+    form
+      ##{$topic}popup-head
+        & > :not(:last-child)
+          min-width: 50%

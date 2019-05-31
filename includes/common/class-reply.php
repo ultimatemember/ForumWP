@@ -13,7 +13,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 	 *
 	 * @package fmwp\common
 	 */
-	class Reply {
+	class Reply extends Post {
 
 
 		/**
@@ -26,155 +26,177 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * Reply constructor.
 		 */
 		function __construct() {
-			add_action( 'save_post_fmwp_reply', array( &$this, 'save_post' ), 10, 3 );
+			parent::__construct();
 
+			add_action( 'save_post_fmwp_reply', array( &$this, 'save_post' ), 10, 3 );
 			add_action( 'init', array( &$this, 'init_statuses' ), 10 );
 		}
 
 
 		/**
-		 * Set statuses
+		 * Get total count of child replies
+		 *
+		 * @param int $reply_id Parent reply ID
+		 *
+		 * @return int
 		 */
-		function init_statuses() {
-			$this->post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-				$this->post_status[] = 'trash';
-				$this->post_status[] = 'fmwp_spam';
-				$this->post_status[] = 'pending';
+		function get_child_replies_count( $reply_id ) {
+			$total_child = 0;
+
+			$args = array(
+				'post_parent'       => $reply_id,
+				'post_type'         => 'fmwp_reply',
+				'posts_per_page'    => -1,
+				'post_status'       => $this->post_status,
+				'fields'            => 'ids',
+			);
+			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+			$subreplies = get_posts( $args );
+
+			if ( ! empty( $subreplies ) && ! is_wp_error( $subreplies ) ) {
+				$total_child += count( $subreplies );
+
+				foreach ( $subreplies as $subpost_id ) {
+					$total_child += $this->get_child_replies_count( $subpost_id );
+				}
 			}
-		}
 
-
-		/**
-		 * @param int $post_ID
-		 * @param \WP_Post $post
-		 * @param bool $update
-		 */
-		function save_post( $post_ID, $post, $update ) {
-			if ( $update ) {
-				return;
-			}
-
-			update_user_meta( $post->post_author, 'fmwp_latest_reply_date', time() );
-
-			update_post_meta( $post_ID, 'fmwp_likes', array() );
-			update_post_meta( $post_ID, 'fmwp_likes_count', 0 );
+			return $total_child;
 		}
 
 
 		/**
 		 * @param \WP_Post $reply
 		 *
+		 * @return bool
+		 */
+		function is_subsub( $reply ) {
+			$parent_post = get_post( $reply->post_parent );
+			if ( empty( $parent_post ) || is_wp_error( $parent_post ) ) {
+				return false;
+			}
+
+			if ( empty( $parent_post->post_parent ) ) {
+				return false;
+			}
+
+			$subsub_post = get_post( $parent_post->post_parent );
+			if ( empty( $subsub_post ) || is_wp_error( $subsub_post ) ) {
+				return false;
+			} else {
+				return true;
+			}
+		}
+
+
+		/**
+		 * @param \WP_Post $reply
+		 * @param bool $with_parent
+		 *
 		 * @return array
 		 */
-		function build_replies_avatars( $reply ) {
-			$child = array();
+		function response_data( $reply, $with_parent = false ) {
+			if ( is_numeric( $reply ) ) {
+				$reply = get_post( $reply );
 
-			$args = array(
-				'post_parent'       => $reply->ID,
-				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => -1,
-				'post_status'       => $this->post_status,
-				'order_by'          => 'post_date',
-				'order'             => 'desc',
-				'fields'            => array( 'post_author' )
+				if ( empty( $reply ) || is_wp_error( $reply ) ) {
+					return array();
+				}
+			}
+
+			$topic_id = $this->get_topic_id( $reply->ID );
+			$topic = get_post( $topic_id );
+
+			$total_child = $this->get_child_replies_count( $reply->ID );
+
+			$child = $this->build_replies_avatars( $reply );
+			if ( count( $child ) > 2 ) {
+				$child = array_slice( $child, 0, 2 );
+			}
+
+			$author = get_userdata( $reply->post_author );
+
+			$can_edit = false;
+			if ( is_user_logged_in() ) {
+				$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
+			}
+
+			$can_unreport = false;
+			if ( is_user_logged_in() ) {
+				$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
+			}
+
+			$dropdown_actions = $this->actions_list( $reply, get_current_user_id() );
+
+			$reply_args = array(
+				'reply_id'          => $reply->ID,
+				'post_parent'       => $reply->post_parent,
+				'content'           => nl2br( $reply->post_content ),
+				'permalink'         => get_permalink( $reply->ID ),
+				'author'            => FMWP()->user()->display_name( $author ),
+				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
+				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
+				'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
+				'beauty_date'       => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $reply->post_date ) ) ),
+				'has_children'      => ( $total_child > 0 ),
+				'likes'             => $this->get_likes_count( $reply->ID ),
+				'liked'             => $this->is_liked( $reply->ID, get_current_user_id() ),
+				'in_bookmark'       => $this->in_bookmarks( $reply->ID, get_current_user_id() ),
+				'is_reported'       => false,
+				'is_reported_ms'    => false,
+				'answers'           => $child,
+				'more_answers'      => count( $child ) > 2 ? true : false,
+				'total_replies'     => $total_child,
+				'mention'           => '@' . $author->user_login,
+				'is_trashed'        => $this->is_trashed( $reply->ID ),
+				'can_edit'          => $can_edit,
+				'author_tags'       => $this->get_author_tags( $reply ),
+				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
+				'can_unreport'      => $can_unreport,
+				'is_locked'         => $topic->post_status == 'fmwp_locked',
+				'is_author'         => ( is_user_logged_in() && $author->ID === get_current_user_id() ),
+				'dropdown_actions'  => $dropdown_actions,
+				'can_actions'       => count( $dropdown_actions ),
+				'is_subsub'         => $this->is_subsub( $reply ),
 			);
-			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
-			$child_replies = get_posts( $args );
 
-			if ( ! empty( $child_replies ) ) {
-				foreach ( $child_replies as $child_reply ) {
-
-					$author = get_userdata( $child_reply->post_author );
-					$child[ $author->ID ] = array( 'avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 24 ) );
-
-					if ( count( $child ) === 2 ) {
-						break;
+			//Reports data
+			if ( is_user_logged_in() ) {
+				if ( FMWP()->reports()->is_reported_by_user( $reply->ID, get_current_user_id() ) ) {
+					$reply_args['is_reported'] = true;
+					$reply_args['is_reported_ms'] = true;
+				} elseif ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+					if ( FMWP()->reports()->is_reported( $reply->ID ) ) {
+						$reply_args['is_reported'] = true;
 					}
 				}
 			}
 
-			return array_values( $child );
-		}
 
+			if ( $with_parent ) {
+				if ( ! empty( $reply->post_parent ) ) {
+					$parent_reply = get_post( $reply->post_parent );
 
-		/**
-		 * Get replies topic ID
-		 *
-		 * @param $reply_id
-		 *
-		 * @return int
-		 */
-		function get_topic_id( $reply_id ) {
-			$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
-			if ( empty( $topic_id ) ) {
-				$topic_id = false;
-			}
-			return (int) $topic_id;
-		}
+					if ( ! empty( $parent_reply ) && ! is_wp_error( $parent_reply ) ) {
+						$child = $this->build_replies_avatars( $parent_reply );
+						if ( count( $child ) > 2 ) {
+							$child = array_slice( $child, 0, 2 );
+						}
 
+						$total_child = $this->get_child_replies_count( $reply->post_parent );
 
-		/**
-		 * @param $reply_id
-		 */
-		function get_children( $reply_id ) {
-
-		}
-
-
-		/**
-		 * @param $reply_id
-		 *
-		 * @return bool
-		 */
-		function has_children( $reply_id ) {
-			$args = array(
-				'post_parent'       => $reply_id,
-				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => -1,
-				'post_status'       => $this->post_status,
-				'fields'            => 'ids'
-			);
-
-			if ( $this->is_child( $reply_id ) ) {
-				$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
-			} else {
-				$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
-			}
-
-			$child_replies = get_posts( $args );
-
-			if ( ! is_wp_error( $child_replies ) && ! empty( $child_replies ) ) {
-				return true;
-			}
-
-			return false;
-		}
-
-
-		/**
-		 * @param $reply_id
-		 *
-		 * @return bool
-		 */
-		function is_child( $reply_id ) {
-			$reply = get_post( $reply_id );
-
-			if ( empty( $reply ) || is_wp_error( $reply ) ) {
-				return false;
-			}
-
-			if ( ! empty( $reply->post_parent ) ) {
-				$post_parent = get_post( $reply->post_parent );
-
-				if ( empty( $post_parent ) || is_wp_error( $post_parent ) ) {
-					return false;
-				} else {
-					return true;
+						$reply_args['parent_data'] = array(
+							'has_children'  => true,
+							'total_replies' => $total_child,
+							'answers'       => $child,
+							'more_answers'  => count( $child ) > 2 ? true : false,
+						);
+					}
 				}
 			}
 
-			return false;
+			$reply_args = apply_filters( 'fmwp_ajax_response_reply_args', $reply_args, $reply );
+			return $reply_args;
 		}
 
 
@@ -233,117 +255,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$replies = get_posts( $args );
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
-
-					$total_child = 0;
-
-					$args = array(
-						'post_parent'       => $reply->ID,
-						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => -1,
-						'post_status'       => $this->post_status,
-						'order_by'          => 'post_date',
-						'order'             => 'desc',
-						'fields'            => array( 'post_author' )
-					);
-					$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
-					$child_replies = get_posts( $args );
-
-					$args = array(
-						'post_parent'       => $reply->ID,
-						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => -1,
-						'post_status'       => $this->post_status,
-						'fields'            => 'ids'
-					);
-					$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
-					$subreplies = get_posts( $args );
-
-					if ( ! empty( $subreplies ) && ! is_wp_error( $subreplies ) ) {
-						$total_child += count( $subreplies );
-
-						foreach ( $subreplies as $subpost_id ) {
-
-							$args = array(
-								'post_parent'       => $subpost_id,
-								'post_type'         => 'fmwp_reply',
-								'posts_per_page'    => -1,
-								'post_status'       => $this->post_status,
-								'fields'            => 'ids'
-							);
-							$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
-							$subsubreplies = get_posts( $args );
-
-							if ( ! empty( $subsubreplies ) && ! is_wp_error( $subsubreplies ) ) {
-								$total_child += count( $subsubreplies );
-							}
-						}
-					}
-
-					$child = $this->build_replies_avatars( $reply );
-
-					$author = get_userdata( $reply->post_author );
-
-					$can_edit = false;
-					if ( is_user_logged_in() ) {
-						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
-					}
-
-					$can_unreport = false;
-					if ( is_user_logged_in() ) {
-						$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
-					}
-
-					$author_tags = $this->get_author_tags( $reply );
-
-					$dropdown_actions = $this->actions_list( $reply, get_current_user_id() );
-
-					$reply_args = array(
-						'reply_id'          => $reply->ID,
-						'content'           => nl2br( $reply->post_content ),
-						'permalink'         => get_permalink( $reply->ID ),
-						'author'            => FMWP()->user()->display_name( $author ),
-						'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
-						'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
-						'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
-						'beauty_date'       => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $reply->post_date ) ) ),
-						'has_children'      => ! empty( $child_replies ),
-						'likes'             => $this->get_likes_count( $reply->ID ),
-						'liked'             => $this->is_liked( $reply->ID, get_current_user_id() ),
-						'in_bookmark'       => $this->in_bookmarks( $reply->ID, get_current_user_id() ),
-						'is_reported'        => false,
-						'is_reported_ms'        => false,
-						'answers'           => $child,
-						'more_answers'      => count( $child ) > 2 ? true : false,
-						'last_reply_date'   => ! empty( $child_replies ) ? date_i18n( FMWP()->datetime_format(), strtotime( $child_replies[0]->post_date ) ) : '',
-						'total_replies'     => $total_child,
-						'mention'           => '@' . $author->user_login,
-						'is_trashed'        => $this->is_trashed( $reply->ID ),
-						'can_edit'          => $can_edit,
-						'author_tags'       => $author_tags,
-						'author_card'       => FMWP()->user()->generate_card( $author->ID ),
-						'can_unreport'      => $can_unreport,
-						'is_locked'         => $topic->post_status == 'fmwp_locked',
-						'is_author'         => ( is_user_logged_in() && $author->ID === get_current_user_id() ),
-						'dropdown_actions'  => $dropdown_actions,
-						'can_actions'       => count( $dropdown_actions ),
-					);
-
-
-					//Reports data
-					if ( is_user_logged_in() ) {
-						if ( FMWP()->reports()->is_reported_by_user( $reply->ID, get_current_user_id() ) ) {
-							$reply_args['is_reported'] = true;
-							$reply_args['is_reported_ms'] = true;
-						} elseif ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
-							if ( FMWP()->reports()->is_reported( $reply->ID ) ) {
-								$reply_args['is_reported'] = true;
-							}
-						}
-					}
-
-					$reply_args = apply_filters( 'fmwp_ajax_response_reply_args', $reply_args, $reply );
-
-					$response[ $reply->ID ] = $reply_args;
+					$response[ $reply->ID ] = $this->response_data( $reply );
 				}
 			}
 
@@ -369,9 +281,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				),
 			);
 
-			$topic_id = get_post_meta( $_REQUEST['reply_id'], 'fmwp_topic', true );
-			$topic = get_post( $topic_id );
-
 			$orderby = 'date';
 			$order = 'desc';
 			if ( ! empty( $_POST['order'] ) ) {
@@ -395,7 +304,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'orderby'           => $orderby,
 				'order'             => $order,
 			) );
-
 			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
 
 			$replies = get_posts( $args );
@@ -403,81 +311,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$response = array();
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
-					$args = array(
-						'post_parent'       => $reply->ID,
-						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => -1,
-						'post_status'       => $this->post_status,
-						'order_by'          => 'post_date',
-						'order'             => 'desc',
-						'fields'            => array( 'post_author' )
-					);
-					$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
-
-					$child_replies = get_posts( $args );
-
-					$child = $this->build_replies_avatars( $reply );
-
-					$author = get_userdata( $reply->post_author );
-
-					$can_edit = false;
-					if ( is_user_logged_in() ) {
-						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
-					}
-
-					$can_unreport = false;
-					if ( is_user_logged_in() ) {
-						$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
-					}
-
-					$author_tags = $this->get_author_tags( $reply );
-
-					$dropdown_actions = $this->actions_list( $reply, get_current_user_id() );
-
-					$reply_args = array(
-						'reply_id'          => $reply->ID,
-						'content'           => nl2br( $reply->post_content ),
-						'permalink'         => get_permalink( $reply->ID ),
-						'author'            => FMWP()->user()->display_name( $author ),
-						'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
-						'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
-						'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
-						'beauty_date'       => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $reply->post_date ) ) ),
-						'likes'             => $this->get_likes_count( $reply->ID ),
-						'liked'             => $this->is_liked( $reply->ID, get_current_user_id() ),
-						'in_bookmark'       => $this->in_bookmarks( $reply->ID, get_current_user_id() ),
-						'is_reported'        => false,
-						'has_children'      => ! empty( $child_replies ),
-						'answers'           => $child,
-						'more_answers'      => count( $child ) > 2 ? true : false,
-						'last_reply_date'   => ! empty( $child_replies ) ? date_i18n( FMWP()->datetime_format(), strtotime( $child_replies[0]->post_date ) ) : '',
-						'total_replies'     => ! empty( $child_replies ) ? count( $child_replies ) : 0,
-						'mention'           => '@' . $author->user_login,
-						'can_edit'          => $can_edit,
-						'author_tags'       => $author_tags,
-						'author_card'       => FMWP()->user()->generate_card( $author->ID ),
-						'can_unreport'      => $can_unreport,
-						'is_locked'         => $topic->post_status == 'fmwp_locked',
-						'is_author'         => ( is_user_logged_in() && $author->ID === get_current_user_id() ),
-						'dropdown_actions'  => $dropdown_actions,
-						'can_actions'       => count( $dropdown_actions ),
-					);
-
-					//Reports data
-					if ( is_user_logged_in() ) {
-						if ( FMWP()->reports()->is_reported_by_user( $reply->ID, get_current_user_id() ) ) {
-							$reply_args['is_reported'] = true;
-							$reply_args['is_reported_ms'] = true;
-						} elseif ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
-							if ( FMWP()->reports()->is_reported( $reply->ID ) ) {
-								$reply_args['is_reported'] = true;
-							}
-						}
-					}
-
-					$reply_args = apply_filters( 'fmwp_ajax_response_subreply_args', $reply_args, $reply );
-
-					$response[ $reply->ID ] = $reply_args;
+					$response[ $reply->ID ] = $this->response_data( $reply );
 				}
 			}
 
@@ -518,11 +352,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				wp_send_json_error( sprintf( __( 'You cannot leave replies faster than %s seconds', 'forumwp' ), $reply_delay ) );
 			}
 
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-			}*/
-			$post_status = array( 'publish' );
-
 			$args = array(
 				'forum_id'  => $forum_id,
 				'topic_id'  => $reply_data['topic_id'],
@@ -530,8 +359,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			);
 
 			if ( ! empty( $reply_data['parent_id'] ) ) {
-				$parent_reply = FMWP()->reply()->get_data( $reply_data['parent_id'] );
-
+				$parent_reply = $this->exists( $reply_data['parent_id'] );
 				if ( ! empty( $parent_reply ) ) {
 					$args['post_parent'] = $reply_data['parent_id'];
 				}
@@ -540,176 +368,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$args = apply_filters( 'fmwp_ajax_create_reply_args', $args, $reply_data );
 
 			$reply_id = $this->create( $args );
-
 			$reply = get_post( $reply_id );
-			$author = get_userdata( $reply->post_author );
 
-			$parent_post = get_post( $reply->post_parent );
-			$subsub = ! empty( $parent_post->post_parent );
-
-			$author_tags = $this->get_author_tags( $reply );
-
-			$can_unreport = false;
-			if ( is_user_logged_in() ) {
-				$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
-			}
-
-			$dropdown_actions = $this->actions_list( $reply, get_current_user_id() );
-
-			$response = array(
-				'reply_id'          => $reply_id,
-				'post_parent'       => $reply->post_parent,
-				'content'           => nl2br( $reply->post_content ),
-				'permalink'         => get_permalink( $reply_id ),
-				'author'            => FMWP()->user()->display_name( $author ),
-				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
-				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
-				'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
-				'beauty_date'       => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $reply->post_date ) ) ),
-				'mention'           => '@' . $author->user_login,
-				'subsub'            => $subsub,
-				'has_children'      => false,
-				'likes'             => 0,
-				'liked'             => false,
-				'in_bookmark'       => false,
-				'is_reported'        => false,
-				'answers'           => array(),
-				'more_answers'      => false,
-				'last_reply_date'   => '',
-				'total_replies'     => 0,
-				'is_trashed'        => false,
-				'can_edit'          => true,
-				'author_tags'       => $author_tags,
-				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
-				'can_unreport'      => $can_unreport,
-				'is_locked'         => false,
-				'is_author'         => true,
-				'dropdown_actions'  => $dropdown_actions,
-				'can_actions'       => count( $dropdown_actions ),
-			);
-
-			$response = apply_filters( 'fmwp_ajax_response_reply_args', $response, $reply );
-
-			if ( ! empty( $reply->post_parent ) ) {
-				$total_child = 0;
-				$args = array(
-					'post_parent'       => $reply->post_parent,
-					'post_type'         => 'fmwp_reply',
-					'posts_per_page'    => -1,
-					'post_status'       => $post_status,
-					'order_by'          => 'post_date',
-					'order'             => 'desc',
-					'fields'            => array( 'post_author' )
-				);
-				$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
-
-				$child_replies = get_posts( $args );
-
-				$args = array(
-					'post_parent'       => $reply->post_parent,
-					'post_type'         => 'fmwp_reply',
-					'posts_per_page'    => -1,
-					'post_status'       => $post_status,
-					'fields'            => 'ids'
-				);
-				$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
-
-				$subreplies = get_posts( $args );
-
-				if ( ! empty( $subreplies ) && ! is_wp_error( $subreplies ) ) {
-					$total_child += count( $subreplies );
-
-					foreach ( $subreplies as $subpost_id ) {
-
-						$args = array(
-							'post_parent'       => $subpost_id,
-							'post_type'         => 'fmwp_reply',
-							'posts_per_page'    => -1,
-							'post_status'       => $post_status,
-							'fields'            => 'ids'
-						);
-						$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
-
-						$subsubreplies = get_posts( $args );
-
-						if ( ! empty( $subsubreplies ) && ! is_wp_error( $subsubreplies ) ) {
-							$total_child += count( $subsubreplies );
-						}
-					}
-				}
-
-				$child = $this->build_replies_avatars( $reply );
-
-				$response['parent_data'] = array(
-					'has_children'  => true,
-					'answers'       => $child,
-					'total_replies' => $total_child,
-					'more_answers'  => count( $child_replies ) > 2 ? true : false,
-				);
-			}
+			$response = $this->response_data( $reply, true );
 
 			wp_send_json_success( $response );
-		}
-
-
-		/**
-		 * @param array $data
-		 *
-		 * @return int
-		 */
-		function create( $data ) {
-			$topic = get_post( $data['topic_id'] );
-			$author = ! empty( $data['author_id'] ) ? $data['author_id'] : get_current_user_id();
-
-			$args = array(
-				'post_type'     => 'fmwp_reply',
-				'post_status'   => 'publish',
-				'post_title'    => sprintf( __( 'Reply To: %s', 'forumwp' ), $topic->post_title ),
-				'post_content'  => $data['content'],
-				'post_author'   => $author,
-				'post_parent'   => isset( $data['post_parent'] ) ? $data['post_parent'] : 0,
-			);
-
-			$output['link'] = '';
-			if ( trim( $data['content'] ) ) {
-				$orig_content = trim( $data['content'] );
-
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-				$safe_content = FMWP()->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-
-				$args['post_content'] = $safe_content;
-			}
-
-			$args = apply_filters( 'fmwp_create_reply_args', $args );
-			$reply_id = wp_insert_post( $args );
-
-			update_post_meta( $reply_id, 'fmwp_forum', $data['forum_id'] );
-			update_post_meta( $reply_id, 'fmwp_topic', $data['topic_id'] );
-
-
-			do_action( 'fmwp_reply_created', $reply_id, $data );
-
-			update_post_meta( $data['topic_id'], 'fmwp_last_update', time() );
-
-			$replies_count = get_post_meta( $data['topic_id'], 'fmwp_count_replies', true );
-			$replies_count = empty( $replies_count ) ? 0 : $replies_count;
-			update_post_meta( $data['topic_id'], 'fmwp_count_replies', $replies_count + 1 );
-
-			if ( isset( $safe_content ) ) {
-				update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
-				$output['orig_content'] = stripslashes_deep( $orig_content );
-			}
-			
-			//FMWP()->mail()->send();
-
-			return $reply_id;
 		}
 
 
@@ -750,127 +413,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				do_action( 'fmwp_reply_edited', $reply_data['reply_id'], $reply_data );
 			}
 
-			$post_status = array( 'publish' );
-
 			$reply = get_post( $reply_data['reply_id'] );
 
-			$parent_post = get_post( $reply->post_parent );
-			$subsub = ! empty( $parent_post->post_parent );
-
-			$args = array(
-				'post_parent'       => $reply->ID,
-				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => -1,
-				'post_status'       => $post_status,
-				'order_by'          => 'post_date',
-				'order'             => 'desc',
-				'fields'            => array( 'post_author' )
-			);
-			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
-			$child_replies = get_posts( $args );
-
-			$child = $this->build_replies_avatars( $reply );
-
-			$can_unreport = false;
-			if ( is_user_logged_in() ) {
-				$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
-			}
-
-			$author = get_userdata( $reply->post_author );
-
-			$dropdown_actions = $this->actions_list( $reply, get_current_user_id() );
-
-			$author_tags = $this->get_author_tags( $reply );
-			$response = array(
-				'reply_id'          => $reply_data['reply_id'],
-				'post_parent'       => $reply->post_parent,
-				'content'           => nl2br( $reply->post_content ),
-				'permalink'         => get_permalink( $reply_data['reply_id'] ),
-				'author'            => FMWP()->user()->display_name( $author ),
-				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
-				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
-				'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
-				'beauty_date'       => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $reply->post_date ) ) ),
-				'mention'           => '@' . $author->user_login,
-				'subsub'            => $subsub,
-				'has_children'      => ! empty( $child_replies ),
-				'likes'             => $this->get_likes_count( $reply->ID ),
-				'liked'             => $this->is_liked( $reply_data['reply_id'], get_current_user_id() ),
-				'in_bookmark'       => $this->in_bookmarks( $reply_data['reply_id'], get_current_user_id() ),
-				'is_reported'        => false,
-				'is_reported_ms'        => false,
-				'answers'           => $child,
-				'more_answers'      => count( $child ) > 2 ? true : false,
-				'last_reply_date'   => ! empty( $child_replies ) ? date_i18n( FMWP()->datetime_format(), strtotime( $child_replies[0]->post_date ) ) : '',
-				'total_replies'     => count( $child_replies ),
-				'is_trashed'        => $this->is_trashed( $reply_data['reply_id'] ),
-				'can_edit'          => true,
-				'author_tags'       => $author_tags,
-				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
-				'can_unreport'      => $can_unreport,
-				'is_locked'         => false,
-				'is_author'         => true,
-				'dropdown_actions'  => $dropdown_actions,
-				'can_actions'       => count( $dropdown_actions ),
-			);
-
-			//Reports data
-			if ( is_user_logged_in() ) {
-				if ( FMWP()->reports()->is_reported_by_user( $reply_data['reply_id'], get_current_user_id() ) ) {
-					$response['is_reported'] = true;
-					$response['is_reported_ms'] = true;
-				} elseif ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
-					if ( FMWP()->reports()->is_reported( $reply_data['reply_id'] ) ) {
-						$response['is_reported'] = true;
-					}
-				}
-			}
-
-			$response = apply_filters( 'fmwp_ajax_response_reply_args', $response, $reply );
-
+			$response = $this->response_data( $reply );
 			wp_send_json_success( $response );
-		}
-
-
-		/**
-		 * @param array $data
-		 *
-		 * @return int
-		 */
-		function edit( $data ) {
-			$args = array(
-				'ID'            => $data['reply_id'],
-				'post_content'  => $data['content'],
-			);
-
-			if ( trim( $data['content'] ) ) {
-				$orig_content = trim( $data['content'] );
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-
-				$safe_content = FMWP()->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-				$args['post_content'] = $safe_content;
-			}
-
-			$args = apply_filters( 'fmwp_edit_reply_args', $args );
-			$reply_id = wp_update_post( $args );
-
-			if ( ! is_wp_error( $reply_id ) ) {
-				if ( isset( $safe_content ) ) {
-					update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
-				}
-
-				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
-				update_post_meta( $topic_id, 'fmwp_last_update', time() );
-			}
-
-			return $reply_id;
 		}
 
 
@@ -949,11 +495,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				wp_send_json_error( __( 'You haven\'t an ability to delete this reply', 'forumwp' ) );
 			}
 
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-			}*/
-			$post_status = array( 'publish' );
-
 			$topic_id = $this->get_topic_id( $_POST['reply_id'] );
 
 			$sub_replies = $this->delete( $_POST['reply_id'] );
@@ -961,84 +502,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$sub_delete = FMWP()->options()->get( 'reply_delete' );
 
 			$child_replies = array();
-			if ( ! empty( $sub_replies ) ) {
-				foreach ( $sub_replies as $reply_id ) {
-					$reply = get_post( $reply_id );
-
-					$subsub_replies = get_posts( array(
-						'post_parent'       => $reply->ID,
-						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => -1,
-						'post_status'       => $post_status,
-						'order_by'          => 'post_date',
-						'order'             => 'desc',
-						'fields'            => array( 'post_author' )
-					) );
-
-					$child = $this->build_replies_avatars( $reply );
-
-					$author = get_userdata( $reply->post_author );
-
-					$can_edit = false;
-					if ( is_user_logged_in() ) {
-						$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
+			if ( $sub_delete == 'change_level' ) {
+				if ( ! empty( $sub_replies ) ) {
+					foreach ( $sub_replies as $reply_id ) {
+						$reply = get_post( $reply_id );
+						$child_replies[] = $this->response_data( $reply );
 					}
-
-					$can_unreport = false;
-					if ( is_user_logged_in() ) {
-						$can_unreport = FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID );
-					}
-
-					$author_tags = $this->get_author_tags( $reply );
-
-					$dropdown_actions = $this->actions_list( $reply, get_current_user_id() );
-
-					$child_data = array(
-						'reply_id'          => $reply_id,
-						'post_parent'       => $reply->post_parent,
-						'content'           => nl2br( $reply->post_content ),
-						'permalink'         => get_permalink( $reply_id ),
-						'author'            => FMWP()->user()->display_name( $author ),
-						'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
-						'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
-						'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
-						'beauty_date'       => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $reply->post_date ) ) ),
-						'mention'           => '@' . $author->user_login,
-						'subsub'            => false,
-						'has_children'      => ! empty( $subsub_replies ),
-						'likes'             => $this->get_likes_count( $reply->ID ),
-						'liked'             => $this->is_liked( $reply_id, get_current_user_id() ),
-						'in_bookmark'       => $this->in_bookmarks( $reply_id, get_current_user_id() ),
-						'is_reported'        => false,
-						'is_reported_ms'        => false,
-						'answers'           => $child,
-						'more_answers'      => count( $child ) > 2 ? true : false,
-						'last_reply_date'   => ! empty( $subsub_replies ) ? date_i18n( FMWP()->datetime_format(), strtotime( $subsub_replies[0]->post_date ) ) : '',
-						'total_replies'     => count( $subsub_replies ),
-						'is_trashed'        => $this->is_trashed( $reply_id ),
-						'can_edit'          => $can_edit,
-						'author_tags'       => $author_tags,
-						'author_card'       => FMWP()->user()->generate_card( $author->ID ),
-						'can_unreport'      => $can_unreport,
-						'is_locked'         => false,
-						'is_author'         => ( is_user_logged_in() && $author->ID === get_current_user_id() ),
-						'dropdown_actions'  => $dropdown_actions,
-						'can_actions'       => count( $dropdown_actions ),
-					);
-
-					//Reports data
-					if ( is_user_logged_in() ) {
-						if ( FMWP()->reports()->is_reported_by_user( $reply_id, get_current_user_id() ) ) {
-							$child_data['is_reported'] = true;
-							$child_data['is_reported_ms'] = true;
-						} elseif ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
-							if ( FMWP()->reports()->is_reported( $reply_id ) ) {
-								$child_data['is_reported'] = true;
-							}
-						}
-					}
-
-					$child_replies[] = $child_data;
 				}
 			}
 
@@ -1050,178 +519,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'likes'     => FMWP()->topic()->get_statistics( $topic_id, 'likes' ),
 				)
 			) );
-		}
-
-
-		/**
-		 * Delete Reply handler
-		 *
-		 * @param $reply_id
-		 */
-		function move_to_trash( $reply_id ) {
-			$post = get_post( $reply_id );
-
-			if ( empty( $post ) || is_wp_error( $post ) ) {
-				return;
-			}
-
-			if ( $post->post_status === 'trash' ) {
-				return;
-			}
-
-			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
-
-			wp_update_post( array(
-				'ID'            => $post->ID,
-				'post_status'   => 'trash'
-			) );
-
-			do_action( 'fmwp_after_trash_reply', $reply_id );
-		}
-
-
-		/**
-		 * Restore from Trash Reply handler
-		 *
-		 * @param $reply_id
-		 */
-		function restore( $reply_id ) {
-			$post = get_post( $reply_id );
-
-			if ( empty( $post ) || is_wp_error( $post ) ) {
-				return;
-			}
-
-			if ( $post->post_status !== 'trash' ) {
-				return;
-			}
-
-			$prev_status = get_post_meta( $post->ID, 'fmwp_prev_status', true );
-			if ( empty( $prev_status ) ) {
-				$prev_status = 'publish';
-			}
-
-			wp_update_post( array(
-				'ID'            => $post->ID,
-				'post_status'   => $prev_status
-			) );
-
-			delete_post_meta( $post->ID, 'fmwp_prev_status' );
-
-			do_action( 'fmwp_after_restore_reply', $post->ID );
-		}
-
-
-		/**
-		 * Delete Reply handler
-		 *
-		 * @param $reply_id
-		 * @return array
-		 */
-		function delete( $reply_id ) {
-			$reply = get_post( $reply_id );
-
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-			}*/
-			$post_status = array( 'publish' );
-
-			$replies_delta = 0;
-
-			if ( ! empty( $reply ) && ! is_wp_error( $reply ) ) {
-				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
-
-				update_post_meta( $topic_id, 'fmwp_last_update', time() );
-
-				$replies_count = get_post_meta( $topic_id, 'fmwp_count_replies', true );
-				$replies_count = empty( $replies_count ) ? 0 : $replies_count;
-
-				$replies_delta--;
-				wp_delete_post( $reply_id );
-
-				$sub_delete = FMWP()->options()->get( 'reply_delete' );
-				if ( $sub_delete === 'sub_delete' ) {
-					$child_replies = get_posts( array(
-						'post_parent'       => $reply_id,
-						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => -1,
-						'post_status'       => $post_status,
-						'fields'            => 'ids'
-					) );
-
-					if ( ! empty( $child_replies ) ) {
-						foreach ( $child_replies as $sub_id ) {
-							$replies_delta--;
-							wp_delete_post( $sub_id );
-
-							if ( empty( $reply->post_parent ) ) {
-								$subsub_replies = get_posts( array(
-									'post_parent'       => $sub_id,
-									'post_type'         => 'fmwp_reply',
-									'posts_per_page'    => -1,
-									'post_status'       => $post_status,
-									'fields'            => 'ids'
-								) );
-
-								if ( ! empty( $subsub_replies ) ) {
-									foreach ( $subsub_replies as $subsub_id ) {
-										$replies_delta--;
-										wp_delete_post( $subsub_id );
-									}
-								}
-							}
-						}
-					}
-
-					update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
-
-					return array();
-				} elseif ( $sub_delete === 'change_level' ) {
-					$child_replies = get_posts( array(
-						'post_parent'       => $reply_id,
-						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => -1,
-						'post_status'       => $post_status,
-						'fields'            => 'ids'
-					) );
-
-					if ( ! empty( $child_replies ) ) {
-						foreach ( $child_replies as $sub_id ) {
-							wp_update_post( array(
-								'ID' => $sub_id,
-								'post_parent' => $reply->post_parent
-							) );
-						}
-					}
-
-					update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
-
-					return $child_replies;
-				}
-			}
-
-			return array();
-		}
-
-
-		function ajax_build_preview() {
-			FMWP()->check_ajax_nonce();
-
-			$safe_content = '';
-			if ( $orig_content = trim( $_POST['content'] ) ) {
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-
-				$safe_content = FMWP()->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-			}
-
-			wp_send_json_success( nl2br( $safe_content ) );
 		}
 
 
@@ -1255,27 +552,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$response = apply_filters( 'fmwp_ajax_get_reply_args', $response, $reply );
 
 			wp_send_json_success( $response );
-		}
-
-
-		/**
-		 * @param int $reply_id
-		 * @param string $output
-		 *
-		 * @return bool
-		 */
-		function get_data( $reply_id, $output = ARRAY_A ) {
-			if ( empty( $reply_id ) ) {
-				return false;
-			}
-
-			$reply = get_post( $reply_id, $output );
-
-			if ( empty( $reply ) || is_wp_error( $reply ) ) {
-				return false;
-			}
-
-			return $reply;
 		}
 
 
@@ -1376,6 +652,407 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			} else {
 				wp_send_json_error( __( 'Security Issue', 'forumwp' ) );
 			}
+		}
+
+
+		/**
+		 * Set statuses
+		 */
+		function init_statuses() {
+			$this->post_status = array( 'publish' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$this->post_status[] = 'trash';
+				$this->post_status[] = 'fmwp_spam';
+				$this->post_status[] = 'pending';
+			}
+		}
+
+
+		/**
+		 * @param int $post_ID
+		 * @param \WP_Post $post
+		 * @param bool $update
+		 */
+		function save_post( $post_ID, $post, $update ) {
+			if ( $update ) {
+				return;
+			}
+
+			update_user_meta( $post->post_author, 'fmwp_latest_reply_date', time() );
+
+			update_post_meta( $post_ID, 'fmwp_likes', array() );
+			update_post_meta( $post_ID, 'fmwp_likes_count', 0 );
+		}
+
+
+		/**
+		 * @param \WP_Post $reply
+		 *
+		 * @return array
+		 */
+		function build_replies_avatars( $reply ) {
+			$child = array();
+
+			$args = array(
+				'post_parent'       => $reply->ID,
+				'post_type'         => 'fmwp_reply',
+				'posts_per_page'    => -1,
+				'post_status'       => $this->post_status,
+				'order_by'          => 'post_date',
+				'order'             => 'desc',
+				'fields'            => array( 'post_author' )
+			);
+			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+			$child_replies = get_posts( $args );
+
+			if ( ! empty( $child_replies ) && ! is_wp_error( $child_replies ) ) {
+				foreach ( $child_replies as $child_reply ) {
+
+					$author = get_userdata( $child_reply->post_author );
+					$child[ $author->ID ] = array( 'avatar' => FMWP()->user()->get_avatar( $author->ID, 'inline', 24 ) );
+
+					if ( count( $child ) === 3 ) {
+						break;
+					}
+				}
+			}
+
+			return array_values( $child );
+		}
+
+
+		/**
+		 * Get replies topic ID
+		 *
+		 * @param $reply_id
+		 *
+		 * @return int
+		 */
+		function get_topic_id( $reply_id ) {
+			$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
+			if ( empty( $topic_id ) ) {
+				$topic_id = false;
+			}
+			return (int) $topic_id;
+		}
+
+
+		/**
+		 * @param $reply_id
+		 *
+		 * @return bool
+		 */
+		function has_children( $reply_id ) {
+			$args = array(
+				'post_parent'       => $reply_id,
+				'post_type'         => 'fmwp_reply',
+				'posts_per_page'    => -1,
+				'post_status'       => $this->post_status,
+				'fields'            => 'ids'
+			);
+
+			if ( $this->is_child( $reply_id ) ) {
+				$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
+			} else {
+				$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+			}
+
+			$child_replies = get_posts( $args );
+
+			if ( ! is_wp_error( $child_replies ) && ! empty( $child_replies ) ) {
+				return true;
+			}
+
+			return false;
+		}
+
+
+		/**
+		 * @param $reply_id
+		 *
+		 * @return bool
+		 */
+		function is_child( $reply_id ) {
+			$reply = get_post( $reply_id );
+
+			if ( empty( $reply ) || is_wp_error( $reply ) ) {
+				return false;
+			}
+
+			if ( ! empty( $reply->post_parent ) ) {
+				$post_parent = get_post( $reply->post_parent );
+
+				if ( empty( $post_parent ) || is_wp_error( $post_parent ) ) {
+					return false;
+				} else {
+					return true;
+				}
+			}
+
+			return false;
+		}
+
+
+		/**
+		 * @param array $data
+		 *
+		 * @return int
+		 */
+		function create( $data ) {
+			$topic = get_post( $data['topic_id'] );
+			$author = ! empty( $data['author_id'] ) ? $data['author_id'] : get_current_user_id();
+
+			$args = array(
+				'post_type'     => 'fmwp_reply',
+				'post_status'   => 'publish',
+				'post_title'    => sprintf( __( 'Reply To: %s', 'forumwp' ), $topic->post_title ),
+				'post_content'  => $data['content'],
+				'post_author'   => $author,
+				'post_parent'   => isset( $data['post_parent'] ) ? $data['post_parent'] : 0,
+			);
+
+			$output['link'] = '';
+			if ( trim( $data['content'] ) ) {
+				$orig_content = trim( $data['content'] );
+
+				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+					$safe_content = stripslashes( $orig_content );
+				} else {
+					$safe_content = wp_kses( $orig_content, 'post' );
+				}
+				$safe_content = FMWP()->mention_links( $safe_content );
+
+				// shared a link
+				$safe_content = FMWP()->parse_embed( $safe_content );
+
+				$args['post_content'] = $safe_content;
+			}
+
+			$args = apply_filters( 'fmwp_create_reply_args', $args );
+			$reply_id = wp_insert_post( $args );
+
+			update_post_meta( $reply_id, 'fmwp_forum', $data['forum_id'] );
+			update_post_meta( $reply_id, 'fmwp_topic', $data['topic_id'] );
+
+
+			do_action( 'fmwp_reply_created', $reply_id, $data );
+
+			update_post_meta( $data['topic_id'], 'fmwp_last_update', time() );
+
+			$replies_count = get_post_meta( $data['topic_id'], 'fmwp_count_replies', true );
+			$replies_count = empty( $replies_count ) ? 0 : $replies_count;
+			update_post_meta( $data['topic_id'], 'fmwp_count_replies', $replies_count + 1 );
+
+			$mentions = FMWP()->get_mentions( $orig_content );
+			if ( ! empty( $mentions ) ) {
+				update_post_meta( $reply_id, 'fmwp_mentions', $mentions );
+			}
+
+			if ( isset( $safe_content ) ) {
+				update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
+				$output['orig_content'] = stripslashes_deep( $orig_content );
+			}
+
+			do_action( 'fmwp_reply_create_completed', $reply_id );
+
+			return $reply_id;
+		}
+
+
+		/**
+		 * @param array $data
+		 *
+		 * @return int
+		 */
+		function edit( $data ) {
+			$args = array(
+				'ID'            => $data['reply_id'],
+				'post_content'  => $data['content'],
+			);
+
+			if ( trim( $data['content'] ) ) {
+				$orig_content = trim( $data['content'] );
+				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+					$safe_content = stripslashes( $orig_content );
+				} else {
+					$safe_content = wp_kses( $orig_content, 'post' );
+				}
+
+				$safe_content = FMWP()->mention_links( $safe_content );
+
+				// shared a link
+				$safe_content = FMWP()->parse_embed( $safe_content );
+				$args['post_content'] = $safe_content;
+			}
+
+			$args = apply_filters( 'fmwp_edit_reply_args', $args );
+			$reply_id = wp_update_post( $args );
+
+			if ( ! is_wp_error( $reply_id ) ) {
+				$mentions = FMWP()->get_mentions( $orig_content );
+				if ( ! empty( $mentions ) ) {
+					update_post_meta( $reply_id, 'fmwp_mentions', $mentions );
+				}
+
+				if ( isset( $safe_content ) ) {
+					update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
+				}
+
+				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
+				update_post_meta( $topic_id, 'fmwp_last_update', time() );
+
+				do_action( 'fmwp_reply_edit_completed', $reply_id );
+			}
+
+			return $reply_id;
+		}
+
+
+		/**
+		 * Delete Reply handler
+		 *
+		 * @param $reply_id
+		 */
+		function move_to_trash( $reply_id ) {
+			$post = get_post( $reply_id );
+
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return;
+			}
+
+			if ( $post->post_status === 'trash' ) {
+				return;
+			}
+
+			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
+
+			wp_update_post( array(
+				'ID'            => $post->ID,
+				'post_status'   => 'trash'
+			) );
+
+			do_action( 'fmwp_after_trash_reply', $reply_id );
+		}
+
+
+		/**
+		 * Restore from Trash Reply handler
+		 *
+		 * @param $reply_id
+		 */
+		function restore( $reply_id ) {
+			$post = get_post( $reply_id );
+
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return;
+			}
+
+			if ( $post->post_status !== 'trash' ) {
+				return;
+			}
+
+			$prev_status = get_post_meta( $post->ID, 'fmwp_prev_status', true );
+			if ( empty( $prev_status ) ) {
+				$prev_status = 'publish';
+			}
+
+			wp_update_post( array(
+				'ID'            => $post->ID,
+				'post_status'   => $prev_status
+			) );
+
+			delete_post_meta( $post->ID, 'fmwp_prev_status' );
+
+			do_action( 'fmwp_after_restore_reply', $post->ID );
+		}
+
+
+		/**
+		 * Delete Reply handler
+		 *
+		 * @param $reply_id
+		 * @return array
+		 */
+		function delete( $reply_id ) {
+			$reply = get_post( $reply_id );
+
+			$post_status = array( 'publish' );
+
+			$replies_delta = 0;
+
+			if ( ! empty( $reply ) && ! is_wp_error( $reply ) ) {
+				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
+
+				update_post_meta( $topic_id, 'fmwp_last_update', time() );
+
+				$replies_count = get_post_meta( $topic_id, 'fmwp_count_replies', true );
+				$replies_count = empty( $replies_count ) ? 0 : $replies_count;
+
+				$replies_delta--;
+				wp_delete_post( $reply_id );
+
+				$sub_delete = FMWP()->options()->get( 'reply_delete' );
+				if ( $sub_delete === 'sub_delete' ) {
+					$child_replies = get_posts( array(
+						'post_parent'       => $reply_id,
+						'post_type'         => 'fmwp_reply',
+						'posts_per_page'    => -1,
+						'post_status'       => $post_status,
+						'fields'            => 'ids'
+					) );
+
+					if ( ! empty( $child_replies ) ) {
+						foreach ( $child_replies as $sub_id ) {
+							$replies_delta--;
+							wp_delete_post( $sub_id );
+
+							if ( empty( $reply->post_parent ) ) {
+								$subsub_replies = get_posts( array(
+									'post_parent'       => $sub_id,
+									'post_type'         => 'fmwp_reply',
+									'posts_per_page'    => -1,
+									'post_status'       => $post_status,
+									'fields'            => 'ids'
+								) );
+
+								if ( ! empty( $subsub_replies ) ) {
+									foreach ( $subsub_replies as $subsub_id ) {
+										$replies_delta--;
+										wp_delete_post( $subsub_id );
+									}
+								}
+							}
+						}
+					}
+
+					update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
+
+					return array();
+				} elseif ( $sub_delete === 'change_level' ) {
+					$child_replies = get_posts( array(
+						'post_parent'       => $reply_id,
+						'post_type'         => 'fmwp_reply',
+						'posts_per_page'    => -1,
+						'post_status'       => $post_status,
+						'fields'            => 'ids'
+					) );
+
+					if ( ! empty( $child_replies ) ) {
+						foreach ( $child_replies as $sub_id ) {
+							wp_update_post( array(
+								'ID' => $sub_id,
+								'post_parent' => $reply->post_parent
+							) );
+						}
+					}
+
+					update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
+
+					return $child_replies;
+				}
+			}
+
+			return array();
 		}
 
 
@@ -1826,6 +1503,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$items = array_unique( $items );
 
+			$items = apply_filters( 'fmwp_reply_dropdown_actions', $items, $user_id, $reply );
 			return $items;
 		}
 	}

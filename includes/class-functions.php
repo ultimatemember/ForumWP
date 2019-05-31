@@ -9,6 +9,17 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 	 */
 	class FMWP_Functions {
 
+		/**
+		 * @var string
+		 */
+		var $templates_path;
+
+
+		/**
+		 * @var string
+		 */
+		var $theme_templates;
+
 
 		/**
 		 * @var bool CPU Links Structure
@@ -85,6 +96,27 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			$array = array_slice( $array, 0, $index, true ) +
 			       $insert_array +
 			       array_slice( $array, $index, count( $array ) - 1, true );
+
+			return $array;
+		}
+
+
+		/**
+		 * @param $array
+		 * @param $key
+		 * @param $insert_array
+		 *
+		 * @return mixed
+		 */
+		function array_insert_after( $array, $key, $insert_array ) {
+			$index = array_search( $key, array_keys( $array ) );
+			if ( $index === false ) {
+				return $array;
+			}
+
+			$array = array_slice( $array, 0, $index + 1, true ) +
+			       $insert_array +
+			       array_slice( $array, $index + 1, count( $array ) - 1, true );
 
 			return $array;
 		}
@@ -426,7 +458,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 * @return mixed
 		 */
 		function mention_links( $content ) {
-			preg_match_all( '/\@([\S]+)/', $content, $matches );
+			preg_match_all( '/\@([\w]+)/', $content, $matches );
 
 			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
 				foreach ( $matches[1] as $match ) {
@@ -440,13 +472,37 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 							$tag_args[] = "{$arg}=\"{$value}\"";
 						}
 
-						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link" ' . implode( ' ', $tag_args ) . '>@' . $match . '</a>';
+						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link fmwp-mention-link" ' . implode( ' ', $tag_args ) . '>@' . $match . '</a>';
 						$content = str_replace( '@' . $match, $link, $content );
 					}
 				}
 			}
 
 			return $content;
+		}
+
+
+		/**
+		 * Get mentions user IDs
+		 *
+		 * @param $content
+		 *
+		 * @return mixed
+		 */
+		function get_mentions( $content ) {
+			preg_match_all( '/\@([\S]+)/', $content, $matches );
+
+			$users = array();
+			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
+				foreach ( $matches[1] as $match ) {
+					$user = get_user_by( 'login', $match );
+					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
+						$users[] = $user->ID;
+					}
+				}
+			}
+
+			return $users;
 		}
 
 
@@ -531,6 +587,37 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			}
 
 			return false;
+		}
+
+
+		/**
+		 * Get template path
+		 *
+		 * @param $slug
+		 * @return string
+		 */
+		function get_template( $slug ) {
+			$file_list = $this->templates_path . "{$slug}.php";
+			$theme_file = $this->theme_templates . "{$slug}.php";
+
+			if ( file_exists( $theme_file ) ) {
+				$file_list = $theme_file;
+			}
+
+			return $file_list;
+		}
+
+
+		/**
+		 * Load template
+		 *
+		 * @param $slug
+		 * @param $args
+		 */
+		function get_template_part( $slug ) {
+			$template = $this->get_template( $slug );
+
+			load_template( $template, false );
 		}
 	}
 }

@@ -56,6 +56,13 @@ jQuery( document ).ready( function($) {
 					popup.find('input[name="fmwp-forum[subscribe]"]').prop( 'checked', false ).attr( 'checked', false );
 				}
 
+                if ( typeof tinymce != "undefined" ) {
+                    var editor = tinymce.get( 'fmwpforumcontent' );
+                    if( editor && editor instanceof tinymce.Editor ) {
+                        editor.setContent( data.orig_content, {format : 'html'} );
+                    }
+                }
+
 				popup_textarea.val( data.orig_content ).trigger('keyup');
 				$('#fmwpforumcontent-preview').html( data.content );
 
@@ -217,13 +224,4 @@ jQuery( document ).ready( function($) {
 			}
 		});
 	});
-
-
-	function fmwp_rebuild_dropdown( data, obj ) {
-		var dropdown_html = '';
-		jQuery.each( data.dropdown_actions, function( key ) {
-			dropdown_html += '<li><a href="javascript:void(0);" class="' + key + '">' + data.dropdown_actions[ key ] + '</a></li>';
-		});
-		obj.parents('.fmwp-dropdown ul').html( dropdown_html );
-	}
 });

@@ -76,8 +76,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				return false;
 			}
 
-			$forum = FMWP()->forum()->get_data( $forum_id );
-			if ( empty( $forum ) ) {
+			$forum = FMWP()->forum()->exists( $forum_id );
+			if ( ! $forum ) {
 				return false;
 			}
 
@@ -104,8 +104,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				return false;
 			}
 
-			$topic = FMWP()->topic()->get_data( $topic_id );
-			if ( empty( $topic ) ) {
+			$topic = FMWP()->topic()->exists( $topic_id );
+			if ( ! $topic ) {
 				return false;
 			}
 
@@ -132,8 +132,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				return false;
 			}
 
-			$forum = FMWP()->forum()->get_data( $forum_id );
-			if ( empty( $forum ) ) {
+			$forum = FMWP()->forum()->exists( $forum_id );
+			if ( ! $forum ) {
 				return false;
 			}
 
@@ -161,8 +161,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				return false;
 			}
 
-			$topic = FMWP()->topic()->get_data( $topic_id );
-			if ( empty( $topic ) ) {
+			$topic = FMWP()->topic()->exists( $topic_id );
+			if ( ! $topic ) {
 				return false;
 			}
 
@@ -457,7 +457,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			ob_start();
 
-			FMWP()->shortcodes()->get_template_part( 'user_card' );
+			FMWP()->get_template_part( 'user_card' );
 
 			$content = ob_get_clean();
 			return $content;

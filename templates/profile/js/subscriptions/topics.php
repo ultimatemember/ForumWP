@@ -37,7 +37,7 @@
 					<span class="fmwp-profile-subscription-topic-subscribed">
 						<span class="fmwp-topic-subscribe fmwp-topic-subscribed fmwp-tip-n" title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ); ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
 							<i class="far fmwp-fa-bell"></i>
-							<i class="far fmwp-fa-bell-slash"></i>
+							<i class="fas fmwp-fa-bell"></i>
 						</span>
 					</span>
 				</span>

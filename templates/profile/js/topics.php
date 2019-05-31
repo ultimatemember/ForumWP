@@ -1,6 +1,6 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-FMWP()->shortcodes()->get_template_part( 'profile/js/topics-list' ); ?>
+FMWP()->get_template_part( 'profile/js/topics-list' ); ?>
 
 <script type="text/html" id="tmpl-fmwp-profile-topics">
 	<div class="fmwp-profile-topics-wrapper">

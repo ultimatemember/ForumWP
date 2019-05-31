@@ -1,7 +1,8 @@
 var fmwp_forum_categories_page = 2;
 var fmwp_forum_categories_loading = false;
 
-var fmwp_no_forum_categories_template = '<span class="fmwp-no-forum-categories">' + wp.i18n.__( 'It looks like nothing was found at this location.', 'forumwp' ) + '</span>';
+var fmwp_no_forum_categories_template = '<span class="fmwp-no-forum-categories">' + wp.i18n.__( 'No one created the forum categories.', 'forumwp' ) + '</span>';
+var fmwp_no_forum_categories_search_template = '<span class="fmwp-no-forum-categories">' + wp.i18n.__( 'No results found.', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
 
@@ -93,7 +94,11 @@ function fmwp_get_forum_categories( obj, args ) {
 			if ( ! data.categories.length ) {
 				obj.find( '.fmwp-load-more' ).remove();
 				if ( args.page === 1 ) {
-					obj.html( fmwp_no_forum_categories_template );
+					if ( args.search ) {
+                        obj.html( fmwp_no_forum_categories_search_template );
+					} else {
+                        obj.html( fmwp_no_forum_categories_template );
+					}
 				}
 			} else {
 				var template = wp.template( 'fmwp-forum-categories-list' );

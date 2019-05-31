@@ -14,7 +14,7 @@ if ( ! empty( $submenu_items ) ) {
 
 
 <div class="fmwp-profile-likes-wrapper">
-	<?php FMWP()->shortcodes()->get_template_part( 'profile/likes/' . $active_subtab );
+	<?php FMWP()->get_template_part( 'profile/likes/' . $active_subtab );
 
 	FMWP()->ajax_loader( 50 ); ?>
 </div>
