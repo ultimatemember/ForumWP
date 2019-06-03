@@ -5,7 +5,8 @@ if ( ! is_user_logged_in() ) {
 	$unlogged_class = 'fmwp-login-to-action';
 }
 
-$item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'reply'; ?>
+$item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'reply';
+$actions = isset( $fmwp_reply_row_js['actions'] ) ? $fmwp_reply_row_js['actions'] : 'edit'; ?>
 
 <div class="fmwp-reply-row<# if ( data.sub_template ) { #> fmwp-child-reply<# } #><# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-reply-trashed<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-reply-reported<# } #><?php do_action( 'fmwp_js_template_reply_row_classes', $item ) ?>"
 	 data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
@@ -57,7 +58,7 @@ $item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'repl
 					</span>
 				</span>
 				<span class="fmwp-reply-top-actions">
-					<?php if ( is_user_logged_in() ) { ?>
+					<?php if ( is_user_logged_in() && $actions === 'edit' ) { ?>
 						<# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length > 0 ) { #>
 							<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
 								<i class="fas fmwp-fa-angle-down"></i>
@@ -113,7 +114,7 @@ $item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'repl
 						</span>
 					<?php }
 
-					do_action( 'fmwp_reply_footer' ); ?>
+					do_action( 'fmwp_reply_footer', $item ); ?>
 				</div>
 			</div>
 		</div>
