@@ -228,7 +228,10 @@ foreach ( $topic_dropdown_items as $key => &$value ) {
 						<i class="far fmwp-fa-bell"></i>
 						<i class="fas fmwp-fa-bell"></i>
 					</span>
-				<?php } ?>
+				<?php }
+
+				do_action( 'fmwp_topic_footer', $fmwp_topic_args['id'] ); ?>
+
 				<span class="fmwp-topic-sort-wrapper">
 					<label>
 						<?php _e( 'Sort:', 'forumwp' ) ?>

@@ -111,7 +111,9 @@ $item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'repl
 							<i class="far fmwp-fa-bookmark"></i>
 							<i class="fas fmwp-fa-bookmark"></i>
 						</span>
-					<?php } ?>
+					<?php }
+
+					do_action( 'fmwp_reply_footer' ); ?>
 				</div>
 			</div>
 		</div>
