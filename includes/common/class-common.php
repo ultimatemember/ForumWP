@@ -189,7 +189,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			$topic_id = FMWP()->reply()->get_topic_id( $post_id );
 			$topic = get_post( $topic_id );
-
+			$author = get_userdata( $post->post_author );
 			$users = get_post_meta( $post_id, 'fmwp_mentions', true );
 
 			if ( ! empty( $users ) ) {
@@ -205,6 +205,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 							'login_url'     => $this->get_preset_page_link( 'login' ),
 							'site_name'     => get_bloginfo( 'name' ),
 							'site_url'      => get_bloginfo( 'url' ),
+							'display_name'  => $author->display_name,
 						) );
 					}
 				}

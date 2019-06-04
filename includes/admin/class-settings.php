@@ -340,12 +340,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'label' => __( 'Forums Root', 'forumwp' ),
 								),
 								array(
-									'id'            => 'use_forums_root',
-									'type'          => 'checkbox',
-									'label'         => __( 'Use Forums Prefix', 'forumwp' ),
-									'description'   => __( 'Prefix all forum content with the Forums Root slug (Recommended)', 'forumwp' ),
-								),
-								array(
 									'id'    => 'forum_slug',
 									'type'  => 'text',
 									'size'  => 'small',
@@ -509,7 +503,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'reply_throttle'                => 10,
 //				'mentions_new_tab'              => false,
 				'forums_root'                   => 'forums',
-				'use_forums_root'               => true,
 				'forum_slug'                    => 'forum',
 				'topic_slug'                    => 'topic',
 				'topic_tag_slug'                => 'topic-tag',
@@ -534,7 +527,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 			$this->permalink_options = apply_filters( 'fmwp_permalink_options', array(
 				'forums_root',
-				'use_forums_root',
 				'forum_slug',
 				'topic_slug',
 				'topic_tag_slug',

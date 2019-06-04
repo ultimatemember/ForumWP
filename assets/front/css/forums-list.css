@@ -363,10 +363,13 @@
           width: 65px;
           font-size: 0.9em; }
   .fmwp-forums-wrapper .fmwp-forum-actions {
-    position: relative;
-    width: 10px;
     display: flex;
-    align-items: center; }
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: nowrap;
+    position: relative;
+    width: 10px; }
     .fmwp-forums-wrapper .fmwp-forum-actions .fmwp-forum-actions-dropdown {
       display: flex;
       align-items: center;

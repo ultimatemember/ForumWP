@@ -46,6 +46,4 @@
 	<# } else { #>
 		<span class="fmwp-profile-topics-no-likes"><?php _e( 'You have not liked any topics', 'forumwp' ) ?></span>
 	<# } #>
-
-	<?php FMWP()->ajax_loader( 50 ); ?>
 </script>

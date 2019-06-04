@@ -1,6 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$item = isset( $fmwp_forum_row_js['item'] ) ? $fmwp_forum_row_js['item'] : 'forum'; ?>
+$item = isset( $fmwp_forum_row_js['item'] ) ? $fmwp_forum_row_js['item'] : 'forum';
+$actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'] : ''; ?>
 
 <div class="fmwp-forum-row" data-forum_id="{{{<?php echo $item; ?>.forum_id}}}">
 	<div class="fmwp-forum-row-lines">
@@ -63,20 +64,30 @@ $item = isset( $fmwp_forum_row_js['item'] ) ? $fmwp_forum_row_js['item'] : 'foru
 	</div>
 
 	<div class="fmwp-forum-actions">
-		<?php if ( is_user_logged_in() ) { ?>
-			<# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length > 0 ) { #>
-				<span class="fmwp-forum-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-					<i class="fas fmwp-fa-angle-down"></i>
-					<div class="fmwp-dropdown" data-element=".fmwp-forum-actions-dropdown" data-trigger="click">
-						<ul>
-							<# _.each( <?php echo $item; ?>.dropdown_actions, function( title, key, list ) { #>
-								<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
-							<# }); #>
-						</ul>
-					</div>
+		<?php if ( is_user_logged_in() ) {
+			if ( $actions === 'edit' ) { ?>
+				<# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length > 0 ) { #>
+					<span class="fmwp-forum-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+						<i class="fas fmwp-fa-angle-down"></i>
+						<div class="fmwp-dropdown" data-element=".fmwp-forum-actions-dropdown" data-trigger="click">
+							<ul>
+								<# _.each( <?php echo $item; ?>.dropdown_actions, function( title, key, list ) { #>
+									<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+								<# }); #>
+							</ul>
+						</div>
+					</span>
+				<# } #>
+			<?php } elseif ( FMWP()->is_feature_enabled( 'subscriptions' ) && $actions === 'subscription' ) { ?>
+				<span class="fmwp-forum-action-link fmwp-forum-subscribe<# if ( <?php echo $item; ?>.is_subscribed ) { #> fmwp-forum-subscribed<# } #> fmwp-tip-n"
+					  title="<# if ( <?php echo $item; ?>.is_subscribed ) { #><?php esc_attr_e( 'Turn off notifications', 'forumwp' ); ?><# } else { #><?php esc_attr_e( 'Turn on notifications', 'forumwp' ); ?><# } #>"
+					  data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>"
+					  data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
+					<i class="far fmwp-fa-bell"></i>
+					<i class="fas fmwp-fa-bell"></i>
 				</span>
-			<# } #>
-		<?php } ?>
+			<?php }
+		} ?>
 	</div>
 </div>
 

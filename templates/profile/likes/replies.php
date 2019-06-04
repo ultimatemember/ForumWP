@@ -1,49 +1,15 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$user_login = get_query_var( 'fmwp_user' );
-$user = get_user_by( 'login', $user_login );
+global $wp_query;
 
-$reply_likes = FMWP()->reply()->get_likes_by_author( $user->ID, array(
-	'paged'             => 1,
-	'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
-) ); ?>
+$wp_query->query_vars['fmwp_replies_list_js'] = array(
+	'type'          => 'likes',
+	'actions'       => 'like',
+	'show_footer'   => false,
+);
+
+FMWP()->get_template_part( 'js/replies-list' ); ?>
 
 <div class="fmwp-profile-subtab-content fmwp-profile-replies-likes-wrapper">
-	<?php if ( ! empty( $reply_likes ) ) {
-		foreach ( $reply_likes as $reply ) {
-			$topic_id = FMWP()->reply()->get_topic_id( $reply->ID );
-			$topic = get_post( $topic_id );
-			$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-			$forum = get_post( $forum_id ); ?>
-
-			<div class="fmwp-profile-liked-reply-row" data-reply_id="<?php echo esc_attr( $reply->ID ) ?>">
-				<span class="fmwp-profile-liked-reply-title">
-					<a href="<?php echo get_permalink( $topic_id ) ?>"><?php echo $topic->post_title ?></a>
-				</span>
-				<span class="fmwp-profile-liked-reply-forum-title">
-					<a href="<?php echo get_permalink( $forum_id ) ?>"><?php echo $forum->post_title ?></a>
-				</span>
-
-				<span class="fmwp-profile-liked-reply-content-wrapper">
-					<span class="fmwp-profile-liked-reply-content">
-						<?php echo apply_filters( 'the_content', $reply->post_content, $reply->ID ) ?>
-					</span>
-
-					<span class="fmwp-profile-liked-replies-likes">
-						<span class="fmwp-reply-like fmwp-reply-liked fmwp-tip-n" title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
-							<i class="fas fmwp-fa-heart"></i>
-							<i class="far fmwp-fa-heart"></i>
-						</span>
-					</span>
-				</span>
-			</div>
-		<?php } ?>
-
-		<span class="fmwp-load-more"></span>
-
-		<?php FMWP()->ajax_loader( 50 );
-
-	} else { ?>
-		<span class="fmwp-profile-replies-no-likes"><?php _e( 'You have not liked any replies', 'forumwp' ) ?></span>
-	<?php } ?>
+	<div class="fmwp-replies-wrapper"></div>
 </div>

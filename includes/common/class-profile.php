@@ -74,21 +74,6 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			}
 
 			foreach ( $topics as $topic ) {
-				/*$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-				$forum = get_post( $forum_id );
-
-				$data[] = array(
-					'title'         => $topic->post_title,
-					'url'           => get_permalink( $topic->ID ),
-					'content'       => apply_filters( 'the_content', $topic->post_content, $topic->ID ),
-					'forum_url'     => get_permalink( $forum_id ),
-					'forum_title'   => $forum->post_title,
-					'replies'       => FMWP()->topic()->get_statistics( $topic->ID, 'replies' ),
-					'views'         => FMWP()->topic()->get_statistics( $topic->ID, 'views' ),
-					'date'          => human_time_diff( strtotime( $topic->post_date ) ),
-				);*/
-
-
 				$data[] = FMWP()->topic()->response_data( $topic, $post_status );
 			}
 
@@ -113,19 +98,15 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 			) );
 
-			foreach ( $replies as $reply ) {
-				$topic_id = FMWP()->reply()->get_topic_id( $reply->ID );
-				$topic = get_post( $topic_id );
-				$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-				$forum = get_post( $forum_id );
+			$post_status = array( 'publish', 'fmwp_locked' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'pending';
+				$post_status[] = 'fmwp_spam';
+				$post_status[] = 'trash';
+			}
 
-				$data[] = array(
-					'topic_url'     => get_permalink( $topic_id ),
-					'forum_url'     => get_permalink( $forum_id ),
-					'content'       => nl2br( $reply->post_content ),
-					'topic_title'   => $topic->post_title,
-					'forum_title'   => $forum->post_title,
-				);
+			foreach ( $replies as $reply ) {
+				$data[] = FMWP()->reply()->response_data( $reply, $post_status );
 			}
 
 			wp_send_json_success( $data );
@@ -149,22 +130,16 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
 			) );
 
+			$post_status = array( 'publish', 'fmwp_locked' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'pending';
+				$post_status[] = 'fmwp_spam';
+				$post_status[] = 'trash';
+			}
+
 			if ( ! empty( $topic_likes ) ) {
 				foreach ( $topic_likes as $topic ) {
-					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-					$forum = get_post( $forum_id );
-
-					$topics[] = array(
-						'id'            => $topic->ID,
-						'url'           => get_permalink( $topic->ID ),
-						'title'         => $topic->post_title,
-						'content'       => apply_filters( 'the_content', $topic->post_content, $topic->ID ),
-						'forum_url'     => get_permalink( $forum_id ),
-						'forum_title'   => $forum->post_title,
-						'replies'       => FMWP()->topic()->get_statistics( $topic->ID, 'replies' ),
-						'views'         => FMWP()->topic()->get_statistics( $topic->ID, 'views' ),
-						'date'          => human_time_diff( strtotime( $topic->post_date ) ),
-					);
+					$topics[] = FMWP()->topic()->response_data( $topic, $post_status );
 				}
 			}
 
@@ -189,21 +164,16 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 			) );
 
+			$post_status = array( 'publish', 'fmwp_locked' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'pending';
+				$post_status[] = 'fmwp_spam';
+				$post_status[] = 'trash';
+			}
+
 			if ( ! empty( $reply_likes ) ) {
 				foreach ( $reply_likes as $reply ) {
-					$topic_id = FMWP()->reply()->get_topic_id( $reply->ID );
-					$topic = get_post( $topic_id );
-					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-					$forum = get_post( $forum_id );
-
-					$replies[] = array(
-						'id' => $reply->ID,
-						'topic_url'     => get_permalink( $topic_id ),
-						'topic_title'   => $topic->post_title,
-						'forum_url'     => get_permalink( $forum_id ),
-						'forum_title'   => $forum->post_title,
-						'content'       => apply_filters( 'the_content', $reply->post_content, $reply->ID )
-					);
+					$replies[] = FMWP()->reply()->response_data( $reply, $post_status );
 				}
 			}
 
@@ -228,22 +198,16 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
 			) );
 
+			$post_status = array( 'publish', 'fmwp_locked' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'pending';
+				$post_status[] = 'fmwp_spam';
+				$post_status[] = 'trash';
+			}
+
 			if ( ! empty( $topic_bookmarks ) ) {
 				foreach ( $topic_bookmarks as $topic ) {
-					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-					$forum = get_post( $forum_id );
-
-					$topics[] = array(
-						'id'            => $topic->ID,
-						'url'           => get_permalink( $topic->ID ),
-						'title'         => $topic->post_title,
-						'content'       => apply_filters( 'the_content', $topic->post_content, $topic->ID ),
-						'forum_url'     => get_permalink( $forum_id ),
-						'forum_title'   => $forum->post_title,
-						'replies'       => FMWP()->topic()->get_statistics( $topic->ID, 'replies' ),
-						'views'         => FMWP()->topic()->get_statistics( $topic->ID, 'views' ),
-						'date'          => human_time_diff( strtotime( $topic->post_date ) ),
-					);
+					$topics[] = FMWP()->topic()->response_data( $topic, $post_status );
 				}
 			}
 
@@ -268,21 +232,16 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 			) );
 
+			$post_status = array( 'publish', 'fmwp_locked' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'pending';
+				$post_status[] = 'fmwp_spam';
+				$post_status[] = 'trash';
+			}
+
 			if ( ! empty( $reply_bookmarks ) ) {
 				foreach ( $reply_bookmarks as $reply ) {
-					$topic_id = FMWP()->reply()->get_topic_id( $reply->ID );
-					$topic = get_post( $topic_id );
-					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-					$forum = get_post( $forum_id );
-
-					$replies[] = array(
-						'id' => $reply->ID,
-						'topic_url'     => get_permalink( $topic_id ),
-						'topic_title'   => $topic->post_title,
-						'forum_url'     => get_permalink( $forum_id ),
-						'forum_title'   => $forum->post_title,
-						'content'       => apply_filters( 'the_content', $reply->post_content, $reply->ID )
-					);
+					$replies[] = FMWP()->reply()->response_data( $reply, $post_status );
 				}
 			}
 
@@ -308,21 +267,8 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			if ( ! empty( $subscribed_forums ) ) {
-				foreach ( $subscribed_forums as $forum_id ) {
-					$forum = get_post( $forum_id );
-					if ( empty( $forum ) || is_wp_error( $forum ) ) {
-						continue;
-					}
-
-					$forums[] = array(
-						'id'        => $forum_id,
-						'url'       => get_permalink( $forum_id ),
-						'title'     => $forum->post_title,
-						'content'   => apply_filters( 'the_content', $forum->post_content, $forum_id ),
-						'topics'    => FMWP()->forum()->get_statistics( $forum_id, 'topics' ),
-						'posts'     => FMWP()->forum()->get_statistics( $forum_id, 'posts' ),
-						'date'      => human_time_diff( strtotime( $forum->post_date ) ),
-					);
+				foreach ( $subscribed_forums as $forum ) {
+					$forums[] = FMWP()->forum()->response_data( $forum );
 				}
 			}
 
@@ -347,6 +293,13 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
 			) );
 
+			$post_status = array( 'publish', 'fmwp_locked' );
+			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				$post_status[] = 'pending';
+				$post_status[] = 'fmwp_spam';
+				$post_status[] = 'trash';
+			}
+
 			if ( ! empty( $subscribed_topic ) ) {
 				foreach ( $subscribed_topic as $topic_id ) {
 					$topic = get_post( $topic_id );
@@ -354,20 +307,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 						continue;
 					}
 
-					$forum_id = FMWP()->topic()->get_forum_id( $topic->ID );
-					$forum = get_post( $forum_id );
-
-					$topics[] = array(
-						'id'            => $topic->ID,
-						'url'           => get_permalink( $topic->ID ),
-						'title'         => $topic->post_title,
-						'content'       => apply_filters( 'the_content', $topic->post_content, $topic->ID ),
-						'forum_url'     => get_permalink( $forum_id ),
-						'forum_title'   => $forum->post_title,
-						'replies'       => FMWP()->topic()->get_statistics( $topic->ID, 'replies' ),
-						'views'         => FMWP()->topic()->get_statistics( $topic->ID, 'views' ),
-						'date'          => human_time_diff( strtotime( $topic->post_date ) ),
-					);
+					$topics[] = FMWP()->topic()->response_data( $topic, $post_status );
 				}
 			}
 
@@ -677,12 +617,30 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 		 */
 		function tabs_list() {
 			$tabs = array(
-				'topics'        => __( 'Topics', 'forumwp' ),
-				'replies'       => __( 'Replies', 'forumwp' ),
-				'likes'         => __( 'Likes', 'forumwp' ),
-				'bookmarks'     => __( 'Bookmarks', 'forumwp' ),
-				'subscriptions' => __( 'Subscriptions', 'forumwp' ),
-				'edit'          => __( 'Edit Profile', 'forumwp' ),
+				'topics'        => array(
+					'title' => __( 'Topics', 'forumwp' ),
+					'ajax'  => false,
+				),
+				'replies'       => array(
+					'title' => __( 'Replies', 'forumwp' ),
+					'ajax'  => false,
+				),
+				'likes'         => array(
+					'title' => __( 'Likes', 'forumwp' ),
+					'ajax'  => false,
+				),
+				'bookmarks'     => array(
+					'title' => __( 'Bookmarks', 'forumwp' ),
+					'ajax'  => false,
+				),
+				'subscriptions' => array(
+					'title' => __( 'Subscriptions', 'forumwp' ),
+					'ajax'  => false,
+				),
+				'edit'          =>array(
+					'title' => __( 'Edit Profile', 'forumwp' ),
+					'ajax'  => true,
+				),
 			);
 
 			$features = array( 'likes', 'bookmarks', 'subscriptions' );
@@ -752,15 +710,16 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			$menu_items = array();
 
 			$tabs = $this->tabs_list();
-			foreach ( $tabs as $slug => $title ) {
+			foreach ( $tabs as $slug => $data ) {
 				$visible = apply_filters( 'fmwp_profile_tab_visible', true, $slug, $user );
 				if ( ! $visible ) {
 					continue;
 				}
 
 				$menu_items[ $slug ] = array(
-					'title' => $title,
+					'title' => $data['title'],
 					'link'  => FMWP()->user()->get_profile_link( $user->ID, $slug ),
+					'ajax'  => $data['ajax'],
 				);
 			}
 

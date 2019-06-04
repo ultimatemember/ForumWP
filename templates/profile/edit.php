@@ -2,7 +2,7 @@
 
 
 $user_login = get_query_var( 'fmwp_user' );
-$user = get_user_by( 'login', $user_login );
+$user = get_user_by( 'login', urldecode( $user_login ) );
 
 $user_login = ! empty( $_POST['user_login'] ) ? $_POST['user_login'] : $user->user_login;
 $user_email = ! empty( $_POST['user_email'] ) ? $_POST['user_email'] : $user->user_email;

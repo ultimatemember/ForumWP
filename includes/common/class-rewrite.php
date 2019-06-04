@@ -146,7 +146,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			if ( ! empty( $user_login = get_query_var( 'fmwp_user' ) ) ) {
 
-				$user = get_user_by( 'login', $user_login );
+				$user = get_user_by( 'login', urldecode( $user_login ) );
 				if ( empty( $user ) || is_wp_error( $user ) ) {
 					//set 404 is user isn't logged in and user query var is empty
 					global $wp_query;

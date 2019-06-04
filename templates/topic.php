@@ -2,11 +2,13 @@
 
 global $wp_query;
 
+$wp_query->query_vars['fmwp_replies_list_js'] = array(
+	'actions' => 'edit',
+);
+
 FMWP()->get_template_part( 'js/replies-list' );
 
-$wp_query->query_vars['fmwp_reply_row_js'] = array(
-	'item' => 'data',
-);
+$wp_query->query_vars['fmwp_reply_row_js']['item'] = 'data';
 FMWP()->get_template_part( 'js/single-reply-subreplies' );
 
 if ( FMWP()->options()->get( 'topic_tags' ) ) {

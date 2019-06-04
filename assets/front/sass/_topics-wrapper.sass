@@ -1,241 +1,245 @@
-=topics-wrapper
-  .#{$topics}wrapper-heading
-    +flex( row, flex-start, baseline, nowrap )
-    margin: 0 0 5px 0
-    padding: 0 10px 5px 0
-    font-size: 0.8em
-    font-weight: bold
-    border-bottom: solid 1px $border-color
-    .#{$topic}head-line
+=topics-wrapper( $type )
+  @if $type == 'edit'
+    .#{$topics}wrapper-heading
       +flex( row, flex-start, baseline, nowrap )
-      .#{$topic}col-people
-        width: 65px
-        text-align: center
-        padding-right: 5px
-        box-sizing: border-box
-      .#{$topic}col-replies
-        width: 50px
-        text-align: center
-        padding-right: 5px
-        box-sizing: border-box
-      .#{$topic}col-likes
-        width: 50px
-        text-align: center
-        padding-right: 5px
-        box-sizing: border-box
-      .#{$topic}col-views
-        width: 50px
-        text-align: center
-        padding-right: 5px
-        box-sizing: border-box
-      .#{$topic}col-updated
-        width: 70px
-        text-align: center
-        padding-right: 5px
-        box-sizing: border-box
-      &.#{$topic}col-topic
-        width: calc( 100% - 285px )
-
-
-  .#{$topics}wrapper
-    +flex( column, flex-start, stretch, nowrap )
-    margin: 0
-    padding: 0
-    font-size: 14px
-    .#{$forum}no-topics
-      text-align: center
-      width: 100%
-      color: $sub-color
-    .#{$topic}row
-      +flex( row, space-between, stretch, nowrap )
+      margin: 0 0 5px 0
+      padding: 0 10px 5px 0
+      font-size: 0.8em
+      font-weight: bold
       border-bottom: solid 1px $border-color
-      padding: 9px 0
-      .#{$topic}row-lines
-        +flex( row, flex-start, center, nowrap )
-        width: calc( 100% - 10px )
-        .#{$topic}row-line
+      .#{$topic}head-line
+        +flex( row, flex-start, baseline, nowrap )
+        .#{$topic}col-people
+          width: 65px
+          text-align: center
+          padding-right: 5px
+          box-sizing: border-box
+        .#{$topic}col-replies
+          width: 50px
+          text-align: center
+          padding-right: 5px
+          box-sizing: border-box
+        .#{$topic}col-likes
+          width: 50px
+          text-align: center
+          padding-right: 5px
+          box-sizing: border-box
+        .#{$topic}col-views
+          width: 50px
+          text-align: center
+          padding-right: 5px
+          box-sizing: border-box
+        .#{$topic}col-updated
+          width: 70px
+          text-align: center
+          padding-right: 5px
+          box-sizing: border-box
+        &.#{$topic}col-topic
+          width: calc( 100% - 285px )
+
+
+    .#{$topics}wrapper
+      +flex( column, flex-start, stretch, nowrap )
+      margin: 0
+      padding: 0
+      font-size: 14px
+      .#{$forum}no-topics
+        text-align: center
+        width: 100%
+        color: $sub-color
+      .#{$topic}row
+        +flex( row, space-between, stretch, nowrap )
+        border-bottom: solid 1px $border-color
+        padding: 9px 0
+        .#{$topic}row-lines
           +flex( row, flex-start, center, nowrap )
-          &.#{$topic}primary-data
-            width: calc( 100% - 285px )
-          &.#{$topic}statistics-data
-            justify-content: flex-end
-          //.#{$topic}avatar
-          //  margin-right: 20px
-          //  width: 45px
-          //  position: relative
-          //  height: 45px
-          //  img
-          //    width: 45px
-          //    height: 45px
-          .#{$topic}data
-            +flex( column, flex-start, baseline, nowrap )
-            margin: 0 5px 0 0
-            .#{$topic}data-line
-              +flex( row, flex-start, center, nowrap )
-              margin: 0
-              .#{$topic}status-marker
-                margin: 0 7px 0 0
-                font-size: 12px
-                display: none
-              .#{$topic}title-line
-                margin: 0
-                font-size: 1em
-                line-height: 1
-                a
-                  font-weight: bold
-                  +link( $link, $active_link )
-                  &:visited
-                    color: $visited-link
-            .#{$topic}tags-wrapper
-              +flex( row, flex-start, stretch, nowrap )
-              margin: 5px 0 0 0
-              display: none
-              .#{$topic}tag
-                border: 1px solid $border-color
-                +border-radius( 3px,3px,3px,3px )
-                font-size: 0.8em
-                padding: 3px 5px
-                margin-right: 3px
-                line-height: 1
-                cursor: default
-                &.#{$topic}tag-reported, &.#{$topic}tag-trashed
-                  border-color: $trashed-row
-                  color: $trashed-row
-                  display: none
-                &.#{$topic}tag-pending
-                  border-color: $pending-row
-                  color: $pending-row
-                  display: none
-          .#{$topic}replies
+          width: calc( 100% - 10px )
+          .#{$topic}row-line
             +flex( row, flex-start, center, nowrap )
-            position: relative
-            width: 60px
-            margin: 0 5px 0 0
-            font-size: 3px
-            img
-              width: 30px
-              height: 30px
-              margin: auto
-              +box-shadow
-              cursor: pointer
-              &:hover
-                opacity: 0.85
-            //.#{$topic}more-respondents
-            //  border: 1px solid $border-color
-            //  color: $border-color
-            //  font-size: 0.9em
-            //  border-radius: 100%
-            //  width: 30px
-            //  height: 30px
-            //  line-height: 32px
-            //  text-align: center
-            //  +box-shadow
-          .#{$topic}replies-count
-            //display: flex
-            //align-items: center
-            //justify-content: center
-            text-align: center
-            margin-right: 5px
-            width: 45px
-            font-size: 0.9em
-          .#{$topic}likes
-            //display: flex
-            //align-items: center
-            //justify-content: center
-            text-align: center
-            margin-right: 5px
-            width: 45px
-            font-size: 0.9em
-          .#{$topic}views
-            //display: flex
-            //align-items: center
-            //justify-content: center
-            text-align: center
-            margin-right: 5px
-            width: 45px
-            font-size: 0.9em
-          .#{$topic}last-upgrade
-            //display: flex
-            //align-items: center
-            text-align: center
-            margin-right: 5px
-            width: 65px
-            font-size: 0.9em
-
-      .#{$topic}actions
-        +flex( row, flex-end, center, nowrap )
-        position: relative
-        width: 10px
-        .#{$topic}actions-dropdown
-          cursor: pointer
-          color: $sub-color
-          &:hover
-            color: $sub-color-hover
-        .#{$prefix}dropdown
-          top: 30px !important
-
-
-
-      &.#{$topic}tagged
-        .#{$topic}row-lines
-          .#{$topic}row-line
+            &.#{$topic}primary-data
+              width: calc( 100% - 285px )
+            &.#{$topic}statistics-data
+              justify-content: flex-end
             .#{$topic}data
+              +flex( column, flex-start, baseline, nowrap )
+              margin: 0 5px 0 0
+              .#{$topic}data-line
+                +flex( row, flex-start, center, nowrap )
+                margin: 0
+                .#{$topic}status-marker
+                  margin: 0 7px 0 0
+                  font-size: 12px
+                  display: none
+                .#{$topic}title-line
+                  margin: 0
+                  font-size: 1em
+                  line-height: 1
+                  a
+                    font-weight: bold
+                    +link( $link, $active_link )
+                    &:visited
+                      color: $visited-link
               .#{$topic}tags-wrapper
-                display: flex
-      &.#{$topic}trashed
-        .#{$topic}row-lines
-          .#{$topic}row-line
-            .#{$topic}data
-              .#{$topic}tags-wrapper
-                display: flex
+                +flex( row, flex-start, stretch, nowrap )
+                margin: 5px 0 0 0
+                display: none
                 .#{$topic}tag
-                  &.#{$topic}tag-trashed
-                    display: inline
-      &.#{$topic}pending
-        .#{$topic}row-lines
-          .#{$topic}row-line
-            .#{$topic}data
-              .#{$topic}tags-wrapper
-                display: flex
-                .#{$topic}tag
+                  border: 1px solid $border-color
+                  +border-radius( 3px,3px,3px,3px )
+                  font-size: 0.8em
+                  padding: 3px 5px
+                  margin-right: 3px
+                  line-height: 1
+                  cursor: default
+                  &.#{$topic}tag-reported, &.#{$topic}tag-trashed
+                    border-color: $trashed-row
+                    color: $trashed-row
+                    display: none
                   &.#{$topic}tag-pending
+                    border-color: $pending-row
+                    color: $pending-row
+                    display: none
+            .#{$topic}replies
+              +flex( row, flex-start, center, nowrap )
+              position: relative
+              width: 60px
+              margin: 0 5px 0 0
+              font-size: 3px
+              img
+                width: 30px
+                height: 30px
+                margin: auto
+                +box-shadow
+                cursor: pointer
+                &:hover
+                  opacity: 0.85
+            .#{$topic}replies-count
+              text-align: center
+              margin-right: 5px
+              width: 45px
+              font-size: 0.9em
+            .#{$topic}likes
+              text-align: center
+              margin-right: 5px
+              width: 45px
+              font-size: 0.9em
+            .#{$topic}views
+              text-align: center
+              margin-right: 5px
+              width: 45px
+              font-size: 0.9em
+            .#{$topic}last-upgrade
+              text-align: center
+              margin-right: 5px
+              width: 65px
+              font-size: 0.9em
+
+        .#{$topic}actions
+          +flex( row, flex-end, center, nowrap )
+          position: relative
+          width: 10px
+          .#{$topic}actions-dropdown
+            cursor: pointer
+            color: $sub-color
+            &:hover
+              color: $sub-color-hover
+          .#{$prefix}dropdown
+            top: 30px !important
+
+
+
+        &.#{$topic}tagged
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}data
+                .#{$topic}tags-wrapper
+                  display: flex
+        &.#{$topic}trashed
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}data
+                .#{$topic}tags-wrapper
+                  display: flex
+                  .#{$topic}tag
+                    &.#{$topic}tag-trashed
+                      display: inline
+        &.#{$topic}pending
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}data
+                .#{$topic}tags-wrapper
+                  display: flex
+                  .#{$topic}tag
+                    &.#{$topic}tag-pending
+                      display: inline
+        &.#{$topic}reported
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}data
+                .#{$topic}tags-wrapper
+                  display: flex
+                  .#{$topic}tag
+                    &.#{$topic}tag-reported
+                      display: inline
+        &.#{$topic}pinned
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}data
+                .#{$topic}data-line
+                  .#{$topic}pinned-marker
                     display: inline
-      &.#{$topic}reported
-        .#{$topic}row-lines
-          .#{$topic}row-line
-            .#{$topic}data
-              .#{$topic}tags-wrapper
-                display: flex
-                .#{$topic}tag
-                  &.#{$topic}tag-reported
+        &.#{$topic}locked
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}data
+                .#{$topic}data-line
+                  .#{$topic}locked-marker
                     display: inline
-      &.#{$topic}pinned
+        &.#{$topic}announcement
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}data
+                .#{$topic}data-line
+                  .#{$topic}announcement-marker
+                    display: inline
+        &.#{$topic}global
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}data
+                .#{$topic}data-line
+                  .#{$topic}global-marker
+                    display: inline
+      & > :first-child
+        padding: 6px 0 9px 0
+
+  @else
+
+    .#{$topics}wrapper-heading
+      @if $type == 'likes'
+        padding: 0 14px 5px 0
+      @else if $type == 'bookmarks'
+        padding: 0 11px 5px 0
+      @else if $type == 'subscriptions'
+        padding: 0 13px 5px 0
+      @else
+        padding: 0 0 5px 0
+    .#{$topics}wrapper
+      .#{$topic}row
         .#{$topic}row-lines
-          .#{$topic}row-line
-            .#{$topic}data
-              .#{$topic}data-line
-                .#{$topic}pinned-marker
-                  display: inline
-      &.#{$topic}locked
-        .#{$topic}row-lines
-          .#{$topic}row-line
-            .#{$topic}data
-              .#{$topic}data-line
-                .#{$topic}locked-marker
-                  display: inline
-      &.#{$topic}announcement
-        .#{$topic}row-lines
-          .#{$topic}row-line
-            .#{$topic}data
-              .#{$topic}data-line
-                .#{$topic}announcement-marker
-                  display: inline
-      &.#{$topic}global
-        .#{$topic}row-lines
-          .#{$topic}row-line
-            .#{$topic}data
-              .#{$topic}data-line
-                .#{$topic}global-marker
-                  display: inline
-    & > :first-child
-      padding: 6px 0 9px 0
+          @if $type == 'likes'
+            width: calc( 100% - 14px )
+          @else if $type == 'bookmarks'
+            width: calc( 100% - 11px )
+          @else if $type == 'subscriptions'
+            width: calc( 100% - 13px )
+          @else
+            width: 100%
+        .#{$topic}actions
+          @if $type == 'likes'
+            width: 14px
+          @else if $type == 'bookmarks'
+            width: 11px
+          @else if $type == 'subscriptions'
+            width: 13px
+          @else
+            display: none

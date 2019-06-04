@@ -432,7 +432,8 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			}
 
 			$attachments = null;
-			$content_type = apply_filters( 'fmwp_email_template_content_type', 'text/html', $template, $args, $email );
+			$content_type = apply_filters( 'fmwp_email_template_content_type', 'text/plain', $template, $args, $email );
+			//$content_type = apply_filters( 'fmwp_email_template_content_type', 'text/html', $template, $args, $email );
 
 			$headers = 'From: '. FMWP()->options()->get( 'mail_from' ) .' <'. FMWP()->options()->get( 'mail_from_addr' ) .'>' . "\r\n";
 			$headers .= "Content-Type: {$content_type}\r\n";

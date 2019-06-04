@@ -36,8 +36,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			$user = get_userdata( $user_id );
 
+			$username = $user->user_login;
+			/*if ( is_email( $username ) ) {
+				$username = sanitize_user( $user->user_login );
+			}*/
+
 			if ( FMWP()->is_permalinks ) {
-				$link = user_trailingslashit( $profile_page_link ) . urlencode( $user->user_login );
+				$link = user_trailingslashit( $profile_page_link ) . urlencode( $username );
 				if ( ! empty( $tab ) ) {
 					$link .= '/' . $tab;
 
@@ -47,7 +52,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				}
 			} else {
 				$args = array(
-					'fmwp_user' => urlencode( $user->user_login )
+					'fmwp_user' => urlencode( $username )
 				);
 
 				if ( ! empty( $tab ) ) {

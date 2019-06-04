@@ -2,11 +2,17 @@
 
 global $wp_query;
 
+$type = isset( $fmwp_replies_list_js['type'] ) ? $fmwp_replies_list_js['type'] : '';
+$actions = isset( $fmwp_replies_list_js['actions'] ) ? $fmwp_replies_list_js['actions'] : '';
+$show_footer = isset( $fmwp_replies_list_js['show_footer'] ) ? $fmwp_replies_list_js['show_footer'] : true;
+
 $wp_query->query_vars['fmwp_reply_row_js'] = array(
-	'item' => 'reply',
+	'item'          => 'reply',
+	'actions'       => $actions,
+	'show_footer'   => $show_footer,
 ); ?>
 
-<script type="text/html" id="tmpl-fmwp-replies-list">
+<script type="text/html" id="tmpl-fmwp-replies-<?php echo ! empty( $type ) ? esc_attr( $type ) . '-' : ''; ?>list">
 	<# if ( data.replies.length > 0 ) { #>
 		<# _.each( data.replies, function( reply, key, list ) { #>
 	        <?php FMWP()->get_template_part( 'js/reply-row' ); ?>

@@ -160,6 +160,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'is_announcement'   => $this->is_announcement( $topic->ID ),
 				'is_global'         => $this->is_global( $topic->ID ),
 				'is_author'         => ( is_user_logged_in() && $author->ID === get_current_user_id() ),
+				'is_subscribed'     => $this->is_subscribed( $topic->ID, get_current_user_id() ),
+				'liked'             => $this->is_liked( $topic->ID, get_current_user_id() ),
+				'in_bookmark'       => $this->in_bookmarks( $topic->ID, get_current_user_id() ),
 			);
 
 			//Reports data
@@ -192,8 +195,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$forum_id = get_post_meta( $topic->ID, 'fmwp_forum', true );
 				$forum = get_post( $forum_id );
 
-				$topic_args['forum'] = $forum->post_title;
-				$topic_args['forum_permalink'] = get_permalink( $forum->ID );
+				if ( ! empty( $forum ) && ! is_wp_error( $forum ) ) {
+					$topic_args['forum'] = $forum->post_title;
+					$topic_args['forum_permalink'] = get_permalink( $forum->ID );
+				}
 			}
 
 			return $topic_args;
@@ -1922,7 +1927,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
 				'post_status'       => $post_status,
-				'includes'          => $subscribed_topics,
+				'include'           => $subscribed_topics,
 				'order'             => 'desc',
 			), $args );
 

@@ -1,5 +1,10 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
+global $wp_query;
+
+$wp_query->query_vars['fmwp_topics_list_js'] = array(
+	'actions'   => 'edit',
+);
 
 FMWP()->get_template_part( 'js/topics-list' );
 

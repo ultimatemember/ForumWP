@@ -1,8 +1,14 @@
-=forums-wrapper
+=forums-wrapper( $type )
+
   .#{$forums}wrapper-heading
     +flex( row, flex-start, baseline, nowrap )
     margin: 0 0 5px 0
-    padding: 0 10px 5px 0
+    @if $type == 'edit'
+      padding: 0 10px 5px 0
+    @else if $type == 'subscriptions'
+      padding: 0 13px 5px 0
+    @else
+      padding: 0 0 5px 0
     font-size: 0.8em
     font-weight: bold
     border-bottom: solid 1px $border-color
@@ -41,7 +47,10 @@
       border-bottom: 1px solid $border-color
       .#{$forum}row-lines
         +flex( row, flex-start, center, nowrap )
-        width: calc( 100% - 10px )
+        @if $type == 'edit'
+          width: calc( 100% - 10px )
+        @else if $type == 'subscriptions'
+          width: calc( 100% - 13px )
         .#{$forum}row-line
           +flex( row, flex-start, center, nowrap )
           &.#{$forum}primary-data
@@ -99,29 +108,6 @@
                     display: none
             .#{$forum}latest-topic
               font-size: 0.9em
-          //.#{$forum}replies
-          //  +flex( row, flex-start, center, nowrap )
-          //  width: 63px
-          //  position: relative
-          //  margin: 0 5px 0 0
-          //  img
-          //    width: 30px
-          //    height: 30px
-          //    margin-right: 3px
-          //    +box-shadow
-          //    cursor: pointer
-          //    &:hover
-          //      opacity: 0.85
-            //.#{$forum}more-respondents
-            //  border: 1px solid $border-color
-            //  color: $border-color
-            //  font-size: 0.9em
-            //  border-radius: 100%
-            //  width: 30px
-            //  height: 30px
-            //  line-height: 32px
-            //  text-align: center
-            //  +box-shadow
           .#{$forum}replies-count
             text-align: center
             margin-right: 5px
@@ -139,10 +125,12 @@
             font-size: 0.9em
 
     .#{$forum}actions
+      +flex( row, flex-end, center, nowrap )
       position: relative
-      width: 10px
-      display: flex
-      align-items: center
+      @if $type == 'edit'
+        width: 10px
+      @else if $type == 'subscriptions'
+        width: 13px
       .#{$forum}actions-dropdown
         display: flex
         align-items: center

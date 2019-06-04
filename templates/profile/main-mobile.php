@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
 $user_login = get_query_var( 'fmwp_user' );
-$user = get_user_by( 'login', $user_login );
+$user = get_user_by( 'login', urldecode( $user_login ) );
 
 $active_tab = get_query_var( 'fmwp_profiletab' );
 $active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
@@ -95,7 +95,7 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 					if ( empty( $submenu_items ) ) {
 						FMWP()->get_template_part( 'profile/' . $active_tab );
 					} else {
-						FMWP()->get_template_part( 'profile/' . $active_tab . '/main' );
+//						FMWP()->get_template_part( 'profile/' . $active_tab . '/main' );
 					}
 
 				} else {

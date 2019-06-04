@@ -4,8 +4,19 @@
 @import "suggest"
 @import "dropdown"
 @import "notice"
+@import "forums-wrapper"
 @import "topics-wrapper"
 @import "topics-wrapper-mobile"
+@import "replies-wrapper"
+
+$tabs: ( 'topics', 'replies', 'likes', 'bookmarks', 'subscriptions', 'edit' )
+$subtabs_arr: ( likes:( 'topics', 'replies' ), bookmarks:( 'topics', 'replies' ), subscriptions:( 'forums', 'topics' ) )
+
+=tabs-css
+  @each $tab in $tabs
+    &[data-active_tab="#{$tab}"]
+      .#{$profile}#{$tab}-content
+        display: flex
 
 body.#{$prefix}page-profile
   .#{$profile}wrapper
@@ -60,432 +71,192 @@ body.#{$prefix}page-profile
         padding: 0
         position: relative
         min-height: 240px
+        display: none
+        .#{$profile}subtab-content
+          +flex( column, flex-start, stretch, nowrap )
+          display: none
+        @each $tab, $subtabs in $subtabs_arr
+          @each $subtab in $subtabs
+            &[data-active_subtab="#{$subtab}"]
+              .#{$profile}#{$subtab}-#{$tab}-wrapper
+                display: flex
+      +tabs-css
 
       .#{$prefix}ajax-loading
         display: none
-  @import "mobile-profile"
 
-  .#{$profile}submenu
-    margin: 0 0 15px 0
-    padding: 0
-    +flex( row, flex-start, flex-end, nowrap )
-    li
-      list-style: none
-      border-bottom: 1px solid $border-color
-      padding: 3px 10px
-      a
-        +link( $link, $active-link )
-      &.#{$prefix}active-tab, &.#{$prefix}trigger-active
-        border: 1px solid $border-color
-        border-bottom: none
-        padding: 7px 10px 3px
+    .#{$profile}submenu
+      margin: 0 0 15px 0
+      padding: 0
+      +flex( row, flex-start, flex-end, nowrap )
+      li
+        list-style: none
+        border-bottom: 1px solid $border-color
+        padding: 3px 10px
         a
-          font-weight: bold
+          +link( $link, $active-link )
+        &.#{$prefix}active-tab, &.#{$prefix}trigger-active
+          border: 1px solid $border-color
+          border-bottom: none
+          padding: 7px 10px 3px
+          a
+            font-weight: bold
 
 
-  .#{$profile}topics-wrapper
-    +flex( column, flex-start, stretch, nowrap )
-    +topics-wrapper
+    +topics-wrapper( 'edit' )
+    +replies-wrapper( 'edit' )
+
+    .#{$profile}topics-content
+      +topics-wrapper('')
+
+    .#{$profile}replies-content
+      +replies-wrapper('')
+
+    .#{$profile}topics-likes-wrapper
+      +topics-wrapper( 'likes' )
+
+      .#{$topic}like
+        cursor: pointer
+        &:hover
+          color: $active-like
+        .#{$prefix}fa-heart.far
+          display: inline
+        .#{$prefix}fa-heart.fas
+          display: none
+        &.#{$topic}liked
+          color: $like
+          &:hover
+            color: $active-like
+          .#{$prefix}fa-heart.fas
+            display: inline
+          .#{$prefix}fa-heart.far
+            display: none
+    .#{$profile}replies-likes-wrapper
+      +replies-wrapper( 'likes' )
+
+      .#{$reply}row
+        .#{$reply}base
+          .#{$reply}data
+            .#{$reply}top
+              .#{$reply}top-actions
+                .#{$reply}like
+                  cursor: pointer
+                  &:hover
+                    color: $active-like
+                  .#{$prefix}fa-heart.far
+                    display: inline
+                  .#{$prefix}fa-heart.fas
+                    display: none
+                  &.#{$reply}liked
+                    color: $like
+                    &:hover
+                      color: $active-like
+                    .#{$prefix}fa-heart.fas
+                      display: inline
+                    .#{$prefix}fa-heart.far
+                      display: none
+    .#{$profile}topics-bookmarks-wrapper
+      +topics-wrapper( 'bookmarks' )
+
+      .#{$topic}bookmark
+        cursor: pointer
+        i
+          color: $sub-color
+          &:hover
+            color: $sub-color-hover
+        .#{$prefix}fa-bookmark.far
+          display: inline
+        .#{$prefix}fa-bookmark.fas
+          display: none
+        &.#{$topic}bookmarked
+          .#{$prefix}fa-bookmark.fas
+            display: inline
+          .#{$prefix}fa-bookmark.far
+            display: none
+    .#{$profile}replies-bookmarks-wrapper
+      +replies-wrapper( 'bookmarks' )
+
+      .#{$reply}bookmark
+        cursor: pointer
+        .#{$prefix}fa-bookmark.far
+          display: block
+        .#{$prefix}fa-bookmark.fas
+          display: none
+        &.#{$reply}bookmarked
+          .#{$prefix}fa-bookmark.fas
+            display: block
+          .#{$prefix}fa-bookmark.far
+            display: none
+    .#{$profile}forums-subscriptions-wrapper
+      +forums-wrapper( 'subscriptions' )
+
+      .#{$forum}subscribe
+        cursor: pointer
+        i
+          color: $sub-color
+          &:hover
+            color: $sub-color-hover
+        .fas.#{$prefix}fa-bell
+          display: none
+        .far.#{$prefix}fa-bell
+          display: inline
+        &.#{$forum}subscribed
+          .far.#{$prefix}fa-bell
+            display: none
+          .fas.#{$prefix}fa-bell
+            display: inline
+    .#{$profile}topics-subscriptions-wrapper
+      +topics-wrapper( 'subscriptions' )
+
+      .#{$topic}subscribe
+        cursor: pointer
+        i
+          color: $sub-color
+          &:hover
+            color: $sub-color-hover
+        .fas.#{$prefix}fa-bell
+          display: none
+        .far.#{$prefix}fa-bell
+          display: inline
+        &.#{$topic}subscribed
+          .far.#{$prefix}fa-bell
+            display: none
+          .fas.#{$prefix}fa-bell
+            display: inline
+
     +topics-wrapper-mobile
 
-    .#{$profile}topic-row
+    ##{$prefix}edit-profile
       +flex( column, flex-start, stretch, nowrap )
-      width: 100%
-      margin: 0 0 15px 0
-      padding: 5px 10px 5px 0
-      border-bottom: 1px solid $border-color
-      .#{$profile}topic-title
-        +flex( row, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0
+      p
+        +flex( row, space-between, center, nowrap )
+        line-height: 1.5
+        font-size: 1em
+        margin: 0 0 10px 0
         padding: 0
-        text-align: left
-        a
-          +link( $link, $active-link )
-          font-weight: bold
-          font-size: 1.2em
-      .#{$profile}topic-content
-        width: 100%
-      .#{$profile}topic-stats
-        +flex( row, flex-start, stretch, nowrap )
-        width: 100%
-        & > span
-          width: 25%
-        .#{$prefix}topic-stats
-          color: $sub-color
-
-
-  .#{$profile}replies-wrapper
-    +flex( column, flex-start, stretch, nowrap )
-    .#{$profile}reply-row
-      +flex( column, flex-start, stretch, nowrap )
-      width: 100%
-      margin: 0 0 15px 0
-      padding: 5px 10px 5px 0
-      border-bottom: 1px solid $border-color
-      .#{$profile}topic-title
-        +flex( row, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0
-        padding: 0
-        text-align: left
-        a
-          +link( $link, $active-link )
-          font-weight: bold
-          font-size: 1.2em
-      .#{$profile}forum-title
-        +flex( row, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0
-        padding: 0
-        text-align: left
-        a
-          +link( $link, $active-link )
-      .#{$profile}reply-content
-        width: 100%
-
-
-  .#{$profile}likes-wrapper
-    +flex( column, flex-start, stretch, nowrap )
-    .#{$profile}topics-likes-wrapper
-      margin: 0 0 20px 0
-      .#{$profile}liked-topic-row
-        +flex( column, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0 0 15px 0
-        padding: 5px 10px 5px 0
-        border-bottom: 1px solid $border-color
-        .#{$profile}liked-topic-title
-          +flex( row, flex-start, stretch, nowrap )
-          width: 100%
-          margin: 0 0 10px 0
-          padding: 0
-          text-align: left
-          a
-            +link( $link, $active-link )
-            font-weight: bold
-            font-size: 1.2em
-        .#{$profile}liked-topic-content-wrapper
-          +flex( row, flex-start, stretch, nowrap )
-          .#{$profile}liked-topic-content
-            width: calc( 100% - 20px )
-            word-break: break-word
-            .#{$profile}topic-stats
-              +flex( row, flex-start, stretch, nowrap )
-              width: 100%
-              & > span
-                width: 25%
-              .#{$prefix}topic-stats
-                color: $sub-color
-            .#{$profile}topic-stats
-              +flex( row, flex-start, stretch, nowrap )
-              width: 100%
-              & > span
-                width: 25%
-              .#{$prefix}topic-stats
-                color: $sub-color
-          .#{$profile}liked-topic-likes
-            +flex( column, flex-start, stretch, nowrap )
-            width: 16px
-            margin-left: 4px
-            span.#{$topic}like
-              cursor: pointer
-              &:hover
-                color: $active-like
-              .#{$prefix}fa-heart.far
-                display: inline
-              .#{$prefix}fa-heart.fas
-                display: none
-              &.#{$topic}liked
-                color: $like
-                &:hover
-                  color: $active-like
-                .#{$prefix}fa-heart.fas
-                  display: inline
-                .#{$prefix}fa-heart.far
-                  display: none
-    .#{$profile}replies-likes-wrapper
-      margin: 0 0 20px 0
-      .#{$profile}liked-reply-row
-        +flex( column, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0 0 15px 0
-        padding: 5px 10px 5px 0
-        border-bottom: 1px solid $border-color
-        .#{$profile}liked-reply-title
-          +flex( row, flex-start, stretch, nowrap )
-          width: 100%
-          margin: 0 0 5px 0
-          padding: 0
-          text-align: left
-          a
-            +link( $link, $active-link )
-            font-weight: bold
-            font-size: 1.2em
-        .#{$profile}liked-reply-forum-title
-          +flex( row, flex-start, stretch, nowrap )
-          width: 100%
-          margin: 0 0 10px 0
-          padding: 0
-          text-align: left
-          a
-            +link( $link, $active-link )
-        .#{$profile}liked-reply-content-wrapper
-          +flex( row, flex-start, stretch, nowrap )
-          .#{$profile}liked-reply-content
-            width: calc( 100% - 20px )
-            word-break: break-word
-          .#{$profile}liked-replies-likes
-            +flex( column, flex-start, stretch, nowrap )
-            width: 16px
-            margin-left: 4px
-            span.#{$reply}like
-              cursor: pointer
-              &:hover
-                color: $active-like
-              .#{$prefix}fa-heart.far
-                display: inline
-              .#{$prefix}fa-heart.fas
-                display: none
-              &.#{$reply}liked
-                color: $like
-                &:hover
-                  color: $active-like
-                .#{$prefix}fa-heart.fas
-                  display: inline
-                .#{$prefix}fa-heart.far
-                  display: none
-
-
-  .#{$profile}bookmarks-wrapper
-    +flex( column, flex-start, stretch, nowrap )
-    .#{$profile}topics-bookmarks-wrapper
-      margin: 0 0 20px 0
-      .#{$profile}bookmark-topic-row
-        +flex( column, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0 0 15px 0
-        padding: 5px 10px 5px 0
-        border-bottom: 1px solid $border-color
-        .#{$profile}bookmark-topic-title
-          +flex( row, flex-start, stretch, nowrap )
-          width: 100%
-          margin: 0 0 10px 0
-          padding: 0
-          text-align: left
-          a
-            +link( $link, $active-link )
-            font-weight: bold
-            font-size: 1.2em
-        .#{$profile}bookmark-topic-content-wrapper
-          +flex( row, flex-start, stretch, nowrap )
-          .#{$profile}bookmark-topic-content
-            width: calc( 100% - 20px )
-            word-break: break-word
-            .#{$profile}topic-stats
-              +flex( row, flex-start, stretch, nowrap )
-              width: 100%
-              & > span
-                width: 25%
-              .#{$prefix}topic-stats
-                color: $sub-color
-            .#{$profile}topic-stats
-              +flex( row, flex-start, stretch, nowrap )
-              width: 100%
-              & > span
-                width: 25%
-              .#{$prefix}topic-stats
-                color: $sub-color
-          .#{$profile}bookmark-topic-bookmarks
-            +flex( column, flex-start, stretch, nowrap )
-            width: 16px
-            margin-left: 4px
-            text-align: right
-            span.#{$topic}bookmark
-              cursor: pointer
-              .#{$prefix}fa-bookmark.far
-                display: block
-              .#{$prefix}fa-bookmark.fas
-                display: none
-              &.#{$topic}bookmarked
-                .#{$prefix}fa-bookmark.fas
-                  display: block
-                .#{$prefix}fa-bookmark.far
-                  display: none
-    .#{$profile}replies-bookmarks-wrapper
-      margin: 0 0 20px 0
-      .#{$profile}bookmark-reply-row
-        +flex( column, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0 0 15px 0
-        padding: 5px 10px 5px 0
-        border-bottom: 1px solid $border-color
-        .#{$profile}bookmark-reply-title
-          +flex( row, flex-start, stretch, nowrap )
-          width: 100%
-          margin: 0 0 5px 0
-          padding: 0
-          text-align: left
-          a
-            +link( $link, $active-link )
-            font-weight: bold
-            font-size: 1.2em
-        .#{$profile}bookmark-reply-forum-title
-          +flex( row, flex-start, stretch, nowrap )
-          width: 100%
-          margin: 0 0 10px 0
-          padding: 0
-          text-align: left
-          a
-            +link( $link, $active-link )
-        .#{$profile}bookmark-reply-content-wrapper
-          +flex( row, flex-start, stretch, nowrap )
-          .#{$profile}bookmark-reply-content
-            width: calc( 100% - 20px )
-            word-break: break-word
-          .#{$profile}bookmark-reply-bookmarks
-            +flex( column, flex-start, stretch, nowrap )
-            text-align: right
-            width: 16px
-            margin-left: 4px
-            span.#{$reply}bookmark
-              cursor: pointer
-              .#{$prefix}fa-bookmark.far
-                display: block
-              .#{$prefix}fa-bookmark.fas
-                display: none
-              &.#{$reply}bookmarked
-                .#{$prefix}fa-bookmark.fas
-                  display: block
-                .#{$prefix}fa-bookmark.far
-                  display: none
-
-
-  .#{$profile}subscriptions-wrapper
-    +flex( column, flex-start, stretch, nowrap )
-    .#{$profile}forums-subscriptions-wrapper
-      margin: 0 0 20px 0
-      .#{$profile}subscription-forum-row
-        +flex( column, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0 0 15px 0
-        padding: 5px 10px 5px 0
-        border-bottom: 1px solid $border-color
-        .#{$profile}subscription-forum-title
-          +flex( row, flex-start, stretch, nowrap )
-          width: 100%
-          margin: 0 0 5px 0
-          padding: 0
-          text-align: left
-          a
-            +link( $link, $active-link )
-            font-weight: bold
-            font-size: 1.2em
-        .#{$profile}subscription-forum-content-wrapper
-          +flex( row, flex-start, stretch, nowrap )
-          .#{$profile}subscription-forum-content
-            width: calc( 100% - 20px )
-            word-break: break-word
-            .#{$profile}forum-stats
-              +flex( row, flex-start, stretch, nowrap )
-              width: 100%
-              & > span
-                width: 25%
-              .#{$prefix}forum-stats
-                color: $sub-color
-          .#{$profile}subscription-forum-subscribed
-            +flex( column, flex-start, stretch, nowrap )
-            text-align: right
-            width: 16px
-            margin-left: 4px
-            span.#{$forum}subscribe
-              cursor: pointer
-              .fas.#{$prefix}fa-bell
-                display: none
-              .far.#{$prefix}fa-bell
-                display: inline
-              &.#{$forum}subscribed
-                .far.#{$prefix}fa-bell
-                  display: none
-                .fas.#{$prefix}fa-bell
-                  display: inline
-    .#{$profile}topics-subscriptions-wrapper
-      margin: 0 0 20px 0
-      .#{$profile}subscription-topic-row
-        +flex( column, flex-start, stretch, nowrap )
-        width: 100%
-        margin: 0 0 15px 0
-        padding: 5px 10px 5px 0
-        border-bottom: 1px solid $border-color
-        .#{$profile}subscription-topic-title
-          +flex( row, flex-start, stretch, nowrap )
-          width: 100%
-          margin: 0 0 10px 0
-          padding: 0
-          text-align: left
-          a
-            +link( $link, $active-link )
-            font-weight: bold
-            font-size: 1.2em
-        .#{$profile}subscription-topic-content-wrapper
-          +flex( row, flex-start, stretch, nowrap )
-          .#{$profile}subscription-topic-content
-            width: calc( 100% - 20px )
-            word-break: break-word
-            .#{$profile}topic-stats
-              +flex( row, flex-start, stretch, nowrap )
-              width: 100%
-              & > span
-                width: 25%
-              .#{$prefix}topic-stats
-                color: $sub-color
-          .#{$profile}subscription-topic-subscribed
-            +flex( column, flex-start, stretch, nowrap )
-            width: 16px
-            margin-left: 4px
-            text-align: right
-            span.#{$topic}subscribe
-              cursor: pointer
-              .fas.#{$prefix}fa-bell
-                display: none
-              .far.#{$prefix}fa-bell
-                display: inline
-              &.#{$topic}subscribed
-                .far.#{$prefix}fa-bell
-                  display: none
-                .fas.#{$prefix}fa-bell
-                  display: inline
-
-
-  ##{$prefix}edit-profile
-    +flex( column, flex-start, stretch, nowrap )
-    p
-      +flex( row, space-between, center, nowrap )
-      line-height: 1.5
-      font-size: 1em
-      margin: 0 0 10px 0
-      padding: 0
-      label
-        max-width: 25%
-        cursor: pointer
-        vertical-align: middle
-      &:not( .fmwp-submit-row )
-        input, select, textarea
-          width: 75%
-      &.fmwp-submit-row
-        input
-          width: auto
-      @media screen and (max-width: 640px)
-        +flex( column, flex-start, stretch, nowrap )
         label
-          max-width: none
+          max-width: 25%
+          cursor: pointer
+          vertical-align: middle
         &:not( .fmwp-submit-row )
           input, select, textarea
-            width: 100%
+            width: 75%
         &.fmwp-submit-row
           input
             width: auto
-      &.#{$prefix}align-top
-        +flex( row, space-between, baseline, nowrap )
         @media screen and (max-width: 640px)
           +flex( column, flex-start, stretch, nowrap )
+          label
+            max-width: none
+          &:not( .fmwp-submit-row )
+            input, select, textarea
+              width: 100%
+          &.fmwp-submit-row
+            input
+              width: auto
+        &.#{$prefix}align-top
+          +flex( row, space-between, baseline, nowrap )
+          @media screen and (max-width: 640px)
+            +flex( column, flex-start, stretch, nowrap )
+
+  @import "mobile-profile"

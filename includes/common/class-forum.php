@@ -173,6 +173,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				'latest_topic'      => $last_topic,
 				'latest_topic_url'  => $last_topic_url,
 				'people'            => $people,
+				'is_subscribed'     => $this->is_subscribed( $forum->ID, get_current_user_id() ),
 			);
 
 			if ( FMWP()->options()->get( 'forum_categories' ) ) {
@@ -739,10 +740,6 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 */
 		function get_subscription_by_user( $user_id, $args ) {
 
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-				$post_status[] = 'fmwp_locked';
-			}*/
 			$post_status = array( 'publish', 'fmwp_locked' );
 
 			$subscribed_forums = FMWP()->user()->subscription_forums( $user_id );
@@ -751,7 +748,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				'post_type'         => 'fmwp_forum',
 				'posts_per_page'    => -1,
 				'post_status'       => $post_status,
-				'includes'          => $subscribed_forums,
+				'include'           => $subscribed_forums,
 				'order'             => 'desc',
 			), $args );
 
