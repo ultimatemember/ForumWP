@@ -87,14 +87,19 @@
               width: 100%
             .#{$forum}first-line
               +flex( row, flex-start, baseline, nowrap )
+              .#{$forum}status-marker
+                margin: 0 7px 0 0
+                font-size: 12px
+                display: none
               .#{$forum}title-line
+                +flex( row, flex-start, baseline, nowrap )
                 margin: 0 7px 0 0
                 font-size: 1em
                 a
                   font-weight: bold
                   +link( $link, $active_link )
               .#{$forum}categories-wrapper
-                +flex( row, flex-start, stretch, nowrap )
+                +flex( row, flex-start, baseline, nowrap )
                 padding: 0 10px 0 0
                 .#{$forum}category
                   border: 1px solid $border-color
@@ -129,23 +134,39 @@
             width: 65px
             font-size: 0.9em
 
-    .#{$forum}actions
-      +flex( row, flex-end, center, nowrap )
-      position: relative
-      @if $type == 'edit'
-        width: 10px
-      @else if $type == 'subscriptions'
-        width: 13px
-      .#{$forum}actions-dropdown
-        display: flex
-        align-items: center
-        cursor: pointer
-        color: $sub-color
-        &:hover
-          color: $sub-color-hover
+      .#{$forum}actions
+        +flex( row, flex-end, center, nowrap )
+        position: relative
+        @if $type == 'edit'
+          width: 10px
+        @else if $type == 'subscriptions'
+          width: 13px
+        .#{$forum}actions-dropdown
+          display: flex
+          align-items: center
+          cursor: pointer
+          color: $sub-color
+          &:hover
+            color: $sub-color-hover
 
+      &.#{$forum}trashed
+        .#{$forum}row-lines
+          .#{$forum}row-line
+            .#{$forum}data
+              .#{$forum}first-line
+                .#{$forum}categories-wrapper
+                  .#{$forum}category.#{$forum}category-trashed
+                    display: inline
+      &.#{$forum}locked
+        .#{$forum}row-lines
+          .#{$forum}row-line
+            .#{$forum}data
+              .#{$forum}first-line
+                .#{$forum}locked-marker
+                  display: inline
     & > :first-child
       padding: 6px 0 9px 0
+
   .#{$prefix}archive-forums-wrapper.#{$prefix}ui-xs, .#{$profile}mobile
     .#{$forums}wrapper-heading
       display: none

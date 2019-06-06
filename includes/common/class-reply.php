@@ -1214,25 +1214,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 *
 		 * @return bool
 		 */
-		function is_trashed( $reply_id ) {
-			$post = get_post( $reply_id );
-			if ( empty( $post ) || is_wp_error( $post ) ) {
-				return true;
-			}
-
-			if ( $post->post_status === 'trash' ) {
-				return true;
-			}
-
-			return false;
-		}
-
-
-		/**
-		 * @param $reply_id
-		 *
-		 * @return bool
-		 */
 		function is_spam( $reply_id ) {
 			$post = get_post( $reply_id );
 

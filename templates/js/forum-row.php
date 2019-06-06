@@ -3,7 +3,7 @@
 $item = isset( $fmwp_forum_row_js['item'] ) ? $fmwp_forum_row_js['item'] : 'forum';
 $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'] : ''; ?>
 
-<div class="fmwp-forum-row" data-forum_id="{{{<?php echo $item; ?>.forum_id}}}">
+<div class="fmwp-forum-row<# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-forum-trashed<# } #><# if ( <?php echo $item; ?>.is_locked ) { #> fmwp-forum-locked<# } #>" data-forum_id="{{{<?php echo $item; ?>.forum_id}}}">
 	<div class="fmwp-forum-row-lines">
 
 		<div class="fmwp-forum-row-line fmwp-forum-primary-data">
@@ -23,6 +23,9 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 			<div class="fmwp-forum-data <# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #>fmwp-forum-fullwidth-data<# } #>">
 
 				<span class="fmwp-forum-first-line">
+                    <span class="fmwp-forum-status-marker fmwp-forum-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
+						<i class="fas fmwp-fa-lock"></i>
+					</span>
 					<span class="fmwp-forum-title-line">
 						<a href="{{{<?php echo $item; ?>.permalink}}}">{{{<?php echo $item; ?>.title}}}</a>
 					</span>

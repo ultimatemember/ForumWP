@@ -92,12 +92,19 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_lock_topic', array( FMWP()->topic(), 'ajax_lock' ) );
 			add_action( 'wp_ajax_fmwp_unlock_topic', array( FMWP()->topic(), 'ajax_unlock' ) );
 
+			add_action( 'wp_ajax_fmwp_lock_forum', array( FMWP()->forum(), 'ajax_lock' ) );
+			add_action( 'wp_ajax_fmwp_unlock_forum', array( FMWP()->forum(), 'ajax_unlock' ) );
+
 			add_action( 'wp_ajax_fmwp_pin_topic', array( FMWP()->topic(), 'ajax_pin' ) );
 			add_action( 'wp_ajax_fmwp_unpin_topic', array( FMWP()->topic(), 'ajax_unpin' ) );
 
 			add_action( 'wp_ajax_fmwp_trash_topic', array( FMWP()->topic(), 'ajax_trash' ) );
 			add_action( 'wp_ajax_fmwp_restore_topic', array( FMWP()->topic(), 'ajax_restore' ) );
 			add_action( 'wp_ajax_fmwp_delete_topic', array( FMWP()->topic(), 'ajax_delete' ) );
+
+			add_action( 'wp_ajax_fmwp_trash_forum', array( FMWP()->forum(), 'ajax_trash' ) );
+			add_action( 'wp_ajax_fmwp_restore_forum', array( FMWP()->forum(), 'ajax_restore' ) );
+			add_action( 'wp_ajax_fmwp_delete_forum', array( FMWP()->forum(), 'ajax_delete' ) );
 
 			add_action( 'wp_ajax_fmwp_profile_get_content', array( FMWP()->profile(), 'ajax_get_tab_content' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_profile_get_content', array( FMWP()->profile(), 'ajax_get_tab_content' ) );

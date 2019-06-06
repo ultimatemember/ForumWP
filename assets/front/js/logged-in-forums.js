@@ -114,18 +114,17 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-unlock-forum', function(e) {
 		e.preventDefault();
 		var obj = $(this);
-		var topic_row = $(this).closest('.fmwp-topic-row');
-		var topic_id = topic_row.data('topic_id');
+        var forum_row = $(this).closest('.fmwp-forum-row');
+		var forum_id = forum_row.data('forum_id');
 
 		wp.ajax.send( 'fmwp_unlock_forum', {
 			data: {
-				topic_id: topic_id,
+                forum_id: forum_id,
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
-
-				topic_row.data('locked', false).removeClass('fmwp-topic-locked');
+                forum_row.data('locked', false).removeClass('fmwp-forum-locked');
 			},
 			error: function( data ) {
 				console.log( data );
@@ -141,17 +140,17 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-trash-forum', function(e) {
 		e.preventDefault();
 		var obj = $(this);
-		var topic_row = $(this).closest('.fmwp-topic-row');
-		var topic_id = topic_row.data('topic_id');
+        var forum_row = $(this).closest('.fmwp-forum-row');
+        var forum_id = forum_row.data('forum_id');
 
 		wp.ajax.send( 'fmwp_trash_forum', {
 			data: {
-				topic_id: topic_id,
+                forum_id: forum_id,
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
-				topic_row.addClass('fmwp-topic-trashed').removeClass('fmwp-topic-locked').data('trashed', true);
+                forum_row.addClass('fmwp-forum-trashed').removeClass('fmwp-forum-locked').data('trashed', true);
 			},
 			error: function( data ) {
 				console.log( data );
@@ -167,20 +166,20 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-restore-forum', function(e) {
 		e.preventDefault();
 		var obj = $(this);
-		var topic_row = $(this).closest('.fmwp-topic-row');
-		var topic_id = topic_row.data('topic_id');
+        var forum_row = $(this).closest('.fmwp-forum-row');
+        var forum_id = forum_row.data('forum_id');
 
 		wp.ajax.send( 'fmwp_restore_forum', {
 			data: {
-				topic_id: topic_id,
+                forum_id: forum_id,
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
-				topic_row.removeClass('fmwp-topic-trashed').data('trashed', false);
+                forum_row.removeClass('fmwp-forum-trashed').data('trashed', false);
 
 				if ( data.status === 'fmwp_locked' ) {
-					topic_row.addClass('fmwp-topic-locked');
+                    forum_row.addClass('fmwp-forum-locked');
 				}
 			},
 			error: function( data ) {
@@ -200,20 +199,21 @@ jQuery( document ).ready( function($) {
 		}
 
 		var obj = $(this);
-		var topic_row = $(this).closest('.fmwp-topic-row');
-		var topic_id = topic_row.data('topic_id');
+        var forum_row = $(this).closest('.fmwp-forum-row');
+        var forum_id = forum_row.data('forum_id');
 
 		wp.ajax.send( 'fmwp_delete_forum', {
 			data: {
-				topic_id: topic_id,
+                forum_id: forum_id,
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
 
-				if ( parseInt( data.statistic.topics ) === 0 ) {
-					obj.parents('.fmwp-topics-wrapper').html( fmwp_no_topics_template );
+				if ( parseInt( data.statistic.forums ) === 0 ) {
+					obj.parents('.fmwp-forums-wrapper').html( fmwp_no_forums_template );
 				}
-				topic_row.remove();
+                forum_row.next().remove();
+                forum_row.remove();
 			},
 			error: function( data ) {
 				console.log( data );

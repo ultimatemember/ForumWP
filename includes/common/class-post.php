@@ -92,5 +92,47 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 			wp_send_json_success( stripslashes( nl2br( $safe_content ) ) );
 		}
+
+
+		/**
+		 * @param $post_id
+		 *
+		 * @return bool
+		 */
+		function is_trashed( $post_id ) {
+			$post = get_post( $post_id );
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return true;
+			}
+
+			if ( $post->post_status === 'trash' ) {
+				return true;
+			}
+
+			return false;
+		}
+
+
+		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool|null
+		 */
+		function is_locked( $post ) {
+			$locked = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return null;
+				}
+			}
+
+			if ( $post->post_status == 'fmwp_locked' ) {
+				$locked = true;
+			}
+
+			return $locked;
+		}
 	}
 }

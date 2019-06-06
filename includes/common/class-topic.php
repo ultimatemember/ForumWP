@@ -1039,29 +1039,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 *
 		 * @return bool|null
 		 */
-		function is_locked( $topic ) {
-			$locked = false;
-			if ( is_numeric( $topic ) ) {
-				$topic = get_post( $topic );
-
-				if ( empty( $topic ) || is_wp_error( $topic ) ) {
-					return null;
-				}
-			}
-
-			if ( $topic->post_status == 'fmwp_locked' ) {
-				$locked = true;
-			}
-
-			return $locked;
-		}
-
-
-		/**
-		 * @param int|\WP_Post $topic
-		 *
-		 * @return bool|null
-		 */
 		function is_pinned( $topic ) {
 			if ( is_numeric( $topic ) ) {
 				$topic = get_post( $topic );
@@ -1752,25 +1729,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 */
 		function save_bookmarks( $user_id, $bookmarks ) {
 			update_user_meta( $user_id, 'fmwp_bookmarks', $bookmarks );
-		}
-
-
-		/**
-		 * @param $topic_id
-		 *
-		 * @return bool
-		 */
-		function is_trashed( $topic_id ) {
-			$post = get_post( $topic_id );
-			if ( empty( $post ) || is_wp_error( $post ) ) {
-				return true;
-			}
-
-			if ( $post->post_status === 'trash' ) {
-				return true;
-			}
-
-			return false;
 		}
 
 
