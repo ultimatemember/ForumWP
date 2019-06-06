@@ -187,7 +187,7 @@ foreach ( $topic_dropdown_items as $key => &$value ) {
 					if ( is_user_logged_in() ) { ?>
 						<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Write a reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Write a reply', 'forumwp' ) ?>" />
 					<?php } else { ?>
-						<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
+						<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
 					<?php }
 
 				} else {
@@ -258,7 +258,7 @@ foreach ( $topic_dropdown_items as $key => &$value ) {
 		if ( is_user_logged_in() ) { ?>
 			<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Write a reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Write a reply', 'forumwp' ) ?>" />
 		<?php } else { ?>
-			<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Login to reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
+			<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
 		<?php }
 	} else {
 

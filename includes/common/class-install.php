@@ -66,6 +66,8 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			FMWP()->roles()->create_roles();
 
 			$this->db_create();
+
+			FMWP()->rewrite()->reset_rules();
 		}
 
 

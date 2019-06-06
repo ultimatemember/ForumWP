@@ -6,19 +6,11 @@ $user = get_user_by( 'login', urldecode( $user_login ) );
 $active_tab = get_query_var( 'fmwp_profiletab' );
 $active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
 
-$active_subtab = false;
-$submenu_items = FMWP()->profile()->get_profile_subtabs( $user, $active_tab );
-if ( ! empty( $submenu_items ) ) {
-	$slug_array = array_keys( $submenu_items );
-	$active_subtab = get_query_var( 'fmwp_profilesubtab' );
-	$active_subtab = empty( $active_subtab ) ? $slug_array[0] : $active_subtab;
-}
-
 $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 
-<div class="fmwp-responsive fmwp-ui-xs">
+<div class="fmwp-profile-mobile fmwp-responsive fmwp-ui-xs">
 
-    <div class="fmwp-profile-general-info">
+	<div class="fmwp-profile-general-info">
 
 		<div class="fmwp-profile-info-line">
 			<div class="fmwp-profile-avatar">
@@ -65,7 +57,7 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 		<ul class="fmwp-profile-menu">
 			<?php foreach ( $menu_items as $tab => $item ) { ?>
 				<li class="<?php if ( $tab == $active_tab ) { ?>fmwp-active-tab<?php } ?>">
-					<a href="<?php echo esc_attr( $item['link'] ) ?>" class="fmwp-profile-mobile-tab-link" data-tab="<?php echo esc_attr( $tab ) ?>" title="<?php echo esc_attr( $item['title'] ) ?>">
+					<a href="<?php echo esc_attr( $item['link'] ) ?>" class="fmwp-profile-mobile-tab-link" data-tab="<?php echo esc_attr( $tab ) ?>" data-ajax="<?php echo (int) $item['ajax'] ?>" title="<?php echo esc_attr( $item['title'] ) ?>">
 						<?php echo $item['title'] ?>
 					</a>
 				</li>
@@ -76,29 +68,48 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 
 
 	<div class="fmwp-profile-scroll-content">
-		<?php foreach ( $menu_items as $tab => $item ) { ?>
-			<div data-tab="<?php echo esc_attr( $tab ) ?>" class="fmwp-profile-tab-content fmwp-profile-<?php echo esc_attr( $tab ) ?>-content <?php echo ( $tab != $active_tab ) ? 'fmwp-profile-blank-content' : '' ?>">
-				<?php if ( $tab == $active_tab ) {
+		<?php foreach ( $menu_items as $tab => $item ) {
 
-					if ( ! empty( $submenu_items ) ) { ?>
-						<ul class="fmwp-profile-submenu">
-							<?php foreach ( $submenu_items as $subtab => $subitem ) { ?>
-								<li class="<?php if ( $subtab == $active_subtab ) { ?>fmwp-active-tab<?php } ?>">
-									<a href="<?php echo esc_attr( $subitem['link'] ) ?>" class="fmwp-profile-load-content-link fmwp-profile-subtab-link" data-tab="<?php echo esc_attr( $subtab ) ?>" title="<?php echo esc_attr( $subitem['title'] ) ?>">
-										<?php echo $subitem['title'] ?>
-									</a>
-								</li>
-							<?php } ?>
-						</ul>
+			$active_subtab = false;
+			$submenu_items = FMWP()->profile()->get_profile_subtabs( $user, $tab );
+			if ( ! empty( $submenu_items ) ) {
+				if ( $tab == $active_tab ) {
+					$slug_array = array_keys( $submenu_items );
+					$active_subtab = get_query_var( 'fmwp_profilesubtab' );
+					$active_subtab = empty( $active_subtab ) ? $slug_array[0] : $active_subtab;
+				}
+			} ?>
+
+			<div class="fmwp-profile-tab-content fmwp-profile-<?php echo esc_attr( $tab ) ?>-content <?php echo ( $item['ajax'] && $tab != $active_tab ) ? 'fmwp-profile-blank-content' : '' ?>" data-tab="<?php echo esc_attr( $tab ) ?>" data-ajax="<?php echo (int) $item['ajax'] ?>" <?php if ( ! empty( $active_subtab ) ) { ?>data-active_subtab="<?php echo esc_attr( $active_subtab ) ?>"<?php } ?>>
+
+				<?php if ( ! empty( $submenu_items ) ) { ?>
+
+					<ul class="fmwp-profile-submenu">
+						<?php foreach ( $submenu_items as $subtab => $sub_item ) { ?>
+							<li class="<?php if ( $subtab == $active_subtab ) { ?>fmwp-active-tab<?php } ?>">
+								<a href="<?php echo esc_attr( $sub_item['link'] ) ?>" class="fmwp-profile-load-content-link fmwp-profile-subtab-link" data-tab="<?php echo esc_attr( $subtab ) ?>" title="<?php echo esc_attr( $sub_item['title'] ) ?>">
+									<?php echo $sub_item['title'] ?>
+								</a>
+							</li>
+						<?php } ?>
+					</ul>
+
+					<?php foreach ( $submenu_items as $subtab => $sub_item ) { ?>
+
+						<div class="fmwp-profile-subtab-content fmwp-profile-<?php echo esc_attr( $subtab ) ?>-<?php echo esc_attr( $tab ) ?>-wrapper">
+
+							<?php FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab );
+
+							FMWP()->ajax_loader( 50 ); ?>
+
+						</div>
+
 					<?php }
-
-					if ( empty( $submenu_items ) ) {
-						FMWP()->get_template_part( 'profile/' . $active_tab );
-					} else {
-//						FMWP()->get_template_part( 'profile/' . $active_tab . '/main' );
-					}
-
 				} else {
+					FMWP()->get_template_part( 'profile/' . $tab );
+				}
+
+				if ( empty( $submenu_items ) ) {
 					FMWP()->ajax_loader( 50 );
 				} ?>
 			</div>

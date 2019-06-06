@@ -52,7 +52,7 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 		</span>
 	</div>
 
-	<div class="fmwp-topics-wrapper" data-fmwp_forum_id="<?php echo ( ! empty( $fmwp_topics_list_args['forum_id'] ) ) ? esc_attr( $fmwp_topics_list_args['forum_id'] ) : '' ?>"
+	<div class="fmwp-topics-wrapper" data-fmwp_forum_id="<?php echo ( ! empty( $fmwp_topics_list_args['forum_id'] ) ) ? esc_attr( $fmwp_topics_list_args['forum_id'] ) : '' ?>" data-order="<?php echo ( ! empty( $fmwp_topics_list_args['order'] ) ) ? esc_attr( $fmwp_topics_list_args['order'] ) : '' ?>"
 		 data-topic_tag_id="<?php if ( isset( $fmwp_topics_list_args['tag'] ) ) { echo esc_attr( $fmwp_topics_list_args['tag'] ); } ?>"
 		 data-status="<?php if ( isset( $fmwp_topics_list_args['status'] ) ) { echo esc_attr( $fmwp_topics_list_args['status'] ); } ?>"
 		 data-type="<?php if ( isset( $fmwp_topics_list_args['type'] ) ) { echo esc_attr( $fmwp_topics_list_args['type'] ); } ?>">

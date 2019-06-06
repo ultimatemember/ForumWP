@@ -99,35 +99,37 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'avatar' => FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60 ),
 			);*/
 
+			$first_response = null;
 			foreach ( $replies as $reply ) {
 				if ( $reply->post_author == $topic->post_author ) {
 					continue;
 				}
 
-				$respondents[] = $reply->post_author;
+				$first_response = $reply;
 
-				/*if ( count( $respondents ) < 2 ) {
-					$respondents[ $reply->post_author ] = array(
-						'avatar' => FMWP()->user()->get_avatar( $reply->post_author, 'inline', 60 ),
-					);
-				} else {
-					$respondents[ $reply->post_author ] = true;
-				}*/
+				$respondents[] = $reply->post_author;
 			}
 
 			$respondents_count = count( array_unique( $respondents ) );
-//			$respondents = array_slice( $respondents, 0, 3 );
 
 			$dropdown_actions = $this->actions_list( $topic, get_current_user_id() );
 
 			$people = array();
 			$people[ $topic->post_author ] = array(
-				'avatar' => FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60 ),
+				'avatar' => FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60, array(
+					'class' => 'fmwp-tip-n',
+					'title' => sprintf( __( 'Created by %s', 'forumwp' ), FMWP()->user()->display_name( $author ) )
+				) ),
 			);
 
-			if ( ! empty( $replies[0] ) ) {
-				$people[ $replies[0]->post_author ] = array(
-					'avatar' => FMWP()->user()->get_avatar( $replies[0]->post_author, 'inline', 60 ),
+			if ( ! empty( $first_response ) ) {
+				$last_reply_author = get_userdata( $first_response->post_author );
+
+				$people[ $first_response->post_author ] = array(
+					'avatar' => FMWP()->user()->get_avatar( $first_response->post_author, 'inline', 60, array(
+						'class' => 'fmwp-tip-n',
+						'title' => sprintf( __( 'Last reply by %s', 'forumwp' ), FMWP()->user()->display_name( $last_reply_author ) )
+					) ),
 				);
 			}
 

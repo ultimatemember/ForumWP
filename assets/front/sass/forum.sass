@@ -9,7 +9,7 @@
 @import "topics-wrapper-mobile"
 
 article.fmwp_forum
-  header.entry-header
+  header
     +flex( column, flex-start, stretch, nowrap )
     font-size: 16px
     margin-bottom: 7px
@@ -35,10 +35,16 @@ article.fmwp_forum
       .#{$forum}data
         +flex( column, flex-start, stretch, nowrap )
         width: calc( 100% - 133px )
+        &.#{$forum}no-avatar
+          width: 100%
         .#{$forum}data-line
-          +flex( row, flex-start, stretch, nowrap )
+          +flex( row, space-between, baseline, nowrap )
           margin: 0 0 5px 0
           padding: 0
+          .#{$forum}data-subline
+            +flex( row, flex-start, center, nowrap )
+            padding: 0
+            margin: 0
           h1
             margin: 0 10px 0 0
             padding: 0
@@ -157,16 +163,6 @@ article.fmwp_forum
             +flex( row, flex-start, baseline, nowrap )
             width: 100%
             margin: 0
-        //  label
-        //    min-width: calc( 100% - 190px )
-        //    width: calc( 100% - 90px )
-        //    margin: 0 10px 0 0
-        //    input
-        //      width: 100%
-        //  .#{$prefix}search-topic
-        //    width: 90px
-        //    max-width: 180px
-        //    line-height: 24px
 
 .#{$forum}wrapper.#{$prefix}ui-s
   .#{$forum}head
@@ -188,16 +184,6 @@ article.fmwp_forum
         .#{$forum}sort-wrapper
           margin: 0
           padding: 0
-          //label
-          //  min-width: calc( 100% - 190px )
-          //  width: calc( 100% - 90px )
-          //  margin: 0 10px 0 0
-          //  input
-          //    width: 100%
-          //.#{$prefix}search-topic
-          //  width: 90px
-          //  max-width: 180px
-          //  line-height: 24px
 
 
 .#{$forum}content
@@ -206,6 +192,7 @@ article.fmwp_forum
   margin: 0 0 15px 0
   +topics-wrapper( 'edit' )
 .#{$forum}footer
+  +flex( row, flex-end, baseline, nowrap )
   margin: 0 0 10px 0
   font-size: 16px
 

@@ -85,7 +85,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				'tinymce'       => array(
 					'init_instance_callback' => "function (editor) {
 													editor.on( 'keyup paste mouseover', function (e) {
-													var content = editor.getContent( { format: 'text' } ).trim();
+													var content = editor.getContent( { format: 'html' } ).trim();
 													var textarea = jQuery( '#' + editor.id ); 
 													textarea.val( content ).trigger( 'keyup' ).trigger( 'paste' ).trigger( 'mouseover' );
 												});}"

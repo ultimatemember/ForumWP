@@ -9,11 +9,15 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 		<div class="fmwp-forum-row-line fmwp-forum-primary-data">
 
 			<# if ( <?php echo $item; ?>.thumbnail ) { #>
-				<div class="fmwp-forum-avatar">{{{<?php echo $item; ?>.thumbnail}}}</div>
+                <a href="{{{<?php echo $item; ?>.permalink}}}" title="{{{<?php echo $item; ?>.title}}}" class="fmwp-forum-avatar-link">
+                    <span class="fmwp-forum-avatar">{{{<?php echo $item; ?>.thumbnail}}}</span>
+                </a>
 			<# } else if ( <?php echo $item; ?>.icon ) { #>
-				<div class="fmwp-forum-avatar fmwp-forum-icon" style="color: {{{<?php echo $item; ?>.icon_color}}}; background-color: {{{<?php echo $item; ?>.icon_bgcolor}}};">
-					<i class="fas fmwp-fa-{{{<?php echo $item; ?>.icon}}}"></i>
-				</div>
+                <a href="{{{<?php echo $item; ?>.permalink}}}" title="{{{<?php echo $item; ?>.title}}}" class="fmwp-forum-avatar-link">
+                    <span class="fmwp-forum-avatar fmwp-forum-icon" style="color: {{{<?php echo $item; ?>.icon_color}}}; background-color: {{{<?php echo $item; ?>.icon_bgcolor}}};">
+					    <i class="fas fmwp-fa-{{{<?php echo $item; ?>.icon}}}"></i>
+                    </span>
+                </a>
 			<# } #>
 
 			<div class="fmwp-forum-data <# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #>fmwp-forum-fullwidth-data<# } #>">

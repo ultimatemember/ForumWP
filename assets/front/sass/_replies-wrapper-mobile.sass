@@ -1,0 +1,40 @@
+=replies-wrapper-mobile
+  .#{$reply}row
+    .#{$reply}base
+      .#{$reply}avatar
+        width: 40px
+        margin-right: 10px
+        a
+          width: 40px
+          height: 40px
+          img
+            width: 40px
+            height: 40px
+      .#{$reply}data
+        width: calc( 100% - 50px )
+        .#{$reply}top
+          .#{$reply}head
+            +flex( column, flex-start, stretch, nowrap )
+            .#{$reply}data-head-line2
+              margin-top: 4px
+            .#{$reply}tags-wrapper
+              padding: 0 10px
+            .#{$reply}subdata
+              padding: 0 10px
+            a
+              font-size: 1em
+            .#{$reply}author-tags-wrapper
+              padding: 0
+    &.#{$prefix}child-reply
+      .#{$reply}child-connect
+        left: 30px
+      .#{$reply}base
+        .#{$reply}avatar
+          width: 35px
+          height: 35px
+          margin-right: 10px
+          img
+            width: 35px
+            height: 35px
+        .#{$reply}data
+          width: calc( 100% - 45px )

@@ -65,27 +65,6 @@ jQuery( document ).ready( function($) {
 			});
 		});
 
-		$( document.body ).on( 'click', '#fmwp-create-topic-submit', function(e) {
-			e.preventDefault();
-
-			var serialize_data = $(this).parents( 'form' ).serializeArray();
-
-			var data = {};
-			$.each( serialize_data, function( i ) {
-				data[ serialize_data[ i ].name ] = serialize_data[ i ].value;
-			});
-
-			wp.ajax.send( 'fmwp_create_topic', {
-				data: data,
-				success: function( data ) {
-
-				},
-				error: function( data ) {
-					console.log( data );
-				}
-			});
-		});
-
 
 		$( document.body ).on( 'click', '.fmwp-forum-subscribe', function(e) {
 			e.preventDefault();

@@ -278,11 +278,14 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @param int $user_id
 		 * @param string $displaying
 		 * @param int $size
+		 * @param array $attrs
 		 *
 		 * @return bool|mixed
 		 */
-		function get_avatar( $user_id, $displaying = 'inline', $size = 50 ) {
-			return get_avatar( $user_id, $size, '', '', array( 'class' => "fmwp-user-avatar fmwp-$displaying" ) );
+		function get_avatar( $user_id, $displaying = 'inline', $size = 50, $attrs = array() ) {
+			$classes = ! empty( $attrs['class'] ) ? $attrs['class'] : '';
+			$title = ! empty( $attrs['title'] ) ? $attrs['title'] : '';
+			return get_avatar( $user_id, $size, '', '', array( 'class' => "fmwp-user-avatar fmwp-$displaying $classes", 'extra_attr' => 'title="' . $title . '"' ) );
 		}
 
 

@@ -134,9 +134,9 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			global $post;
 
 			if ( $post->post_type == 'fmwp_forum' ) {
-				$single_template = FMWP()->templates_path . 'single-forum.php';
+				$single_template = FMWP()->get_template( 'single-forum' );
 			} elseif ( $post->post_type == 'fmwp_topic' ) {
-				$single_template = FMWP()->templates_path . 'single-topic.php';
+				$single_template = FMWP()->get_template( 'single-topic' );
 			}
 
 			return $single_template;

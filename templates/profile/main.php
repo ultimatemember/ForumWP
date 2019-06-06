@@ -1,41 +1,15 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-global $wp_query;
-
 $user_login = get_query_var( 'fmwp_user' );
 $user = get_user_by( 'login', urldecode( $user_login ) );
 
 $active_tab = get_query_var( 'fmwp_profiletab' );
 $active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
 
-$active_subtab = false;
-$submenu_items = FMWP()->profile()->get_profile_subtabs( $user, $active_tab );
-if ( ! empty( $submenu_items ) ) {
-	$slug_array = array_keys( $submenu_items );
-	$active_subtab = get_query_var( 'fmwp_profilesubtab' );
-	$active_subtab = empty( $active_subtab ) ? $slug_array[0] : $active_subtab;
-}
-
 $menu_items = FMWP()->profile()->get_profile_tabs( $user );
 foreach ( $menu_items as $tab => $item ) {
-	$submenus = FMWP()->profile()->get_profile_subtabs( $user, $tab );
-
-	if ( ! $item['ajax'] || $tab == $active_tab ) {
-		if ( ! empty( $submenus ) ) {
-			foreach ( $submenus as $subtab => $subitem ) {
-				FMWP()->get_template_part( 'profile/js/' . $tab . '/' . $subtab );
-			}
-		}
-
-		continue;
-	}
-
-	if ( empty( $submenus ) ) {
+	if ( $item['ajax'] ) {
 		FMWP()->get_template_part( 'profile/js/' . $tab );
-	} else {
-		foreach ( $submenus as $subtab => $subitem ) {
-			FMWP()->get_template_part( 'profile/js/' . $tab . '/' . $subtab );
-		}
 	}
 } ?>
 
@@ -100,12 +74,13 @@ foreach ( $menu_items as $tab => $item ) {
 
 			$active_subtab = false;
 			$submenu_items = FMWP()->profile()->get_profile_subtabs( $user, $tab );
-
-            if ( ! empty( $submenu_items ) ) {
-                $slug_array = array_keys( $submenu_items );
-                $active_subtab = get_query_var( 'fmwp_profilesubtab' );
-                $active_subtab = empty( $active_subtab ) ? $slug_array[0] : $active_subtab;
-            } ?>
+			if ( ! empty( $submenu_items ) ) {
+				if ( $tab == $active_tab ) {
+					$slug_array = array_keys( $submenu_items );
+					$active_subtab = get_query_var( 'fmwp_profilesubtab' );
+					$active_subtab = empty( $active_subtab ) ? $slug_array[0] : $active_subtab;
+				}
+			} ?>
 
 			<div class="fmwp-profile-tab-content fmwp-profile-<?php echo esc_attr( $tab ) ?>-content" data-tab="<?php echo esc_attr( $tab ) ?>" data-ajax="<?php echo (int) $item['ajax'] ?>" <?php if ( ! empty( $active_subtab ) ) { ?>data-active_subtab="<?php echo esc_attr( $active_subtab ) ?>"<?php } ?>>
 
@@ -121,19 +96,27 @@ foreach ( $menu_items as $tab => $item ) {
 						<?php } ?>
 					</ul>
 
-					<?php foreach ( $submenu_items as $subtab => $sub_item ) {
-						FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab );
-					}
+					<?php foreach ( $submenu_items as $subtab => $sub_item ) { ?>
+
+						<div class="fmwp-profile-subtab-content fmwp-profile-<?php echo esc_attr( $subtab ) ?>-<?php echo esc_attr( $tab ) ?>-wrapper">
+
+							<?php FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab );
+
+							FMWP()->ajax_loader( 50 ); ?>
+
+						</div>
+
+					<?php }
 				} else {
 					FMWP()->get_template_part( 'profile/' . $tab );
 				}
 
-				FMWP()->ajax_loader( 50 ); ?>
+				if ( empty( $submenu_items ) ) {
+				    FMWP()->ajax_loader( 50 );
+				} ?>
 			</div>
 
-		<?php }
-
-		FMWP()->ajax_loader( 50 ); ?>
+		<?php } ?>
 	</div>
 
 	<div class="clear"></div>

@@ -27,6 +27,7 @@ jQuery( document ).ready( function($) {
 
 	$( window ).on( 'load',function() {
 		fmwp_responsive();
+        fmwp_embed_resize_async();
 	});
 });
 

@@ -84,9 +84,22 @@ jQuery( document ).ready( function($) {
 		var layout = post_template( data );
 
 		var wrapper = $('.fmwp-topics-wrapper[data-fmwp_forum_id="' + forum_id + '"]');
+		if ( ! wrapper.length ) {
+			wrapper = $('.fmwp-archive-topics-wrapper .fmwp-topics-wrapper')
+		}
 		var order = wrapper.data('order');
 		if ( order === 'date_desc' ) {
-			wrapper.prepend( layout );
+
+			if ( wrapper.find('.fmwp-topic-row.fmwp-topic-announcement:last').length ) {
+				wrapper.find('.fmwp-topic-row.fmwp-topic-announcement:last').after( layout );
+			} else if ( wrapper.find('.fmwp-topic-row.fmwp-topic-pinned:last').length ) {
+				wrapper.find('.fmwp-topic-row.fmwp-topic-pinned:last').after( layout );
+			} else if ( wrapper.find('.fmwp-topic-row.fmwp-topic-global:last').length ) {
+				wrapper.find('.fmwp-topic-row.fmwp-topic-global:last').after( layout );
+			} else {
+				wrapper.prepend( layout );
+			}
+
 		} else if( order === 'date_asc' ) {
 			wrapper.append( layout );
 		}

@@ -10,6 +10,4 @@ $wp_query->query_vars['fmwp_replies_list_js'] = array(
 
 FMWP()->get_template_part( 'js/replies-list' ); ?>
 
-<div class="fmwp-profile-subtab-content fmwp-profile-replies-bookmarks-wrapper">
-    <div class="fmwp-replies-wrapper"></div>
-</div>
+<div class="fmwp-replies-wrapper"></div>

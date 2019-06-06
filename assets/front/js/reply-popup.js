@@ -35,6 +35,11 @@ jQuery( document ).ready( function($) {
 
 		var serialize_data = $(this).parents( 'form' ).serializeArray();
 
+        var editor = tinymce.get( 'fmwpreplycontent' );
+        if ( editor && editor instanceof tinymce.Editor ) {
+            console.log( editor.getContent() );
+        }
+
 		var data = {};
 		$.each( serialize_data, function( i ) {
 			data[ serialize_data[ i ].name ] = serialize_data[ i ].value;

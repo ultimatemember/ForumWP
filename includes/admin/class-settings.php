@@ -94,9 +94,9 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'topics'      => array(
 					'title' => __( 'All Topics', 'forumwp' ),
 				),
-				'forum_categories'      => array(
+				/*'forum_categories'      => array(
 					'title' => __( 'Forum Categories', 'forumwp' ),
-				),
+				),*/
 			) );
 
 			$pages = get_posts(
@@ -216,12 +216,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'columns'       => 1,
 								),
 								array(
-									'id'            => 'raw_html_enabled',
-									'type'          => 'checkbox',
-									'label'         => __( 'Enable raw HTML in topic/reply content', 'forumwp' ),
-									'tooltip'       => __( 'If enabled can be un-secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
-								),
-								array(
 									'id'        => 'default_role',
 									'type'      => 'select',
 									'size'      => 'small',
@@ -230,16 +224,10 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'options'   => FMWP()->roles()->custom_roles,
 								),
 								array(
-									'id'            => 'publish_notice_login',
-									'type'          => 'textarea',
-									'label'         => __( 'Login to Publish Notice', 'forumwp' ),
-									'placeholder'   => __( 'You need to login to create a topic', 'forumwp' ),
-								),
-								array(
-									'id'            => 'reply_notice_login',
-									'type'          => 'textarea',
-									'label'         => __( 'Login to Reply Notice', 'forumwp' ),
-									'placeholder'   => __( 'You need to login to reply to this topic', 'forumwp' ),
+									'id'            => 'raw_html_enabled',
+									'type'          => 'checkbox',
+									'label'         => __( 'Enable raw HTML in topic/reply content', 'forumwp' ),
+									'tooltip'       => __( 'If enabled can be un-secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
 								),
 							),
 						),
@@ -334,12 +322,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 							'title'     => __( 'Permalinks', 'forumwp' ),
 							'fields'    => array(
 								array(
-									'id'    => 'forums_root',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Forums Root', 'forumwp' ),
-								),
-								array(
 									'id'    => 'forum_slug',
 									'type'  => 'text',
 									'size'  => 'small',
@@ -358,46 +340,10 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'label' => __( 'Topic Tag', 'forumwp' ),
 								),
 								array(
-									'id'    => 'topic_view_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Topic View', 'forumwp' ),
-								),
-								array(
 									'id'    => 'reply_slug',
 									'type'  => 'text',
 									'size'  => 'small',
 									'label' => __( 'Reply', 'forumwp' ),
-								),
-								array(
-									'id'    => 'search_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Search', 'forumwp' ),
-								),
-								array(
-									'id'    => 'profile_topics_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Topics Created', 'forumwp' ),
-								),
-								array(
-									'id'    => 'profile_replies_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Replies Created', 'forumwp' ),
-								),
-								array(
-									'id'    => 'profile_bookmarks_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Bookmarked Topics', 'forumwp' ),
-								),
-								array(
-									'id'    => 'profile_subscriptions_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Topic Subscriptions', 'forumwp' ),
 								),
 							)
 						),
@@ -490,8 +436,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'subscriptions',
 				),
 				'default_role'                  => 'fmwp_participant',
-				'publish_notice_login'          => __( 'You need to login to create a topic', 'forumwp' ),
-				'reply_notice_login'            => __( 'You need to login to reply to this topic', 'forumwp' ),
 				'pagination_layout'             => '1',
 				'pagination_extra_pages'        => 2,
 				'forum_categories'              => true,
@@ -502,17 +446,10 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'ajax_increment_views'          => false,
 				'reply_throttle'                => 10,
 //				'mentions_new_tab'              => false,
-				'forums_root'                   => 'forums',
 				'forum_slug'                    => 'forum',
 				'topic_slug'                    => 'topic',
 				'topic_tag_slug'                => 'topic-tag',
-				'topic_view_slug'               => 'view',
 				'reply_slug'                    => 'reply',
-				'search_slug'                   => 'search',
-				'profile_topics_slug'           => 'topics',
-				'profile_replies_slug'          => 'replies',
-				'profile_bookmarks_slug'        => 'bookmarks',
-				'profile_subscriptions_slug'    => 'subscriptions',
 				'admin_email'                   => get_bloginfo( 'admin_email' ),
 				'mail_from'                     => get_bloginfo( 'name' ),
 				'mail_from_addr'                => get_bloginfo( 'admin_email' ),
@@ -521,22 +458,15 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'new_reply_on'                  => true,
 				'new_reply_sub'                 => 'New Reply in {{topic_title}}',
 				'mention_on'                    => true,
-				'mention_sub'                   => 'Mention in {{topic_title}}',
+				'mention_sub'                   => '{{display_name}} mentioned you',
 			) );
 
 
 			$this->permalink_options = apply_filters( 'fmwp_permalink_options', array(
-				'forums_root',
 				'forum_slug',
 				'topic_slug',
 				'topic_tag_slug',
-				'topic_view_slug',
 				'reply_slug',
-				'search_slug',
-				'profile_topics_slug',
-				'profile_replies_slug',
-				'profile_bookmarks_slug',
-				'profile_subscriptions_slug',
 			) );
 		}
 

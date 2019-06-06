@@ -19,20 +19,22 @@
       +flex( row, flex-end, baseline, nowrap )
       width: 100%
 
-.#{$prefix}archive-topics-wrapper.#{$prefix}ui-xs
-  .#{$topics}list-head
-    +flex( column, flex-start, baseline, nowrap )
-    .#{$prefix}create-topic
-      margin-bottom: 5px
-    .#{$topics}search
-      +flex( row, flex-start, baseline, nowrap )
-      width: 100%
-      .#{$prefix}search-topic
-        margin: 0 0 0 5px
-    &.#{$prefix}align-right
+.#{$prefix}archive-topics-wrapper
+  font-size: 14px
+  &.#{$prefix}ui-xs
+    .#{$topics}list-head
+      +flex( column, flex-start, baseline, nowrap )
+      .#{$prefix}create-topic
+        margin-bottom: 5px
       .#{$topics}search
-        +flex( row, flex-end, baseline, nowrap )
+        +flex( row, flex-start, baseline, nowrap )
         width: 100%
+        .#{$prefix}search-topic
+          margin: 0 0 0 5px
+      &.#{$prefix}align-right
+        .#{$topics}search
+          +flex( row, flex-end, baseline, nowrap )
+          width: 100%
 
 
 

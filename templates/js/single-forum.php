@@ -3,7 +3,8 @@
 global $wp_query;
 
 $wp_query->query_vars['fmwp_forum_row_js'] = array(
-	'item' => 'data',
+	'item'      => 'data',
+    'actions'   => 'edit',
 ); ?>
 
 <script type="text/html" id="tmpl-fmwp-forum">

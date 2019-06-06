@@ -69,6 +69,11 @@ if ( empty( $featured ) ) {
 								</span>
 							<?php }
 						} ?>
+						<?php if ( is_user_logged_in() ) { ?>
+                            <input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
+						<?php } else { ?>
+                            <input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
+						<?php } ?>
 					</span>
 					<span class="fmwp-forum-data-line fmwp-forum-content"><?php the_content() ?></span>
 				</span>
@@ -77,23 +82,6 @@ if ( empty( $featured ) ) {
 		<span class="fmwp-forum-nav-bar">
 			<span class="fmwp-forum-nav-line">
 				<span class="fmwp-forum-nav-subline">
-					<?php if ( is_user_logged_in() ) { ?>
-						<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
-					<?php } else { ?>
-						<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
-					<?php } ?>
-				</span>
-				<span class="fmwp-forum-nav-subline">
-					<span class="fmwp-forum-search-bar">
-						<label>
-							<input type="text" value="" class="fmwp-forum-search-line" placeholder="<?php esc_attr_e( 'Search forum topics', 'forumwp' ) ?>" />
-						</label>
-						<input type="button" class="fmwp-search-topic" title="<?php esc_attr_e( 'Search in Forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Search', 'forumwp' ) ?>" />
-					</span>
-				</span>
-			</span>
-			<span class="fmwp-forum-nav-line">
-					<span class="fmwp-forum-nav-subline">
 					<span class="fmwp-forum-sort-wrapper">
 						<label>
 							<?php _e( 'Sort:', 'forumwp' ) ?>
@@ -108,11 +96,19 @@ if ( empty( $featured ) ) {
 						</label>
 					</span>
 					<?php if ( FMWP()->is_feature_enabled( 'subscriptions' ) ) { ?>
-						<span class="fmwp-forum-subscribe <?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { ?>fmwp-forum-subscribed<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
+                        <span class="fmwp-forum-subscribe <?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { ?>fmwp-forum-subscribed<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
 							<i class="far fmwp-fa-bell"></i>
 							<i class="fas fmwp-fa-bell"></i>
 						</span>
 					<?php } ?>
+				</span>
+				<span class="fmwp-forum-nav-subline">
+					<span class="fmwp-forum-search-bar">
+						<label>
+							<input type="text" value="" class="fmwp-forum-search-line" placeholder="<?php esc_attr_e( 'Search forum topics', 'forumwp' ) ?>" />
+						</label>
+						<input type="button" class="fmwp-search-topic" title="<?php esc_attr_e( 'Search in Forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Search', 'forumwp' ) ?>" />
+					</span>
 				</span>
 			</span>
 		</span>

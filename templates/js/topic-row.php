@@ -46,13 +46,13 @@ $actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'
 		</div>
 
 		<div class="fmwp-topic-row-line fmwp-topic-statistics-data">
-			<div class="fmwp-topic-replies <!--fmwp-tip-n-->" title="{{{<?php echo $item; ?>.respondents_count}}} <?php esc_attr_e( 'people have replied', 'forumwp' ) ?>">
+			<div class="fmwp-topic-replies">
 				<# _.each( <?php echo $item; ?>.people, function( user, key, list ) { #>
 					{{{user.avatar}}}<# if ( Object.values( list ).length > 1 ) { #>&nbsp;<# } #>
 				<# }); #>
 			</div>
 
-			<div class="fmwp-topic-replies-count <!--fmwp-tip-n-->" title="<?php esc_attr_e( 'Replies', 'forumwp' ) ?>">
+			<div class="fmwp-topic-replies-count" title="{{{<?php echo $item; ?>.respondents_count}}} <?php esc_attr_e( 'people have replied', 'forumwp' ) ?>">
 				{{{<?php echo $item; ?>.replies}}}
 			</div>
 

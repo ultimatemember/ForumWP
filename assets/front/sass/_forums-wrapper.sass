@@ -57,26 +57,28 @@
             width: calc( 100% - 169px )
           &.#{$forum}statistics-data
             justify-content: flex-end
-          .#{$forum}avatar
-            +flex( row, flex-start, center, nowrap )
+          .#{$forum}avatar-link
             margin-right: 20px
-            height: 60px
-            width: 60px
-            border-radius: 100%
-            overflow: hidden
-            +box-shadow
-            img
-              width: 60px
+            .#{$forum}avatar
+              +flex( row, flex-start, center, nowrap )
+              margin: 0
               height: 60px
-            &.#{$forum}icon
-              justify-content: center
-              border-color: transparent
-              font-size: 1.2em
-            &.#{$forum}no-image
-              justify-content: center
-              border-color: $border-color
-              color: $sub-color
-              font-size: 0.8em
+              width: 60px
+              border-radius: 100%
+              overflow: hidden
+              +box-shadow
+              img
+                width: 60px
+                height: 60px
+              &.#{$forum}icon
+                justify-content: center
+                border-color: transparent
+                font-size: 1.6em
+              &.#{$forum}no-image
+                justify-content: center
+                border-color: $border-color
+                color: $sub-color
+                font-size: 0.8em
           .#{$forum}data
             +flex( column, space-between, stretch, nowrap )
             margin-right: 5px
@@ -108,6 +110,9 @@
                     display: none
             .#{$forum}latest-topic
               font-size: 0.9em
+            .#{$forum}description
+              overflow: hidden
+              text-overflow: ellipsis
           .#{$forum}replies-count
             text-align: center
             margin-right: 5px
@@ -141,7 +146,7 @@
 
     & > :first-child
       padding: 6px 0 9px 0
-  .#{$prefix}archive-forums-wrapper.#{$prefix}ui-xs
+  .#{$prefix}archive-forums-wrapper.#{$prefix}ui-xs, .#{$profile}mobile
     .#{$forums}wrapper-heading
       display: none
 
@@ -153,24 +158,26 @@
           .#{$forum}row-line
             +flex( row, flex-start, flex-start, nowrap )
             width: 100%
-            .#{$forum}avatar
+            .#{$forum}avatar-link
               margin-right: 10px
-              width: 45px
-              height: 45px
-              img
+              .#{$forum}avatar
+                margin: 0
                 width: 45px
                 height: 45px
-              &.#{$forum}icon
-                justify-content: center
-                border-color: transparent
-                font-size: 1em
-                height: 44px
-              &.#{$forum}no-image
-                justify-content: center
-                border-color: $border-color
-                color: $sub-color
-                font-size: 0.5em
-                height: 44px
+                img
+                  width: 45px
+                  height: 45px
+                &.#{$forum}icon
+                  justify-content: center
+                  border-color: transparent
+                  font-size: 1em
+                  height: 44px
+                &.#{$forum}no-image
+                  justify-content: center
+                  border-color: $border-color
+                  color: $sub-color
+                  font-size: 0.5em
+                  height: 44px
             .#{$forum}data
               margin: 0
               width: calc( 100% - 55px )
