@@ -65,11 +65,13 @@ get_header(); ?>
                                         } ?>
                                     </span>
                                     <span class="fmwp-forum-data-subline">
-                                        <?php if ( is_user_logged_in() ) { ?>
-                                            <input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
-                                        <?php } else { ?>
-                                            <input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
-                                        <?php } ?>
+                                        <?php if ( get_post_status( get_the_ID() ) != 'fmwp_locked' ) {
+                                            if ( is_user_logged_in() ) { ?>
+                                                <input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
+	                                        <?php } else { ?>
+                                                <input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
+	                                        <?php }
+                                        } ?>
 								    </span>
 								</span>
 								<span class="fmwp-forum-data-line fmwp-forum-content"><?php the_content() ?></span>
