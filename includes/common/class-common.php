@@ -64,8 +64,9 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 		/**
 		 * @param string $post_type
+		 * @param string $content
 		 */
-		function render_editor( $post_type ) {
+		function render_editor( $post_type, $content = '' ) {
 			add_filter( 'mce_buttons', array( $this, 'filter_mce_buttons' ), 10, 2 );
 
 			add_action( 'after_wp_tiny_mce', function( $settings ) use ( $post_type ) {
@@ -92,7 +93,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				),
 			) );
 
-			wp_editor( '', 'fmwp' . $post_type . 'content', $editor_settings );
+			wp_editor( $content, 'fmwp' . $post_type . 'content', $editor_settings );
 
 			remove_filter( 'mce_buttons', array( $this, 'filter_mce_buttons' ), 10 );
 		}

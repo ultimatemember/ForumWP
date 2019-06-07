@@ -115,6 +115,8 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 				wp_register_script( 'fmwp-topic-unlogged', $this->js_url . 'not-logged-in-topic' . FMWP()->scrips_prefix . '.js', array( 'fmwp-topic' ), fmwp_version, true );
 			}
 
+			wp_register_script( 'fmwp-new-forum', $this->js_url . 'new-forum' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'suggest' ), fmwp_version, true );
+
 			wp_register_script( 'fmwp-forum', $this->js_url . 'forum' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global', 'suggest', 'fmwp-dropdown' ), fmwp_version, true );
 
 			if ( is_user_logged_in() ) {
@@ -161,6 +163,8 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			wp_register_style( 'fmwp-forms', $this->css_url . 'forms' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 			wp_register_style( 'fmwp-login', $this->css_url . 'login' . FMWP()->scrips_prefix . '.css', array( 'fmwp-forms' ), fmwp_version );
 			wp_register_style( 'fmwp-register', $this->css_url . 'register' . FMWP()->scrips_prefix . '.css', array( 'fmwp-forms' ), fmwp_version );
+
+			wp_register_style( 'fmwp-new-forum', $this->css_url . 'new-forum' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common', 'fmwp-forms' ), fmwp_version );
 		}
 	}
 }

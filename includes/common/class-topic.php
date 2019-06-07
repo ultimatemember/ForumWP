@@ -449,6 +449,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				wp_send_json_error( __( 'Empty Forum ID', 'forumwp' ) );
 			}
 
+			if ( FMWP()->forum()->is_locked( $request['forum_id'] ) ) {
+				wp_send_json_error( __( 'Sorry, but this forum is locked', 'forumwp' ) );
+			}
+
 			if ( empty( $request['title'] ) ) {
 				wp_send_json_error( __( 'Title is required', 'forumwp' ) );
 			}

@@ -108,3 +108,10 @@ p.fmwp-form-error-row input {
 p.fmwp-form-error-row .fmwp-form-field-error {
   color: #c72f38;
   font-size: 0.9em; }
+
+div.fmwp-form-error-row input, div.fmwp-form-error-row textarea, div.fmwp-form-error-row .wp-editor-wrap {
+  border: 1px solid #c72f38; }
+
+div.fmwp-form-error-row .fmwp-form-field-error {
+  color: #c72f38;
+  font-size: 0.9em; }

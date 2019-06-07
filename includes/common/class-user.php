@@ -238,6 +238,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$user_id = get_current_user_id();
 			}
 
+			if ( ! user_can( $user_id, 'manage_options' ) && ! user_can( $user_id, 'fmwp_moderator' ) ) {
+				return false;
+			}
+
 			return true;
 		}
 

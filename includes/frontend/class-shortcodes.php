@@ -63,6 +63,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			add_shortcode( 'fmwp_registration_form', array( &$this, 'registration' ) );
 
 			add_shortcode( 'fmwp_topic_form', array( &$this, 'topic_form' ) );
+			add_shortcode( 'fmwp_new_forum', array( &$this, 'forum_form' ) );
 
 			add_shortcode( 'fmwp_user_profile', array( &$this, 'user_profile' ) );
 			add_shortcode( 'fmwp_user_topics', array( &$this, 'user_topics' ) );
@@ -598,6 +599,58 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 *
 		 * @return string
 		 */
+		function forum_form( $args ) {
+			if ( ! is_user_logged_in() ) {
+				return '';
+			}
+
+			/*if ( isset( $_POST['fmwp-action'] ) && 'create-forum' == $_POST['fmwp-action'] && ! empty( $_POST['fmwp-forum'] ) && wp_verify_nonce( $_POST['nonce'], 'fmwp-create-forum' ) ) {
+
+				if ( FMWP()->user()->can_create_forum() ) {
+					$request = $_POST['fmwp-forum'];
+
+					if ( ! empty( $request['title'] ) && ! empty( $request['content'] ) ) {
+						$forum_id = FMWP()->forum()->create( array(
+							'title'         => $request['title'],
+							'content'       => $request['content'],
+							'categories'    => $request['categories'],
+							'visibility'    => $request['fmwp_visibility']
+						) );
+
+						if ( ! empty( $request['subscribe'] ) ) {
+							FMWP()->user()->subscribe_forum( get_current_user_id(), $forum_id );
+						}
+					}
+				}
+
+			}*/
+
+
+			wp_enqueue_script( 'fmwp-new-forum' );
+			wp_enqueue_style( 'fmwp-new-forum' );
+
+			global $wp_query;
+
+			$default_args = apply_filters( 'fmwp_new_forum_shortcode_default_args', array(
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			$wp_query->query_vars['fmwp_new_forum_args'] = $args;
+
+			ob_start();
+
+			FMWP()->get_template_part( 'new-forum' );
+
+			return ob_get_clean();
+		}
+
+
+		/**
+		 * @param $args
+		 *
+		 * @return string
+		 */
 		function user_profile( $args ) {
 			wp_enqueue_script( 'fmwp-profile' );
 			wp_enqueue_style( 'fmwp-profile' );
@@ -812,6 +865,49 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					//redirect to profile page
 					$profile_link = FMWP()->user()->get_profile_link( get_current_user_id(), 'edit' );
 					wp_redirect( $profile_link );
+					exit;
+				}
+			}
+
+
+			if ( ! empty( $_POST['fmwp-action'] ) && 'create-forum' === $_POST['fmwp-action'] ) {
+				FMWP()->forms()->flush_errors();
+
+				if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-create-forum' ) ) {
+					FMWP()->forms()->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
+				}
+
+				if ( ! FMWP()->user()->can_create_forum() ) {
+					FMWP()->forms()->add_error( 'global', __( 'You haven\'t capabilities to create forums', 'forumwp' ) );
+				}
+
+				if ( empty( $_POST['fmwp-forum'] ) ) {
+					FMWP()->forms()->add_error( 'global', __( 'Invalid data', 'forumwp' ) );
+				}
+
+				$request = $_POST['fmwp-forum'];
+
+				if ( empty( $request['title'] ) ) {
+					FMWP()->forms()->add_error( 'fmwp-forum[title]', __( 'Title is required', 'forumwp' ) );
+				}
+
+				if ( empty( $request['content'] ) ) {
+					FMWP()->forms()->add_error( 'fmwp-forum[content]', __( 'Content is required', 'forumwp' ) );
+				}
+
+				if ( ! FMWP()->forms()->has_errors() ) {
+					$forum_id = FMWP()->forum()->create( array(
+						'title'         => $request['title'],
+						'content'       => $request['content'],
+						'categories'    => $request['categories'],
+						'visibility'    => $request['fmwp_visibility']
+					) );
+
+					if ( ! empty( $request['subscribe'] ) ) {
+						FMWP()->user()->subscribe_forum( get_current_user_id(), $forum_id );
+					}
+
+					wp_redirect( FMWP()->rewrite()->get_current_url() );
 					exit;
 				}
 			}
