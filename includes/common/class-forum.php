@@ -628,7 +628,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			//Topics dropdown actions
 			$actions = array(
-				'fmwp-edit-forum'       => __( 'Edit forum', 'forumwp' ),
+//				'fmwp-edit-forum'       => __( 'Edit forum', 'forumwp' ),
 			);
 
 			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
@@ -668,12 +668,12 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					if ( $forum->post_author == $user_id ) {
 						if ( $forum->post_status != 'fmwp_locked' ) {
 							$items = array_merge( $items, array(
-								'fmwp-edit-forum' => __( 'Edit forum', 'forumwp' )
+//								'fmwp-edit-forum' => __( 'Edit forum', 'forumwp' )
 							) );
 						}
 					} else {
 						$items = array_merge( $items, array(
-							'fmwp-edit-forum'   => __( 'Edit forum', 'forumwp' ),
+//							'fmwp-edit-forum'   => __( 'Edit forum', 'forumwp' ),
 						) );
 					}
 				}

@@ -267,14 +267,16 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			if ( is_singular( 'fmwp_forum' ) ) {
 
-				$args = array(
-					'id'        => 'fmwp_edit_forum',
-					'title'     => '<span class="ab-icon"></span>' . __( 'Edit Forum', 'forumwp' ),
-					'href'      => get_edit_post_link(),
-					'meta'      => array(
-						'class' => 'fmwp-child-toolbar'
-					)
-				);
+				if ( FMWP()->user()->can_edit_forum( get_current_user_id(), get_the_ID() ) ) {
+					$args = array(
+						'id'        => 'fmwp_edit_forum',
+						'title'     => '<span class="ab-icon"></span>' . __( 'Edit Forum', 'forumwp' ),
+						'href'      => get_edit_post_link(),
+						'meta'      => array(
+							'class' => 'fmwp-child-toolbar'
+						)
+					);
+				}
 
 			} elseif ( is_singular( 'fmwp_topic' ) ) {
 

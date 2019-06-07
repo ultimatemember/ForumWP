@@ -907,7 +907,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 						FMWP()->user()->subscribe_forum( get_current_user_id(), $forum_id );
 					}
 
-					wp_redirect( FMWP()->rewrite()->get_current_url() );
+					wp_redirect( add_query_arg( array( 'fmwp-forum-created' => true ), FMWP()->rewrite()->get_current_url() ) );
 					exit;
 				}
 			}

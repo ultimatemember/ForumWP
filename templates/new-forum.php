@@ -9,6 +9,10 @@ $visibility = ! empty( $request['fmwp_visibility'] ) ? $request['fmwp_visibility
 $subscribe = ! empty( $request['subscribe'] ) ? true : false; ?>
 
 <div class="fmwp-new-forum-wrapper">
+    <?php if ( ! empty( $_GET['fmwp-forum-created'] ) ) { ?>
+        <span class="fmwp-new-forum-form-success"><?php _e( 'Forum created successfully', 'forumwp' ) ?></span>
+    <?php } ?>
+
 	<?php if ( FMWP()->forms()->has_error( 'global' ) ) { ?>
 		<?php foreach ( FMWP()->forms()->get_errors( 'global' ) as $error ) { ?>
             <span class="fmwp-new-forum-form-notice"><?php echo $error ?></span>
@@ -35,7 +39,8 @@ $subscribe = ! empty( $request['subscribe'] ) ? true : false; ?>
 		<div class="fmwp-form-line <?php echo $content_error ?>">
 			<label for="fmwpforumcontent"><?php _e( 'Content', 'forumwp' ) ?></label>
             <div class="fmwp-form-field-content">
-                <?php FMWP()->common()->render_editor( 'forum', $content ); ?>
+                <textarea name="fmwp-forum[content]" id="fmwpforumcontent"><?php echo ! empty( $request['content'] ) ? esc_textarea( $request['content'] ) : '' ?></textarea>
+                <?php /*FMWP()->common()->render_editor( 'forum', $content );*/ ?>
 
                 <?php if ( ! empty( $content_error ) ) { ?>
                     <span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'fmwp-forum[content]' ) ?></span>
