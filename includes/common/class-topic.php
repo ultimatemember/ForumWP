@@ -226,14 +226,35 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			$post_id = (int) sanitize_key( $_REQUEST['post_id'] );
+
+			$views = array();
+			if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
+				$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
+			}
+			$views[] = $post_id;
+			$views = array_unique( $views );
+
+			setcookie( 'fmwp_topic_views', serialize( $views ), time() + YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+
 			$post = get_post( $post_id );
 			if ( $post_id > 0 && $post->post_type == 'fmwp_topic' ) {
 				if ( ! $post_views = get_post_meta( $post_id, 'fmwp_views', true ) ) {
 					$post_views = 0;
 				}
 
-				update_post_meta( $post_id, 'fmwp_views', ( $post_views + 1 ) );
-				wp_send_json_success( $post_views + 1 );
+				$should_count = true;
+				if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
+					$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
+
+					if ( is_array( $views ) && in_array( $post_id, $views ) ) {
+						$should_count = false;
+					}
+				}
+
+				if ( $should_count ) {
+					update_post_meta( $post_id, 'fmwp_views', ( $post_views + 1 ) );
+					wp_send_json_success( $post_views + 1 );
+				}
 			}
 
 			wp_send_json_error();
@@ -936,13 +957,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						}
 					}
 
-					if ( ! is_user_logged_in() ) {
-						if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-							$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
+					if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
+						$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
 
-							if ( is_array( $views ) && in_array( $id, $views ) ) {
-								$should_count = false;
-							}
+						if ( is_array( $views ) && in_array( $id, $views ) ) {
+							$should_count = false;
 						}
 					}
 
@@ -958,11 +977,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 *
 		 */
 		function cookies_for_views() {
-			if ( is_user_logged_in() ) {
-				setcookie( 'fmwp_topic_views', ' ', time() - YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
-				return;
-			}
-
 			if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
 				return;
 			}
