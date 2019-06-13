@@ -9,7 +9,7 @@
 @import "topics-wrapper-mobile"
 
 article.fmwp_forum
-  header
+  header.fmwp
     +flex( column, flex-start, stretch, nowrap )
     font-size: 16px
     margin-bottom: 7px
@@ -60,6 +60,7 @@ article.fmwp_forum
               margin-right: 3px
               line-height: 1
               cursor: default
+              font-size: 0.8em
           &.#{$forum}content
             margin: 0
             padding: 0
@@ -131,6 +132,7 @@ article.fmwp_forum
             margin-right: 3px
             line-height: 1
             cursor: default
+            font-size: 0.8em
   .#{$forum}nav-bar
     +flex( row, flex-start, baseline, nowrap )
     padding: 7px 0

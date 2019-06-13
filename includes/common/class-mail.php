@@ -105,10 +105,10 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			// Return what we found.
 			/**
-			 * UM hook
+			 * FMWP hook
 			 *
-			 * @type filter
-			 * @title um_locate_email_template
+			 * @hooktype filter
+			 * @title fmwp_locate_email_template
 			 * @description Change email notification template path
 			 * @input_vars
 			 * [{"var":"$template","type":"string","desc":"Template Path"},
@@ -116,10 +116,10 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * @change_log
 			 * ["Since: 1.0"]
 			 * @usage
-			 * <?php add_filter( 'um_locate_email_template', 'function_name', 10, 2 ); ?>
+			 * <?php add_filter( 'fmwp_locate_email_template', 'function_name', 10, 2 ); ?>
 			 * @example
 			 * <?php
-			 * add_filter( 'um_locate_email_template', 'my_locate_email_template', 10, 2 );
+			 * add_filter( 'fmwp_locate_email_template', 'my_locate_email_template', 10, 2 );
 			 * function my_email_template_body_attrs( $template, $template_name ) {
 			 *     // your code here
 			 *     return $template;
@@ -143,7 +143,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * FMWP hook
 			 *
 			 * @hooktype filter
-			 * @title um_email_template_path
+			 * @title fmwp_email_template_path
 			 * @description Change email template location
 			 * @input_vars
 			 * [{"var":"$located","type":"string","desc":"Template Location"},
@@ -152,10 +152,10 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * @change_log
 			 * ["Since: 1.0"]
 			 * @usage
-			 * <?php add_filter( 'um_email_template_path', 'function_name', 10, 3 ); ?>
+			 * <?php add_filter( 'fmwp_email_template_path', 'function_name', 10, 3 ); ?>
 			 * @example
 			 * <?php
-			 * add_filter( 'um_email_template_path', 'my_email_send_subject', 10, 3 );
+			 * add_filter( 'fmwp_email_template_path', 'my_email_send_subject', 10, 3 );
 			 * function my_email_send_subject( $located, $slug, $args ) {
 			 *     // your code here
 			 *     return $located;
@@ -171,10 +171,10 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			ob_start();
 			/**
-			 * UM hook
+			 * FMWP hook
 			 *
-			 * @type action
-			 * @title um_before_email_template_part
+			 * @hooktype action
+			 * @title fmwp_before_email_template_part
 			 * @description Action before email template loading
 			 * @input_vars
 			 * [{"var":"$slug","type":"string","desc":"Email template slug"},
@@ -182,23 +182,23 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
 			 * @change_log
 			 * ["Since: 1.0"]
-			 * @usage add_action( 'um_before_email_template_part', 'function_name', 10, 3 );
+			 * @usage add_action( 'fmwp_before_email_template_part', 'function_name', 10, 3 );
 			 * @example
 			 * <?php
-			 * add_action( 'um_before_email_template_part', 'my_before_email_template_part', 10, 3 );
+			 * add_action( 'fmwp_before_email_template_part', 'my_before_email_template_part', 10, 3 );
 			 * function my_before_email_template_part( $slug, $located, $args ) {
 			 *     // your code here
 			 * }
 			 * ?>
 			 */
-			do_action( 'um_before_email_template_part', $slug, $located, $args );
+			do_action( 'fmwp_before_email_template_part', $slug, $located, $args );
 
 			include( $located );
 			/**
-			 * UM hook
+			 * FMWP hook
 			 *
-			 * @type action
-			 * @title um_after_email_template_part
+			 * @hooktype action
+			 * @title fmwp_after_email_template_part
 			 * @description Action after email template loading
 			 * @input_vars
 			 * [{"var":"$slug","type":"string","desc":"Email template slug"},
@@ -206,16 +206,16 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
 			 * @change_log
 			 * ["Since: 1.0"]
-			 * @usage add_action( 'um_after_email_template_part', 'function_name', 10, 3 );
+			 * @usage add_action( 'fmwp_after_email_template_part', 'function_name', 10, 3 );
 			 * @example
 			 * <?php
-			 * add_action( 'um_after_email_template_part', 'my_after_email_template_part', 10, 3 );
+			 * add_action( 'fmwp_after_email_template_part', 'my_after_email_template_part', 10, 3 );
 			 * function my_after_email_template_part( $slug, $located, $args ) {
 			 *     // your code here
 			 * }
 			 * ?>
 			 */
-			do_action( 'um_after_email_template_part', $slug, $located, $args );
+			do_action( 'fmwp_after_email_template_part', $slug, $located, $args );
 
 			return ob_get_clean();
 		}
@@ -259,20 +259,20 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 */
 		function get_template_filename( $template_name ) {
 			/**
-			 * UM hook
+			 * FMWP hook
 			 *
 			 * @hooktype filter
-			 * @title um_change_email_template_file
+			 * @title fmwp_change_email_template_file
 			 * @description Change email notification template path
 			 * @input_vars
 			 * [{"var":"$template_name","type":"string","desc":"Template Name"}]
 			 * @change_log
 			 * ["Since: 1.0"]
 			 * @usage
-			 * <?php add_filter( 'um_change_email_template_file', 'function_name', 10, 1 ); ?>
+			 * <?php add_filter( 'fmwp_change_email_template_file', 'function_name', 10, 1 ); ?>
 			 * @example
 			 * <?php
-			 * add_filter( 'um_change_email_template_file', 'my_change_email_template_file', 10, 1 );
+			 * add_filter( 'fmwp_change_email_template_file', 'my_change_email_template_file', 10, 1 );
 			 * function my_change_email_template_file( $template, $template_name ) {
 			 *     // your code here
 			 *     return $template;
@@ -385,10 +385,10 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			$message = ob_get_clean();
 
 			/**
-			 * UM hook
+			 * FMWP hook
 			 *
-			 * @type filter
-			 * @title um_email_send_message_content
+			 * @hooktype filter
+			 * @title fmwp_email_send_message_content
 			 * @description Change email notification message content
 			 * @input_vars
 			 * [{"var":"$message","type":"string","desc":"Message Content"},
@@ -397,10 +397,10 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			 * @change_log
 			 * ["Since: 2.0"]
 			 * @usage
-			 * <?php add_filter( 'um_email_send_message_content', 'function_name', 10, 3 ); ?>
+			 * <?php add_filter( 'fmwp_email_send_message_content', 'function_name', 10, 3 ); ?>
 			 * @example
 			 * <?php
-			 * add_filter( 'um_email_send_message_content', 'my_email_send_message_content', 10, 3 );
+			 * add_filter( 'fmwp_email_send_message_content', 'my_email_send_message_content', 10, 3 );
 			 * function my_email_send_message_content( $message, $template, $args ) {
 			 *     // your code here
 			 *     return $message;

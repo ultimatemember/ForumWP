@@ -17,6 +17,7 @@ jQuery( document ).ready( function($) {
 	$(document.body).on( 'click', '.fmwp-popup-close', function() {
 		$('#fmwp-popup-overlay').hide();
 		$(this).parents('.fmwp-popup').hide();
+        $(this).tipsy('hide');
 	});
 
 	$( window ).on( 'resize', function() {
@@ -103,17 +104,33 @@ function fmwp_popup_resize( animation ) {
 	var popup = jQuery('.fmwp-popup:visible');
 
 	if ( popup.length ) {
-		if ( animation ) {
-			popup.animate({
-				'left': ( w - popup.width() ) / 2 + 'px',
-				'top': ( h - popup.height() ) / 2 + 'px'
-			}, 300);
-		} else {
-			popup.css({
-				'left': ( w - popup.width() ) / 2 + 'px',
-				'top': ( h - popup.height() ) / 2 + 'px'
-			});
-		}
+        if ( w - 10 < popup.outerWidth() ) {
+            if ( animation ) {
+                popup.animate({
+                    'left': '5px',
+                    'top': ( h - popup.height() ) / 2 + 'px',
+					'width' : 'calc( 100% - 10px )'
+                }, 300);
+            } else {
+                popup.css({
+                    'left': '5px',
+                    'top': ( h - popup.height() ) / 2 + 'px',
+                    'width' : 'calc( 100% - 10px )'
+                });
+            }
+        } else {
+            if ( animation ) {
+                popup.animate({
+                    'left': ( w - popup.outerWidth() ) / 2 + 'px',
+                    'top': ( h - popup.height() ) / 2 + 'px'
+                }, 300);
+            } else {
+                popup.css({
+                    'left': ( w - popup.outerWidth() ) / 2 + 'px',
+                    'top': ( h - popup.height() ) / 2 + 'px'
+                });
+            }
+        }
 	}
 
 }

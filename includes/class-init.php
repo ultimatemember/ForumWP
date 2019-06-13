@@ -200,6 +200,19 @@ if ( ! class_exists( 'FMWP' ) ) {
 					$path = implode( DIRECTORY_SEPARATOR, $array );
 					$path = str_replace( '_', '-', $path );
 					$full_path .= $path . '.php';
+				} elseif ( strpos( $class, 'fmwpm' ) === 0 ) {
+
+					$module_slug = str_replace( '_', '-', $array[1] );
+					$module_data = $this->modules()->get_data( $module_slug );
+
+					if ( ! empty( $module_data['path'] ) ) {
+						$full_path = $module_data['path'] . DIRECTORY_SEPARATOR;
+
+						unset( $array[0], $array[1] );
+						$path = implode( DIRECTORY_SEPARATOR, $array );
+						$path = str_replace( '_', '-', $path );
+						$full_path .= $path . '.php';
+					}
 				} elseif ( strpos( $class, 'fmwp\\' ) === 0 ) {
 					$class = implode( '\\', $array );
 					$path = str_replace( array( 'fmwp\\', '_', '\\' ), array( DIRECTORY_SEPARATOR, '-', DIRECTORY_SEPARATOR ), $class );
@@ -308,8 +321,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 			$this->topic();
 			$this->reply();
 
-			$this->addons();
-
 			if ( $this->is_request( 'ajax' ) ) {
 				FMWP()->admin()->ajax_hooks();
 				FMWP()->ajax_hooks();
@@ -326,31 +337,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 				FMWP()->enqueue();
 				FMWP()->shortcodes();
 			}
-		}
-
-
-		/**
-		 * Get addons API
-		 *
-		 * @since 1.0
-		 *
-		 * @param $slug
-		 *
-		 * @return fmwpa\fmwp_private_replies\Init
-		 * @return fmwpa\fmwp_vote\Init
-		 */
-		function addon( $slug ) {
-			$class = 'fmwpa\fmwp_' . $slug . '\Init';
-
-			if ( empty( $this->classes[ strtolower( $class ) ] ) ) {
-				/**
-				 * @var $class fmwpa\fmwp_private_replies\Init
-				 * @var $class fmwpa\fmwp_vote\Init
-				 */
-				$this->classes[ strtolower( $class ) ] = $class::instance();
-			}
-
-			return $this->classes[ strtolower( $class ) ];
 		}
 
 
@@ -373,28 +359,46 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @since 1.0
 		 *
-		 * @return fmwp\Addons
+		 * @return fmwp\Modules
 		 */
-		function addons() {
-			if ( empty( $this->classes['fmwp\addons'] ) ) {
-				$this->classes['fmwp\addons'] = new fmwp\Addons();
+		function modules() {
+			if ( empty( $this->classes['fmwp\modules'] ) ) {
+				$this->classes['fmwp\modules'] = new fmwp\Modules();
 			}
 
-			return $this->classes['fmwp\addons'];
+			return $this->classes['fmwp\modules'];
 		}
 
 
 		/**
+		 * Get addons API
+		 *
 		 * @since 1.0
 		 *
-		 * @return fmwp\Dependencies
+		 * @param $slug
+		 *
+		 * @return mixed
 		 */
-		function dependencies() {
-			if ( empty( $this->classes['fmwp\dependencies'] ) ) {
-				$this->classes['fmwp\dependencies'] = new fmwp\Dependencies();
-			}
+		function module( $slug ) {
 
-			return $this->classes['fmwp\dependencies'];
+			$data = $this->modules()->get_data( $slug );
+			if ( ! empty( $data['path'] ) ) {
+				$slug = $this->undash( $slug );
+
+				$class = "fmwpm\\{$slug}\\Init";
+
+				if ( empty( $this->classes[ strtolower( $class ) ] ) ) {
+					/**
+					 * @var $class fmwpa\fmwp_private_replies\Init
+					 * @var $class fmwpa\fmwp_vote\Init
+					 */
+					$this->classes[ strtolower( $class ) ] = $class::instance();
+				}
+
+				return $this->classes[ strtolower( $class ) ];
+			} else {
+				return false;
+			}
 		}
 
 

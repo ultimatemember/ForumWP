@@ -281,16 +281,16 @@ $paged      = $ListTable->get_pagenum();
  * FMWP hook
  *
  * @hooktype filter
- * @title um_email_templates_columns
+ * @title fmwp_email_templates_columns
  * @description Email Notifications List Table columns
  * @input_vars
  * [{"var":"$columns","type":"array","desc":"Columns"}]
  * @change_log
  * ["Since: 1.0"]
- * @usage add_filter( 'um_email_templates_columns', 'function_name', 10, 1 );
+ * @usage add_filter( 'fmwp_email_templates_columns', 'function_name', 10, 1 );
  * @example
  * <?php
- * add_filter( 'um_email_templates_columns', 'my_email_templates_columns', 10, 1 );
+ * add_filter( 'fmwp_email_templates_columns', 'my_email_templates_columns', 10, 1 );
  * function my_email_templates_columns( $columns ) {
  *     // your code here
  *     $columns['my-custom-column'] = 'My Custom Column';

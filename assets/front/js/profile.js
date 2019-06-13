@@ -121,8 +121,6 @@ jQuery( document ).ready( function($) {
 
 	$( window ).scroll( function() {
 
-		console.log( '456456456' );
-
 		var scrollHandling = {
 			allow: true,
 			reallow: function() {
@@ -456,12 +454,12 @@ jQuery( document ).ready( function($) {
 
 		if ( ! is_ajax ) {
 
-            //scroll data tabs
-            var position = $('.fmwp-profile-tab-content[data-tab="' + active_tab + '"]').offset().left - $( '.fmwp-profile-scroll-content' ).offset().left + $( '.fmwp-profile-scroll-content' ).scrollLeft();
-            $( '.fmwp-profile-scroll-content' ).animate({ scrollLeft: position } );
+			//scroll data tabs
+			var position = $('.fmwp-profile-tab-content[data-tab="' + active_tab + '"]').offset().left - $( '.fmwp-profile-scroll-content' ).offset().left + $( '.fmwp-profile-scroll-content' ).scrollLeft();
+			$( '.fmwp-profile-scroll-content' ).animate({ scrollLeft: position } );
 
 
-            if ( $(this).data('tab') === 'topics' ) {
+			if ( $(this).data('tab') === 'topics' ) {
 				fmwp_profile_topics( $('.fmwp-profile-' + $(this).data('tab') + '-content'), {
 					page: 1,
 					user_id: user_id
@@ -480,10 +478,10 @@ jQuery( document ).ready( function($) {
 		} else {
 			var insert_to = profile_wrapper.find( '.fmwp-profile-scroll-content' );
 
-            var position = insert_to.find('.fmwp-profile-tab-content[data-tab="' + active_tab + '"]').offset().left - $( '.fmwp-profile-scroll-content' ).offset().left + $( '.fmwp-profile-scroll-content' ).scrollLeft();
-            $( '.fmwp-profile-scroll-content' ).animate({ scrollLeft: position } );
+			var position = insert_to.find('.fmwp-profile-tab-content[data-tab="' + active_tab + '"]').offset().left - $( '.fmwp-profile-scroll-content' ).offset().left + $( '.fmwp-profile-scroll-content' ).scrollLeft();
+			$( '.fmwp-profile-scroll-content' ).animate({ scrollLeft: position } );
 
-            if ( insert_to.find( '.fmwp-profile-' + active_tab + '-content' ).hasClass('fmwp-profile-blank-content') ) {
+			if ( insert_to.find( '.fmwp-profile-' + active_tab + '-content' ).hasClass('fmwp-profile-blank-content') ) {
 				wp.ajax.send( 'fmwp_profile_get_content', {
 					data: {
 						tab: active_tab,
@@ -496,18 +494,18 @@ jQuery( document ).ready( function($) {
 
 						insert_to.find( '.fmwp-profile-' + active_tab + '-content' ).removeClass( 'fmwp-profile-blank-content' ).html( template_content );
 
-                        /*insert_to.append(
-                            '<div class="fmwp-profile-tab-content fmwp-profile-' + active_tab + '-content" data-ajax="1" data-tab="' + active_tab + '">' +
-                            template_content +
-                            '</div>'
-                        );*/
+						/*insert_to.append(
+							'<div class="fmwp-profile-tab-content fmwp-profile-' + active_tab + '-content" data-ajax="1" data-tab="' + active_tab + '">' +
+							template_content +
+							'</div>'
+						);*/
 
-                        //scroll data tabs
-
-
+						//scroll data tabs
 
 
-                        fmwp_profile_hide_loader( insert_to );
+
+
+						fmwp_profile_hide_loader( insert_to );
 					},
 					error: function( data ) {
 						console.log( data );
@@ -517,7 +515,7 @@ jQuery( document ).ready( function($) {
 						});
 					}
 				});
-            }
+			}
 		}
 	});
 
@@ -600,8 +598,12 @@ jQuery( document ).ready( function($) {
 			success: function( data ) {
 				if ( action === 'remove' ) {
 					obj.removeClass('fmwp-topic-bookmarked');
+					obj.tipsy("hide");
+					obj.attr( 'title', obj.data('on_title') );
 				} else if ( action === 'add' ) {
 					obj.addClass('fmwp-topic-bookmarked');
+					obj.tipsy("hide");
+					obj.attr( 'title', obj.data('off_title') );
 				}
 			},
 			error: function( data ) {
@@ -631,8 +633,12 @@ jQuery( document ).ready( function($) {
 			success: function( data ) {
 				if ( action === 'remove' ) {
 					obj.removeClass('fmwp-reply-bookmarked');
+					obj.tipsy("hide");
+					obj.attr( 'title', obj.data('on_title') );
 				} else if ( action === 'add' ) {
 					obj.addClass('fmwp-reply-bookmarked');
+					obj.tipsy("hide");
+					obj.attr( 'title', obj.data('off_title') );
 				}
 			},
 			error: function( data ) {

@@ -264,7 +264,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 */
 		function render_field_by_hook( $data ) {
 			/**
-			 * UM hook
+			 * FMWP hook
 			 *
 			 * @hooktype filter
 			 * @title um_render_field_type_{$type}
@@ -276,17 +276,17 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			 * {"var":"$admin_form","type":"object","desc":"Forms class object"}]
 			 * @change_log
 			 * ["Since: 1.0"]
-			 * @usage add_filter( 'um_render_field_type_{$type}', 'function_name', 10, 4 );
+			 * @usage add_filter( 'fmwp_render_field_type_{$type}', 'function_name', 10, 4 );
 			 * @example
 			 * <?php
-			 * add_filter( 'um_render_field_type_{$type}', 'my_render_field_type', 10, 4 );
+			 * add_filter( 'fmwp_render_field_type_{$type}', 'my_render_field_type', 10, 4 );
 			 * function my_render_field_type( $html, $data, $form_data, $admin_form ) {
 			 *     // your code here
 			 *     return $html;
 			 * }
 			 * ?>
 			 */
-			return apply_filters( 'um_render_field_type_' . $data['type'], '', $data, $this->form_data, $this );
+			return apply_filters( 'fmwp_render_field_type_' . $data['type'], '', $data, $this->form_data, $this );
 		}
 
 
@@ -502,7 +502,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . $value . '" ';
 
-			$html = '<a href="#" class="button" data-modal="UM_fonticons" data-modal-size="normal" data-dynamic-content="um_admin_fonticon_selector" data-arg1="" data-arg2="" data-back="">' . __( 'Choose Icon', 'forumwp' ) . '</a>
+			$html = '<a href="#" class="button" data-modal="FMWP_fonticons" data-modal-size="normal" data-dynamic-content="um_admin_fonticon_selector" data-arg1="" data-arg2="" data-back="">' . __( 'Choose Icon', 'forumwp' ) . '</a>
 				<span class="fmwp-admin-icon-value">';
 
 			if ( ! empty( $value ) ) {
@@ -836,6 +836,16 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 */
 		function render_info_text( $field_data ) {
 			return $field_data['value'];
+		}
+
+
+		/**
+		 * @param $field_data
+		 *
+		 * @return mixed
+		 */
+		function render_separator( $field_data ) {
+			return $field_data['value'] . '<hr />';
 		}
 
 

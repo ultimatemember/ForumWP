@@ -94,8 +94,8 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			}
 
 			$array = array_slice( $array, 0, $index, true ) +
-			       $insert_array +
-			       array_slice( $array, $index, count( $array ) - 1, true );
+				   $insert_array +
+				   array_slice( $array, $index, count( $array ) - 1, true );
 
 			return $array;
 		}
@@ -115,8 +115,8 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			}
 
 			$array = array_slice( $array, 0, $index + 1, true ) +
-			       $insert_array +
-			       array_slice( $array, $index + 1, count( $array ) - 1, true );
+				   $insert_array +
+				   array_slice( $array, $index + 1, count( $array ) - 1, true );
 
 			return $array;
 		}
@@ -559,17 +559,6 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 
 
 		/**
-		 * @param $key
-		 *
-		 * @return bool
-		 */
-		function is_feature_enabled( $key ) {
-			$features = FMWP()->options()->get( 'features' );
-			return in_array( $key, $features );
-		}
-
-
-		/**
 		 * @param $page
 		 *
 		 * @return bool
@@ -618,6 +607,19 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			$template = $this->get_template( $slug );
 
 			load_template( $template, false );
+		}
+
+
+		/**
+		 * Undash string
+		 *
+		 * @param string $slug
+		 *
+		 * @return string
+		 */
+		function undash( $slug ) {
+			$slug = str_replace( '-', '_', $slug );
+			return $slug;
 		}
 	}
 }

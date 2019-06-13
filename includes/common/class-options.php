@@ -38,17 +38,21 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * Options constructor.
 		 */
 		function __construct() {
-			$this->init_variables();
-			$this->init_static_variables();
 		}
 
 
 		/**
 		 * Set variables
 		 */
-		function init_variables() {
+		function init() {
 			$this->options = get_option( 'fmwp_options', array() );
+		}
 
+
+		/**
+		 * Set variables
+		 */
+		function init_pages() {
 			$core_pages = array_keys( FMWP()->admin()->settings()->core_pages );
 			if ( ! empty( $core_pages ) ) {
 				foreach ( $core_pages as $page_key ) {
@@ -72,35 +76,35 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 
 
 		/**
-		 * Get UM option value
+		 * Get FMWP option value
 		 *
-		 * @param $option_id
-		 * @return mixed|string|void
+		 * @param string $option_id
+		 * @return mixed
 		 */
 		function get( $option_id ) {
 			if ( isset( $this->options[ $option_id ] ) ) {
 				/**
-				 * UM hook
+				 * FMWP hook
 				 *
-				 * @type filter
-				 * @title um_get_option_filter__{$option_id}
-				 * @description Change UM option on get by $option_id
+				 * @hooktype filter
+				 * @title fmwp_get_option_filter__{$option_id}
+				 * @description Change FMWP option on get by $option_id
 				 * @input_vars
 				 * [{"var":"$option","type":"array","desc":"Option Value"}]
 				 * @change_log
 				 * ["Since: 1.0"]
 				 * @usage
-				 * <?php add_filter( 'um_get_option_filter__{$option_id}', 'function_name', 10, 1 ); ?>
+				 * <?php add_filter( 'fmwp_get_option_filter__{$option_id}', 'function_name', 10, 1 ); ?>
 				 * @example
 				 * <?php
-				 * add_filter( 'um_get_option_filter__{$option_id}', 'my_get_option_filter', 10, 1 );
+				 * add_filter( 'fmwp_get_option_filter__{$option_id}', 'my_get_option_filter', 10, 1 );
 				 * function my_get_option_filter( $option ) {
 				 *     // your code here
 				 *     return $option;
 				 * }
 				 * ?>
 				 */
-				return apply_filters( "um_get_option_filter__{$option_id}", $this->options[ $option_id ] );
+				return apply_filters( "fmwp_get_option_filter__{$option_id}", $this->options[ $option_id ] );
 			}
 
 			switch ( $option_id ) {
@@ -115,10 +119,10 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 
 
 		/**
-		 * Update UM option value
+		 * Update FMWP option value
 		 *
-		 * @param $option_id
-		 * @param $value
+		 * @param string $option_id
+		 * @param mixed $value
 		 */
 		function update( $option_id, $value ) {
 			$this->options[ $option_id ] = $value;
@@ -127,7 +131,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 
 
 		/**
-		 * Delete UM option
+		 * Delete FMWP option
 		 *
 		 * @param $option_id
 		 */
@@ -141,9 +145,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 
 
 		/**
-		 * Get UM option default value
-		 *
-		 * @use UM()->config()
+		 * Get FMWP option default value
 		 *
 		 * @param $option_id
 		 * @return bool
@@ -167,6 +169,29 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 			$value = isset( $this->variables[ $key ] ) ? $this->variables[ $key ] : null;
 
 			return apply_filters( 'fmwp_get_variable', $value, $key );
+		}
+
+
+		/**
+		 * Set default FMWP settings
+		 *
+		 * @param array $defaults
+		 */
+		function set_defaults( $defaults ) {
+			$need_update = false;
+			$options = get_option( 'fmwp_options', array() );
+
+			foreach ( $defaults as $key => $value ) {
+				//set new options to default
+				if ( ! isset( $options[ $key ] ) ) {
+					$options[ $key ] = $value;
+					$need_update = true;
+				}
+			}
+
+			if ( $need_update ) {
+				update_option( 'fmwp_options', $options );
+			}
 		}
 
 	}

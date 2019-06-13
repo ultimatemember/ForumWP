@@ -312,13 +312,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function topics_list( $args ) {
 			global $wp_query;
 
+			$show_forum = ( FMWP()->options()->get( 'show_forum' ) ) ? 'yes' : 'no';
+
 			$default_args = apply_filters( 'fmwp_topics_list_shortcode_default_args', array(
-				'search'    => 'yes',
-				'new_topic' => 'yes',
-				'tag'       => '',
-				'status'    => '',
-				'type'      => '',
-				'order'     => 'date_desc',
+				'search'        => 'yes',
+				'new_topic'     => 'yes',
+				'show_forum'    => $show_forum,
+				'tag'           => '',
+				'status'        => '',
+				'type'          => '',
+				'order'         => 'date_desc',
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -354,9 +357,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function topic( $args ) {
 			global $wp_query;
 
+			$show_forum = ( FMWP()->options()->get( 'show_forum' ) ) ? 'yes' : 'no';
 			$default_args = apply_filters( 'fmwp_topic_shortcode_default_args', array(
-				'id'    => '',
-				'order' => 'date_asc',
+				'id'            => '',
+				'order'         => 'date_asc',
+                'show_forum'    => $show_forum
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -888,11 +893,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				$request = $_POST['fmwp-forum'];
 
 				if ( empty( $request['title'] ) ) {
-					FMWP()->forms()->add_error( 'fmwp-forum[title]', __( 'Title is required', 'forumwp' ) );
+					FMWP()->forms()->add_error( 'fmwp-forum[title]', __( 'Name is required', 'forumwp' ) );
 				}
 
 				if ( empty( $request['content'] ) ) {
-					FMWP()->forms()->add_error( 'fmwp-forum[content]', __( 'Content is required', 'forumwp' ) );
+					FMWP()->forms()->add_error( 'fmwp-forum[content]', __( 'Description is required', 'forumwp' ) );
 				}
 
 				if ( ! FMWP()->forms()->has_errors() ) {

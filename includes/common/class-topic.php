@@ -116,22 +116,27 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			$people = array();
 			$people[ $topic->post_author ] = array(
-				'avatar' => FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60, array(
+				'avatar'    => FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60, array(
 					'class' => 'fmwp-tip-n',
 					'title' => sprintf( __( 'Created by %s', 'forumwp' ), FMWP()->user()->display_name( $author ) )
 				) ),
+				'url'       => FMWP()->user()->get_profile_link( $topic->post_author ),
 			);
 
 			if ( ! empty( $first_response ) ) {
 				$last_reply_author = get_userdata( $first_response->post_author );
 
 				$people[ $first_response->post_author ] = array(
-					'avatar' => FMWP()->user()->get_avatar( $first_response->post_author, 'inline', 60, array(
+					'avatar'    => FMWP()->user()->get_avatar( $first_response->post_author, 'inline', 60, array(
 						'class' => 'fmwp-tip-n',
 						'title' => sprintf( __( 'Last reply by %s', 'forumwp' ), FMWP()->user()->display_name( $last_reply_author ) )
 					) ),
+					'url'       => FMWP()->user()->get_profile_link( $first_response->post_author ),
 				);
 			}
+
+			$forum_id = $this->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
 
 			$topic_args = array(
 				'topic_id'          => $topic->ID,
@@ -165,6 +170,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'is_subscribed'     => $this->is_subscribed( $topic->ID, get_current_user_id() ),
 				'liked'             => $this->is_liked( $topic->ID, get_current_user_id() ),
 				'in_bookmark'       => $this->in_bookmarks( $topic->ID, get_current_user_id() ),
+				'forum_title'       => $forum->post_title,
+				'forum_url'         => get_permalink( $forum->ID ),
 			);
 
 			//Reports data

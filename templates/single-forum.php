@@ -38,7 +38,7 @@ get_header(); ?>
 								</span>
 							<?php } elseif ( ! empty( $icon ) ) { ?>
 								<span class="fmwp-forum-avatar fmwp-forum-icon" style="color: <?php echo esc_attr( $icon_color ) ?>; background-color: <?php echo esc_attr( $icon_bgcolor ) ?>;">
-									<i class="fas fmwp-fa-<?php echo esc_attr( $icon ) ?>"></i>
+									<i class="<?php echo esc_attr( $icon ) ?>"></i>
 								</span>
 							<?php } else {
 								$no_avatar_class = ' fmwp-forum-no-avatar';

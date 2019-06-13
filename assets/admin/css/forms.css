@@ -25,3 +25,8 @@
     font-size: 20px;
     line-height: 20px;
     color: #333 !important; }
+
+.fmwp-forms-line[data-field_type="separator"] td {
+  padding: 15px 0 0 0;
+  font-size: 12px;
+  font-weight: bold; }

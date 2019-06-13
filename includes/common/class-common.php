@@ -23,6 +23,14 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			//run hook for extensions init
 			add_action( 'plugins_loaded', array( &$this, 'core_loaded' ), -19 );
 
+			add_action( 'fmwp_core_loaded', array( FMWP()->options(), 'init' ), 0 );
+			add_action( 'fmwp_core_loaded', array( FMWP()->modules(), 'load_modules' ), 1 );
+
+			add_action( 'fmwp_core_loaded', array( FMWP()->roles(), 'set_roles_capabilities' ) );
+			add_action( 'fmwp_core_loaded', array( FMWP()->admin()->settings(), 'init_variables' ) );
+			add_action( 'fmwp_core_loaded', array( FMWP()->options(), 'init_pages' ) );
+			add_action( 'fmwp_core_loaded', array( FMWP()->options(), 'init_static_variables' ) );
+
 
 			add_action( 'init',  array( &$this, 'create_post_types' ), 1 );
 			add_action( 'init',  array( &$this, 'register_post_statuses' ), 2 );
@@ -45,6 +53,14 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'fmwp_topic_edit_completed', array( &$this, 'mention_notification' ), 10, 1 );
 			add_action( 'fmwp_forum_create_completed', array( &$this, 'mention_notification' ), 10, 1 );
 			add_action( 'fmwp_forum_edit_completed', array( &$this, 'mention_notification' ), 10, 1 );
+		}
+
+
+		/**
+		 * Loaded core hook for external integrations
+		 */
+		function core_loaded() {
+			do_action( 'fmwp_core_loaded' );
 		}
 
 
@@ -296,22 +312,12 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 
 		/**
-		 * Remove wpautop filter for post content if it's UM core page
+		 * Remove wpautop filter for post content if it's FMWP core page
 		 */
 		function remove_wpautop() {
 			if ( FMWP()->rewrite()->is_core_page( 'profile' ) ) {
 				remove_filter( 'the_content', 'wpautop' );
 			}
-		}
-
-
-		/**
-		 * Loaded core hook for external integrations
-		 */
-		function core_loaded() {
-			do_action( 'fmwp_core_loaded' );
-
-			FMWP()->addons();
 		}
 
 

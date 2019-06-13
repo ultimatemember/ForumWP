@@ -2,8 +2,11 @@
 
 global $wp_query;
 
+$show_forum = ( ! isset( $fmwp_topics_list_args['show_forum'] ) || 'yes' === $fmwp_topics_list_args['show_forum'] ) ? true : false;
+
 $wp_query->query_vars['fmwp_topics_list_js'] = array(
-	'actions'   => 'edit',
+	'actions'       => 'edit',
+    'show_forum'    => $show_forum
 );
 
 FMWP()->get_template_part( 'js/topics-list' );
@@ -39,20 +42,11 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 		<?php } ?>
 	</div>
 
-	<div class="fmwp-topics-wrapper-heading">
-		<span class="fmwp-topic-head-line fmwp-topic-col-topic">
-			<?php _e( 'Topic', 'forumwp' ) ?>
-		</span>
-		<span class="fmwp-topic-head-line">
-			<span class="fmwp-topic-col-people"><?php _e( 'People', 'forumwp' ) ?></span>
-			<span class="fmwp-topic-col-replies"><?php _e( 'Replies', 'forumwp' ) ?></span>
-			<span class="fmwp-topic-col-likes"><?php _e( 'Likes', 'forumwp' ) ?></span>
-			<span class="fmwp-topic-col-views"><?php _e( 'Views', 'forumwp' ) ?></span>
-			<span class="fmwp-topic-col-updated"><?php _e( 'Updated', 'forumwp' ) ?></span>
-		</span>
-	</div>
+    <?php FMWP()->get_template_part( 'archive-topic-header' );
 
-	<div class="fmwp-topics-wrapper" data-fmwp_forum_id="<?php echo ( ! empty( $fmwp_topics_list_args['forum_id'] ) ) ? esc_attr( $fmwp_topics_list_args['forum_id'] ) : '' ?>" data-order="<?php echo ( ! empty( $fmwp_topics_list_args['order'] ) ) ? esc_attr( $fmwp_topics_list_args['order'] ) : '' ?>"
+    $classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
+
+	<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>" data-fmwp_forum_id="<?php echo ( ! empty( $fmwp_topics_list_args['forum_id'] ) ) ? esc_attr( $fmwp_topics_list_args['forum_id'] ) : '' ?>" data-order="<?php echo ( ! empty( $fmwp_topics_list_args['order'] ) ) ? esc_attr( $fmwp_topics_list_args['order'] ) : '' ?>"
 		 data-topic_tag_id="<?php if ( isset( $fmwp_topics_list_args['tag'] ) ) { echo esc_attr( $fmwp_topics_list_args['tag'] ); } ?>"
 		 data-status="<?php if ( isset( $fmwp_topics_list_args['status'] ) ) { echo esc_attr( $fmwp_topics_list_args['status'] ); } ?>"
 		 data-type="<?php if ( isset( $fmwp_topics_list_args['type'] ) ) { echo esc_attr( $fmwp_topics_list_args['type'] ); } ?>">

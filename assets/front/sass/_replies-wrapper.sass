@@ -45,24 +45,24 @@
               line-height: 1
               .#{$reply}data-head-line1
                 +flex( row, flex-start, baseline, nowrap )
-                margin: 0 10px 0 0
+                a
+                  font-weight: bold
+                  font-size: 1.1em
+                  +link( $link, $active_link )
+                  margin: 0 10px 0 0
+                .#{$reply}author-tags-wrapper
+                  +flex( row, space-between, baseline, nowrap )
+                  padding: 0 10px 0 0
+                  .#{$reply}tag
+                    border: 1px solid $border-color
+                    +border-radius( 3px,3px,3px,3px )
+                    font-size: 0.8em
+                    padding: 3px 5px
+                    margin-right: 3px
+                    line-height: 1
+                    cursor: default
               .#{$reply}data-head-line2
                 +flex( row, flex-start, baseline, nowrap )
-              a
-                font-weight: bold
-                font-size: 1.1em
-                +link( $link, $active_link )
-              .#{$reply}author-tags-wrapper
-                +flex( row, space-between, baseline, nowrap )
-                padding: 0 10px 0 0
-                .#{$reply}tag
-                  border: 1px solid $border-color
-                  +border-radius( 3px,3px,3px,3px )
-                  font-size: 0.8em
-                  padding: 3px 5px
-                  margin-right: 3px
-                  line-height: 1
-                  cursor: default
               .#{$reply}subdata
                 color: $sub-color
                 padding: 0 10px 0 0

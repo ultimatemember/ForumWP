@@ -66,42 +66,6 @@ jQuery( document ).ready( function($) {
 		});
 
 
-		$( document.body ).on( 'click', '.fmwp-forum-subscribe', function(e) {
-			e.preventDefault();
-
-			var obj = $(this);
-			var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');
-			var action = $(this).hasClass('fmwp-forum-subscribed') ? 'unsubscribe' : 'subscribe';
-
-			wp.ajax.send( 'fmwp_subscribe_forum', {
-				data: {
-					forum_id: forum_id,
-					subscribe_action: action,
-					nonce: fmwp_front_data.nonce
-				},
-				success: function( data ) {
-					if ( action === 'unsubscribe' ) {
-						obj.removeClass('fmwp-forum-subscribed');
-						obj.tipsy("hide");
-						obj.removeClass('fmwp-forum-subscribed');
-						obj.attr( 'title', obj.data('on_title') ).attr( 'original-title', obj.data('on_title') );
-					} else if ( action === 'subscribe' ) {
-						obj.addClass('fmwp-forum-subscribed');
-						obj.tipsy("hide");
-						obj.attr( 'title', obj.data('off_title') ).attr( 'original-title', obj.data('off_title') );
-					}
-				},
-				error: function( data ) {
-					console.log( data );
-					$(this).fmwp_notice({
-						message: data,
-						type: 'error'
-					});
-				}
-			});
-		});
-
-
 		$( document.body ).on( 'click', '.fmwp-create-topic', function(e) {
 			e.preventDefault();
 

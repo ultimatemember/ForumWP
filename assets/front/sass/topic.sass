@@ -12,27 +12,18 @@
     font-size: 14px
     margin: 0 0 15px 0
     .#{$topic}info
-      +flex( row, flex-start, baseline, nowrap )
+      +flex( row, flex-start, baseline, wrap )
       .#{$topic}forum-link
         margin: 0 10px 0 0
-        padding: 0
-        line-height: 1
+        padding: 0 10px 0 0
+        line-height: 1.5
+      & > :not( :last-child )
+        border-right: 1px solid $border-color
       .#{$topic}stats
         display: inline
-        padding: 0 10px
-        margin: 0
-        //color: $sub-color
-        border-left: 1px solid $border-color
-        line-height: 1
-        .#{$topic}tags
-          +flex( row, flex-start, baseline, nowrap )
-          .#{$topic}tag
-            border: 1px solid $border-color
-            +border-radius( 3px,3px,3px,3px )
-            padding: 3px 5px
-            margin-right: 3px
-            line-height: 1
-            cursor: default
+        padding: 0 10px 0 0
+        margin: 0 10px 0 0
+        line-height: 1.5
 
   .#{$topic}content
     font-size: 14px
@@ -72,6 +63,23 @@
                 +flex( row, flex-start, baseline, nowrap )
                 margin: 0 10px 0 0
                 line-height: 1
+                a
+                  font-weight: bold
+                  font-size: 1.1em
+                  +link( $link, $active_link )
+                  margin: 0 10px 0 0
+                .#{$topic}author-tags-wrapper
+                  +flex( row, space-between, baseline, nowrap )
+                  padding: 0 10px 0 0
+                  line-height: 1
+                  .#{$topic}tag
+                    border: 1px solid $border-color
+                    +border-radius( 3px,3px,3px,3px )
+                    font-size: 0.8em
+                    padding: 3px 5px
+                    margin-right: 3px
+                    line-height: 1
+                    cursor: default
               .#{$topic}data-head-line2
                 +flex( row, flex-start, baseline, nowrap )
                 line-height: 1
@@ -79,22 +87,6 @@
                 font-size: 12px
                 margin: 0 7px 0 0
                 display: none
-              a
-                font-weight: bold
-                font-size: 1.1em
-                +link( $link, $active_link )
-              .#{$topic}author-tags-wrapper
-                +flex( row, space-between, baseline, nowrap )
-                padding: 0 10px 0 0
-                line-height: 1
-                .#{$topic}tag
-                  border: 1px solid $border-color
-                  +border-radius( 3px,3px,3px,3px )
-                  font-size: 0.8em
-                  padding: 3px 5px
-                  margin-right: 3px
-                  line-height: 1
-                  cursor: default
               .#{$topic}subdata
                 color: $sub-color
                 padding: 0 10px 0 0
@@ -243,12 +235,13 @@
         .#{$topic}base-footer
           +flex( column-reverse, flex-start, stretch, nowrap )
           .#{$topic}left-panel
+            +flex( row, space-between, baseline, nowrap )
             width: 100%
             min-width: auto
             padding: 10px 0 0 0
             //font-size: 12px
           .#{$topic}right-panel
-            +flex( row, space-between, center, nowrap )
+            +flex( row, flex-end, center, nowrap )
             width: 100%
             max-width: none
             padding: 0
@@ -275,8 +268,6 @@
                 +flex( column, flex-start, stretch, nowrap )
                 .#{$reply}data-head-line2
                   margin-top: 4px
-                .#{$reply}tags-wrapper
-                  padding: 0 10px
                 .#{$reply}subdata
                   padding: 0 10px
                 a

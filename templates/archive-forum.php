@@ -38,16 +38,7 @@ if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_ar
 		<?php } ?>
 	</div>
 
-	<div class="fmwp-forums-wrapper-heading">
-		<span class="fmwp-forum-head-line fmwp-forum-col-forum">
-			<?php _e( 'Forum', 'forumwp' ) ?>
-		</span>
-		<span class="fmwp-forum-head-line">
-			<span class="fmwp-forum-col-topics"><?php _e( 'Topics', 'forumwp' ) ?></span>
-			<span class="fmwp-forum-col-replies"><?php _e( 'Replies', 'forumwp' ) ?></span>
-			<span class="fmwp-forum-col-updated"><?php _e( 'Updated', 'forumwp' ) ?></span>
-		</span>
-	</div>
+	<?php FMWP()->get_template_part( 'archive-forum-header' ); ?>
 
 	<div class="fmwp-forums-wrapper" data-category_id="<?php if ( isset( $fmwp_forums_list_args['category'] ) ) { echo esc_attr( $fmwp_forums_list_args['category'] ); } ?>"></div>
 

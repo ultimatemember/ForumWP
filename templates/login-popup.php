@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 
 <div id="fmwp-popup-overlay"></div>
-<div id="fmwp-login-popup-wrapper" class="fmwp-popup">
+<div id="fmwp-login-popup-wrapper" class="fmwp-popup fmwp">
 	<div class="fmwp-popup-topbar">
 		<div class="fmwp-popup-header"></div>
 		<span class="fmwp-popup-close fmwp-tip-n" title="<?php esc_attr_e( 'Close', 'forumwp' ) ?>">

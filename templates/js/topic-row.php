@@ -1,7 +1,8 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
 $item = isset( $fmwp_topic_row_js['item'] ) ? $fmwp_topic_row_js['item'] : 'topic';
-$actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'] : ''; ?>
+$actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'] : '';
+$show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['show_forum'] : true; ?>
 
 <div class="fmwp-topic-row<# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-topic-trashed<# } #><# if ( <?php echo $item; ?>.is_pending ) { #> fmwp-topic-pending<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-topic-reported<# } #><# if ( <?php echo $item; ?>.is_locked ) { #> fmwp-topic-locked<# } #><# if ( <?php echo $item; ?>.is_pinned ) { #> fmwp-topic-pinned<# } #><# if ( <?php echo $item; ?>.is_announcement ) { #> fmwp-topic-announcement<# } #><# if ( <?php echo $item; ?>.is_global ) { #> fmwp-topic-global<# } #><?php if ( FMWP()->options()->get('topic_tags') ) { ?><# if ( <?php echo $item; ?>.tags.length > 0 ) { #> fmwp-topic-tagged<# } #><?php } ?>"
 	 data-topic_id="{{{<?php echo $item; ?>.topic_id}}}"
@@ -15,21 +16,27 @@ $actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'
 		<div class="fmwp-topic-row-line fmwp-topic-primary-data">
 			<div class="fmwp-topic-data">
 				<div class="fmwp-topic-data-line">
-					<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-lock"></i>
-					</span>
-					<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-thumbtack"></i>
-					</span>
-					<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-bullhorn"></i>
-					</span>
-					<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-globe-americas"></i>
-					</span>
 					<span class="fmwp-topic-title-line">
+                        <span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
+                            <i class="fas fmwp-fa-lock"></i>
+                        </span>
+                        <span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned', 'forumwp' ) ?>">
+                            <i class="fas fmwp-fa-thumbtack"></i>
+                        </span>
+                        <span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
+                            <i class="fas fmwp-fa-bullhorn"></i>
+                        </span>
+                        <span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
+                            <i class="fas fmwp-fa-globe-americas"></i>
+                        </span>
+
 						<a href="{{{<?php echo $item; ?>.permalink}}}">{{{<?php echo $item; ?>.title}}}</a>
 					</span>
+                    <?php if ( $show_forum ) { ?>
+                        <span class="fmwp-topic-forum">
+                            <strong><?php _e('Forum:', 'forumwp' ) ?></strong> <a href="{{{<?php echo $item; ?>.forum_url}}}">{{{<?php echo $item; ?>.forum_title}}}</a>
+                        </span>
+                    <?php } ?>
 				</div>
 				<span class="fmwp-topic-tags-wrapper">
 					<?php if ( FMWP()->options()->get( 'topic_tags' ) ) { ?>
@@ -48,7 +55,7 @@ $actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'
 		<div class="fmwp-topic-row-line fmwp-topic-statistics-data">
 			<div class="fmwp-topic-replies">
 				<# _.each( <?php echo $item; ?>.people, function( user, key, list ) { #>
-					{{{user.avatar}}}<# if ( Object.values( list ).length > 1 ) { #>&nbsp;<# } #>
+                    <a href="{{{user.url}}}">{{{user.avatar}}}</a>
 				<# }); #>
 			</div>
 
@@ -56,15 +63,13 @@ $actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'
 				{{{<?php echo $item; ?>.replies}}}
 			</div>
 
-			<div class="fmwp-topic-likes <!--fmwp-tip-n-->" title="{{{<?php echo $item; ?>.likes}}} <?php esc_attr_e( 'people like this', 'forumwp' ) ?>">
-				{{{<?php echo $item; ?>.likes}}}
-			</div>
+			<?php do_action( 'fmwp_topic_row_stats', $item ); ?>
 
 			<div class="fmwp-topic-views <!--fmwp-tip-n-->" title="<?php esc_attr_e( 'Views', 'forumwp' ) ?>">
 				{{{<?php echo $item; ?>.views}}}
 			</div>
 
-			<div class="fmwp-topic-last-upgrade <!--fmwp-tip-n-->" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
+			<div class="fmwp-topic-last-upgrade fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
 				{{{<?php echo $item; ?>.last_upgrade}}}
 			</div>
 		</div>
@@ -87,27 +92,9 @@ $actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'
 					</div>
 				<# } #>
 
-			<?php } elseif ( FMWP()->is_feature_enabled( 'likes' ) && $actions === 'like' ) { ?>
-				<span class="fmwp-topic-like fmwp-topic-action-link<# if ( <?php echo $item; ?>.liked ) { #> fmwp-topic-liked<# } #> fmwp-tip-n"
-					  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
-					<i class="fas fmwp-fa-heart"></i>
-					<i class="far fmwp-fa-heart"></i>
-				</span>
-			<?php } elseif ( FMWP()->is_feature_enabled( 'bookmarks' ) && $actions === 'bookmark' ) { ?>
-				<span class="fmwp-topic-bookmark fmwp-topic-action-link<# if ( <?php echo $item; ?>.in_bookmark ) { #> fmwp-topic-bookmarked<# } #> fmwp-tip-n"
-					  title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
-					<i class="far fmwp-fa-bookmark"></i>
-					<i class="fas fmwp-fa-bookmark"></i>
-				</span>
-			<?php } elseif ( FMWP()->is_feature_enabled( 'subscriptions' ) && $actions === 'subscription' ) { ?>
-				<span class="fmwp-topic-action-link fmwp-topic-subscribe<# if ( <?php echo $item; ?>.is_subscribed ) { #> fmwp-topic-subscribed<# } #> fmwp-tip-n"
-					  title="<# if ( <?php echo $item; ?>.is_subscribed ) { #><?php esc_attr_e( 'Turn off notifications', 'forumwp' ); ?><# } else { #><?php esc_attr_e( 'Turn on notifications', 'forumwp' ); ?><# } #>"
-					  data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>"
-					  data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
-					<i class="far fmwp-fa-bell"></i>
-					<i class="fas fmwp-fa-bell"></i>
-				</span>
 			<?php }
+
+			do_action( 'fmwp_topic_row_actions', $item, $actions );
 		} ?>
 	</div>
 </div>

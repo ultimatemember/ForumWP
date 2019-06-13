@@ -36,12 +36,8 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 						<a href="{{{<?php echo $item; ?>.author_url}}}" title="{{{<?php echo $item; ?>.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
 							{{{<?php echo $item; ?>.author}}}
 						</a>
-						<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs">
-							{{{<?php echo $item; ?>.beauty_date}}}
-						</span>
-					</span>
-					<span class="fmwp-reply-data-head-line2">
-						<# if ( <?php echo $item; ?>.author_tags.length ) { #>
+
+                        <# if ( <?php echo $item; ?>.author_tags.length ) { #>
 							<span class="fmwp-reply-author-tags-wrapper">
 								<# _.each( <?php echo $item; ?>.author_tags, function( tag, key, list ) { #>
 									<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
@@ -51,6 +47,11 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 							</span>
 						<# } #>
 
+						<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs">
+							{{{<?php echo $item; ?>.beauty_date}}}
+						</span>
+					</span>
+					<span class="fmwp-reply-data-head-line2">
 						<?php FMWP()->get_template_part( 'reply-status-tags' ); ?>
 
 						<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
@@ -73,19 +74,9 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 									</div>
 								</span>
 							<# } #>
-						<?php } elseif ( FMWP()->is_feature_enabled( 'likes' ) && $actions === 'like' ) { ?>
-                            <span class="fmwp-reply-like fmwp-reply-action-link <# if ( <?php echo $item; ?>.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n"
-                                  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
-                                <i class="fas fmwp-fa-heart"></i>
-                                <i class="far fmwp-fa-heart"></i>
-                            </span>
-                        <?php } elseif ( FMWP()->is_feature_enabled( 'bookmarks' ) && $actions === 'bookmark' ) { ?>
-                            <span class="fmwp-reply-bookmark fmwp-reply-action-link <# if ( <?php echo $item; ?>.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n"
-                                  title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>">
-								<i class="far fmwp-fa-bookmark"></i>
-								<i class="fas fmwp-fa-bookmark"></i>
-							</span>
-                        <?php }
+						<?php }
+
+						do_action( 'fmwp_reply_row_actions', $item, $actions );
 					} ?>
 				</span>
 			</div>
@@ -101,7 +92,7 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 						<# if ( ! data.sub_template || ! <?php echo $item; ?>.is_subsub ) { #>
 							<# if ( ! <?php echo $item; ?>.is_locked ) { #>
 								<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo $unlogged_class ?>"
-									  title="<?php esc_attr_e( 'Write reply', 'forumwp' ) ?>"
+									  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
 									  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 									  data-mention="{{{<?php echo $item; ?>.mention}}}"
 									  data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>">
@@ -109,28 +100,8 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 								</span>
 							<# } #>
 						<# } #>
-						<?php if ( FMWP()->is_feature_enabled( 'likes' ) ) { ?>
-							<span class="fmwp-reply-likes-wrapper">
-								<span class="fmwp-reply-likes-counter">{{{<?php echo $item; ?>.likes}}}</span>
-								<span class="fmwp-reply-like fmwp-reply-action-link <# if ( <?php echo $item; ?>.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>"
-									  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>"
-									  data-fmwp_popup_title="<?php esc_attr_e( 'Login to like this reply', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-heart"></i>
-									<i class="far fmwp-fa-heart"></i>
-								</span>
-							</span>
-						<?php }
 
-						if ( FMWP()->is_feature_enabled( 'bookmarks' ) ) { ?>
-							<span class="fmwp-reply-bookmark fmwp-reply-action-link <# if ( <?php echo $item; ?>.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>"
-								  title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>"
-								  data-fmwp_popup_title="<?php esc_attr_e( 'Login to bookmark this reply', 'forumwp' ) ?>">
-								<i class="far fmwp-fa-bookmark"></i>
-								<i class="fas fmwp-fa-bookmark"></i>
-							</span>
-						<?php }
-
-						do_action( 'fmwp_reply_footer', $item ); ?>
+						<?php do_action( 'fmwp_reply_footer', $item ); ?>
 					</div>
 				</div>
 			<?php } ?>

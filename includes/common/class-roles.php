@@ -32,7 +32,6 @@ if ( ! class_exists( 'fmwp\common\Roles' ) ) {
 		 * Roles constructor.
 		 */
 		function __construct() {
-			$this->set_roles_capabilities();
 		}
 
 

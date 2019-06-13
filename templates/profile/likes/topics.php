@@ -3,22 +3,15 @@
 global $wp_query;
 
 $wp_query->query_vars['fmwp_topics_list_js'] = array(
-	'type'      => 'likes',
-	'actions'   => 'like',
+	'type'          => 'likes',
+	'actions'       => 'like',
+	'show_forum'    => ! empty( FMWP()->options()->get( 'show_forum' ) ) ? true : false,
 );
 
-FMWP()->get_template_part( 'js/topics-list' ); ?>
+FMWP()->get_template_part( 'js/topics-list' );
 
-<div class="fmwp-topics-wrapper-heading">
-	<span class="fmwp-topic-head-line fmwp-topic-col-topic">
-		<?php _e( 'Topic', 'forumwp' ) ?>
-	</span>
-	<span class="fmwp-topic-head-line">
-		<span class="fmwp-topic-col-people"><?php _e( 'People', 'forumwp' ) ?></span>
-		<span class="fmwp-topic-col-replies"><?php _e( 'Replies', 'forumwp' ) ?></span>
-		<span class="fmwp-topic-col-likes"><?php _e( 'Likes', 'forumwp' ) ?></span>
-		<span class="fmwp-topic-col-views"><?php _e( 'Views', 'forumwp' ) ?></span>
-		<span class="fmwp-topic-col-updated"><?php _e( 'Updated', 'forumwp' ) ?></span>
-	</span>
-</div>
-<div class="fmwp-topics-wrapper"></div>
+FMWP()->get_template_part( 'archive-topic-header' );
+
+$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
+
+<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>"></div>

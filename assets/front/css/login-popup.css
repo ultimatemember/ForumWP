@@ -35,8 +35,16 @@
     flex-wrap: nowrap;
     margin: 10px 0 0 0;
     padding: 0;
-    text-align: left;
-    min-width: 320px; }
+    text-align: left; }
+    @media (min-width: 350px) {
+      #fmwp-login-popup-wrapper #fmwp-loginform {
+        min-width: 280px; } }
+    @media (min-width: 370px) {
+      #fmwp-login-popup-wrapper #fmwp-loginform {
+        min-width: 300px; } }
+    @media (min-width: 390px) {
+      #fmwp-login-popup-wrapper #fmwp-loginform {
+        min-width: 320px; } }
     #fmwp-login-popup-wrapper #fmwp-loginform p {
       display: flex;
       flex-direction: column;

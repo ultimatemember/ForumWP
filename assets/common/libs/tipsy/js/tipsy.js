@@ -45,7 +45,14 @@
 				var tp;
 				switch (gravity.charAt(0)) {
 					case 'n':
-						tp = {top: pos.top + pos.height + this.options.offset, left: pos.left + pos.width / 2 - actualWidth / 2};
+						var left = pos.left + pos.width / 2 - actualWidth / 2;
+						if ( left < 0 ) {
+							var offset = left*-1;
+                            tp = {top: pos.top + pos.height + this.options.offset, left: 0};
+                            $tip.find('.tipsy-arrow').css({left: 'calc( 50% - ' + offset + 'px )'})
+						} else {
+                            tp = {top: pos.top + pos.height + this.options.offset, left: pos.left + pos.width / 2 - actualWidth / 2};
+						}
 						break;
 					case 's':
 						tp = {top: pos.top - actualHeight - this.options.offset, left: pos.left + pos.width / 2 - actualWidth / 2};

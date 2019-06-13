@@ -62,7 +62,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			}
 
 			//create custom roles + upgrade capabilities
-			FMWP()->admin()->settings()->set_defaults();
+			FMWP()->options()->set_defaults( FMWP()->admin()->settings()->defaults );
 			FMWP()->roles()->create_roles();
 
 			$this->db_create();

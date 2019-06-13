@@ -374,30 +374,11 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 					'title' => __( 'Replies', 'forumwp' ),
 					'ajax'  => false,
 				),
-				'likes'         => array(
-					'title' => __( 'Likes', 'forumwp' ),
-					'ajax'  => false,
-				),
-				'bookmarks'     => array(
-					'title' => __( 'Bookmarks', 'forumwp' ),
-					'ajax'  => false,
-				),
-				'subscriptions' => array(
-					'title' => __( 'Subscriptions', 'forumwp' ),
-					'ajax'  => false,
-				),
 				'edit'          =>array(
 					'title' => __( 'Edit Profile', 'forumwp' ),
 					'ajax'  => true,
 				),
 			);
-
-			$features = array( 'likes', 'bookmarks', 'subscriptions' );
-			foreach ( $features as $feature ) {
-				if ( ! FMWP()->is_feature_enabled( $feature ) ) {
-					unset( $tabs[ $feature ] );
-				}
-			}
 
 			$tabs = apply_filters( 'fmwp_profile_tabs', $tabs );
 			return $tabs;

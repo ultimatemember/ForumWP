@@ -5,3 +5,24 @@
 #wp-admin-bar-fmwp_edit_forum > .ab-item .ab-icon:before {
   content: "\f464";
   top: 2px; }
+
+body.post-type-fmwp_topic .wp-list-table .column-title {
+  width: 41%; }
+
+body.post-type-fmwp_topic .wp-list-table .column-forum {
+  width: 15%; }
+
+body.post-type-fmwp_topic .wp-list-table .column-type {
+  width: 7%; }
+
+body.post-type-fmwp_topic .wp-list-table .column-topic_tags {
+  width: 10%; }
+
+body.post-type-fmwp_topic .wp-list-table .column-status {
+  width: 7%; }
+
+body.post-type-fmwp_topic .wp-list-table .column-author {
+  width: 10%; }
+
+body.post-type-fmwp_topic .wp-list-table .column-date {
+  width: 10%; }

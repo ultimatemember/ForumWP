@@ -81,9 +81,9 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			}
 
 			/**
-			 * UM hook
+			 * FMWP hook
 			 *
-			 * @type action
+			 * @hooktype action
 			 * @title fmwp_admin_after_main_notices
 			 * @description Insert some content after main admin notices
 			 * @change_log
@@ -132,7 +132,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 
 		/**
-		 * Add notice to UM notices array
+		 * Add notice to FMWP notices array
 		 *
 		 * @param string $key
 		 * @param array $data
@@ -149,7 +149,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 
 		/**
-		 * Remove notice from UM notices array
+		 * Remove notice from FMWP notices array
 		 *
 		 * @param string $key
 		 */

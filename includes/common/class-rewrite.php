@@ -202,20 +202,20 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 			}
 
 			/**
-			 * UM hook
+			 * FMWP hook
 			 *
-			 * @type filter
-			 * @title um_get_current_page_url
+			 * @hooktype filter
+			 * @title fmwp_get_current_page_url
 			 * @description Change current page URL
 			 * @input_vars
 			 * [{"var":"$page_url","type":"string","desc":"Page URL"}]
 			 * @change_log
 			 * ["Since: 2.0"]
 			 * @usage
-			 * <?php add_filter( 'um_get_current_page_url', 'function_name', 10, 1 ); ?>
+			 * <?php add_filter( 'fmwp_get_current_page_url', 'function_name', 10, 1 ); ?>
 			 * @example
 			 * <?php
-			 * add_filter( 'um_get_current_page_url', 'my_get_current_page_url', 10, 1 );
+			 * add_filter( 'fmwp_get_current_page_url', 'my_get_current_page_url', 10, 1 );
 			 * function my_get_current_page_url( $page_url ) {
 			 *     // your code here
 			 *     return $page_url;

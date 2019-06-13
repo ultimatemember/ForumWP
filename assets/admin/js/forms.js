@@ -77,7 +77,7 @@ jQuery( document ).ready( function() {
 				button.siblings('.fmwp-clear-image').show();
 				button.hide();
 
-				jQuery( document ).trigger( 'um_media_upload_select', [button, attachment] );
+				jQuery( document ).trigger( 'fmwp_media_upload_select', [button, attachment] );
 			});
 
 			frame.open();
@@ -101,7 +101,7 @@ jQuery( document ).ready( function() {
 			clear_button.siblings('.fmwp-media-upload-data-url').trigger('change');
 			clear_button.siblings('.fmwp-media-upload-url').val( default_image_url );
 
-			jQuery( document ).trigger( 'um_media_upload_clear', clear_button );
+			jQuery( document ).trigger( 'fmwp_media_upload_clear', clear_button );
 		});
 	}
 

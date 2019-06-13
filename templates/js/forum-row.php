@@ -15,7 +15,7 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 			<# } else if ( <?php echo $item; ?>.icon ) { #>
                 <a href="{{{<?php echo $item; ?>.permalink}}}" title="{{{<?php echo $item; ?>.title}}}" class="fmwp-forum-avatar-link">
                     <span class="fmwp-forum-avatar fmwp-forum-icon" style="color: {{{<?php echo $item; ?>.icon_color}}}; background-color: {{{<?php echo $item; ?>.icon_bgcolor}}};">
-					    <i class="fas fmwp-fa-{{{<?php echo $item; ?>.icon}}}"></i>
+					    <i class="{{{<?php echo $item; ?>.icon}}}"></i>
                     </span>
                 </a>
 			<# } #>
@@ -85,15 +85,9 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 						</div>
 					</span>
 				<# } #>
-			<?php } elseif ( FMWP()->is_feature_enabled( 'subscriptions' ) && $actions === 'subscription' ) { ?>
-				<span class="fmwp-forum-action-link fmwp-forum-subscribe<# if ( <?php echo $item; ?>.is_subscribed ) { #> fmwp-forum-subscribed<# } #> fmwp-tip-n"
-					  title="<# if ( <?php echo $item; ?>.is_subscribed ) { #><?php esc_attr_e( 'Turn off notifications', 'forumwp' ); ?><# } else { #><?php esc_attr_e( 'Turn on notifications', 'forumwp' ); ?><# } #>"
-					  data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>"
-					  data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
-					<i class="far fmwp-fa-bell"></i>
-					<i class="fas fmwp-fa-bell"></i>
-				</span>
 			<?php }
+
+			do_action( 'fmwp_forum_row_actions', $item, $actions );
 		} ?>
 	</div>
 </div>
