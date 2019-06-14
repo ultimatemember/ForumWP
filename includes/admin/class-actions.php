@@ -250,6 +250,21 @@ if ( ! class_exists( 'fmwp\admin\Actions' ) ) {
 					}
 				}
 			}
+
+			if ( ! empty( $_REQUEST['fmwp_adm_action'] ) ) {
+				switch ( $_REQUEST['fmwp_adm_action'] ) {
+					case 'clear_reports': {
+						if ( ! empty( $_GET['post_id'] ) ) {
+							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $_GET['post_id'] ) ) {
+								FMWP()->reports()->remove( $_GET['post_id'] );
+								wp_redirect( '' );
+							}
+						}
+
+						break;
+					}
+				}
+			}
 		}
 	}
 }

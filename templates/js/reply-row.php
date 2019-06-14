@@ -9,7 +9,7 @@ $item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'repl
 $actions = isset( $fmwp_reply_row_js['actions'] ) ? $fmwp_reply_row_js['actions'] : '';
 $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['show_footer'] : true; ?>
 
-<div class="fmwp-reply-row<# if ( data.sub_template ) { #> fmwp-child-reply<# } #><# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-reply-trashed<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-reply-reported<# } #><?php do_action( 'fmwp_js_template_reply_row_classes', $item ) ?>"
+<div class="fmwp-reply-row<# if ( data.sub_template ) { #> fmwp-child-reply<# } #><# if ( <?php echo $item; ?>.is_spam ) { #> fmwp-reply-spam<# } #><# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-reply-trashed<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-reply-reported<# } #><?php do_action( 'fmwp_js_template_reply_row_classes', $item ) ?>"
 	 data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 	 data-editable="<# if ( <?php echo $item; ?>.can_edit ) { #>1<# } #>"
 	 data-is_author="<# if ( <?php echo $item; ?>.is_author ) { #>1<# } #>"

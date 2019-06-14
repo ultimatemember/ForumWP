@@ -426,7 +426,7 @@ jQuery( document ).ready( function($) {
 			},
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
-				reply_row.data('spam', true).addClass('fmwp-reply-spam');
+				reply_row.data('spam', false).removeClass('fmwp-reply-spam');
 			},
 			error: function( data ) {
 				console.log( data );

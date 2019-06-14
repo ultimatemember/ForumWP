@@ -158,6 +158,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'dropdown_actions'  => $dropdown_actions,
 				'can_actions'       => count( $dropdown_actions ),
 				'is_subsub'         => $this->is_subsub( $reply ),
+				'is_spam'           => $reply->post_status == 'fmwp_spam',
 			);
 
 			//Reports data
@@ -677,6 +678,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$this->spam( $_POST['reply_id'] );
 
+			$reply = get_post( $_POST['reply_id'] );
+
 			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $reply, get_current_user_id() ) ) );
 		}
 
@@ -702,6 +705,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			$this->restore_spam( $_POST['reply_id'] );
+
+			$reply = get_post( $_POST['reply_id'] );
 
 			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $reply, get_current_user_id() ) ) );
 		}
@@ -1482,6 +1487,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					$tags['trashed'] = array(
 						'title' => __( 'Trashed', 'forumwp' )
 					);
+					$tags['spam'] = array(
+						'title' => __( 'Spam', 'forumwp' )
+					);
 				}
 				$tags['reported'] = array(
 					'title' => __( 'Reported', 'forumwp' )
@@ -1518,7 +1526,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'fmwp-restore-reply'        => __( 'Restore reply', 'forumwp' ),
 					'fmwp-remove-reply'         => __( 'Remove reply', 'forumwp' ),
 					'fmwp-mark-spam-reply'      => __( 'Mark as spam', 'forumwp' ),
-					'fmwp-restore-spam-topic'   => __( 'Isn\'t spam', 'forumwp' ),
+					'fmwp-restore-spam-reply'   => __( 'Isn\'t spam', 'forumwp' ),
 				) );
 			}
 
@@ -1602,6 +1610,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$items = apply_filters( 'fmwp_reply_dropdown_actions', $items, $user_id, $reply );
 			return $items;
+		}
+
+
+		function get_reported_count() {
+			return 0;
 		}
 	}
 }

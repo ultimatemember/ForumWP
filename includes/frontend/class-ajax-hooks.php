@@ -69,6 +69,9 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_pin_topic', array( FMWP()->topic(), 'ajax_pin' ) );
 			add_action( 'wp_ajax_fmwp_unpin_topic', array( FMWP()->topic(), 'ajax_unpin' ) );
 
+			add_action( 'wp_ajax_fmwp_mark_spam_topic', array( FMWP()->topic(), 'ajax_spam' ) );
+			add_action( 'wp_ajax_fmwp_restore_spam_topic', array( FMWP()->topic(), 'ajax_restore_spam' ) );
+
 			add_action( 'wp_ajax_fmwp_trash_topic', array( FMWP()->topic(), 'ajax_trash' ) );
 			add_action( 'wp_ajax_fmwp_restore_topic', array( FMWP()->topic(), 'ajax_restore' ) );
 			add_action( 'wp_ajax_fmwp_delete_topic', array( FMWP()->topic(), 'ajax_delete' ) );

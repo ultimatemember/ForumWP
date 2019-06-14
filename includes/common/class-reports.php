@@ -43,6 +43,29 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		}
 
 
+		function get_post_id_reports( $post_type = false ) {
+			global $wpdb;
+
+			if ( ! $post_type ) {
+				$post_ids = $wpdb->get_col(
+					"SELECT DISTINCT post_id
+					FROM {$wpdb->prefix}fmwp_reports"
+				);
+			} else {
+				$post_ids = $wpdb->get_col( $wpdb->prepare(
+					"SELECT DISTINCT post_id 
+					FROM {$wpdb->prefix}fmwp_reports r
+					LEFT JOIN {$wpdb->posts} p ON p.ID = r.post_id
+					WHERE p.post_type = %s",
+					$post_type
+				) );
+			}
+
+			$post_ids = ! empty( $post_ids ) ? $post_ids : array();
+			return $post_ids;
+		}
+
+
 		function get_all_reports_count( $post_type = false ) {
 			global $wpdb;
 
@@ -177,24 +200,38 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		 *
 		 * @return bool
 		 */
-		function remove( $post_id, $user_id ) {
+		function remove( $post_id, $user_id = false ) {
 			global $wpdb;
 
-			if ( ! FMWP()->user()->can_unreport( $user_id, $post_id ) ) {
-				return false;
-			}
+			if ( empty( $user_id ) ) {
+				if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+					$deleted = $wpdb->delete(
+						"{$wpdb->prefix}fmwp_reports",
+						array(
+							'post_id'       => $post_id,
+						),
+						array(
+							'%d',
+						)
+					);
+				}
+			} else {
+				if ( ! FMWP()->user()->can_unreport( $user_id, $post_id ) ) {
+					return false;
+				}
 
-			$deleted = $wpdb->delete(
-				"{$wpdb->prefix}fmwp_reports",
-				array(
-					'post_id'       => $post_id,
-					'user_id'       => $user_id,
-				),
-				array(
-					'%d',
-					'%d',
-				)
-			);
+				$deleted = $wpdb->delete(
+					"{$wpdb->prefix}fmwp_reports",
+					array(
+						'post_id'       => $post_id,
+						'user_id'       => $user_id,
+					),
+					array(
+						'%d',
+						'%d',
+					)
+				);
+			}
 
 			return ! empty( $deleted );
 		}

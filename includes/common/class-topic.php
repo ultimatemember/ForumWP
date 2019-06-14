@@ -172,6 +172,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'in_bookmark'       => $this->in_bookmarks( $topic->ID, get_current_user_id() ),
 				'forum_title'       => $forum->post_title,
 				'forum_url'         => get_permalink( $forum->ID ),
+				'is_spam'           => $topic->post_status == 'fmwp_spam',
 			);
 
 			//Reports data
@@ -674,6 +675,63 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		}
 
 
+
+		/**
+		 *
+		 */
+		function ajax_spam() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
+			}
+
+			$topic = get_post( $_POST['topic_id'] );
+
+			if ( empty( $topic ) || is_wp_error( $topic ) ) {
+				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_spam_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You haven\'t an ability to mark as spam this topic', 'forumwp' ) );
+			}
+
+			$this->spam( $_POST['topic_id'] );
+
+			$topic = get_post( $_POST['topic_id'] );
+
+			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $topic, get_current_user_id() ) ) );
+		}
+
+
+		/**
+		 *
+		 */
+		function ajax_restore_spam() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
+			}
+
+			$topic = get_post( $_POST['topic_id'] );
+
+			if ( empty( $topic ) || is_wp_error( $topic ) ) {
+				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_restore_spam_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You haven\'t an ability to restore from spam this topic', 'forumwp' ) );
+			}
+
+			$this->restore_spam( $_POST['topic_id'] );
+
+			$topic = get_post( $_POST['topic_id'] );
+
+			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $topic, get_current_user_id() ) ) );
+		}
+
+
 		/**
 		 *
 		 */
@@ -1128,6 +1186,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
 					$tags['pending'] = __( 'Pending', 'forumwp' );
 					$tags['trashed'] = __( 'Trashed', 'forumwp' );
+					$tags['spam'] = __( 'Spam', 'forumwp' );
 				}
 				$tags['reported'] = __( 'Reported', 'forumwp' );
 			}
@@ -1554,6 +1613,65 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			return $stats;
+		}
+
+
+		/**
+		 * Spam Topic handler
+		 *
+		 * @param $topic_id
+		 */
+		function spam( $topic_id ) {
+			$post = get_post( $topic_id );
+
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return;
+			}
+
+			if ( $post->post_status === 'fmwp_spam' ) {
+				return;
+			}
+
+			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
+
+			wp_update_post( array(
+				'ID'            => $post->ID,
+				'post_status'   => 'fmwp_spam'
+			) );
+
+			do_action( 'fmwp_after_spam_topic', $topic_id );
+		}
+
+
+		/**
+		 * Restore from Trash Topic handler
+		 *
+		 * @param $topic_id
+		 */
+		function restore_spam( $topic_id ) {
+			$post = get_post( $topic_id );
+
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return;
+			}
+
+			if ( $post->post_status !== 'fmwp_spam' ) {
+				return;
+			}
+
+			$prev_status = get_post_meta( $post->ID, 'fmwp_prev_status', true );
+			if ( empty( $prev_status ) ) {
+				$prev_status = 'publish';
+			}
+
+			wp_update_post( array(
+				'ID'            => $post->ID,
+				'post_status'   => $prev_status
+			) );
+
+			delete_post_meta( $post->ID, 'fmwp_prev_status' );
+
+			do_action( 'fmwp_after_restore_spam_topic', $topic_id );
 		}
 
 

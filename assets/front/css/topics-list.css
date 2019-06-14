@@ -346,7 +346,7 @@
                 margin-right: 3px;
                 line-height: 1;
                 cursor: default; }
-                .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-tags-wrapper .fmwp-topic-tag.fmwp-topic-tag-reported, .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-tags-wrapper .fmwp-topic-tag.fmwp-topic-tag-trashed {
+                .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-tags-wrapper .fmwp-topic-tag.fmwp-topic-tag-reported, .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-tags-wrapper .fmwp-topic-tag.fmwp-topic-tag-trashed, .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-tags-wrapper .fmwp-topic-tag.fmwp-topic-tag-spam {
                   border-color: #ff787b;
                   color: #ff787b;
                   display: none; }
@@ -422,6 +422,10 @@
           top: 30px !important; }
       .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row.fmwp-topic-tagged .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-tags-wrapper {
         display: flex; }
+      .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row.fmwp-topic-spam .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-tags-wrapper {
+        display: flex; }
+        .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row.fmwp-topic-spam .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-tags-wrapper .fmwp-topic-tag.fmwp-topic-tag-spam {
+          display: inline; }
       .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row.fmwp-topic-trashed .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-tags-wrapper {
         display: flex; }
         .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row.fmwp-topic-trashed .fmwp-topic-row-lines .fmwp-topic-row-line .fmwp-topic-tags-wrapper .fmwp-topic-tag.fmwp-topic-tag-trashed {

@@ -80,7 +80,7 @@
                   margin-right: 3px
                   line-height: 1
                   cursor: default
-                  &.#{$reply}tag-trashed, &.#{$reply}tag-reported
+                  &.#{$reply}tag-trashed, &.#{$reply}tag-reported, &.#{$reply}tag-spam
                     border-color: $trashed-row
                     color: $trashed-row
                     display: none
@@ -200,6 +200,15 @@
               .#{$reply}head
                 a
                   font-size: 1em
+      &.#{$reply}spam
+        .#{$reply}base
+          .#{$reply}data
+            .#{$reply}top
+              .#{$reply}head
+                .#{$reply}tags-wrapper
+                  .#{$reply}tag
+                    &.#{$reply}tag-spam
+                      display: inline
       &.#{$reply}trashed
         .#{$reply}base
           .#{$reply}data
@@ -218,7 +227,7 @@
                   .#{$reply}tag
                     &.#{$reply}tag-reported
                       display: inline
-      &:not(.#{$reply}reported):not(.#{$reply}trashed)
+      &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam)
         .#{$reply}base
           .#{$reply}data
             .#{$reply}top

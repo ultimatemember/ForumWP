@@ -95,7 +95,7 @@
                   margin-right: 3px
                   line-height: 1
                   cursor: default
-                  &.#{$topic}tag-reported, &.#{$topic}tag-trashed
+                  &.#{$topic}tag-reported, &.#{$topic}tag-trashed, &.#{$topic}tag-spam
                     border-color: $trashed-row
                     color: $trashed-row
                     display: none
@@ -167,6 +167,14 @@
             .#{$topic}row-line
               .#{$topic}tags-wrapper
                 display: flex
+        &.#{$topic}spam
+          .#{$topic}row-lines
+            .#{$topic}row-line
+              .#{$topic}tags-wrapper
+                display: flex
+                .#{$topic}tag
+                  &.#{$topic}tag-spam
+                    display: inline
         &.#{$topic}trashed
           .#{$topic}row-lines
             .#{$topic}row-line

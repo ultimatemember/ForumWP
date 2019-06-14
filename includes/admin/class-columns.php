@@ -29,6 +29,69 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			add_action( 'manage_fmwp_topic_posts_custom_column', array( &$this, 'topic_columns_content' ), 10, 3 );
 
 			add_action( 'pre_get_posts', array( &$this, 'remove_post_status_all_edit_flow' ), 10, 1 );
+
+			add_action( 'pre_get_posts', array( &$this, 'reported_posts' ), 10, 1 );
+
+			add_action( 'manage_posts_extra_tablenav', array( &$this, 'flush_spam' ), 10, 1 );
+
+			add_filter( 'views_edit-fmwp_reply', array( &$this, 'add_reported_reply_folder' ), 10, 1 );
+			add_filter( 'views_edit-fmwp_topic', array( &$this, 'add_reported_topic_folder' ), 10, 1 );
+			add_filter( 'post_row_actions', array( &$this, 'row_actions' ), 10, 2 );
+		}
+
+
+		function flush_spam( $which ) {
+			global $wp_list_table;
+
+			if ( 'top' == $which && ! is_singular() ) {
+				$is_spam = isset( $_REQUEST['post_status'] ) && $_REQUEST['post_status'] === 'fmwp_spam';
+				if ( $is_spam && current_user_can( get_post_type_object( $wp_list_table->screen->post_type )->cap->edit_others_posts ) && $wp_list_table->has_items() ) { ?>
+
+					<div class="alignleft" style="padding: 2px 0 0 0">
+						<?php submit_button( __( 'Empty Spam' ), 'apply', 'delete_all', false ); ?>
+					</div>
+
+				<?php }
+			}
+		}
+
+
+		function add_reported_topic_folder( $views ) {
+			$reported_topics = FMWP()->reports()->get_all_reports_count( 'fmwp_topic' );
+			$current = isset( $_GET['post_status'] ) && 'fmwp_reported' == $_GET['post_status'];
+			if ( ! empty( $reported_topics ) ) {
+				$views['fmwp_reported'] = '<a href="edit.php?post_type=fmwp_topic&post_status=fmwp_reported" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Reported', 'forumwp' ) . ' <span class="count">(' . $reported_topics . ')</span></a>';
+			}
+			return $views;
+		}
+
+
+		function add_reported_reply_folder( $views ) {
+			$reported_replies = FMWP()->reports()->get_all_reports_count( 'fmwp_reply' );
+			$current = isset( $_GET['post_status'] ) && 'fmwp_reported' == $_GET['post_status'];
+			if ( ! empty( $reported_replies ) ) {
+				$views['fmwp_reported'] = '<a href="edit.php?post_type=fmwp_reply&post_status=fmwp_reported" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Reported', 'forumwp' ) . ' <span class="count">(' . $reported_replies . ')</span></a>';
+			}
+			return $views;
+		}
+
+
+		/**
+		 * @param array $actions
+		 * @param $post
+		 *
+		 * @return array
+		 */
+		function row_actions( $actions, $post ) {
+			if ( $post->post_type == 'fmwp_reply' || $post->post_type == 'fmwp_topic' ) {
+				if ( FMWP()->reports()->is_reported( $post->ID ) ) {
+					$url = add_query_arg( array( 'fmwp_adm_action' => 'clear_reports', 'post_id' => $post->ID, '_wpnonce' => wp_create_nonce( 'fmwp_clear_reports' . $post->ID ) ) );
+					$confirm = 'confirm("' . __( 'Are you sure?', 'forumwp' ) . '");';
+					$actions['fmwp_clear_reports'] = '<a href="' . $url . '" onclick="' . esc_attr( $confirm ) . '">' . __( 'Clear Reports', 'forumwp' ) . '</a>';
+				}
+			}
+
+			return $actions;
 		}
 
 
@@ -54,6 +117,33 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		}
 
 
+		function reported_posts( $query ) {
+			global $pagenow;
+
+			if ( ! $query->is_admin ) {
+				return;
+			}
+
+			if ( $pagenow !== 'edit.php' ) {
+				return;
+			}
+
+			if ( $query->query['post_type'] !== 'fmwp_reply' && $query->query['post_type'] !== 'fmwp_topic' ) {
+				return;
+			}
+
+			if ( isset( $_GET['post_status'] ) && 'fmwp_reported' == $_GET['post_status'] ) {
+				$query->query_vars['post_status'] = array( 'any', 'trash' );
+				$query->query['post_status'] = array( 'any', 'trash' );
+
+				$post_ids = FMWP()->reports()->get_post_id_reports( $query->query['post_type'] );
+
+				$query->query_vars['post__in'] = $post_ids;
+				$query->query['post__in'] = $post_ids;
+			}
+		}
+
+
 		/**
 		 * Add a post display state for special ForumWP pages in the page list table.
 		 *
@@ -70,9 +160,15 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					}
 				}
 			} elseif ( $post->post_type == 'fmwp_topic' || $post->post_type == 'fmwp_reply' ) {
-				if ( ! isset( $_GET['post_status'] ) || 'fmwp_locked' != $_GET['post_status'] ) {
-					if ( $post->post_status == 'fmwp_locked' ) {
-						$post_states[ 'fmwp_status' ] = __( 'Locked', 'forumwp' );
+				if ( $post->post_status == 'fmwp_locked' && ( ! isset( $_GET['post_status'] ) || 'fmwp_locked' != $_GET['post_status'] ) ) {
+					$post_states[ 'fmwp_status' ] = __( 'Locked', 'forumwp' );
+				} elseif ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
+					$post_states[ 'fmwp_status' ] = __( 'Spam', 'forumwp' );
+				}
+
+				if ( ! isset( $_GET['post_status'] ) || 'fmwp_reported' != $_GET['post_status'] ) {
+					if ( FMWP()->reports()->is_reported( $post->ID ) ) {
+						$post_states[ 'fmwp_reported' ] = __( 'Reported', 'forumwp' );
 					}
 				}
 			}

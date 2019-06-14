@@ -6,7 +6,7 @@
 	<?php foreach ( FMWP()->reply()->status_tags() as $class => $data ) { ?>
 
 		<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?> fmwp-tip-n"
-              <?php if ( ! empty( $data['label'] ) ) { ?>title="<?php echo esc_attr( $data['label'] ) ?>"<?php } ?>>
+			  <?php if ( ! empty( $data['label'] ) ) { ?>title="<?php echo esc_attr( $data['label'] ) ?>"<?php } ?>>
 
 			<?php echo $data['title'] ?>
 
