@@ -20,7 +20,7 @@ if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_ar
 	}
 } ?>
 
-<div class="fmwp fmwp-archive-forums-wrapper">
+<div class="fmwp fmwp-archive-forums-wrapper <?php if ( ! empty( $unlogged_class ) ) { ?>fmwp-unlogged-data<?php } ?>">
 	<div class="fmwp-forums-list-head <?php echo esc_attr( $align ) ?>">
 		<?php if ( isset( $fmwp_forums_list_args['new_forum'] ) && 'yes' === $fmwp_forums_list_args['new_forum'] ) { ?>
 			<?php if ( is_user_logged_in() ) { ?>

@@ -187,7 +187,8 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 			ob_start(); ?>
 
 			<div class="fmwp-topic-likes" title="{{{<?php echo $item; ?>.likes}}} <?php esc_attr_e( 'people like this', 'forumwp' ) ?>">
-				{{{<?php echo $item; ?>.likes}}}
+                <span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.likes}}} <?php esc_attr_e( 'likes', 'forumwp' ) ?></span>
+                <span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.likes}}}</span>
 			</div>
 
 			<?php ob_get_flush();

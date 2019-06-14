@@ -50,6 +50,8 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			add_action( 'wp_ajax_fmwp_edit_reply', array( FMWP()->reply(), 'ajax_edit' ) );
 			add_action( 'wp_ajax_fmwp_report_reply', array( FMWP()->reply(), 'ajax_report' ) );
 			add_action( 'wp_ajax_fmwp_unreport_reply', array( FMWP()->reply(), 'ajax_unreport' ) );
+			add_action( 'wp_ajax_fmwp_mark_spam_reply', array( FMWP()->reply(), 'ajax_spam' ) );
+			add_action( 'wp_ajax_fmwp_restore_spam_reply', array( FMWP()->reply(), 'ajax_restore_spam' ) );
 			add_action( 'wp_ajax_fmwp_trash_reply', array( FMWP()->reply(), 'ajax_trash' ) );
 			add_action( 'wp_ajax_fmwp_restore_reply', array( FMWP()->reply(), 'ajax_restore' ) );
 			add_action( 'wp_ajax_fmwp_delete_reply', array( FMWP()->reply(), 'ajax_delete' ) );

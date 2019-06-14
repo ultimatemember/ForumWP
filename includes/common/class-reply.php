@@ -656,6 +656,58 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 
 		/**
+		 *
+		 */
+		function ajax_spam() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['reply_id'] ) ) {
+				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
+			}
+
+			$reply = get_post( $_POST['reply_id'] );
+
+			if ( empty( $reply ) || is_wp_error( $reply ) ) {
+				wp_send_json_error( __( 'Reply ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_spam_reply( get_current_user_id(), $reply ) ) {
+				wp_send_json_error( __( 'You haven\'t an ability to mark as spam this reply', 'forumwp' ) );
+			}
+
+			$this->spam( $_POST['reply_id'] );
+
+			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $reply, get_current_user_id() ) ) );
+		}
+
+
+		/**
+		 *
+		 */
+		function ajax_restore_spam() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['reply_id'] ) ) {
+				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
+			}
+
+			$reply = get_post( $_POST['reply_id'] );
+
+			if ( empty( $reply ) || is_wp_error( $reply ) ) {
+				wp_send_json_error( __( 'Reply ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_restore_spam_reply( get_current_user_id(), $reply ) ) {
+				wp_send_json_error( __( 'You haven\'t an ability to restore from spam this reply', 'forumwp' ) );
+			}
+
+			$this->restore_spam( $_POST['reply_id'] );
+
+			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $reply, get_current_user_id() ) ) );
+		}
+
+
+		/**
 		 * Set statuses
 		 */
 		function init_statuses() {
@@ -905,6 +957,65 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			return $reply_id;
+		}
+
+
+		/**
+		 * Spam Reply handler
+		 *
+		 * @param $reply_id
+		 */
+		function spam( $reply_id ) {
+			$post = get_post( $reply_id );
+
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return;
+			}
+
+			if ( $post->post_status === 'fmwp_spam' ) {
+				return;
+			}
+
+			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
+
+			wp_update_post( array(
+				'ID'            => $post->ID,
+				'post_status'   => 'fmwp_spam'
+			) );
+
+			do_action( 'fmwp_after_spam_reply', $reply_id );
+		}
+
+
+		/**
+		 * Restore from Trash Reply handler
+		 *
+		 * @param $reply_id
+		 */
+		function restore_spam( $reply_id ) {
+			$post = get_post( $reply_id );
+
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return;
+			}
+
+			if ( $post->post_status !== 'fmwp_spam' ) {
+				return;
+			}
+
+			$prev_status = get_post_meta( $post->ID, 'fmwp_prev_status', true );
+			if ( empty( $prev_status ) ) {
+				$prev_status = 'publish';
+			}
+
+			wp_update_post( array(
+				'ID'            => $post->ID,
+				'post_status'   => $prev_status
+			) );
+
+			delete_post_meta( $post->ID, 'fmwp_prev_status' );
+
+			do_action( 'fmwp_after_restore_spam_reply', $post->ID );
 		}
 
 
@@ -1403,10 +1514,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 				$actions = array_merge( $actions, array(
-					'fmwp-trash-reply'      => __( 'Move to trash', 'forumwp' ),
-					'fmwp-restore-reply'    => __( 'Restore reply', 'forumwp' ),
-					'fmwp-remove-reply'     => __( 'Remove reply', 'forumwp' ),
-					'fmwp-mark-spam-reply'  => __( 'Mark as spam', 'forumwp' ),
+					'fmwp-trash-reply'          => __( 'Move to trash', 'forumwp' ),
+					'fmwp-restore-reply'        => __( 'Restore reply', 'forumwp' ),
+					'fmwp-remove-reply'         => __( 'Remove reply', 'forumwp' ),
+					'fmwp-mark-spam-reply'      => __( 'Mark as spam', 'forumwp' ),
+					'fmwp-restore-spam-topic'   => __( 'Isn\'t spam', 'forumwp' ),
 				) );
 			}
 
@@ -1457,8 +1569,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'fmwp-trash-reply'  => __( 'Move to trash', 'forumwp' ),
 					) );
 
-					if ( $user_id != $reply->post_author ) {
+					if ( $user_id != $reply->post_author && $reply->post_status != 'fmwp_spam' ) {
 						$items['fmwp-mark-spam-reply'] = __( 'Mark as spam', 'forumwp' );
+					}
+
+					if ( $user_id != $reply->post_author && $reply->post_status == 'fmwp_spam' ) {
+						$items['fmwp-restore-spam-reply'] = __( 'Isn\'t spam', 'forumwp' );
 					}
 				}
 

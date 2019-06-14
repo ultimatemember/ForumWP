@@ -57,14 +57,16 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 		</div>
 
 		<div class="fmwp-forum-row-line fmwp-forum-statistics-data">
-			<div class="fmwp-forum-topics <!--fmwp-tip-n-->" title="{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?>">
-				{{{<?php echo $item; ?>.topics}}}
+			<div class="fmwp-forum-topics" title="{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?>">
+                <span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?></span>
+                <span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.topics}}}</span>
 			</div>
-			<div class="fmwp-forum-replies-count <!--fmwp-tip-n-->" title="{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'people have replied', 'forumwp' ) ?>">
-				{{{<?php echo $item; ?>.replies}}}
+			<div class="fmwp-forum-replies-count" title="{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'people have replied', 'forumwp' ) ?>">
+                <span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'replies', 'forumwp' ) ?></span>
+                <span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.replies}}}</span>
 			</div>
 
-			<div class="fmwp-forum-last-upgrade <!--fmwp-tip-n-->" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
+			<div class="fmwp-forum-last-upgrade" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
 				{{{<?php echo $item; ?>.beauty_date}}}
 			</div>
 		</div>

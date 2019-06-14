@@ -175,6 +175,282 @@
 
 .fmwp-archive-forums-wrapper {
   font-size: 14px; }
+  .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    margin: 0 0 5px 0;
+    padding: 0 10px 5px 0;
+    font-size: 0.8em;
+    font-weight: bold;
+    border-bottom: solid 1px #eee; }
+    .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading .fmwp-forum-head-line {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: baseline;
+      flex-wrap: nowrap; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading .fmwp-forum-head-line .fmwp-forum-col-topics {
+        width: 50px;
+        text-align: center;
+        padding-right: 5px;
+        box-sizing: border-box; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading .fmwp-forum-head-line .fmwp-forum-col-replies {
+        width: 50px;
+        text-align: center;
+        padding-right: 5px;
+        box-sizing: border-box; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading .fmwp-forum-head-line .fmwp-forum-col-updated {
+        width: 70px;
+        text-align: center;
+        padding-right: 5px;
+        box-sizing: border-box; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading .fmwp-forum-head-line.fmwp-forum-col-forum {
+        width: calc( 100% - 169px); }
+  .fmwp-archive-forums-wrapper .fmwp-forums-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    font-size: 14px; }
+    .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-no-forums {
+      text-align: center;
+      width: 100%;
+      color: #a3a3a3; }
+    .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: nowrap;
+      margin: 0;
+      padding: 9px 0;
+      border-bottom: 1px solid #eee; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        flex-wrap: nowrap;
+        width: calc( 100% - 10px); }
+        .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line {
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: center;
+          flex-wrap: nowrap; }
+          .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-primary-data {
+            width: calc( 100% - 169px); }
+          .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link {
+            margin-right: 20px; }
+            .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar {
+              display: flex;
+              flex-direction: row;
+              justify-content: flex-start;
+              align-items: center;
+              flex-wrap: nowrap;
+              margin: 0;
+              height: 60px;
+              width: 60px;
+              border-radius: 100%;
+              overflow: hidden;
+              box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+              -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }
+              .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar img {
+                width: 60px;
+                height: 60px; }
+              .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-icon {
+                justify-content: center;
+                border-color: transparent;
+                font-size: 1.6em; }
+              .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-no-image {
+                justify-content: center;
+                border-color: #eee;
+                color: #a3a3a3;
+                font-size: 0.8em; }
+          .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: stretch;
+            flex-wrap: nowrap;
+            margin-right: 5px;
+            width: calc( 100% - 85px); }
+            .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data.fmwp-forum-fullwidth-data {
+              width: 100%; }
+            .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line {
+              display: flex;
+              flex-direction: row;
+              justify-content: flex-start;
+              align-items: baseline;
+              flex-wrap: nowrap; }
+              .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-status-marker {
+                margin: 0 7px 0 0;
+                font-size: 12px;
+                display: none; }
+              .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line {
+                display: flex;
+                flex-direction: row;
+                justify-content: flex-start;
+                align-items: baseline;
+                flex-wrap: nowrap;
+                margin: 0 7px 0 0;
+                font-size: 1em; }
+                .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line a {
+                  font-weight: bold;
+                  color: #000;
+                  text-decoration: none;
+                  outline: none;
+                  cursor: pointer;
+                  transition: 0.2s;
+                  box-shadow: none; }
+                  .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line a:hover, .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line a:focus, .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line a:active {
+                    color: rgba(0, 0, 0, 0.8); }
+              .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper {
+                display: flex;
+                flex-direction: row;
+                justify-content: flex-start;
+                align-items: baseline;
+                flex-wrap: nowrap;
+                padding: 0 10px 0 0; }
+                .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper .fmwp-forum-category {
+                  border: 1px solid #eee;
+                  border-radius: 3px 3px 3px 3px;
+                  -moz-border-radius: 3px 3px 3px 3px;
+                  -webkit-border-radius: 3px 3px 3px 3px;
+                  font-size: 0.8em;
+                  padding: 3px 5px;
+                  margin-right: 3px;
+                  line-height: 1;
+                  cursor: default; }
+                  .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper .fmwp-forum-category.fmwp-forum-category-trashed {
+                    border-color: #ff787b;
+                    color: #ff787b;
+                    display: none; }
+            .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-latest-topic {
+              font-size: 0.9em; }
+            .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-description {
+              overflow: hidden;
+              text-overflow: ellipsis; }
+          .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies-count {
+            text-align: center;
+            margin-right: 5px;
+            width: 45px;
+            font-size: 0.9em; }
+          .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-topics {
+            text-align: center;
+            margin-right: 5px;
+            width: 45px;
+            font-size: 0.9em; }
+          .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-last-upgrade {
+            text-align: center;
+            margin-right: 5px;
+            width: 65px;
+            font-size: 0.9em; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-actions {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: nowrap;
+        position: relative;
+        line-height: 1;
+        width: 10px; }
+        .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-actions .fmwp-forum-actions-dropdown {
+          display: flex;
+          align-items: center;
+          cursor: pointer;
+          color: #a3a3a3; }
+          .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-actions .fmwp-forum-actions-dropdown:hover {
+            color: #7d7d7d; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row.fmwp-forum-trashed .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper .fmwp-forum-category.fmwp-forum-category-trashed {
+        display: inline; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row.fmwp-forum-locked .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-locked-marker {
+        display: inline; }
+    .fmwp-archive-forums-wrapper .fmwp-forums-wrapper > :first-child {
+      padding: 6px 0 9px 0; }
+  .fmwp-archive-forums-wrapper.fmwp-unlogged-data .fmwp-forums-wrapper-heading {
+    padding: 0 0 5px 0; }
+    .fmwp-archive-forums-wrapper.fmwp-unlogged-data .fmwp-forums-wrapper-heading .fmwp-forum-col-forum {
+      width: calc( 100% - 164px); }
+    .fmwp-archive-forums-wrapper.fmwp-unlogged-data .fmwp-forums-wrapper-heading .fmwp-forum-col-updated {
+      padding: 0;
+      width: 65px; }
+  .fmwp-archive-forums-wrapper.fmwp-unlogged-data .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines {
+    width: 100%; }
+    .fmwp-archive-forums-wrapper.fmwp-unlogged-data .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-primary-data {
+      width: calc( 100% - 164px); }
+    .fmwp-archive-forums-wrapper.fmwp-unlogged-data .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-statistics-data .fmwp-forum-last-upgrade {
+      margin: 0; }
+  .fmwp-archive-forums-wrapper.fmwp-unlogged-data .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-actions {
+    display: none; }
+  .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper-heading {
+    display: none; }
+  .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-wrap: nowrap; }
+    .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      flex-wrap: nowrap; }
+      .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: flex-start;
+        flex-wrap: nowrap;
+        width: 100%; }
+        .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link {
+          margin-right: 10px; }
+          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar {
+            margin: 0;
+            width: 45px;
+            height: 45px; }
+            .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar img {
+              width: 45px;
+              height: 45px; }
+            .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-icon {
+              justify-content: center;
+              border-color: transparent;
+              font-size: 1em;
+              height: 44px; }
+            .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-no-image {
+              justify-content: center;
+              border-color: #eee;
+              color: #a3a3a3;
+              font-size: 0.5em;
+              height: 44px; }
+        .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data {
+          margin: 0;
+          width: calc( 100% - 55px); }
+          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data.fmwp-forum-fullwidth-data {
+            width: 100%; }
+          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line {
+            line-height: 1; }
+        .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-statistics-data {
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: baseline;
+          flex-wrap: nowrap;
+          margin: 0; }
+          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-statistics-data .fmwp-forum-replies-count {
+            margin-right: 10px;
+            width: auto; }
+          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-statistics-data .fmwp-forum-topics {
+            margin-right: 10px;
+            width: auto; }
+          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-statistics-data .fmwp-forum-last-upgrade {
+            margin: 0;
+            width: auto; }
   .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-list-head {
     display: flex;
     flex-direction: column;
@@ -199,313 +475,6 @@
       align-items: baseline;
       flex-wrap: nowrap;
       width: 100%; }
-
-.fmwp-forums-wrapper-heading {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: baseline;
-  flex-wrap: nowrap;
-  margin: 0 0 5px 0;
-  padding: 0 10px 5px 0;
-  font-size: 0.8em;
-  font-weight: bold;
-  border-bottom: solid 1px #eee; }
-  .fmwp-forums-wrapper-heading .fmwp-forum-head-line {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: baseline;
-    flex-wrap: nowrap; }
-    .fmwp-forums-wrapper-heading .fmwp-forum-head-line .fmwp-forum-col-topics {
-      width: 50px;
-      text-align: center;
-      padding-right: 5px;
-      box-sizing: border-box; }
-    .fmwp-forums-wrapper-heading .fmwp-forum-head-line .fmwp-forum-col-replies {
-      width: 50px;
-      text-align: center;
-      padding-right: 5px;
-      box-sizing: border-box; }
-    .fmwp-forums-wrapper-heading .fmwp-forum-head-line .fmwp-forum-col-updated {
-      width: 70px;
-      text-align: center;
-      padding-right: 5px;
-      box-sizing: border-box; }
-    .fmwp-forums-wrapper-heading .fmwp-forum-head-line.fmwp-forum-col-forum {
-      width: calc( 100% - 169px); }
-
-.fmwp-forums-wrapper {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: stretch;
-  flex-wrap: nowrap;
-  font-size: 14px; }
-  .fmwp-forums-wrapper .fmwp-no-forums {
-    text-align: center;
-    width: 100%;
-    color: #a3a3a3; }
-  .fmwp-forums-wrapper .fmwp-forum-row {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: center;
-    flex-wrap: nowrap;
-    margin: 0;
-    padding: 9px 0;
-    border-bottom: 1px solid #eee; }
-    .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-start;
-      align-items: center;
-      flex-wrap: nowrap;
-      width: calc( 100% - 10px); }
-      .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line {
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        flex-wrap: nowrap; }
-        .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-primary-data {
-          width: calc( 100% - 169px); }
-        .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-statistics-data {
-          justify-content: flex-end; }
-        .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link {
-          margin-right: 20px; }
-          .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar {
-            display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
-            align-items: center;
-            flex-wrap: nowrap;
-            margin: 0;
-            height: 60px;
-            width: 60px;
-            border-radius: 100%;
-            overflow: hidden;
-            box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
-            -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }
-            .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar img {
-              width: 60px;
-              height: 60px; }
-            .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-icon {
-              justify-content: center;
-              border-color: transparent;
-              font-size: 1.6em; }
-            .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-no-image {
-              justify-content: center;
-              border-color: #eee;
-              color: #a3a3a3;
-              font-size: 0.8em; }
-        .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data {
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          align-items: stretch;
-          flex-wrap: nowrap;
-          margin-right: 5px;
-          width: calc( 100% - 85px); }
-          .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data.fmwp-forum-fullwidth-data {
-            width: 100%; }
-          .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line {
-            display: flex;
-            flex-direction: row;
-            justify-content: flex-start;
-            align-items: baseline;
-            flex-wrap: nowrap; }
-            .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-status-marker {
-              margin: 0 7px 0 0;
-              font-size: 12px;
-              display: none; }
-            .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line {
-              display: flex;
-              flex-direction: row;
-              justify-content: flex-start;
-              align-items: baseline;
-              flex-wrap: nowrap;
-              margin: 0 7px 0 0;
-              font-size: 1em; }
-              .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line a {
-                font-weight: bold;
-                color: #000;
-                text-decoration: none;
-                outline: none;
-                cursor: pointer;
-                transition: 0.2s;
-                box-shadow: none; }
-                .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line a:hover, .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line a:focus, .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-title-line a:active {
-                  color: rgba(0, 0, 0, 0.8); }
-            .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper {
-              display: flex;
-              flex-direction: row;
-              justify-content: flex-start;
-              align-items: baseline;
-              flex-wrap: nowrap;
-              padding: 0 10px 0 0; }
-              .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper .fmwp-forum-category {
-                border: 1px solid #eee;
-                border-radius: 3px 3px 3px 3px;
-                -moz-border-radius: 3px 3px 3px 3px;
-                -webkit-border-radius: 3px 3px 3px 3px;
-                font-size: 0.8em;
-                padding: 3px 5px;
-                margin-right: 3px;
-                line-height: 1;
-                cursor: default; }
-                .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper .fmwp-forum-category.fmwp-forum-category-trashed {
-                  border-color: #ff787b;
-                  color: #ff787b;
-                  display: none; }
-          .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-latest-topic {
-            font-size: 0.9em; }
-          .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-description {
-            overflow: hidden;
-            text-overflow: ellipsis; }
-        .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies-count {
-          text-align: center;
-          margin-right: 5px;
-          width: 45px;
-          font-size: 0.9em; }
-        .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-topics {
-          text-align: center;
-          margin-right: 5px;
-          width: 45px;
-          font-size: 0.9em; }
-        .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-last-upgrade {
-          text-align: center;
-          margin-right: 5px;
-          width: 65px;
-          font-size: 0.9em; }
-    .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-actions {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-end;
-      align-items: center;
-      flex-wrap: nowrap;
-      position: relative;
-      width: 10px; }
-      .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-actions .fmwp-forum-actions-dropdown {
-        display: flex;
-        align-items: center;
-        cursor: pointer;
-        color: #a3a3a3; }
-        .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-actions .fmwp-forum-actions-dropdown:hover {
-          color: #7d7d7d; }
-    .fmwp-forums-wrapper .fmwp-forum-row.fmwp-forum-trashed .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper .fmwp-forum-category.fmwp-forum-category-trashed {
-      display: inline; }
-    .fmwp-forums-wrapper .fmwp-forum-row.fmwp-forum-locked .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-locked-marker {
-      display: inline; }
-  .fmwp-forums-wrapper > :first-child {
-    padding: 6px 0 9px 0; }
-
-.fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper-heading, .fmwp-profile-mobile .fmwp-forums-wrapper-heading {
-  display: none; }
-
-.fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: end;
-  flex-wrap: nowrap; }
-  .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: stretch;
-    flex-wrap: nowrap; }
-    .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-start;
-      align-items: flex-start;
-      flex-wrap: nowrap;
-      width: 100%; }
-      .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link {
-        margin-right: 10px; }
-        .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar {
-          margin: 0;
-          width: 45px;
-          height: 45px; }
-          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar img, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar img {
-            width: 45px;
-            height: 45px; }
-          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-icon, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-icon {
-            justify-content: center;
-            border-color: transparent;
-            font-size: 1em;
-            height: 44px; }
-          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-no-image, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar.fmwp-forum-no-image {
-            justify-content: center;
-            border-color: #eee;
-            color: #a3a3a3;
-            font-size: 0.5em;
-            height: 44px; }
-      .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data {
-        margin: 0;
-        width: calc( 100% - 55px); }
-      .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies {
-        width: 80px;
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        flex-wrap: nowrap;
-        flex: 0 1 75px;
-        position: relative;
-        margin: 0 5px 0 0; }
-        .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies img, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies img {
-          width: 20px;
-          height: 20px;
-          margin-right: 3px;
-          box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
-          -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
-          cursor: pointer; }
-          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies img:hover, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies img:hover {
-            opacity: 0.85; }
-        .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies .fmwp-forum-more-respondents, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies .fmwp-forum-more-respondents {
-          border: 1px solid #eee;
-          color: #eee;
-          font-size: 0.6em;
-          border-radius: 100%;
-          width: 20px;
-          height: 20px;
-          line-height: 19px;
-          text-align: center;
-          box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
-          -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }
-      .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies-count, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-replies-count {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 5px;
-        width: 30px; }
-      .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-topics, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-topics {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-right: 5px;
-        width: 30px; }
-      .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-last-upgrade, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-last-upgrade {
-        display: flex;
-        align-items: center;
-        margin-right: 5px;
-        width: 120px; }
-      .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-actions, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-actions {
-        position: relative;
-        width: 10px;
-        display: flex;
-        align-items: center; }
-        .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-actions .fmwp-forum-actions-dropdown, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-actions .fmwp-forum-actions-dropdown {
-          display: flex;
-          align-items: center;
-          cursor: pointer;
-          color: #a3a3a3; }
-          .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-actions .fmwp-forum-actions-dropdown:hover, .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-actions .fmwp-forum-actions-dropdown:hover {
-            color: #7d7d7d; }
-    .fmwp-archive-forums-wrapper.fmwp-ui-xs .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines > :nth-child(2), .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines > :nth-child(2) {
-      margin: 4px 0 0 0; }
 
 .fmwp-forums-list-footer {
   display: flex;

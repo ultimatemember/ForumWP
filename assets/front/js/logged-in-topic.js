@@ -387,6 +387,58 @@ jQuery( document ).ready( function($) {
 	});
 
 
+	$( document.body ).on( 'click', '.fmwp-mark-spam-reply', function(e) {
+		e.preventDefault();
+		var obj = $(this);
+		var reply_row = $(this).closest('.fmwp-reply-row');
+		var reply_id = reply_row.data('reply_id');
+
+		wp.ajax.send( 'fmwp_mark_spam_reply', {
+			data: {
+				reply_id: reply_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				fmwp_rebuild_dropdown( data, obj );
+				reply_row.data('spam', true).addClass('fmwp-reply-spam');
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
+
+
+	$( document.body ).on( 'click', '.fmwp-restore-spam-reply', function(e) {
+		e.preventDefault();
+		var obj = $(this);
+		var reply_row = $(this).closest('.fmwp-reply-row');
+		var reply_id = reply_row.data('reply_id');
+
+		wp.ajax.send( 'fmwp_restore_spam_reply', {
+			data: {
+				reply_id: reply_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				fmwp_rebuild_dropdown( data, obj );
+				reply_row.data('spam', true).addClass('fmwp-reply-spam');
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
+
+
 	$( document.body ).on( 'click', '.fmwp-trash-reply', function(e) {
 		e.preventDefault();
 		var obj = $(this);
@@ -559,6 +611,32 @@ jQuery( document ).ready( function($) {
 			}
 		});
 	});
+
+
+    $( document.body ).on( 'click', '.fmwp-mark-spam-topic', function(e) {
+        e.preventDefault();
+        var obj = $(this);
+        var topic_row = $(this).closest('.fmwp-topic-base');
+        var topic_id = topic_row.data('topic_id');
+
+        wp.ajax.send( 'fmwp_mark_spam_topic', {
+            data: {
+                topic_id: topic_id,
+                nonce: fmwp_front_data.nonce
+            },
+            success: function( data ) {
+                fmwp_rebuild_dropdown( data, obj );
+                topic_row.data('spam', true);
+            },
+            error: function( data ) {
+                console.log( data );
+                $(this).fmwp_notice({
+                    message: data,
+                    type: 'error'
+                });
+            }
+        });
+    });
 
 
 	$( document.body ).on( 'click', '.fmwp-lock-topic', function(e) {

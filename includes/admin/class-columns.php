@@ -64,7 +64,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		 */
 		public function add_display_post_states( $post_states, $post ) {
 			if ( $post->post_type == 'page' ) {
-				foreach ( FMWP()->admin()->settings()->core_pages as $page_key => $page_value ) {
+				foreach ( FMWP()->config()->get( 'core_pages' ) as $page_key => $page_value ) {
 					if ( FMWP()->options()->get( $page_key . '_page' ) == $post->ID ) {
 						$post_states[ 'fmwp_page_' . $page_key ] = sprintf( 'ForumWP %s', $page_value['title'] );
 					}

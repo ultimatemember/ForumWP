@@ -40,7 +40,6 @@
         .#{$topic}head-line.#{$topic}col-topic
           width: calc( 100% - 287px )
 
-
     .#{$topics}wrapper
       +flex( column, flex-start, stretch, nowrap )
       margin: 0
@@ -51,7 +50,7 @@
         width: 100%
         color: $sub-color
       .#{$topic}row
-        +flex( row, space-between, stretch, nowrap )
+        +flex( row, space-between, center, nowrap )
         border-bottom: solid 1px $border-color
         padding: 9px 0
         .#{$topic}row-lines
@@ -60,22 +59,15 @@
           .#{$topic}row-line
             +flex( row, flex-start, center, nowrap )
             &.#{$topic}primary-data
+              +flex( column, flex-start, stretch, nowrap )
               width: calc( 100% - 237px )
-            &.#{$topic}statistics-data
-              justify-content: flex-end
-            .#{$topic}data
-              +flex( column, flex-start, baseline, nowrap )
-              margin: 0 5px 0 0
-              width: 100%
-              .#{$topic}data-line
-                +flex( column, flex-start, stretch, nowrap )
-                margin: 0
-                width: 100%
+              padding: 0 5px 0 0
+              .#{$topic}primary-section
+                +flex( row, space-between, baseline, nowrap )
                 .#{$topic}title-line
                   +flex( row, flex-start, baseline, nowrap )
                   margin: 0
                   font-size: 1em
-                  line-height: 1
                   white-space: nowrap
                   text-overflow: ellipsis
                   overflow: hidden
@@ -91,12 +83,9 @@
                     overflow: hidden
                     &:visited
                       color: $visited-link
-                .#{$topic}forum
-                  font-size: 0.9em
               .#{$topic}tags-wrapper
                 +flex( row, flex-start, stretch, nowrap )
-                margin: 5px 0 0 0
-                width: 100%
+                margin: 0
                 display: none
                 .#{$topic}tag
                   border: 1px solid $border-color
@@ -114,48 +103,50 @@
                     border-color: $pending-row
                     color: $pending-row
                     display: none
-            .#{$topic}replies
-              +flex( row, flex-start, center, nowrap )
-              position: relative
-              width: 62px
-              margin: 0 5px 0 0
-              font-size: 3px
-              //& > :not( :first-child )
-              //  img
-              //    margin: 0 0 0 2px
-              & > :first-child
-                img
-                  margin: 0 2px 0 0
-              a
-                width: 30px
-                height: 30px
-                margin: auto
-                img
+              .#{$topic}forum
+                font-size: 0.9em
+            &.#{$topic}statistics-data
+              .#{$topic}statistics-section
+                +flex( row, flex-start, baseline, nowrap )
+              .#{$topic}replies
+                +flex( row, flex-start, center, nowrap )
+                position: relative
+                width: 62px
+                margin: 0 5px 0 0
+                font-size: 3px
+                & > :first-child
+                  img
+                    margin: 0 2px 0 0
+                a
                   width: 30px
                   height: 30px
-                  +box-shadow
-                  &:hover
-                    opacity: 0.85
-            .#{$topic}replies-count
-              text-align: center
-              margin-right: 5px
-              width: 45px
-              font-size: 0.9em
-            .#{$topic}likes
-              text-align: center
-              margin-right: 5px
-              width: 45px
-              font-size: 0.9em
-            .#{$topic}views
-              text-align: center
-              margin-right: 5px
-              width: 45px
-              font-size: 0.9em
-            .#{$topic}last-upgrade
-              text-align: center
-              margin-right: 5px
-              width: 65px
-              font-size: 0.9em
+                  margin: auto
+                  img
+                    width: 30px
+                    height: 30px
+                    +box-shadow
+                    &:hover
+                      opacity: 0.85
+              .#{$topic}replies-count
+                text-align: center
+                margin-right: 5px
+                width: 45px
+                font-size: 0.9em
+              .#{$topic}likes
+                text-align: center
+                margin-right: 5px
+                width: 45px
+                font-size: 0.9em
+              .#{$topic}views
+                text-align: center
+                margin-right: 5px
+                width: 45px
+                font-size: 0.9em
+              .#{$topic}last-upgrade
+                text-align: center
+                margin-right: 5px
+                width: 65px
+                font-size: 0.9em
 
         .#{$topic}actions
           +flex( row, flex-end, center, nowrap )
@@ -174,75 +165,67 @@
         &.#{$topic}tagged
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}data
-                .#{$topic}tags-wrapper
-                  display: flex
+              .#{$topic}tags-wrapper
+                display: flex
         &.#{$topic}trashed
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}data
-                .#{$topic}tags-wrapper
-                  display: flex
-                  .#{$topic}tag
-                    &.#{$topic}tag-trashed
-                      display: inline
+              .#{$topic}tags-wrapper
+                display: flex
+                .#{$topic}tag
+                  &.#{$topic}tag-trashed
+                    display: inline
         &.#{$topic}pending
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}data
-                .#{$topic}tags-wrapper
-                  display: flex
-                  .#{$topic}tag
-                    &.#{$topic}tag-pending
-                      display: inline
+              .#{$topic}tags-wrapper
+                display: flex
+                .#{$topic}tag
+                  &.#{$topic}tag-pending
+                    display: inline
         &.#{$topic}reported
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}data
-                .#{$topic}tags-wrapper
-                  display: flex
-                  .#{$topic}tag
-                    &.#{$topic}tag-reported
-                      display: inline
+              .#{$topic}tags-wrapper
+                display: flex
+                .#{$topic}tag
+                  &.#{$topic}tag-reported
+                    display: inline
         &.#{$topic}pinned
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}data
-                .#{$topic}data-line
-                  .#{$topic}title-line
-                    .#{$topic}pinned-marker
-                      display: inline
+              .#{$topic}primary-section
+                .#{$topic}title-line
+                  .#{$topic}pinned-marker
+                    display: inline
         &.#{$topic}locked
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}data
-                .#{$topic}data-line
-                  .#{$topic}title-line
-                    .#{$topic}locked-marker
-                      display: inline
+              .#{$topic}primary-section
+                .#{$topic}title-line
+                  .#{$topic}locked-marker
+                    display: inline
         &.#{$topic}announcement
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}data
-                .#{$topic}data-line
-                  .#{$topic}title-line
-                    .#{$topic}announcement-marker
-                      display: inline
+              .#{$topic}primary-section
+                .#{$topic}title-line
+                  .#{$topic}announcement-marker
+                    display: inline
         &.#{$topic}global
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}data
-                .#{$topic}data-line
-                  .#{$topic}title-line
-                    .#{$topic}global-marker
-                      display: inline
+              .#{$topic}primary-section
+                .#{$topic}title-line
+                  .#{$topic}global-marker
+                    display: inline
       & > :first-child
         padding: 6px 0 9px 0
       &.#{$prefix}likes-enabled
         .#{$topic}row
           .#{$topic}row-lines
             .#{$topic}row-line.#{$topic}primary-data
-              width: calc( 100% - 285px )
+              width: calc( 100% - 287px )
 
   @else
 
@@ -255,6 +238,14 @@
         padding: 0 13px 5px 0
       @else
         padding: 0 0 5px 0
+        .#{$topic}col-topic
+          width: calc( 100% - 232px )
+        &.#{$prefix}likes-enabled
+          .#{$topic}col-topic
+            width: calc( 100% - 282px )
+        .#{$topic}col-updated
+          padding: 0
+          width: 65px
     .#{$topics}wrapper
       .#{$topic}row
         .#{$topic}row-lines
@@ -266,6 +257,17 @@
             width: calc( 100% - 13px )
           @else
             width: 100%
+            .#{$topic}primary-data
+              width: calc( 100% - 232px )
+            .#{$topic}statistics-data
+              .#{$topic}last-upgrade
+                margin: 0
+      &.#{$prefix}likes-enabled
+        .#{$topic}row
+          .#{$topic}row-lines
+            @if $type == ''
+              .#{$topic}primary-data
+                width: calc( 100% - 282px )
         .#{$topic}actions
           @if $type == 'likes'
             width: 14px

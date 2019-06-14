@@ -185,6 +185,32 @@ jQuery( document ).ready( function($) {
 	});
 
 
+	$( document.body ).on( 'click', '.fmwp-mark-spam-topic', function(e) {
+		e.preventDefault();
+		var obj = $(this);
+		var topic_row = $(this).closest('.fmwp-topic-row');
+		var topic_id = topic_row.data('topic_id');
+
+		wp.ajax.send( 'fmwp_mark_spam_topic', {
+			data: {
+				topic_id: topic_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				fmwp_rebuild_dropdown( data, obj );
+				topic_row.data('spam', true).addClass('fmwp-topic-spam');
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
+
+
 	$( document.body ).on( 'click', '.fmwp-lock-topic', function(e) {
 		e.preventDefault();
 		var obj = $(this);

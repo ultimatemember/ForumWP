@@ -38,6 +38,8 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * Options constructor.
 		 */
 		function __construct() {
+			$this->init();
+			$this->init_pages();
 		}
 
 
@@ -53,25 +55,12 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * Set variables
 		 */
 		function init_pages() {
-			$core_pages = array_keys( FMWP()->admin()->settings()->core_pages );
+			$core_pages = array_keys( FMWP()->config()->get( 'core_pages' ) );
 			if ( ! empty( $core_pages ) ) {
 				foreach ( $core_pages as $page_key ) {
 					$this->pages[ $page_key ] = $this->get( $page_key . '_page' );
 				}
 			}
-		}
-
-
-		/**
-		 * Set variables
-		 */
-		function init_static_variables() {
-			$this->variables = apply_filters( 'fmwp_static_variables', array(
-				'forums_per_page'               => 20,
-				'forum_categories_per_page'     => 20,
-				'topics_per_page'               => 20,
-				'replies_per_page'              => 20,
-			) );
 		}
 
 
@@ -151,7 +140,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * @return bool
 		 */
 		function get_default( $option_id ) {
-			$settings_defaults = FMWP()->admin()->settings()->defaults;
+			$settings_defaults = FMWP()->config()->get( 'defaults' );
 			if ( ! isset( $settings_defaults[ $option_id ] ) ) {
 				return false;
 			}
@@ -166,7 +155,8 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * @return mixed
 		 */
 		function get_variable( $key ) {
-			$value = isset( $this->variables[ $key ] ) ? $this->variables[ $key ] : null;
+			$variables = FMWP()->config()->get( 'variables' );
+			$value = isset( $variables[ $key ] ) ? $variables[ $key ] : null;
 
 			return apply_filters( 'fmwp_get_variable', $value, $key );
 		}
@@ -181,11 +171,13 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 			$need_update = false;
 			$options = get_option( 'fmwp_options', array() );
 
-			foreach ( $defaults as $key => $value ) {
-				//set new options to default
-				if ( ! isset( $options[ $key ] ) ) {
-					$options[ $key ] = $value;
-					$need_update = true;
+			if ( ! empty( $defaults ) ) {
+				foreach ( $defaults as $key => $value ) {
+					//set new options to default
+					if ( ! isset( $options[ $key ] ) ) {
+						$options[ $key ] = $value;
+						$need_update = true;
+					}
 				}
 			}
 

@@ -344,12 +344,11 @@
         flex-wrap: nowrap;
         max-width: calc( 100% - 130px);
         line-height: 1; }
-        .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel > span {
-          margin-left: 10px;
-          cursor: pointer;
-          color: #a3a3a3; }
         .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel span.fmwp-topic-action {
-          font-size: 16px; }
+          font-size: 16px;
+          cursor: pointer;
+          margin-left: 10px;
+          color: #a3a3a3; }
           .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel span.fmwp-topic-action:hover {
             color: #7d7d7d; }
         .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel span.fmwp-topic-like:hover {
@@ -382,9 +381,11 @@
           display: none; }
         .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel span.fmwp-topic-subscribe.fmwp-topic-subscribed .fas.fmwp-fa-bell {
           display: inline; }
-        .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel span.fmwp-topic-sort-wrapper .fmwp-topic-sort {
-          background: none;
-          border: solid 1px #ddd; }
+        .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel span.fmwp-topic-sort-wrapper {
+          margin-left: 10px; }
+          .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel span.fmwp-topic-sort-wrapper .fmwp-topic-sort {
+            background: none;
+            border: solid 1px #ddd; }
     .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base.fmwp-topic-pinned .fmwp-topic-base-header .fmwp-topic-data .fmwp-topic-data-top .fmwp-topic-data-head .fmwp-topic-pinned-marker {
       display: inline; }
     .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base.fmwp-topic-locked .fmwp-topic-base-header .fmwp-topic-data .fmwp-topic-data-top .fmwp-topic-data-head .fmwp-topic-locked-marker {

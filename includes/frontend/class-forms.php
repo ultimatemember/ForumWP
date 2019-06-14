@@ -26,7 +26,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * Ajax_Hooks constructor.
 		 */
 		function __construct() {
-
 		}
 
 

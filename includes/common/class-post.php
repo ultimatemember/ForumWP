@@ -17,10 +17,9 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 
 		/**
-		 * Rewrite constructor.
+		 * Post constructor.
 		 */
 		function __construct() {
-
 		}
 
 

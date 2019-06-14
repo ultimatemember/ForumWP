@@ -5,6 +5,7 @@
 @import "tooltip"
 @import "dropdown"
 @import "forums-wrapper"
+@import "forums-wrapper-mobile"
 
 .#{$forums}list-head
   +flex( row, space-between, stretch, nowrap )
@@ -17,7 +18,11 @@
 
 .#{$prefix}archive-forums-wrapper
   font-size: 14px
+  +forums-wrapper('edit')
+  &.#{$prefix}unlogged-data
+    +forums-wrapper('')
   &.#{$prefix}ui-xs
+    +forums-wrapper-mobile
     .#{$forums}list-head
       +flex( column, flex-start, baseline, nowrap )
       .#{$prefix}create-forum
@@ -31,8 +36,6 @@
         .#{$forums}search
           +flex( row, flex-end, baseline, nowrap )
           width: 100%
-
-+forums-wrapper('edit')
 
 .#{$forums}list-footer
   +flex( row, flex-start, stretch, nowrap )

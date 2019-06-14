@@ -115,12 +115,11 @@
           +flex( row, flex-end, baseline, nowrap )
           max-width: calc( 100% - 130px )
           line-height: 1
-          > span
-            margin-left: 10px
-            cursor: pointer
-            color: $sub-color
           span.#{$topic}action
             font-size: 16px
+            cursor: pointer
+            margin-left: 10px
+            color: $sub-color
             &:hover
               color: $sub-color-hover
           span.#{$topic}like
@@ -159,6 +158,7 @@
               .fas.#{$prefix}fa-bell
                 display: inline
           span.#{$topic}sort-wrapper
+            margin-left: 10px
             .#{$topic}sort
               background: none
               border: solid 1px #ddd
@@ -239,16 +239,11 @@
             width: 100%
             min-width: auto
             padding: 10px 0 0 0
-            //font-size: 12px
           .#{$topic}right-panel
             +flex( row, flex-end, center, nowrap )
             width: 100%
             max-width: none
             padding: 0
-            > span
-              //margin-left: 6px
-            span.#{$topic}sort-wrapper
-              //font-size: 12px
     .#{$topic}wrapper
       .#{$reply}row
         .#{$reply}base

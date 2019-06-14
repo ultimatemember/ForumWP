@@ -22,15 +22,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		function __construct() {
 			//run hook for extensions init
 			add_action( 'plugins_loaded', array( &$this, 'core_loaded' ), -19 );
-
-			add_action( 'fmwp_core_loaded', array( FMWP()->options(), 'init' ), 0 );
 			add_action( 'fmwp_core_loaded', array( FMWP()->modules(), 'load_modules' ), 1 );
-
-			add_action( 'fmwp_core_loaded', array( FMWP()->roles(), 'set_roles_capabilities' ) );
-			add_action( 'fmwp_core_loaded', array( FMWP()->admin()->settings(), 'init_variables' ) );
-			add_action( 'fmwp_core_loaded', array( FMWP()->options(), 'init_pages' ) );
-			add_action( 'fmwp_core_loaded', array( FMWP()->options(), 'init_static_variables' ) );
-
 
 			add_action( 'init',  array( &$this, 'create_post_types' ), 1 );
 			add_action( 'init',  array( &$this, 'register_post_statuses' ), 2 );
@@ -42,10 +34,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 
 			add_action( 'fmwp_reply_create_completed', array( &$this, 'topic_subscribers' ), 10, 3 );
-//			add_action( 'fmwp_reply_edit_completed', array( &$this, 'topic_subscribers' ), 10, 3 );
 
 			add_action( 'fmwp_topic_create_completed', array( &$this, 'forum_subscribers' ), 10, 3 );
-//			add_action( 'fmwp_topic_edit_completed', array( &$this, 'forum_subscribers' ), 10, 3 );
 
 			add_action( 'fmwp_reply_create_completed', array( &$this, 'mention_notification' ), 10, 1 );
 			add_action( 'fmwp_reply_edit_completed', array( &$this, 'mention_notification' ), 10, 1 );

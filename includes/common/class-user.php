@@ -20,7 +20,6 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * User constructor.
 		 */
 		function __construct() {
-
 		}
 
 
@@ -338,6 +337,70 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			}
 
 			return $can_delete;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
+		function can_spam_reply( $user_id, $reply ) {
+			$can_spam = false;
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_spam = true;
+			}
+
+			return $can_spam;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
+		function can_restore_spam_reply( $user_id, $reply ) {
+			$can_restore_spam = false;
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_restore_spam = true;
+			}
+
+			return $can_restore_spam;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_spam_topic( $user_id, $topic ) {
+			$can_spam = false;
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_spam = true;
+			}
+
+			return $can_spam;
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_restore_spam_topic( $user_id, $topic ) {
+			$can_restore_spam = false;
+			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				$can_restore_spam = true;
+			}
+
+			return $can_restore_spam;
 		}
 
 

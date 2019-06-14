@@ -22,7 +22,6 @@ if ( ! class_exists( 'fmwp\common\WPML' ) ) {
 		 * WPML constructor.
 		 */
 		function __construct() {
-
 		}
 
 

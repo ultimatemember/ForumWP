@@ -305,9 +305,9 @@ $topics_stats_second = array(
 	<div class="fmwp-widget-block-title"><?php _e( 'Users', 'forumwp' );  ?></div>
 	<div class="fmwp-widget-block-content">
 		<?php $count_users = count_users();
-		foreach ( FMWP()->roles()->custom_roles as $key => $title ) {
+		foreach ( FMWP()->config()->get( 'custom_roles' ) as $key => $title ) {
 			$users = ! empty( $count_users['avail_roles'][ $key ] ) ? $count_users['avail_roles'][ $key ] : 0; ?>
-			<div class="fmwp-widget-block-content-section" style="width: <?php echo ceil( 100 / count( FMWP()->roles()->custom_roles ) ) ?>%;">
+			<div class="fmwp-widget-block-content-section" style="width: <?php echo ceil( 100 / count( FMWP()->config()->get( 'custom_roles' ) ) ) ?>%;">
 				<?php printf( __( '<span class="fmwp-widget-section-counter">%s</span><br /><a href="%s" title="%s users list">%s</a>', 'forumwp' ),
 					$users, add_query_arg( array( 'role' => $key ), admin_url( 'users.php' ) ), $title, $title ); ?>
 			</div>

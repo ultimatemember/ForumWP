@@ -101,7 +101,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		function body_class( $classes ) {
 
-			$preset_pages = FMWP()->admin()->settings()->core_pages;
+			$preset_pages = FMWP()->config()->get( 'core_pages' );
 
 			if ( ! count( $preset_pages ) ) {
 				return $classes;

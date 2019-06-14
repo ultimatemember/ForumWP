@@ -18,9 +18,14 @@
     .#{$topics}search
       +flex( row, flex-end, baseline, nowrap )
       width: 100%
+      label
+        +flex( row, flex-start, baseline, nowrap )
 
 .#{$prefix}archive-topics-wrapper
   font-size: 14px
+  +topics-wrapper( 'edit' )
+  &.#{$prefix}unlogged-data
+    +topics-wrapper('')
   &.#{$prefix}ui-xs
     .#{$topics}list-head
       +flex( column, flex-start, baseline, nowrap )
@@ -29,17 +34,17 @@
       .#{$topics}search
         +flex( row, flex-start, baseline, nowrap )
         width: 100%
+        label
+          +flex( row, flex-start, baseline, nowrap )
         .#{$prefix}search-topic
           margin: 0 0 0 5px
       &.#{$prefix}align-right
         .#{$topics}search
           +flex( row, flex-end, baseline, nowrap )
           width: 100%
-
-
-
-+topics-wrapper( 'edit' )
-+topics-wrapper-mobile
+          label
+            +flex( row, flex-start, baseline, nowrap )
+    +topics-wrapper-mobile
 
 .#{$topics}list-footer
   +flex( row, flex-start, stretch, nowrap )

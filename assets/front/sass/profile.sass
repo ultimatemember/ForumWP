@@ -5,6 +5,7 @@
 @import "dropdown"
 @import "notice"
 @import "forums-wrapper"
+@import "forums-wrapper-mobile"
 @import "topics-wrapper"
 @import "topics-wrapper-mobile"
 @import "replies-wrapper"
@@ -191,6 +192,7 @@ body.#{$prefix}page-profile
           .#{$prefix}fa-bookmark.far
             display: none
     .#{$profile}forums-subscriptions-wrapper
+      +forums-wrapper( 'edit' )
       +forums-wrapper( 'subscriptions' )
 
       .#{$forum}subscribe
@@ -228,8 +230,6 @@ body.#{$prefix}page-profile
             display: inline
 
 
-    +topics-wrapper-mobile
-
     ##{$prefix}edit-profile
       +flex( column, flex-start, stretch, nowrap )
       p
@@ -265,10 +265,6 @@ body.#{$prefix}page-profile
 
 
     &.#{$prefix}ui-xs
-      .#{$topics}wrapper-heading
-        display: none
-      .#{$forums}wrapper-heading
-        display: none
       .#{$prefix}responsive
         width: 100%
         margin: 0
@@ -407,3 +403,8 @@ body.#{$prefix}page-profile
                     width: 99%
           +tabs-css
           +replies-wrapper-mobile
+
+
+      .#{$profile}mobile
+        +topics-wrapper-mobile
+        +forums-wrapper-mobile

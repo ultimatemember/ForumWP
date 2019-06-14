@@ -17,6 +17,12 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 
 
 		/**
+		 * @var bool
+		 */
+		var $install_process = false;
+
+
+		/**
 		 * Install constructor.
 		 */
 		function __construct() {
@@ -29,6 +35,9 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 		 * @since 1.0
 		 */
 		function activation() {
+
+			$this->install_process = true;
+
 			if ( is_multisite() ) {
 				//get all blogs
 				$blogs = get_sites();
@@ -43,6 +52,8 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			} else {
 				$this->single_site_activation();
 			}
+
+			$this->install_process = false;
 		}
 
 
@@ -61,8 +72,10 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 				update_option( 'fmwp_version', fmwp_version );
 			}
 
+
+
 			//create custom roles + upgrade capabilities
-			FMWP()->options()->set_defaults( FMWP()->admin()->settings()->defaults );
+			FMWP()->options()->set_defaults( FMWP()->config()->get( 'defaults' ) );
 			FMWP()->roles()->create_roles();
 
 			$this->db_create();
@@ -75,7 +88,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 		 * Install Core Pages
 		 */
 		function core_pages() {
-			foreach ( FMWP()->admin()->settings()->core_pages as $slug => $array ) {
+			foreach ( FMWP()->config()->get( 'core_pages' ) as $slug => $array ) {
 
 				$page_id = FMWP()->options()->get( $slug . '_page' );
 				if ( ! empty( $page_id ) ) {

@@ -306,7 +306,7 @@ $columns = apply_filters( 'fmwp_email_templates_columns', array(
 
 $ListTable->set_columns( $columns );
 
-$emails = FMWP()->admin()->settings()->email_notifications;
+$emails = FMWP()->config()->get( 'email_notifications' );
 
 $ListTable->prepare_items();
 $ListTable->items = $emails;

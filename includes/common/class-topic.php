@@ -39,25 +39,25 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'fmwp_locked'   => __( 'Locked', 'forumwp' ),
 				'pending'       => __( 'Pending', 'forumwp' ),
 				'fmwp_spam'     => __( 'Spam', 'forumwp' ),
-				'trash'         => __( 'Trash', 'forumwp' )
+				'trash'         => __( 'Trash', 'forumwp' ),
 			);
 
 			$this->types = array(
 				'normal'        => array(
 					'title' => __( 'Normal', 'forumwp' ),
-					'order' => 4
+					'order' => 4,
 				),
 				'pinned'        => array(
 					'title' => __( 'Pinned', 'forumwp' ),
-					'order' => 2
+					'order' => 2,
 				),
 				'announcement'  => array(
 					'title' => __( 'Announcement', 'forumwp' ),
-					'order' => 3
+					'order' => 3,
 				),
 				'global'        => array(
 					'title' => __( 'Global', 'forumwp' ),
-					'order' => 1
+					'order' => 1,
 				),
 			);
 
@@ -1158,14 +1158,15 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
 				$actions = array_merge( $actions, array(
-					'fmwp-pin-topic'        => __( 'Pin topic', 'forumwp' ),
-					'fmwp-unpin-topic'      => __( 'Unpin topic', 'forumwp' ),
-					'fmwp-lock-topic'       => __( 'Lock topic', 'forumwp' ),
-					'fmwp-unlock-topic'     => __( 'Unlock topic', 'forumwp' ),
-					'fmwp-trash-topic'      => __( 'Move to trash', 'forumwp' ),
-					'fmwp-restore-topic'    => __( 'Restore topic', 'forumwp' ),
-					'fmwp-remove-topic'     => __( 'Remove topic', 'forumwp' ),
-					'fmwp-mark-spam-topic'  => __( 'Mark as spam', 'forumwp' ),
+					'fmwp-pin-topic'            => __( 'Pin topic', 'forumwp' ),
+					'fmwp-unpin-topic'          => __( 'Unpin topic', 'forumwp' ),
+					'fmwp-lock-topic'           => __( 'Lock topic', 'forumwp' ),
+					'fmwp-unlock-topic'         => __( 'Unlock topic', 'forumwp' ),
+					'fmwp-trash-topic'          => __( 'Move to trash', 'forumwp' ),
+					'fmwp-restore-topic'        => __( 'Restore topic', 'forumwp' ),
+					'fmwp-remove-topic'         => __( 'Remove topic', 'forumwp' ),
+					'fmwp-mark-spam-topic'      => __( 'Mark as spam', 'forumwp' ),
+					'fmwp-restore-spam-topic'   => __( 'Isn\'t spam', 'forumwp' ),
 				) );
 			}
 
@@ -1233,8 +1234,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						'fmwp-trash-topic'  => __( 'Move to trash', 'forumwp' ),
 					) );
 
-					if ( $user_id != $topic->post_author ) {
+					if ( $user_id != $topic->post_author && $topic->post_status != 'fmwp_spam' ) {
 						$items['fmwp-mark-spam-topic'] = __( 'Mark as spam', 'forumwp' );
+					}
+
+					if ( $user_id != $topic->post_author && $topic->post_status == 'fmwp_spam' ) {
+						$items['fmwp-restore-spam-topic'] = __( 'Isn\'t spam', 'forumwp' );
 					}
 				}
 

@@ -20,7 +20,6 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 		 * Rewrite constructor.
 		 */
 		function __construct() {
-
 		}
 
 
