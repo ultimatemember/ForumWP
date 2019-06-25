@@ -22,6 +22,9 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		var $config;
 
 
+		var $previous_licenses;
+
+
 		/**
 		 * Settings constructor.
 		 */
@@ -30,6 +33,10 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 			add_action( 'fmwp_before_settings_email__content', array( $this, 'email_templates_list_table' ), 10 );
 			add_filter( 'fmwp_section_fields', array( $this, 'email_template_fields' ), 10, 3 );
+
+			//save licenses options
+			add_action( 'fmwp_settings_before_save', array( $this, 'before_licenses_save' ) );
+			add_action( 'fmwp_settings_save', array( $this, 'licenses_save' ) );
 		}
 
 
@@ -300,16 +307,42 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					}
 				}
 
+				$sections = array(
+					'modules'   => array(
+						'title'     => __( 'Enabled Modules', 'forumwp' ),
+						'fields'    => $modules_settings_fields,
+					),
+				);
+				$sections = apply_filters( 'fmwp_modules_settings_sections', $sections );
+
 				$this->config['modules'] = array(
 					'title'     => __( 'Modules', 'forumwp' ),
-					'sections'  => array(
-						'modules'   => array(
-							'title'     => __( 'Enabled Modules', 'forumwp' ),
-							'fields'    => $modules_settings_fields,
-						),
-					)
+					'sections'  => $sections,
 				);
 			}
+
+
+			$licenses_fields = array(
+				array(
+					'id'            => 'licenses_settings',
+					'type'          => 'hidden',
+					'value'         => '1'
+				),
+				array(
+					'id'            => 'basic_license',
+					'type'          => 'text',
+					'label'         => __( 'ForumWP License Key', 'forumwp' ),
+					'description'   => FMWP()->admin()->licenses()->get_license_message( 'basic_license' ),
+					'size'          => 'long',
+				),
+			);
+			$licenses_fields = apply_filters( 'fmwp_license_settings_fields', $licenses_fields );
+
+
+			$this->config['licenses'] = array(
+				'title'     => __( 'Licenses', 'forumwp' ),
+				'fields'    => $licenses_fields,
+			);
 		}
 
 
@@ -569,7 +602,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			 * FMWP hook
 			 *
 			 * @hooktype filter
-			 * @title um_admin_settings_email_section_fields
+			 * @title fmwp_admin_settings_email_section_fields
 			 * @description Extend FMWP Email Settings
 			 * @input_vars
 			 * [{"var":"$settings","type":"array","desc":"FMWP Email Settings"},
@@ -617,6 +650,88 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			), $email_key );
 
 			return $fields;
+		}
+
+
+
+		/**
+		 *
+		 */
+		function before_licenses_save() {
+			if ( empty( $_POST['fmwp_options']['licenses_settings'] ) ) {
+				return;
+			}
+
+			foreach ( $_POST['fmwp_options'] as $key => $value ) {
+				if ( $key == 'licenses_settings' ) {
+					continue;
+				}
+
+				$this->previous_licenses[ $key ] = FMWP()->options()->get( $key );
+			}
+		}
+
+
+		/**
+		 *
+		 */
+		function licenses_save() {
+			if ( empty( $_POST['fmwp_options']['licenses_settings'] ) ) {
+				return;
+			}
+
+			unset( $_POST['fmwp_options']['licenses_settings'] );
+
+			foreach ( $_POST['fmwp_options'] as $slug => $value ) {
+				$edd_action = '';
+				$license_key = '';
+				if ( empty( $this->previous_licenses[ $slug ] ) && ! empty( $value ) || ( ! empty( $this->previous_licenses[ $slug ] ) && ! empty( $value ) && $this->previous_licenses[ $slug ] != $value ) ) {
+					$edd_action = 'activate_license';
+					$license_key = $value;
+				} elseif ( ! empty( $this->previous_licenses[ $slug ] ) && empty( $value ) ) {
+					$edd_action = 'deactivate_license';
+					$license_key = $this->previous_licenses[ $slug ];
+				} elseif ( ! empty( $this->previous_licenses[ $slug ] ) && ! empty( $value ) ) {
+					$edd_action = 'check_license';
+					$license_key = $value;
+				}
+
+				if ( empty( $edd_action ) ) {
+					continue;
+				}
+
+				$api_params = array(
+					'edd_action' => $edd_action,
+					'license'    => $license_key,
+					'item_name'  => FMWP()->admin()->licenses()->get_item_name( $slug ),
+					'version'    => FMWP()->admin()->licenses()->get_version( $slug ),
+					'author'     => FMWP()->admin()->licenses()->get_author( $slug ),
+					'url'        => home_url(),
+				);
+
+				$response = wp_remote_post(
+					FMWP()->store_url,
+					array(
+						'timeout'   => FMWP()->request_timeout,
+						'sslverify' => false,
+						'body'      => $api_params
+					)
+				);
+
+				if ( ! is_wp_error( $response ) && 200 === wp_remote_retrieve_response_code( $response ) ) {
+
+					$license_data = json_decode( wp_remote_retrieve_body( $response ) );
+
+					if ( $edd_action == 'activate_license' || $edd_action == 'check_license' ) {
+						update_option( "fmwp_{$slug}_license_active", $license_data );
+						set_transient( "fmwp_{$slug}_license_message", FMWP()->admin()->licenses()->parse_message( $response ), ( 60 * 60 * 24 ) );
+					} else {
+						delete_option( "fmwp_{$slug}_license_active" );
+						delete_transient( "fmwp_{$slug}_license_message" );
+					}
+
+				}
+			}
 		}
 	}
 }

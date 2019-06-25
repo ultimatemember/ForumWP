@@ -140,6 +140,19 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 		/**
 		 * @since 1.0
 		 *
+		 * @return Licenses
+		 */
+		function licenses() {
+			if ( empty( FMWP()->classes['fmwp\admin\licenses'] ) ) {
+				FMWP()->classes['fmwp\admin\licenses'] = new Licenses();
+			}
+			return FMWP()->classes['fmwp\admin\licenses'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
 		 * @return Actions
 		 */
 		function actions() {

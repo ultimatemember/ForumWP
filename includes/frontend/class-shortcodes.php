@@ -93,6 +93,19 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
+		 * @return string
+		 */
+		function unlogged_class() {
+			$unlogged_class = '';
+			if ( ! is_user_logged_in() ) {
+				$unlogged_class = 'fmwp-login-to-action';
+			}
+
+			return $unlogged_class;
+		}
+
+
+		/**
 		 * Extend body classes
 		 *
 		 * @param $classes
@@ -361,7 +374,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			$default_args = apply_filters( 'fmwp_topic_shortcode_default_args', array(
 				'id'            => '',
 				'order'         => 'date_asc',
-                'show_forum'    => $show_forum
+				'show_forum'    => $show_forum
 			) );
 
 			$args = shortcode_atts( $default_args, $args );

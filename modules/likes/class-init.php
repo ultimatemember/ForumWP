@@ -103,11 +103,6 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 
 
 		function single_topic_like_button( $topic, $args ) {
-			$unlogged_class = '';
-			if ( ! is_user_logged_in() ) {
-				$unlogged_class = 'fmwp-login-to-action';
-			}
-
 			$likes = FMWP()->topic()->get_likes( $args['id'] );
 			$likes_count = count( $likes );
 
@@ -115,7 +110,7 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 
 			<span class="fmwp-topic-likes-wrapper">
 				<span class="fmwp-topic-likes-counter"><?php echo $likes_count ?></span>
-				<span class="fmwp-topic-like fmwp-topic-action <?php if ( FMWP()->topic()->is_liked( $args['id'], get_current_user_id() ) ) { ?>fmwp-topic-liked<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>"
+				<span class="fmwp-topic-like fmwp-topic-action <?php if ( FMWP()->topic()->is_liked( $args['id'], get_current_user_id() ) ) { ?>fmwp-topic-liked<?php } ?> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>"
 					  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>"
 					  data-fmwp_popup_title="<?php esc_attr_e( 'Login to like this topic', 'forumwp' ) ?>">
 					<i class="fas fmwp-fa-heart"></i>
@@ -145,16 +140,11 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 
 
 		function reply_footer( $item ) {
-			$unlogged_class = '';
-			if ( ! is_user_logged_in() ) {
-				$unlogged_class = 'fmwp-login-to-action';
-			}
-
 			ob_start(); ?>
 
 			<span class="fmwp-reply-likes-wrapper">
 				<span class="fmwp-reply-likes-counter">{{{<?php echo $item; ?>.likes}}}</span>
-				<span class="fmwp-reply-like fmwp-reply-action-link <# if ( <?php echo $item; ?>.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>"
+				<span class="fmwp-reply-like fmwp-reply-action-link <# if ( <?php echo $item; ?>.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>"
 					  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>"
 					  data-fmwp_popup_title="<?php esc_attr_e( 'Login to like this reply', 'forumwp' ) ?>">
 					<i class="fas fmwp-fa-heart"></i>

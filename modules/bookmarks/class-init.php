@@ -84,14 +84,9 @@ if ( ! class_exists( 'fmwpm\bookmarks\Init' ) ) {
 
 
 		function single_topic_bookmark_button( $topic, $args ) {
-			$unlogged_class = '';
-			if ( ! is_user_logged_in() ) {
-				$unlogged_class = 'fmwp-login-to-action';
-			}
-
 			ob_start(); ?>
 
-			<span class="fmwp-topic-action fmwp-topic-bookmark <?php if ( FMWP()->topic()->in_bookmarks( $args['id'], get_current_user_id() ) ) { ?>fmwp-topic-bookmarked<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>"
+			<span class="fmwp-topic-action fmwp-topic-bookmark <?php if ( FMWP()->topic()->in_bookmarks( $args['id'], get_current_user_id() ) ) { ?>fmwp-topic-bookmarked<?php } ?> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>"
 				  title="<?php if ( FMWP()->topic()->in_bookmarks( $args['id'], get_current_user_id() ) ) { esc_attr_e( 'Remove Bookmark', 'forumwp' ); } else { esc_attr_e( 'Bookmark', 'forumwp' ); } ?>"
 				  data-on_title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>"
 				  data-off_title="<?php esc_attr_e( 'Remove Bookmark', 'forumwp' ) ?>"
@@ -124,14 +119,9 @@ if ( ! class_exists( 'fmwpm\bookmarks\Init' ) ) {
 
 
 		function reply_footer( $item ) {
-			$unlogged_class = '';
-			if ( ! is_user_logged_in() ) {
-				$unlogged_class = 'fmwp-login-to-action';
-			}
-
 			ob_start(); ?>
 
-			<span class="fmwp-reply-bookmark fmwp-reply-action-link <# if ( <?php echo $item; ?>.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n <?php echo $unlogged_class ?>"
+			<span class="fmwp-reply-bookmark fmwp-reply-action-link <# if ( <?php echo $item; ?>.in_bookmark ) { #>fmwp-reply-bookmarked<# } #> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>"
                   title="<# if ( <?php echo $item; ?>.in_bookmark ) { #><?php esc_attr_e( 'Remove Bookmark', 'forumwp' ); ?><# } else { #><?php esc_attr_e( 'Bookmark', 'forumwp' ); ?><# } #>"
                   data-on_title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>"
                   data-off_title="<?php esc_attr_e( 'Remove Bookmark', 'forumwp' ) ?>"

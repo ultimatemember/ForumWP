@@ -65,6 +65,8 @@
       box-sizing: border-box;
       -moz-box-sizing: border-box;
       -webkit-box-sizing: border-box; }
+      #fmwp-forum-popup-wrapper form #fmwp-forum-popup-editors #fmwp-forum-popup-editor label {
+        width: 100%; }
       #fmwp-forum-popup-wrapper form #fmwp-forum-popup-editors #fmwp-forum-popup-editor #wp-fmwpforumcontent-wrap {
         height: 100%; }
         #fmwp-forum-popup-wrapper form #fmwp-forum-popup-editors #fmwp-forum-popup-editor #wp-fmwpforumcontent-wrap #wp-fmwpforumcontent-editor-container {

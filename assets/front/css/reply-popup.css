@@ -70,6 +70,8 @@
       box-sizing: border-box;
       -moz-box-sizing: border-box;
       -webkit-box-sizing: border-box; }
+      #fmwp-reply-popup-wrapper form #fmwp-reply-popup-editors #fmwp-reply-popup-editor label {
+        width: 100%; }
       #fmwp-reply-popup-wrapper form #fmwp-reply-popup-editors #fmwp-reply-popup-editor #wp-fmwpreplycontent-wrap {
         height: 100%; }
         #fmwp-reply-popup-wrapper form #fmwp-reply-popup-editors #fmwp-reply-popup-editor #wp-fmwpreplycontent-wrap #wp-fmwpreplycontent-editor-container {

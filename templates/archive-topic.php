@@ -12,10 +12,7 @@ $wp_query->query_vars['fmwp_topics_list_js'] = array(
 FMWP()->get_template_part( 'js/topics-list' );
 
 
-$unlogged_class = '';
-if ( ! is_user_logged_in() ) {
-	$unlogged_class = 'fmwp-login-to-action';
-}
+$unlogged_class = FMWP()->shortcodes()->unlogged_class();
 
 $align = '';
 if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_args['search'] ) {

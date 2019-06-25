@@ -87,14 +87,9 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 
 
 		function single_forum_subscribe_button( $forum, $args ) {
-			$unlogged_class = '';
-			if ( ! is_user_logged_in() ) {
-				$unlogged_class = 'fmwp-login-to-action';
-			}
-
 			ob_start(); ?>
 
-			<span class="fmwp-forum-subscribe <?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { ?>fmwp-forum-subscribed<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>" title="<?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
+			<span class="fmwp-forum-subscribe <?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { ?>fmwp-forum-subscribed<?php } ?> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>" title="<?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
 				<i class="far fmwp-fa-bell"></i>
 				<i class="fas fmwp-fa-bell"></i>
 			</span>
@@ -117,14 +112,9 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 
 
 		function single_topic_subscribe_button( $topic, $args ) {
-			$unlogged_class = '';
-			if ( ! is_user_logged_in() ) {
-				$unlogged_class = 'fmwp-login-to-action';
-			}
-
 			ob_start(); ?>
 
-			<span class="fmwp-topic-action fmwp-topic-subscribe <?php if ( FMWP()->topic()->is_subscribed( $args['id'], get_current_user_id() ) ) { ?>fmwp-topic-subscribed<?php } ?> fmwp-tip-n <?php echo $unlogged_class ?>"
+			<span class="fmwp-topic-action fmwp-topic-subscribe <?php if ( FMWP()->topic()->is_subscribed( $args['id'], get_current_user_id() ) ) { ?>fmwp-topic-subscribed<?php } ?> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>"
 				  title="<?php if ( FMWP()->topic()->is_subscribed( $args['id'], get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>"
 				  data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>"
 				  data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>"

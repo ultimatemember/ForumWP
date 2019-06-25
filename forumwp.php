@@ -3,7 +3,7 @@
 Plugin Name: ForumWP
 Plugin URI: https://forumwpplugin.com/
 Description: A full-featured, powerful forum plugin for WordPress
-Version: 1.0.0
+Version: 1.0.1
 Author: ForumWP
 Author URI: https://forumwpplugin.com/
 Text Domain: forumwp
@@ -18,6 +18,7 @@ $plugin_data = get_plugin_data( __FILE__ );
 define( 'fmwp_url', plugin_dir_url( __FILE__ ) );
 define( 'fmwp_path', plugin_dir_path( __FILE__ ) );
 define( 'fmwp_plugin', plugin_basename( __FILE__ ) );
+define( 'fmwp_author', $plugin_data['AuthorName'] );
 define( 'fmwp_version', $plugin_data['Version'] );
 define( 'fmwp_plugin_name', $plugin_data['Name'] );
 

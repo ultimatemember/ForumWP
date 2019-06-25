@@ -13,7 +13,10 @@ $user = $wp_query->fmwp_user_card ?>
 	<div class="fmwp-user-card-content">
 		<div class="fmwp-user-card-name">
 			<a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>" title="<?php esc_attr_e( 'User Profile', 'forumwp' ) ?>">
-				<?php echo FMWP()->user()->display_name( $user ) . ' <span class="fmwp-mention">@' . $user->user_login . '</span>' ?>
+				<?php echo FMWP()->user()->display_name( $user ) ?>
+			</a>
+            <a href="<?php echo FMWP()->user()->get_profile_link( $user->ID ) ?>" title="<?php esc_attr_e( 'User Profile', 'forumwp' ) ?>">
+				<span class="fmwp-mention">@<?php echo $user->user_login ?></span>
 			</a>
 		</div>
 		<div class="fmwp-user-card-role">

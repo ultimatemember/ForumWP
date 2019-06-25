@@ -434,14 +434,21 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			$site_url = get_site_url( get_current_blog_id() );
 
 			if ( ! empty( $arr_urls ) ) {
-				foreach ( $arr_urls as $key => $url ) {
+				foreach ( $arr_urls as $url ) {
 					if ( false !== strpos( $url, $site_url ) ) {
 						continue;
 					}
 
 					$has_oEmbed = wp_oembed_get( $url );
 					if ( $has_oEmbed ) {
-						$content = str_replace( $url, $has_oEmbed, $content );
+
+					    // condition for URLs which are parsed by tinyMCE editor to avoid wrong HTML formatting (iframe into link's href attr)
+						if ( false !== strpos( $content, '<a href="' . $url . '">' . $url . '</a>' ) ) {
+							$content = str_replace( '<a href="' . $url . '">' . $url . '</a>', $has_oEmbed, $content );
+						} else {
+							$content = str_replace( $url, $has_oEmbed, $content );
+						}
+
 					}
 				}
 			}
@@ -582,12 +589,21 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		/**
 		 * Get template path
 		 *
-		 * @param $slug
+		 * @param string $slug
+		 * @param string $module
 		 * @return string
 		 */
-		function get_template( $slug ) {
-			$file_list = $this->templates_path . "{$slug}.php";
-			$theme_file = $this->theme_templates . "{$slug}.php";
+		function get_template( $slug, $module = '' ) {
+			if ( empty( $module ) ) {
+				$file_list = $this->templates_path . "{$slug}.php";
+				$theme_file = $this->theme_templates . "{$slug}.php";
+			} else {
+				$data = FMWP()->modules()->get_data( $module );
+				if ( ! empty( $data['path'] ) ) {
+					$file_list = $data['path'] . DIRECTORY_SEPARATOR . 'templates' . DIRECTORY_SEPARATOR . "{$slug}.php";
+					$theme_file = $this->theme_templates . 'modules' . DIRECTORY_SEPARATOR . $module . DIRECTORY_SEPARATOR . "{$slug}.php";
+				}
+			}
 
 			if ( file_exists( $theme_file ) ) {
 				$file_list = $theme_file;
@@ -600,11 +616,15 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		/**
 		 * Load template
 		 *
-		 * @param $slug
-		 * @param $args
+		 * @param string $slug
+		 * @param string $module
+		 * @param array $args
 		 */
-		function get_template_part( $slug ) {
-			$template = $this->get_template( $slug );
+		function get_template_part( $slug, $module = '', $args = array() ) {
+			global $wp_query;
+			$wp_query->query_vars[ 'fmwp_' . $slug ] = $args;
+
+			$template = $this->get_template( $slug, $module );
 
 			load_template( $template, false );
 		}

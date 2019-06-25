@@ -9,12 +9,9 @@ $wp_query->query_vars['fmwp_topics_list_js'] = array(
 
 FMWP()->get_template_part( 'js/topics-list' );
 
-$unlogged_class = '';
-if ( ! is_user_logged_in() ) {
-	$unlogged_class = 'fmwp-login-to-action';
-} ?>
+$unlogged_class = FMWP()->shortcodes()->unlogged_class();
 
-<?php $forum_id = $fmwp_forum_args['id'];
+$forum_id = $fmwp_forum_args['id'];
 $forum = get_post( $forum_id );
 
 $forum_link = get_permalink( $forum_id );

@@ -26,6 +26,18 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 
 		/**
+		 * @var string
+		 */
+		var $store_url = 'https://forumwpplugin.com';
+
+
+		/**
+		 * @var int
+		 */
+		var $request_timeout = 45;
+
+
+		/**
 		 * Main FMWP Instance
 		 *
 		 * Ensures only one instance of FMWP is loaded or can be loaded.
@@ -315,6 +327,8 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 * @return void
 		 */
 		public function includes() {
+			$this->updater();
+
 			$this->common();
 			$this->rewrite();
 
@@ -660,6 +674,30 @@ if ( ! class_exists( 'FMWP' ) ) {
 			}
 
 			return $this->classes['fmwp\common\user'];
+		}
+
+
+		/**
+		 * @param string $slug
+		 *
+		 * @return fmwp\updater\Init
+		 */
+		function updater( $slug = 'basic_license' ) {
+			if ( empty( $this->classes[ 'fmwp\updater\init\\' . $slug ] ) ) {
+				$this->classes[ 'fmwp\updater\init\\' . $slug ] = new fmwp\updater\Init(
+					$this->store_url,
+					FMWP()->admin()->licenses()->get_plugin_basename( $slug ),
+					array(
+						'version'   => FMWP()->admin()->licenses()->get_version( $slug ),
+						'license'   => $this->options()->get( $slug ),
+						'item_name' => FMWP()->admin()->licenses()->get_item_name( $slug ),
+						'author'    => FMWP()->admin()->licenses()->get_author( $slug ),
+						'url'       => home_url(),
+					)
+				);
+			}
+
+			return $this->classes[ 'fmwp\updater\init\\' . $slug ];
 		}
 
 

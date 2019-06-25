@@ -15,10 +15,7 @@ if ( FMWP()->options()->get( 'topic_tags' ) ) {
 	FMWP()->get_template_part( 'js/single-topic-tags' );
 }
 
-$unlogged_class = '';
-if ( ! is_user_logged_in() ) {
-	$unlogged_class = 'fmwp-login-to-action';
-}
+$unlogged_class = FMWP()->shortcodes()->unlogged_class();
 
 $forum_id = FMWP()->topic()->get_forum_id( $fmwp_topic_args['id'] );
 $forum = get_post( $forum_id );

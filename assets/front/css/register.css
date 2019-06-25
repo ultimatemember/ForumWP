@@ -71,7 +71,17 @@
     align-items: center;
     flex-wrap: nowrap; }
     .fmwp-user-card-wrapper .fmwp-user-card-content .fmwp-user-card-name {
-      text-align: left; }
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: baseline;
+      flex-wrap: wrap; }
+      .fmwp-user-card-wrapper .fmwp-user-card-content .fmwp-user-card-name a {
+        box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        -webkit-box-sizing: border-box; }
+      .fmwp-user-card-wrapper .fmwp-user-card-content .fmwp-user-card-name > :not(:first-child) {
+        padding: 0 0 0 2px; }
     .fmwp-user-card-wrapper .fmwp-user-card-content .fmwp-user-card-tags {
       display: flex;
       flex-direction: row;

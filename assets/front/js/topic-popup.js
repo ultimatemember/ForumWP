@@ -41,7 +41,8 @@ jQuery( document ).ready( function($) {
 		e.preventDefault();
 
 		var popup = $('#fmwp-topic-popup-wrapper');
-		var serialize_data = $(this).parents( 'form' ).serializeArray();
+		var form = $(this).parents( 'form' );
+		var serialize_data = form.serializeArray();
 
 		var data = {};
 		$.each( serialize_data, function( i ) {
@@ -65,6 +66,9 @@ jQuery( document ).ready( function($) {
 				} else {
 					fmwp_create_topic_cb( data, forum_id );
 				}
+
+                form[0].reset();
+                $('#fmwptopiccontent-preview').val('');
 			},
 			error: function( data ) {
 				console.log( data );

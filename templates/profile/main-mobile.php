@@ -20,7 +20,7 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 			</div>
 			<div class="fmwp-profile-info-wrapper">
 					<span class="fmwp-profile-info-subline">
-						<span class="fmwp-profile-username"><?php echo $user->user_login ?></span>
+						<span class="fmwp-profile-username"><?php echo $user->display_name ?></span>
 						<span class="fmwp-profile-user-stats fmwp-profile-user-top-info">
 							<span>
 								<?php $topics = FMWP()->user()->get_topics_count( $user->ID );

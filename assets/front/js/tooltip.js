@@ -1,103 +1,109 @@
 jQuery( document ).ready( function() {
-	var offsetfromcursorY = 10;
-	var body = jQuery('body');
+    var offsetfromcursorY = 10;
+    var body = jQuery('body');
 
-	var hidetimeout;
-	var hidetimeout2;
-	var tooltip;
+    var hidetimeout;
+    var hidetimeout2;
+    var tooltip;
 
-	body.append( '<div id="fmwp-user-card-tooltip" class="fmwp-tooltip"></div>' );
+    body.append( '<div id="fmwp-user-card-tooltip" class="fmwp-tooltip"></div>' );
 
-	jQuery( document.body ).on('mousemove', "[data-fmwp_tooltip]", function( eventObject ) {
-		var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
+    jQuery( document.body ).on('mousemove', "[data-fmwp_tooltip]", function( eventObject ) {
+        var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
 
-		$data_tooltip = jQuery(this).attr( "data-fmwp_tooltip" );
+        $data_tooltip = jQuery(this).attr( "data-fmwp_tooltip" );
 
-		var winheight = jQuery(window).innerHeight() - 20;
+        var winheight = jQuery(window).innerHeight() - 20;
 
-		var coord = this.getBoundingClientRect();
+        var coord = this.getBoundingClientRect();
 
-		if ( ! tipobj.is(':visible') ) {
-			tooltip = jQuery('<div>').append( tipobj.clone() );
-			tipobj.replaceWith('<div id="fmwp_tooltip_placeholder"></div>');
+        if ( ! tipobj.is(':visible') ) {
+            tooltip = jQuery('<div>').append( tipobj.clone() );
+            tipobj.replaceWith('<div id="fmwp_tooltip_placeholder"></div>');
 
-			jQuery('body').append( tooltip.html() )
-				.find( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).html( $data_tooltip )/*.css( css ).show()*/;
+            jQuery('body').append( tooltip.html() )
+                .find( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).html( $data_tooltip );
 
-			var css = {};
+            var css = {};
 
-			css.left = parseInt( coord.left );
+            css.left = parseInt( coord.left );
 
-			var tooltip_height = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).outerHeight()*1;
+            var tooltip_height = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).outerHeight()*1;
 
-			if ( coord.y + tooltip_height + offsetfromcursorY < winheight ) {
-				css.top = parseInt( coord.height ) + offsetfromcursorY + parseInt( coord.top );
-				css.bottom = 'auto';
-			} else {
-				css.top = 'auto';
-				css.bottom = parseInt( coord.height ) + offsetfromcursorY + winheight - parseInt( coord.top ) - 20;
-			}
+            if ( coord.y + tooltip_height + offsetfromcursorY < winheight ) {
+                css.top = parseInt( coord.height ) + offsetfromcursorY + parseInt( coord.top );
+                css.bottom = 'auto';
+            } else {
+                css.top = 'auto';
+                css.bottom = parseInt( coord.height ) + offsetfromcursorY + winheight - parseInt( coord.top ) - 20;
+            }
 
-			jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).css( css ).show();
-		}
+            jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).css( css ).show();
+        }
 
-		clearTimeout( hidetimeout );
-		clearTimeout( hidetimeout2 );
-	}).on('mouseout', "[data-fmwp_tooltip]", function() {
-		var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
+        clearTimeout( hidetimeout );
+        clearTimeout( hidetimeout2 );
+    }).on('mouseout', "[data-fmwp_tooltip]", function() {
+        var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
 
-		hidetimeout = setTimeout( function() {
-			tipobj.remove();
-			jQuery('#fmwp_tooltip_placeholder').replaceWith( jQuery( tooltip ).html() );
-		}, 100 );
-	});
+        hidetimeout = setTimeout( function() {
+            tipobj.remove();
+            jQuery('#fmwp_tooltip_placeholder').replaceWith( jQuery( tooltip ).html() );
+        }, 100 );
+    });
 
 
-	jQuery( document.body ).on('mousemove', "#fmwp-user-card-tooltip", function() {
-		clearTimeout( hidetimeout );
-		clearTimeout( hidetimeout2 );
-	}).on('mouseout', "#fmwp-user-card-tooltip", function() {
-		var tipobj = jQuery( "#fmwp-user-card-tooltip" );
+    jQuery( document.body ).on('mousemove', "#fmwp-user-card-tooltip", function() {
+        clearTimeout( hidetimeout );
+        clearTimeout( hidetimeout2 );
+    }).on('mouseout', "#fmwp-user-card-tooltip", function() {
+        var tipobj = jQuery( "#fmwp-user-card-tooltip" );
 
-		hidetimeout2 = setTimeout( function() {
-			tipobj.remove();
-			jQuery('#fmwp_tooltip_placeholder').replaceWith( jQuery( tooltip ).html() );
-		}, 100 );
-	});
+        hidetimeout2 = setTimeout( function() {
+            tipobj.remove();
+            jQuery('#fmwp_tooltip_placeholder').replaceWith( jQuery( tooltip ).html() );
+        }, 100 );
+    });
 
 
 
 
 	/*jQuery( document.body ).on('click', "[data-fmwp_tooltip]", function( eventObject ) {
-		var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
+		eventObject.preventDefault();
 
-		$data_tooltip = jQuery(this).attr( "data-fmwp_tooltip" );
+        var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
 
-		var winheight = jQuery(window).innerHeight() - 20;
+        $data_tooltip = jQuery(this).attr( "data-fmwp_tooltip" );
 
-		var coord = this.getBoundingClientRect();
+        var winheight = jQuery(window).innerHeight() - 20;
 
-		if ( ! tipobj.is(':visible') ) {
-			var css = {};
+        var coord = this.getBoundingClientRect();
 
-			css.left = 0;
+        if ( ! tipobj.is(':visible') ) {
+            tooltip = jQuery('<div>').append( tipobj.clone() );
+            tipobj.replaceWith('<div id="fmwp_tooltip_placeholder"></div>');
 
-			if ( coord.y + tipobj.outerHeight()*1 + offsetfromcursorY < winheight ) {
-				css.top = parseInt( coord.height ) + offsetfromcursorY;
-				css.bottom = 'auto';
-			} else {
-				css.top = 'auto';
-				css.bottom = parseInt( coord.height ) + offsetfromcursorY;
-			}
+            jQuery('body').append( tooltip.html() )
+                .find( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).html( $data_tooltip );
 
-			tooltip = jQuery('<div>').append( tipobj.clone() );
-			tipobj.replaceWith('<div id="fmwp_tooltip_placeholder"></div>');
+            var css = {};
 
-			jQuery(this).append( tooltip.html() )
-				.find( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).html( $data_tooltip ).css( css ).show();
-		} else {
-			tipobj.remove();
-			jQuery('#fmwp_tooltip_placeholder').replaceWith( jQuery( tooltip ).html() );
-		}
+            css.left = parseInt( coord.left );
+
+            var tooltip_height = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).outerHeight()*1;
+
+            if ( coord.y + tooltip_height + offsetfromcursorY < winheight ) {
+                css.top = parseInt( coord.height ) + offsetfromcursorY + parseInt( coord.top );
+                css.bottom = 'auto';
+            } else {
+                css.top = 'auto';
+                css.bottom = parseInt( coord.height ) + offsetfromcursorY + winheight - parseInt( coord.top ) - 20;
+            }
+
+            jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).css( css ).show();
+        }
+
+        clearTimeout( hidetimeout );
+        clearTimeout( hidetimeout2 );
 	});*/
 });

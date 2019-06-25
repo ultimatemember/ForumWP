@@ -1,10 +1,5 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$unlogged_class = '';
-if ( ! is_user_logged_in() ) {
-	$unlogged_class = 'fmwp-login-to-action';
-}
-
 $item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'reply';
 $actions = isset( $fmwp_reply_row_js['actions'] ) ? $fmwp_reply_row_js['actions'] : '';
 $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['show_footer'] : true; ?>
@@ -37,7 +32,7 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 							{{{<?php echo $item; ?>.author}}}
 						</a>
 
-                        <# if ( <?php echo $item; ?>.author_tags.length ) { #>
+						<# if ( <?php echo $item; ?>.author_tags.length ) { #>
 							<span class="fmwp-reply-author-tags-wrapper">
 								<# _.each( <?php echo $item; ?>.author_tags, function( tag, key, list ) { #>
 									<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
@@ -91,7 +86,7 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 					<div class="fmwp-reply-right-panel">
 						<# if ( ! data.sub_template || ! <?php echo $item; ?>.is_subsub ) { #>
 							<# if ( ! <?php echo $item; ?>.is_locked ) { #>
-								<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo $unlogged_class ?>"
+								<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class(); ?>"
 									  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
 									  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 									  data-mention="{{{<?php echo $item; ?>.mention}}}"

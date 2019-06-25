@@ -31,7 +31,7 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		 * Loaded core hook for external integrations
 		 */
 		function menu() {
-			add_menu_page( __( 'ForumWP', 'forumwp' ), __( 'ForumWP', 'forumwp' ), 'fmwp_see_admin_menu', 'forumwp', '', 'dashicons-format-chat', 40 );
+			add_menu_page( __( 'Forums', 'forumwp' ), __( 'Forums', 'forumwp' ), 'fmwp_see_admin_menu', 'forumwp', '', 'dashicons-format-chat', 40 );
 
 			$capability = current_user_can( 'fmwp_see_admin_menu' ) ? 'fmwp_see_admin_menu' : 'manaage_options';
 			$category_capability = current_user_can( 'manage_fmwp_forum_categories' ) ? 'manage_fmwp_forum_categories' : 'manaage_options';

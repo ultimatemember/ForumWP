@@ -32,7 +32,11 @@
   .#{$user-card}content
     +flex( column, flex-start, center, nowrap )
     .#{$user-card}name
-      text-align: left
+      +flex( row, center, baseline, wrap )
+      a
+        +border-box
+      > :not(:first-child)
+        padding: 0 0 0 2px
     .#{$user-card}tags
       +flex( row, space-between, stretch, nowrap )
       padding: 0 10px

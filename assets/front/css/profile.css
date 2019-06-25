@@ -688,13 +688,13 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
           align-items: baseline;
           flex-wrap: nowrap; }
           body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel > span {
-            margin-left: 10px;
+            margin-left: 10px; }
+          body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-action-link {
+            font-size: 16px;
             cursor: pointer;
             color: #a3a3a3; }
-            body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel > span:hover {
+            body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-action-link:hover {
               color: #7d7d7d; }
-          body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-action-link {
-            font-size: 16px; }
           body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like:hover {
             color: rgba(241, 58, 55, 0.8); }
           body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like .fmwp-fa-heart.far {

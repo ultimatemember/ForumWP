@@ -39,7 +39,7 @@ foreach ( $menu_items as $tab => $item ) {
 
 	<div class="fmwp-profile-content fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl" data-active_tab="<?php echo esc_attr( $active_tab ) ?>">
 		<span class="fmwp-profile-top-content">
-			<span class="fmwp-profile-username"><?php echo $user->user_login ?></span>
+			<span class="fmwp-profile-username"><?php echo $user->display_name ?></span>
 			<span class="fmwp-profile-user-stats fmwp-profile-user-top-info">
 				<span>
 					<?php $topics = FMWP()->user()->get_topics_count( $user->ID );
