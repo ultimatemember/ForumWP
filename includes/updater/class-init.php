@@ -111,6 +111,7 @@ if ( ! class_exists( 'fmwp\updater\Init' ) ) {
 			$version_info = $this->get_cached_version_info();
 
 			if ( false === $version_info ) {
+
 				$version_info = $this->api_request( 'plugin_latest_version', array( 'slug' => $this->slug, 'beta' => $this->beta ) );
 
 				$this->set_version_info_cache( $version_info );
@@ -148,11 +149,11 @@ if ( ! class_exists( 'fmwp\updater\Init' ) ) {
 				return;
 			}
 
-			if( ! current_user_can( 'update_plugins' ) ) {
+			if ( ! current_user_can( 'update_plugins' ) ) {
 				return;
 			}
 
-			if( ! is_multisite() ) {
+			if ( ! is_multisite() ) {
 				return;
 			}
 
@@ -225,8 +226,6 @@ if ( ! class_exists( 'fmwp\updater\Init' ) ) {
 			if ( ! empty( $update_cache->response[ $this->name ] ) && version_compare( $this->version, $version_info->new_version, '<' ) ) {
 
 				// build a plugin list row, with update notification
-				$wp_list_table = _get_list_table( 'WP_Plugins_List_Table' );
-				# <tr class="plugin-update-tr"><td colspan="' . $wp_list_table->get_column_count() . '" class="plugin-update colspanchange">
 				echo '<tr class="plugin-update-tr" id="' . $this->slug . '-update" data-slug="' . $this->slug . '" data-plugin="' . $this->slug . '/' . $file . '">';
 				echo '<td colspan="3" class="plugin-update colspanchange">';
 				echo '<div class="update-message notice inline notice-warning notice-alt">';
@@ -476,6 +475,7 @@ if ( ! class_exists( 'fmwp\updater\Init' ) ) {
 			return $request;
 		}
 
+
 		public function show_changelog() {
 
 			global $edd_plugin_data;
@@ -551,6 +551,7 @@ if ( ! class_exists( 'fmwp\updater\Init' ) ) {
 			exit;
 		}
 
+
 		public function get_cached_version_info( $cache_key = '' ) {
 
 			if( empty( $cache_key ) ) {
@@ -573,6 +574,7 @@ if ( ! class_exists( 'fmwp\updater\Init' ) ) {
 
 		}
 
+
 		public function set_version_info_cache( $value = '', $cache_key = '' ) {
 
 			if( empty( $cache_key ) ) {
@@ -587,6 +589,7 @@ if ( ! class_exists( 'fmwp\updater\Init' ) ) {
 			update_option( $cache_key, $data, 'no' );
 
 		}
+
 
 		/**
 		 * Returns if the SSL of the store should be verified.

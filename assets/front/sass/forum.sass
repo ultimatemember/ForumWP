@@ -38,14 +38,13 @@ article.fmwp_forum
         &.#{$forum}no-avatar
           width: 100%
         .#{$forum}data-line
-          +flex( row, space-between, baseline, nowrap )
+          +flex( row, flex-start, baseline, wrap )
           margin: 0 0 5px 0
           padding: 0
-          .#{$forum}data-subline
-            +flex( row, flex-start, center, nowrap )
-            padding: 0
-            margin: 0
-          h1
+          width: 100%
+          word-break: break-word
+          h1, h3
+            +flex( row, flex-start, baseline, wrap )
             margin: 0 10px 0 0
             padding: 0
             &:before
@@ -62,6 +61,10 @@ article.fmwp_forum
               cursor: default
               font-size: 0.8em
           &.#{$forum}content
+            margin: 0
+            padding: 0
+          &.#{$forum}new-topic
+            justify-content: flex-end
             margin: 0
             padding: 0
     &.#{$prefix}ui-xs
@@ -83,7 +86,8 @@ article.fmwp_forum
             +box-shadow
         .#{$forum}data
           +flex( column, flex-start, stretch, nowrap )
-          width: calc( 100% - 75px )
+          &:not(.#{$forum}no-avatar)
+            width: calc( 100% - 75px )
   &.type-fmwp_forum .#{$forum}wrapper
     margin: 0
     padding: 0
@@ -116,9 +120,11 @@ article.fmwp_forum
       +flex( column, flex-start, stretch, nowrap )
       width: calc( 100% - 133px )
       .#{$forum}data-line
-        +flex( row, flex-start, stretch, nowrap )
+        +flex( row, flex-start, baseline, wrap )
         margin: 0 0 5px 0
         padding: 0
+        width: 100%
+        word-break: break-word
         h3
           margin: 0 10px 0 0
           padding: 0

@@ -76,20 +76,25 @@
               &.#{$forum}fullwidth-data
                 width: 100%
               .#{$forum}first-line
-                +flex( row, flex-start, baseline, nowrap )
-                .#{$forum}status-marker
-                  margin: 0 7px 0 0
-                  font-size: 12px
-                  display: none
+                +flex( row, flex-start, baseline, wrap )
                 .#{$forum}title-line
-                  +flex( row, flex-start, baseline, nowrap )
+                  +flex( row, flex-start, baseline, wrap )
                   margin: 0 7px 0 0
                   font-size: 1em
+                  word-break: break-all
                   a
+                    width: 100%
                     font-weight: bold
                     +link( $link, $active_link )
+                    &:visited
+                      .#{$forum}title
+                        color: $visited-link
+                    .#{$forum}status-marker
+                      margin: 0 7px 0 0
+                      font-size: 12px
+                      display: none
                 .#{$forum}categories-wrapper
-                  +flex( row, flex-start, baseline, nowrap )
+                  +flex( row, flex-start, baseline, wrap )
                   padding: 0 10px 0 0
                   .#{$forum}category
                     border: 1px solid $border-color
@@ -105,9 +110,10 @@
                       display: none
               .#{$forum}latest-topic
                 font-size: 0.9em
+                width: 100%
               .#{$forum}description
-                overflow: hidden
-                text-overflow: ellipsis
+                word-break: break-all
+                width: 100%
             .#{$forum}replies-count
               text-align: center
               margin-right: 5px
@@ -150,8 +156,9 @@
             .#{$forum}row-line
               .#{$forum}data
                 .#{$forum}first-line
-                  .#{$forum}locked-marker
-                    display: inline
+                  .#{$forum}title-line a
+                    .#{$forum}locked-marker
+                      display: inline
       & > :first-child
         padding: 6px 0 9px 0
 

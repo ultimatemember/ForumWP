@@ -9,25 +9,29 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 		<div class="fmwp-forum-row-line fmwp-forum-primary-data">
 
 			<# if ( <?php echo $item; ?>.thumbnail ) { #>
-                <a href="{{{<?php echo $item; ?>.permalink}}}" title="{{{<?php echo $item; ?>.title}}}" class="fmwp-forum-avatar-link">
-                    <span class="fmwp-forum-avatar">{{{<?php echo $item; ?>.thumbnail}}}</span>
-                </a>
+				<a href="{{{<?php echo $item; ?>.permalink}}}" title="{{{<?php echo $item; ?>.title}}}" class="fmwp-forum-avatar-link">
+					<span class="fmwp-forum-avatar">{{{<?php echo $item; ?>.thumbnail}}}</span>
+				</a>
 			<# } else if ( <?php echo $item; ?>.icon ) { #>
-                <a href="{{{<?php echo $item; ?>.permalink}}}" title="{{{<?php echo $item; ?>.title}}}" class="fmwp-forum-avatar-link">
-                    <span class="fmwp-forum-avatar fmwp-forum-icon" style="color: {{{<?php echo $item; ?>.icon_color}}}; background-color: {{{<?php echo $item; ?>.icon_bgcolor}}};">
-					    <i class="{{{<?php echo $item; ?>.icon}}}"></i>
-                    </span>
-                </a>
+				<a href="{{{<?php echo $item; ?>.permalink}}}" title="{{{<?php echo $item; ?>.title}}}" class="fmwp-forum-avatar-link">
+					<span class="fmwp-forum-avatar fmwp-forum-icon" style="color: {{{<?php echo $item; ?>.icon_color}}}; background-color: {{{<?php echo $item; ?>.icon_bgcolor}}};">
+						<i class="{{{<?php echo $item; ?>.icon}}}"></i>
+					</span>
+				</a>
 			<# } #>
 
-			<div class="fmwp-forum-data <# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #>fmwp-forum-fullwidth-data<# } #>">
+			<div class="fmwp-forum-data<# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #>">
 
 				<span class="fmwp-forum-first-line">
-                    <span class="fmwp-forum-status-marker fmwp-forum-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-lock"></i>
-					</span>
 					<span class="fmwp-forum-title-line">
-						<a href="{{{<?php echo $item; ?>.permalink}}}">{{{<?php echo $item; ?>.title}}}</a>
+						<a href="{{{<?php echo $item; ?>.permalink}}}">
+							<span class="fmwp-forum-status-marker fmwp-forum-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
+								<i class="fas fmwp-fa-lock"></i>
+							</span>
+							<span class="fmwp-forum-title">
+								{{{<?php echo $item; ?>.title}}}
+							</span>
+						</a>
 					</span>
 					<span class="fmwp-forum-categories-wrapper">
 						<?php if ( FMWP()->options()->get( 'forum_categories' ) ) { ?>
@@ -56,14 +60,14 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 			</div>
 		</div>
 
-		<div class="fmwp-forum-row-line fmwp-forum-statistics-data">
+		<div class="fmwp-forum-row-line fmwp-forum-statistics-data<# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #>">
 			<div class="fmwp-forum-topics" title="{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?>">
-                <span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?></span>
-                <span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.topics}}}</span>
+				<span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?></span>
+				<span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.topics}}}</span>
 			</div>
 			<div class="fmwp-forum-replies-count" title="{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'people have replied', 'forumwp' ) ?>">
-                <span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'replies', 'forumwp' ) ?></span>
-                <span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.replies}}}</span>
+				<span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'replies', 'forumwp' ) ?></span>
+				<span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.replies}}}</span>
 			</div>
 
 			<div class="fmwp-forum-last-upgrade" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">

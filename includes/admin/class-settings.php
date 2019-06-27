@@ -52,7 +52,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'fields'            => array( 'ID', 'post_title' )
 				)
 			);
-			$page_options = array();
+			$page_options = array( '' => __( '(None)', 'forumwp' ) );
 			if ( ! empty( $pages ) ) {
 				foreach ( $pages as $page ) {
 					$page_options[ $page->ID ] = $page->post_title;
@@ -333,7 +333,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'type'          => 'text',
 					'label'         => __( 'ForumWP License Key', 'forumwp' ),
 					'description'   => FMWP()->admin()->licenses()->get_license_message( 'basic_license' ),
-					'size'          => 'long',
+					'size'          => 'medium',
 				),
 			);
 			$licenses_fields = apply_filters( 'fmwp_license_settings_fields', $licenses_fields );

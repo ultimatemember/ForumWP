@@ -62,30 +62,27 @@
               +flex( column, flex-start, stretch, nowrap )
               width: calc( 100% - 237px )
               padding: 0 5px 0 0
-              .#{$topic}primary-section
-                +flex( row, space-between, baseline, nowrap )
-                .#{$topic}title-line
-                  +flex( row, flex-start, baseline, nowrap )
-                  margin: 0
-                  font-size: 1em
-                  white-space: nowrap
-                  text-overflow: ellipsis
-                  overflow: hidden
+              .#{$topic}title-line
+                +flex( row, flex-start, baseline, nowrap )
+                width: 100%
+                margin: 0
+                font-size: 1em
+                a
+                  width: 100%
+                  +link( $link, $active_link )
+                  .#{$topic}title
+                    font-weight: bold
+                  &:visited
+                    .#{$topic}title
+                      color: $visited-link
                   .#{$topic}status-marker
                     margin: 0 7px 0 0
                     font-size: 12px
                     display: none
-                  a
-                    font-weight: bold
-                    +link( $link, $active_link )
-                    white-space: nowrap
-                    text-overflow: ellipsis
-                    overflow: hidden
-                    &:visited
-                      color: $visited-link
               .#{$topic}tags-wrapper
-                +flex( row, flex-start, stretch, nowrap )
+                +flex( row, flex-start, baseline, wrap )
                 margin: 0
+                width: 100%
                 display: none
                 .#{$topic}tag
                   border: 1px solid $border-color
@@ -104,6 +101,7 @@
                     color: $pending-row
                     display: none
               .#{$topic}forum
+                width: 100%
                 font-size: 0.9em
             &.#{$topic}statistics-data
               .#{$topic}statistics-section
@@ -202,31 +200,27 @@
         &.#{$topic}pinned
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}primary-section
-                .#{$topic}title-line
-                  .#{$topic}pinned-marker
-                    display: inline
+              .#{$topic}title-line a
+                .#{$topic}pinned-marker
+                  display: inline
         &.#{$topic}locked
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}primary-section
-                .#{$topic}title-line
-                  .#{$topic}locked-marker
-                    display: inline
+              .#{$topic}title-line a
+                .#{$topic}locked-marker
+                  display: inline
         &.#{$topic}announcement
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}primary-section
-                .#{$topic}title-line
-                  .#{$topic}announcement-marker
-                    display: inline
+              .#{$topic}title-line a
+                .#{$topic}announcement-marker
+                  display: inline
         &.#{$topic}global
           .#{$topic}row-lines
             .#{$topic}row-line
-              .#{$topic}primary-section
-                .#{$topic}title-line
-                  .#{$topic}global-marker
-                    display: inline
+              .#{$topic}title-line a
+                .#{$topic}global-marker
+                  display: inline
       & > :first-child
         padding: 6px 0 9px 0
       &.#{$prefix}likes-enabled

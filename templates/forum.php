@@ -14,72 +14,18 @@ $unlogged_class = FMWP()->shortcodes()->unlogged_class();
 $forum_id = $fmwp_forum_args['id'];
 $forum = get_post( $forum_id );
 
-$forum_link = get_permalink( $forum_id );
-
-$author = get_userdata( $forum->post_author );
-$author_link = FMWP()->user()->get_profile_link( $forum->post_author );
-
-setup_postdata( $forum_id );
-
-$featured = get_the_post_thumbnail( $forum_id, 'thumbnail' );
-
-$icon = false;
-$icon_color = false;
-$icon_bgcolor = false;
-if ( empty( $featured ) ) {
-	$icon = get_post_meta( $forum_id, 'fmwp_icon', true );
-	if ( ! empty( $icon ) ) {
-		$icon_bgcolor = get_post_meta( $forum_id, 'fmwp_icon_bgcolor', true );
-		$icon_bgcolor = empty( $icon_bgcolor ) ? '#000' : $icon_bgcolor;
-
-		$icon_color = get_post_meta( $forum_id, 'fmwp_icon_color', true );
-		$icon_color = empty( $icon_color ) ? '#fff' : $icon_color;
-	}
-} ?>
+setup_postdata( $forum_id ); ?>
 
 <div class="fmwp fmwp-forum-wrapper">
 	<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum_args['id'] ) ?>">
-		<?php if ( ! FMWP()->is_forum_page() ) { ?>
-			<span class="fmwp-forum-info">
-				<?php if ( ! empty( $featured ) ) { ?>
-					<span class="fmwp-forum-avatar">
-						<?php echo $featured; ?>
-					</span>
-				<?php } elseif ( ! empty( $icon ) ) { ?>
-					<div class="fmwp-forum-avatar fmwp-forum-icon" style="color: <?php echo esc_attr( $icon_color ) ?>; background-color: <?php echo esc_attr( $icon_bgcolor ) ?>;">
-						<i class="<?php echo esc_attr( $icon ) ?>"></i>
-					</div>
-				<?php } ?>
-				<span class="fmwp-forum-data">
-					<span class="fmwp-forum-data-line">
-						<h3><?php echo $forum->post_title ?></h3>
-						<?php if ( FMWP()->options()->get( 'forum_categories' ) ) {
-							$forum_categories = FMWP()->forum()->get_categories( $forum->ID );
-							if ( count( $forum_categories ) ) { ?>
-								<span class="fmwp-forum-categories">
-									<?php foreach ( $forum_categories as $category ) { ?>
-										<span class="fmwp-forum-category">
-											<a href="<?php echo esc_attr( get_term_link( $category->term_id, 'fmwp_forum_category' ) ) ?>">
-												<?php echo $category->name ?>
-											</a>
-										</span>
-									<?php } ?>
-								</span>
-							<?php }
-						}
+		<?php if ( ! FMWP()->is_forum_page() ) {
+			$wp_query->query_vars['fmwp_forum_info_args'] = array(
+				'id' => $forum_id,
+			);
 
-						if ( $forum->post_status != 'fmwp_locked' ) {
-							if ( is_user_logged_in() ) { ?>
-								<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'Create a new topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
-							<?php } else { ?>
-								<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Login to create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
-							<?php }
-						} ?>
-					</span>
-					<span class="fmwp-forum-data-line fmwp-forum-content"><?php the_content() ?></span>
-				</span>
-			</span>
-		<?php } ?>
+			FMWP()->get_template_part( 'single-forum-info' );
+		} ?>
+
 		<span class="fmwp-forum-nav-bar">
 			<span class="fmwp-forum-nav-line">
 				<span class="fmwp-forum-nav-subline">

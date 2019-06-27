@@ -58,13 +58,13 @@ body.#{$prefix}page-profile
         .#{$profile}username
           font-weight: bold
           font-size: 1.5em
-          margin: 0
+          margin: 0 10px 0 0
           padding: 0
           text-align: left
         .#{$profile}user-stats
           +flex( row, flex-start, stretch, nowrap )
           span
-            margin-right: 10px
+            margin: 0
         .#{$profile}user-top-info
           font-size: 1em
         .#{$profile}user-description
@@ -288,17 +288,17 @@ body.#{$prefix}page-profile
               +flex( column, flex-start, stretch, nowrap )
               width: calc( 100% - 80px )
               .#{$profile}info-subline
-                +flex( row, flex-start, baseline, nowrap )
+                +flex( row, flex-start, baseline, wrap )
               .#{$profile}username
                 font-weight: bold
                 font-size: 1.5em
-                margin: 0
+                margin: 0 10px 0 0
                 padding: 0
                 text-align: left
                 line-height: 1
               .#{$profile}user-stats
                 +flex( row, flex-start, baseline, nowrap )
-                margin: 0 0 0 10px
+                margin: 0
                 span
                   margin-right: 10px
               .#{$profile}user-description

@@ -38,7 +38,21 @@
     font-size: 12px
     font-weight: bold
 
-input[type=text].fmwp-forms-field.fmwp-long-field,
-select.fmwp-forms-field.fmwp-long-field,
-textarea.fmwp-forms-field.fmwp-long-field
+input[type=text].#{$prefix}forms-field.#{$prefix}long-field,
+select.#{$prefix}forms-field.#{$prefix}long-field,
+textarea.#{$prefix}forms-field.#{$prefix}long-field
   width: 100% !important
+input[type=text].#{$prefix}forms-field.#{$prefix}medium-field,
+select.#{$prefix}forms-field.#{$prefix}medium-field,
+textarea.#{$prefix}forms-field.#{$prefix}medium-field
+  width: 50% !important
+input[type=text].#{$prefix}forms-field.#{$prefix}small-field,
+select.#{$prefix}forms-field.#{$prefix}small-field,
+textarea.#{$prefix}forms-field.#{$prefix}small-field
+  width: 25% !important
+
+.description
+  .#{$prefix}valid-license
+    color: #007000
+  .#{$prefix}invalid-license
+    color: #aa0000

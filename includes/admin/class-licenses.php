@@ -27,7 +27,7 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 		 */
 		function __construct() {
 			$this->strings = array(
-				'enter-key'                 => __( 'Enter your plugin license key.', 'forumwp' ),
+				'enter-key'                 => sprintf( __( 'Enter your license key. You can find your license key on your %s <a href="%s">account page</a>.', 'forumwp' ), fmwp_plugin_name, 'https://forumwpplugin.com/account/' ),
 				'license-key'               => __( 'License Key', 'forumwp' ),
 				'license-action'            => __( 'License Action', 'forumwp' ),
 				'deactivate-license'        => __( 'Deactivate License', 'forumwp' ),
@@ -41,7 +41,7 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 				'%1$s/%2$-sites'            => __( 'You have %1$s / %2$s sites activated.', 'forumwp' ),
 				'license-key-expired-%s'    => __( 'License key expired %s.', 'forumwp' ),
 				'license-key-expired'       => __( 'License key has expired.', 'forumwp' ),
-				'license-keys-do-not-match' => __( 'License keys do not match.', 'forumwp' ),
+				'license-keys-do-not-match' => __( 'License key does not exist. Please enter a valid license key.', 'forumwp' ),
 				'license-is-inactive'       => __( 'License is inactive.', 'forumwp' ),
 				'license-key-is-disabled'   => __( 'License key is disabled.', 'forumwp' ),
 				'site-is-inactive'          => __( 'Site is inactive.', 'forumwp' ),
@@ -56,7 +56,6 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 			$license = FMWP()->options()->get( $slug );
 
 			// Checks license status to display under license key
-			$message = '';
 			if ( ! $license ) {
 				$message = $this->strings['enter-key'];
 			} else {
@@ -156,6 +155,7 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 		 * @return mixed|string
 		 */
 		function parse_message( $response ) {
+			$is_valid = false;
 			// make sure the response came back okay
 			if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
 
@@ -172,6 +172,7 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 				// If response doesn't include license data, return
 				if ( ! isset( $license_data->license ) ) {
 					$message = $this->strings['license-status-unknown'];
+					$message = '<span class="fmwp-invalid-license">' . $message . '</span>';
 					return $message;
 				}
 
@@ -203,6 +204,8 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 					if ( $site_count && $license_limit ) {
 						$message .= sprintf( $this->strings['%1$s/%2$-sites'], $site_count, $license_limit );
 					}
+
+					$is_valid = true;
 				} else if ( $license_data->license == 'expired' ) {
 					if ( $expires ) {
 						$message = sprintf( $this->strings['license-key-expired-%s'], $expires );
@@ -210,7 +213,14 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 						$message = $this->strings['license-key-expired'];
 					}
 				} else if ( $license_data->license == 'invalid' ) {
-					$message = $this->strings['license-keys-do-not-match'];
+					if ( isset( $license_data->error ) && $license_data->error == 'invalid-license-for-product' ) {
+						$message = $this->strings['license-keys-do-not-match'];
+					} else if ( $expires ) {
+						$message = sprintf( $this->strings['license-key-expired-%s'], $expires );
+					} else {
+						$message = $this->strings['license-keys-do-not-match'];
+					}
+					//$message = $this->strings['license-keys-do-not-match'];
 				} else if ( $license_data->license == 'inactive' ) {
 					$message = $this->strings['license-is-inactive'];
 				} else if ( $license_data->license == 'disabled' ) {
@@ -222,6 +232,12 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 					$message = $this->strings['license-status-unknown'];
 				}
 
+			}
+
+			if ( $is_valid ) {
+				$message = '<span class="fmwp-valid-license">' . $message . '</span>';
+			} else {
+				$message = '<span class="fmwp-invalid-license">' . $message . '</span>';
 			}
 
 			return $message;
