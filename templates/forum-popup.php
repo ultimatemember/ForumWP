@@ -26,7 +26,7 @@ FMWP()->get_template_part( 'js/single-forum' ); ?>
             <span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 				<label class="fmwp-forum-popup-label fmwp-forum-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
 					<input type="checkbox" class="fmwp-forum-subscribe-checkbox" name="fmwp-forum[subscribe]" value="1" />
-					<?php _e( 'Notify me', 'forumwp' ) ?>
+					&nbsp;<?php _e( 'Notify me', 'forumwp' ) ?>
 				</label>
 				<input type="button" id="fmwp-forum-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
 				<input type="button" id="fmwp-forum-popup-submit" title="<?php esc_attr_e( 'Submit forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit forum', 'forumwp' ) ?>" />
@@ -61,7 +61,7 @@ FMWP()->get_template_part( 'js/single-forum' ); ?>
 		<span class="fmwp-post-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
 			<label class="fmwp-forum-popup-label fmwp-forum-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
 				<input type="checkbox" class="fmwp-forum-subscribe-checkbox" name="fmwp-forum[subscribe]" value="1" />
-				<?php _e( 'Notify me', 'forumwp' ) ?>
+				&nbsp;<?php _e( 'Notify me', 'forumwp' ) ?>
 			</label>
 			<input type="button" id="fmwp-forum-popup-discard" title="<?php esc_attr_e( 'Back to Forums', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
 			<input type="button" id="fmwp-forum-popup-submit" title="<?php esc_attr_e( 'Submit forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit forum', 'forumwp' ) ?>" />

@@ -68,9 +68,15 @@
   .#{$popup}header-section
     +flex( row, flex-start, center, nowrap )
     &.#{$popup}actions
-      +flex( row, flex-end, baseline, nowrap )
+      +flex( row, flex-end, center, nowrap )
+      font-size: 14px
+      label
+        +flex( row, flex-start, center, nowrap )
+        input
+          margin: 0
       & > :not(:last-child)
         margin: 0 5px 0 0
+
   & > :not(:last-child)
     margin: 0 5px 0 0
 

@@ -131,8 +131,4 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 <div class="clear"></div>
 
 <?php //Topics dropdown actions
-$items = FMWP()->topic()->all_actions( get_current_user_id() );
-foreach ( $items as $key => &$value ) {
-	$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
-}
-FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click', $items );
+FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );

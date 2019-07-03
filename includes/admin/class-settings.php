@@ -168,7 +168,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'id'            => 'raw_html_enabled',
 									'type'          => 'checkbox',
 									'label'         => __( 'Enable raw HTML in topic/reply content', 'forumwp' ),
-									'tooltip'       => __( 'If enabled can be un-secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
+									'tooltip'       => __( 'If enabled can be less secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
 								),
 							),
 						),

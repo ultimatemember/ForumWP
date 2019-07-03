@@ -297,7 +297,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_forum( get_current_user_id(), $forum ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to move to trash this forum', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to move this forum to trash', 'forumwp' ) );
 			}
 
 			$this->move_to_trash( $_POST['forum_id'] );
@@ -327,7 +327,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_forum( get_current_user_id(), $forum ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to restore this forum', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to restore this forum', 'forumwp' ) );
 			}
 
 			$this->restore( $_POST['forum_id'] );
@@ -358,7 +358,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_forum( get_current_user_id(), $forum ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to delete this forum', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to delete this forum', 'forumwp' ) );
 			}
 
 			$this->delete( $_POST['forum_id'] );
@@ -502,7 +502,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			$forum = get_post( $forum_data['forum_id'] );
 			if ( ! FMWP()->user()->can_edit_forum( get_current_user_id(), $forum ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to edit this forum', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to edit this forum', 'forumwp' ) );
 			}
 
 			if ( empty( $forum_data['title'] ) ) {
@@ -521,7 +521,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			);
 
 			if ( ! $this->edit( $args ) ) {
-				wp_send_json_error( __( 'Something wrong with data', 'forumwp' ) );
+				wp_send_json_error( __( 'Something is wrong with the data', 'forumwp' ) );
 			} else {
 				do_action( 'fmwp_forum_edited', $forum_data['forum_id'], $forum_data );
 			}
@@ -614,36 +614,6 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		}
 
 
-		function all_actions( $user_id = false ) {
-			$actions = array();
-
-			if ( ! $user_id ) {
-				if ( is_user_logged_in() ) {
-					$user_id = get_current_user_id();
-				} else {
-					return $actions;
-				}
-			}
-
-			//Topics dropdown actions
-			$actions = array(
-//				'fmwp-edit-forum'       => __( 'Edit forum', 'forumwp' ),
-			);
-
-			if ( user_can( $user_id, 'manage_fmwp_forums' ) ) {
-				$actions = array_merge( $actions, array(
-					'fmwp-lock-forum'       => __( 'Lock forum', 'forumwp' ),
-					'fmwp-unlock-forum'     => __( 'Unlock forum', 'forumwp' ),
-					'fmwp-trash-forum'      => __( 'Move to trash', 'forumwp' ),
-					'fmwp-restore-forum'    => __( 'Restore forum', 'forumwp' ),
-					'fmwp-remove-forum'     => __( 'Remove forum', 'forumwp' ),
-				) );
-			}
-
-			return $actions;
-		}
-
-
 		/**
 		 * @param \WP_Post $forum
 		 * @param bool|int $user_id
@@ -677,7 +647,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					}
 				}
 
-				if ( user_can( $user_id, 'manage_fmwp_forums' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
 
 					if ( $this->is_locked( $forum ) ) {
 						$items = array_merge( $items, array(
@@ -694,7 +664,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					) );
 				}
 			} else {
-				if ( user_can( $user_id, 'manage_fmwp_forums' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
 					$items = array_merge( $items, array(
 						'fmwp-restore-forum'    => __( 'Restore forum', 'forumwp' ),
 						'fmwp-remove-forum'     => __( 'Remove forum', 'forumwp' ),

@@ -157,6 +157,79 @@
       .#{$reply}children
         margin: 0
         padding: 15px 0 0 0
+        > .#{$reply}row
+          &.#{$reply}spam
+            > .#{$reply}base
+              > .#{$reply}data
+                > .#{$reply}top
+                  > .#{$reply}head
+                    > .#{$reply}head-data
+                      > .#{$reply}tags-wrapper
+                        > .#{$reply}tag.#{$reply}tag-spam
+                          display: inline
+          &.#{$reply}trashed
+            > .#{$reply}base
+              > .#{$reply}data
+                > .#{$reply}top
+                  > .#{$reply}head
+                    > .#{$reply}head-data
+                      > .#{$reply}tags-wrapper
+                        > .#{$reply}tag.#{$reply}tag-trashed
+                          display: inline
+          &.#{$reply}reported
+            > .#{$reply}base
+              > .#{$reply}data
+                > .#{$reply}top
+                  > .#{$reply}head
+                    > .#{$reply}head-data
+                      > .#{$reply}tags-wrapper
+                        > .#{$reply}tag.#{$reply}tag-reported
+                          display: inline
+          &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}private)
+            > .#{$reply}base
+              > .#{$reply}data
+                > .#{$reply}top
+                  > .#{$reply}head
+                    > .#{$reply}head-data
+                      > .#{$reply}tags-wrapper
+                        display: none
+          > .#{$reply}children
+            > .#{$reply}row
+              &.#{$reply}spam
+                > .#{$reply}base
+                  > .#{$reply}data
+                    > .#{$reply}top
+                      > .#{$reply}head
+                        > .#{$reply}head-data
+                          > .#{$reply}tags-wrapper
+                            > .#{$reply}tag.#{$reply}tag-spam
+                              display: inline
+              &.#{$reply}trashed
+                > .#{$reply}base
+                  > .#{$reply}data
+                    > .#{$reply}top
+                      > .#{$reply}head
+                        > .#{$reply}head-data
+                          > .#{$reply}tags-wrapper
+                            > .#{$reply}tag.#{$reply}tag-trashed
+                              display: inline
+              &.#{$reply}reported
+                > .#{$reply}base
+                  > .#{$reply}data
+                    > .#{$reply}top
+                      > .#{$reply}head
+                        > .#{$reply}head-data
+                          > .#{$reply}tags-wrapper
+                            > .#{$reply}tag.#{$reply}tag-reported
+                              display: inline
+              &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}private)
+                > .#{$reply}base
+                  > .#{$reply}data
+                    > .#{$reply}top
+                      > .#{$reply}head
+                        > .#{$reply}head-data
+                          > .#{$reply}tags-wrapper
+                            display: none
       &.#{$prefix}child-reply
         background-color: $child-sub
         padding: 15px
@@ -201,42 +274,39 @@
                 a
                   font-size: 1em
       &.#{$reply}spam
-        .#{$reply}base
-          .#{$reply}data
-            .#{$reply}top
-              .#{$reply}head
-                .#{$reply}head-data
-                  .#{$reply}tags-wrapper
-                    .#{$reply}tag
-                      &.#{$reply}tag-spam
-                        display: inline
+        > .#{$reply}base
+          > .#{$reply}data
+            > .#{$reply}top
+              > .#{$reply}head
+                > .#{$reply}head-data
+                  > .#{$reply}tags-wrapper
+                    > .#{$reply}tag.#{$reply}tag-spam
+                      display: inline
       &.#{$reply}trashed
-        .#{$reply}base
-          .#{$reply}data
-            .#{$reply}top
-              .#{$reply}head
-                .#{$reply}head-data
-                  .#{$reply}tags-wrapper
-                    .#{$reply}tag
-                      &.#{$reply}tag-trashed
-                        display: inline
+        > .#{$reply}base
+          > .#{$reply}data
+            > .#{$reply}top
+              > .#{$reply}head
+                > .#{$reply}head-data
+                  > .#{$reply}tags-wrapper
+                    > .#{$reply}tag.#{$reply}tag-trashed
+                      display: inline
       &.#{$reply}reported
-        .#{$reply}base
-          .#{$reply}data
-            .#{$reply}top
-              .#{$reply}head
-                .#{$reply}head-data
-                  .#{$reply}tags-wrapper
-                    .#{$reply}tag
-                      &.#{$reply}tag-reported
-                        display: inline
-      &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam)
-        .#{$reply}base
-          .#{$reply}data
-            .#{$reply}top
-              .#{$reply}head
-                .#{$reply}head-data
-                  .#{$reply}tags-wrapper
+        > .#{$reply}base
+          > .#{$reply}data
+            > .#{$reply}top
+              > .#{$reply}head
+                > .#{$reply}head-data
+                  > .#{$reply}tags-wrapper
+                    > .#{$reply}tag.#{$reply}tag-reported
+                      display: inline
+      &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}private)
+        > .#{$reply}base
+          > .#{$reply}data
+            > .#{$reply}top
+              > .#{$reply}head
+                > .#{$reply}head-data
+                  > .#{$reply}tags-wrapper
                     display: none
   @else
     .#{$reply}row

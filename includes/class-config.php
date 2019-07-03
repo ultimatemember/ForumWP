@@ -102,8 +102,11 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 			$this->capabilities_map = apply_filters( 'fmwp_roles_capabilities_list', array(
 				'administrator'     => array(
 					'manage_fmwp_forums',
+					'manage_fmwp_forums_all',
 					'manage_fmwp_topics',
+					'manage_fmwp_topics_all',
 					'manage_fmwp_replies',
+					'manage_fmwp_replies_all',
 					'fmwp_see_admin_menu',
 					'fmwp_see_reports',
 					'fmwp_remove_reports',
@@ -170,6 +173,16 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'editor'            => array(
 					'fmwp_see_admin_menu',
 
+					'manage_fmwp_forums',
+					'manage_fmwp_forums_all',
+					'manage_fmwp_topics',
+					'manage_fmwp_topics_all',
+					'manage_fmwp_replies',
+					'manage_fmwp_replies_all',
+
+					'create_fmwp_forums',
+					'create_fmwp_topics',
+
 					'publish_fmwp_forums',
 					'edit_fmwp_forums',
 					'edit_private_fmwp_forums',
@@ -217,6 +230,16 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'author'            => array(
 					'fmwp_see_admin_menu',
 
+					'manage_fmwp_forums',
+					'manage_fmwp_forums_own',
+					'manage_fmwp_topics',
+					'manage_fmwp_topics_own',
+					'manage_fmwp_replies',
+					'manage_fmwp_replies_own',
+
+					'create_fmwp_forums',
+					'create_fmwp_topics',
+
 					'publish_fmwp_forums',
 					'edit_fmwp_forums',
 					'edit_published_fmwp_forums',
@@ -245,6 +268,16 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'contributor'       => array(
 					'fmwp_see_admin_menu',
 
+					'manage_fmwp_forums',
+					'manage_fmwp_forums_own',
+					'manage_fmwp_topics',
+					'manage_fmwp_topics_own',
+					'manage_fmwp_replies',
+					'manage_fmwp_replies_own',
+
+					'create_fmwp_forums',
+					'create_fmwp_topics',
+
 					'edit_fmwp_topics',
 					'delete_fmwp_topics',
 					'edit_fmwp_replies',
@@ -263,8 +296,11 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 
 				'fmwp_manager'      => array(
 					'manage_fmwp_forums',
+					'manage_fmwp_forums_all',
 					'manage_fmwp_topics',
+					'manage_fmwp_topics_all',
 					'manage_fmwp_replies',
+					'manage_fmwp_replies_all',
 					'fmwp_see_admin_menu',
 					'fmwp_see_reports',
 					'fmwp_remove_reports',
@@ -332,7 +368,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				),
 				'fmwp_moderator'    => array(
 					'manage_fmwp_topics',
+					'manage_fmwp_topics_all',
 					'manage_fmwp_replies',
+					'manage_fmwp_replies_all',
 
 					'fmwp_see_admin_menu',
 					'fmwp_see_reports',
@@ -395,8 +433,14 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 		function init_all_caps() {
 			$this->all_caps = apply_filters( 'fmwp_all_caps_list', array(
 				'manage_fmwp_forums',
+				'manage_fmwp_forums_all',
+				'manage_fmwp_forums_own',
 				'manage_fmwp_topics',
+				'manage_fmwp_topics_all',
+				'manage_fmwp_topics_own',
 				'manage_fmwp_replies',
+				'manage_fmwp_replies_all',
+				'manage_fmwp_replies_own',
 
 				'fmwp_see_admin_menu',
 				'fmwp_see_reports',

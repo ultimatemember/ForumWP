@@ -50,9 +50,5 @@ if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_ar
 </div>
 <div class="clear"></div>
 
-<?php //Topics dropdown actions
-$items = FMWP()->forum()->all_actions( get_current_user_id() );
-foreach ( $items as $key => &$value ) {
-	$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
-}
-FMWP()->shortcodes()->dropdown_menu( '.fmwp-forum-actions-dropdown', 'click', $items );
+<?php //Forums dropdown actions wrapper
+FMWP()->shortcodes()->dropdown_menu( '.fmwp-forum-actions-dropdown', 'click' );

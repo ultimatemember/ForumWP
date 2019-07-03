@@ -140,7 +140,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				return;
 			}
 
-			if ( current_user_can( 'manage_fmwp_forums' ) ) {
+			if ( current_user_can( 'create_fmwp_forums' ) ) {
 				$wp_admin_bar->add_menu(
 					array(
 						'parent'    => 'new-content',
@@ -151,7 +151,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				);
 			}
 
-			if ( current_user_can( 'manage_fmwp_topics' ) ) {
+			if ( current_user_can( 'create_fmwp_topics' ) ) {
 				$wp_admin_bar->add_menu(
 					array(
 						'parent'    => 'new-content',
@@ -182,7 +182,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			if ( is_singular( 'fmwp_forum' ) ) {
 
-				if ( FMWP()->user()->can_edit_forum( get_current_user_id(), $post ) ) {
+				if ( current_user_can( 'edit_post', $post->ID ) ) {
 
 					$args = array(
 						'id'        => 'fmwp_edit_forum',
@@ -196,7 +196,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			} elseif ( is_singular( 'fmwp_topic' ) ) {
 
-				if ( FMWP()->user()->can_edit_topic( get_current_user_id(), $post ) ) {
+				if ( current_user_can( 'edit_post', $post->ID ) ) {
 					$args = array(
 						'id'        => 'fmwp_edit_topic',
 						'title'     => '<span class="ab-icon"></span>' . __( 'Edit Topic', 'forumwp' ),

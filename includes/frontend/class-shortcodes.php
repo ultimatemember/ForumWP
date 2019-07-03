@@ -726,12 +726,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		/**
 		 * New menu
 		 *
-		 * @param string $position
 		 * @param string $element
 		 * @param string $trigger
 		 * @param array $items
 		 */
-		function dropdown_menu( $element, $trigger, $items ) {
+		function dropdown_menu( $element, $trigger, $items = array() ) {
 			?>
 
 			<div class="fmwp-dropdown" data-element="<?php echo $element; ?>" data-trigger="<?php echo $trigger; ?>">
@@ -762,7 +761,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				}
 				$user_login = trim( $_POST['user_login'] );
 				if ( username_exists( $user_login ) ) {
-					FMWP()->forms()->add_error( 'user_login', __( 'The user with such username is already exists', 'forumwp' ) );
+					FMWP()->forms()->add_error( 'user_login', __( 'A user with this username already exists', 'forumwp' ) );
 				}
 
 
@@ -774,7 +773,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					FMWP()->forms()->add_error( 'user_email', __( 'Email is invalid', 'forumwp' ) );
 				}
 				if ( email_exists( $user_email ) ) {
-					FMWP()->forms()->add_error( 'user_email', __( 'The user with such email is already exists', 'forumwp' ) );
+					FMWP()->forms()->add_error( 'user_email', __( 'A user with this email already exists', 'forumwp' ) );
 				}
 
 
@@ -787,7 +786,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				$user_pass = trim( $_POST['user_pass'] );
 				$user_pass2 = trim( $_POST['user_pass2'] );
 				if ( $user_pass != $user_pass2 ) {
-					FMWP()->forms()->add_error( 'user_pass2', __( 'Sorry, Passwords are not matched!', 'forumwp' ) );
+					FMWP()->forms()->add_error( 'user_pass2', __( 'Sorry, passwords do not match!', 'forumwp' ) );
 				}
 
 				if ( ! FMWP()->forms()->has_errors() ) {
@@ -874,7 +873,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				}
 
 				if ( ! FMWP()->user()->can_create_forum() ) {
-					FMWP()->forms()->add_error( 'global', __( 'You haven\'t capabilities to create forums', 'forumwp' ) );
+					FMWP()->forms()->add_error( 'global', __( 'You do not have capability to create forums', 'forumwp' ) );
 				}
 
 				if ( empty( $_POST['fmwp-forum'] ) ) {

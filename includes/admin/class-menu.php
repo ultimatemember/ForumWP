@@ -38,8 +38,8 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 			$manage_topics_cap = current_user_can( 'manage_fmwp_topics' ) ? 'manage_fmwp_topics' : 'manage_options';
 			$manage_replies_cap = current_user_can( 'manage_fmwp_replies' ) ? 'manage_fmwp_replies' : 'manage_options';
 
-			$category_capability = current_user_can( 'manage_fmwp_forum_categories' ) ? 'manage_fmwp_forum_categories' : $manage_forums_cap;
-			$tags_capability = current_user_can( 'manage_fmwp_topic_tags' ) ? 'manage_fmwp_topic_tags' : $manage_topics_cap;
+			$category_capability = current_user_can( 'manage_fmwp_forum_categories' ) ? 'manage_fmwp_forum_categories' : 'manage_options';
+			$tags_capability = current_user_can( 'manage_fmwp_topic_tags' ) ? 'manage_fmwp_topic_tags' : 'manage_options';
 
 			add_submenu_page( 'forumwp', __( 'Dashboard', 'forumwp' ), __( 'Dashboard', 'forumwp' ), $capability, 'forumwp', '' );
 

@@ -441,7 +441,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			if ( user_can( $user_id, 'manage_fmwp_forums' ) ) {
 				$can_edit = true;
 			} else {
-				if ( $user_id == $forum->post_author ) {
+				if ( user_can( $user_id, 'manage_fmwp_forums' ) && $user_id == $forum->post_author ) {
 					$can_edit = true;
 				}
 			}
@@ -458,7 +458,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_delete_forum( $user_id, $forum ) {
 			$can_delete = false;
-			if ( user_can( $user_id, 'manage_fmwp_forums' ) ) {
+			if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				$can_delete = true;
+			} else if ( user_can( $user_id, 'manage_fmwp_forums_own' ) && $user_id == $forum->post_author ) {
 				$can_delete = true;
 			}
 

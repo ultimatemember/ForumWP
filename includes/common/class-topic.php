@@ -283,7 +283,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to edit this topic', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to edit this topic', 'forumwp' ) );
 			}
 
 			$original_content = get_post_meta( $topic->ID, 'fmwp_original_content', true );
@@ -462,7 +462,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			FMWP()->check_ajax_nonce( 'fmwp-create-topic' );
 
 			if ( ! FMWP()->user()->can_create_topic() ) {
-				wp_send_json_error( __( 'You haven\'t capabilities to make this action', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the capability to perform this action', 'forumwp' ) );
 			}
 
 			if ( empty( $_POST['fmwp-topic'] ) ) {
@@ -536,7 +536,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			$topic = get_post( $topic_data['topic_id'] );
 			if ( ! FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to edit this topic', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to edit this topic', 'forumwp' ) );
 			}
 
 			if ( empty( $topic_data['title'] ) ) {
@@ -555,7 +555,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			);
 
 			if ( ! $this->edit( $args ) ) {
-				wp_send_json_error( __( 'Something wrong with data', 'forumwp' ) );
+				wp_send_json_error( __( 'Something is wrong with the data', 'forumwp' ) );
 			} else {
 				do_action( 'fmwp_topic_edited', $topic_data['topic_id'], $topic_data );
 			}
@@ -694,7 +694,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_spam_topic( get_current_user_id(), $topic ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to mark as spam this topic', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to mark this topic as spam', 'forumwp' ) );
 			}
 
 			$this->spam( $_POST['topic_id'] );
@@ -722,7 +722,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_restore_spam_topic( get_current_user_id(), $topic ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to restore from spam this topic', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to restore this topic from spam', 'forumwp' ) );
 			}
 
 			$this->restore_spam( $_POST['topic_id'] );
@@ -776,7 +776,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_topic( get_current_user_id(), $topic ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to move to trash this topic', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to move this topic to trash', 'forumwp' ) );
 			}
 
 			$this->move_to_trash( $_POST['topic_id'] );
@@ -806,7 +806,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_topic( get_current_user_id(), $topic ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to restore this topic', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to restore this topic', 'forumwp' ) );
 			}
 
 			$this->restore( $_POST['topic_id'] );
@@ -837,7 +837,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_topic( get_current_user_id(), $topic ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to delete this topic', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to delete this topic', 'forumwp' ) );
 			}
 
 			$forum_id = $this->get_forum_id( $_POST['topic_id'] );
@@ -846,7 +846,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$this->delete( $_POST['topic_id'] );
 
 			wp_send_json_success( array(
-				'message'   => __( 'Topic was deleted sucessfully. You will be redirected to the Forum page', 'forumwp' ),
+				'message'   => __( 'Topic was deleted successfully. You will be redirected to the Forum page', 'forumwp' ),
 				'statistic'   => array( 'topics' => FMWP()->forum()->get_statistics( $forum_id, 'topics' ) ),
 				'redirect'  => $forum_link,
 			) );
@@ -1195,42 +1195,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$statuses = apply_filters( 'fmwp_topic_status_tags', $tags );
 
 			return $statuses;
-		}
-
-
-		function all_actions( $user_id = false ) {
-			$actions = array();
-
-			if ( ! $user_id ) {
-				if ( is_user_logged_in() ) {
-					$user_id = get_current_user_id();
-				} else {
-					return $actions;
-				}
-			}
-
-			//Topics dropdown actions
-			$actions = array(
-				'fmwp-edit-topic'       => __( 'Edit topic', 'forumwp' ),
-				'fmwp-report-topic'     => __( 'Report topic', 'forumwp' ),
-				'fmwp-unreport-topic'   => __( 'Un-report topic', 'forumwp' ),
-			);
-
-			if ( user_can( $user_id, 'manage_fmwp_topics' ) ) {
-				$actions = array_merge( $actions, array(
-					'fmwp-pin-topic'            => __( 'Pin topic', 'forumwp' ),
-					'fmwp-unpin-topic'          => __( 'Unpin topic', 'forumwp' ),
-					'fmwp-lock-topic'           => __( 'Lock topic', 'forumwp' ),
-					'fmwp-unlock-topic'         => __( 'Unlock topic', 'forumwp' ),
-					'fmwp-trash-topic'          => __( 'Move to trash', 'forumwp' ),
-					'fmwp-restore-topic'        => __( 'Restore topic', 'forumwp' ),
-					'fmwp-remove-topic'         => __( 'Remove topic', 'forumwp' ),
-					'fmwp-mark-spam-topic'      => __( 'Mark as spam', 'forumwp' ),
-					'fmwp-restore-spam-topic'   => __( 'Isn\'t spam', 'forumwp' ),
-				) );
-			}
-
-			return $actions;
 		}
 
 

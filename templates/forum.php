@@ -140,10 +140,6 @@ setup_postdata( $forum_id ); ?>
 
 <?php
 //Topics dropdown actions
-$items = FMWP()->topic()->all_actions( get_current_user_id() );
-foreach ( $items as $key => &$value ) {
-	$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
-}
-FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click', $items );
+FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );
 
 wp_reset_postdata();

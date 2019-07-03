@@ -400,7 +400,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$reply = get_post( $reply_data['reply_id'] );
 			if ( ! FMWP()->user()->can_edit_reply( get_current_user_id(), $reply ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to edit this reply', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to edit this reply', 'forumwp' ) );
 			}
 
 			if ( empty( $reply_data['content'] ) ) {
@@ -413,7 +413,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			);
 
 			if ( ! $this->edit( $args ) ) {
-				wp_send_json_error( __( 'Something wrong with data', 'forumwp' ) );
+				wp_send_json_error( __( 'Something is wrong with the data', 'forumwp' ) );
 			} else {
 				do_action( 'fmwp_reply_edited', $reply_data['reply_id'], $reply_data );
 			}
@@ -443,10 +443,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_reply( get_current_user_id(), $reply ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to move to trash this reply', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to move this reply to trash', 'forumwp' ) );
 			}
 
 			$this->move_to_trash( $_POST['reply_id'] );
+
+			$reply = get_post( $_POST['reply_id'] );
 
 			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $reply, get_current_user_id() ) ) );
 		}
@@ -470,10 +472,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_reply( get_current_user_id(), $reply ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to restore this reply', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to restore this reply', 'forumwp' ) );
 			}
 
 			$this->restore( $_POST['reply_id'] );
+
+			$reply = get_post( $_POST['reply_id'] );
 
 			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $reply, get_current_user_id() ) ) );
 		}
@@ -497,7 +501,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_delete_reply( get_current_user_id(), $reply ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to delete this reply', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to delete this reply', 'forumwp' ) );
 			}
 
 			$topic_id = $this->get_topic_id( $_POST['reply_id'] );
@@ -544,7 +548,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_edit_reply( get_current_user_id(), $reply ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to edit this reply', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to edit this reply', 'forumwp' ) );
 			}
 
 			$response = array(
@@ -677,7 +681,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_spam_reply( get_current_user_id(), $reply ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to mark as spam this reply', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to mark this reply as spam', 'forumwp' ) );
 			}
 
 			$this->spam( $_POST['reply_id'] );
@@ -705,7 +709,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			if ( ! FMWP()->user()->can_restore_spam_reply( get_current_user_id(), $reply ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to restore from spam this reply', 'forumwp' ) );
+				wp_send_json_error( __( 'You do not have the ability to restore this reply from spam', 'forumwp' ) );
 			}
 
 			$this->restore_spam( $_POST['reply_id'] );
@@ -1500,38 +1504,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$statuses = apply_filters( 'fmwp_reply_status_tags', $tags );
 
 			return $statuses;
-		}
-
-
-		function all_actions( $user_id = false ) {
-			$actions = array();
-
-			if ( ! $user_id ) {
-				if ( is_user_logged_in() ) {
-					$user_id = get_current_user_id();
-				} else {
-					return $actions;
-				}
-			}
-
-			//Reply dropdown actions
-			$actions = array(
-				'fmwp-edit-reply'       => __( 'Edit reply', 'forumwp' ),
-				'fmwp-report-reply'     => __( 'Report reply', 'forumwp' ),
-				'fmwp-unreport-reply'   => __( 'Un-report reply', 'forumwp' ),
-			);
-
-			if ( user_can( $user_id, 'manage_fmwp_replies' ) ) {
-				$actions = array_merge( $actions, array(
-					'fmwp-trash-reply'          => __( 'Move to trash', 'forumwp' ),
-					'fmwp-restore-reply'        => __( 'Restore reply', 'forumwp' ),
-					'fmwp-remove-reply'         => __( 'Remove reply', 'forumwp' ),
-					'fmwp-mark-spam-reply'      => __( 'Mark as spam', 'forumwp' ),
-					'fmwp-restore-spam-reply'   => __( 'Isn\'t spam', 'forumwp' ),
-				) );
-			}
-
-			return $actions;
 		}
 
 
