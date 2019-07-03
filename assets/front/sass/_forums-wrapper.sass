@@ -34,7 +34,6 @@
       .#{$prefix}no-forums
         text-align: center
         width: 100%
-        color: $sub-color
       .#{$forum}row
         +flex( row, flex-start, center, nowrap )
         margin: 0
@@ -81,7 +80,7 @@
                   +flex( row, flex-start, baseline, wrap )
                   margin: 0 7px 0 0
                   font-size: 1em
-                  word-break: break-all
+                  word-break: break-word
                   a
                     width: 100%
                     font-weight: bold
@@ -112,7 +111,7 @@
                 font-size: 0.9em
                 width: 100%
               .#{$forum}description
-                word-break: break-all
+                word-break: break-word
                 width: 100%
             .#{$forum}replies-count
               text-align: center

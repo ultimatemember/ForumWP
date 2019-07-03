@@ -1,7 +1,7 @@
 var fmwp_forums_page = 2;
 var fmwp_forums_loading = false;
 
-var fmwp_no_forums_template = '<span class="fmwp-no-forums">' + wp.i18n.__( 'It looks like nothing was found at this location.', 'forumwp' ) + '</span>';
+var fmwp_no_forums_template = '<span class="fmwp-no-forums">' + wp.i18n.__( 'No forums have been created.', 'forumwp' ) + '</span>';
 var fmwp_no_forums_search_template = '<span class="fmwp-no-forums">' + wp.i18n.__( 'No results found.', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {

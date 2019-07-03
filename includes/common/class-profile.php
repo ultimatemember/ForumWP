@@ -63,7 +63,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
 				$post_status[] = 'trash';
@@ -95,7 +95,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_replies' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
 				$post_status[] = 'trash';
@@ -127,7 +127,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
 				$post_status[] = 'trash';
@@ -161,7 +161,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_replies' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
 				$post_status[] = 'trash';
@@ -195,7 +195,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
 				$post_status[] = 'trash';
@@ -229,7 +229,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_replies' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
 				$post_status[] = 'trash';
@@ -290,7 +290,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
 				$post_status[] = 'trash';

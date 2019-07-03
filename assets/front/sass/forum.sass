@@ -50,7 +50,7 @@ article.fmwp_forum
             &:before
               content: none
           .#{$forum}categories
-            +flex( row, flex-start, center, nowrap )
+            +flex( row, flex-start, center, wrap )
             margin: 0
             .#{$forum}category
               border: 1px solid $border-color
@@ -139,37 +139,54 @@ article.fmwp_forum
             line-height: 1
             cursor: default
             font-size: 0.8em
+
+  //.#{$forum}nav-bar
+  //  +flex( row, flex-start, baseline, nowrap )
+  //  padding: 7px 0
+  //  border-top: 1px solid $border-color
+  //  border-bottom: 1px solid $border-color
+  //  margin: 0
+  //  & > :not(:last-child)
+  //    margin: 0 10px 0 0
+  //  .#{$forum}nav-line
+  //    +flex( row, flex-start, baseline, nowrap )
+  //    padding: 0
+  //    & > :not(:last-child)
+  //      margin: 0 10px 0 0
+  //    .#{$forum}nav-subline
+  //      +flex( row, flex-start, baseline, nowrap )
+  //      padding: 0
+  //    .#{$forum}search-bar
+  //      margin: 0
+  //      padding: 0
+  //      label
+  //        margin: 0 10px 0 0
+  //    .#{$forum}sort-wrapper
+  //      margin: 0
+  //      padding: 0
+
+
   .#{$forum}nav-bar
-    +flex( row, flex-start, baseline, nowrap )
-    padding: 7px 0
+    +flex( row, space-between, baseline, nowrap )
     border-top: 1px solid $border-color
     border-bottom: 1px solid $border-color
-    margin: 0
-    & > :not(:last-child)
-      margin: 0 10px 0 0
-    .#{$forum}nav-line
+    margin: 0 0 5px 0
+    padding: 7px 0
+    font-size: 14px
+    .#{$forum}nav-bar-line
       +flex( row, flex-start, baseline, nowrap )
-      padding: 0
-      & > :not(:last-child)
-        margin: 0 10px 0 0
-      .#{$forum}nav-subline
+      label
         +flex( row, flex-start, baseline, nowrap )
-        padding: 0
-      .#{$forum}search-bar
         margin: 0
         padding: 0
-        label
-          margin: 0 10px 0 0
       .#{$forum}sort-wrapper
-        margin: 0
+        margin: 0 10px 0 0
         padding: 0
       .#{$forum}subscribe
-        margin: 0 0 0 10px
-        text-align: center
-        width: 25px
+        margin: 0 10px 0 0
         cursor: pointer
         i
-          font-size: 20px
+          font-size: 18px
           color: $sub-color
           &:hover
             color: $sub-color-hover
@@ -182,6 +199,75 @@ article.fmwp_forum
             display: none
           .fas.#{$prefix}fa-bell
             display: inline
+
+      .#{$forum}search-bar
+        +flex( row, flex-start, baseline, nowrap )
+        label
+          margin: 0 5px 0 0
+          padding: 0
+
+  .#{$forum}nav-bar-mobile
+    +flex( column, flex-start, stretch, nowrap )
+    border-bottom: 1px solid $border-color
+    margin: 0 0 5px 0
+    padding: 0 0 7px 0
+    font-size: 14px
+    .#{$forum}nav-bar-line-mobile
+      +flex( row, space-between, baseline, nowrap )
+      margin: 0
+      padding: 0
+      .#{$forum}nav-bar-subline-mobile
+        +flex( row, flex-start, baseline, nowrap )
+        margin: 0
+        padding: 0
+        .#{$forum}sort-wrapper
+          margin: 0 10px 0 0
+          padding: 0
+          label
+            +flex( row, flex-start, baseline, nowrap )
+            margin: 0
+            padding: 0
+            span
+              display: none
+        .#{$forum}subscribe
+          margin: 0 10px 0 0
+          cursor: pointer
+          i
+            font-size: 18px
+            color: $sub-color
+            &:hover
+              color: $sub-color-hover
+          .fas.#{$prefix}fa-bell
+            display: none
+          .far.#{$prefix}fa-bell
+            display: inline
+          &.#{$forum}subscribed
+            .far.#{$prefix}fa-bell
+              display: none
+            .fas.#{$prefix}fa-bell
+              display: inline
+        .#{$prefix}search-toggle
+          cursor: pointer
+          i
+            font-size: 18px
+            color: $sub-color
+            &:hover
+              color: $sub-color-hover
+          &.#{$prefix}active
+            i
+              color: $active-link
+
+      &.#{$prefix}search-wrapper
+        display: none
+        .#{$forum}search-bar
+          +flex( row, space-between, baseline, nowrap )
+          width: 100%
+          label
+            padding: 0
+            margin: 0 5px 0 0
+            min-width: 70%
+    & > :not(:last-child)
+      margin: 0 0 5px 0
 
 
 .#{$forum}wrapper.#{$prefix}ui-xs
@@ -205,43 +291,43 @@ article.fmwp_forum
       .#{$forum}data
         +flex( column, flex-start, stretch, nowrap )
         width: calc( 100% - 75px )
-    .#{$forum}nav-bar
-      +flex( column, flex-start, stretch, nowrap )
-      .#{$forum}nav-line
-        +flex( column-reverse, flex-start, stretch, nowrap )
-        margin: 0 0 7px 0
-        width: 100%
-        .#{$forum}nav-subline
-          +flex( row, flex-start, baseline, nowrap )
-          margin: 0 0 7px 0
-          width: 100%
-          .#{$forum}search-bar
-            +flex( row, flex-start, baseline, nowrap )
-            width: 100%
-            margin: 0
+    //.#{$forum}nav-bar
+    //  +flex( column, flex-start, stretch, nowrap )
+    //  .#{$forum}nav-line
+    //    +flex( column-reverse, flex-start, stretch, nowrap )
+    //    margin: 0 0 7px 0
+    //    width: 100%
+    //    .#{$forum}nav-subline
+    //      +flex( row, flex-start, baseline, nowrap )
+    //      margin: 0 0 7px 0
+    //      width: 100%
+    //      .#{$forum}search-bar
+    //        +flex( row, flex-start, baseline, nowrap )
+    //        width: 100%
+    //        margin: 0
   +topics-wrapper-mobile
 
 
-.#{$forum}wrapper.#{$prefix}ui-s
-  .#{$forum}head
-    .#{$forum}nav-bar
-      +flex( column, flex-start, stretch, nowrap )
-      & > :not(:last-child)
-        margin: 0 0 7px 0
-      .#{$forum}nav-line
-        +flex( row, space-between, baseline, nowrap )
-        width: 100%
-        & > :not(:last-child)
-          margin: 0 10px 0 0
-        .#{$forum}nav-subline
-          +flex( row, space-between, baseline, nowrap )
-        .#{$forum}search-bar
-          +flex( row, flex-start, baseline, nowrap )
-          width: 100%
-          margin: 0
-        .#{$forum}sort-wrapper
-          margin: 0
-          padding: 0
+//.#{$forum}wrapper.#{$prefix}ui-s
+//  .#{$forum}head
+//    .#{$forum}nav-bar
+//      +flex( column, flex-start, stretch, nowrap )
+//      & > :not(:last-child)
+//        margin: 0 0 7px 0
+//      .#{$forum}nav-line
+//        +flex( row, space-between, baseline, nowrap )
+//        width: 100%
+//        & > :not(:last-child)
+//          margin: 0 10px 0 0
+//        .#{$forum}nav-subline
+//          +flex( row, space-between, baseline, nowrap )
+//        .#{$forum}search-bar
+//          +flex( row, flex-start, baseline, nowrap )
+//          width: 100%
+//          margin: 0
+//        .#{$forum}sort-wrapper
+//          margin: 0
+//          padding: 0
 
 
 .#{$forum}content
@@ -250,6 +336,6 @@ article.fmwp_forum
   margin: 0 0 15px 0
   +topics-wrapper( 'edit' )
 .#{$forum}footer
-  +flex( row, flex-end, baseline, nowrap )
+  +flex( row, flex-start, baseline, nowrap )
   margin: 0 0 10px 0
   font-size: 16px

@@ -37,6 +37,7 @@ if ( ! class_exists( 'fmwp\common\Roles' ) ) {
 				$wp_roles = new \WP_Roles();
 			}
 
+			$all_caps = FMWP()->config()->get( 'all_caps' );
 			$custom_roles = FMWP()->config()->get( 'custom_roles' );
 			$capabilities_map = FMWP()->config()->get( 'capabilities_map' );
 
@@ -51,6 +52,10 @@ if ( ! class_exists( 'fmwp\common\Roles' ) ) {
 			}
 
 			foreach ( $capabilities_map as $role_id => $caps ) {
+				foreach ( array_diff( $caps, $all_caps ) as $cap ) {
+					$wp_roles->remove_cap( $role_id, $cap );
+				}
+
 				foreach ( $caps as $cap ) {
 					$wp_roles->add_cap( $role_id, $cap );
 				}

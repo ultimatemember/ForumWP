@@ -39,19 +39,21 @@
             margin-bottom: 5px
             line-height: 1
             .#{$reply}head
-              +flex( row, flex-start, baseline, nowrap )
+              +flex( row, space-between, baseline, nowrap )
               width: calc( 100% - 10px )
               font-size: 1em
               line-height: 1
-              .#{$reply}data-head-line1
-                +flex( row, flex-start, baseline, nowrap )
+              .#{$reply}head-data
+                +flex( row, flex-start, baseline, wrap )
+                max-width: 80%
                 a
+                  margin: 0 10px 0 0
                   font-weight: bold
                   font-size: 1.1em
+                  word-break: break-word
                   +link( $link, $active_link )
-                  margin: 0 10px 0 0
                 .#{$reply}author-tags-wrapper
-                  +flex( row, space-between, baseline, nowrap )
+                  +flex( row, flex-start, baseline, wrap )
                   padding: 0 10px 0 0
                   .#{$reply}tag
                     border: 1px solid $border-color
@@ -61,29 +63,27 @@
                     margin-right: 3px
                     line-height: 1
                     cursor: default
-              .#{$reply}data-head-line2
-                +flex( row, flex-start, baseline, nowrap )
+                .#{$reply}tags-wrapper
+                  +flex( row, flex-start, baseline, wrap )
+                  padding: 0 10px 0 0
+                  .#{$reply}tag
+                    border: 1px solid $border-color
+                    +border-radius( 3px,3px,3px,3px )
+                    font-size: 0.8em
+                    padding: 3px 5px
+                    margin-right: 3px
+                    line-height: 1
+                    cursor: default
+                    &.#{$reply}tag-trashed, &.#{$reply}tag-reported, &.#{$reply}tag-spam
+                      border-color: $trashed-row
+                      color: $trashed-row
+                      display: none
               .#{$reply}subdata
                 color: $sub-color
-                padding: 0 10px 0 0
+                padding: 0 10px
                 font-size: 0.8em
                 font-weight: normal
                 +border-box
-              .#{$reply}tags-wrapper
-                +flex( row, space-between, baseline, nowrap )
-                padding: 0 10px 0 0
-                .#{$reply}tag
-                  border: 1px solid $border-color
-                  +border-radius( 3px,3px,3px,3px )
-                  font-size: 0.8em
-                  padding: 3px 5px
-                  margin-right: 3px
-                  line-height: 1
-                  cursor: default
-                  &.#{$reply}tag-trashed, &.#{$reply}tag-reported, &.#{$reply}tag-spam
-                    border-color: $trashed-row
-                    color: $trashed-row
-                    display: none
             .#{$reply}top-actions
               +flex( row, flex-end, baseline, nowrap )
               width: 10px
@@ -205,35 +205,39 @@
           .#{$reply}data
             .#{$reply}top
               .#{$reply}head
-                .#{$reply}tags-wrapper
-                  .#{$reply}tag
-                    &.#{$reply}tag-spam
-                      display: inline
+                .#{$reply}head-data
+                  .#{$reply}tags-wrapper
+                    .#{$reply}tag
+                      &.#{$reply}tag-spam
+                        display: inline
       &.#{$reply}trashed
         .#{$reply}base
           .#{$reply}data
             .#{$reply}top
               .#{$reply}head
-                .#{$reply}tags-wrapper
-                  .#{$reply}tag
-                    &.#{$reply}tag-trashed
-                      display: inline
+                .#{$reply}head-data
+                  .#{$reply}tags-wrapper
+                    .#{$reply}tag
+                      &.#{$reply}tag-trashed
+                        display: inline
       &.#{$reply}reported
         .#{$reply}base
           .#{$reply}data
             .#{$reply}top
               .#{$reply}head
-                .#{$reply}tags-wrapper
-                  .#{$reply}tag
-                    &.#{$reply}tag-reported
-                      display: inline
+                .#{$reply}head-data
+                  .#{$reply}tags-wrapper
+                    .#{$reply}tag
+                      &.#{$reply}tag-reported
+                        display: inline
       &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam)
         .#{$reply}base
           .#{$reply}data
             .#{$reply}top
               .#{$reply}head
-                .#{$reply}tags-wrapper
-                  display: none
+                .#{$reply}head-data
+                  .#{$reply}tags-wrapper
+                    display: none
   @else
     .#{$reply}row
       .#{$reply}base

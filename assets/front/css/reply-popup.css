@@ -93,7 +93,8 @@
       #fmwp-reply-popup-wrapper form #fmwp-reply-popup-editors #fmwp-reply-popup-editor-preview #fmwpreplycontent-preview {
         padding: 36px 5px 5px 5px;
         height: 100%;
-        border: 1px solid #a3a3a3; }
+        border: 1px solid #a3a3a3;
+        overflow-y: auto; }
     #fmwp-reply-popup-wrapper form #fmwp-reply-popup-editors.fmwp-reply-popup-preview-hidden #fmwp-reply-popup-editor {
       padding: 0;
       width: 100%; }

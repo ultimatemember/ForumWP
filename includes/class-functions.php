@@ -196,6 +196,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					'capability_type'     => 'fmwp_forum',
 					'show_in_menu'        => false,
 					'map_meta_cap'        => true,
+					'capabilities'        => array( 'create_posts' => 'create_fmwp_forums', ),
 					'publicly_queryable'  => true,
 					'exclude_from_search' => false,
 					'hierarchical'        => false,
@@ -232,6 +233,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					'capability_type'     => 'fmwp_topic',
 					'show_in_menu'        => false,
 					'map_meta_cap'        => true,
+					'capabilities'        => array( 'create_posts' => 'create_fmwp_topics' ),
 					'publicly_queryable'  => true,
 					'exclude_from_search' => false,
 					'hierarchical'        => false,
@@ -442,7 +444,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					$has_oEmbed = wp_oembed_get( $url );
 					if ( $has_oEmbed ) {
 
-					    // condition for URLs which are parsed by tinyMCE editor to avoid wrong HTML formatting (iframe into link's href attr)
+						// condition for URLs which are parsed by tinyMCE editor to avoid wrong HTML formatting (iframe into link's href attr)
 						if ( false !== strpos( $content, '<a href="' . $url . '">' . $url . '</a>' ) ) {
 							$content = str_replace( '<a href="' . $url . '">' . $url . '</a>', $has_oEmbed, $content );
 						} else {

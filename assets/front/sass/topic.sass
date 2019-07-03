@@ -6,6 +6,7 @@
 @import "notice"
 @import "tooltip"
 @import "replies-wrapper"
+@import "replies-wrapper-mobile"
 
 .#{$topic}main-wrapper
   .#{$topic}head
@@ -57,19 +58,22 @@
             line-height: 1
             margin-bottom: 5px
             .#{$topic}data-head
-              +flex( row, flex-start, baseline, nowrap )
+              +flex( row, space-between, baseline, nowrap )
               width: calc( 100% - 10px )
-              .#{$topic}data-head-line1
-                +flex( row, flex-start, baseline, nowrap )
-                margin: 0 10px 0 0
-                line-height: 1
+              .#{$topic}data-head-section
+                +flex( row, flex-start, baseline, wrap )
+                max-width: 80%
                 a
                   font-weight: bold
                   font-size: 1.1em
                   +link( $link, $active_link )
                   margin: 0 10px 0 0
+                  .#{$topic}status-marker
+                    font-size: 12px
+                    margin: 0 7px 0 0
+                    display: none
                 .#{$topic}author-tags-wrapper
-                  +flex( row, space-between, baseline, nowrap )
+                  +flex( row, flex-start, baseline, wrap )
                   padding: 0 10px 0 0
                   line-height: 1
                   .#{$topic}tag
@@ -80,16 +84,10 @@
                     margin-right: 3px
                     line-height: 1
                     cursor: default
-              .#{$topic}data-head-line2
-                +flex( row, flex-start, baseline, nowrap )
-                line-height: 1
-              .#{$topic}status-marker
-                font-size: 12px
-                margin: 0 7px 0 0
-                display: none
+
               .#{$topic}subdata
                 color: $sub-color
-                padding: 0 10px 0 0
+                padding: 0 10px
                 font-size: 0.8em
                 font-weight: normal
                 +border-box
@@ -168,29 +166,33 @@
           .#{$topic}data
             .#{$topic}data-top
               .#{$topic}data-head
-                .#{$topic}pinned-marker
-                  display: inline
+                a
+                  .#{$topic}pinned-marker
+                    display: inline
       &.#{$topic}locked
         .#{$topic}base-header
           .#{$topic}data
             .#{$topic}data-top
               .#{$topic}data-head
-                .#{$topic}locked-marker
-                  display: inline
+                a
+                  .#{$topic}locked-marker
+                    display: inline
       &.#{$topic}announcement
         .#{$topic}base-header
           .#{$topic}data
             .#{$topic}data-top
               .#{$topic}data-head
-                .#{$topic}announcement-marker
-                  display: inline
+                a
+                  .#{$topic}announcement-marker
+                    display: inline
       &.#{$topic}global
         .#{$topic}base-header
           .#{$topic}data
             .#{$topic}data-top
               .#{$topic}data-head
-                .#{$topic}global-marker
-                  display: inline
+                a
+                  .#{$topic}global-marker
+                    display: inline
 
   .#{$topic}wrapper
     border-top: 1px solid $border-color
@@ -199,15 +201,23 @@
     .#{$topic}no-replies
       text-align: center
       width: 100%
-      color: $sub-color
     +replies-wrapper('edit')
   .#{$topic}footer
     +flex( row, flex-start, baseline, nowrap )
     font-size: 14px
     padding: 0
 
-  //&.#{$prefix}ui-xs, &.#{$prefix}ui-s
   &.#{$prefix}ui-xs
+    .#{$topic}head
+      .#{$topic}info
+        .#{$topic}forum-link
+          margin: 0 9px 0 0
+          padding: 0 9px 0 0
+        .#{$topic}stats
+          padding: 0 9px 0 0
+          margin: 0 9px 0 0
+
+
     .#{$topic}content
       .#{$topic}base
         .#{$topic}base-header
@@ -222,16 +232,14 @@
                 height: 40px
           .#{$topic}data
             width: calc( 100% - 50px )
-            .#{$topic}data-top .#{$topic}data-head
-              +flex( column, flex-start, stretch, nowrap )
-              .#{$topic}data-head-line2
-                margin-top: 4px
-              a
-                font-size: 1em
-              .#{$topic}subdata
-                padding: 0 10px
-              .#{$topic}author-tags-wrapper
-                padding: 0
+            .#{$topic}data-top
+              .#{$topic}data-head
+                .#{$topic}data-head-section
+                  max-width: 65%
+                  a
+                    font-size: 1em
+                  .#{$topic}author-tags-wrapper
+                    padding: 0
 
         .#{$topic}base-footer
           +flex( column-reverse, flex-start, stretch, nowrap )
@@ -246,40 +254,4 @@
             max-width: none
             padding: 0
     .#{$topic}wrapper
-      .#{$reply}row
-        .#{$reply}base
-          .#{$reply}avatar
-            width: 40px
-            margin-right: 10px
-            a
-              width: 40px
-              height: 40px
-              img
-                width: 40px
-                height: 40px
-          .#{$reply}data
-            width: calc( 100% - 50px )
-            .#{$reply}top
-              .#{$reply}head
-                +flex( column, flex-start, stretch, nowrap )
-                .#{$reply}data-head-line2
-                  margin-top: 4px
-                .#{$reply}subdata
-                  padding: 0 10px
-                a
-                  font-size: 1em
-                .#{$reply}author-tags-wrapper
-                  padding: 0
-        &.#{$prefix}child-reply
-          .#{$reply}child-connect
-            left: 30px
-          .#{$reply}base
-            .#{$reply}avatar
-              width: 35px
-              height: 35px
-              margin-right: 10px
-              img
-                width: 35px
-                height: 35px
-            .#{$reply}data
-              width: calc( 100% - 45px )
+      +replies-wrapper-mobile

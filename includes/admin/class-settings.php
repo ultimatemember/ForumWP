@@ -338,7 +338,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			);
 			$licenses_fields = apply_filters( 'fmwp_license_settings_fields', $licenses_fields );
 
-
 			$this->config['licenses'] = array(
 				'title'     => __( 'Licenses', 'forumwp' ),
 				'fields'    => $licenses_fields,

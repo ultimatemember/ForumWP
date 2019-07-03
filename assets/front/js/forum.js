@@ -62,6 +62,19 @@ jQuery( document ).ready( function($) {
 	});
 
 
+    $( document.body ).on( 'click', '.fmwp-search-toggle', function(e) {
+        e.preventDefault();
+
+        if ( ! $(this).parents('.fmwp-forum-nav-bar-mobile').find('.fmwp-search-wrapper').is(':visible') ) {
+            $(this).parents('.fmwp-forum-nav-bar-mobile').find('.fmwp-search-wrapper').css('display', 'flex');
+            $(this).addClass('fmwp-active');
+        } else {
+            $(this).removeClass('fmwp-active');
+            $(this).parents('.fmwp-forum-nav-bar-mobile').find('.fmwp-search-wrapper').css('display', 'none');
+        }
+    });
+
+
 	$( document.body ).on( 'click', '.fmwp-search-topic', function(e) {
 		e.preventDefault();
 
@@ -71,6 +84,7 @@ jQuery( document ).ready( function($) {
 			return false;
 		}
 
+        $(this).parents('.fmwp-forum-head').find( '.fmwp-forum-search-line' ).val( search_line );
 		$(this).parents('.fmwp-forum-head').data( 'fmwp_search', search_line );
 
 		var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');

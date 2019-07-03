@@ -91,7 +91,7 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 		if ( FMWP()->reports()->is_reported_by_user( $fmwp_topic_args['id'], get_current_user_id() ) ) {
 			$status_classes .= ' fmwp-topic-reported';
 			$data_reported = 1;
-		} elseif ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+		} elseif ( current_user_can( 'fmwp_see_reports' ) ) {
 			if ( FMWP()->reports()->is_reported( $fmwp_topic_args['id'] ) ) {
 				$status_classes .= ' fmwp-topic-reported';
 			}
@@ -121,27 +121,26 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 				<div class="fmwp-topic-data">
 					<div class="fmwp-topic-data-top">
 						<span class="fmwp-topic-data-head">
-							<span class="fmwp-topic-data-head-line1">
-								<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-lock"></i>
-								</span>
-								<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-thumbtack"></i>
-								</span>
-								<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-bullhorn"></i>
-								</span>
-								<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-globe-americas"></i>
-								</span>
-
+							<span class="fmwp-topic-data-head-section">
 								<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
+									<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
+										<i class="fas fmwp-fa-lock"></i>
+									</span>
+									<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned', 'forumwp' ) ?>">
+										<i class="fas fmwp-fa-thumbtack"></i>
+									</span>
+									<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
+										<i class="fas fmwp-fa-bullhorn"></i>
+									</span>
+									<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
+										<i class="fas fmwp-fa-globe-americas"></i>
+									</span>
 									<?php echo FMWP()->user()->display_name( $author ) ?>
 								</a>
 
 								<?php $topic_author_tags = FMWP()->topic()->get_author_tags( $topic );
 								if ( count( $topic_author_tags ) ) { ?>
-									<span class="fmwp-topic-author-tags-wrapper">
+									<span class="fmwp-topic-author-tags-wrapper fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 										<?php foreach ( $topic_author_tags as $tag ) { ?>
 											<span class="fmwp-topic-tag <?php echo ! empty( $tag['class'] ) ? esc_attr( $tag['class'] ) : '' ?>">
 												<?php echo $tag['title'] ?>
@@ -149,15 +148,10 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 										<?php } ?>
 									</span>
 								<?php } ?>
-
-								<span class="fmwp-topic-subdata fmwp-responsive fmwp-ui-xs">
-									<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
-								</span>
 							</span>
-							<span class="fmwp-topic-data-head-line2">
-								<span class="fmwp-topic-subdata fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-									<?php printf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $topic->post_date ) ) ) ?>
-								</span>
+
+							<span class="fmwp-topic-subdata">
+								<?php echo human_time_diff( strtotime( $topic->post_date ) ) ?>
 							</span>
 						</span>
 
@@ -178,9 +172,11 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 				<div class="fmwp-topic-left-panel">
 					<?php if ( $topic->post_status != 'fmwp_locked' ) {
 
-						if ( is_user_logged_in() ) { ?>
-							<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
-						<?php } else { ?>
+						if ( is_user_logged_in() ) {
+						    if ( FMWP()->user()->can_reply() ) { ?>
+							    <input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
+						    <?php }
+						} else { ?>
 							<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
 						<?php }
 
@@ -230,9 +226,11 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 
 	<div class="fmwp-topic-footer">
 		<?php if ( $topic->post_status != 'fmwp_locked' ) {
-			if ( is_user_logged_in() ) { ?>
-				<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
-			<?php } else { ?>
+			if ( is_user_logged_in() ) {
+				if ( FMWP()->user()->can_reply() ) { ?>
+				    <input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
+			    <?php }
+			} else { ?>
 				<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
 			<?php }
 		} else {

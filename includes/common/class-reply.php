@@ -137,7 +137,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
 				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
 				'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
-				'beauty_date'       => sprintf( __( '%s ago', 'forumwp' ), human_time_diff( strtotime( $reply->post_date ) ) ),
+				'beauty_date'       => human_time_diff( strtotime( $reply->post_date ) ),
 				'has_children'      => ( $total_child > 0 ),
 				'likes'             => $this->get_likes_count( $reply->ID ),
 				'liked'             => $this->is_liked( $reply->ID, get_current_user_id() ),
@@ -166,7 +166,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				if ( FMWP()->reports()->is_reported_by_user( $reply->ID, get_current_user_id() ) ) {
 					$reply_args['is_reported'] = true;
 					$reply_args['is_reported_ms'] = true;
-				} elseif ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+				} elseif ( current_user_can( 'manage_fmwp_replies' ) ) {
 					if ( FMWP()->reports()->is_reported( $reply->ID ) ) {
 						$reply_args['is_reported'] = true;
 					}
@@ -335,6 +335,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			if ( empty( $reply_data['topic_id'] ) ) {
 				wp_send_json_error( __( 'Empty Topic ID', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_reply() ) {
+				wp_send_json_error( __( 'You haven\'t capabilities to make this action', 'forumwp' ) );
 			}
 
 			$forum_id = FMWP()->topic()->get_forum_id( $reply_data['topic_id'] );
@@ -717,7 +721,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 */
 		function init_statuses() {
 			$this->post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_replies' ) ) {
 				$this->post_status[] = 'trash';
 				$this->post_status[] = 'fmwp_spam';
 				$this->post_status[] = 'pending';
@@ -1362,9 +1366,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @return array
 		 */
 		function get_replies_by_author( $user_id, $args = array() ) {
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-			}*/
 			$post_status = array( 'publish' );
 
 			$args = array_merge( array(
@@ -1483,7 +1484,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function status_tags() {
 			$tags = array();
 			if ( is_user_logged_in() ) {
-				if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+				if ( current_user_can( 'manage_fmwp_replies' ) ) {
 					$tags['trashed'] = array(
 						'title' => __( 'Trashed', 'forumwp' )
 					);
@@ -1520,7 +1521,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'fmwp-unreport-reply'   => __( 'Un-report reply', 'forumwp' ),
 			);
 
-			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+			if ( user_can( $user_id, 'manage_fmwp_replies' ) ) {
 				$actions = array_merge( $actions, array(
 					'fmwp-trash-reply'          => __( 'Move to trash', 'forumwp' ),
 					'fmwp-restore-reply'        => __( 'Restore reply', 'forumwp' ),
@@ -1572,7 +1573,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					}
 				}
 
-				if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies' ) ) {
 					$items = array_merge( $items, array(
 						'fmwp-trash-reply'  => __( 'Move to trash', 'forumwp' ),
 					) );
@@ -1598,7 +1599,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					}
 				}
 			} else {
-				if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies' ) ) {
 					$items = array_merge( $items, array(
 						'fmwp-restore-reply'    => __( 'Restore reply', 'forumwp' ),
 						'fmwp-remove-reply'     => __( 'Remove reply', 'forumwp' ),

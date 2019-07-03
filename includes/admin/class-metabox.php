@@ -29,7 +29,8 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			add_action( 'load-post.php', array( &$this, 'add_metabox' ), 9 );
 			add_action( 'load-post-new.php', array( &$this, 'add_metabox' ), 9 );
 
-			add_action( 'wp_dashboard_setup', array( &$this, 'add_dashboard_widgets' ) );
+			//todo WP Dashboar widget
+			//add_action( 'wp_dashboard_setup', array( &$this, 'add_dashboard_widgets' ) );
 		}
 
 
@@ -160,8 +161,6 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 * @param $post
 		 */
 		function save_metabox_forum( $post_id, $post ) {
-			global $wpdb;
-
 			// validate nonce
 			if ( ! isset( $_POST['fmwp_forum_save_metabox_nonce'] ) || ! wp_verify_nonce( $_POST['fmwp_forum_save_metabox_nonce'], basename( __FILE__ ) ) ) {
 				return;

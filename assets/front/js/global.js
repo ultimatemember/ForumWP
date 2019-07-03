@@ -17,7 +17,7 @@ jQuery( document ).ready( function($) {
 	$(document.body).on( 'click', '.fmwp-popup-close', function() {
 		$('#fmwp-popup-overlay').hide();
 		$(this).parents('.fmwp-popup').hide();
-        $(this).tipsy('hide');
+		$(this).tipsy('hide');
 	});
 
 	$( window ).on( 'resize', function() {
@@ -28,7 +28,7 @@ jQuery( document ).ready( function($) {
 
 	$( window ).on( 'load',function() {
 		fmwp_responsive();
-        fmwp_embed_resize_async();
+		fmwp_embed_resize_async();
 	});
 });
 
@@ -104,33 +104,33 @@ function fmwp_popup_resize( animation ) {
 	var popup = jQuery('.fmwp-popup:visible');
 
 	if ( popup.length ) {
-        if ( w - 10 < popup.outerWidth() ) {
-            if ( animation ) {
-                popup.animate({
-                    'left': '5px',
-                    'top': ( h - popup.height() ) / 2 + 'px',
+		if ( w - 10 < popup.outerWidth() ) {
+			if ( animation ) {
+				popup.animate({
+					'left': '5px',
+					'top': ( h - popup.height() ) / 2 + 'px',
 					'width' : 'calc( 100% - 10px )'
-                }, 300);
-            } else {
-                popup.css({
-                    'left': '5px',
-                    'top': ( h - popup.height() ) / 2 + 'px',
-                    'width' : 'calc( 100% - 10px )'
-                });
-            }
-        } else {
-            if ( animation ) {
-                popup.animate({
-                    'left': ( w - popup.outerWidth() ) / 2 + 'px',
-                    'top': ( h - popup.height() ) / 2 + 'px'
-                }, 300);
-            } else {
-                popup.css({
-                    'left': ( w - popup.outerWidth() ) / 2 + 'px',
-                    'top': ( h - popup.height() ) / 2 + 'px'
-                });
-            }
-        }
+				}, 300);
+			} else {
+				popup.css({
+					'left': '5px',
+					'top': ( h - popup.height() ) / 2 + 'px',
+					'width' : 'calc( 100% - 10px )'
+				});
+			}
+		} else {
+			if ( animation ) {
+				popup.animate({
+					'left': ( w - popup.outerWidth() ) / 2 + 'px',
+					'top': ( h - popup.height() ) / 2 + 'px'
+				}, 300);
+			} else {
+				popup.css({
+					'left': ( w - popup.outerWidth() ) / 2 + 'px',
+					'top': ( h - popup.height() ) / 2 + 'px'
+				});
+			}
+		}
 	}
 
 }
@@ -180,8 +180,12 @@ function fmwp_responsive() {
 		});
 
 		jQuery.each( $resolutions, function( index ) {
-			if ( element_width > $resolutions[ index ] ) {
-				var $class = fmwp_get_size( $resolutions[ index ] );
+			var $class = fmwp_get_size( $resolutions[ index ] );
+
+			if ( element_width >= $resolutions[ index ] ) {
+				obj.addClass('fmwp-ui-' + $class );
+				return false;
+			} else if ( $class === 'xs' && element_width <= $resolutions[ index ] ) {
 				obj.addClass('fmwp-ui-' + $class );
 				return false;
 			}

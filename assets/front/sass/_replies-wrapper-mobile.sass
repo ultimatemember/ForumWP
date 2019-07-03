@@ -14,15 +14,10 @@
         width: calc( 100% - 50px )
         .#{$reply}top
           .#{$reply}head
-            +flex( column, flex-start, stretch, nowrap )
-            .#{$reply}data-head-line2
-              margin-top: 4px
-            .#{$reply}subdata
-              padding: 0 10px
-            a
-              font-size: 1em
-            .#{$reply}author-tags-wrapper
-              padding: 0
+            .#{$reply}head-data
+              max-width: 65%
+              a
+                font-size: 1em
     &.#{$prefix}child-reply
       .#{$reply}child-connect
         left: 30px

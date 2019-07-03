@@ -44,6 +44,7 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 		 */
 		function __construct() {
 			add_filter( 'fmwp_settings_defaults', array( &$this, 'default_settings' ), 10, 1 );
+			add_filter( 'fmwp_email_notifications', array( &$this, 'email_notifications' ), 10, 1 );
 			add_filter( 'fmwp_profile_tabs', array( &$this, 'profile_tab' ), 12, 1 );
 
 			add_action( 'fmwp_single_forum_after_first_nav_line', array( &$this, 'single_forum_subscribe_button' ), 10, 2 );
@@ -62,6 +63,9 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 			add_action( 'wp_ajax_fmwp_profile_subscribed_topics', array( FMWP()->profile(), 'ajax_get_profile_subscribed_topics' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_profile_subscribed_topics', array( FMWP()->profile(), 'ajax_get_profile_subscribed_topics' ) );
 			add_action( 'wp_ajax_fmwp_subscribe_topic', array( FMWP()->topic(), 'ajax_subscribe' ) );
+
+			add_action( 'fmwp_reply_create_completed', array( &$this, 'topic_subscribers' ), 10, 3 );
+			add_action( 'fmwp_topic_create_completed', array( &$this, 'forum_subscribers' ), 10, 3 );
 		}
 
 
@@ -73,6 +77,33 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 		function default_settings( $defaults ) {
 			$defaults = array_merge( $defaults, FMWP()->modules()->install( $this->slug )->settings_defaults );
 			return $defaults;
+		}
+
+
+		/**
+		 * @param $defaults
+		 *
+		 * @return array
+		 */
+		function email_notifications( $emails ) {
+			$emails = array_merge( $emails, array(
+				'new_topic' => array(
+					'key'               => 'new_topic',
+					'title'             => __( 'New Topic', 'forumwp' ),
+					'description'       => __( 'Whether to send the user an email when new topic was created', 'forumwp' ),
+					'recipient'         => 'user',
+					'default_active'    => true,
+				),
+				'new_reply' => array(
+					'key'               => 'new_reply',
+					'title'             => __( 'New Reply', 'forumwp' ),
+					'description'       => __( 'Whether to send the user an email when new reply was posted', 'forumwp' ),
+					'recipient'         => 'user',
+					'default_active'    => true
+				),
+			) );
+
+			return $emails;
 		}
 
 
@@ -162,6 +193,89 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 			</span>
 
 			<?php ob_get_flush();
+		}
+
+
+		/**
+		 * @param $post_id
+		 */
+		function topic_subscribers( $post_id ) {
+			$post = get_post( $post_id );
+
+			$send = apply_filters( 'fmwp_send_new_reply_email', true, $post_id, $post );
+			if ( $send ) {
+				$author = get_userdata( $post->post_author );
+
+				$topic_id = FMWP()->reply()->get_topic_id( $post_id );
+				$topic = get_post( $topic_id );
+
+				$forum_id = FMWP()->topic()->get_forum_id( $topic_id );
+				$forum = get_post( $forum_id );
+
+				$topic_subscribers = FMWP()->topic()->get_subscribers( $topic_id );
+				$forum_subscribers = FMWP()->forum()->get_subscribers( $forum_id );
+
+				$subscribers = array_merge( $topic_subscribers, $forum_subscribers );
+				$subscribers = array_unique( $subscribers );
+
+				if ( ! empty( $subscribers ) ) {
+					foreach ( $subscribers as $user_id ) {
+						$userdata = get_userdata( $user_id );
+
+						$args = array(
+							'reply_author_name' => FMWP()->user()->display_name( $author ),
+							'reply_author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
+							'reply_content'     => $post->post_content,
+							'reply_url'         => get_permalink( $post_id ),
+							'topic_title'       => $topic->post_title,
+							'forum_name'        => $forum->post_title,
+							'forum_url'         => get_permalink( $forum_id ),
+							'topic_url'         => get_permalink( $topic_id ),
+							'login_url'         => FMWP()->common()->get_preset_page_link( 'login' ),
+							'site_name'         => get_bloginfo( 'name' ),
+							'site_url'      => get_bloginfo( 'url' ),
+						);
+						FMWP()->mail()->send( $userdata->user_email, 'new_reply', $args );
+					}
+				}
+			}
+		}
+
+
+		/**
+		 * @param $post_id
+		 */
+		function forum_subscribers( $post_id ) {
+			$post = get_post( $post_id );
+
+			$send = apply_filters( 'fmwp_send_new_reply_email', true, $post_id, $post );
+			if ( $send ) {
+				$author = get_userdata( $post->post_author );
+
+				$forum_id = FMWP()->topic()->get_forum_id( $post_id );
+				$forum = get_post( $forum_id );
+
+				$subscribers = FMWP()->forum()->get_subscribers( $forum_id );
+				if ( ! empty( $subscribers ) ) {
+					foreach ( $subscribers as $user_id ) {
+						$userdata = get_userdata( $user_id );
+
+						$args = array(
+							'topic_author_name' => FMWP()->user()->display_name( $author ),
+							'topic_author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
+							'topic_content'     => $post->post_content,
+							'topic_url'         => get_permalink( $post_id ),
+							'topic_title'       => $post->post_title,
+							'forum_name'        => $forum->post_title,
+							'forum_url'         => get_permalink( $forum_id ),
+							'login_url'         => FMWP()->common()->get_preset_page_link( 'login' ),
+							'site_name'         => get_bloginfo( 'name' ),
+							'site_url'          => get_bloginfo( 'url' ),
+						);
+						FMWP()->mail()->send( $userdata->user_email, 'new_topic', $args );
+					}
+				}
+			}
 		}
 	}
 }

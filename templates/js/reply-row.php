@@ -27,13 +27,13 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 		<div class="fmwp-reply-data">
 			<div class="fmwp-reply-top">
 				<span class="fmwp-reply-head">
-					<span class="fmwp-reply-data-head-line1">
+					<span class="fmwp-reply-head-data">
 						<a href="{{{<?php echo $item; ?>.author_url}}}" title="{{{<?php echo $item; ?>.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
 							{{{<?php echo $item; ?>.author}}}
 						</a>
 
 						<# if ( <?php echo $item; ?>.author_tags.length ) { #>
-							<span class="fmwp-reply-author-tags-wrapper">
+							<span class="fmwp-reply-author-tags-wrapper fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 								<# _.each( <?php echo $item; ?>.author_tags, function( tag, key, list ) { #>
 									<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
 										{{{tag.title}}}
@@ -42,16 +42,10 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 							</span>
 						<# } #>
 
-						<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-xs">
-							{{{<?php echo $item; ?>.beauty_date}}}
-						</span>
-					</span>
-					<span class="fmwp-reply-data-head-line2">
 						<?php FMWP()->get_template_part( 'reply-status-tags' ); ?>
-
-						<span class="fmwp-reply-subdata fmwp-reply-date fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-							{{{<?php echo $item; ?>.beauty_date}}}
-						</span>
+					</span>
+					<span class="fmwp-reply-subdata fmwp-reply-date">
+						{{{<?php echo $item; ?>.beauty_date}}}
 					</span>
 				</span>
 				<span class="fmwp-reply-top-actions">
@@ -84,19 +78,36 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 						<?php FMWP()->get_template_part( 'js/reply-row-answers' ); ?>
 					</div>
 					<div class="fmwp-reply-right-panel">
-						<# if ( ! data.sub_template || ! <?php echo $item; ?>.is_subsub ) { #>
-							<# if ( ! <?php echo $item; ?>.is_locked ) { #>
-								<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class(); ?>"
-									  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
-									  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
-									  data-mention="{{{<?php echo $item; ?>.mention}}}"
-									  data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-reply"></i>
-								</span>
-							<# } #>
-						<# } #>
 
-						<?php do_action( 'fmwp_reply_footer', $item ); ?>
+						<?php if ( is_user_logged_in() ) {
+							if ( FMWP()->user()->can_reply() ) { ?>
+								<# if ( ! data.sub_template || ! <?php echo $item; ?>.is_subsub ) { #>
+									<# if ( ! <?php echo $item; ?>.is_locked ) { #>
+										<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n"
+											  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
+											  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
+											  data-mention="{{{<?php echo $item; ?>.mention}}}"
+											  data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>">
+											<i class="fas fmwp-fa-reply"></i>
+										</span>
+									<# } #>
+								<# } #>
+							<?php }
+						} else { ?>
+							<# if ( ! data.sub_template || ! <?php echo $item; ?>.is_subsub ) { #>
+								<# if ( ! <?php echo $item; ?>.is_locked ) { #>
+									<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class(); ?>"
+										  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
+										  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
+										  data-mention="{{{<?php echo $item; ?>.mention}}}"
+										  data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>">
+												<i class="fas fmwp-fa-reply"></i>
+									</span>
+								<# } #>
+							<# } #>
+						<?php }
+
+						do_action( 'fmwp_reply_footer', $item ); ?>
 					</div>
 				</div>
 			<?php } ?>

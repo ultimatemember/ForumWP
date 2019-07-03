@@ -28,6 +28,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 		var $custom_roles;
 
 
+		var $all_caps;
+
+
 		var $capabilities_map;
 
 
@@ -79,10 +82,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'admin_email'                   => get_bloginfo( 'admin_email' ),
 				'mail_from'                     => get_bloginfo( 'name' ),
 				'mail_from_addr'                => get_bloginfo( 'admin_email' ),
-				'new_topic_on'                  => true,
-				'new_topic_sub'                 => 'New Topic: {{topic_title}}',
-				'new_reply_on'                  => true,
-				'new_reply_sub'                 => 'New Reply in {{topic_title}}',
 				'mention_on'                    => true,
 				'mention_sub'                   => '{{display_name}} mentioned you',
 			) );
@@ -103,7 +102,12 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 			$this->capabilities_map = apply_filters( 'fmwp_roles_capabilities_list', array(
 				'administrator'     => array(
 					'manage_fmwp_forums',
+					'manage_fmwp_topics',
+					'manage_fmwp_replies',
 					'fmwp_see_admin_menu',
+					'fmwp_see_reports',
+					'fmwp_remove_reports',
+					'fmwp_backend_login_redirect',
 
 					'edit_fmwp_forum',
 					'read_fmwp_forum',
@@ -118,6 +122,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_others_fmwp_forums',
 					'edit_private_fmwp_forums',
 					'edit_published_fmwp_forums',
+					'create_fmwp_forums',
 
 					'edit_fmwp_topic',
 					'read_fmwp_topic',
@@ -132,13 +137,13 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_others_fmwp_topics',
 					'edit_private_fmwp_topics',
 					'edit_published_fmwp_topics',
+					'create_fmwp_topics',
 
 					'edit_fmwp_reply',
 					'read_fmwp_reply',
 					'delete_fmwp_reply',
 					'edit_fmwp_replies',
 					'edit_others_fmwp_replies',
-					//'create_fmwp_replies', lock the creation of replies via wp-admin
 					'publish_fmwp_replies',
 					'read_private_fmwp_replies',
 					'delete_fmwp_replies',
@@ -155,8 +160,14 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'manage_fmwp_forum_categories',
 					'edit_fmwp_forum_categories',
 					'delete_fmwp_forum_categories',
+
+					'fmwp_post_reply',
+					'fmwp_post_topic',
+					'fmwp_post_forum',
+
+					'read'
 				),
-				'editor'       => array(
+				'editor'            => array(
 					'fmwp_see_admin_menu',
 
 					'publish_fmwp_forums',
@@ -194,8 +205,16 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 
 					'manage_fmwp_topic_tags',
 					'manage_fmwp_forum_categories',
+
+					'fmwp_post_reply',
+					'fmwp_post_topic',
+
+					'read',
+
+					'fmwp_post_reply',
+					'fmwp_post_topic',
 				),
-				'author'       => array(
+				'author'            => array(
 					'fmwp_see_admin_menu',
 
 					'publish_fmwp_forums',
@@ -215,6 +234,13 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'edit_published_fmwp_replies',
 					'delete_fmwp_replies',
 					'delete_published_fmwp_replies',
+
+					'fmwp_post_reply',
+					'fmwp_post_topic',
+					'read',
+
+					'fmwp_post_reply',
+					'fmwp_post_topic',
 				),
 				'contributor'       => array(
 					'fmwp_see_admin_menu',
@@ -225,10 +251,28 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_fmwp_replies',
 					'edit_fmwp_forums',
 					'delete_fmwp_forums',
+					'read'
 				),
-				'fmwp_manager'    => array(
+				'subscriber'        => array(
+					'read',
+
+					'fmwp_post_reply',
+					'fmwp_post_topic',
+				),
+
+
+				'fmwp_manager'      => array(
 					'manage_fmwp_forums',
+					'manage_fmwp_topics',
+					'manage_fmwp_replies',
 					'fmwp_see_admin_menu',
+					'fmwp_see_reports',
+					'fmwp_remove_reports',
+					'fmwp_backend_login_redirect',
+
+					'fmwp_post_reply',
+					'fmwp_post_topic',
+					'fmwp_post_forum',
 
 					'edit_fmwp_forum',
 					'read_fmwp_forum',
@@ -243,6 +287,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_others_fmwp_forums',
 					'edit_private_fmwp_forums',
 					'edit_published_fmwp_forums',
+					'create_fmwp_forums',
 
 					'edit_fmwp_topic',
 					'read_fmwp_topic',
@@ -257,6 +302,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_others_fmwp_topics',
 					'edit_private_fmwp_topics',
 					'edit_published_fmwp_topics',
+					'create_fmwp_topics',
 
 					'edit_fmwp_reply',
 					'read_fmwp_reply',
@@ -280,24 +326,18 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'manage_fmwp_forum_categories',
 					'edit_fmwp_forum_categories',
 					'delete_fmwp_forum_categories',
+
+					'edit_posts',
+					'read',
 				),
 				'fmwp_moderator'    => array(
-					'read',
-					'fmwp_see_admin_menu',
+					'manage_fmwp_topics',
+					'manage_fmwp_replies',
 
-					'edit_fmwp_forum',
-					'read_fmwp_forum',
-					'delete_fmwp_forum',
-					'edit_fmwp_forums',
-					'edit_others_fmwp_forums',
-					'publish_fmwp_forums',
-					'read_private_fmwp_forums',
-					'delete_fmwp_forums',
-					'delete_private_fmwp_forums',
-					'delete_published_fmwp_forums',
-					'delete_others_fmwp_forums',
-					'edit_private_fmwp_forums',
-					'edit_published_fmwp_forums',
+					'fmwp_see_admin_menu',
+					'fmwp_see_reports',
+					'fmwp_remove_reports',
+					'fmwp_backend_login_redirect',
 
 					'edit_fmwp_topic',
 					'read_fmwp_topic',
@@ -312,6 +352,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_others_fmwp_topics',
 					'edit_private_fmwp_topics',
 					'edit_published_fmwp_topics',
+					'create_fmwp_topics',
 
 					'edit_fmwp_reply',
 					'read_fmwp_reply',
@@ -332,18 +373,95 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'edit_fmwp_topic_tags',
 					'delete_fmwp_topic_tags',
 
-					'manage_fmwp_forum_categories',
-					'edit_fmwp_forum_categories',
-					'delete_fmwp_forum_categories',
+					'fmwp_post_reply',
+					'fmwp_post_topic',
+
+					'edit_posts',
+					'read',
 				),
 				'fmwp_participant'  => array(
 					'read',
 
+					'fmwp_post_reply',
+					'fmwp_post_topic'
 				),
 				'fmwp_spectator'    => array(
 					'read',
 				),
+			) );
+		}
 
+
+		function init_all_caps() {
+			$this->all_caps = apply_filters( 'fmwp_all_caps_list', array(
+				'manage_fmwp_forums',
+				'manage_fmwp_topics',
+				'manage_fmwp_replies',
+
+				'fmwp_see_admin_menu',
+				'fmwp_see_reports',
+				'fmwp_remove_reports',
+
+				'fmwp_backend_login_redirect',
+
+				'edit_fmwp_forum',
+				'read_fmwp_forum',
+				'delete_fmwp_forum',
+				'edit_fmwp_forums',
+				'edit_others_fmwp_forums',
+				'publish_fmwp_forums',
+				'read_private_fmwp_forums',
+				'delete_fmwp_forums',
+				'delete_private_fmwp_forums',
+				'delete_published_fmwp_forums',
+				'delete_others_fmwp_forums',
+				'edit_private_fmwp_forums',
+				'edit_published_fmwp_forums',
+				'create_fmwp_forums',
+
+				'edit_fmwp_topic',
+				'read_fmwp_topic',
+				'delete_fmwp_topic',
+				'edit_fmwp_topics',
+				'edit_others_fmwp_topics',
+				'publish_fmwp_topics',
+				'read_private_fmwp_topics',
+				'delete_fmwp_topics',
+				'delete_private_fmwp_topics',
+				'delete_published_fmwp_topics',
+				'delete_others_fmwp_topics',
+				'edit_private_fmwp_topics',
+				'edit_published_fmwp_topics',
+				'create_fmwp_topics',
+
+				'edit_fmwp_reply',
+				'read_fmwp_reply',
+				'delete_fmwp_reply',
+				'edit_fmwp_replies',
+				'edit_others_fmwp_replies',
+				'create_fmwp_replies',
+				'publish_fmwp_replies',
+				'read_private_fmwp_replies',
+				'delete_fmwp_replies',
+				'delete_private_fmwp_replies',
+				'delete_published_fmwp_replies',
+				'delete_others_fmwp_replies',
+				'edit_private_fmwp_replies',
+				'edit_published_fmwp_replies',
+
+				'manage_fmwp_topic_tags',
+				'edit_fmwp_topic_tags',
+				'delete_fmwp_topic_tags',
+
+				'manage_fmwp_forum_categories',
+				'edit_fmwp_forum_categories',
+				'delete_fmwp_forum_categories',
+
+				'fmwp_post_reply',
+				'fmwp_post_topic',
+				'fmwp_post_forum',
+
+				'read',
 			) );
 		}
 
@@ -423,20 +541,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 			 * ?>
 			 */
 			$this->email_notifications = apply_filters( 'fmwp_email_notifications', array(
-				'new_topic' => array(
-					'key'               => 'new_topic',
-					'title'             => __( 'New Topic', 'forumwp' ),
-					'description'       => __( 'Whether to send the user an email when new topic was created', 'forumwp' ),
-					'recipient'         => 'user',
-					'default_active'    => true,
-				),
-				'new_reply' => array(
-					'key'               => 'new_reply',
-					'title'             => __( 'New Reply', 'forumwp' ),
-					'description'       => __( 'Whether to send the user an email when new reply was posted', 'forumwp' ),
-					'recipient'         => 'user',
-					'default_active'    => true
-				),
 				'mention'   => array(
 					'key'               => 'mention',
 					'title'             => __( 'Mention', 'forumwp' ),

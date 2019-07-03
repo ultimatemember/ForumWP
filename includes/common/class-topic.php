@@ -95,9 +95,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			) );
 
 			$respondents = array();
-			/*$respondents[ $topic->post_author ] = array(
-				'avatar' => FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60 ),
-			);*/
 
 			$first_response = null;
 			foreach ( $replies as $reply ) {
@@ -144,7 +141,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'permalink'         => get_permalink( $topic->ID ),
 				'author'            => FMWP()->user()->display_name( $author ),
 				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
-				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
+				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 40 ),
+				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
 				'last_upgrade'      => human_time_diff( strtotime( $topic->post_date ) ),
 				'replies'           => $this->get_statistics( $topic->ID, 'replies' ),
 //				'respondents'       => array_values( $respondents ),
@@ -156,7 +154,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'can_edit'          => FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ),
 				'can_actions'       => count( $dropdown_actions ),
 				'avatar_tooltip'    => FMWP()->user()->generate_card( $topic->post_author ),
-//				'more_answers'      => $respondents_count > 2 ? true : false,
 				'people'            => $people,
 				'is_locked'         => $this->is_locked( $topic ),
 				'is_reported'       => false,
@@ -180,7 +177,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				if ( FMWP()->reports()->is_reported_by_user( $topic->ID, get_current_user_id() ) ) {
 					$topic_args['is_reported'] = true;
 					$topic_args['is_reported_ms'] = true;
-				} elseif ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+				} elseif ( current_user_can( 'fmwp_see_reports' ) ) {
 					if ( FMWP()->reports()->is_reported( $topic->ID ) ) {
 						$topic_args['is_reported'] = true;
 					}
@@ -397,7 +394,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$post_status = array( $_REQUEST['status'] );
 			} else {
 				$post_status = array( 'publish', 'fmwp_locked' );
-				if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
+				if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 					$post_status[] = 'pending';
 					$post_status[] = 'fmwp_spam';
 					$post_status[] = 'trash';
@@ -484,6 +481,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			if ( empty( $request['title'] ) ) {
 				wp_send_json_error( __( 'Title is required', 'forumwp' ) );
+			}
+
+			if ( empty( $request['content'] ) ) {
+				wp_send_json_error( __( 'Content is required', 'forumwp' ) );
 			}
 
 			$last_topic_time = get_user_meta( get_current_user_id(), 'fmwp_latest_topic_date', true );
@@ -1183,7 +1184,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function status_tags() {
 			$tags = array();
 			if ( is_user_logged_in() ) {
-				if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+				if ( current_user_can( 'manage_fmwp_topics' ) ) {
 					$tags['pending'] = __( 'Pending', 'forumwp' );
 					$tags['trashed'] = __( 'Trashed', 'forumwp' );
 					$tags['spam'] = __( 'Spam', 'forumwp' );
@@ -1215,7 +1216,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'fmwp-unreport-topic'   => __( 'Un-report topic', 'forumwp' ),
 			);
 
-			if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+			if ( user_can( $user_id, 'manage_fmwp_topics' ) ) {
 				$actions = array_merge( $actions, array(
 					'fmwp-pin-topic'            => __( 'Pin topic', 'forumwp' ),
 					'fmwp-unpin-topic'          => __( 'Unpin topic', 'forumwp' ),
@@ -1267,7 +1268,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 				}
 
-				if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics' ) ) {
 
 					if ( $this->is_pinned( $topic ) ) {
 						$items = array_merge( $items, array(
@@ -1303,7 +1304,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 
 				if ( $user_id != $topic->post_author ) {
-					if ( ! FMWP()->reports()->is_reported( $topic->ID ) ) {
+					if ( ! FMWP()->reports()->is_reported_by_user( $topic->ID, $user_id ) ) {
 						$items = array_merge( $items, array(
 							'fmwp-report-topic' => __( 'Report topic', 'forumwp' ),
 						) );
@@ -1314,7 +1315,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 				}
 			} else {
-				if ( user_can( $user_id, 'administrator' ) || user_can( $user_id, 'fmwp_moderator' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics' ) ) {
 					$items = array_merge( $items, array(
 						'fmwp-restore-topic'    => __( 'Restore topic', 'forumwp' ),
 						'fmwp-remove-topic'     => __( 'Remove topic', 'forumwp' ),
@@ -1918,11 +1919,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return array
 		 */
 		function get_topics_by_author( $user_id, $args = array() ) {
-
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-				$post_status[] = 'fmwp_locked';
-			}*/
 			$post_status = array( 'publish', 'fmwp_locked' );
 
 			$args = array_merge( array(
@@ -1957,10 +1953,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				return $bookmarks;
 			}
 
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-				$post_status[] = 'fmwp_locked';
-			}*/
 			$post_status = array( 'publish', 'fmwp_locked' );
 
 			$args = array_merge( array(
@@ -1987,10 +1979,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return array
 		 */
 		function get_likes_by_author( $user_id, $args ) {
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-				$post_status[] = 'fmwp_locked';
-			}*/
 			$post_status = array( 'publish', 'fmwp_locked' );
 
 			$args = array_merge( array(
@@ -2025,10 +2013,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function get_subscription_by_user( $user_id, $args ) {
 			$subscribed_topics = FMWP()->user()->subscription_topics( $user_id );
 
-			/*$post_status = array( 'publish' );
-			if ( is_user_logged_in() && ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) ) {
-				$post_status[] = 'fmwp_locked';
-			}*/
 			$post_status = array( 'publish', 'fmwp_locked' );
 
 			$args = array_merge( array(

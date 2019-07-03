@@ -17,6 +17,7 @@
     +flex( row, flex-end, baseline, nowrap )
 
 .#{$prefix}archive-forums-wrapper
+  +flex( column, flex-start, stretch, nowrap )
   font-size: 14px
   +forums-wrapper('edit')
   &.#{$prefix}unlogged-data
@@ -28,14 +29,21 @@
       .#{$prefix}create-forum
         margin: 0 0 5px 0
       .#{$forums}search
-        +flex( row, flex-start, baseline, nowrap )
+        +flex( row, flex-start, center, nowrap )
         width: 100%
+        margin: 0
+        padding: 0
+        label
+          +flex( row, flex-start, baseline, nowrap )
+          margin: 0
+          padding: 0
+          input
+            margin: 0
         .#{$prefix}search-forum
           margin: 0 0 0 5px
       &.#{$prefix}align-right
         .#{$forums}search
-          +flex( row, flex-end, baseline, nowrap )
-          width: 100%
+          +flex( row, flex-end, center, nowrap )
 
 .#{$forums}list-footer
   +flex( row, flex-start, stretch, nowrap )

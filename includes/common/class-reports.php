@@ -204,7 +204,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			global $wpdb;
 
 			if ( empty( $user_id ) ) {
-				if ( current_user_can( 'administrator' ) || current_user_can( 'fmwp_moderator' ) ) {
+				if ( current_user_can( 'fmwp_remove_reports' ) ) {
 					$deleted = $wpdb->delete(
 						"{$wpdb->prefix}fmwp_reports",
 						array(

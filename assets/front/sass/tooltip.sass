@@ -31,15 +31,15 @@
     margin: 0 0 10px 0
   .#{$user-card}content
     +flex( column, flex-start, center, nowrap )
+    > :not(:last-child)
+      margin: 0 0 5px 0
     .#{$user-card}name
       +flex( row, center, baseline, wrap )
       a
         +border-box
-      > :not(:first-child)
-        padding: 0 0 0 2px
     .#{$user-card}tags
       +flex( row, space-between, stretch, nowrap )
-      padding: 0 10px
+      padding: 0
       .#{$user-card}tag
         border: 1px solid $border-color
         +border-radius( 3px,3px,3px,3px )

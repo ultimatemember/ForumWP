@@ -32,11 +32,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'admin_bar_menu', array( &$this, 'toolbar_links' ), 999, 1 );
 			add_action( 'admin_bar_menu', array( &$this, 'new_cpt_links' ), 999, 1 );
 
-
-			add_action( 'fmwp_reply_create_completed', array( &$this, 'topic_subscribers' ), 10, 3 );
-
-			add_action( 'fmwp_topic_create_completed', array( &$this, 'forum_subscribers' ), 10, 3 );
-
 			add_action( 'fmwp_reply_create_completed', array( &$this, 'mention_notification' ), 10, 1 );
 			add_action( 'fmwp_reply_edit_completed', array( &$this, 'mention_notification' ), 10, 1 );
 			add_action( 'fmwp_topic_create_completed', array( &$this, 'mention_notification' ), 10, 1 );
@@ -106,89 +101,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 
 		/**
-		 * @param $post_id
-		 */
-		function topic_subscribers( $post_id ) {
-			$post = get_post( $post_id );
-
-			$send = apply_filters( 'fmwp_send_new_reply_email', true, $post_id, $post );
-			if ( $send ) {
-				$author = get_userdata( $post->post_author );
-
-				$topic_id = FMWP()->reply()->get_topic_id( $post_id );
-				$topic = get_post( $topic_id );
-
-				$forum_id = FMWP()->topic()->get_forum_id( $topic_id );
-				$forum = get_post( $forum_id );
-
-				$topic_subscribers = FMWP()->topic()->get_subscribers( $topic_id );
-				$forum_subscribers = FMWP()->forum()->get_subscribers( $forum_id );
-
-				$subscribers = array_merge( $topic_subscribers, $forum_subscribers );
-				$subscribers = array_unique( $subscribers );
-
-				if ( ! empty( $subscribers ) ) {
-					foreach ( $subscribers as $user_id ) {
-						$userdata = get_userdata( $user_id );
-
-						$args = array(
-							'reply_author_name' => FMWP()->user()->display_name( $author ),
-							'reply_author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
-							'reply_content'     => $post->post_content,
-							'reply_url'         => get_permalink( $post_id ),
-							'topic_title'       => $topic->post_title,
-							'forum_name'        => $forum->post_title,
-							'forum_url'         => get_permalink( $forum_id ),
-							'topic_url'         => get_permalink( $topic_id ),
-							'login_url'         => $this->get_preset_page_link( 'login' ),
-							'site_name'         => get_bloginfo( 'name' ),
-							'site_url'      => get_bloginfo( 'url' ),
-						);
-						FMWP()->mail()->send( $userdata->user_email, 'new_reply', $args );
-					}
-				}
-			}
-		}
-
-
-		/**
-		 * @param $post_id
-		 */
-		function forum_subscribers( $post_id ) {
-			$post = get_post( $post_id );
-
-			$send = apply_filters( 'fmwp_send_new_reply_email', true, $post_id, $post );
-			if ( $send ) {
-				$author = get_userdata( $post->post_author );
-
-				$forum_id = FMWP()->topic()->get_forum_id( $post_id );
-				$forum = get_post( $forum_id );
-
-				$subscribers = FMWP()->forum()->get_subscribers( $forum_id );
-				if ( ! empty( $subscribers ) ) {
-					foreach ( $subscribers as $user_id ) {
-						$userdata = get_userdata( $user_id );
-
-						$args = array(
-							'topic_author_name' => FMWP()->user()->display_name( $author ),
-							'topic_author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
-							'topic_content'     => $post->post_content,
-							'topic_url'         => get_permalink( $post_id ),
-							'topic_title'       => $post->post_title,
-							'forum_name'        => $forum->post_title,
-							'forum_url'         => get_permalink( $forum_id ),
-							'login_url'         => $this->get_preset_page_link( 'login' ),
-							'site_name'     => get_bloginfo( 'name' ),
-							'site_url'      => get_bloginfo( 'url' ),
-						);
-						FMWP()->mail()->send( $userdata->user_email, 'new_topic', $args );
-					}
-				}
-			}
-		}
-
-
-		/**
 		 * @param int $post_id
 		 */
 		function mention_notification( $post_id ) {
@@ -228,27 +140,27 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				return;
 			}
 
-			if ( ! current_user_can( 'manage_fmwp_forums' ) ) {
-				return;
+			if ( current_user_can( 'manage_fmwp_forums' ) ) {
+				$wp_admin_bar->add_menu(
+					array(
+						'parent'    => 'new-content',
+						'id'        => 'new-fmwp_forum',
+						'title'     => __( 'Forum', 'forumwp' ),
+						'href'      => add_query_arg( array( 'post_type' => 'fmwp_forum' ), admin_url( 'post-new.php' ) ),
+					)
+				);
 			}
 
-			$wp_admin_bar->add_menu(
-				array(
-					'parent'    => 'new-content',
-					'id'        => 'new-fmwp_forum',
-					'title'     => __( 'Forum', 'forumwp' ),
-					'href'      => add_query_arg( array( 'post_type' => 'fmwp_forum' ), admin_url( 'post-new.php' ) ),
-				)
-			);
-
-			$wp_admin_bar->add_menu(
-				array(
-					'parent'    => 'new-content',
-					'id'        => 'new-fmwp_topic',
-					'title'     => __( 'Topic', 'forumwp' ),
-					'href'      => add_query_arg( array( 'post_type' => 'fmwp_topic' ), admin_url( 'post-new.php' ) ),
-				)
-			);
+			if ( current_user_can( 'manage_fmwp_topics' ) ) {
+				$wp_admin_bar->add_menu(
+					array(
+						'parent'    => 'new-content',
+						'id'        => 'new-fmwp_topic',
+						'title'     => __( 'Topic', 'forumwp' ),
+						'href'      => add_query_arg( array( 'post_type' => 'fmwp_topic' ), admin_url( 'post-new.php' ) ),
+					)
+				);
+			}
 		}
 
 
@@ -256,6 +168,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @param \WP_Admin_Bar $wp_admin_bar
 		 */
 		function toolbar_links( $wp_admin_bar ) {
+			global $post;
+
 			if ( ! is_user_logged_in() ) {
 				return;
 			}
@@ -264,16 +178,12 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				return;
 			}
 
-
-			if ( ! current_user_can( 'manage_fmwp_forums' ) ) {
-				return;
-			}
-
 			$args = array();
 
 			if ( is_singular( 'fmwp_forum' ) ) {
 
-				if ( FMWP()->user()->can_edit_forum( get_current_user_id(), get_the_ID() ) ) {
+				if ( FMWP()->user()->can_edit_forum( get_current_user_id(), $post ) ) {
+
 					$args = array(
 						'id'        => 'fmwp_edit_forum',
 						'title'     => '<span class="ab-icon"></span>' . __( 'Edit Forum', 'forumwp' ),
@@ -286,14 +196,16 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			} elseif ( is_singular( 'fmwp_topic' ) ) {
 
-				$args = array(
-					'id'        => 'fmwp_edit_topic',
-					'title'     => '<span class="ab-icon"></span>' . __( 'Edit Topic', 'forumwp' ),
-					'href'      => get_edit_post_link(),
-					'meta'      => array(
-						'class' => 'fmwp-child-toolbar'
-					)
-				);
+				if ( FMWP()->user()->can_edit_topic( get_current_user_id(), $post ) ) {
+					$args = array(
+						'id'        => 'fmwp_edit_topic',
+						'title'     => '<span class="ab-icon"></span>' . __( 'Edit Topic', 'forumwp' ),
+						'href'      => get_edit_post_link(),
+						'meta'      => array(
+							'class' => 'fmwp-child-toolbar'
+						)
+					);
+				}
 
 			}
 

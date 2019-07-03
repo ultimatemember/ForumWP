@@ -97,5 +97,3 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 		} ?>
 	</div>
 </div>
-
-<div class="clear"></div>

@@ -210,7 +210,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 * Regarding page setup
 		 */
 		function install_core_page_notice() {
-			if ( FMWP()->install()->are_pages_installed() ) {
+			if ( FMWP()->install()->are_pages_installed() || ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
 
