@@ -8,7 +8,6 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 	 data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 	 data-editable="<# if ( <?php echo $item; ?>.can_edit ) { #>1<# } #>"
 	 data-is_author="<# if ( <?php echo $item; ?>.is_author ) { #>1<# } #>"
-	 data-unreport="<# if ( <?php echo $item; ?>.can_unreport ) { #>1<# } #>"
 	 data-reported="<# if ( <?php echo $item; ?>.is_reported_ms ) { #>1<# } #>"
 	 data-trashed="<# if ( <?php echo $item; ?>.is_trashed ) { #>1<# } #>">
 

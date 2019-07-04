@@ -95,10 +95,14 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_replies' ) ) {
-				$post_status[] = 'pending';
-				$post_status[] = 'fmwp_spam';
-				$post_status[] = 'trash';
+			if ( is_user_logged_in() ) {
+				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
+					$post_status[] = 'pending';
+					$post_status[] = 'fmwp_spam';
+					$post_status[] = 'trash';
+				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
+					$post_status[] = 'pending';
+				}
 			}
 
 			foreach ( $replies as $reply ) {
@@ -161,10 +165,14 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_replies' ) ) {
-				$post_status[] = 'pending';
-				$post_status[] = 'fmwp_spam';
-				$post_status[] = 'trash';
+			if ( is_user_logged_in() ) {
+				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
+					$post_status[] = 'pending';
+					$post_status[] = 'fmwp_spam';
+					$post_status[] = 'trash';
+				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
+					$post_status[] = 'pending';
+				}
 			}
 
 			if ( ! empty( $reply_likes ) ) {
@@ -229,10 +237,14 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			) );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_replies' ) ) {
-				$post_status[] = 'pending';
-				$post_status[] = 'fmwp_spam';
-				$post_status[] = 'trash';
+			if ( is_user_logged_in() ) {
+				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
+					$post_status[] = 'pending';
+					$post_status[] = 'fmwp_spam';
+					$post_status[] = 'trash';
+				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
+					$post_status[] = 'pending';
+				}
 			}
 
 			if ( ! empty( $reply_bookmarks ) ) {

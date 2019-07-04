@@ -47,6 +47,8 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 = 1.0.1: July 4, 2019 =
 
+* Upgrade user capabilities
+* Added hooks for votes module integration
 * Texts changes
 
 = 1.0.0: July 3, 2019 =

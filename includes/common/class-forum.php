@@ -226,9 +226,14 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			$response = array();
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_forums' ) ) {
-				$post_status[] = 'pending';
-				$post_status[] = 'trash';
+			if ( is_user_logged_in() ) {
+				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
+					$post_status[] = 'pending';
+					$post_status[] = 'trash';
+				} else if ( current_user_can( 'manage_fmwp_forums_own' ) ) {
+					$post_status[] = 'pending';
+				}
+
 			}
 
 			$query_args = array(
@@ -265,7 +270,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			if ( ! empty( $forums ) ) {
 				foreach ( $forums as $forum ) {
 
-					if ( ! ( is_user_logged_in() && current_user_can( 'manage_fmwp_forums' ) ) ) {
+					if ( ! ( is_user_logged_in() && current_user_can( 'manage_fmwp_forums_all' ) ) ) {
 						$visibility = get_post_meta( $forum->ID, 'fmwp_visibility', true );
 						if ( $visibility == 'private' && $forum->post_author != get_current_user_id() ) {
 							continue;
@@ -364,9 +369,13 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			$this->delete( $_POST['forum_id'] );
 
 			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_forums' ) ) {
-				$post_status[] = 'pending';
-				$post_status[] = 'trash';
+			if ( is_user_logged_in() ) {
+				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
+					$post_status[] = 'pending';
+					$post_status[] = 'trash';
+				} elseif ( current_user_can( 'manage_fmwp_forums_own' ) ) {
+					$post_status[] = 'pending';
+				}
 			}
 
 			$query_args = array(
@@ -602,10 +611,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 */
 		function status_tags() {
 			$tags = array();
-			if ( is_user_logged_in() ) {
-				if ( current_user_can( 'manage_fmwp_forums' ) ) {
-					$tags['trashed'] = __( 'Trashed', 'forumwp' );
-				}
+			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_forums_all' ) ) {
+				$tags['trashed'] = __( 'Trashed', 'forumwp' );
 			}
 
 			$statuses = apply_filters( 'fmwp_forum_status_tags', $tags );

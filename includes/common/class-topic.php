@@ -394,10 +394,14 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$post_status = array( $_REQUEST['status'] );
 			} else {
 				$post_status = array( 'publish', 'fmwp_locked' );
-				if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
-					$post_status[] = 'pending';
-					$post_status[] = 'fmwp_spam';
-					$post_status[] = 'trash';
+				if ( is_user_logged_in() ) {
+					if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
+						$post_status[] = 'pending';
+						$post_status[] = 'fmwp_spam';
+						$post_status[] = 'trash';
+					} elseif ( current_user_can( 'manage_fmwp_topics_own' ) ) {
+						$post_status[] = 'pending';
+					}
 				}
 			}
 
@@ -1184,10 +1188,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function status_tags() {
 			$tags = array();
 			if ( is_user_logged_in() ) {
-				if ( current_user_can( 'manage_fmwp_topics' ) ) {
+				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
 					$tags['pending'] = __( 'Pending', 'forumwp' );
 					$tags['trashed'] = __( 'Trashed', 'forumwp' );
 					$tags['spam'] = __( 'Spam', 'forumwp' );
+				} elseif ( current_user_can( 'manage_fmwp_topics_own' ) ) {
+					$tags['pending'] = __( 'Pending', 'forumwp' );
 				}
 				$tags['reported'] = __( 'Reported', 'forumwp' );
 			}
@@ -1232,7 +1238,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 				}
 
-				if ( user_can( $user_id, 'manage_fmwp_topics' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
 
 					if ( $this->is_pinned( $topic ) ) {
 						$items = array_merge( $items, array(
@@ -1272,14 +1278,16 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						$items = array_merge( $items, array(
 							'fmwp-report-topic' => __( 'Report topic', 'forumwp' ),
 						) );
-					} elseif ( FMWP()->user()->can_unreport( $user_id, $topic->ID ) ) {
+					}
+
+					if ( FMWP()->reports()->is_reported( $topic->ID ) && FMWP()->user()->can_unreport( $user_id, $topic->ID ) ) {
 						$items = array_merge( $items, array(
 							'fmwp-unreport-topic' => __( 'Un-report topic', 'forumwp' ),
 						) );
 					}
 				}
 			} else {
-				if ( user_can( $user_id, 'manage_fmwp_topics' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
 					$items = array_merge( $items, array(
 						'fmwp-restore-topic'    => __( 'Restore topic', 'forumwp' ),
 						'fmwp-remove-topic'     => __( 'Remove topic', 'forumwp' ),
@@ -1513,6 +1521,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$stats = array();
 
 			switch ( $key ) {
+				default:
+					$stats = apply_filters( 'fmwp_calculate_topic_stats', 0, $topic_id, $key );
+					break;
 				case 'replies':
 					$args = array(
 						'post_type'         => 'fmwp_reply',
@@ -1536,7 +1547,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 					$stats += count( $likes );
 
-					$replies = get_posts( array(
+					/*$replies = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
 						'post_status'       => FMWP()->reply()->post_status,
@@ -1553,7 +1564,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 							}
 							$stats += count( $likes );
 						}
-					}
+					}*/
 
 					break;
 				case 'views':

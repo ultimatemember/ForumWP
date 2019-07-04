@@ -189,7 +189,6 @@ jQuery( document ).ready( function($) {
 				}
 
 				obj.parents('.fmwp-reply-likes-wrapper').find( '.fmwp-reply-likes-counter' ).html( data.count );
-				$('#fmwp-likes-total').html( data.topic_likes );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -545,7 +544,6 @@ jQuery( document ).ready( function($) {
 				}
 
 				$('#fmwp-replies-total').html( data.statistic.replies );
-				$('#fmwp-likes-total').html( data.statistic.likes );
 			},
 			error: function( data ) {
 				console.log( data );

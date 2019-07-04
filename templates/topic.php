@@ -107,7 +107,6 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 	<div class="fmwp-topic-content">
 		<div class="fmwp-topic-base <?php echo esc_attr( $status_classes ) ?>"
 			 data-topic_id="<?php echo esc_attr( $fmwp_topic_args['id'] ) ?>"
-			 data-unreport="<?php echo ( FMWP()->user()->can_unreport( get_current_user_id(), $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
 			 data-reported="<?php echo esc_attr( $data_reported ) ?>"
 			 data-trashed="<?php echo ( FMWP()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
 			 data-locked="<?php echo ( FMWP()->topic()->is_locked( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"

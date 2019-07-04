@@ -46,7 +46,7 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 			add_filter( 'fmwp_settings_defaults', array( &$this, 'default_settings' ), 10, 1 );
 			add_filter( 'fmwp_profile_tabs', array( &$this, 'profile_tab' ), 10, 1 );
 
-			add_filter( 'fmwp_topic_stats', array( &$this, 'topic_stats' ), 10, 1 );
+			add_action( 'fmwp_topic_stats', array( &$this, 'topic_stats' ), 10, 1 );
 			add_action( 'fmwp_topic_footer', array( &$this, 'single_topic_like_button' ), 10, 2 );
 
 			add_action( 'fmwp_reply_row_actions', array( &$this, 'reply_row_actions' ), 10, 2 );

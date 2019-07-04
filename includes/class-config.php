@@ -165,7 +165,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_fmwp_forum_categories',
 
 					'fmwp_post_reply',
+					'fmwp_edit_own_reply',
 					'fmwp_post_topic',
+					'fmwp_edit_own_topic',
 					'fmwp_post_forum',
 
 					'read'
@@ -220,12 +222,11 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'manage_fmwp_forum_categories',
 
 					'fmwp_post_reply',
+					'fmwp_edit_own_reply',
 					'fmwp_post_topic',
+					'fmwp_edit_own_topic',
 
 					'read',
-
-					'fmwp_post_reply',
-					'fmwp_post_topic',
 				),
 				'author'            => array(
 					'fmwp_see_admin_menu',
@@ -259,11 +260,10 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_published_fmwp_replies',
 
 					'fmwp_post_reply',
+					'fmwp_edit_own_reply',
 					'fmwp_post_topic',
+					'fmwp_edit_own_topic',
 					'read',
-
-					'fmwp_post_reply',
-					'fmwp_post_topic',
 				),
 				'contributor'       => array(
 					'fmwp_see_admin_menu',
@@ -284,13 +284,20 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_fmwp_replies',
 					'edit_fmwp_forums',
 					'delete_fmwp_forums',
-					'read'
+					'read',
+
+					'fmwp_post_reply',
+					'fmwp_edit_own_reply',
+					'fmwp_post_topic',
+					'fmwp_edit_own_topic',
 				),
 				'subscriber'        => array(
 					'read',
 
 					'fmwp_post_reply',
+					'fmwp_edit_own_reply',
 					'fmwp_post_topic',
+					'fmwp_edit_own_topic',
 				),
 
 
@@ -307,7 +314,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'fmwp_backend_login_redirect',
 
 					'fmwp_post_reply',
+					'fmwp_edit_own_reply',
 					'fmwp_post_topic',
+					'fmwp_edit_own_topic',
 					'fmwp_post_forum',
 
 					'edit_fmwp_forum',
@@ -412,7 +421,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'delete_fmwp_topic_tags',
 
 					'fmwp_post_reply',
+					'fmwp_edit_own_reply',
 					'fmwp_post_topic',
+					'fmwp_edit_own_topic',
 
 					'edit_posts',
 					'read',
@@ -421,7 +432,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'read',
 
 					'fmwp_post_reply',
-					'fmwp_post_topic'
+					'fmwp_edit_own_reply',
+					'fmwp_post_topic',
+					'fmwp_edit_own_topic',
 				),
 				'fmwp_spectator'    => array(
 					'read',
@@ -502,7 +515,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'delete_fmwp_forum_categories',
 
 				'fmwp_post_reply',
+				'fmwp_edit_own_reply',
 				'fmwp_post_topic',
+				'fmwp_edit_own_topic',
 				'fmwp_post_forum',
 
 				'read',
