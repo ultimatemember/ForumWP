@@ -170,6 +170,20 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'label'         => __( 'Enable raw HTML in topic/reply content', 'forumwp' ),
 									'tooltip'       => __( 'If enabled can be less secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
 								),
+								array(
+									'id'        => 'login_redirect',
+									'type'      => 'text',
+									'size'      => 'small',
+									'label'     => __( 'Login Redirect', 'forumwp' ),
+									'tooltip'   => __( 'If empty user will be redirected to the same page. This option can be rewrote via login shortcode "redirect" attribute', 'forumwp' ),
+								),
+								array(
+									'id'        => 'register_redirect',
+									'type'      => 'text',
+									'size'      => 'small',
+									'label'     => __( 'Registration Redirect', 'forumwp' ),
+									'tooltip'   => __( 'If empty user will be redirected to the Profile page. This option can be rewrote via register shortcode "redirect" attribute', 'forumwp' ),
+								),
 							),
 						),
 						'forums'            => array(

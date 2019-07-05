@@ -14,6 +14,7 @@ $last_name = ! empty( $_POST['last_name'] ) ? $_POST['last_name'] : ''; ?>
 
 	<form action="" method="post" name="fmwp-registration" id="fmwp-register">
 		<input type="hidden" name="fmwp-action" value="registration" />
+		<input type="hidden" name="redirect_to" value="<?php echo ! empty( $fmwp_registration_args['redirect'] ) ? esc_attr( $fmwp_registration_args['redirect'] ) : '' ?>" />
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-registration' ) ) ?>" />
 
 		<?php $login_error = FMWP()->forms()->has_error( 'user_login' ) ? 'fmwp-form-error-row' : ''; ?>

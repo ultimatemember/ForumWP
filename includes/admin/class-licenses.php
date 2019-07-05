@@ -185,8 +185,8 @@ if ( ! class_exists( 'fmwp\admin\Licenses' ) ) {
 				}
 
 				// Get site counts
-				$site_count = $license_data->site_count;
-				$license_limit = $license_data->license_limit;
+				$site_count = isset( $license_data->site_count ) ? $license_data->site_count : 0;
+				$license_limit = isset( $license_data->license_limit ) ? $license_data->site_count : 0;
 
 				// If unlimited
 				if ( 0 == $license_limit ) {

@@ -87,7 +87,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			add_action( 'wp_login_failed', array( &$this, 'login_failed' ) );
 
 			add_filter( 'authenticate', array( &$this, 'verify_username_password' ), 1, 3 );
-			add_filter( 'login_redirect', array( &$this, 'after_login_redirect' ), 10, 3 );
 			add_action( 'template_redirect', array( &$this, 'custom_logout_handler' ), 1 );
 		}
 
@@ -513,8 +512,26 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( is_user_logged_in() ) {
 				return __( 'You are already logged in', 'forumwp' );
 			}
+
 			$self_redirect = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-			$redirect = ! empty( $_GET['redirect_to'] ) ? urldecode( $_GET['redirect_to'] ) : $self_redirect;
+			$default_redirect = $self_redirect;
+			$login_redirect = FMWP()->options()->get( 'login_redirect' );
+			if ( ! empty( $login_redirect ) ) {
+				$default_redirect = $login_redirect;
+			}
+
+			$default_args = apply_filters( 'fmwp_login_shortcode_default_args', array(
+				'redirect'  => $default_redirect,
+				'is_popup'  => false,
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			if ( ! empty( $args['is_popup'] ) ) {
+				$redirect = $self_redirect;
+			} else {
+				$redirect = ! empty( $_GET['redirect_to'] ) ? urldecode( $_GET['redirect_to'] ) : $args['redirect'];
+			}
 
 			$content = '<div id="fmwp-login-form-wrapper">';
 
@@ -522,7 +539,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				$content .= '<span id="fmwp-login-form-notice">' . __( 'Invalid username, email address or incorrect password.', 'forumwp' ) . '</span>';
 			}
 
-			$args = array(
+			$login_args = array(
 				'echo'           => false,
 				'remember'       => true,
 				'redirect'       => $redirect,
@@ -539,7 +556,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				'value_remember' => false
 			);
 
-			$content .= wp_login_form( $args );
+			$content .= wp_login_form( $login_args );
 
 			$content .= '<span id="fmwp-rp-link"><a href="' . wp_lostpassword_url( get_permalink() ) . '" title="' . esc_attr( 'Forgot Password?', 'forumwp' ) . '">' . __( 'Forgot Password?', 'forumwp' ) . '</a></span><div class="clear"></div>';
 
@@ -563,9 +580,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			global $wp_query;
 
+			$default_redirect = '';
+			$register_redirect = FMWP()->options()->get( 'register_redirect' );
+			if ( ! empty( $register_redirect ) ) {
+				$default_redirect = $register_redirect;
+			}
+
 			$default_args = apply_filters( 'fmwp_registration_shortcode_default_args', array(
 				'first_name'    => 'show',
 				'last_name'     => 'show',
+				'redirect'      => $default_redirect,
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -806,8 +830,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					wp_signon( array( 'user_login' => $user_login, 'user_password' => $user_pass ) );
 
 					//redirect to profile page
-					$profile_link = FMWP()->user()->get_profile_link( get_current_user_id() );
-					wp_redirect( $profile_link );
+					$redirect = FMWP()->user()->get_profile_link( get_current_user_id() );
+					if ( ! empty( $_POST['redirect_to'] ) ) {
+						$redirect = $_POST['redirect_to'];
+					}
+
+					wp_safe_redirect( $redirect );
 					exit;
 				}
 			}
@@ -980,26 +1008,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				if ( ! empty( $postid ) && $postid == FMWP()->common()->get_preset_page_id( 'login' ) ) {
 					$logout_link = add_query_arg( array( 'login' => 'failed' ), FMWP()->common()->get_preset_page_link( 'login' ) );
 					exit( wp_redirect( $logout_link ) );
-				}
-			}
-		}
-
-
-		/**
-		 * @param $redirect_to
-		 * @param $requested_redirect_to
-		 * @param $user
-		 *
-		 * @return string
-		 */
-		function after_login_redirect( $redirect_to, $requested_redirect_to, $user ) {
-			if ( is_wp_error( $user ) ) {
-				return $redirect_to;
-			} else {
-				if ( user_can( $user, 'fmwp_backend_login_redirect' ) ) {
-					return get_admin_url();
-				} else {
-					return FMWP()->user()->get_profile_link( $user->ID );
 				}
 			}
 		}

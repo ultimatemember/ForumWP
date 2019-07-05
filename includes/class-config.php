@@ -65,6 +65,8 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'module_likes_on'               => true,
 				'module_subscriptions_on'       => true,
 				'default_role'                  => 'fmwp_participant',
+				'login_redirect'                => '',
+				'register_redirect'             => '',
 				'pagination_layout'             => '1',
 				'pagination_extra_pages'        => 2,
 				'forum_categories'              => true,
@@ -110,7 +112,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'fmwp_see_admin_menu',
 					'fmwp_see_reports',
 					'fmwp_remove_reports',
-					'fmwp_backend_login_redirect',
 
 					'edit_fmwp_forum',
 					'read_fmwp_forum',
@@ -311,7 +312,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'fmwp_see_admin_menu',
 					'fmwp_see_reports',
 					'fmwp_remove_reports',
-					'fmwp_backend_login_redirect',
 
 					'fmwp_post_reply',
 					'fmwp_edit_own_reply',
@@ -384,7 +384,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'fmwp_see_admin_menu',
 					'fmwp_see_reports',
 					'fmwp_remove_reports',
-					'fmwp_backend_login_redirect',
 
 					'edit_fmwp_topic',
 					'read_fmwp_topic',
@@ -458,8 +457,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'fmwp_see_admin_menu',
 				'fmwp_see_reports',
 				'fmwp_remove_reports',
-
-				'fmwp_backend_login_redirect',
 
 				'edit_fmwp_forum',
 				'read_fmwp_forum',
