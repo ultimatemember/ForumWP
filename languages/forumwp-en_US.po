@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ForumWP\n"
-"POT-Creation-Date: 2019-07-04 18:27+0300\n"
-"PO-Revision-Date: 2019-07-04 18:28+0300\n"
+"POT-Creation-Date: 2019-07-05 18:23+0300\n"
+"PO-Revision-Date: 2019-07-05 18:23+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -59,7 +59,7 @@ msgid "Spam"
 msgstr ""
 
 #: includes/admin/class-columns.php:189 includes/admin/class-menu.php:52
-#: includes/admin/class-settings.php:195
+#: includes/admin/class-settings.php:209
 #: includes/admin/templates/dashboard/general.php:24
 #: includes/admin/templates/dashboard/general.php:253
 #: includes/admin/templates/reply/creator.php:38
@@ -72,7 +72,7 @@ msgid "Topics"
 msgstr ""
 
 #: includes/admin/class-columns.php:190 includes/admin/class-menu.php:57
-#: includes/admin/class-settings.php:199
+#: includes/admin/class-settings.php:213
 #: includes/admin/templates/dashboard/general.php:29
 #: includes/admin/templates/dashboard/general.php:292
 #: includes/admin/templates/reply/creator.php:44
@@ -99,7 +99,7 @@ msgstr ""
 msgid "Visibility"
 msgstr ""
 
-#: includes/admin/class-columns.php:256 includes/admin/class-settings.php:233
+#: includes/admin/class-columns.php:256 includes/admin/class-settings.php:247
 #: includes/admin/templates/topic/attributes.php:48
 #: includes/class-functions.php:174 includes/common/class-common.php:148
 #: templates/archive-forum-header.php:12
@@ -232,7 +232,7 @@ msgid ""
 msgstr ""
 
 #: includes/admin/class-menu.php:35 includes/admin/class-menu.php:46
-#: includes/admin/class-settings.php:176
+#: includes/admin/class-settings.php:190
 #: includes/admin/templates/dashboard/general.php:19
 #: includes/admin/templates/dashboard/general.php:127
 #: includes/class-functions.php:173
@@ -243,7 +243,7 @@ msgstr ""
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-menu.php:48 includes/admin/class-settings.php:181
+#: includes/admin/class-menu.php:48 includes/admin/class-settings.php:195
 #: includes/class-functions.php:314 includes/class-functions.php:330
 #: templates/forum-popup.php:21
 msgid "Forum Categories"
@@ -376,132 +376,152 @@ msgid ""
 "ability for users create topics and replies with HTML tags"
 msgstr ""
 
-#: includes/admin/class-settings.php:182
+#: includes/admin/class-settings.php:177
+msgid "Login Redirect"
+msgstr ""
+
+#: includes/admin/class-settings.php:178
+msgid ""
+"If empty user will be redirected to the same page. This option can be "
+"rewritten via login shortcode \"redirect\" attribute"
+msgstr ""
+
+#: includes/admin/class-settings.php:184
+msgid "Registration Redirect"
+msgstr ""
+
+#: includes/admin/class-settings.php:185
+msgid ""
+"If empty user will be redirected to the Profile page. This option can be "
+"rewritten via register shortcode \"redirect\" attribute"
+msgstr ""
+
+#: includes/admin/class-settings.php:196
 msgid "Enable categories for forums"
 msgstr ""
 
-#: includes/admin/class-settings.php:189
+#: includes/admin/class-settings.php:203
 msgid "Default Forum"
 msgstr ""
 
-#: includes/admin/class-settings.php:190
+#: includes/admin/class-settings.php:204
 msgid ""
 "When you create a topic from all topics list it will be added to the default "
 "forum"
 msgstr ""
 
-#: includes/admin/class-settings.php:205
+#: includes/admin/class-settings.php:219
 msgid "Time between new replies"
 msgstr ""
 
-#: includes/admin/class-settings.php:211
+#: includes/admin/class-settings.php:225
 msgid "Reply deletion: sub-reply action to take"
 msgstr ""
 
-#: includes/admin/class-settings.php:213
+#: includes/admin/class-settings.php:227
 msgid "Delete all sub replies"
 msgstr ""
 
-#: includes/admin/class-settings.php:214
+#: includes/admin/class-settings.php:228
 msgid "Change sub replies' level"
 msgstr ""
 
-#: includes/admin/class-settings.php:216
+#: includes/admin/class-settings.php:230
 msgid ""
 "When a reply to a topic is removed/deleted, what would you like to happen to "
 "replies to that reply (sub replies)?"
 msgstr ""
 
-#: includes/admin/class-settings.php:221
+#: includes/admin/class-settings.php:235
 msgid "Show user role tag on replies"
 msgstr ""
 
-#: includes/admin/class-settings.php:222
+#: includes/admin/class-settings.php:236
 msgid ""
 "If turned on the role of the user will appear to the right of their name on "
 "topic page"
 msgstr ""
 
-#: includes/admin/class-settings.php:227
+#: includes/admin/class-settings.php:241
 msgid "Permalinks"
 msgstr ""
 
-#: includes/admin/class-settings.php:239 includes/class-functions.php:218
+#: includes/admin/class-settings.php:253 includes/class-functions.php:218
 #: includes/common/class-common.php:159 templates/archive-topic-header.php:15
 msgid "Topic"
 msgstr ""
 
-#: includes/admin/class-settings.php:245 includes/class-functions.php:352
+#: includes/admin/class-settings.php:259 includes/class-functions.php:352
 msgid "Topic Tag"
 msgstr ""
 
-#: includes/admin/class-settings.php:251 includes/class-functions.php:255
+#: includes/admin/class-settings.php:265 includes/class-functions.php:255
 #: templates/js/reply-row.php:86 templates/js/reply-row.php:99
 #: templates/topic.php:176 templates/topic.php:179 templates/topic.php:230
 #: templates/topic.php:233
 msgid "Reply"
 msgstr ""
 
-#: includes/admin/class-settings.php:258
+#: includes/admin/class-settings.php:272
 #: includes/admin/templates/settings/emails-list-table.php:302
-#: templates/profile/edit-form.php:22 templates/registration.php:33
+#: templates/profile/edit-form.php:22 templates/registration.php:34
 msgid "Email"
 msgstr ""
 
-#: includes/admin/class-settings.php:263
+#: includes/admin/class-settings.php:277
 msgid "Admin E-mail Address"
 msgstr ""
 
-#: includes/admin/class-settings.php:264 includes/admin/class-settings.php:276
+#: includes/admin/class-settings.php:278 includes/admin/class-settings.php:290
 msgid "e.g. admin@companyname.com"
 msgstr ""
 
-#: includes/admin/class-settings.php:269
+#: includes/admin/class-settings.php:283
 msgid "Mail appears from"
 msgstr ""
 
-#: includes/admin/class-settings.php:270
+#: includes/admin/class-settings.php:284
 msgid "e.g. Site Name"
 msgstr ""
 
-#: includes/admin/class-settings.php:275
+#: includes/admin/class-settings.php:289
 msgid "Mail appears from address"
 msgstr ""
 
-#: includes/admin/class-settings.php:294
+#: includes/admin/class-settings.php:308
 #, php-format
 msgid "%s modules"
 msgstr ""
 
-#: includes/admin/class-settings.php:312
+#: includes/admin/class-settings.php:326
 msgid "Enabled Modules"
 msgstr ""
 
-#: includes/admin/class-settings.php:319
+#: includes/admin/class-settings.php:333
 msgid "Modules"
 msgstr ""
 
-#: includes/admin/class-settings.php:334
+#: includes/admin/class-settings.php:348
 msgid "ForumWP License Key"
 msgstr ""
 
-#: includes/admin/class-settings.php:342
+#: includes/admin/class-settings.php:356
 msgid "Licenses"
 msgstr ""
 
-#: includes/admin/class-settings.php:636
+#: includes/admin/class-settings.php:650
 msgid "Subject Line"
 msgstr ""
 
-#: includes/admin/class-settings.php:637
+#: includes/admin/class-settings.php:651
 msgid "This is the subject line of the e-mail"
 msgstr ""
 
-#: includes/admin/class-settings.php:643
+#: includes/admin/class-settings.php:657
 msgid "Message Body"
 msgstr ""
 
-#: includes/admin/class-settings.php:644
+#: includes/admin/class-settings.php:658
 msgid "This is the content of the e-mail"
 msgstr ""
 
@@ -662,47 +682,47 @@ msgstr ""
 msgid "Save Changes"
 msgstr ""
 
-#: includes/class-config.php:93
+#: includes/class-config.php:95
 msgid "Forum Manager"
 msgstr ""
 
-#: includes/class-config.php:94
+#: includes/class-config.php:96
 msgid "Moderator"
 msgstr ""
 
-#: includes/class-config.php:95
+#: includes/class-config.php:97
 msgid "Participant"
 msgstr ""
 
-#: includes/class-config.php:96
+#: includes/class-config.php:98
 msgid "Spectator"
 msgstr ""
 
-#: includes/class-config.php:541
+#: includes/class-config.php:538
 msgid "Login"
 msgstr ""
 
-#: includes/class-config.php:544
+#: includes/class-config.php:541
 msgid "Registration"
 msgstr ""
 
-#: includes/class-config.php:547 templates/user_card.php:15
+#: includes/class-config.php:544 templates/user_card.php:15
 msgid "User Profile"
 msgstr ""
 
-#: includes/class-config.php:550
+#: includes/class-config.php:547
 msgid "All Forums"
 msgstr ""
 
-#: includes/class-config.php:553
+#: includes/class-config.php:550
 msgid "All Topics"
 msgstr ""
 
-#: includes/class-config.php:605
+#: includes/class-config.php:602
 msgid "Mention"
 msgstr ""
 
-#: includes/class-config.php:606
+#: includes/class-config.php:603
 msgid "Whether to send the user an email when his was mentioned"
 msgstr ""
 
@@ -1042,7 +1062,7 @@ msgstr ""
 #: includes/common/class-topic.php:834 includes/common/class-topic.php:867
 #: includes/common/class-topic.php:895 includes/common/class-topic.php:923
 #: includes/common/class-topic.php:949
-#: includes/frontend/class-shortcodes.php:880
+#: includes/frontend/class-shortcodes.php:908
 msgid "Invalid data"
 msgstr ""
 
@@ -1377,106 +1397,106 @@ msgstr ""
 msgid "Remove topic"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:514
-#: includes/frontend/class-shortcodes.php:561
+#: includes/frontend/class-shortcodes.php:513
+#: includes/frontend/class-shortcodes.php:578
 msgid "You are already logged in"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:522
+#: includes/frontend/class-shortcodes.php:539
 msgid "Invalid username, email address or incorrect password."
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:534
+#: includes/frontend/class-shortcodes.php:551
 msgid "Username or Email Address"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:535 templates/registration.php:63
+#: includes/frontend/class-shortcodes.php:552 templates/registration.php:64
 msgid "Password"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:536
+#: includes/frontend/class-shortcodes.php:553
 msgid "Remember Me"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:537
+#: includes/frontend/class-shortcodes.php:554
 msgid "Log In"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:544
+#: includes/frontend/class-shortcodes.php:561
 msgid "Forgot Password?"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:756
-#: includes/frontend/class-shortcodes.php:820
-#: includes/frontend/class-shortcodes.php:872
+#: includes/frontend/class-shortcodes.php:780
+#: includes/frontend/class-shortcodes.php:848
+#: includes/frontend/class-shortcodes.php:900
 msgid "Security issue, Please try again"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:760
+#: includes/frontend/class-shortcodes.php:784
 msgid "Login is empty"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:764
+#: includes/frontend/class-shortcodes.php:788
 msgid "A user with this username already exists"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:769
+#: includes/frontend/class-shortcodes.php:793
 msgid "Email is empty"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:773
+#: includes/frontend/class-shortcodes.php:797
 msgid "Email is invalid"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:776
+#: includes/frontend/class-shortcodes.php:800
 msgid "A user with this email already exists"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:781
+#: includes/frontend/class-shortcodes.php:805
 msgid "Password cannot be an empty"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:784
+#: includes/frontend/class-shortcodes.php:808
 msgid "Please confirm the password"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:789
+#: includes/frontend/class-shortcodes.php:813
 msgid "Sorry, passwords do not match!"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:824
+#: includes/frontend/class-shortcodes.php:852
 msgid "Empty User"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:832
+#: includes/frontend/class-shortcodes.php:860
 msgid "Empty Email"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:836
+#: includes/frontend/class-shortcodes.php:864
 msgid "Invalid email"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:839
+#: includes/frontend/class-shortcodes.php:867
 msgid "Email already exists"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:843
+#: includes/frontend/class-shortcodes.php:871
 msgid "Invalid user URL"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:876
+#: includes/frontend/class-shortcodes.php:904
 msgid "You do not have capability to create forums"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:886
+#: includes/frontend/class-shortcodes.php:914
 msgid "Name is required"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:890
+#: includes/frontend/class-shortcodes.php:918
 msgid "Description is required"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:961
+#: includes/frontend/class-shortcodes.php:989
 msgid ""
 "<strong>ERROR</strong>: Invalid username, email address or incorrect "
 "password."
@@ -1836,15 +1856,15 @@ msgstr ""
 msgid "Create"
 msgstr ""
 
-#: templates/profile/edit-form.php:17 templates/registration.php:21
+#: templates/profile/edit-form.php:17 templates/registration.php:22
 msgid "Username"
 msgstr ""
 
-#: templates/profile/edit-form.php:27 templates/registration.php:45
+#: templates/profile/edit-form.php:27 templates/registration.php:46
 msgid "First Name"
 msgstr ""
 
-#: templates/profile/edit-form.php:32 templates/registration.php:54
+#: templates/profile/edit-form.php:32 templates/registration.php:55
 msgid "Last Name"
 msgstr ""
 
@@ -1881,11 +1901,11 @@ msgstr ""
 msgid "Website:"
 msgstr ""
 
-#: templates/registration.php:75
+#: templates/registration.php:76
 msgid "Password Confirm"
 msgstr ""
 
-#: templates/registration.php:86
+#: templates/registration.php:87
 msgid "Sign Up"
 msgstr ""
 
