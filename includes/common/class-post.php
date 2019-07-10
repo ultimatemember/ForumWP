@@ -77,13 +77,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 			$safe_content = '';
 			if ( $orig_content = trim( $_POST['content'] ) ) {
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-
-				$safe_content = FMWP()->mention_links( $safe_content );
+				$safe_content = $this->sanitize_content( $orig_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
@@ -132,6 +126,65 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 			}
 
 			return $locked;
+		}
+
+
+		/**
+		 * Update post meta with mentions for send mentions email notification
+		 *
+		 * @param int $post_id
+		 * @param string $content
+		 */
+		function update_mentions( $post_id, $content ) {
+			$mentions = $this->parse_mentions( $content );
+
+			if ( ! empty( $mentions ) ) {
+				update_post_meta( $post_id, 'fmwp_mentions', $mentions );
+			}
+		}
+
+
+		/**
+		 * Get mentions user IDs
+		 *
+		 * @param $content
+		 *
+		 * @return mixed
+		 */
+		function parse_mentions( $content ) {
+			$content = $this->sanitize_content( $content );
+
+			preg_match_all( '/data-mention="(\d+)"/', $content, $matches );
+
+			$users = array();
+			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
+				foreach ( $matches[1] as $match ) {
+					$user = get_userdata( $match );
+					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
+						$users[] = $match;
+					}
+				}
+			}
+
+			return $users;
+		}
+
+
+		/**
+		 * Sanitize post content
+		 *
+		 * @param $content
+		 *
+		 * @return string
+		 */
+		function sanitize_content( $content ) {
+			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+				$content = stripslashes( $content );
+			} else {
+				$content = wp_kses( $content, 'post' );
+			}
+
+			return $content;
 		}
 	}
 }

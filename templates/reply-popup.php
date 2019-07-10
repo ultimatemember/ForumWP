@@ -38,7 +38,7 @@ FMWP()->get_template_part( 'js/single-reply' ); ?>
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-reply' ) ) ?>" />
 
 		<div id="fmwp-reply-popup-editors">
-			<div id="fmwp-reply-popup-editor">
+			<div id="fmwp-reply-popup-editor" data-editor-id="fmwpreplycontent">
 				<label>
 					<?php FMWP()->common()->render_editor( 'reply' ); ?>
 				</label>

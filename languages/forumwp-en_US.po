@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ForumWP\n"
-"POT-Creation-Date: 2019-07-05 18:23+0300\n"
-"PO-Revision-Date: 2019-07-05 18:23+0300\n"
+"POT-Creation-Date: 2019-07-10 14:06+0300\n"
+"PO-Revision-Date: 2019-07-10 14:06+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -29,7 +29,7 @@ msgstr ""
 #: includes/admin/class-columns.php:171
 #: includes/admin/templates/dashboard/general.php:220
 #: includes/admin/templates/dashboard/general.php:282
-#: includes/common/class-reply.php:1495 includes/common/class-topic.php:1198
+#: includes/common/class-reply.php:1487 includes/common/class-topic.php:1208
 msgid "Reported"
 msgstr ""
 
@@ -53,8 +53,8 @@ msgstr ""
 #: includes/admin/class-columns.php:166
 #: includes/admin/templates/dashboard/general.php:225
 #: includes/admin/templates/dashboard/general.php:287
-#: includes/common/class-reply.php:1491 includes/common/class-topic.php:41
-#: includes/common/class-topic.php:1194
+#: includes/common/class-reply.php:1483 includes/common/class-topic.php:41
+#: includes/common/class-topic.php:1204
 msgid "Spam"
 msgstr ""
 
@@ -95,13 +95,13 @@ msgid "Status"
 msgstr ""
 
 #: includes/admin/class-columns.php:193
-#: includes/admin/templates/forum/attributes.php:21 templates/new-forum.php:52
+#: includes/admin/templates/forum/attributes.php:21 templates/new-forum.php:51
 msgid "Visibility"
 msgstr ""
 
 #: includes/admin/class-columns.php:256 includes/admin/class-settings.php:247
 #: includes/admin/templates/topic/attributes.php:48
-#: includes/class-functions.php:174 includes/common/class-common.php:148
+#: includes/class-functions.php:174 includes/common/class-common.php:155
 #: templates/archive-forum-header.php:12
 msgid "Forum"
 msgstr ""
@@ -447,7 +447,7 @@ msgid "Permalinks"
 msgstr ""
 
 #: includes/admin/class-settings.php:253 includes/class-functions.php:218
-#: includes/common/class-common.php:159 templates/archive-topic-header.php:15
+#: includes/common/class-common.php:166 templates/archive-topic-header.php:15
 msgid "Topic"
 msgstr ""
 
@@ -551,7 +551,7 @@ msgid "Open"
 msgstr ""
 
 #: includes/admin/templates/dashboard/general.php:122
-#: includes/common/class-forum.php:45 templates/new-forum.php:57
+#: includes/common/class-forum.php:45 templates/new-forum.php:56
 msgid "Hidden"
 msgstr ""
 
@@ -563,8 +563,8 @@ msgid ""
 msgstr ""
 
 #: includes/admin/templates/dashboard/general.php:215
-#: includes/common/class-topic.php:40 includes/common/class-topic.php:1192
-#: includes/common/class-topic.php:1196
+#: includes/common/class-topic.php:40 includes/common/class-topic.php:1202
+#: includes/common/class-topic.php:1206
 msgid "Pending"
 msgstr ""
 
@@ -598,7 +598,7 @@ msgid ""
 msgstr ""
 
 #: includes/admin/templates/dashboard/general.php:277
-#: includes/common/class-forum.php:43 templates/new-forum.php:55
+#: includes/common/class-forum.php:43 templates/new-forum.php:54
 msgid "Public"
 msgstr ""
 
@@ -748,7 +748,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: includes/class-functions.php:179 includes/common/class-common.php:189
+#: includes/class-functions.php:179 includes/common/class-common.php:196
 msgid "Edit Forum"
 msgstr ""
 
@@ -809,7 +809,7 @@ msgstr ""
 msgid "Add New Topic"
 msgstr ""
 
-#: includes/class-functions.php:223 includes/common/class-common.php:202
+#: includes/class-functions.php:223 includes/common/class-common.php:209
 msgid "Edit Topic"
 msgstr ""
 
@@ -1035,33 +1035,33 @@ msgstr ""
 msgid "Unlocked"
 msgstr ""
 
-#: includes/common/class-forum.php:44 templates/new-forum.php:56
+#: includes/common/class-forum.php:44 templates/new-forum.php:55
 msgid "Private"
 msgstr ""
 
-#: includes/common/class-forum.php:205 includes/common/class-reply.php:340
+#: includes/common/class-forum.php:205 includes/common/class-reply.php:342
 #: includes/common/class-topic.php:479
 msgid "Empty Forum ID"
 msgstr ""
 
-#: includes/common/class-forum.php:209 includes/common/class-reply.php:570
-#: includes/common/class-reply.php:599 includes/common/class-topic.php:595
-#: includes/common/class-topic.php:625 includes/common/class-topic.php:751
+#: includes/common/class-forum.php:209 includes/common/class-reply.php:582
+#: includes/common/class-reply.php:611 includes/common/class-topic.php:605
+#: includes/common/class-topic.php:635 includes/common/class-topic.php:761
 msgid "Invalid action"
 msgstr ""
 
 #: includes/common/class-forum.php:295 includes/common/class-forum.php:325
 #: includes/common/class-forum.php:356 includes/common/class-forum.php:503
 #: includes/common/class-forum.php:560 includes/common/class-forum.php:588
-#: includes/common/class-reply.php:324 includes/common/class-reply.php:385
-#: includes/common/class-reply.php:429 includes/common/class-reply.php:458
-#: includes/common/class-reply.php:487 includes/common/class-reply.php:665
-#: includes/common/class-reply.php:693 includes/common/class-topic.php:532
-#: includes/common/class-topic.php:691 includes/common/class-topic.php:719
-#: includes/common/class-topic.php:773 includes/common/class-topic.php:803
-#: includes/common/class-topic.php:834 includes/common/class-topic.php:867
-#: includes/common/class-topic.php:895 includes/common/class-topic.php:923
-#: includes/common/class-topic.php:949
+#: includes/common/class-reply.php:326 includes/common/class-reply.php:392
+#: includes/common/class-reply.php:441 includes/common/class-reply.php:470
+#: includes/common/class-reply.php:499 includes/common/class-reply.php:677
+#: includes/common/class-reply.php:705 includes/common/class-topic.php:537
+#: includes/common/class-topic.php:701 includes/common/class-topic.php:729
+#: includes/common/class-topic.php:783 includes/common/class-topic.php:813
+#: includes/common/class-topic.php:844 includes/common/class-topic.php:877
+#: includes/common/class-topic.php:905 includes/common/class-topic.php:933
+#: includes/common/class-topic.php:959
 #: includes/frontend/class-shortcodes.php:908
 msgid "Invalid data"
 msgstr ""
@@ -1092,8 +1092,8 @@ msgstr ""
 msgid "Invalid forum ID"
 msgstr ""
 
-#: includes/common/class-forum.php:424 includes/common/class-reply.php:264
-#: includes/common/class-reply.php:269 includes/common/class-reply.php:539
+#: includes/common/class-forum.php:424 includes/common/class-reply.php:266
+#: includes/common/class-reply.php:271 includes/common/class-reply.php:551
 #: includes/common/class-topic.php:282
 msgid "Invalid reply"
 msgstr ""
@@ -1102,7 +1102,7 @@ msgstr ""
 msgid "You haven't an ability to edit this forum"
 msgstr ""
 
-#: includes/common/class-forum.php:457 includes/common/class-reply.php:334
+#: includes/common/class-forum.php:457 includes/common/class-reply.php:336
 msgid "You haven't capabilities to make this action"
 msgstr ""
 
@@ -1111,21 +1111,21 @@ msgid "Invalid Data"
 msgstr ""
 
 #: includes/common/class-forum.php:467 includes/common/class-forum.php:518
-#: includes/common/class-topic.php:487 includes/common/class-topic.php:547
+#: includes/common/class-topic.php:488 includes/common/class-topic.php:553
 msgid "Title is required"
 msgstr ""
 
 #: includes/common/class-forum.php:471 includes/common/class-forum.php:522
-#: includes/common/class-reply.php:344 includes/common/class-reply.php:400
-#: includes/common/class-topic.php:491 includes/common/class-topic.php:551
+#: includes/common/class-reply.php:347 includes/common/class-reply.php:408
+#: includes/common/class-topic.php:492 includes/common/class-topic.php:557
 msgid "Content is required"
 msgstr ""
 
-#: includes/common/class-forum.php:509 includes/common/class-topic.php:538
-#: includes/common/class-topic.php:697 includes/common/class-topic.php:725
-#: includes/common/class-topic.php:809 includes/common/class-topic.php:840
-#: includes/common/class-topic.php:873 includes/common/class-topic.php:901
-#: includes/common/class-topic.php:929 includes/common/class-topic.php:955
+#: includes/common/class-forum.php:509 includes/common/class-topic.php:543
+#: includes/common/class-topic.php:707 includes/common/class-topic.php:735
+#: includes/common/class-topic.php:819 includes/common/class-topic.php:850
+#: includes/common/class-topic.php:883 includes/common/class-topic.php:911
+#: includes/common/class-topic.php:939 includes/common/class-topic.php:965
 msgid "Topic ID is invalid"
 msgstr ""
 
@@ -1133,13 +1133,13 @@ msgstr ""
 msgid "You do not have the ability to edit this forum"
 msgstr ""
 
-#: includes/common/class-forum.php:533 includes/common/class-reply.php:409
-#: includes/common/class-topic.php:562
+#: includes/common/class-forum.php:533 includes/common/class-reply.php:421
+#: includes/common/class-topic.php:572
 msgid "Something is wrong with the data"
 msgstr ""
 
-#: includes/common/class-forum.php:615 includes/common/class-reply.php:1488
-#: includes/common/class-topic.php:1193
+#: includes/common/class-forum.php:615 includes/common/class-reply.php:1480
+#: includes/common/class-topic.php:1203
 msgid "Trashed"
 msgstr ""
 
@@ -1151,8 +1151,8 @@ msgstr ""
 msgid "Lock forum"
 msgstr ""
 
-#: includes/common/class-forum.php:670 includes/common/class-reply.php:1545
-#: includes/common/class-topic.php:1264
+#: includes/common/class-forum.php:670 includes/common/class-reply.php:1537
+#: includes/common/class-topic.php:1274
 msgid "Move to trash"
 msgstr ""
 
@@ -1204,95 +1204,95 @@ msgstr ""
 msgid "Subscribed Topics"
 msgstr ""
 
-#: includes/common/class-reply.php:330 includes/common/class-topic.php:591
-#: includes/common/class-topic.php:621 includes/common/class-topic.php:646
-#: includes/common/class-topic.php:667 includes/common/class-topic.php:747
+#: includes/common/class-reply.php:332 includes/common/class-topic.php:601
+#: includes/common/class-topic.php:631 includes/common/class-topic.php:656
+#: includes/common/class-topic.php:677 includes/common/class-topic.php:757
 msgid "Empty Topic ID"
 msgstr ""
 
-#: includes/common/class-reply.php:350
+#: includes/common/class-reply.php:357
 #, php-format
 msgid "You cannot leave replies faster than %s seconds"
 msgstr ""
 
-#: includes/common/class-reply.php:391 includes/common/class-reply.php:435
-#: includes/common/class-reply.php:464 includes/common/class-reply.php:493
-#: includes/common/class-reply.php:671 includes/common/class-reply.php:699
-#: includes/common/class-topic.php:779
+#: includes/common/class-reply.php:398 includes/common/class-reply.php:447
+#: includes/common/class-reply.php:476 includes/common/class-reply.php:505
+#: includes/common/class-reply.php:683 includes/common/class-reply.php:711
+#: includes/common/class-topic.php:789
 msgid "Reply ID is invalid"
 msgstr ""
 
-#: includes/common/class-reply.php:396 includes/common/class-reply.php:543
+#: includes/common/class-reply.php:403 includes/common/class-reply.php:555
 msgid "You do not have the ability to edit this reply"
 msgstr ""
 
-#: includes/common/class-reply.php:439
+#: includes/common/class-reply.php:451
 msgid "You do not have the ability to move this reply to trash"
 msgstr ""
 
-#: includes/common/class-reply.php:468
+#: includes/common/class-reply.php:480
 msgid "You do not have the ability to restore this reply"
 msgstr ""
 
-#: includes/common/class-reply.php:497
+#: includes/common/class-reply.php:509
 msgid "You do not have the ability to delete this reply"
 msgstr ""
 
-#: includes/common/class-reply.php:534
+#: includes/common/class-reply.php:546
 msgid "Invalid reply ID"
 msgstr ""
 
-#: includes/common/class-reply.php:566 includes/common/class-reply.php:595
-#: includes/common/class-reply.php:620 includes/common/class-reply.php:642
+#: includes/common/class-reply.php:578 includes/common/class-reply.php:607
+#: includes/common/class-reply.php:632 includes/common/class-reply.php:654
 msgid "Empty Reply ID"
 msgstr ""
 
-#: includes/common/class-reply.php:630 includes/common/class-topic.php:655
+#: includes/common/class-reply.php:642 includes/common/class-topic.php:665
 msgid "Something wrong with reports"
 msgstr ""
 
-#: includes/common/class-reply.php:653 includes/common/class-topic.php:678
+#: includes/common/class-reply.php:665 includes/common/class-topic.php:688
 msgid "Security Issue"
 msgstr ""
 
-#: includes/common/class-reply.php:675
+#: includes/common/class-reply.php:687
 msgid "You do not have the ability to mark this reply as spam"
 msgstr ""
 
-#: includes/common/class-reply.php:703
+#: includes/common/class-reply.php:715
 msgid "You do not have the ability to restore this reply from spam"
 msgstr ""
 
-#: includes/common/class-reply.php:868
+#: includes/common/class-reply.php:880
 #, php-format
 msgid "Reply To: %s"
 msgstr ""
 
-#: includes/common/class-reply.php:1533 includes/common/class-reply.php:1538
+#: includes/common/class-reply.php:1525 includes/common/class-reply.php:1530
 msgid "Edit reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1549 includes/common/class-topic.php:1268
+#: includes/common/class-reply.php:1541 includes/common/class-topic.php:1278
 msgid "Mark as spam"
 msgstr ""
 
-#: includes/common/class-reply.php:1553 includes/common/class-topic.php:1272
+#: includes/common/class-reply.php:1545 includes/common/class-topic.php:1282
 msgid "Isn't spam"
 msgstr ""
 
-#: includes/common/class-reply.php:1560
+#: includes/common/class-reply.php:1552
 msgid "Report reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1566
+#: includes/common/class-reply.php:1558
 msgid "Un-report reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1573
+#: includes/common/class-reply.php:1565
 msgid "Restore reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1574
+#: includes/common/class-reply.php:1566
 msgid "Remove reply"
 msgstr ""
 
@@ -1319,7 +1319,7 @@ msgstr ""
 msgid "Invalid topic ID"
 msgstr ""
 
-#: includes/common/class-topic.php:286 includes/common/class-topic.php:543
+#: includes/common/class-topic.php:286 includes/common/class-topic.php:548
 msgid "You do not have the ability to edit this topic"
 msgstr ""
 
@@ -1331,69 +1331,69 @@ msgstr ""
 msgid "Sorry, but this forum is locked"
 msgstr ""
 
-#: includes/common/class-topic.php:497
+#: includes/common/class-topic.php:502
 #, php-format
 msgid "You cannot create topics faster than %s seconds"
 msgstr ""
 
-#: includes/common/class-topic.php:701
+#: includes/common/class-topic.php:711
 msgid "You do not have the ability to mark this topic as spam"
 msgstr ""
 
-#: includes/common/class-topic.php:729
+#: includes/common/class-topic.php:739
 msgid "You do not have the ability to restore this topic from spam"
 msgstr ""
 
-#: includes/common/class-topic.php:783
+#: includes/common/class-topic.php:793
 msgid "You do not have the ability to move this topic to trash"
 msgstr ""
 
-#: includes/common/class-topic.php:813
+#: includes/common/class-topic.php:823
 msgid "You do not have the ability to restore this topic"
 msgstr ""
 
-#: includes/common/class-topic.php:844
+#: includes/common/class-topic.php:854
 msgid "You do not have the ability to delete this topic"
 msgstr ""
 
-#: includes/common/class-topic.php:853
+#: includes/common/class-topic.php:863
 msgid ""
 "Topic was deleted successfully. You will be redirected to the Forum page"
 msgstr ""
 
-#: includes/common/class-topic.php:1231 includes/common/class-topic.php:1236
+#: includes/common/class-topic.php:1241 includes/common/class-topic.php:1246
 msgid "Edit topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1245
+#: includes/common/class-topic.php:1255
 msgid "Unpin topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1249
+#: includes/common/class-topic.php:1259
 msgid "Pin topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1255
+#: includes/common/class-topic.php:1265
 msgid "Unlock topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1259
+#: includes/common/class-topic.php:1269
 msgid "Lock topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1279
+#: includes/common/class-topic.php:1289
 msgid "Report topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1285
+#: includes/common/class-topic.php:1295
 msgid "Un-report topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1292
+#: includes/common/class-topic.php:1302
 msgid "Restore topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1293
+#: includes/common/class-topic.php:1303
 msgid "Remove topic"
 msgstr ""
 
@@ -1636,9 +1636,6 @@ msgid "New forum"
 msgstr ""
 
 #: templates/archive-forum.php:25 templates/archive-forum.php:46
-#: templates/archive-topic.php:34 templates/archive-topic.php:72
-#: templates/archive-topic.php:126 templates/forum.php:38
-#: templates/forum.php:78 templates/forum.php:133
 msgid "Login to create"
 msgstr ""
 
@@ -1648,12 +1645,6 @@ msgstr ""
 
 #: templates/archive-topic-header.php:6 templates/js/topic-row.php:76
 msgid "Views"
-msgstr ""
-
-#: templates/archive-topic.php:29 templates/archive-topic.php:67
-#: templates/archive-topic.php:123 templates/forum.php:33
-#: templates/forum.php:73 templates/forum.php:130
-msgid "Create a new topic"
 msgstr ""
 
 #: templates/archive-topic.php:29 templates/archive-topic.php:34
@@ -1848,11 +1839,11 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: templates/new-forum.php:64
+#: templates/new-forum.php:63
 msgid "Categories"
 msgstr ""
 
-#: templates/new-forum.php:75
+#: templates/new-forum.php:74
 msgid "Create"
 msgstr ""
 

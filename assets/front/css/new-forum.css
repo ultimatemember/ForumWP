@@ -247,6 +247,10 @@
         width: 75%; }
         .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content input, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content select, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content textarea, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content #wp-fmwpforumcontent-wrap {
           width: 100%; }
+          .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content input .mce-btn button:hover, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content input .mce-btn button:active, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content select .mce-btn button:hover, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content select .mce-btn button:active, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content textarea .mce-btn button:hover, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content textarea .mce-btn button:active, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content #wp-fmwpforumcontent-wrap .mce-btn button:hover, .fmwp-new-forum-wrapper form .fmwp-form-line .fmwp-form-field-content #wp-fmwpforumcontent-wrap .mce-btn button:active {
+            color: inherit;
+            background: none;
+            border: none; }
       .fmwp-new-forum-wrapper form .fmwp-form-line.fmwp-submit-row label {
         margin: 0 10px 0 0;
         display: flex;

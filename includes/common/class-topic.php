@@ -483,12 +483,17 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				wp_send_json_error( __( 'Sorry, but this forum is locked', 'forumwp' ) );
 			}
 
+			$errors = array();
 			if ( empty( $request['title'] ) ) {
-				wp_send_json_error( __( 'Title is required', 'forumwp' ) );
+				$errors[] = array( 'field' => 'fmwp-topic-title', 'message' => __( 'Title is required', 'forumwp' ) );
 			}
 
 			if ( empty( $request['content'] ) ) {
-				wp_send_json_error( __( 'Content is required', 'forumwp' ) );
+				$errors[] = array( 'field' => 'wp-fmwptopiccontent-wrap', 'message' => __( 'Content is required', 'forumwp' ) );
+			}
+
+			if ( count( $errors ) ) {
+				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
 			$last_topic_time = get_user_meta( get_current_user_id(), 'fmwp_latest_topic_date', true );
@@ -543,12 +548,17 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to edit this topic', 'forumwp' ) );
 			}
 
+			$errors = array();
 			if ( empty( $topic_data['title'] ) ) {
-				wp_send_json_error( __( 'Title is required', 'forumwp' ) );
+				$errors[] = array( 'field' => 'fmwp-topic-title', 'message' => __( 'Title is required', 'forumwp' ) );
 			}
 
 			if ( empty( $topic_data['content'] ) ) {
-				wp_send_json_error( __( 'Content is required', 'forumwp' ) );
+				$errors[] = array( 'field' => 'wp-fmwptopiccontent-wrap', 'message' => __( 'Content is required', 'forumwp' ) );
+			}
+
+			if ( count( $errors ) ) {
+				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
 			$args = array(
@@ -1313,15 +1323,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'post_content'  => $data['content'],
 			);
 
-			if ( trim( $data['content'] ) ) {
-				$orig_content = trim( $data['content'] );
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-
-				$safe_content = FMWP()->mention_links( $safe_content );
+			if ( $orig_content = trim( $data['content'] ) ) {
+				$safe_content = $this->sanitize_content( $orig_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
@@ -1372,10 +1375,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					wp_remove_object_terms( $topic_id, $terms_ids, 'fmwp_topic_tag' );
 				}
 
-				$mentions = FMWP()->get_mentions( $orig_content );
-				if ( ! empty( $mentions ) ) {
-					update_post_meta( $topic_id, 'fmwp_mentions', $mentions );
-				}
+				$this->update_mentions( $topic_id, $orig_content );
 
 				if ( isset( $safe_content ) ) {
 					update_post_meta( $topic_id, 'fmwp_original_content', $orig_content );
@@ -1408,15 +1408,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'post_author'   => $author,
 			);
 
-			if ( trim( $data['content'] ) ) {
-				$orig_content = trim( $data['content'] );
-
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-				$safe_content = FMWP()->mention_links( $safe_content );
+			if ( $orig_content = trim( $data['content'] ) ) {
+				$safe_content = $this->sanitize_content( $orig_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
@@ -1455,10 +1448,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
 			}
 
-			$mentions = FMWP()->get_mentions( $orig_content );
-			if ( ! empty( $mentions ) ) {
-				update_post_meta( $topic_id, 'fmwp_mentions', $mentions );
-			}
+			$this->update_mentions( $topic_id, $orig_content );
 
 			if ( isset( $safe_content ) ) {
 				update_post_meta( $topic_id, 'fmwp_original_content', $orig_content );
@@ -1533,7 +1523,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						'meta_value'        => $topic_id,
 						'fields'            => 'ids',
 					);
-					$args = apply_filters( 'fmwp_ajax_get_replies_args', $args );
+					$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, $topic_id );
 
 					$replies = get_posts( $args );
 
@@ -2031,6 +2021,20 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			return $tags;
+		}
+
+
+		/**
+		 * @param int|\WP_Post $topic
+		 *
+		 * @return int
+		 */
+		function get_author_id( $topic ) {
+			if ( is_numeric( $topic ) ) {
+				$topic = get_post( $topic );
+			}
+
+			return $topic->post_author;
 		}
 
 

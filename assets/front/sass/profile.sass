@@ -58,7 +58,7 @@ body.#{$prefix}page-profile
         .#{$profile}username
           font-weight: bold
           font-size: 1.5em
-          margin: 0 10px 0 0
+          margin: 0 10px 5px 0
           padding: 0
           text-align: left
         .#{$profile}user-stats
@@ -67,8 +67,9 @@ body.#{$prefix}page-profile
             margin: 0
         .#{$profile}user-top-info
           font-size: 1em
+          margin: 0 0 5px 0
           > :not(:last-child)
-            margin: 0 5px 0 0
+            margin: 0 10px 0 0
         .#{$profile}user-description
           margin: 0
       .#{$profile}tab-content
@@ -277,7 +278,7 @@ body.#{$prefix}page-profile
           border-bottom: 1px solid $border-color
           .#{$profile}user-top-info
             font-size: 1em
-            color: $sub-color
+            margin: 0 0 5px 0
           .#{$profile}info-line
             +flex( row, flex-start, top, nowrap )
             .#{$profile}avatar

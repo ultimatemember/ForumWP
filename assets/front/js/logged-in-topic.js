@@ -48,6 +48,7 @@ jQuery( document ).ready( function($) {
 				popup.show( 1, function() {
 					popup_textarea.focus();
 					fmwp_resize_popup();
+					fmwp_autocomplete_mentions();
 				});
 
 				popup.data( 'fmwp-target', 'topic-page' );
@@ -275,9 +276,13 @@ jQuery( document ).ready( function($) {
 				}
 
 				tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
+                tinymce.activeEditor.focus();
+                tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
+                tinymce.activeEditor.selection.collapse(false);
 			}
 
 			fmwp_resize_popup();
+			fmwp_autocomplete_mentions();
 		});
 	});
 
@@ -320,6 +325,7 @@ jQuery( document ).ready( function($) {
 				popup.show( 1, function() {
 					popup_textarea.focus();
 					fmwp_resize_popup();
+					fmwp_autocomplete_mentions();
 				});
 			},
 			error: function( data ) {
@@ -611,30 +617,30 @@ jQuery( document ).ready( function($) {
 	});
 
 
-    $( document.body ).on( 'click', '.fmwp-mark-spam-topic', function(e) {
-        e.preventDefault();
-        var obj = $(this);
-        var topic_row = $(this).closest('.fmwp-topic-base');
-        var topic_id = topic_row.data('topic_id');
+	$( document.body ).on( 'click', '.fmwp-mark-spam-topic', function(e) {
+		e.preventDefault();
+		var obj = $(this);
+		var topic_row = $(this).closest('.fmwp-topic-base');
+		var topic_id = topic_row.data('topic_id');
 
-        wp.ajax.send( 'fmwp_mark_spam_topic', {
-            data: {
-                topic_id: topic_id,
-                nonce: fmwp_front_data.nonce
-            },
-            success: function( data ) {
-                fmwp_rebuild_dropdown( data, obj );
-                topic_row.data('spam', true);
-            },
-            error: function( data ) {
-                console.log( data );
-                $(this).fmwp_notice({
-                    message: data,
-                    type: 'error'
-                });
-            }
-        });
-    });
+		wp.ajax.send( 'fmwp_mark_spam_topic', {
+			data: {
+				topic_id: topic_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				fmwp_rebuild_dropdown( data, obj );
+				topic_row.data('spam', true);
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+			}
+		});
+	});
 
 
 	$( document.body ).on( 'click', '.fmwp-lock-topic', function(e) {

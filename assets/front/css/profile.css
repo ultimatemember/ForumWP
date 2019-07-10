@@ -159,7 +159,7 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
       body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-profile-top-content .fmwp-profile-username {
         font-weight: bold;
         font-size: 1.5em;
-        margin: 0 10px 0 0;
+        margin: 0 10px 5px 0;
         padding: 0;
         text-align: left; }
       body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-profile-top-content .fmwp-profile-user-stats {
@@ -171,9 +171,10 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
         body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-profile-top-content .fmwp-profile-user-stats span {
           margin: 0; }
       body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-profile-top-content .fmwp-profile-user-top-info {
-        font-size: 1em; }
+        font-size: 1em;
+        margin: 0 0 5px 0; }
         body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-profile-top-content .fmwp-profile-user-top-info > :not(:last-child) {
-          margin: 0 5px 0 0; }
+          margin: 0 10px 0 0; }
       body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-profile-top-content .fmwp-profile-user-description {
         margin: 0; }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-profile-tab-content {
@@ -1179,7 +1180,7 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
       border-bottom: 1px solid #eee; }
       body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-general-info .fmwp-profile-user-top-info {
         font-size: 1em;
-        color: #a3a3a3; }
+        margin: 0 0 5px 0; }
       body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-general-info .fmwp-profile-info-line {
         display: flex;
         flex-direction: row;

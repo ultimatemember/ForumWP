@@ -60,7 +60,7 @@ FMWP()->get_template_part( 'js/single-topic' ); ?>
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-topic' ) ) ?>" />
 
 		<div id="fmwp-topic-popup-editors">
-			<div id="fmwp-topic-popup-editor">
+			<div id="fmwp-topic-popup-editor" data-editor-id="fmwptopiccontent">
 				<label>
 					<?php FMWP()->common()->render_editor( 'topic' ); ?>
 				</label>

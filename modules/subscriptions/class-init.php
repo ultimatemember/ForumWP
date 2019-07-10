@@ -217,14 +217,15 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 
 				$subscribers = array_merge( $topic_subscribers, $forum_subscribers );
 				$subscribers = array_unique( $subscribers );
+				$subscribers = array_diff( $subscribers, array( $post->post_author ) );
 
 				if ( ! empty( $subscribers ) ) {
 					foreach ( $subscribers as $user_id ) {
 						$userdata = get_userdata( $user_id );
 
 						$args = array(
-							'reply_author_name' => FMWP()->user()->display_name( $author ),
-							'reply_author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
+							'author_name' => FMWP()->user()->display_name( $author ),
+							'author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
 							'reply_content'     => $post->post_content,
 							'reply_url'         => get_permalink( $post_id ),
 							'topic_title'       => $topic->post_title,
@@ -233,7 +234,7 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 							'topic_url'         => get_permalink( $topic_id ),
 							'login_url'         => FMWP()->common()->get_preset_page_link( 'login' ),
 							'site_name'         => get_bloginfo( 'name' ),
-							'site_url'      => get_bloginfo( 'url' ),
+							'site_url'          => get_bloginfo( 'url' ),
 						);
 						FMWP()->mail()->send( $userdata->user_email, 'new_reply', $args );
 					}
@@ -256,21 +257,23 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 				$forum = get_post( $forum_id );
 
 				$subscribers = FMWP()->forum()->get_subscribers( $forum_id );
+				$subscribers = array_diff( $subscribers, array( $post->post_author ) );
+
 				if ( ! empty( $subscribers ) ) {
 					foreach ( $subscribers as $user_id ) {
 						$userdata = get_userdata( $user_id );
 
 						$args = array(
-							'topic_author_name' => FMWP()->user()->display_name( $author ),
-							'topic_author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
-							'topic_content'     => $post->post_content,
-							'topic_url'         => get_permalink( $post_id ),
-							'topic_title'       => $post->post_title,
-							'forum_name'        => $forum->post_title,
-							'forum_url'         => get_permalink( $forum_id ),
-							'login_url'         => FMWP()->common()->get_preset_page_link( 'login' ),
-							'site_name'         => get_bloginfo( 'name' ),
-							'site_url'          => get_bloginfo( 'url' ),
+							'author_name'   => FMWP()->user()->display_name( $author ),
+							'author_url'    => FMWP()->user()->get_profile_link( $author->ID ),
+							'topic_content' => $post->post_content,
+							'topic_url'     => get_permalink( $post_id ),
+							'topic_title'   => $post->post_title,
+							'forum_name'    => $forum->post_title,
+							'forum_url'     => get_permalink( $forum_id ),
+							'login_url'     => FMWP()->common()->get_preset_page_link( 'login' ),
+							'site_name'     => get_bloginfo( 'name' ),
+							'site_url'      => get_bloginfo( 'url' ),
 						);
 						FMWP()->mail()->send( $userdata->user_email, 'new_topic', $args );
 					}

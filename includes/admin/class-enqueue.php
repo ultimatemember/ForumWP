@@ -52,10 +52,15 @@ if ( ! class_exists( 'fmwp\admin\Enqueue' ) ) {
 		function admin_scripts() {
 			wp_register_script( 'fmwp-global', $this->js_url . 'global' . FMWP()->scrips_prefix . '.js', array( 'jquery', 'wp-util' ), fmwp_version, true );
 			wp_register_script( 'fmwp-common', $this->js_url . 'common' . FMWP()->scrips_prefix . '.js', array( 'jquery', 'wp-color-picker' ), fmwp_version, true );
-			wp_register_script( 'fmwp-forms', $this->js_url . 'forms' . FMWP()->scrips_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), fmwp_version, true );
+
+			wp_register_script( 'fmwp-helptip', fmwp_url . 'assets/common/js/helptip' . FMWP()->scrips_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), fmwp_version, true );
+
+			wp_register_script( 'fmwp-forms', $this->js_url . 'forms' . FMWP()->scrips_prefix . '.js', array( 'jquery', 'fmwp-helptip' ), fmwp_version, true );
+
+			wp_register_style( 'fmwp-helptip', fmwp_url . 'assets/common/css/helptip' . FMWP()->scrips_prefix . '.css', array( 'dashicons' ), fmwp_version );
 
 			wp_register_style( 'fmwp-common', $this->css_url .'common' . FMWP()->scrips_prefix . '.css', array( 'wp-color-picker' ), fmwp_version );
-			wp_register_style( 'fmwp-forms', $this->css_url . 'forms' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
+			wp_register_style( 'fmwp-forms', $this->css_url . 'forms' . FMWP()->scrips_prefix . '.css', array( 'fmwp-helptip' ), fmwp_version );
 
 			wp_register_style( 'fmwp-dashboard-general', $this->css_url . 'dashboard.general' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 

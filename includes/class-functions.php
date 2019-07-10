@@ -459,62 +459,6 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		}
 
 
-		/**
-		 * Convert mentions
-		 *
-		 * @param $content
-		 *
-		 * @return mixed
-		 */
-		function mention_links( $content ) {
-			preg_match_all( '/\@([\w]+)/', $content, $matches );
-
-			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
-				foreach ( $matches[1] as $match ) {
-					$user = get_user_by( 'login', $match );
-					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
-
-						$args = apply_filters( 'fmwp_mention_link_args', array(), $user );
-						$tag_args = array();
-						foreach ( $args as $arg => $value ) {
-							$value = esc_attr( $value );
-							$tag_args[] = "{$arg}=\"{$value}\"";
-						}
-
-						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link fmwp-mention-link" ' . implode( ' ', $tag_args ) . '>@' . $match . '</a>';
-						$content = str_replace( '@' . $match, $link, $content );
-					}
-				}
-			}
-
-			return $content;
-		}
-
-
-		/**
-		 * Get mentions user IDs
-		 *
-		 * @param $content
-		 *
-		 * @return mixed
-		 */
-		function get_mentions( $content ) {
-			preg_match_all( '/\@([\S]+)/', $content, $matches );
-
-			$users = array();
-			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
-				foreach ( $matches[1] as $match ) {
-					$user = get_user_by( 'login', $match );
-					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
-						$users[] = $user->ID;
-					}
-				}
-			}
-
-			return $users;
-		}
-
-
 		function is_topic_page() {
 			return is_singular( array( 'fmwp_topic' ) );
 		}
@@ -642,6 +586,49 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		function undash( $slug ) {
 			$slug = str_replace( '-', '_', $slug );
 			return $slug;
+		}
+
+
+		/**
+		 * @param $tip
+		 * @param bool $allow_html
+		 * @param bool $echo
+		 *
+		 * @return false|string
+		 */
+		function helptip( $tip, $allow_html = false, $echo = true ) {
+
+		    wp_enqueue_script( 'fmwp-helptip' );
+		    wp_enqueue_style( 'fmwp-helptip' );
+
+			if ( $allow_html ) {
+				$tip = htmlspecialchars( wp_kses( html_entity_decode( $tip ), array(
+					'br'     => array(),
+					'em'     => array(),
+					'strong' => array(),
+					'small'  => array(),
+					'span'   => array(),
+					'ul'     => array(),
+					'li'     => array(),
+					'ol'     => array(),
+					'p'      => array(),
+				) ) );
+
+			} else {
+				$tip = esc_attr( $tip );
+			}
+
+			ob_start(); ?>
+
+			<span class="fmwp-helptip dashicons dashicons-editor-help" title="<?php echo $tip ?>"></span>
+
+			<?php if ( $echo ) {
+				ob_get_flush();
+				return '';
+			} else {
+				return ob_get_clean();
+			}
+
 		}
 	}
 }

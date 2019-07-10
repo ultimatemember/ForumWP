@@ -96,6 +96,8 @@ if ( ! class_exists( 'fmwp\frontend\Ajax_Hooks' ) ) {
 			### Function: Increment Topic Views
 			add_action( 'wp_ajax_fmwp_topic_views', array( FMWP()->topic(), 'ajax_increment_views' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_topic_views', array( FMWP()->topic(), 'ajax_increment_views' ) );
+
+			add_action( 'wp_ajax_fmwp_get_user_suggestions', array( FMWP()->user(), 'ajax_get_suggestions' ) );
 		}
 	}
 }

@@ -158,9 +158,12 @@
                 display: inline
           span.#{$topic}sort-wrapper
             margin-left: 10px
+            label
+              font-weight: normal
             .#{$topic}sort
               background: none
               border: solid 1px #ddd
+              font-weight: normal
       &.#{$topic}pinned
         .#{$topic}base-header
           .#{$topic}data
@@ -199,7 +202,6 @@
     padding: 15px 0
     +flex( column, flex-start, stretch, nowrap )
     .#{$topic}no-replies
-      text-align: center
       width: 100%
     +replies-wrapper('edit')
   .#{$topic}footer

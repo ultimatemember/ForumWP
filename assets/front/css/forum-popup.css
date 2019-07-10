@@ -73,6 +73,10 @@
           height: 100%; }
           #fmwp-forum-popup-wrapper form #fmwp-forum-popup-editors #fmwp-forum-popup-editor #wp-fmwpforumcontent-wrap #wp-fmwpforumcontent-editor-container textarea {
             height: calc( 100% - 40px); }
+          #fmwp-forum-popup-wrapper form #fmwp-forum-popup-editors #fmwp-forum-popup-editor #wp-fmwpforumcontent-wrap #wp-fmwpforumcontent-editor-container .mce-btn button:hover, #fmwp-forum-popup-wrapper form #fmwp-forum-popup-editors #fmwp-forum-popup-editor #wp-fmwpforumcontent-wrap #wp-fmwpforumcontent-editor-container .mce-btn button:active {
+            color: inherit;
+            background: none;
+            border: none; }
     #fmwp-forum-popup-wrapper form #fmwp-forum-popup-editors #fmwp-forum-popup-editor-preview {
       padding: 0 0 0 10px;
       width: 50%;

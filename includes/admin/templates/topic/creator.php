@@ -29,7 +29,7 @@ $replies_count = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $
 			<?php echo get_avatar( $author_id ); ?>
 		</div>
 		<div class="fmwp-metabox-label">
-			<a href="#" title="<?php echo esc_attr( $author->display_name ) ?>"><?php echo $author->display_name ?></a>
+			<a href="#" title="<?php echo esc_attr( FMWP()->user()->display_name( $author ) ) ?>"><?php echo FMWP()->user()->display_name( $author ) ?></a>
 		</div>
 	</div>
 </div>

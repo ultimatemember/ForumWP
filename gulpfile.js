@@ -69,6 +69,9 @@ function fontsmin() {
 exports.admin_js = js( 'admin' );
 exports.admin_css = css( 'admin' );
 exports.admin_min_css = min_css( 'admin' );
+exports.common_js = js( 'common' );
+exports.common_css = css( 'common' );
+exports.common_min_css = min_css( 'common' );
 exports.front_js = js( 'front' );
 exports.front_css = css( 'front' );
 exports.front_min_css = min_css( 'front' );
@@ -77,6 +80,10 @@ exports.fontsmin = fontsmin;
 
 function admin() {
 	parallel( js( 'admin' ), css( 'admin' ), min_css( 'admin' ) );
+}
+
+function common() {
+	parallel( js( 'common' ), css( 'common' ), min_css( 'common' ) );
 }
 
 function front() {
@@ -101,7 +108,7 @@ function common_js() {
 exports.common_css = common_css;
 exports.common_js = common_js;
 
-function common( done ) {
+function common_libs( done ) {
 	parallel( common_css, common_js );
 	done();
 }
@@ -113,10 +120,11 @@ function fonts() {
 exports.admin = admin;
 exports.front = front;
 exports.common = common;
+exports.common_libs = common_libs;
 exports.fonts = fonts;
 
 function defaultTask( done ) {
-	parallel( admin, front );
+	parallel( admin, front, common );
 	done();
 }
 exports.default = defaultTask;

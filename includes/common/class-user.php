@@ -23,6 +23,36 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		}
 
 
+		function ajax_get_suggestions() {
+			FMWP()->check_ajax_nonce();
+
+			$data = array();
+			$term = str_replace( '@', '', $_GET['term'] );
+			$term = urldecode( $term );
+
+			if ( empty( $term ) ) {
+				wp_send_json( $data );
+			}
+
+			global $wpdb;
+			$users = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->users} WHERE display_name LIKE %s", $term . '%' ), ARRAY_A );
+
+			if ( $users ) {
+				foreach ( $users as $k => $user ) {
+					if ( ! stristr( $user['display_name'], $term ) ) {
+						continue;
+					}
+					$data[ $user['ID'] ]['list_item'] = FMWP()->user()->get_avatar( $user['ID'], 'inline', '24' ) . $user['display_name'];
+					$data[ $user['ID'] ]['replace_item'] = '<a href="' . FMWP()->user()->get_profile_link( $user['ID'] ) . '" data-mention="' . $user['ID'] . '">' . $user['display_name'] . '</a>';
+				}
+			}
+
+			$data = array_unique( $data, SORT_REGULAR );
+
+			wp_send_json( $data );
+		}
+
+
 		/**
 		 * @param int $user_id
 		 * @param bool|string $tab
@@ -36,9 +66,6 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$user = get_userdata( $user_id );
 
 			$username = $user->user_login;
-			/*if ( is_email( $username ) ) {
-				$username = sanitize_user( $user->user_login );
-			}*/
 
 			if ( FMWP()->is_permalinks ) {
 				$link = user_trailingslashit( $profile_page_link ) . urlencode( $username );

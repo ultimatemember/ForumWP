@@ -69,6 +69,10 @@
           height: 100%; }
           #fmwp-topic-popup-wrapper form #fmwp-topic-popup-editors #fmwp-topic-popup-editor #wp-fmwptopiccontent-wrap #wp-fmwptopiccontent-editor-container textarea {
             height: calc( 100% - 40px); }
+          #fmwp-topic-popup-wrapper form #fmwp-topic-popup-editors #fmwp-topic-popup-editor #wp-fmwptopiccontent-wrap #wp-fmwptopiccontent-editor-container .mce-btn button:hover, #fmwp-topic-popup-wrapper form #fmwp-topic-popup-editors #fmwp-topic-popup-editor #wp-fmwptopiccontent-wrap #wp-fmwptopiccontent-editor-container .mce-btn button:active {
+            color: inherit;
+            background: none;
+            border: none; }
     #fmwp-topic-popup-wrapper form #fmwp-topic-popup-editors #fmwp-topic-popup-editor-preview {
       padding: 0 0 0 10px;
       width: 50%;

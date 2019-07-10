@@ -20,7 +20,8 @@ article.fmwp_forum
       .#{$forum}avatar
         width: 100px
         height: 100px
-        margin-right: 33px
+        margin-right: 20px
+        margin-bottom: 10px
         border-radius: 100%
         img
           border-radius: 100%
@@ -34,7 +35,7 @@ article.fmwp_forum
           +box-shadow
       .#{$forum}data
         +flex( column, flex-start, stretch, nowrap )
-        width: calc( 100% - 133px )
+        width: calc( 100% - 120px )
         &.#{$forum}no-avatar
           width: 100%
         .#{$forum}data-line
@@ -104,7 +105,8 @@ article.fmwp_forum
     .#{$forum}avatar
       width: 100px
       height: 100px
-      margin-right: 33px
+      margin-right: 20px
+      margin-bottom: 10px
       border-radius: 100%
       img
         border-radius: 100%
@@ -118,7 +120,7 @@ article.fmwp_forum
         +box-shadow
     .#{$forum}data
       +flex( column, flex-start, stretch, nowrap )
-      width: calc( 100% - 133px )
+      width: calc( 100% - 120px )
       .#{$forum}data-line
         +flex( row, flex-start, baseline, wrap )
         margin: 0 0 5px 0
@@ -182,6 +184,8 @@ article.fmwp_forum
       .#{$forum}sort-wrapper
         margin: 0 10px 0 0
         padding: 0
+        select, label
+          font-weight: normal
       .#{$forum}subscribe
         margin: 0 10px 0 0
         cursor: pointer
@@ -223,10 +227,13 @@ article.fmwp_forum
         .#{$forum}sort-wrapper
           margin: 0 10px 0 0
           padding: 0
+          select
+            font-weight: normal
           label
             +flex( row, flex-start, baseline, nowrap )
             margin: 0
             padding: 0
+            font-weight: normal
             span
               display: none
         .#{$forum}subscribe

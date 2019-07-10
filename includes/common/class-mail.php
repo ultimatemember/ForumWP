@@ -457,7 +457,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 */
 		function replace_placeholders( $content, $args ) {
 			$tags = array_map( function( $item ) {
-				return '{{' . $item . '}}';
+				return '{' . $item . '}';
 			}, array_keys( $args ) );
 			$tags_replace = array_values( $args );
 

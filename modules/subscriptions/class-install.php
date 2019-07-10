@@ -29,9 +29,9 @@ if ( ! class_exists( 'fmwpm\subscriptions\Install' ) ) {
 			//settings defaults
 			$this->settings_defaults = array(
 				'new_topic_on'  => true,
-				'new_topic_sub' => 'New Topic: {{topic_title}}',
+				'new_topic_sub' => 'New Topic: {topic_title}',
 				'new_reply_on'  => true,
-				'new_reply_sub' => 'New Reply in {{topic_title}}',
+				'new_reply_sub' => 'New Reply in {topic_title}',
 			);
 		}
 

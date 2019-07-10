@@ -11,9 +11,9 @@ jQuery( document ).ready( function($) {
 		if ( popup.is(':visible') ) {
 			popup_textarea.focus();
 
-            if ( typeof tinymce != "undefined" ) {
-                tinymce.execCommand('mceFocus',false,'fmwptopiccontent');
-            }
+			if ( typeof tinymce != "undefined" ) {
+				tinymce.execCommand('mceFocus',false,'fmwptopiccontent');
+			}
 			return;
 		}
 
@@ -45,7 +45,7 @@ jQuery( document ).ready( function($) {
 						editor.setContent( data.orig_content, {format : 'html'} );
 					}
 
-                    tinymce.execCommand('mceFocus',false,'fmwptopiccontent');
+					tinymce.execCommand('mceFocus',false,'fmwptopiccontent');
 				}
 
 				popup_textarea.val( data.orig_content ).trigger('keyup');
@@ -55,6 +55,8 @@ jQuery( document ).ready( function($) {
 
 				popup.show( 1, function() {
 					popup_textarea.focus();
+					fmwp_resize_popup();
+					fmwp_autocomplete_mentions();
 				});
 
 				popup.data( 'fmwp-target', 'forum-page' );
@@ -124,6 +126,8 @@ jQuery( document ).ready( function($) {
 
 		popup.show( 1, function() {
 			popup_textarea.focus();
+			fmwp_resize_popup();
+			fmwp_autocomplete_mentions();
 		});
 	});
 

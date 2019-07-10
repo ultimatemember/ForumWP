@@ -27,7 +27,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'init',  array( &$this, 'create_post_types' ), 1 );
 			add_action( 'init',  array( &$this, 'register_post_statuses' ), 2 );
 
-			add_action( 'template_redirect', array( &$this, 'remove_wpautop' ), 9999 );
+			//add_action( 'template_redirect', array( &$this, 'remove_wpautop' ), 9999 );
 
 			add_action( 'admin_bar_menu', array( &$this, 'toolbar_links' ), 999, 1 );
 			add_action( 'admin_bar_menu', array( &$this, 'new_cpt_links' ), 999, 1 );
@@ -56,9 +56,9 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @return array
 		 */
 		function filter_mce_buttons( $mce_buttons, $editor_id ) {
-			$mce_buttons = array_diff( $mce_buttons, array( 'alignright', 'alignleft', 'aligncenter', 'wp_adv', 'wp_more', 'fullscreen' ) );
+			$mce_buttons = array_diff( $mce_buttons, array( 'alignright', 'alignleft', 'aligncenter', 'wp_adv', 'wp_more', 'fullscreen', 'formatselect', 'spellchecker' ) );
+			$mce_buttons = apply_filters( 'fmwp_rich_text_editor_buttons', $mce_buttons, $editor_id, $this );
 
-			$mce_buttons = apply_filters( 'gform_rich_text_editor_buttons', $mce_buttons, $editor_id, $this );
 			return $mce_buttons;
 		}
 
@@ -89,7 +89,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 													editor.on( 'keyup paste mouseover', function (e) {
 													var content = editor.getContent( { format: 'html' } ).trim();
 													var textarea = jQuery( '#' + editor.id ); 
-													textarea.val( content ).trigger( 'keyup' ).trigger( 'paste' ).trigger( 'mouseover' );
+													textarea.val( content ).trigger( 'keyup' ).trigger( 'keypress' ).trigger( 'keydown' ).trigger( 'change' ).trigger( 'paste' ).trigger( 'mouseover' );
 												});}"
 				),
 			) );
@@ -106,8 +106,14 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		function mention_notification( $post_id ) {
 			$post = get_post( $post_id );
 
-			$topic_id = FMWP()->reply()->get_topic_id( $post_id );
-			$topic = get_post( $topic_id );
+			if ( $post->post_type == 'fmwp_reply' ) {
+				$topic_id = FMWP()->reply()->get_topic_id( $post_id );
+				$topic = get_post( $topic_id );
+			} elseif ( $post->post_type == 'fmwp_topic' ) {
+				$topic_id = $post_id;
+				$topic = $post;
+			}
+
 			$author = get_userdata( $post->post_author );
 			$users = get_post_meta( $post_id, 'fmwp_mentions', true );
 
@@ -120,11 +126,12 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						FMWP()->mail()->send( $userdata->user_email, 'mention', array(
 							'topic_url'     => get_permalink( $topic_id ),
 							'topic_title'   => $topic->post_title,
-							'reply_content' => $post->post_content,
+							'post_content'  => $post->post_content,
 							'login_url'     => $this->get_preset_page_link( 'login' ),
 							'site_name'     => get_bloginfo( 'name' ),
 							'site_url'      => get_bloginfo( 'url' ),
-							'display_name'  => $author->display_name,
+							'author_name'   => FMWP()->user()->display_name( $author ),
+							'author_url'    => FMWP()->user()->get_profile_link( $author->ID ),
 						) );
 					}
 				}
@@ -216,11 +223,11 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		/**
 		 * Remove wpautop filter for post content if it's FMWP core page
 		 */
-		function remove_wpautop() {
+		/*function remove_wpautop() {
 			if ( FMWP()->rewrite()->is_core_page( 'profile' ) ) {
 				remove_filter( 'the_content', 'wpautop' );
 			}
-		}
+		}*/
 
 
 		/**

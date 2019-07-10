@@ -85,7 +85,7 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 										<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n"
 											  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
 											  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
-											  data-mention="{{{<?php echo $item; ?>.mention}}}"
+											  data-mention="{{<?php echo $item; ?>.mention}}"
 											  data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>">
 											<i class="fas fmwp-fa-reply"></i>
 										</span>
@@ -98,7 +98,7 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 									<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class(); ?>"
 										  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
 										  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
-										  data-mention="{{{<?php echo $item; ?>.mention}}}"
+										  data-mention="{{<?php echo $item; ?>.mention}}"
 										  data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>">
 												<i class="fas fmwp-fa-reply"></i>
 									</span>

@@ -123,13 +123,15 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$dropdown_actions = $this->actions_list( $reply, get_current_user_id() );
 
+			$author_url = FMWP()->user()->get_profile_link( $author->ID );
+
 			$reply_args = array(
 				'reply_id'          => $reply->ID,
 				'post_parent'       => $reply->post_parent,
 				'content'           => nl2br( $reply->post_content ),
 				'permalink'         => get_permalink( $reply->ID ),
 				'author'            => FMWP()->user()->display_name( $author ),
-				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
+				'author_url'        => $author_url,
 				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
 				'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
 				'beauty_date'       => human_time_diff( strtotime( $reply->post_date ) ),
@@ -142,7 +144,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'answers'           => $child,
 				'more_answers'      => count( $child ) > 2 ? true : false,
 				'total_replies'     => $total_child,
-				'mention'           => '@' . $author->user_login,
+				'mention'           => '<a href="' . $author_url . '" data-mention="' . $author->ID . '">' . FMWP()->user()->display_name( $author ) . '</a>',
 				'is_trashed'        => $this->is_trashed( $reply->ID ),
 				'can_edit'          => $can_edit,
 				'author_tags'       => $this->get_author_tags( $reply ),
@@ -244,7 +246,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$response = array();
 
-			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args );
+			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, $_REQUEST['topic_id'] );
 
 			$replies = get_posts( $args );
 			if ( ! empty( $replies ) ) {
@@ -340,8 +342,13 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				wp_send_json_error( __( 'Empty Forum ID', 'forumwp' ) );
 			}
 
+			$errors = array();
 			if ( empty( $reply_data['content'] ) ) {
-				wp_send_json_error( __( 'Content is required', 'forumwp' ) );
+				$errors[] = array( 'field' => 'wp-fmwpreplycontent-wrap', 'message' => __( 'Content is required', 'forumwp' ) );
+			}
+
+			if ( count( $errors ) ) {
+				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
 			$last_reply_time = get_user_meta( get_current_user_id(), 'fmwp_latest_reply_date', true );
@@ -396,8 +403,13 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to edit this reply', 'forumwp' ) );
 			}
 
+			$errors = array();
 			if ( empty( $reply_data['content'] ) ) {
-				wp_send_json_error( __( 'Content is required', 'forumwp' ) );
+				$errors[] = array( 'field' => 'wp-fmwpreplycontent-wrap', 'message' => __( 'Content is required', 'forumwp' ) );
+			}
+
+			if ( count( $errors ) ) {
+				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
 			$args = array(
@@ -812,9 +824,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			);
 
 			if ( $this->is_child( $reply_id ) ) {
-				$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args );
+				$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args, $reply_id );
 			} else {
-				$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+				$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $reply_id );
 			}
 
 			$child_replies = get_posts( $args );
@@ -872,15 +884,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			);
 
 			$output['link'] = '';
-			if ( trim( $data['content'] ) ) {
-				$orig_content = trim( $data['content'] );
-
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-				$safe_content = FMWP()->mention_links( $safe_content );
+			if ( $orig_content = trim( $data['content'] ) ) {
+				$safe_content = $this->sanitize_content( $orig_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
@@ -903,10 +908,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$replies_count = empty( $replies_count ) ? 0 : $replies_count;
 			update_post_meta( $data['topic_id'], 'fmwp_count_replies', $replies_count + 1 );
 
-			$mentions = FMWP()->get_mentions( $orig_content );
-			if ( ! empty( $mentions ) ) {
-				update_post_meta( $reply_id, 'fmwp_mentions', $mentions );
-			}
+			$this->update_mentions( $reply_id, $orig_content );
 
 			if ( isset( $safe_content ) ) {
 				update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
@@ -930,15 +932,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'post_content'  => $data['content'],
 			);
 
-			if ( trim( $data['content'] ) ) {
-				$orig_content = trim( $data['content'] );
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-
-				$safe_content = FMWP()->mention_links( $safe_content );
+			if ( $orig_content = trim( $data['content'] ) ) {
+				$safe_content = $this->sanitize_content( $orig_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
@@ -949,10 +944,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$reply_id = wp_update_post( $args );
 
 			if ( ! is_wp_error( $reply_id ) ) {
-				$mentions = FMWP()->get_mentions( $orig_content );
-				if ( ! empty( $mentions ) ) {
-					update_post_meta( $reply_id, 'fmwp_mentions', $mentions );
-				}
+				$this->update_mentions( $reply_id, $orig_content );
 
 				if ( isset( $safe_content ) ) {
 					update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
@@ -1409,7 +1401,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'order'             => 'desc'
 			), $args );
 
-			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args );
+			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, null );
 
 			$bookmarks = get_posts( $args );
 			if ( empty( $bookmarks ) || is_wp_error( $bookmarks ) ) {
@@ -1441,7 +1433,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'order'             => 'desc'
 			), $args );
 
-			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args );
+			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, null );
 
 			$likes = get_posts( $args );
 			if ( empty( $likes ) || is_wp_error( $likes ) ) {

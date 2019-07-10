@@ -983,15 +983,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				'post_content'  => $data['content'],
 			);
 
-			if ( trim( $data['content'] ) ) {
-				$orig_content = trim( $data['content'] );
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-
-				$safe_content = FMWP()->mention_links( $safe_content );
+			if ( $orig_content = trim( $data['content'] ) ) {
+				$safe_content = $this->sanitize_content( $orig_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
@@ -1042,10 +1035,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					wp_remove_object_terms( $forum_id, $terms_ids, 'fmwp_forum_category' );
 				}
 
-				$mentions = FMWP()->get_mentions( $orig_content );
-				if ( ! empty( $mentions ) ) {
-					update_post_meta( $forum_id, 'fmwp_mentions', $mentions );
-				}
+				$this->update_mentions( $forum_id, $orig_content );
 
 				if ( isset( $safe_content ) ) {
 					update_post_meta( $forum_id, 'fmwp_original_content', $orig_content );
@@ -1076,15 +1066,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				'post_author'   => $author,
 			);
 
-			if ( trim( $data['content'] ) ) {
-				$orig_content = trim( $data['content'] );
-
-				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$safe_content = stripslashes( $orig_content );
-				} else {
-					$safe_content = wp_kses( $orig_content, 'post' );
-				}
-				$safe_content = FMWP()->mention_links( $safe_content );
+			if ( $orig_content = trim( $data['content'] ) ) {
+				$safe_content = $this->sanitize_content( $orig_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
@@ -1118,10 +1101,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				wp_set_post_terms( $forum_id, $ids, 'fmwp_forum_category' );
 			}
 
-			$mentions = FMWP()->get_mentions( $orig_content );
-			if ( ! empty( $mentions ) ) {
-				update_post_meta( $forum_id, 'fmwp_mentions', $mentions );
-			}
+			$this->update_mentions( $forum_id, $orig_content );
 
 			if ( isset( $safe_content ) ) {
 				update_post_meta( $forum_id, 'fmwp_original_content', $orig_content );

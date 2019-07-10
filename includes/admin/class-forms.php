@@ -308,9 +308,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 				$label = $label . '<span class="fmwp-req" title="'. esc_attr( 'Required', 'forumwp' ).'">*</span>';
 			}
 
-			$tooltip = ! empty( $data['tooltip'] ) ? $this->tooltip( $data['tooltip'], false, false ) : '';
+			$helptip = ! empty( $data['helptip'] ) ? FMWP()->helptip( $data['helptip'], false, false ) : '';
 
-			return "<label $for_attr>$label $tooltip</label>";
+			return "<label $for_attr>$label $helptip</label>";
 		}
 
 

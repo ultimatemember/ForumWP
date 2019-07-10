@@ -54,30 +54,35 @@ jQuery( document ).ready( function($) {
 
 		var ajax_action = data['fmwp-action'] === 'edit-topic' ? 'fmwp_edit_topic' : 'fmwp_create_topic';
 
+		form.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
+
 		wp.ajax.send( ajax_action, {
 			data: data,
 			success: function( data ) {
 				if ( ajax_action === 'fmwp_edit_topic' ) {
-
 					var target = popup.data( 'fmwp-target' );
-					//check target and make different actions
 
 					fmwp_edit_topic_cb( data, forum_id, topic_id, target );
 				} else {
 					fmwp_create_topic_cb( data, forum_id );
 				}
 
-                form[0].reset();
-                $('#fmwptopiccontent-preview').val('');
+				form[0].reset();
+				$('#fmwptopiccontent-preview').val('');
 			},
 			error: function( data ) {
-				console.log( data );
-				jQuery(this).fmwp_notice({
-					message: data,
-					type: 'error'
-				});
 
-				$('#fmwp-topic-popup-discard').trigger( 'click' );
+				if ( data.errors ) {
+					$.each( data.errors, function(i) {
+						jQuery( '#' + data.errors[i].field ).addClass('fmwp-error-field').attr('title', data.errors[i].message );
+					});
+				} else {
+					console.log( data );
+					$(this).fmwp_notice({
+						message: data,
+						type: 'error'
+					});
+				}
 			}
 		});
 	});

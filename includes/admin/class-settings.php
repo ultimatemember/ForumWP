@@ -78,7 +78,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'id'            => 'topic_tags',
 					'type'          => 'checkbox',
 					'label'         => __( 'Topic Tags', 'forumwp' ),
-					'tooltip'   => __( 'Enable tags for topics', 'forumwp' ),
+					'helptip'   => __( 'Enable tags for topics', 'forumwp' ),
 				),
 				array(
 					'id'            => 'topic_throttle',
@@ -91,7 +91,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'type'          => 'checkbox',
 					'size'          => 'small',
 					'label'         => __( 'Show forum title', 'forumwp' ),
-					'tooltip'       => __( 'Show forum title at individual topic page and at topics lists', 'forumwp' ),
+					'helptip'       => __( 'Show forum title at individual topic page and at topics lists', 'forumwp' ),
 				),
 			);
 
@@ -100,7 +100,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'id'            => 'ajax_increment_views',
 					'type'          => 'checkbox',
 					'label'         => __( 'Use AJAX To Update Views', 'forumwp' ),
-					'tooltip'       => __( 'There is an ability to count views via AJAX in some cases when WP cache is active', 'forumwp' ),
+					'helptip'       => __( 'There is an ability to count views via AJAX in some cases when WP cache is active', 'forumwp' ),
 				);
 			} else {
 				$topic_fields[] = array(
@@ -161,28 +161,28 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'type'      => 'select',
 									'size'      => 'small',
 									'label'     => __( 'Default Role', 'forumwp' ),
-									'tooltip'   => __( 'New members will get this forum role automatically', 'forumwp' ),
+									'helptip'   => __( 'New members will get this forum role automatically', 'forumwp' ),
 									'options'   => FMWP()->config()->get( 'custom_roles' ),
 								),
 								array(
 									'id'            => 'raw_html_enabled',
 									'type'          => 'checkbox',
 									'label'         => __( 'Enable raw HTML in topic/reply content', 'forumwp' ),
-									'tooltip'       => __( 'If enabled can be less secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
+									'helptip'       => __( 'If enabled can be less secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
 								),
 								array(
 									'id'        => 'login_redirect',
 									'type'      => 'text',
 									'size'      => 'small',
 									'label'     => __( 'Login Redirect', 'forumwp' ),
-									'tooltip'   => __( 'If empty user will be redirected to the same page. This option can be rewritten via login shortcode "redirect" attribute', 'forumwp' ),
+									'helptip'   => __( 'If empty user will be redirected to the same page. This option can be rewritten via login shortcode "redirect" attribute', 'forumwp' ),
 								),
 								array(
 									'id'        => 'register_redirect',
 									'type'      => 'text',
 									'size'      => 'small',
 									'label'     => __( 'Registration Redirect', 'forumwp' ),
-									'tooltip'   => __( 'If empty user will be redirected to the Profile page. This option can be rewritten via register shortcode "redirect" attribute', 'forumwp' ),
+									'helptip'   => __( 'If empty user will be redirected to the Profile page. This option can be rewritten via register shortcode "redirect" attribute', 'forumwp' ),
 								),
 							),
 						),
@@ -193,7 +193,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'id'            => 'forum_categories',
 									'type'          => 'checkbox',
 									'label'         => __( 'Forum Categories', 'forumwp' ),
-									'tooltip'       => __( 'Enable categories for forums', 'forumwp' ),
+									'helptip'       => __( 'Enable categories for forums', 'forumwp' ),
 								),
 								array(
 									'id'            => 'default_forum',
@@ -201,7 +201,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'size'          => 'medium',
 									'options'       => $forum_options,
 									'label'         => __( 'Default Forum', 'forumwp' ),
-									'tooltip'       => __( 'When you create a topic from all topics list it will be added to the default forum', 'forumwp' ),
+									'helptip'       => __( 'When you create a topic from all topics list it will be added to the default forum', 'forumwp' ),
 								),
 							)
 						),
@@ -227,13 +227,13 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 										'sub_delete'     => __( 'Delete all sub replies', 'forumwp' ),
 										'change_level'   => __( 'Change sub replies\' level', 'forumwp' ),
 									),
-									'tooltip'       => __( 'When a reply to a topic is removed/deleted, what would you like to happen to replies to that reply (sub replies)?', 'forumwp' ),
+									'helptip'       => __( 'When a reply to a topic is removed/deleted, what would you like to happen to replies to that reply (sub replies)?', 'forumwp' ),
 								),
 								array(
 									'id'            => 'reply_user_role',
 									'type'          => 'checkbox',
 									'label'         => __( 'Show user role tag on replies', 'forumwp' ),
-									'tooltip'       => __( 'If turned on the role of the user will appear to the right of their name on topic page', 'forumwp' ),
+									'helptip'       => __( 'If turned on the role of the user will appear to the right of their name on topic page', 'forumwp' ),
 								),
 							)
 						),
@@ -275,19 +275,19 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 							'id'        => 'admin_email',
 							'type'      => 'text',
 							'label'     => __( 'Admin E-mail Address', 'forumwp' ),
-							'tooltip'   => __( 'e.g. admin@companyname.com','forumwp' ),
+							'helptip'   => __( 'e.g. admin@companyname.com','forumwp' ),
 						),
 						array(
 							'id'        => 'mail_from',
 							'type'      => 'text',
 							'label'     => __( 'Mail appears from','forumwp' ),
-							'tooltip'   => __( 'e.g. Site Name','forumwp' ),
+							'helptip'   => __( 'e.g. Site Name','forumwp' ),
 						),
 						array(
 							'id'        => 'mail_from_addr',
 							'type'      => 'text',
 							'label'     => __( 'Mail appears from address','forumwp' ),
-							'tooltip'   => __( 'e.g. admin@companyname.com','forumwp' ),
+							'helptip'   => __( 'e.g. admin@companyname.com','forumwp' ),
 						)
 					)
 				),
@@ -316,7 +316,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 							'id'        => 'module_' . $slug . '_on',
 							'type'      => 'checkbox',
 							'label'     => $data['title'],
-							'tooltip'   => $data['description'],
+							'helptip'   => $data['description'],
 						);
 					}
 				}
@@ -642,20 +642,20 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'id'            => $email_key . '_on',
 					'type'          => 'checkbox',
 					'label'         => $email_notifications[ $email_key ]['title'],
-					'tooltip'       => $email_notifications[ $email_key ]['description'],
+					'helptip'       => $email_notifications[ $email_key ]['description'],
 				),
 				array(
 					'id'            => $email_key . '_sub',
 					'type'          => 'text',
 					'label'         => __( 'Subject Line', 'forumwp' ),
-					'tooltip'       => __( 'This is the subject line of the e-mail', 'forumwp' ),
+					'helptip'       => __( 'This is the subject line of the e-mail', 'forumwp' ),
 					'conditional'   => array( $email_key . '_on', '=', 1 ),
 				),
 				array(
 					'id'            => $email_key,
 					'type'          => 'email_template',
 					'label'         => __( 'Message Body', 'forumwp' ),
-					'tooltip'       => __( 'This is the content of the e-mail', 'forumwp' ),
+					'helptip'       => __( 'This is the content of the e-mail', 'forumwp' ),
 					'value'         => FMWP()->mail()->get_template( $email_key ),
 					'in_theme'      => $in_theme,
 					'conditional'   => array( $email_key . '_on', '=', 1 ),

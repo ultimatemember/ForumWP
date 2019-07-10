@@ -40,7 +40,6 @@ $visibility = ! empty( $request['fmwp_visibility'] ) ? $request['fmwp_visibility
 			<label for="fmwpforumcontent"><?php _e( 'Description', 'forumwp' ) ?></label>
 			<div class="fmwp-form-field-content">
 				<textarea name="fmwp-forum[content]" id="fmwpforumcontent"><?php echo ! empty( $request['content'] ) ? esc_textarea( $request['content'] ) : '' ?></textarea>
-				<?php /*FMWP()->common()->render_editor( 'forum', $content );*/ ?>
 
 				<?php if ( ! empty( $content_error ) ) { ?>
 					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'fmwp-forum[content]' ) ?></span>

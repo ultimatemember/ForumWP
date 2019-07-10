@@ -23,6 +23,8 @@
     .#{$prefix}sort-wrapper
       margin: 0 10px 0 0
       padding: 0
+      select, label
+        font-weight: normal
     .#{$topics}search
       +flex( row, flex-start, baseline, nowrap )
       label
@@ -54,10 +56,13 @@
       .#{$prefix}sort-wrapper
         margin: 0 10px 0 0
         padding: 0
+        select
+          font-weight: normal
         label
           +flex( row, flex-start, baseline, nowrap )
           margin: 0
           padding: 0
+          font-weight: normal
           span
             display: none
       .#{$prefix}search-toggle

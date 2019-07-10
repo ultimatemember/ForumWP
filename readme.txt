@@ -5,7 +5,7 @@ Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires at least: 4.7
 Tested up to: 5.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -44,6 +44,14 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 3. For more details, please visit the official [Documentation](http://docs.forumwpplugin.com/) page.
 
 == Changelog ==
+
+= 1.0.3: July 10, 2019 =
+
+* Optimized code for mentions
+* Changed email templates and placeholders
+* Changed mentions logic
+* Changed send port validation
+* Fixed CSS and JS issues
 
 = 1.0.2: July 5, 2019 =
 

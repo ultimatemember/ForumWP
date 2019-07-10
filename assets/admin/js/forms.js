@@ -1,17 +1,5 @@
-function fmwp_init_tooltips() {
-	var tooltips = jQuery( '.fmwp-tooltip' );
-	if ( tooltips.length > 0 ) {
-		tooltips.tooltip({
-			tooltipClass: "fmwp-tooltip",
-			content: function () {
-				return jQuery( this ).attr( 'title' );
-			}
-		});
-	}
-}
-
 jQuery( document ).ready( function() {
-	fmwp_init_tooltips();
+	fmwp_init_helptips();
 
 	/**
 	 * Media uploader

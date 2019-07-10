@@ -51,6 +51,8 @@
         border-color: $active-link
         background-color: $active-link
 
+  .#{$prefix}error-field
+    border: 1px solid #d8000c
   &.#{$prefix}ui-xs, &.#{$prefix}ui-s
     padding: 15px 5px
     height: 500px
@@ -86,3 +88,63 @@
   +flex( row, flex-end, baseline, nowrap )
   & > :not(:last-child)
     margin: 0 5px 0 0
+
+
+/* Autocomplete */
+##{$topic}popup-editor, ##{$reply}popup-editor
+  ul.ui-autocomplete
+    background: #fff !important
+    border: none !important
+    box-shadow: 0 1px 2px #ddd
+    list-style: none !important
+    border-top: 1px solid #eee !important
+    float: right
+    z-index: 5555 !important
+    margin: 0
+    padding: 0
+    max-height: 80px
+    overflow-y: auto
+    left: auto !important
+    right: 0
+    top: -208px !important
+
+  ul.ui-autocomplete li.ui-menu-item
+    list-style: none
+    color: #888 !important
+    font-size: 12px !important
+    padding: 8px !important
+    border: none !important
+    border-bottom: 1px solid #f9f9f9 !important
+    cursor: pointer !important
+    top: 0 !important
+    background: #fff !important
+    margin: 0 !important
+
+  ul.ui-autocomplete li.ui-menu-item:hover
+    color: #555 !important
+    border: none !important
+    border-bottom: 1px solid #f9f9f9 !important
+
+
+  ul.ui-autocomplete li.ui-menu-item:hover strong
+    color: #fff
+
+  ul.ui-autocomplete li span
+    color: #bbb !important
+    margin-left: 6px !important
+
+
+  ul.ui-autocomplete li strong
+    color: #666
+
+
+  ul.ui-autocomplete li img.avatar
+    vertical-align: middle
+    margin-right: 10px
+    max-width: 30px !important
+    border-radius: 3px
+    height: auto
+
+
+  .ui-helper-hidden-accessible
+    display: none
