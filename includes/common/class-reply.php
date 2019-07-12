@@ -49,7 +49,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				return $reply_link;
 			}
 
-			$reply_link = $topic_link . '#reply-' . $reply_id;
+			$reply_link = $topic_link . '#fmwp-reply-' . $reply_id;
 
 			return $reply_link;
 		}
@@ -270,6 +270,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( $search_by_anchor ) {
 				global $wpdb;
 
+				$scroll_to = $reply->ID;
+				$expand_child = false;
+
 				$left_join = '';
 				$where = '';
 				$topic_id = false;
@@ -286,8 +289,13 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				if ( $reply->post_parent != 0 ) {
 					$reply = get_post( $reply->post_parent );
 
+					$scroll_to = $reply->ID;
+					$expand_child = true;
+
 					if ( $reply->post_parent != 0 ) {
 						$reply = get_post( $reply->post_parent );
+
+						$scroll_to = $reply->ID;
 					}
 				}
 
@@ -354,6 +362,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					}
 				}
 
+				$next_page = floor( ( $above_count + 1 ) / FMWP()->options()->get_variable( 'replies_per_page' ) );
+				$next_page = ( $next_page == 0 ) ? 1 : $next_page;
+
+				$next_offset = ( $above_count + 1 ) - FMWP()->options()->get_variable( 'replies_per_page' ) * ( ( $above_count + 1 ) % $next_page );
+
 				$args = array_merge( $args, array(
 					'post_type'         => 'fmwp_reply',
 					'posts_per_page'    => $above_count + 1,
@@ -364,6 +377,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'order'             => $order,
 				) );
 			} else {
+
 				$args = array_merge( $args, array(
 					'post_type'         => 'fmwp_reply',
 					'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
@@ -373,6 +387,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'orderby'           => $orderby,
 					'order'             => $order,
 				) );
+
+				if ( ! empty( $_REQUEST['offset'] ) ) {
+					$args['offset'] = $_REQUEST['offset'];
+					$args['posts_per_page'] = FMWP()->options()->get_variable( 'replies_per_page' ) - $args['offset'];
+					$args['paged'] = 1;
+				}
 			}
 
 			$response = array();
@@ -386,7 +406,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				}
 			}
 
-			wp_send_json_success( array_values( $response ) );
+			if ( $search_by_anchor ) {
+				wp_send_json_success( array( 'replies' => array_values( $response ), 'scroll_to' => $scroll_to, 'expand_child' => $expand_child, 'next_page' => $next_page, 'next_offset' => $next_offset ) );
+			} else {
+				wp_send_json_success( array_values( $response ) );
+			}
 		}
 
 
@@ -400,6 +424,15 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$reply = get_post( $_REQUEST['reply_id'] );
 			if ( empty( $reply ) || is_wp_error( $reply ) ) {
 				wp_send_json_error( __( 'Invalid reply', 'forumwp' ) );
+			}
+
+
+			$search_by_anchor = false;
+			if ( ! empty( $_POST['search_reply'] ) && FMWP()->user()->can_view_reply( get_current_user_id(), $_POST['search_reply'] ) ) {
+				$search_reply = get_post( $_POST['search_reply'] );
+				if ( ! empty( $search_reply ) && ! is_wp_error( $search_reply ) ) {
+					$search_by_anchor = true;
+				}
 			}
 
 			$args = array(
@@ -442,7 +475,21 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				}
 			}
 
-			wp_send_json_success( array_values( $response ) );
+			if ( $search_by_anchor ) {
+				$scroll_to = $search_reply->ID;
+				$expand_child = false;
+
+				if ( ! in_array( $search_reply->ID, array_keys( $response ) ) ) {
+					$scroll_to = $search_reply->post_parent;
+					$expand_child = true;
+				}
+			}
+
+			if ( $search_by_anchor ) {
+				wp_send_json_success( array( 'replies' => array_values( $response ), 'scroll_to' => $scroll_to, 'expand_child' => $expand_child ) );
+			} else {
+				wp_send_json_success( array_values( $response ) );
+			}
 		}
 
 
