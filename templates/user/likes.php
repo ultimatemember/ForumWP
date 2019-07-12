@@ -45,9 +45,10 @@ $active_subtab = ! empty( $active_subtab ) ? $active_subtab : 'topics'; ?>
 	<?php if ( empty( $tab ) || $tab == 'replies' ) { ?>
 		<div class="fmwp-user-subtab-content fmwp-user-replies-likes-wrapper">
 			<?php $wp_query->query_vars['fmwp_replies_list_js'] = array(
-				'type'          => 'likes',
-				'actions'       => 'like',
-				'show_footer'   => false,
+				'type'              => 'likes',
+				'actions'           => 'like',
+				'show_footer'       => false,
+				'show_reply_title'  => true,
 			);
 
 			FMWP()->get_template_part( 'js/replies-list' ); ?>

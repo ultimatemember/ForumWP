@@ -3,7 +3,8 @@
 $topic_id = isset( $fmwp_reply_row_js['topic_id'] ) ? $fmwp_reply_row_js['topic_id'] : false;
 $item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'reply';
 $actions = isset( $fmwp_reply_row_js['actions'] ) ? $fmwp_reply_row_js['actions'] : '';
-$show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['show_footer'] : true; ?>
+$show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['show_footer'] : true;
+$show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['show_title'] : false; ?>
 
 <div class="fmwp-reply-row<# if ( data.sub_template ) { #> fmwp-child-reply<# } #><# if ( <?php echo $item; ?>.is_spam ) { #> fmwp-reply-spam<# } #><# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-reply-trashed<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-reply-reported<# } #><?php do_action( 'fmwp_js_template_reply_row_classes', $item ) ?>"
 	 data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
@@ -28,19 +29,25 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 			<div class="fmwp-reply-top">
 				<span class="fmwp-reply-head">
 					<span class="fmwp-reply-head-data">
-						<a href="{{{<?php echo $item; ?>.author_url}}}" title="{{{<?php echo $item; ?>.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
-							{{{<?php echo $item; ?>.author}}}
-						</a>
+						<?php if ( ! $show_title ) { ?>
+							<a href="{{{<?php echo $item; ?>.author_url}}}" title="{{{<?php echo $item; ?>.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>">
+								{{{<?php echo $item; ?>.author}}}
+							</a>
 
-						<# if ( <?php echo $item; ?>.author_tags.length ) { #>
-							<span class="fmwp-reply-author-tags-wrapper fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-								<# _.each( <?php echo $item; ?>.author_tags, function( tag, key, list ) { #>
-									<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
-										{{{tag.title}}}
-									</span>
-								<# }); #>
-							</span>
-						<# } #>
+							<# if ( <?php echo $item; ?>.author_tags.length ) { #>
+								<span class="fmwp-reply-author-tags-wrapper fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+									<# _.each( <?php echo $item; ?>.author_tags, function( tag, key, list ) { #>
+										<span class="fmwp-reply-tag <# if ( typeof tag.class !== 'undefined' ) { #>{{{tag.class}}}<# } #>">
+											{{{tag.title}}}
+										</span>
+									<# }); #>
+								</span>
+							<# } #>
+						<?php } else { ?>
+							<a href="{{{<?php echo $item; ?>.permalink}}}" title="<?php esc_attr_e( 'Show in topic', 'forumwp' ) ?>">
+								{{{<?php echo $item; ?>.title}}}
+							</a>
+						<?php } ?>
 
 						<?php FMWP()->get_template_part( 'reply-status-tags' ); ?>
 					</span>

@@ -177,6 +177,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'can_actions'       => count( $dropdown_actions ),
 				'is_subsub'         => $this->is_subsub( $reply ),
 				'is_spam'           => $reply->post_status == 'fmwp_spam',
+				'title'             => $reply->post_title,
 			);
 
 			//Reports data
