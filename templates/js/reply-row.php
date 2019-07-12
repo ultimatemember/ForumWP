@@ -52,7 +52,13 @@ $show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['sh
 						<?php FMWP()->get_template_part( 'reply-status-tags' ); ?>
 					</span>
 					<span class="fmwp-reply-subdata fmwp-reply-date">
-						{{{<?php echo $item; ?>.beauty_date}}}
+						<?php if ( ! $show_title ) { ?>
+							<a href="{{{<?php echo $item; ?>.permalink}}}" title="<?php esc_attr_e( 'Reply link', 'forumwp' ) ?>">
+								{{{<?php echo $item; ?>.beauty_date}}}
+							</a>
+						<?php } else { ?>
+							{{{<?php echo $item; ?>.beauty_date}}}
+						<?php } ?>
 					</span>
 				</span>
 				<span class="fmwp-reply-top-actions">

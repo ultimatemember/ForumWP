@@ -87,6 +87,8 @@
                 font-size: 0.8em
                 font-weight: normal
                 +border-box
+                a
+                  +link( $sub-color, fade-out( $sub-color,.2 ) )
             .#{$reply}top-actions
               +flex( row, flex-end, baseline, nowrap )
               width: 10px

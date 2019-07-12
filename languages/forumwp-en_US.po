@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ForumWP\n"
-"POT-Creation-Date: 2019-07-12 12:23+0300\n"
-"PO-Revision-Date: 2019-07-12 12:23+0300\n"
+"POT-Creation-Date: 2019-07-12 18:13+0300\n"
+"PO-Revision-Date: 2019-07-12 18:13+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -29,7 +29,7 @@ msgstr ""
 #: includes/admin/class-columns.php:171
 #: includes/admin/templates/dashboard/general.php:220
 #: includes/admin/templates/dashboard/general.php:282
-#: includes/common/class-reply.php:1618 includes/common/class-topic.php:1212
+#: includes/common/class-reply.php:1666 includes/common/class-topic.php:1212
 msgid "Reported"
 msgstr ""
 
@@ -53,7 +53,7 @@ msgstr ""
 #: includes/admin/class-columns.php:166
 #: includes/admin/templates/dashboard/general.php:225
 #: includes/admin/templates/dashboard/general.php:287
-#: includes/common/class-reply.php:1614 includes/common/class-topic.php:44
+#: includes/common/class-reply.php:1662 includes/common/class-topic.php:44
 #: includes/common/class-topic.php:1208
 msgid "Spam"
 msgstr ""
@@ -462,7 +462,7 @@ msgid "Topic Tag"
 msgstr ""
 
 #: includes/admin/class-settings.php:265 includes/class-functions.php:255
-#: templates/js/reply-row.php:87 templates/js/reply-row.php:100
+#: templates/js/reply-row.php:100 templates/js/reply-row.php:113
 #: templates/topic.php:177 templates/topic.php:182 templates/topic.php:233
 #: templates/topic.php:238
 msgid "Reply"
@@ -1037,13 +1037,13 @@ msgstr ""
 msgid "Private"
 msgstr ""
 
-#: includes/common/class-forum.php:205 includes/common/class-reply.php:473
+#: includes/common/class-forum.php:205 includes/common/class-reply.php:521
 #: includes/common/class-topic.php:478
 msgid "Empty Forum ID"
 msgstr ""
 
-#: includes/common/class-forum.php:209 includes/common/class-reply.php:713
-#: includes/common/class-reply.php:742 includes/common/class-topic.php:609
+#: includes/common/class-forum.php:209 includes/common/class-reply.php:761
+#: includes/common/class-reply.php:790 includes/common/class-topic.php:609
 #: includes/common/class-topic.php:639 includes/common/class-topic.php:765
 msgid "Invalid action"
 msgstr ""
@@ -1051,10 +1051,10 @@ msgstr ""
 #: includes/common/class-forum.php:295 includes/common/class-forum.php:325
 #: includes/common/class-forum.php:356 includes/common/class-forum.php:503
 #: includes/common/class-forum.php:560 includes/common/class-forum.php:588
-#: includes/common/class-reply.php:456 includes/common/class-reply.php:523
-#: includes/common/class-reply.php:572 includes/common/class-reply.php:601
-#: includes/common/class-reply.php:630 includes/common/class-reply.php:808
-#: includes/common/class-reply.php:836 includes/common/class-topic.php:541
+#: includes/common/class-reply.php:504 includes/common/class-reply.php:571
+#: includes/common/class-reply.php:620 includes/common/class-reply.php:649
+#: includes/common/class-reply.php:678 includes/common/class-reply.php:856
+#: includes/common/class-reply.php:884 includes/common/class-topic.php:541
 #: includes/common/class-topic.php:705 includes/common/class-topic.php:733
 #: includes/common/class-topic.php:787 includes/common/class-topic.php:817
 #: includes/common/class-topic.php:848 includes/common/class-topic.php:881
@@ -1090,8 +1090,8 @@ msgstr ""
 msgid "Invalid forum ID"
 msgstr ""
 
-#: includes/common/class-forum.php:424 includes/common/class-reply.php:396
-#: includes/common/class-reply.php:401 includes/common/class-reply.php:682
+#: includes/common/class-forum.php:424 includes/common/class-reply.php:421
+#: includes/common/class-reply.php:426 includes/common/class-reply.php:730
 #: includes/common/class-topic.php:285
 msgid "Invalid reply"
 msgstr ""
@@ -1100,7 +1100,7 @@ msgstr ""
 msgid "You haven't an ability to edit this forum"
 msgstr ""
 
-#: includes/common/class-forum.php:457 includes/common/class-reply.php:466
+#: includes/common/class-forum.php:457 includes/common/class-reply.php:514
 msgid "You haven't capabilities to make this action"
 msgstr ""
 
@@ -1114,7 +1114,7 @@ msgid "Title is required"
 msgstr ""
 
 #: includes/common/class-forum.php:471 includes/common/class-forum.php:522
-#: includes/common/class-reply.php:478 includes/common/class-reply.php:539
+#: includes/common/class-reply.php:526 includes/common/class-reply.php:587
 #: includes/common/class-topic.php:496 includes/common/class-topic.php:561
 msgid "Content is required"
 msgstr ""
@@ -1131,12 +1131,12 @@ msgstr ""
 msgid "You do not have the ability to edit this forum"
 msgstr ""
 
-#: includes/common/class-forum.php:533 includes/common/class-reply.php:552
+#: includes/common/class-forum.php:533 includes/common/class-reply.php:600
 #: includes/common/class-topic.php:576
 msgid "Something is wrong with the data"
 msgstr ""
 
-#: includes/common/class-forum.php:615 includes/common/class-reply.php:1611
+#: includes/common/class-forum.php:615 includes/common/class-reply.php:1659
 #: includes/common/class-topic.php:1207
 msgid "Trashed"
 msgstr ""
@@ -1149,7 +1149,7 @@ msgstr ""
 msgid "Lock forum"
 msgstr ""
 
-#: includes/common/class-forum.php:670 includes/common/class-reply.php:1668
+#: includes/common/class-forum.php:670 includes/common/class-reply.php:1716
 #: includes/common/class-topic.php:1278
 msgid "Move to trash"
 msgstr ""
@@ -1202,95 +1202,95 @@ msgstr ""
 msgid "Subscribed Topics"
 msgstr ""
 
-#: includes/common/class-reply.php:462 includes/common/class-topic.php:605
+#: includes/common/class-reply.php:510 includes/common/class-topic.php:605
 #: includes/common/class-topic.php:635 includes/common/class-topic.php:660
 #: includes/common/class-topic.php:681 includes/common/class-topic.php:761
 msgid "Empty Topic ID"
 msgstr ""
 
-#: includes/common/class-reply.php:488
+#: includes/common/class-reply.php:536
 #, php-format
 msgid "You cannot leave replies faster than %s seconds"
 msgstr ""
 
-#: includes/common/class-reply.php:529 includes/common/class-reply.php:578
-#: includes/common/class-reply.php:607 includes/common/class-reply.php:636
-#: includes/common/class-reply.php:814 includes/common/class-reply.php:842
+#: includes/common/class-reply.php:577 includes/common/class-reply.php:626
+#: includes/common/class-reply.php:655 includes/common/class-reply.php:684
+#: includes/common/class-reply.php:862 includes/common/class-reply.php:890
 #: includes/common/class-topic.php:793
 msgid "Reply ID is invalid"
 msgstr ""
 
-#: includes/common/class-reply.php:534 includes/common/class-reply.php:686
+#: includes/common/class-reply.php:582 includes/common/class-reply.php:734
 msgid "You do not have the ability to edit this reply"
 msgstr ""
 
-#: includes/common/class-reply.php:582
+#: includes/common/class-reply.php:630
 msgid "You do not have the ability to move this reply to trash"
 msgstr ""
 
-#: includes/common/class-reply.php:611
+#: includes/common/class-reply.php:659
 msgid "You do not have the ability to restore this reply"
 msgstr ""
 
-#: includes/common/class-reply.php:640
+#: includes/common/class-reply.php:688
 msgid "You do not have the ability to delete this reply"
 msgstr ""
 
-#: includes/common/class-reply.php:677
+#: includes/common/class-reply.php:725
 msgid "Invalid reply ID"
 msgstr ""
 
-#: includes/common/class-reply.php:709 includes/common/class-reply.php:738
-#: includes/common/class-reply.php:763 includes/common/class-reply.php:785
+#: includes/common/class-reply.php:757 includes/common/class-reply.php:786
+#: includes/common/class-reply.php:811 includes/common/class-reply.php:833
 msgid "Empty Reply ID"
 msgstr ""
 
-#: includes/common/class-reply.php:773 includes/common/class-topic.php:669
+#: includes/common/class-reply.php:821 includes/common/class-topic.php:669
 msgid "Something wrong with reports"
 msgstr ""
 
-#: includes/common/class-reply.php:796 includes/common/class-topic.php:692
+#: includes/common/class-reply.php:844 includes/common/class-topic.php:692
 msgid "Security Issue"
 msgstr ""
 
-#: includes/common/class-reply.php:818
+#: includes/common/class-reply.php:866
 msgid "You do not have the ability to mark this reply as spam"
 msgstr ""
 
-#: includes/common/class-reply.php:846
+#: includes/common/class-reply.php:894
 msgid "You do not have the ability to restore this reply from spam"
 msgstr ""
 
-#: includes/common/class-reply.php:1011
+#: includes/common/class-reply.php:1059
 #, php-format
 msgid "Reply To: %s"
 msgstr ""
 
-#: includes/common/class-reply.php:1656 includes/common/class-reply.php:1661
+#: includes/common/class-reply.php:1704 includes/common/class-reply.php:1709
 msgid "Edit reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1672 includes/common/class-topic.php:1282
+#: includes/common/class-reply.php:1720 includes/common/class-topic.php:1282
 msgid "Mark as spam"
 msgstr ""
 
-#: includes/common/class-reply.php:1676 includes/common/class-topic.php:1286
+#: includes/common/class-reply.php:1724 includes/common/class-topic.php:1286
 msgid "Isn't spam"
 msgstr ""
 
-#: includes/common/class-reply.php:1683
+#: includes/common/class-reply.php:1731
 msgid "Report reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1689
+#: includes/common/class-reply.php:1737
 msgid "Un-report reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1696
+#: includes/common/class-reply.php:1744
 msgid "Restore reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1697
+#: includes/common/class-reply.php:1745
 msgid "Remove reply"
 msgstr ""
 
@@ -1757,7 +1757,7 @@ msgid "{{{category.replies}}} people have replied"
 msgstr ""
 
 #: templates/js/forum-category-list.php:38 templates/js/forum-row.php:83
-#: templates/js/reply-row.php:55 templates/js/topic-row.php:94
+#: templates/js/reply-row.php:68 templates/js/topic-row.php:94
 #: templates/topic.php:160
 msgid "More Actions"
 msgstr ""
@@ -1791,12 +1791,20 @@ msgstr ""
 msgid "reply"
 msgstr ""
 
-#: templates/js/reply-row.php:23 templates/js/reply-row.php:31
+#: templates/js/reply-row.php:24 templates/js/reply-row.php:33
 #: templates/js/topic-row.php:16
 msgid "Profile"
 msgstr ""
 
-#: templates/js/reply-row.php:90 templates/js/reply-row.php:103
+#: templates/js/reply-row.php:47
+msgid "Show in topic"
+msgstr ""
+
+#: templates/js/reply-row.php:56
+msgid "Reply link"
+msgstr ""
+
+#: templates/js/reply-row.php:103 templates/js/reply-row.php:116
 #: templates/topic.php:182 templates/topic.php:238
 msgid "Login to reply to this topic"
 msgstr ""
