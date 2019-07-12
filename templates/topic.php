@@ -4,6 +4,7 @@ global $wp_query;
 
 $wp_query->query_vars['fmwp_replies_list_js'] = array(
 	'actions' => 'edit',
+	'topic_id' => $fmwp_topic_args['id'],
 );
 
 FMWP()->get_template_part( 'js/replies-list' );
@@ -163,7 +164,7 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 						</span>
 					</div>
 					<div class="fmwp-topic-data-content">
-						<?php the_content() ?>
+						<?php the_content(); ?>
 					</div>
 				</div>
 			</div>
@@ -172,9 +173,11 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 					<?php if ( $topic->post_status != 'fmwp_locked' ) {
 
 						if ( is_user_logged_in() ) {
-						    if ( FMWP()->user()->can_reply() ) { ?>
-							    <input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
-						    <?php }
+							if ( FMWP()->user()->can_reply( $topic->ID ) ) { ?>
+								<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
+							<?php } else {
+								echo apply_filters( 'fmwp_reply_disabled_reply_text', '', $topic->ID );
+							}
 						} else { ?>
 							<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
 						<?php }
@@ -226,9 +229,11 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 	<div class="fmwp-topic-footer">
 		<?php if ( $topic->post_status != 'fmwp_locked' ) {
 			if ( is_user_logged_in() ) {
-				if ( FMWP()->user()->can_reply() ) { ?>
-				    <input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
-			    <?php }
+				if ( FMWP()->user()->can_reply( $topic->ID ) ) { ?>
+					<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
+				<?php } else {
+					echo apply_filters( 'fmwp_reply_disabled_reply_text', '', $topic->ID );
+				}
 			} else { ?>
 				<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
 			<?php }

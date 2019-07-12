@@ -1,0 +1,15 @@
+@import "color"
+@import "selectors"
+@import "mixins"
+@import "suggest"
+@import "dropdown"
+@import "notice"
+@import "topics-wrapper"
+@import "topics-wrapper-mobile"
+
+.#{$prefix}user-topics
+  +flex( column, flex-start, stretch, nowrap )
+  +topics-wrapper( 'edit' )
+  +topics-wrapper('')
+  &.#{$prefix}ui-xs
+    +topics-wrapper-mobile

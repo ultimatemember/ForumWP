@@ -34,6 +34,28 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 
 		/**
+		 * @param int $reply_id
+		 *
+		 * @return string
+		 */
+		function get_link( $reply_id ) {
+			$reply_link = '';
+
+			$topic_id = $this->get_topic_id( $reply_id );
+
+			$topic_link = get_permalink( $topic_id );
+
+			if ( empty( $topic_link ) ) {
+				return $reply_link;
+			}
+
+			$reply_link = $topic_link . '#reply-' . $reply_id;
+
+			return $reply_link;
+		}
+
+
+		/**
 		 * Get total count of child replies
 		 *
 		 * @param int $reply_id Parent reply ID
@@ -129,7 +151,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'reply_id'          => $reply->ID,
 				'post_parent'       => $reply->post_parent,
 				'content'           => nl2br( $reply->post_content ),
-				'permalink'         => get_permalink( $reply->ID ),
+				'permalink'         => $this->get_link( $reply->ID ),
 				'author'            => FMWP()->user()->display_name( $author ),
 				'author_url'        => $author_url,
 				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
@@ -208,6 +230,17 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				),
 			);
 
+			if ( ! empty( $_REQUEST['topic_id'] ) ) {
+				$topic = get_post( $_REQUEST['topic_id'] );
+
+				if ( ! empty( $topic ) && ! is_wp_error( $topic ) ) {
+					$args['meta_query'] = array_merge( $args['meta_query'], array( 'topic' => array(
+						'key'      => 'fmwp_topic',
+						'value'    => $_REQUEST['topic_id'],
+					) ) );
+				}
+			}
+
 			$orderby = 'date';
 			$order = 'desc';
 			if ( ! empty( $_POST['order'] ) ) {
@@ -223,25 +256,122 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				}
 			}
 
-			$args = array_merge( $args, array(
-				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
-				'post_status'       => $this->post_status,
-				'post_parent'       => 0,
-				'paged'             => ! empty( $_POST['page'] ) ? $_POST['page'] : 1,
-				'orderby'           => $orderby,
-				'order'             => $order,
-			) );
+			$page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
-			if ( ! empty( $_REQUEST['topic_id'] ) ) {
-				$topic = get_post( $_REQUEST['topic_id'] );
-
-				if ( ! empty( $topic ) && ! is_wp_error( $topic ) ) {
-					$args['meta_query'] = array_merge( $args['meta_query'], array( 'topic' => array(
-						'key'      => 'fmwp_topic',
-						'value'    => $_REQUEST['topic_id'],
-					) ) );
+			$search_by_anchor = false;
+			if ( ! empty( $_POST['reply_id'] ) && 1 == $page && FMWP()->user()->can_view_reply( get_current_user_id(), $_POST['reply_id'] ) ) {
+				$reply = get_post( $_POST['reply_id'] );
+				if ( ! empty( $reply ) && ! is_wp_error( $reply ) ) {
+					$search_by_anchor = true;
 				}
+			}
+
+			if ( $search_by_anchor ) {
+				global $wpdb;
+
+				$left_join = '';
+				$where = '';
+				$topic_id = false;
+				if ( ! empty( $_REQUEST['topic_id'] ) ) {
+					$topic = get_post( $_REQUEST['topic_id'] );
+
+					if ( ! empty( $topic ) && ! is_wp_error( $topic ) ) {
+						$left_join = "LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID";
+						$where = ' ( pm.meta_key = \'fmwp_topic\' AND pm.meta_value = %d ) AND ';
+						$topic_id = $_REQUEST['topic_id'];
+					}
+				}
+
+				if ( $reply->post_parent != 0 ) {
+					$reply = get_post( $reply->post_parent );
+
+					if ( $reply->post_parent != 0 ) {
+						$reply = get_post( $reply->post_parent );
+					}
+				}
+
+				$above_count = 0;
+
+				switch ( $orderby ) {
+					default: {
+						$above_count = apply_filters( 'fmwp_pre_reply_count_by_anchor', $above_count, $orderby, $order, $reply, $left_join, $where, $topic_id );
+						break;
+					}
+					case 'date': {
+						if ( $order == 'desc' ) {
+							if ( $topic_id ) {
+								$above_count = $wpdb->get_var( $wpdb->prepare(
+									"SELECT COUNT(p.ID) 
+									FROM {$wpdb->posts} p 
+									{$left_join}
+									WHERE p.post_parent = 0 AND
+										  p.post_date >= %s AND
+										  {$where}
+										  p.ID <> %d",
+									$reply->post_date,
+									$_REQUEST['topic_id'],
+									$reply->ID
+								) );
+							} else {
+								$above_count = $wpdb->get_var( $wpdb->prepare(
+									"SELECT COUNT(p.ID) 
+									FROM {$wpdb->posts} p 
+									WHERE p.post_parent = 0 AND
+										  p.post_date >= %s AND
+										  p.ID <> %d",
+									$reply->post_date,
+									$reply->ID
+								) );
+							}
+						} else {
+							if ( $topic_id ) {
+								$above_count = $wpdb->get_var( $wpdb->prepare(
+									"SELECT COUNT(p.ID) 
+									FROM {$wpdb->posts} p 
+									{$left_join}
+									WHERE p.post_parent = 0 AND
+										  p.post_date <= %s AND
+										  {$where}
+										  p.ID <> %d",
+									$reply->post_date,
+									$_REQUEST['topic_id'],
+									$reply->ID
+								) );
+							} else {
+								$above_count = $wpdb->get_var( $wpdb->prepare(
+									"SELECT COUNT(p.ID) 
+									FROM {$wpdb->posts} p 
+									WHERE p.post_parent = 0 AND
+										  p.post_date <= %s AND
+										  p.ID <> %d",
+									$reply->post_date,
+									$reply->ID
+								) );
+							}
+						}
+						break;
+					}
+				}
+
+				$args = array_merge( $args, array(
+					'post_type'         => 'fmwp_reply',
+					'posts_per_page'    => $above_count + 1,
+					'post_status'       => $this->post_status,
+					'post_parent'       => 0,
+					'paged'             => $page,
+					'orderby'           => $orderby,
+					'order'             => $order,
+				) );
+			} else {
+				$args = array_merge( $args, array(
+					'post_type'         => 'fmwp_reply',
+					'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
+					'post_status'       => $this->post_status,
+					'post_parent'       => 0,
+					'paged'             => $page,
+					'orderby'           => $orderby,
+					'order'             => $order,
+				) );
 			}
 
 			$response = array();
@@ -332,8 +462,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				wp_send_json_error( __( 'Empty Topic ID', 'forumwp' ) );
 			}
 
-			if ( ! FMWP()->user()->can_reply() ) {
-				wp_send_json_error( __( 'You haven\'t capabilities to make this action', 'forumwp' ) );
+			if ( ! FMWP()->user()->can_reply( $reply_data['topic_id'] ) ) {
+				$text = apply_filters( 'fmwp_reply_disabled_reply_text', __( 'You haven\'t capabilities to make this action', 'forumwp' ), $reply_data['topic_id'] );
+				wp_send_json_error( $text );
 			}
 
 			$forum_id = FMWP()->topic()->get_forum_id( $reply_data['topic_id'] );

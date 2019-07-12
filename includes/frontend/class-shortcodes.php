@@ -66,11 +66,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			add_shortcode( 'fmwp_new_forum', array( &$this, 'forum_form' ) );
 
 			add_shortcode( 'fmwp_user_profile', array( &$this, 'user_profile' ) );
+
 			add_shortcode( 'fmwp_user_topics', array( &$this, 'user_topics' ) );
-			add_shortcode( 'fmwp_user_bookmarks', array( &$this, 'user_bookmarks' ) );
-			add_shortcode( 'fmwp_user_likes', array( &$this, 'user_likes' ) );
 			add_shortcode( 'fmwp_user_replies', array( &$this, 'user_replies' ) );
-			add_shortcode( 'fmwp_user_info', array( &$this, 'user_info' ) );
+
 			add_shortcode( 'fmwp_user_edit', array( &$this, 'user_edit' ) );
 
 			add_filter( 'single_template', array( &$this, 'cpt_template' ) );
@@ -291,7 +290,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			}
 			wp_enqueue_style( 'fmwp-forum' );
 
-			if ( is_user_logged_in() && FMWP()->user()->can_create_topic() ) {
+			if ( is_user_logged_in() && FMWP()->user()->can_create_topic( $args['id'] ) ) {
 				add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
 			}
 
@@ -326,6 +325,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function topics_list( $args ) {
 			global $wp_query;
 
+			$default_forum_id = FMWP()->options()->get( 'default_forum' );
 			$show_forum = ( FMWP()->options()->get( 'show_forum' ) ) ? 'yes' : 'no';
 
 			$default_args = apply_filters( 'fmwp_topics_list_shortcode_default_args', array(
@@ -341,6 +341,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			$args = shortcode_atts( $default_args, $args );
 
 			$wp_query->query_vars['fmwp_topics_list_args'] = $args;
+			$wp_query->query_vars['fmwp_topics_list_args']['default_forum'] = $default_forum_id;
 
 			if ( is_user_logged_in() ) {
 				wp_enqueue_script( 'fmwp-topics-logged' );
@@ -349,7 +350,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			}
 			wp_enqueue_style( 'fmwp-topics-list' );
 
-			if ( is_user_logged_in() && FMWP()->user()->can_create_topic() ) {
+			if ( is_user_logged_in() && $args['new_topic'] == 'yes' && ! empty( $default_forum_id ) && FMWP()->user()->can_create_topic( $default_forum_id ) ) {
 				add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
 			}
 
@@ -397,7 +398,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			$wp_query->query_vars['fmwp_topic_args'] = $args;
 
 			$topic = get_post( $args['id'] );
-			if ( $topic->post_status != 'fmwp_locked' && is_user_logged_in() && FMWP()->user()->can_reply() ) {
+			if ( $topic->post_status != 'fmwp_locked' && is_user_logged_in() && FMWP()->user()->can_reply( $topic->ID ) ) {
 				add_action( 'wp_footer', array( &$this, 'reply_popup' ), -1 );
 			}
 
@@ -427,8 +428,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$this->reply_popup_loaded = true;
 
+			global $wp_query;
+
 			wp_enqueue_script( 'fmwp-reply-popup' );
 			wp_enqueue_style( 'fmwp-reply-popup' );
+
+			$wp_query->query_vars['fmwp_reply_popup_args'] = array( 'topic_id' => get_the_ID() );
 
 			ob_start();
 
@@ -689,27 +694,24 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function user_topics( $args ) {
-			return '';
-		}
+			global $wp_query;
 
+			wp_enqueue_script( 'fmwp-user-topics' );
+			wp_enqueue_style( 'fmwp-user-topics' );
 
-		/**
-		 * @param $args
-		 *
-		 * @return string
-		 */
-		function user_bookmarks( $args ) {
-			return '';
-		}
+			$default_args = apply_filters( 'fmwp_user_topics_default_args', array(
+				'user_id'   => get_current_user_id(),
+			) );
 
+			$args = shortcode_atts( $default_args, $args );
 
-		/**
-		 * @param $args
-		 *
-		 * @return string
-		 */
-		function user_likes( $args ) {
-			return '';
+			$wp_query->query_vars['fmwp_user_topics_args'] = $args;
+
+			ob_start();
+
+			FMWP()->get_template_part( 'user/topics' );
+
+			return ob_get_clean();
 		}
 
 
@@ -719,17 +721,24 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function user_replies( $args ) {
-			return '';
-		}
+			global $wp_query;
 
+			wp_enqueue_script( 'fmwp-user-replies' );
+			wp_enqueue_style( 'fmwp-user-replies' );
 
-		/**
-		 * @param $args
-		 *
-		 * @return string
-		 */
-		function user_info( $args ) {
-			return '';
+			$default_args = apply_filters( 'fmwp_user_replies_default_args', array(
+				'user_id'   => get_current_user_id(),
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			$wp_query->query_vars['fmwp_user_replies_args'] = $args;
+
+			ob_start();
+
+			FMWP()->get_template_part( 'user/replies' );
+
+			return ob_get_clean();
 		}
 
 

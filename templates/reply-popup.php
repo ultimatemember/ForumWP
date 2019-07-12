@@ -1,5 +1,10 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
+$topic_id = ! empty( $fmwp_reply_popup_args['topic_id'] ) ? $fmwp_reply_popup_args['topic_id'] : false;
+
+global $wp_query;
+$wp_query->query_vars['fmwp_single_reply_args'] = array( 'topic_id' => $topic_id );
+
 FMWP()->get_template_part( 'js/single-reply' ); ?>
 
 <div id="fmwp-reply-popup-wrapper" class="fmwp fmwp-post-popup-wrapper">

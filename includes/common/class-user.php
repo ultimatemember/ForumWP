@@ -92,6 +92,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$link = add_query_arg( $args, $profile_page_link );
 			}
 
+			$link = apply_filters( 'fmwp_user_profile_link', $link, $user_id );
+
 			return $link;
 		}
 
@@ -273,38 +275,50 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 
 		/**
+		 * @param int $forum_id
 		 * @param int|bool $user_id
 		 *
 		 * @return bool
 		 */
-		function can_create_topic( $user_id = false ) {
+		function can_create_topic( $forum_id, $user_id = false ) {
 			if ( ! $user_id ) {
 				$user_id = get_current_user_id();
+			}
+
+			if ( get_post_status( $forum_id ) == 'fmwp_locked' ) {
+				return false;
 			}
 
 			if ( ! user_can( $user_id, 'manage_fmwp_topics' ) && ! user_can( $user_id, 'fmwp_post_topic' ) ) {
 				return false;
 			}
 
-			return true;
+			$can_create = apply_filters( 'fmwp_user_can_create_topic', true, $user_id, $forum_id );
+			return $can_create;
 		}
 
 
 		/**
+		 * @param int $topic_id
 		 * @param int|bool $user_id
 		 *
 		 * @return bool
 		 */
-		function can_reply( $user_id = false ) {
+		function can_reply( $topic_id, $user_id = false ) {
 			if ( ! $user_id ) {
 				$user_id = get_current_user_id();
+			}
+
+			if ( get_post_status( $topic_id ) == 'fmwp_locked' ) {
+				return false;
 			}
 
 			if ( ! user_can( $user_id, 'manage_fmwp_replies' ) && ! user_can( $user_id, 'fmwp_post_reply' ) ) {
 				return false;
 			}
 
-			return true;
+			$can_reply = apply_filters( 'fmwp_user_can_create_reply', true, $user_id, $topic_id );
+			return $can_reply;
 		}
 
 
@@ -331,6 +345,19 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function display_name( $user ) {
 			return ! empty( $user->display_name ) ? $user->display_name : $user->user_login;
+		}
+
+
+		/**
+		 * Check visibility of reply for selected reply
+		 *
+		 * @param int $user_id
+		 * @param int $reply_id
+		 *
+		 * @return bool
+		 */
+		function can_view_reply( $user_id, $reply_id ) {
+			return apply_filters( 'fmwp_user_can_view_reply', true, $user_id, $reply_id );
 		}
 
 

@@ -28,6 +28,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		var $types = array();
 
 
+		var $already_filtered = false;
+
+
 		/**
 		 * Rewrite constructor.
 		 */
@@ -465,10 +468,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function ajax_create() {
 			FMWP()->check_ajax_nonce( 'fmwp-create-topic' );
 
-			if ( ! FMWP()->user()->can_create_topic() ) {
-				wp_send_json_error( __( 'You do not have the capability to perform this action', 'forumwp' ) );
-			}
-
 			if ( empty( $_POST['fmwp-topic'] ) ) {
 				wp_send_json_error( __( 'Invalid Data', 'forumwp' ) );
 			}
@@ -477,6 +476,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			if ( empty( $request['forum_id'] ) ) {
 				wp_send_json_error( __( 'Empty Forum ID', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_create_topic( $request['forum_id'] ) ) {
+				$text = apply_filters( 'fmwp_create_topic_disabled_text', __( 'You do not have the capability to perform this action', 'forumwp' ), $request['forum_id'] );
+				wp_send_json_error( $text );
 			}
 
 			if ( FMWP()->forum()->is_locked( $request['forum_id'] ) ) {

@@ -50,7 +50,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Optimized code for mentions
 * Changed email templates and placeholders
 * Changed mentions logic
-* Changed send port validation
+* Changed send post validation
 * Fixed CSS and JS issues
 
 = 1.0.2: July 5, 2019 =

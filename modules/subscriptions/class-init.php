@@ -66,6 +66,36 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 
 			add_action( 'fmwp_reply_create_completed', array( &$this, 'topic_subscribers' ), 10, 3 );
 			add_action( 'fmwp_topic_create_completed', array( &$this, 'forum_subscribers' ), 10, 3 );
+
+			add_shortcode( 'fmwp_user_subscriptions', array( &$this, 'user_subscriptions' ) );
+		}
+
+
+		/**
+		 * @param $args
+		 *
+		 * @return string
+		 */
+		function user_subscriptions( $args ) {
+			global $wp_query;
+
+			wp_enqueue_script( 'fmwp-user-subscriptions' );
+			wp_enqueue_style( 'fmwp-user-subscriptions' );
+
+			$default_args = apply_filters( 'fmwp_user_subscriptions_default_args', array(
+				'user_id'   => get_current_user_id(),
+				'tab'       => false,
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			$wp_query->query_vars['fmwp_user_subscriptions_args'] = $args;
+
+			ob_start();
+
+			FMWP()->get_template_part( 'user/subscriptions' );
+
+			return ob_get_clean();
 		}
 
 
@@ -227,7 +257,7 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 							'author_name' => FMWP()->user()->display_name( $author ),
 							'author_url'  => FMWP()->user()->get_profile_link( $author->ID ),
 							'reply_content'     => $post->post_content,
-							'reply_url'         => get_permalink( $post_id ),
+							'reply_url'         => FMWP()->reply()->get_link( $post_id ),
 							'topic_title'       => $topic->post_title,
 							'forum_name'        => $forum->post_title,
 							'forum_url'         => get_permalink( $forum_id ),
@@ -280,5 +310,18 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 				}
 			}
 		}
+
+
+		/**
+		 * @param $user_id
+		 *
+		 * @return int
+		 */
+		function get_user_subscriptions_count( $user_id ) {
+			$subscribed_topics = FMWP()->user()->subscription_topics( $user_id );
+			$subscribed_forums = FMWP()->user()->subscription_forums( $user_id );
+
+			return count( $subscribed_topics ) + count( $subscribed_forums );
+        }
 	}
 }

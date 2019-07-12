@@ -1,5 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
+$topic_id = ! empty( $fmwp_replies_list_js['topic_id'] ) ? $fmwp_replies_list_js['topic_id'] : false;
+
 global $wp_query;
 
 $type = isset( $fmwp_replies_list_js['type'] ) ? $fmwp_replies_list_js['type'] : '';
@@ -10,6 +12,7 @@ $wp_query->query_vars['fmwp_reply_row_js'] = array(
 	'item'          => 'reply',
 	'actions'       => $actions,
 	'show_footer'   => $show_footer,
+	'topic_id'      => $topic_id,
 ); ?>
 
 <script type="text/html" id="tmpl-fmwp-replies-<?php echo ! empty( $type ) ? esc_attr( $type ) . '-' : ''; ?>list">

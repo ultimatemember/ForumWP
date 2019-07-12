@@ -23,7 +23,8 @@ get_header(); ?>
 					</header><!-- .entry-header -->
 
 					<div class="entry-content">
-						<?php echo do_shortcode( '[fmwp_topic id="' . get_the_ID() . '" /]' ); ?>
+						<?php the_content(); ?>
+						<?php /*echo do_shortcode( '[fmwp_topic id="' . get_the_ID() . '" /]' ); */?>
 					</div><!-- .entry-content -->
 				</article><!-- #post-${ID} -->
 

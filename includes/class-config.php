@@ -544,10 +544,10 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'title' => __( 'User Profile', 'forumwp' ),
 				),
 				'forums'      => array(
-					'title' => __( 'All Forums', 'forumwp' ),
+					'title' => __( 'Forums', 'forumwp' ),
 				),
 				'topics'      => array(
-					'title' => __( 'All Topics', 'forumwp' ),
+					'title' => __( 'Topics', 'forumwp' ),
 				),
 				/*'forum_categories'      => array(
 					'title' => __( 'Forum Categories', 'forumwp' ),

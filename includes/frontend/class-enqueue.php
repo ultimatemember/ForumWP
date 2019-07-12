@@ -134,6 +134,12 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			wp_register_script( 'fmwp-profile', $this->js_url . 'profile' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
 
+			wp_register_script( 'fmwp-user-topics', $this->js_url . 'user-topics' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
+			wp_register_script( 'fmwp-user-replies', $this->js_url . 'user-replies' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
+			wp_register_script( 'fmwp-user-subscriptions', $this->js_url . 'user-subscriptions' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
+			wp_register_script( 'fmwp-user-bookmarks', $this->js_url . 'user-bookmarks' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
+			wp_register_script( 'fmwp-user-likes', $this->js_url . 'user-likes' . FMWP()->scrips_prefix . '.js', array( 'fmwp-front-global' ), fmwp_version, true );
+
 
 			wp_register_style( 'fmwp-tipsy', fmwp_url . 'assets/common/libs/tipsy/css/tipsy' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 
@@ -159,6 +165,12 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			wp_register_style( 'fmwp-forum', $this->css_url . 'forum' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 
 			wp_register_style( 'fmwp-profile', $this->css_url . 'profile' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
+
+			wp_register_style( 'fmwp-user-topics', $this->css_url . 'user-topics' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
+			wp_register_style( 'fmwp-user-replies', $this->css_url . 'user-replies' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
+			wp_register_style( 'fmwp-user-subscriptions', $this->css_url . 'user-subscriptions' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
+			wp_register_style( 'fmwp-user-bookmarks', $this->css_url . 'user-bookmarks' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
+			wp_register_style( 'fmwp-user-likes', $this->css_url . 'user-likes' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 
 			if ( ! is_user_logged_in() ) {
 				wp_register_style( 'fmwp-login-popup', $this->css_url . 'login-popup' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );

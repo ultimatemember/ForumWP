@@ -1,5 +1,6 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
+$topic_id = isset( $fmwp_reply_row_js['topic_id'] ) ? $fmwp_reply_row_js['topic_id'] : false;
 $item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'reply';
 $actions = isset( $fmwp_reply_row_js['actions'] ) ? $fmwp_reply_row_js['actions'] : '';
 $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['show_footer'] : true; ?>
@@ -79,7 +80,7 @@ $show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['
 					<div class="fmwp-reply-right-panel">
 
 						<?php if ( is_user_logged_in() ) {
-							if ( FMWP()->user()->can_reply() ) { ?>
+							if ( ! empty( $topic_id ) && FMWP()->user()->can_reply( $topic_id ) ) { ?>
 								<# if ( ! data.sub_template || ! <?php echo $item; ?>.is_subsub ) { #>
 									<# if ( ! <?php echo $item; ?>.is_locked ) { #>
 										<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n"

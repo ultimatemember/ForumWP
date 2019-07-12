@@ -140,6 +140,8 @@
   .fmwp-user-card-wrapper .fmwp-user-card-avatar {
     text-align: center;
     margin: 0 0 10px 0; }
+    .fmwp-user-card-wrapper .fmwp-user-card-avatar a img {
+      border-radius: 100%; }
   .fmwp-user-card-wrapper .fmwp-user-card-content {
     display: flex;
     flex-direction: column;
@@ -556,6 +558,7 @@ article.fmwp_forum.type-fmwp_forum .fmwp-forum-wrapper {
       width: 40px;
       height: 40px; }
       .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-avatar a img {
+        border-radius: 100%;
         width: 40px;
         height: 40px; }
   .fmwp-forum-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines {
@@ -784,6 +787,7 @@ article.fmwp_forum.type-fmwp_forum .fmwp-forum-wrapper {
               height: 30px;
               margin: auto; }
               .fmwp-forum-content .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-statistics-data .fmwp-topic-replies a img {
+                border-radius: 100%;
                 width: 30px;
                 height: 30px;
                 box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);

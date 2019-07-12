@@ -25,11 +25,11 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 	<div class="fmwp-topics-list-head fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl <?php echo esc_attr( $align ) ?>">
 		<?php if ( isset( $fmwp_topics_list_args['new_topic'] ) && 'yes' === $fmwp_topics_list_args['new_topic'] ) { ?>
 			<?php if ( is_user_logged_in() ) {
-				if ( FMWP()->user()->can_create_topic() ) { ?>
+				if ( FMWP()->user()->can_create_topic( $fmwp_topics_list_args['default_forum'] ) ) { ?>
 					<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
-				<?php } else { ?>
-					&nbsp;
-				<?php }
+				<?php } else {
+					echo apply_filters( 'fmwp_create_topic_disabled_text', "&nbsp;", $fmwp_topics_list_args['default_forum'] );
+				}
 			} else { ?>
 				<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
 			<?php } ?>
@@ -63,11 +63,11 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 		<div class="fmwp-topics-list-head-line-mobile">
 			<?php if ( isset( $fmwp_topics_list_args['new_topic'] ) && 'yes' === $fmwp_topics_list_args['new_topic'] ) { ?>
 				<?php if ( is_user_logged_in() ) {
-					if ( FMWP()->user()->can_create_topic() ) { ?>
+					if ( FMWP()->user()->can_create_topic( $fmwp_topics_list_args['default_forum'] ) ) { ?>
 						<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
-					<?php } else { ?>
-						&nbsp;
-					<?php }
+					<?php } else {
+						echo apply_filters( 'fmwp_create_topic_disabled_text', "&nbsp;", $fmwp_topics_list_args['default_forum'] );
+					}
 				} else { ?>
 					<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
 				<?php } ?>
@@ -119,9 +119,11 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 	<div class="fmwp-topics-list-footer">
 		<?php if ( isset( $fmwp_topics_list_args['new_topic'] ) && 'yes' === $fmwp_topics_list_args['new_topic'] ) { ?>
 			<?php if ( is_user_logged_in() ) {
-				if ( FMWP()->user()->can_create_topic() ) { ?>
+				if ( FMWP()->user()->can_create_topic( $fmwp_topics_list_args['default_forum'] ) ) { ?>
 					<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
-				<?php }
+				<?php } else {
+					echo apply_filters( 'fmwp_create_topic_disabled_text', '', $fmwp_topics_list_args['default_forum'] );
+				}
 			} else { ?>
 				<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
 			<?php } ?>

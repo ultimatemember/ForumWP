@@ -217,7 +217,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			ob_start(); ?>
 
 			<p>
-				<?php printf( __( 'To add forum functionality to your website %s needs to create several front-end pages (Forums, All topics, Profile, Registration & Login).', 'forumwp' ), fmwp_plugin_name ); ?>
+				<?php printf( __( 'To add forum functionality to your website %s needs to create several front-end pages (Forums, Topics, Profile, Registration & Login).', 'forumwp' ), fmwp_plugin_name ); ?>
 			</p>
 			<p>
 				<a href="<?php echo esc_attr( add_query_arg( 'fmwp_adm_action', 'install_core_pages' ) ); ?>" class="button button-primary">

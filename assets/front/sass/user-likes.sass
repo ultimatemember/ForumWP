@@ -1,0 +1,88 @@
+@import "color"
+@import "selectors"
+@import "mixins"
+@import "suggest"
+@import "dropdown"
+@import "notice"
+@import "topics-wrapper"
+@import "topics-wrapper-mobile"
+@import "replies-wrapper"
+@import "replies-wrapper-mobile"
+
+.#{$prefix}user-likes
+  +flex( column, flex-start, stretch, nowrap )
+  .#{$prefix}user-submenu
+    margin: 0 0 15px 0
+    padding: 0
+    +flex( row, flex-start, flex-end, nowrap )
+    li
+      list-style: none
+      border-bottom: 1px solid $border-color
+      padding: 3px 10px
+      a
+        +link( $link, $active-link )
+      &.#{$prefix}active-tab
+        border: 1px solid $border-color
+        border-bottom: none
+        padding: 7px 10px 3px
+        a
+          font-weight: bold
+  .#{$prefix}user-subtab-content
+    +flex( column, flex-start, stretch, nowrap )
+    display: none
+    &.#{$prefix}user-replies-likes-wrapper
+      +replies-wrapper( 'edit' )
+      +replies-wrapper('likes')
+
+      .#{$reply}row
+        .#{$reply}base
+          .#{$reply}data
+            .#{$reply}top
+              .#{$reply}top-actions
+                .#{$reply}like
+                  cursor: pointer
+                  &:hover
+                    color: $active-like
+                  .#{$prefix}fa-heart.far
+                    display: inline
+                  .#{$prefix}fa-heart.fas
+                    display: none
+                  &.#{$reply}liked
+                    color: $like
+                    &:hover
+                      color: $active-like
+                    .#{$prefix}fa-heart.fas
+                      display: inline
+                    .#{$prefix}fa-heart.far
+                      display: none
+    &.#{$prefix}user-topics-likes-wrapper
+      +topics-wrapper( 'edit' )
+      +topics-wrapper('likes')
+
+      .#{$topic}like
+        cursor: pointer
+        &:hover
+          color: $active-like
+        .#{$prefix}fa-heart.far
+          display: inline
+        .#{$prefix}fa-heart.fas
+          display: none
+        &.#{$topic}liked
+          color: $like
+          &:hover
+            color: $active-like
+          .#{$prefix}fa-heart.fas
+            display: inline
+          .#{$prefix}fa-heart.far
+            display: none
+  &.#{$prefix}ui-xs
+    .#{$prefix}user-replies-likes-wrapper
+      +replies-wrapper-mobile
+    .#{$prefix}user-topics-likes-wrapper
+      +topics-wrapper-mobile
+  &[data-active_tab="replies"]
+    .#{$prefix}user-replies-likes-wrapper
+      display: flex
+  &[data-active_tab="topics"]
+    .#{$prefix}user-topics-likes-wrapper
+      display: flex

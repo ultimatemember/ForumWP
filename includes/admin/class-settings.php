@@ -201,7 +201,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'size'          => 'medium',
 									'options'       => $forum_options,
 									'label'         => __( 'Default Forum', 'forumwp' ),
-									'helptip'       => __( 'When you create a topic from all topics list it will be added to the default forum', 'forumwp' ),
+									'helptip'       => __( 'When you create a topic from topics list it will be added to the default forum', 'forumwp' ),
 								),
 							)
 						),

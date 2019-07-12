@@ -59,6 +59,36 @@ if ( ! class_exists( 'fmwpm\bookmarks\Init' ) ) {
 			add_action( 'wp_ajax_nopriv_fmwp_profile_bookmarked_topics', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_topics' ) );
 			add_action( 'wp_ajax_fmwp_profile_bookmarked_replies', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_replies' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_profile_bookmarked_replies', array( FMWP()->profile(), 'ajax_get_profile_bookmarked_replies' ) );
+
+			add_shortcode( 'fmwp_user_bookmarks', array( &$this, 'user_bookmarks' ) );
+		}
+
+
+		/**
+		 * @param $args
+		 *
+		 * @return string
+		 */
+		function user_bookmarks( $args ) {
+			global $wp_query;
+
+			wp_enqueue_script( 'fmwp-user-bookmarks' );
+			wp_enqueue_style( 'fmwp-user-bookmarks' );
+
+			$default_args = apply_filters( 'fmwp_user_bookmarks_default_args', array(
+				'user_id'   => get_current_user_id(),
+				'tab'       => false,
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			$wp_query->query_vars['fmwp_user_bookmarks_args'] = $args;
+
+			ob_start();
+
+			FMWP()->get_template_part( 'user/bookmarks' );
+
+			return ob_get_clean();
 		}
 
 
@@ -150,6 +180,12 @@ if ( ! class_exists( 'fmwpm\bookmarks\Init' ) ) {
 			</span>
 
 			<?php ob_get_flush();
+		}
+
+
+		function get_user_bookmarks_count( $user_id ) {
+			$bookmarks = get_user_meta( $user_id, 'fmwp_bookmarks', true );
+			return ! empty( $bookmarks ) ? count( $bookmarks ) : 0;
 		}
 	}
 }

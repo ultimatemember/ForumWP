@@ -66,6 +66,94 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 			add_action( 'wp_ajax_nopriv_fmwp_profile_liked_topics', array( FMWP()->profile(), 'ajax_get_profile_liked_topics' ) );
 			add_action( 'wp_ajax_fmwp_profile_liked_replies', array( FMWP()->profile(), 'ajax_get_profile_liked_replies' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_profile_liked_replies', array( FMWP()->profile(), 'ajax_get_profile_liked_replies' ) );
+
+			add_filter( 'fmwp_pre_reply_count_by_anchor', array( &$this, 'pre_reply_count_by_anchor' ), 10, 7 );
+
+			add_shortcode( 'fmwp_user_likes', array( &$this, 'user_likes' ) );
+		}
+
+
+		/**
+		 * @param $args
+		 *
+		 * @return string
+		 */
+		function user_likes( $args ) {
+			global $wp_query;
+
+			wp_enqueue_script( 'fmwp-user-likes' );
+			wp_enqueue_style( 'fmwp-user-likes' );
+
+			$default_args = apply_filters( 'fmwp_user_likes_default_args', array(
+				'user_id'   => get_current_user_id(),
+				'tab'       => false,
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			$wp_query->query_vars['fmwp_user_likes_args'] = $args;
+
+			ob_start();
+
+			FMWP()->get_template_part( 'user/likes' );
+
+			return ob_get_clean();
+		}
+
+
+		/**
+		 * @param $above_count
+		 * @param $orderby
+		 * @param $order
+		 * @param $reply
+		 * @param $left_join
+		 * @param $where
+		 * @param $topic_id
+		 *
+		 * @return string|null
+		 */
+		function pre_reply_count_by_anchor( $above_count, $orderby, $order, $reply, $left_join, $where, $topic_id ) {
+			if ( 'likes' == $orderby ) {
+				global $wpdb;
+
+				$likes_count = get_post_meta( $reply->ID, 'fmwp_likes_count', true );
+				$likes_count = ! empty( $likes_count ) ? $likes_count : 0;
+
+				if ( $order == 'desc' ) {
+					if ( $topic_id ) {
+						$above_count = $wpdb->get_var( $wpdb->prepare(
+							"SELECT COUNT(p.ID) 
+							FROM {$wpdb->posts} p 
+							{$left_join}
+							LEFT JOIN {$wpdb->postmeta} pm2 ON pm2.post_id = p.ID
+							WHERE p.post_parent = 0 AND
+								  p.post_date >= %s AND
+								  {$where}
+								  ( pm.meta_key = 'fmwp_likes_count' AND pm.meta_value >= %d ) AND
+								  p.ID <> %d",
+							$reply->post_date,
+							$topic_id,
+							$likes_count,
+							$reply->ID
+						) );
+					} else {
+						$above_count = $wpdb->get_var( $wpdb->prepare(
+							"SELECT COUNT(p.ID) 
+							FROM {$wpdb->posts} p 
+							LEFT JOIN {$wpdb->postmeta} pm2 ON pm2.post_id = p.ID
+							WHERE p.post_parent = 0 AND
+								  p.post_date >= %s AND
+								  ( pm.meta_key = 'fmwp_likes_count' AND pm.meta_value >= %d ) AND
+								  p.ID <> %d",
+							$reply->post_date,
+							$likes_count,
+							$reply->ID
+						) );
+					}
+
+				}
+			}
+			return $above_count;
 		}
 
 
@@ -177,8 +265,8 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 			ob_start(); ?>
 
 			<div class="fmwp-topic-likes" title="{{{<?php echo $item; ?>.likes}}} <?php esc_attr_e( 'people like this', 'forumwp' ) ?>">
-                <span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.likes}}} <?php esc_attr_e( 'likes', 'forumwp' ) ?></span>
-                <span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.likes}}}</span>
+				<span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.likes}}} <?php esc_attr_e( 'likes', 'forumwp' ) ?></span>
+				<span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.likes}}}</span>
 			</div>
 
 			<?php ob_get_flush();
@@ -200,6 +288,24 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 		function topics_wrapper_classes( $classes ) {
 			$classes .= ' fmwp-likes-enabled';
 			return $classes;
+		}
+
+
+
+		function get_user_likes_count( $user_id ) {
+			global $wpdb;
+
+			$count = $wpdb->get_var( $wpdb->prepare(
+				"SELECT COUNT(p.ID) 
+				FROM {$wpdb->posts} p
+				LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID  
+				WHERE p.post_type IN ('fmwp_topic','fmwp_reply') AND
+					  pm.meta_key = 'fmwp_likes' AND 
+					  ( pm.meta_value LIKE %s OR pm.meta_value LIKE %s )",
+				'%' . serialize( strval( trim( $user_id ) ) ) . '%',
+				'%' . serialize( intval( trim( $user_id ) ) ) . '%' ) );
+
+			return ! empty( $count ) ? $count : 0;
 		}
 	}
 }
