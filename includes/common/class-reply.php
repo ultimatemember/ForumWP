@@ -49,7 +49,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				return $reply_link;
 			}
 
-			$reply_link = $topic_link . '#fmwp-reply-' . $reply_id;
+			$reply_link = $topic_link . '#reply-' . $reply_id;
 
 			return $reply_link;
 		}

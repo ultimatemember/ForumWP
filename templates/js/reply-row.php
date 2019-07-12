@@ -44,7 +44,7 @@ $show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['sh
 								</span>
 							<# } #>
 						<?php } else { ?>
-							<a href="{{{<?php echo $item; ?>.permalink}}}" title="<?php esc_attr_e( 'Show in topic', 'forumwp' ) ?>">
+							<a href="{{{<?php echo $item; ?>.permalink}}}" title="<?php esc_attr_e( 'Show in topic', 'forumwp' ) ?>" class="fmwp-reply-title">
 								{{{<?php echo $item; ?>.title}}}
 							</a>
 						<?php } ?>

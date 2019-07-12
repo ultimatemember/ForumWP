@@ -53,6 +53,8 @@
                   font-size: 1.1em
                   word-break: break-word
                   +link( $link, $active_link )
+                  &.#{$reply}title
+                    font-size: 14px
                 .#{$reply}author-tags-wrapper
                   +flex( row, flex-start, baseline, wrap )
                   padding: 0 10px 0 0
