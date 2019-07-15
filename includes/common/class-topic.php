@@ -1774,6 +1774,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 */
 		function save_likes( $topic_id, $likes ) {
 			update_post_meta( $topic_id, 'fmwp_likes', $likes );
+			update_post_meta( $topic_id, 'fmwp_likes_count', count( $likes ) );
 		}
 
 

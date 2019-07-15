@@ -39,7 +39,7 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 			<span class="fmwp-sort-wrapper">
 				<label>
 					<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
-					<select class="fmwp-forum-sort">
+					<select class="fmwp-topics-sort">
 						<option value="date_asc" <?php selected( $fmwp_topics_list_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
 						<option value="date_desc" <?php selected( $fmwp_topics_list_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
 						<option value="update_desc" <?php selected( $fmwp_topics_list_args['order'], 'update_desc' ) ?>><?php _e( 'Recently updated', 'forumwp' ) ?></option>

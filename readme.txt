@@ -5,7 +5,7 @@ Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires at least: 4.7
 Tested up to: 5.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -44,6 +44,15 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 3. For more details, please visit the official [Documentation](http://docs.forumwpplugin.com/) page.
 
 == Changelog ==
+
+= 1.0.5: July 15, 2019 =
+
+* Added FontAwesome selectbox
+* Changed FontAwesome classes (prefix removed)
+* Added "Login" title by default for login popup
+* Optimized scripts for not logged in user
+* Fixed replies query
+* Fixed topics sort
 
 = 1.0.4: July 12, 2019 =
 

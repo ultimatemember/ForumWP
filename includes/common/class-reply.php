@@ -72,7 +72,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'post_status'       => $this->post_status,
 				'fields'            => 'ids',
 			);
-			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $reply_id );
 			$subreplies = get_posts( $args );
 
 			if ( ! empty( $subreplies ) && ! is_wp_error( $subreplies ) ) {
@@ -464,7 +464,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'orderby'           => $orderby,
 				'order'             => $order,
 			) );
-			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $_REQUEST['reply_id'] );
 
 			$replies = get_posts( $args );
 
@@ -953,7 +953,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'order'             => 'desc',
 				'fields'            => array( 'post_author' )
 			);
-			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args );
+			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $reply->ID );
 			$child_replies = get_posts( $args );
 
 			if ( ! empty( $child_replies ) && ! is_wp_error( $child_replies ) ) {

@@ -27,7 +27,7 @@ jQuery( document ).ready( function($) {
 
 			var load_block = $('.fmwp-topics-wrapper .fmwp-load-more');
 			var search_line = $('.fmwp-topics-wrapper').parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search' );
-			var order = $('.fmwp-topics-wrapper').parents('.fmwp-archive-topics-wrapper').find('.fmwp-forum-sort').val();
+			var order = $('.fmwp-topics-wrapper').parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').val();
 			if ( load_block.length ) {
 				setTimeout( scrollHandling.reallow, scrollHandling.delay );
 
@@ -70,7 +70,7 @@ jQuery( document ).ready( function($) {
 		$(this).parents('.fmwp-archive-topics-wrapper').find( '.fmwp-topics-search-line' ).val( search_line );
 		$(this).parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search', search_line );
 
-		var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-forum-sort').val();
+		var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').val();
 
 		fmwp_get_topics( $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-wrapper'), {
 			page: 1,
@@ -114,6 +114,7 @@ function fmwp_get_topics( obj, args ) {
 		status: obj.data('status'),
 		type: obj.data('type'),
 		page: args.page,
+		order: args.order,
 		nonce: fmwp_front_data.nonce
 	};
 

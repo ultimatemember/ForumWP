@@ -3,7 +3,7 @@
 <div id="fmwp-popup-overlay"></div>
 <div id="fmwp-login-popup-wrapper" class="fmwp-popup fmwp">
 	<div class="fmwp-popup-topbar">
-		<div class="fmwp-popup-header"></div>
+		<div class="fmwp-popup-header" data-default="<?php esc_attr_e( 'Login', 'forumwp' ) ?>"></div>
 		<span class="fmwp-popup-close fmwp-tip-n" title="<?php esc_attr_e( 'Close', 'forumwp' ) ?>">
 			<i class="fas fa-times"></i>
 		</span>

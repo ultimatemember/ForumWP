@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ForumWP\n"
-"POT-Creation-Date: 2019-07-12 18:13+0300\n"
-"PO-Revision-Date: 2019-07-12 18:13+0300\n"
+"POT-Creation-Date: 2019-07-15 19:00+0300\n"
+"PO-Revision-Date: 2019-07-15 19:00+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -124,23 +124,23 @@ msgstr ""
 msgid "Wrong Backend Nonce"
 msgstr ""
 
-#: includes/admin/class-forms.php:505
+#: includes/admin/class-forms.php:556
 msgid "Choose Icon"
 msgstr ""
 
-#: includes/admin/class-forms.php:511
+#: includes/admin/class-forms.php:562
 msgid "No Icon"
 msgstr ""
 
-#: includes/admin/class-forms.php:752
+#: includes/admin/class-forms.php:803
 msgid "Select media"
 msgstr ""
 
-#: includes/admin/class-forms.php:775
+#: includes/admin/class-forms.php:826
 msgid "Select"
 msgstr ""
 
-#: includes/admin/class-forms.php:776
+#: includes/admin/class-forms.php:827
 msgid "Clear"
 msgstr ""
 
@@ -270,23 +270,23 @@ msgstr ""
 msgid "ForumWP"
 msgstr ""
 
-#: includes/admin/class-metabox.php:135
+#: includes/admin/class-metabox.php:137
 msgid "Forum Settings"
 msgstr ""
 
-#: includes/admin/class-metabox.php:136
+#: includes/admin/class-metabox.php:138
 msgid "Forum Styling"
 msgstr ""
 
-#: includes/admin/class-metabox.php:144
+#: includes/admin/class-metabox.php:146
 msgid "Topic Settings"
 msgstr ""
 
-#: includes/admin/class-metabox.php:145
+#: includes/admin/class-metabox.php:147
 msgid "Topic Creator"
 msgstr ""
 
-#: includes/admin/class-metabox.php:153
+#: includes/admin/class-metabox.php:155
 msgid "Reply Creator"
 msgstr ""
 
@@ -636,7 +636,7 @@ msgid "Learn more about forum settings"
 msgstr ""
 
 #: includes/admin/templates/forum/styling.php:14
-msgid "Icon Name"
+msgid "Icon"
 msgstr ""
 
 #: includes/admin/templates/forum/styling.php:20
@@ -704,7 +704,7 @@ msgstr ""
 msgid "Spectator"
 msgstr ""
 
-#: includes/class-config.php:538
+#: includes/class-config.php:538 templates/login-popup.php:6
 msgid "Login"
 msgstr ""
 
@@ -1060,7 +1060,7 @@ msgstr ""
 #: includes/common/class-topic.php:848 includes/common/class-topic.php:881
 #: includes/common/class-topic.php:909 includes/common/class-topic.php:937
 #: includes/common/class-topic.php:963
-#: includes/frontend/class-shortcodes.php:917
+#: includes/frontend/class-shortcodes.php:921
 msgid "Invalid data"
 msgstr ""
 
@@ -1395,106 +1395,106 @@ msgstr ""
 msgid "Remove topic"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:518
-#: includes/frontend/class-shortcodes.php:583
+#: includes/frontend/class-shortcodes.php:522
+#: includes/frontend/class-shortcodes.php:587
 msgid "You are already logged in"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:544
+#: includes/frontend/class-shortcodes.php:548
 msgid "Invalid username, email address or incorrect password."
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:556
+#: includes/frontend/class-shortcodes.php:560
 msgid "Username or Email Address"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:557 templates/registration.php:64
+#: includes/frontend/class-shortcodes.php:561 templates/registration.php:64
 msgid "Password"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:558
+#: includes/frontend/class-shortcodes.php:562
 msgid "Remember Me"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:559
+#: includes/frontend/class-shortcodes.php:563
 msgid "Log In"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:566
+#: includes/frontend/class-shortcodes.php:570
 msgid "Forgot Password?"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:789
-#: includes/frontend/class-shortcodes.php:857
-#: includes/frontend/class-shortcodes.php:909
+#: includes/frontend/class-shortcodes.php:793
+#: includes/frontend/class-shortcodes.php:861
+#: includes/frontend/class-shortcodes.php:913
 msgid "Security issue, Please try again"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:793
+#: includes/frontend/class-shortcodes.php:797
 msgid "Login is empty"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:797
+#: includes/frontend/class-shortcodes.php:801
 msgid "A user with this username already exists"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:802
+#: includes/frontend/class-shortcodes.php:806
 msgid "Email is empty"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:806
+#: includes/frontend/class-shortcodes.php:810
 msgid "Email is invalid"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:809
+#: includes/frontend/class-shortcodes.php:813
 msgid "A user with this email already exists"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:814
+#: includes/frontend/class-shortcodes.php:818
 msgid "Password cannot be an empty"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:817
+#: includes/frontend/class-shortcodes.php:821
 msgid "Please confirm the password"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:822
+#: includes/frontend/class-shortcodes.php:826
 msgid "Sorry, passwords do not match!"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:861
+#: includes/frontend/class-shortcodes.php:865
 msgid "Empty User"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:869
+#: includes/frontend/class-shortcodes.php:873
 msgid "Empty Email"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:873
+#: includes/frontend/class-shortcodes.php:877
 msgid "Invalid email"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:876
+#: includes/frontend/class-shortcodes.php:880
 msgid "Email already exists"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:880
+#: includes/frontend/class-shortcodes.php:884
 msgid "Invalid user URL"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:913
+#: includes/frontend/class-shortcodes.php:917
 msgid "You do not have capability to create forums"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:923
+#: includes/frontend/class-shortcodes.php:927
 msgid "Name is required"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:927
+#: includes/frontend/class-shortcodes.php:931
 msgid "Description is required"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:998
+#: includes/frontend/class-shortcodes.php:1002
 msgid ""
 "<strong>ERROR</strong>: Invalid username, email address or incorrect "
 "password."
@@ -1874,7 +1874,7 @@ msgid "Update"
 msgstr ""
 
 #: templates/profile/main-mobile.php:27 templates/profile/main.php:46
-#: templates/user_card.php:50
+#: templates/user_card.php:52
 #, php-format
 msgid "%s topic"
 msgid_plural "%s topics"
@@ -1882,7 +1882,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: templates/profile/main-mobile.php:31 templates/profile/main.php:50
-#: templates/user_card.php:56
+#: templates/user_card.php:58
 #, php-format
 msgid "%s reply"
 msgid_plural "%s replies"
@@ -1957,11 +1957,11 @@ msgstr ""
 msgid "Most Likes"
 msgstr ""
 
-#: templates/user_card.php:48
+#: templates/user_card.php:50
 msgid "User Topics"
 msgstr ""
 
-#: templates/user_card.php:54
+#: templates/user_card.php:56
 msgid "User Replies"
 msgstr ""
 

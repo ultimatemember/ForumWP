@@ -251,7 +251,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( is_user_logged_in() ) {
 				wp_enqueue_script( 'fmwp-forums-logged' );
 			} else {
-				wp_enqueue_script( 'fmwp-forums-unlogged' );
+				wp_enqueue_script( 'fmwp-forums-list' );
+				wp_enqueue_script( 'fmwp-unlogged-user' );
 			}
 			wp_enqueue_style( 'fmwp-forums-list' );
 
@@ -286,7 +287,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( is_user_logged_in() ) {
 				wp_enqueue_script( 'fmwp-forum-logged' );
 			} else {
-				wp_enqueue_script( 'fmwp-forum-unlogged' );
+				wp_enqueue_script( 'fmwp-forum' );
+				wp_enqueue_script( 'fmwp-unlogged-user' );
 			}
 			wp_enqueue_style( 'fmwp-forum' );
 
@@ -346,7 +348,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( is_user_logged_in() ) {
 				wp_enqueue_script( 'fmwp-topics-logged' );
 			} else {
-				wp_enqueue_script( 'fmwp-topics-unlogged' );
+				wp_enqueue_script( 'fmwp-topics-list' );
+				wp_enqueue_script( 'fmwp-unlogged-user' );
 			}
 			wp_enqueue_style( 'fmwp-topics-list' );
 
@@ -389,7 +392,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( is_user_logged_in() ) {
 				wp_enqueue_script( 'fmwp-topic-logged' );
 			} else {
-				wp_enqueue_script( 'fmwp-topic-unlogged' );
+				wp_enqueue_script( 'fmwp-topic' );
+				wp_enqueue_script( 'fmwp-unlogged-user' );
 			}
 			wp_enqueue_style( 'fmwp-topic' );
 
