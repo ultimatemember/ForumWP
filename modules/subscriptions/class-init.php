@@ -151,8 +151,8 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 			ob_start(); ?>
 
 			<span class="fmwp-forum-subscribe <?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { ?>fmwp-forum-subscribed<?php } ?> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>" title="<?php if ( FMWP()->forum()->is_subscribed( $forum->ID, get_current_user_id() ) ) { esc_attr_e( 'Turn off notifications', 'forumwp' ); } else { esc_attr_e( 'Turn on notifications', 'forumwp' ); } ?>" data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>" data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
-				<i class="far fmwp-fa-bell"></i>
-				<i class="fas fmwp-fa-bell"></i>
+				<i class="far fa-bell"></i>
+				<i class="fas fa-bell"></i>
 			</span>
 
 			<?php ob_get_flush();
@@ -180,8 +180,8 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 				  data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>"
 				  data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>"
 				  data-fmwp_popup_title="<?php esc_attr_e( 'Login to subscribe to this topic', 'forumwp' ) ?>">
-				<i class="far fmwp-fa-bell"></i>
-				<i class="fas fmwp-fa-bell"></i>
+				<i class="far fa-bell"></i>
+				<i class="fas fa-bell"></i>
 			</span>
 
 			<?php ob_get_flush();
@@ -199,8 +199,8 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 				  title="<# if ( <?php echo $item; ?>.is_subscribed ) { #><?php esc_attr_e( 'Turn off notifications', 'forumwp' ); ?><# } else { #><?php esc_attr_e( 'Turn on notifications', 'forumwp' ); ?><# } #>"
 				  data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>"
 				  data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
-				<i class="far fmwp-fa-bell"></i>
-				<i class="fas fmwp-fa-bell"></i>
+				<i class="far fa-bell"></i>
+				<i class="fas fa-bell"></i>
 			</span>
 
 			<?php ob_get_flush();
@@ -218,8 +218,8 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 				  title="<# if ( <?php echo $item; ?>.is_subscribed ) { #><?php esc_attr_e( 'Turn off notifications', 'forumwp' ); ?><# } else { #><?php esc_attr_e( 'Turn on notifications', 'forumwp' ); ?><# } #>"
 				  data-on_title="<?php esc_attr_e( 'Turn on notifications', 'forumwp' ) ?>"
 				  data-off_title="<?php esc_attr_e( 'Turn off notifications', 'forumwp' ) ?>">
-				<i class="far fmwp-fa-bell"></i>
-				<i class="fas fmwp-fa-bell"></i>
+				<i class="far fa-bell"></i>
+				<i class="fas fa-bell"></i>
 			</span>
 
 			<?php ob_get_flush();

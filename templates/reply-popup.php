@@ -10,8 +10,8 @@ FMWP()->get_template_part( 'js/single-reply' ); ?>
 <div id="fmwp-reply-popup-wrapper" class="fmwp fmwp-post-popup-wrapper">
 	<span class="fmwp-post-popup-toolbar">
 		<span class="fmwp-post-popup-action-fullsize">
-			<i class="fas fmwp-fa-expand-arrows-alt"></i>
-			<i class="fas fmwp-fa-compress-arrows-alt"></i>
+			<i class="fas fa-expand-arrows-alt"></i>
+			<i class="fas fa-compress-arrows-alt"></i>
 		</span>
 	</span>
 
@@ -23,7 +23,7 @@ FMWP()->get_template_part( 'js/single-reply' ); ?>
 				</span>
 
 				<span id="fmwp-reply-popup-quote">
-					<i class="fas fmwp-fa-reply"></i>
+					<i class="fas fa-reply"></i>
 					<span><?php _e( 'Replying to:', 'forumwp' )?> "<?php the_title() ?>"</span>
 				</span>
 			</span>

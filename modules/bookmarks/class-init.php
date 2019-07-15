@@ -121,8 +121,8 @@ if ( ! class_exists( 'fmwpm\bookmarks\Init' ) ) {
 				  data-on_title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>"
 				  data-off_title="<?php esc_attr_e( 'Remove Bookmark', 'forumwp' ) ?>"
 				  data-fmwp_popup_title="<?php esc_attr_e( 'Login to bookmark this topic', 'forumwp' ) ?>">
-				<i class="far fmwp-fa-bookmark"></i>
-				<i class="fas fmwp-fa-bookmark"></i>
+				<i class="far fa-bookmark"></i>
+				<i class="fas fa-bookmark"></i>
 			</span>
 
 			<?php ob_get_flush();
@@ -140,8 +140,8 @@ if ( ! class_exists( 'fmwpm\bookmarks\Init' ) ) {
                   title="<# if ( <?php echo $item; ?>.in_bookmark ) { #><?php esc_attr_e( 'Remove Bookmark', 'forumwp' ); ?><# } else { #><?php esc_attr_e( 'Bookmark', 'forumwp' ); ?><# } #>"
                   data-on_title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>"
                   data-off_title="<?php esc_attr_e( 'Remove Bookmark', 'forumwp' ) ?>">
-				<i class="far fmwp-fa-bookmark"></i>
-				<i class="fas fmwp-fa-bookmark"></i>
+				<i class="far fa-bookmark"></i>
+				<i class="fas fa-bookmark"></i>
 			</span>
 
 			<?php ob_get_flush();
@@ -156,8 +156,8 @@ if ( ! class_exists( 'fmwpm\bookmarks\Init' ) ) {
                   data-on_title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>"
                   data-off_title="<?php esc_attr_e( 'Remove Bookmark', 'forumwp' ) ?>"
 				  data-fmwp_popup_title="<?php esc_attr_e( 'Login to bookmark this reply', 'forumwp' ) ?>">
-				<i class="far fmwp-fa-bookmark"></i>
-				<i class="fas fmwp-fa-bookmark"></i>
+				<i class="far fa-bookmark"></i>
+				<i class="fas fa-bookmark"></i>
 			</span>
 
 			<?php ob_get_flush();
@@ -175,8 +175,8 @@ if ( ! class_exists( 'fmwpm\bookmarks\Init' ) ) {
                   title="<# if ( <?php echo $item; ?>.in_bookmark ) { #><?php esc_attr_e( 'Remove Bookmark', 'forumwp' ); ?><# } else { #><?php esc_attr_e( 'Bookmark', 'forumwp' ); ?><# } #>"
                   data-on_title="<?php esc_attr_e( 'Bookmark', 'forumwp' ) ?>"
                   data-off_title="<?php esc_attr_e( 'Remove Bookmark', 'forumwp' ) ?>">
-				<i class="far fmwp-fa-bookmark"></i>
-				<i class="fas fmwp-fa-bookmark"></i>
+				<i class="far fa-bookmark"></i>
+				<i class="fas fa-bookmark"></i>
 			</span>
 
 			<?php ob_get_flush();

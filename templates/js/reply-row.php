@@ -66,7 +66,7 @@ $show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['sh
 						if ( $actions === 'edit' ) { ?>
 							<# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length > 0 ) { #>
 								<span class="fmwp-reply-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-angle-down"></i>
+									<i class="fas fa-angle-down"></i>
 									<div class="fmwp-dropdown" data-element=".fmwp-reply-top-actions-dropdown" data-trigger="click">
 										<ul>
 											<# _.each( <?php echo $item; ?>.dropdown_actions, function( title, key, list ) { #>
@@ -101,7 +101,7 @@ $show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['sh
 											  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 											  data-mention="{{<?php echo $item; ?>.mention}}"
 											  data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>">
-											<i class="fas fmwp-fa-reply"></i>
+											<i class="fas fa-reply"></i>
 										</span>
 									<# } #>
 								<# } #>
@@ -114,7 +114,7 @@ $show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['sh
 										  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 										  data-mention="{{<?php echo $item; ?>.mention}}"
 										  data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>">
-												<i class="fas fmwp-fa-reply"></i>
+												<i class="fas fa-reply"></i>
 									</span>
 								<# } #>
 							<# } #>

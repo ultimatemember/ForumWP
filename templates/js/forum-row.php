@@ -26,7 +26,7 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 					<span class="fmwp-forum-title-line">
 						<a href="{{{<?php echo $item; ?>.permalink}}}">
 							<span class="fmwp-forum-status-marker fmwp-forum-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-								<i class="fas fmwp-fa-lock"></i>
+								<i class="fas fa-lock"></i>
 							</span>
 							<span class="fmwp-forum-title">
 								{{{<?php echo $item; ?>.title}}}
@@ -81,7 +81,7 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 			if ( $actions === 'edit' ) { ?>
 				<# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length > 0 ) { #>
 					<span class="fmwp-forum-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-angle-down"></i>
+						<i class="fas fa-angle-down"></i>
 						<div class="fmwp-dropdown" data-element=".fmwp-forum-actions-dropdown" data-trigger="click">
 							<ul>
 								<# _.each( <?php echo $item; ?>.dropdown_actions, function( title, key, list ) { #>

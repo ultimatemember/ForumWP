@@ -5,8 +5,8 @@ FMWP()->get_template_part( 'js/single-forum' ); ?>
 <div id="fmwp-forum-popup-wrapper" class="fmwp fmwp-post-popup-wrapper">
 	<span class="fmwp-post-popup-toolbar">
 		<span class="fmwp-post-popup-action-fullsize">
-			<i class="fas fmwp-fa-expand-arrows-alt"></i>
-			<i class="fas fmwp-fa-compress-arrows-alt"></i>
+			<i class="fas fa-expand-arrows-alt"></i>
+			<i class="fas fa-compress-arrows-alt"></i>
 		</span>
 	</span>
 

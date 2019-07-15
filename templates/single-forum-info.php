@@ -50,7 +50,7 @@ $unlogged_class = FMWP()->shortcodes()->unlogged_class(); ?>
 				<h3>
 					<?php if ( get_post_status( $forum_id ) == 'fmwp_locked' ) { ?>
 						<span class="fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-							<i class="fas fmwp-fa-lock"></i>
+							<i class="fas fa-lock"></i>
 						</span>
 					 <?php }
 

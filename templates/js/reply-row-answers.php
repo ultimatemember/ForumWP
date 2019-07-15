@@ -19,7 +19,7 @@ $active = isset( $fmwp_reply_row_js['active'] ) ? $fmwp_reply_row_js['active'] :
 			<# }); #>
 			<# if ( <?php echo $item; ?>.more_answers ) { #>
 				<span class="fmwp-reply-more-answers">
-					<i class="fas fmwp-fa-ellipsis-h"></i>
+					<i class="fas fa-ellipsis-h"></i>
 				</span>
 			<# } #>
 		</span>

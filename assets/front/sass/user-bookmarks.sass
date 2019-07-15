@@ -36,14 +36,14 @@
 
       .#{$reply}bookmark
         cursor: pointer
-        .#{$prefix}fa-bookmark.far
+        .fa-bookmark.far
           display: block
-        .#{$prefix}fa-bookmark.fas
+        .fa-bookmark.fas
           display: none
         &.#{$reply}bookmarked
-          .#{$prefix}fa-bookmark.fas
+          .fa-bookmark.fas
             display: block
-          .#{$prefix}fa-bookmark.far
+          .fa-bookmark.far
             display: none
     &.#{$prefix}user-topics-bookmarks-wrapper
       +topics-wrapper( 'edit' )
@@ -55,14 +55,14 @@
           color: $sub-color
           &:hover
             color: $sub-color-hover
-        .#{$prefix}fa-bookmark.far
+        .fa-bookmark.far
           display: inline
-        .#{$prefix}fa-bookmark.fas
+        .fa-bookmark.fas
           display: none
         &.#{$topic}bookmarked
-          .#{$prefix}fa-bookmark.fas
+          .fa-bookmark.fas
             display: inline
-          .#{$prefix}fa-bookmark.far
+          .fa-bookmark.far
             display: none
   &.#{$prefix}ui-xs
     .#{$prefix}user-replies-bookmarks-wrapper

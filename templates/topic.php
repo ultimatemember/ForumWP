@@ -124,16 +124,16 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 							<span class="fmwp-topic-data-head-section">
 								<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
 									<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-										<i class="fas fmwp-fa-lock"></i>
+										<i class="fas fa-lock"></i>
 									</span>
 									<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned', 'forumwp' ) ?>">
-										<i class="fas fmwp-fa-thumbtack"></i>
+										<i class="fas fa-thumbtack"></i>
 									</span>
 									<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
-										<i class="fas fmwp-fa-bullhorn"></i>
+										<i class="fas fa-bullhorn"></i>
 									</span>
 									<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
-										<i class="fas fmwp-fa-globe-americas"></i>
+										<i class="fas fa-globe-americas"></i>
 									</span>
 									<?php echo FMWP()->user()->display_name( $author ) ?>
 								</a>
@@ -158,7 +158,7 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 						<span class="fmwp-topic-top-actions">
 							<?php if ( is_user_logged_in() && count( $topic_dropdown_items ) > 0 ) { ?>
 								<span class="fmwp-topic-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-									<i class="fas fmwp-fa-angle-down"></i>
+									<i class="fas fa-angle-down"></i>
 								</span>
 							<?php } ?>
 						</span>
@@ -201,7 +201,7 @@ setup_postdata( $fmwp_topic_args['id'] ); ?>
 				</div>
 				<div class="fmwp-topic-right-panel">
 					<!--<span class="fmwp-topic-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
-						<i class="fas fmwp-fa-share-alt"></i>
+						<i class="fas fa-share-alt"></i>
 					</span>-->
 
 					<?php do_action( 'fmwp_topic_footer', $fmwp_topic_args['id'], $fmwp_topic_args ); ?>

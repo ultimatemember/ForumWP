@@ -59,6 +59,8 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_forum' ) );
 				add_action( 'save_post', array( &$this, 'save_metabox_forum' ), 10, 2 );
 
+				add_action( 'admin_enqueue_scripts', array( FMWP()->admin()->enqueue(), 'add_fonawesome' ) );
+
 			} elseif ( $current_screen->id == 'fmwp_topic' ) {
 
 				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_topic' ) );

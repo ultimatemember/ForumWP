@@ -397,6 +397,57 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 
 		/**
+		 * Render text field
+		 *
+		 * @param $field_data
+		 *
+		 * @return bool|string
+		 */
+		function render_icon_select( $field_data ) {
+
+			if ( empty( $field_data['id'] ) )
+				return false;
+
+			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
+			$id_attr = ' id="' . $id . '" ';
+
+			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
+			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field fmwp-icon-select-field ' . $class . '" ';
+
+			$data = array(
+				'field_id' => $field_data['id']
+			);
+
+			$data_attr = '';
+			foreach ( $data as $key => $value ) {
+				$data_attr .= " data-{$key}=\"{$value}\" ";
+			}
+
+			$placeholder_attr = ! empty( $field_data['placeholder'] ) ? ' placeholder="' . $field_data['placeholder'] . '"' : '';
+
+			$name = $field_data['id'];
+			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
+			$hidden_name_attr = ' name="' . $name . '" ';
+			$name_attr = ' name="' . $name . '" ';
+
+			$value = $this->get_field_value( $field_data );
+			$value_attr = ' data-value="' . esc_attr( $value ) . '" ';
+
+			$html = "<select $id_attr $name_attr $class_attr $data_attr $value_attr></select>";
+
+			return $html;
+		}
+
+
+		function ajax_icons() {
+			FMWP()->admin()->check_ajax_nonce();
+			$icons = file_get_contents( fmwp_path . 'assets/common/libs/fontawesome/metadata/icons.json' );
+			wp_send_json_success( json_decode( $icons ) );
+		}
+
+
+		/**
 		 * Render number field
 		 *
 		 * @param $field_data

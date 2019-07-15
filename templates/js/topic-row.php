@@ -23,16 +23,16 @@ $show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['sh
 			<span class="fmwp-topic-title-line">
 				<a href="{{{<?php echo $item; ?>.permalink}}}">
 					<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-lock"></i>
+						<i class="fas fa-lock"></i>
 					</span>
 					<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-thumbtack"></i>
+						<i class="fas fa-thumbtack"></i>
 					</span>
 					<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-bullhorn"></i>
+						<i class="fas fa-bullhorn"></i>
 					</span>
 					<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
-						<i class="fas fmwp-fa-globe-americas"></i>
+						<i class="fas fa-globe-americas"></i>
 					</span>
 					<span class="fmwp-topic-title">
 						{{{<?php echo $item; ?>.title}}}
@@ -91,7 +91,7 @@ $show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['sh
 
 				<# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length > 0 ) { #>
 					<div class="fmwp-topic-actions-dropdown">
-						<i class="fas fmwp-fa-angle-down" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>"></i>
+						<i class="fas fa-angle-down" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>"></i>
 						<div class="fmwp-dropdown" data-element=".fmwp-topic-actions-dropdown" data-trigger="click">
 							<ul>
 								<# _.each( <?php echo $item; ?>.dropdown_actions, function( title, key, list ) { #>

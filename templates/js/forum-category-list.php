@@ -36,7 +36,7 @@
 					<?php if ( is_user_logged_in() ) { ?>
 						<# if ( Object.keys( category.dropdown_actions ).length > 0 ) { #>
 							<span class="fmwp-forum-category-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
-								<i class="fas fmwp-fa-angle-down"></i>
+								<i class="fas fa-angle-down"></i>
 								<div class="fmwp-dropdown" data-element=".fmwp-forum-category-actions-dropdown" data-trigger="click">
 									<ul>
 										<# _.each( category.dropdown_actions, function( title, key, list ) { #>

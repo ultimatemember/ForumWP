@@ -416,13 +416,13 @@ article.fmwp_forum.type-fmwp_forum .fmwp-forum-wrapper {
           color: #a3a3a3; }
           .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe i:hover {
             color: #7d7d7d; }
-        .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe .fas.fmwp-fa-bell {
+        .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe .fas.fa-bell {
           display: none; }
-        .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe .far.fmwp-fa-bell {
+        .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe .far.fa-bell {
           display: inline; }
-        .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe.fmwp-forum-subscribed .far.fmwp-fa-bell {
+        .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe.fmwp-forum-subscribed .far.fa-bell {
           display: none; }
-        .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe.fmwp-forum-subscribed .fas.fmwp-fa-bell {
+        .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-subscribe.fmwp-forum-subscribed .fas.fa-bell {
           display: inline; }
       .fmwp-forum-head .fmwp-forum-nav-bar .fmwp-forum-nav-bar-line .fmwp-forum-search-bar {
         display: flex;
@@ -483,13 +483,13 @@ article.fmwp_forum.type-fmwp_forum .fmwp-forum-wrapper {
             color: #a3a3a3; }
             .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe i:hover {
               color: #7d7d7d; }
-          .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe .fas.fmwp-fa-bell {
+          .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe .fas.fa-bell {
             display: none; }
-          .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe .far.fmwp-fa-bell {
+          .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe .far.fa-bell {
             display: inline; }
-          .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe.fmwp-forum-subscribed .far.fmwp-fa-bell {
+          .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe.fmwp-forum-subscribed .far.fa-bell {
             display: none; }
-          .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe.fmwp-forum-subscribed .fas.fmwp-fa-bell {
+          .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-forum-subscribe.fmwp-forum-subscribed .fas.fa-bell {
             display: inline; }
         .fmwp-forum-head .fmwp-forum-nav-bar-mobile .fmwp-forum-nav-bar-line-mobile .fmwp-forum-nav-bar-subline-mobile .fmwp-search-toggle {
           cursor: pointer; }

@@ -38,13 +38,13 @@
   .fmwp-post-popup-wrapper.fmwp-fullsize {
     top: 32px;
     height: auto; }
-    .fmwp-post-popup-wrapper.fmwp-fullsize .fmwp-post-popup-action-fullsize .fmwp-fa-expand-arrows-alt {
+    .fmwp-post-popup-wrapper.fmwp-fullsize .fmwp-post-popup-action-fullsize .fa-expand-arrows-alt {
       display: none; }
-    .fmwp-post-popup-wrapper.fmwp-fullsize .fmwp-post-popup-action-fullsize .fmwp-fa-compress-arrows-alt {
+    .fmwp-post-popup-wrapper.fmwp-fullsize .fmwp-post-popup-action-fullsize .fa-compress-arrows-alt {
       display: inline; }
-  .fmwp-post-popup-wrapper .fmwp-post-popup-action-fullsize .fmwp-fa-expand-arrows-alt {
+  .fmwp-post-popup-wrapper .fmwp-post-popup-action-fullsize .fa-expand-arrows-alt {
     display: inline; }
-  .fmwp-post-popup-wrapper .fmwp-post-popup-action-fullsize .fmwp-fa-compress-arrows-alt {
+  .fmwp-post-popup-wrapper .fmwp-post-popup-action-fullsize .fa-compress-arrows-alt {
     display: none; }
   .fmwp-post-popup-wrapper .fmwp-post-popup-toolbar {
     position: absolute;

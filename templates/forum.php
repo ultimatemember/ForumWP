@@ -97,7 +97,7 @@ setup_postdata( $forum_id ); ?>
 					<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum_args ); ?>
 
 					<span class="fmwp-search-toggle" title="<?php esc_attr_e( 'Search', 'forumwp' ); ?>">
-						<i class="fas fmwp-fa-search"></i>
+						<i class="fas fa-search"></i>
 					</span>
 				</div>
 			</div>

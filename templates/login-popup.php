@@ -5,7 +5,7 @@
 	<div class="fmwp-popup-topbar">
 		<div class="fmwp-popup-header"></div>
 		<span class="fmwp-popup-close fmwp-tip-n" title="<?php esc_attr_e( 'Close', 'forumwp' ) ?>">
-			<i class="fas fmwp-fa-times"></i>
+			<i class="fas fa-times"></i>
 		</span>
 	</div>
 

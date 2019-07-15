@@ -201,8 +201,8 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 				<span class="fmwp-topic-like fmwp-topic-action <?php if ( FMWP()->topic()->is_liked( $args['id'], get_current_user_id() ) ) { ?>fmwp-topic-liked<?php } ?> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>"
 					  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>"
 					  data-fmwp_popup_title="<?php esc_attr_e( 'Login to like this topic', 'forumwp' ) ?>">
-					<i class="fas fmwp-fa-heart"></i>
-					<i class="far fmwp-fa-heart"></i>
+					<i class="fas fa-heart"></i>
+					<i class="far fa-heart"></i>
 				</span>
 			</span>
 
@@ -219,8 +219,8 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 
 			<span class="fmwp-reply-like fmwp-reply-action-link <# if ( <?php echo $item; ?>.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n"
 				  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
-				<i class="fas fmwp-fa-heart"></i>
-				<i class="far fmwp-fa-heart"></i>
+				<i class="fas fa-heart"></i>
+				<i class="far fa-heart"></i>
 			</span>
 
 			<?php ob_get_flush();
@@ -235,8 +235,8 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 				<span class="fmwp-reply-like fmwp-reply-action-link <# if ( <?php echo $item; ?>.liked ) { #>fmwp-reply-liked<# } #> fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class() ?>"
 					  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>"
 					  data-fmwp_popup_title="<?php esc_attr_e( 'Login to like this reply', 'forumwp' ) ?>">
-					<i class="fas fmwp-fa-heart"></i>
-					<i class="far fmwp-fa-heart"></i>
+					<i class="fas fa-heart"></i>
+					<i class="far fa-heart"></i>
 				</span>
 			</span>
 
@@ -253,8 +253,8 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 
 			<span class="fmwp-topic-like fmwp-topic-action-link<# if ( <?php echo $item; ?>.liked ) { #> fmwp-topic-liked<# } #> fmwp-tip-n"
 				  title="<?php esc_attr_e( 'Like', 'forumwp' ) ?>">
-				<i class="fas fmwp-fa-heart"></i>
-				<i class="far fmwp-fa-heart"></i>
+				<i class="fas fa-heart"></i>
+				<i class="far fa-heart"></i>
 			</span>
 
 			<?php ob_get_flush();

@@ -181,4 +181,50 @@ jQuery( document ).ready( function() {
 		return ( own_condition && parent_condition );
 	}
 
+
+	if ( jQuery('.fmwp-icon-select-field').length ) {
+
+		function iformat( icon ) {
+			var originalOption = icon.element;
+			return $('<span><i class="' + $(originalOption).data('icon') + '"></i> ' + icon.text + '</span>');
+		}
+
+		wp.ajax.send( 'fmwp_get_icons', {
+			data: {
+				nonce: fmwp_admin_data.nonce
+			},
+			success: function( data ) {
+				var options = '';
+				jQuery.each( data, function( i ) {
+					jQuery.each( data[ i ].styles, function( is ) {
+						var style_class;
+						if ( data[ i ].styles[ is ] === 'solid' ) {
+							style_class = 'fas fa-';
+						} else if ( data[ i ].styles[ is ] === 'regular' ) {
+							style_class = 'far fa-';
+						} else if ( data[ i ].styles[ is ] === 'brands' ) {
+							style_class = 'fab fa-';
+						}
+						options += '<option data-icon="' +  style_class + i + '" value="' + style_class + i + '">' + data[ i ].label + '</option>';
+					});
+				});
+
+				jQuery('.fmwp-icon-select-field').each( function() {
+					var selected = jQuery(this).data('value');
+					jQuery(this).html( options ).val( selected );
+
+					jQuery('.fmwp-icon-select-field').select2({
+						width: "100%",
+						theme: "classic",
+						allowHtml: true,
+						templateSelection: iformat,
+						templateResult: iformat,
+					});
+				});
+			},
+			error: function( data ) {
+
+			}
+		});
+	}
 });

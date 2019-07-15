@@ -10,8 +10,8 @@ global $post_id; ?>
 		'fields'    => array(
 			array(
 				'id'        => 'fmwp_icon',
-				'type'      => 'text',
-				'label'     => __( 'Icon Name', 'forumwp' ),
+				'type'      => 'icon_select',
+				'label'     => __( 'Icon', 'forumwp' ),
 				'value'     => get_post_meta( $post_id, 'fmwp_icon', true ),
 			),
 			array(

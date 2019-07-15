@@ -90,7 +90,7 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 
 				<?php if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_args['search'] ) { ?>
 					<span class="fmwp-search-toggle" title="<?php esc_attr_e( 'Search', 'forumwp' ); ?>">
-						<i class="fas fmwp-fa-search"></i>
+						<i class="fas fa-search"></i>
 					</span>
 				<?php } ?>
 			</div>
