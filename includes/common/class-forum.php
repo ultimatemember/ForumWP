@@ -229,7 +229,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
 					$post_status[] = 'pending';
-					$post_status[] = 'trash';
+//					$post_status[] = 'trash';
 				} else if ( current_user_can( 'manage_fmwp_forums_own' ) ) {
 					$post_status[] = 'pending';
 				}
@@ -372,7 +372,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
 					$post_status[] = 'pending';
-					$post_status[] = 'trash';
+//					$post_status[] = 'trash';
 				} elseif ( current_user_can( 'manage_fmwp_forums_own' ) ) {
 					$post_status[] = 'pending';
 				}

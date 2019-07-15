@@ -276,9 +276,9 @@ jQuery( document ).ready( function($) {
 				}
 
 				tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
-                tinymce.activeEditor.focus();
-                tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
-                tinymce.activeEditor.selection.collapse(false);
+				tinymce.activeEditor.focus();
+				tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
+				tinymce.activeEditor.selection.collapse(false);
 			}
 
 			fmwp_resize_popup();
@@ -456,8 +456,9 @@ jQuery( document ).ready( function($) {
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
-				fmwp_rebuild_dropdown( data, obj );
-				reply_row.addClass('fmwp-reply-trashed').data('trashed', true);
+				reply_row.remove();
+				// fmwp_rebuild_dropdown( data, obj );
+				// reply_row.addClass('fmwp-reply-trashed').data('trashed', true);
 			},
 			error: function( data ) {
 				console.log( data );

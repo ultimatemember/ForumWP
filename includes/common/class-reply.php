@@ -909,7 +909,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$this->post_status = array( 'publish' );
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$this->post_status[] = 'trash';
+//					$this->post_status[] = 'trash';
 					$this->post_status[] = 'fmwp_spam';
 					$this->post_status[] = 'pending';
 				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {

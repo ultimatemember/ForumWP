@@ -66,7 +66,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
-				$post_status[] = 'trash';
+//				$post_status[] = 'trash';
 			}
 
 			foreach ( $topics as $topic ) {
@@ -99,7 +99,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
 					$post_status[] = 'pending';
 					$post_status[] = 'fmwp_spam';
-					$post_status[] = 'trash';
+//					$post_status[] = 'trash';
 				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
 					$post_status[] = 'pending';
 				}
@@ -134,7 +134,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
-				$post_status[] = 'trash';
+//				$post_status[] = 'trash';
 			}
 
 			if ( ! empty( $topic_likes ) ) {
@@ -169,7 +169,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
 					$post_status[] = 'pending';
 					$post_status[] = 'fmwp_spam';
-					$post_status[] = 'trash';
+//					$post_status[] = 'trash';
 				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
 					$post_status[] = 'pending';
 				}
@@ -206,7 +206,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
-				$post_status[] = 'trash';
+//				$post_status[] = 'trash';
 			}
 
 			if ( ! empty( $topic_bookmarks ) ) {
@@ -241,7 +241,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
 					$post_status[] = 'pending';
 					$post_status[] = 'fmwp_spam';
-					$post_status[] = 'trash';
+//					$post_status[] = 'trash';
 				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
 					$post_status[] = 'pending';
 				}
@@ -305,7 +305,7 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
 				$post_status[] = 'pending';
 				$post_status[] = 'fmwp_spam';
-				$post_status[] = 'trash';
+//				$post_status[] = 'trash';
 			}
 
 			if ( ! empty( $subscribed_topic ) ) {

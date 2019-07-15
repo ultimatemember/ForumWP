@@ -314,8 +314,9 @@ jQuery( document ).ready( function($) {
 					nonce: fmwp_front_data.nonce
 				},
 				success: function( data ) {
-					fmwp_rebuild_dropdown( data, obj );
-					topic_row.addClass('fmwp-topic-trashed').removeClass('fmwp-topic-locked').data('trashed', true);
+					topic_row.remove();
+					// fmwp_rebuild_dropdown( data, obj );
+					// topic_row.addClass('fmwp-topic-trashed').removeClass('fmwp-topic-locked').data('trashed', true);
 				},
 				error: function( data ) {
 					console.log( data );

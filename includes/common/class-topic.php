@@ -401,7 +401,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
 						$post_status[] = 'pending';
 						$post_status[] = 'fmwp_spam';
-						$post_status[] = 'trash';
+//						$post_status[] = 'trash';
 					} elseif ( current_user_can( 'manage_fmwp_topics_own' ) ) {
 						$post_status[] = 'pending';
 					}

@@ -149,8 +149,9 @@ jQuery( document ).ready( function($) {
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
-				fmwp_rebuild_dropdown( data, obj );
-				forum_row.addClass('fmwp-forum-trashed').removeClass('fmwp-forum-locked').data('trashed', true);
+				forum_row.remove();
+				// fmwp_rebuild_dropdown( data, obj );
+				// forum_row.addClass('fmwp-forum-trashed').removeClass('fmwp-forum-locked').data('trashed', true);
 			},
 			error: function( data ) {
 				console.log( data );
