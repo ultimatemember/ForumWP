@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ForumWP\n"
-"POT-Creation-Date: 2019-07-15 19:00+0300\n"
-"PO-Revision-Date: 2019-07-15 19:00+0300\n"
+"POT-Creation-Date: 2019-07-15 19:29+0300\n"
+"PO-Revision-Date: 2019-07-15 19:29+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -1060,7 +1060,7 @@ msgstr ""
 #: includes/common/class-topic.php:848 includes/common/class-topic.php:881
 #: includes/common/class-topic.php:909 includes/common/class-topic.php:937
 #: includes/common/class-topic.php:963
-#: includes/frontend/class-shortcodes.php:921
+#: includes/frontend/class-shortcodes.php:928
 msgid "Invalid data"
 msgstr ""
 
@@ -1426,7 +1426,7 @@ msgstr ""
 
 #: includes/frontend/class-shortcodes.php:793
 #: includes/frontend/class-shortcodes.php:861
-#: includes/frontend/class-shortcodes.php:913
+#: includes/frontend/class-shortcodes.php:920
 msgid "Security issue, Please try again"
 msgstr ""
 
@@ -1482,19 +1482,19 @@ msgstr ""
 msgid "Invalid user URL"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:917
+#: includes/frontend/class-shortcodes.php:924
 msgid "You do not have capability to create forums"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:927
+#: includes/frontend/class-shortcodes.php:934
 msgid "Name is required"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:931
+#: includes/frontend/class-shortcodes.php:938
 msgid "Description is required"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:1002
+#: includes/frontend/class-shortcodes.php:1009
 msgid ""
 "<strong>ERROR</strong>: Invalid username, email address or incorrect "
 "password."

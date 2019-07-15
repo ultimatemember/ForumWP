@@ -5,7 +5,7 @@ Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires at least: 4.7
 Tested up to: 5.0
-Stable tag: 1.0.5
+Stable tag: 1.0.0
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -45,39 +45,6 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 1.0.5: July 15, 2019 =
-
-* Added FontAwesome selectbox
-* Changed FontAwesome classes (prefix removed)
-* Added "Login" title by default for login popup
-* Optimized scripts for not logged in user
-* Fixed replies query
-* Fixed topics sort
-
-= 1.0.4: July 12, 2019 =
-
-* Added replies links
-* Added separate shortcodes with profile data
-
-= 1.0.3: July 10, 2019 =
-
-* Optimized code for mentions
-* Changed email templates and placeholders
-* Changed mentions logic
-* Changed send post validation
-* Fixed CSS and JS issues
-
-= 1.0.2: July 5, 2019 =
-
-* Added options for redirect after login and registration
-* Fixed login redirect for non-ForumWP login pages
-
-= 1.0.1: July 4, 2019 =
-
-* Upgrade user capabilities
-* Added hooks for votes module integration
-* Texts changes
-
-= 1.0.0: July 3, 2019 =
+= 1.0.0: July 15, 2019 =
 
 * Initial Release
