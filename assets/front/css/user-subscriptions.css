@@ -466,16 +466,19 @@
                   outline: none;
                   cursor: pointer;
                   transition: 0.2s;
-                  box-shadow: none; }
+                  box-shadow: none;
+                  display: inline; }
                   .fmwp-user-subscriptions .fmwp-user-subtab-content.fmwp-user-topics-subscriptions-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a:hover, .fmwp-user-subscriptions .fmwp-user-subtab-content.fmwp-user-topics-subscriptions-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a:focus, .fmwp-user-subscriptions .fmwp-user-subtab-content.fmwp-user-topics-subscriptions-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a:active {
                     color: rgba(0, 0, 0, 0.8); }
                   .fmwp-user-subscriptions .fmwp-user-subtab-content.fmwp-user-topics-subscriptions-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a .fmwp-topic-title {
-                    font-weight: bold; }
+                    font-weight: bold;
+                    word-break: break-word; }
                   .fmwp-user-subscriptions .fmwp-user-subtab-content.fmwp-user-topics-subscriptions-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a:visited .fmwp-topic-title {
                     color: #999; }
                   .fmwp-user-subscriptions .fmwp-user-subtab-content.fmwp-user-topics-subscriptions-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a .fmwp-topic-status-marker {
                     margin: 0 7px 0 0;
                     font-size: 12px;
+                    float: left;
                     display: none; }
               .fmwp-user-subscriptions .fmwp-user-subtab-content.fmwp-user-topics-subscriptions-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-tags-wrapper {
                 display: flex;

@@ -71,7 +71,7 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 			</div>
 
 			<div class="fmwp-forum-last-upgrade" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
-				{{{<?php echo $item; ?>.beauty_date}}}
+				{{{<?php echo $item; ?>.last_upgrade}}}
 			</div>
 		</div>
 	</div>

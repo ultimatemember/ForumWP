@@ -1082,6 +1082,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			do_action( 'fmwp_reply_created', $reply_id, $data );
 
 			update_post_meta( $data['topic_id'], 'fmwp_last_update', time() );
+			update_post_meta( $data['forum_id'], 'fmwp_last_update', time() );
 
 			$replies_count = get_post_meta( $data['topic_id'], 'fmwp_count_replies', true );
 			$replies_count = empty( $replies_count ) ? 0 : $replies_count;
@@ -1131,6 +1132,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
 				update_post_meta( $topic_id, 'fmwp_last_update', time() );
+
+				$forum_id = FMWP()->topic()->get_forum_id( $topic_id );
+				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
 				do_action( 'fmwp_reply_edit_completed', $reply_id );
 			}
@@ -1274,6 +1278,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
 
 				update_post_meta( $topic_id, 'fmwp_last_update', time() );
+				$forum_id = FMWP()->topic()->get_forum_id( $topic_id );
+				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
 				$replies_count = get_post_meta( $topic_id, 'fmwp_count_replies', true );
 				$replies_count = empty( $replies_count ) ? 0 : $replies_count;

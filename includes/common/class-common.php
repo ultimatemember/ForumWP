@@ -38,6 +38,33 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'fmwp_topic_edit_completed', array( &$this, 'mention_notification' ), 10, 1 );
 			add_action( 'fmwp_forum_create_completed', array( &$this, 'mention_notification' ), 10, 1 );
 			add_action( 'fmwp_forum_edit_completed', array( &$this, 'mention_notification' ), 10, 1 );
+
+			add_filter( 'get_usernumposts', array( &$this, 'change_post_count_query' ), 10, 4 );
+		}
+
+
+		/**
+		 * Filter CPT count for author
+		 *
+		 * @param $count
+		 * @param $userid
+		 * @param $post_type
+		 * @param $public_only
+		 *
+		 * @return string|null
+		 */
+		function change_post_count_query( $count, $userid, $post_type, $public_only ) {
+			if ( ! in_array( $post_type, array( 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ) ) ) {
+				return $count;
+			}
+
+			global $wpdb;
+
+			$where = FMWP()->user()->get_sql_for_author( $post_type, true, $userid, $public_only );
+
+			$count = $wpdb->get_var( "SELECT COUNT(*) FROM $wpdb->posts $where" );
+
+			return $count;
 		}
 
 

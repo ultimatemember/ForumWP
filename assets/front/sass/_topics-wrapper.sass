@@ -69,14 +69,17 @@
                 a
                   width: 100%
                   +link( $link, $active_link )
+                  display: inline
                   .#{$topic}title
                     font-weight: bold
+                    word-break: break-word
                   &:visited
                     .#{$topic}title
                       color: $visited-link
                   .#{$topic}status-marker
                     margin: 0 7px 0 0
                     font-size: 12px
+                    float: left
                     display: none
               .#{$topic}tags-wrapper
                 +flex( row, flex-start, baseline, wrap )

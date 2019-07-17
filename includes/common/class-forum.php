@@ -149,6 +149,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				}
 			}
 
+			$last_upgrade = get_post_meta( $forum->ID, 'fmwp_last_update', true );
+			$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : human_time_diff( strtotime( $forum->post_date ) );
 
 			$forum_args = array(
 				'forum_id'          => $forum->ID,
@@ -157,8 +159,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				'author'            => FMWP()->user()->display_name( $author ),
 				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
 				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
-				'last_upgrade'      => date_i18n( FMWP()->datetime_format(), strtotime( $forum->post_date ) ),
-				'beauty_date'       => human_time_diff( strtotime( $forum->post_date ) ),
+				'last_upgrade'      => $last_upgrade,
 				'content'           => apply_filters( 'the_content', $forum->post_content, $forum->ID ),
 				'strip_content'     => wp_strip_all_tags( apply_filters( 'the_content', $forum->post_content, $forum->ID ) ),
 				'excerpt'           => get_the_excerpt( $forum ),

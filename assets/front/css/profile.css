@@ -352,16 +352,19 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
                 outline: none;
                 cursor: pointer;
                 transition: 0.2s;
-                box-shadow: none; }
+                box-shadow: none;
+                display: inline; }
                 body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a:hover, body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a:focus, body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a:active {
                   color: rgba(0, 0, 0, 0.8); }
                 body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a .fmwp-topic-title {
-                  font-weight: bold; }
+                  font-weight: bold;
+                  word-break: break-word; }
                 body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a:visited .fmwp-topic-title {
                   color: #999; }
                 body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-title-line a .fmwp-topic-status-marker {
                   margin: 0 7px 0 0;
                   font-size: 12px;
+                  float: left;
                   display: none; }
             body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data .fmwp-topic-tags-wrapper {
               display: flex;

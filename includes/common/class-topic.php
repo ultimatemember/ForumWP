@@ -138,6 +138,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$forum_id = $this->get_forum_id( $topic->ID );
 			$forum = get_post( $forum_id );
 
+			$last_upgrade = get_post_meta( $topic->ID, 'fmwp_last_update', true );
+			$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : human_time_diff( strtotime( $topic->post_date ) );
+
 			$topic_args = array(
 				'topic_id'          => $topic->ID,
 				'title'             => $topic->post_title,
@@ -146,7 +149,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
 				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 40 ),
 				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
-				'last_upgrade'      => human_time_diff( strtotime( $topic->post_date ) ),
+				'last_upgrade'      => $last_upgrade,
 				'replies'           => $this->get_statistics( $topic->ID, 'replies' ),
 //				'respondents'       => array_values( $respondents ),
 				'respondents_count' => $respondents_count,
@@ -1093,6 +1096,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 */
 		function save_post( $post_ID, $post, $update ) {
 			update_post_meta( $post_ID, 'fmwp_last_update', time() );
+			$forum_id = $this->get_forum_id( $post_ID );
+			if ( ! empty( $forum_id ) ) {
+				update_post_meta( $forum_id, 'fmwp_last_update', time() );
+			}
 
 			if ( $update ) {
 				return;
@@ -1386,6 +1393,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 
 				update_post_meta( $topic_id, 'fmwp_last_update', time() );
+				$forum_id = $this->get_forum_id( $topic_id );
+				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
 				do_action( 'fmwp_topic_edit_completed', $topic_id );
 			}
@@ -1424,6 +1433,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$topic_id = wp_insert_post( $args );
 
 			update_post_meta( $topic_id, 'fmwp_forum', $data['forum_id'] );
+			update_post_meta( $data['forum_id'], 'fmwp_last_update', time() );
 
 			update_post_meta( $topic_id, 'fmwp_type', $data['type'] );
 			update_post_meta( $topic_id, 'fmwp_type_order', $this->types[ $data['type'] ]['order'] );
@@ -1720,6 +1730,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				foreach ( $replies as $reply_id ) {
 					FMWP()->reply()->delete( $reply_id );
 				}
+
+				$forum_id = FMWP()->topic()->get_forum_id( $topic_id );
+				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
 				wp_delete_post( $topic_id );
 
