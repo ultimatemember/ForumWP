@@ -1,7 +1,13 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
 $user_login = get_query_var( 'fmwp_user' );
-$user = get_user_by( 'login', urldecode( $user_login ) );
+if ( empty( $user_login ) && current_user_can( 'manage_options' ) ) {
+	$user_id = get_current_user_id();
+} else {
+	$user_id = FMWP()->user()->get_user_by_permalink( $user_login );
+}
+
+$user = get_user_by( 'ID', $user_id );
 
 $active_tab = get_query_var( 'fmwp_profiletab' );
 $active_tab = empty( $active_tab ) ? 'topics' : $active_tab;

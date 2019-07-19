@@ -23,6 +23,81 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		}
 
 
+		function generate_permalinks() {
+			global $wpdb;
+
+			$exsist_meta = $wpdb->get_col( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink'" );
+			if ( empty( $exsist_meta ) ) {
+				$exsist_meta = array();
+			}
+
+
+			$display_names = $wpdb->get_results(
+				"SELECT u.ID, u.display_name 
+				FROM {$wpdb->users} u 
+				LEFT JOIN {$wpdb->usermeta} um ON um.user_id = u.ID AND um.meta_key = 'fmwp_permalink'
+				WHERE um.meta_value IS NULL"
+			);
+
+			if ( ! empty( $display_names ) ) {
+				foreach ( $display_names as $user ) {
+					$i = 1;
+					$permalink = sanitize_title( $user->display_name );
+					if ( ! empty( $exsist_meta ) ) {
+						while( in_array( $permalink, $exsist_meta ) ) {
+							$permalink = sanitize_title( $user->display_name . ' ' . $i );
+							$i++;
+						}
+					}
+
+					$exsist_meta[] = $permalink;
+					update_user_meta( $user->ID, 'fmwp_permalink', $permalink );
+				}
+			}
+		}
+
+
+		/**
+		 * @param \WP_User $user
+		 *
+		 * @return string
+		 */
+		function get_unique_permalink( $user ) {
+			global $wpdb;
+
+			$meta = $wpdb->get_col( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink' AND user_id != %d", $user->ID ) );
+
+			$i = 1;
+			$permalink = sanitize_title( $user->display_name );
+			if ( ! empty( $meta ) ) {
+				while( in_array( $permalink, $meta ) ) {
+					$permalink = sanitize_title( $user->display_name . ' ' . $i );
+					$i++;
+				}
+			}
+
+			return $permalink;
+		}
+
+
+		/**
+		 * @param string $permalink
+		 *
+		 * @return bool|string
+		 */
+		function get_user_by_permalink( $permalink ) {
+			global $wpdb;
+
+			$user_id = $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key='fmwp_permalink' AND meta_value = %s", $permalink ) );
+
+			if ( empty( $user_id ) ) {
+				$user_id = false;
+			}
+
+			return $user_id;
+		}
+
+
 		function ajax_get_suggestions() {
 			FMWP()->check_ajax_nonce();
 
@@ -63,12 +138,18 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function get_profile_link( $user_id, $tab = false, $subtab = false ) {
 			$profile_page_link = FMWP()->common()->get_preset_page_link( 'profile' );
 
-			$user = get_userdata( $user_id );
 
-			$username = $user->user_login;
+
+			$username = get_user_meta( $user_id, 'fmwp_permalink', true );
+			if ( empty( $username ) ) {
+				$user = get_userdata( $user_id );
+				$username = $this->get_unique_permalink( $user );
+				update_user_meta( $user_id, 'fmwp_permalink', $username );
+			}
+
 
 			if ( FMWP()->is_permalinks ) {
-				$link = user_trailingslashit( $profile_page_link ) . urlencode( $username );
+				$link = user_trailingslashit( $profile_page_link ) . $username;
 				if ( ! empty( $tab ) ) {
 					$link .= '/' . $tab;
 
@@ -78,7 +159,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				}
 			} else {
 				$args = array(
-					'fmwp_user' => urlencode( $username )
+					'fmwp_user' => $username
 				);
 
 				if ( ! empty( $tab ) ) {

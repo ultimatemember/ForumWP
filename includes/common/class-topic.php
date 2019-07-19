@@ -1373,6 +1373,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
 						if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
 							$ids[] = $term->term_id;
+						} else {
+							$term = wp_insert_term( $name, 'fmwp_topic_tag' );
+							if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
+								$ids[] = $term['term_id'];
+							}
 						}
 					}
 
@@ -1456,6 +1461,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
 					if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
 						$ids[] = $term->term_id;
+					} else {
+						$term = wp_insert_term( $name, 'fmwp_topic_tag' );
+						if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
+							$ids[] = $term['term_id'];
+						}
 					}
 				}
 

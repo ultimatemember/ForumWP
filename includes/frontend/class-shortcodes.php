@@ -162,9 +162,9 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		function cpt_tax_template( $tax_template ) {
 			if ( is_tax( 'fmwp_forum_category' ) ) {
-				$tax_template = FMWP()->templates_path . 'taxonomy-fmwp_forum_category.php';
+				$tax_template = FMWP()->get_template( 'taxonomy-fmwp_forum_category' );
 			} elseif ( is_tax( 'fmwp_topic_tag' ) ) {
-				$tax_template = FMWP()->templates_path . 'taxonomy-fmwp_topic_tag.php';
+				$tax_template = FMWP()->get_template( 'taxonomy-fmwp_topic_tag' );
 			}
 
 			return $tax_template;

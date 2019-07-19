@@ -769,7 +769,7 @@ function fmwp_profile_replies( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.html( '<span class="fmwp-profile-no-replies">' + wp.i18n.__( 'You have no replies', 'forumwp' ) + '</span>' );
+					obj.html( '<span class="fmwp-profile-no-replies">' + wp.i18n.__( 'No replies', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-replies-list' );
@@ -828,7 +828,7 @@ function fmwp_profile_topics( obj, args ) {
 
 			if ( ! data.length ) {
 				if ( args.page === 1 ) {
-					obj.find('.fmwp-topics-wrapper').html( '<span class="fmwp-profile-no-topics">' + wp.i18n.__( 'You have no topics', 'forumwp' ) + '</span>' );
+					obj.find('.fmwp-topics-wrapper').html( '<span class="fmwp-profile-no-topics">' + wp.i18n.__( 'No topics', 'forumwp' ) + '</span>' );
 				}
 			} else {
 				var template = wp.template( 'fmwp-topics-list' );

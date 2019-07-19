@@ -40,6 +40,22 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'fmwp_forum_edit_completed', array( &$this, 'mention_notification' ), 10, 1 );
 
 			add_filter( 'get_usernumposts', array( &$this, 'change_post_count_query' ), 10, 4 );
+
+			add_filter( 'insert_user_meta', array( &$this, 'update_user_permalink' ), 10, 3 );
+		}
+
+
+		/**
+		 * @param array $meta
+		 * @param \WP_User $user
+		 * @param bool $update
+		 *
+		 * @return mixed
+		 */
+		function update_user_permalink( $meta, $user, $update ) {
+			$meta['fmwp_permalink'] = FMWP()->user()->get_unique_permalink( $user );
+
+			return $meta;
 		}
 
 

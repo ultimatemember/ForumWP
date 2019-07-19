@@ -78,6 +78,8 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			FMWP()->options()->set_defaults( FMWP()->config()->get( 'defaults' ) );
 			FMWP()->roles()->create_roles();
 
+			FMWP()->user()->generate_permalinks();
+
 			$this->db_create();
 
 			FMWP()->rewrite()->reset_rules();

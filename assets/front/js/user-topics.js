@@ -1,6 +1,6 @@
 var fmwp_user_topics_page = 2;
 var fmwp_user_topics_loading = false;
-var fmwp_user_no_topics_template = '<span class="fmwp-user-no-topics">' + wp.i18n.__( 'You have no topics', 'forumwp' ) + '</span>';
+var fmwp_user_no_topics_template = '<span class="fmwp-user-no-topics">' + wp.i18n.__( 'No topics', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
 
