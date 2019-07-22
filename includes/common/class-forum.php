@@ -265,6 +265,28 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				);
 			}
 
+			$query_args['orderby'] = array( 'date' => 'desc' );
+
+			if ( ! empty( $_POST['order'] ) ) {
+				list( $orderby, $order ) = explode( '_', $_POST['order'] );
+
+				if ( $orderby === 'order' ) {
+					$query_args['meta_query'] = array(
+						'relation'  => 'OR',
+						array(
+							'key'       => 'fmwp_order',
+							'compare'   => 'EXISTS',
+						),
+						'order_meta'    => array(
+							'key'       => 'fmwp_order',
+							'compare'   => 'NOT EXISTS'
+						),
+					);
+
+					$query_args['orderby'] = array( 'order_meta' => $order, 'date' => $order );
+				}
+			}
+
 			//get all forums not hidden
 			$forums = get_posts( $query_args );
 

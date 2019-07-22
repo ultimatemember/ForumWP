@@ -7,8 +7,10 @@ var fmwp_no_topics_search_template = '<span class="fmwp-forum-no-topics">' + wp.
 jQuery( document ).ready( function($) {
 
 	$('.fmwp-topics-wrapper').each( function() {
+		var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').val();
 		fmwp_get_topics( $(this), {
-			page: 1
+			page: 1,
+			order: order,
 		});
 	});
 

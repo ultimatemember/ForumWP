@@ -87,19 +87,19 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			//get template file from current blog ID folder
 			$template = locate_template( array(
-				trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'email' . $blog_id ) . $template_name . '.php'
+				trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'emails' . $blog_id ) . $template_name . '.php'
 			) );
 
 			//if there isn't template at theme folder for current blog ID get template file from theme folder
 			if ( is_multisite() && ! $template ) {
 				$template = locate_template( array(
-					trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'email' ) . $template_name . '.php'
+					trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'emails' ) . $template_name . '.php'
 				) );
 			}
 
 			//if there isn't template at theme folder get template file from plugin dir
 			if ( ! $template ) {
-				$path = ! empty( $this->path_by_slug[ $template_name ] ) ? $this->path_by_slug[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'email';
+				$path = ! empty( $this->path_by_slug[ $template_name ] ) ? $this->path_by_slug[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'emails';
 				$template = trailingslashit( $path ) . $template_name . '.php';
 			}
 
@@ -240,10 +240,10 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 					//save email template in blog ID folder if we use multisite
 					$blog_id = $this->get_blog_id();
 
-					$template_path = trailingslashit( get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR . 'email' . $blog_id ). $template_name_file . '.php';
+					$template_path = trailingslashit( get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR . 'emails' . $blog_id ). $template_name_file . '.php';
 					break;
 				case 'plugin':
-					$path = ! empty( $this->path_by_slug[ $template_name ] ) ? $this->path_by_slug[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'email';
+					$path = ! empty( $this->path_by_slug[ $template_name ] ) ? $this->path_by_slug[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'emails';
 					$template_path = trailingslashit( $path ) . $template_name . '.php';
 					break;
 			}
@@ -336,7 +336,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			// check if there is template at theme blog ID folder
 			$template = locate_template( array(
-				trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'email' . $blog_id ) . $template_name_file . '.php'
+				trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'emails' . $blog_id ) . $template_name_file . '.php'
 			) );
 
 			// Return what we found.
@@ -380,7 +380,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			ob_start();
 
-			FMWP()->get_template_part( 'email/base_wrapper' );
+			FMWP()->get_template_part( 'emails/base_wrapper' );
 
 			$message = ob_get_clean();
 

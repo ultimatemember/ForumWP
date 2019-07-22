@@ -5,7 +5,7 @@ Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires at least: 4.7
 Tested up to: 5.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -44,6 +44,14 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 3. For more details, please visit the official [Documentation](http://docs.forumwpplugin.com/) page.
 
 == Changelog ==
+
+= 1.0.1: July 22, 2019 =
+
+* Added shortcode attribute for the sorting Forums
+* Added ability to create topic tags from frontend when new topic create or edit
+* Fixed User Profile page edit on BeaverBuilder mode
+* Changed templates structure and the directory in theme
+* Small CSS changes
 
 = 1.0.0: July 15, 2019 =
 

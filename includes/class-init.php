@@ -184,7 +184,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 */
 		function init_template_path() {
 			$this->templates_path = fmwp_path . 'templates' . DIRECTORY_SEPARATOR;
-			$this->theme_templates = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR . 'templates' . DIRECTORY_SEPARATOR;
+			$this->theme_templates = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR;
 		}
 
 

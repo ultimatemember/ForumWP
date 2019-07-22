@@ -14,9 +14,10 @@ if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_ar
 	if ( ! isset( $fmwp_forums_list_args['new_forum'] ) || 'yes' !== $fmwp_forums_list_args['new_forum'] ) {
 		$align = 'fmwp-align-right';
 	}
-} ?>
+}
+$order = ! empty( $fmwp_forums_list_args['order'] ) ? $fmwp_forums_list_args['order'] : 'date_desc'; ?>
 
-<div class="fmwp fmwp-archive-forums-wrapper <?php if ( ! empty( $unlogged_class ) ) { ?>fmwp-unlogged-data<?php } ?>">
+<div class="fmwp fmwp-archive-forums-wrapper <?php if ( ! empty( $unlogged_class ) ) { ?>fmwp-unlogged-data<?php } ?>" data-order="<?php echo esc_attr( $order ) ?>">
 	<div class="fmwp-forums-list-head <?php echo esc_attr( $align ) ?>">
 		<?php if ( isset( $fmwp_forums_list_args['new_forum'] ) && 'yes' === $fmwp_forums_list_args['new_forum'] ) { ?>
 			<?php if ( is_user_logged_in() ) { ?>

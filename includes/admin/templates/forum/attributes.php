@@ -22,6 +22,12 @@ global $post_id; ?>
 				'options'   => FMWP()->forum()->visibilities,
 				'value'     => get_post_meta( $post_id, 'fmwp_visibility', true ),
 			),
+			array(
+				'id'        => 'fmwp_order',
+				'type'      => 'number',
+				'label'     => __( 'Order', 'forumwp' ),
+				'value'     => get_post_meta( $post_id, 'fmwp_order', true ),
+			),
 		)
 	) )->display(); ?>
 
