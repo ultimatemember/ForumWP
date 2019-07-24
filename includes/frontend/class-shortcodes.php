@@ -148,7 +148,22 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			global $post;
 
 			if ( $post->post_type == 'fmwp_forum' || $post->post_type == 'fmwp_topic' ) {
-				$template = get_post_meta( $post->ID, 'fmwp_template', true );
+				if ( $post->post_type == 'fmwp_forum' ) {
+					$global_template = FMWP()->options()->get( 'default_forums_template' );
+				} else {
+					$global_template = FMWP()->options()->get( 'default_topics_template' );
+				}
+
+				$individual_template = get_post_meta( $post->ID, 'fmwp_template', true );
+
+				if ( empty( $individual_template ) ) {
+					$template = $global_template;
+				} elseif ( 'fmwp_individual_default' == $individual_template ) {
+					$template = '';
+				} else {
+					$template = $individual_template;
+				}
+
 				if ( ! empty( $template ) ) {
 					$custom_template = FMWP()->get_template( $template );
 					if ( file_exists( $custom_template ) ) {

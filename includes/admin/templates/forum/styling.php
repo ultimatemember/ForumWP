@@ -3,10 +3,13 @@
 global $post, $post_id;
 
 $templates = array(
-	''  => __( 'Default Template', 'forumwp' ),
+	''                          => __( 'Global settings', 'forumwp' ),
+	'fmwp_individual_default'   => __( 'Default template', 'forumwp' ),
 );
 
 $custom_templates = FMWP()->forum()->get_templates( $post );
+
+
 
 $fields = array();
 if ( count( $custom_templates ) ) {

@@ -205,13 +205,27 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		/**
 		 * Get Templates
 		 *
+		 * @param string|\WP_Post $post
 		 * @return mixed
 		 */
 		function get_templates( $post ) {
-			if ( $post->post_type == 'fmwp_forum' ) {
-				$prefix = 'Forum';
-			} elseif ( $post->post_type == 'fmwp_topic' ) {
-				$prefix = 'Topic';
+
+			if ( is_string( $post ) && in_array( $post, array( 'fmwp_topic', 'fmwp_forum' ) ) ) {
+				if ( $post == 'fmwp_forum' ) {
+					$prefix = 'Forum';
+				} elseif ( $post == 'fmwp_topic' ) {
+					$prefix = 'Topic';
+				}
+			} elseif ( is_object( $post ) ) {
+				if ( isset( $post->post_type ) && $post->post_type == 'fmwp_forum' ) {
+					$prefix = 'Forum';
+				} elseif ( isset( $post->post_type ) && $post->post_type == 'fmwp_topic' ) {
+					$prefix = 'Topic';
+				}
+			}
+
+			if ( ! isset( $prefix ) ) {
+				return array();
 			}
 
 			$dir = FMWP()->theme_templates;

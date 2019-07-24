@@ -110,6 +110,27 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				),
 			);
 
+			$custom_templates = FMWP()->forum()->get_templates( 'fmwp_topic' );
+			if ( count( $custom_templates ) ) {
+				$topic_fields[] = array(
+					'id'        => 'default_topic_template',
+					'type'      => 'select',
+					'label'     => __( 'Default topics template', 'forumwp' ),
+					'options'   => array_merge( array(
+						''  => __( 'Default Template', 'forumwp' ),
+					), $custom_templates ),
+					'helptip'   => __( 'Default template for all topics at your site. You may set different for each topic in the topic\'s styling section', 'forumwp' ),
+					'size'      => 'small',
+				);
+			} else {
+				$topic_fields[] = array(
+					'id'        => 'default_topic_template',
+					'type'      => 'hidden',
+					'value'     => '',
+				);
+			}
+
+
 			if ( defined( 'WP_CACHE' ) && WP_CACHE ) {
 				$topic_fields[] = array(
 					'id'            => 'ajax_increment_views',
@@ -137,6 +158,59 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				foreach ( $forums as $forum ) {
 					$forum_options[ $forum->ID ] = $forum->post_title;
 				}
+			}
+
+
+			$forums_fields = array(
+				array(
+					'id'            => 'forum_categories',
+					'type'          => 'checkbox',
+					'label'         => __( 'Forum categories', 'forumwp' ),
+					'helptip'       => __( 'Enable categories for forums', 'forumwp' ),
+				),
+				array(
+					'id'            => 'default_forum',
+					'type'          => 'select',
+					'size'          => 'medium',
+					'options'       => $forum_options,
+					'label'         => __( 'Default forum', 'forumwp' ),
+					'helptip'       => __( 'When you create a topic from topics list it will be added to the default forum', 'forumwp' ),
+				),
+				array(
+					'id'            => 'default_forums_order',
+					'type'          => 'select',
+					'size'          => 'small',
+					'options'       => array(
+						'date_desc'     => __( 'Newest to Oldest', 'forumwp' ),
+						'date_asc'      => __( 'Oldest to Newest', 'forumwp' ),
+						'order_desc'    => __( 'Most Priority', 'forumwp' ),
+						'order_asc'     => __( 'Lower Priority', 'forumwp' ),
+					),
+					'label'         => __( 'Default forums order', 'forumwp' ),
+					'helptip'       => __( 'Default forums order on latest forums list', 'forumwp' ),
+				),
+			);
+
+
+
+			$custom_templates = FMWP()->forum()->get_templates( 'fmwp_forum' );
+			if ( count( $custom_templates ) ) {
+				$forums_fields[] = array(
+					'id'        => 'default_forums_template',
+					'type'      => 'select',
+					'label'     => __( 'Default forums template', 'forumwp' ),
+					'options'   => array_merge( array(
+						''  => __( 'Default Template', 'forumwp' ),
+					), $custom_templates ),
+					'helptip'   => __( 'Default template for all forums at your site. You may set different for each forum in the forum\'s styling section', 'forumwp' ),
+					'size'      => 'small',
+				);
+			} else {
+				$forums_fields[] = array(
+					'id'        => 'default_forums_template',
+					'type'      => 'hidden',
+					'value'     => '',
+				);
 			}
 
 
@@ -203,35 +277,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 						),
 						'forums'            => array(
 							'title'     => __( 'Forums', 'forumwp' ),
-							'fields'    => array(
-								array(
-									'id'            => 'forum_categories',
-									'type'          => 'checkbox',
-									'label'         => __( 'Forum categories', 'forumwp' ),
-									'helptip'       => __( 'Enable categories for forums', 'forumwp' ),
-								),
-								array(
-									'id'            => 'default_forum',
-									'type'          => 'select',
-									'size'          => 'medium',
-									'options'       => $forum_options,
-									'label'         => __( 'Default forum', 'forumwp' ),
-									'helptip'       => __( 'When you create a topic from topics list it will be added to the default forum', 'forumwp' ),
-								),
-								array(
-									'id'            => 'default_forums_order',
-									'type'          => 'select',
-									'size'          => 'small',
-									'options'       => array(
-										'date_desc'     => __( 'Newest to Oldest', 'forumwp' ),
-										'date_asc'      => __( 'Oldest to Newest', 'forumwp' ),
-										'order_desc'    => __( 'Most Priority', 'forumwp' ),
-										'order_asc'     => __( 'Lower Priority', 'forumwp' ),
-									),
-									'label'         => __( 'Default forums order', 'forumwp' ),
-									'helptip'       => __( 'Default forums order on latest forums list', 'forumwp' ),
-								),
-							)
+							'fields'    => $forums_fields
 						),
 						'topics'            => array(
 							'title'     => __( 'Topics', 'forumwp' ),

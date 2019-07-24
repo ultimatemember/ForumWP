@@ -48,6 +48,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 = 1.0.2: July 24, 2019 =
 
 * Added settings for order topics and forums in the lists
+* Added global forum/topic settings for set custom template, stored in theme with predefined comment
 * Added individual forum/topic settings for set custom template, stored in theme with predefined comment
 * Fixed forums/topics privacy settings (private, hidden)
 * Fixed templates loading for individual forum/topic
