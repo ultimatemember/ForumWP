@@ -240,16 +240,27 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			$query_args = array(
 				'post_type'         => 'fmwp_forum',
 				'post_status'       => $post_status,
-				'meta_query'        => array(
-					array(
-						'key'       => 'fmwp_visibility',
-						'value'     => 'hidden',
-						'compare'   => '!=',
-					)
-				),
 				'posts_per_page'    => FMWP()->options()->get_variable( 'forums_per_page' ),
 				'paged'             => $_REQUEST['page'],
 			);
+
+			$query_args['meta_query'] = array(
+				'relation'  => 'AND',
+			);
+
+			if ( is_user_logged_in() ) {
+				$query_args['meta_query'][] = array(
+					'key'       => 'fmwp_visibility',
+					'value'     => 'hidden',
+					'compare'   => '!=',
+				);
+			} else {
+				$query_args['meta_query'][] = array(
+					'key'       => 'fmwp_visibility',
+					'value'     => 'public',
+					'compare'   => '=',
+				);
+			}
 
 			if ( ! empty( $_POST['search'] ) ) {
 				$query_args['s'] = $_POST['search'];
@@ -271,7 +282,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				list( $orderby, $order ) = explode( '_', $_POST['order'] );
 
 				if ( $orderby === 'order' ) {
-					$query_args['meta_query'] = array(
+					$query_args['meta_query'][] = array(
 						'relation'  => 'OR',
 						array(
 							'key'       => 'fmwp_order',
@@ -287,18 +298,13 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				}
 			}
 
+			$query_args = apply_filters( 'fmwp_pre_get_forums_arguments', $query_args );
+
 			//get all forums not hidden
 			$forums = get_posts( $query_args );
 
 			if ( ! empty( $forums ) ) {
 				foreach ( $forums as $forum ) {
-
-					if ( ! ( is_user_logged_in() && current_user_can( 'manage_fmwp_forums_all' ) ) ) {
-						$visibility = get_post_meta( $forum->ID, 'fmwp_visibility', true );
-						if ( $visibility == 'private' && $forum->post_author != get_current_user_id() ) {
-							continue;
-						}
-					}
 					$response[] = $this->response_data( $forum );
 				}
 			}

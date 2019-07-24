@@ -138,6 +138,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
+		 * Check if the Forum or Topic has custom template, or load by default page template
+		 *
 		 * @param string $single_template
 		 *
 		 * @return string
@@ -145,13 +147,94 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function cpt_template( $single_template ) {
 			global $post;
 
-			if ( $post->post_type == 'fmwp_forum' ) {
-				$single_template = FMWP()->get_template( 'single-forum' );
-			} elseif ( $post->post_type == 'fmwp_topic' ) {
-				$single_template = FMWP()->get_template( 'single-topic' );
+			if ( $post->post_type == 'fmwp_forum' || $post->post_type == 'fmwp_topic' ) {
+				$template = get_post_meta( $post->ID, 'fmwp_template', true );
+				if ( ! empty( $template ) ) {
+					$custom_template = FMWP()->get_template( $template );
+					if ( file_exists( $custom_template ) ) {
+						$single_template = $custom_template;
+					}
+				} else {
+					add_filter( 'template_include', array( &$this, 'cpt_template_include' ), 10, 1 );
+				}
 			}
 
 			return $single_template;
+		}
+
+
+		/**
+		 * If it's forum or topic individual page loading by default Page template from theme
+		 *
+		 * @param string $template
+		 *
+		 * @return string
+		 */
+		function cpt_template_include( $template ) {
+			if ( FMWP()->is_forum_page() || FMWP()->is_topic_page() ) {
+				$template = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'page.php';
+				add_action( 'wp_head', array( &$this, 'on_wp_head_finish' ), 99999999 );
+				add_filter( 'the_content', array( &$this, 'cpt_content' ), 10, 1 );
+				add_filter( 'post_class', array( &$this, 'hidden_title_class' ), 10, 3 );
+			}
+
+			return apply_filters( 'fmwp_template_include', $template );
+		}
+
+
+		/**
+		 * Add hidden class if users need to add some custom CSS on page template to hide a header when title is hidden
+		 *
+		 * @param array $classes
+		 * @param $class
+		 * @param int $post_id
+		 *
+		 * @return array
+		 */
+		function hidden_title_class( $classes, $class, $post_id ) {
+			$classes[] = 'fmwp-hidden-title';
+			return $classes;
+		}
+
+
+		/**
+		 * Clear the post title
+		 */
+		function on_wp_head_finish() {
+			add_filter( 'the_title', array( $this, 'clear_title' ), 10, 1 );
+		}
+
+
+		/**
+		 * Return empty title
+		 * @param $title
+		 *
+		 * @return string
+		 */
+		function clear_title( $title ) {
+			return '';
+		}
+
+
+		/**
+		 * Set default content of the forum and topic page
+		 *
+		 * @param $content
+		 *
+		 * @return string
+		 */
+		function cpt_content( $content ) {
+			global $post;
+
+			remove_filter( 'the_title', array( $this, 'clear_title' ) );
+
+			if ( FMWP()->is_forum_page() ) {
+				$content = $this->forum( array( 'id' => $post->ID, 'show_header' => 'yes' ) );
+			} elseif ( FMWP()->is_topic_page() ) {
+				$content = $this->topic( array( 'id' => $post->ID, 'show_header' => 'yes' ) );
+			}
+
+			return $content;
 		}
 
 
@@ -235,18 +318,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				'search'    => 'yes',
 				'new_forum' => 'no',
 				'category'  => '',
-				'order'     => 'date_desc',
+				'order'     => FMWP()->options()->get( 'default_forums_order' ),
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
 
 			$wp_query->query_vars['fmwp_forums_list_args'] = $args;
-
-			add_action( 'wp_footer', array( &$this, 'forum_popup' ), -1 );
-
-			if ( ! is_user_logged_in() ) {
-				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
-			}
 
 			if ( is_user_logged_in() ) {
 				wp_enqueue_script( 'fmwp-forums-logged' );
@@ -255,6 +332,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				wp_enqueue_script( 'fmwp-unlogged-user' );
 			}
 			wp_enqueue_style( 'fmwp-forums-list' );
+
+			add_action( 'wp_footer', array( &$this, 'forum_popup' ), -1 );
+
+			if ( ! is_user_logged_in() ) {
+				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+			}
 
 			ob_start();
 
@@ -273,8 +356,9 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			global $wp_query;
 
 			$default_args = apply_filters( 'fmwp_forum_shortcode_default_args', array(
-				'id'    => '',
-				'order' => 'date_desc',
+				'id'            => '',
+				'order'         => 'date_desc',
+				'show_header'   => 'no'
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -337,7 +421,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				'tag'           => '',
 				'status'        => '',
 				'type'          => '',
-				'order'         => 'date_desc',
+				'order'         => FMWP()->options()->get( 'default_topics_order' ),
 			) );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -381,7 +465,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			$default_args = apply_filters( 'fmwp_topic_shortcode_default_args', array(
 				'id'            => '',
 				'order'         => 'date_asc',
-				'show_forum'    => $show_forum
+				'show_forum'    => $show_forum,
+				'show_header'   => 'no',
 			) );
 
 			$args = shortcode_atts( $default_args, $args );

@@ -2,7 +2,7 @@
 
 global $post_id; ?>
 
-<div class="fmwp-admin-metabox">
+<div class="fmwp-admin-metabox fmwp">
 
 	<?php FMWP()->admin()->forms( array(
 		'class'     => 'fmwp-forum-attributes fmwp-top-label',

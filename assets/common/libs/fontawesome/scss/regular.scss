@@ -13,7 +13,9 @@
   url('#{$fa-font-path}/fa-regular-400.svg#fontawesome') format('svg');
 }
 
-.far {
-  font-family: 'Font Awesome 5 Regular';
-  font-weight: 400;
+.fmwp {
+  .far {
+    font-family: 'Font Awesome 5 Regular';
+    font-weight: 400;
+  }
 }

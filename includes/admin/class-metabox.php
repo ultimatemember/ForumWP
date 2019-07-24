@@ -144,6 +144,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 */
 		function add_metabox_topic() {
 			add_meta_box( 'fmwp-topic-attributes', __( 'Topic Settings', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
+			add_meta_box( 'fmwp-topic-styling', __( 'Topic Styling', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
 			add_meta_box( 'fmwp-topic-creator', __( 'Topic Creator', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
 		}
 

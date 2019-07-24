@@ -22,7 +22,7 @@ foreach ( FMWP()->topic()->types as $value => $type ) {
 	$types[ $value ] = $type['title'];
 } ?>
 
-<div class="fmwp-admin-metabox">
+<div class="fmwp-admin-metabox fmwp">
 
 	<?php FMWP()->admin()->forms( array(
 		'class'     => 'fmwp-topic-attributes fmwp-top-label',

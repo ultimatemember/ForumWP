@@ -186,5 +186,66 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 			return $content;
 		}
+
+
+		/**
+		 * Get File Name without path and extension
+		 *
+		 * @param $file
+		 *
+		 * @return mixed|string
+		 */
+		function get_template_name( $file ) {
+			$file = basename( $file );
+			$file = preg_replace( '/\\.[^.\\s]{3,4}$/', '', $file );
+			return $file;
+		}
+
+
+		/**
+		 * Get Templates
+		 *
+		 * @return mixed
+		 */
+		function get_templates( $post ) {
+			if ( $post->post_type == 'fmwp_forum' ) {
+				$prefix = 'Forum';
+			} elseif ( $post->post_type == 'fmwp_topic' ) {
+				$prefix = 'Topic';
+			}
+
+			$dir = FMWP()->theme_templates;
+
+			$templates = array();
+			if ( is_dir( $dir ) ) {
+				$handle = opendir( $dir );
+				while ( false !== ( $filename = readdir( $handle ) ) ) {
+					if ( $filename != '.' && $filename != '..' ) {
+
+						$clean_filename = $this->get_template_name( $filename );
+
+						$source = file_get_contents( $dir . DIRECTORY_SEPARATOR . $filename );
+						$tokens = token_get_all( $source );
+						$comment = array(
+							T_COMMENT, // All comments since PHP5
+							T_DOC_COMMENT, // PHPDoc comments
+						);
+						foreach ( $tokens as $token ) {
+							if ( in_array( $token[0], $comment ) && strstr( $token[1], '/* ' . $prefix . ' Template:' ) ) {
+								$txt = $token[1];
+								$txt = str_replace('/* ' . $prefix . ' Template: ', '', $txt );
+								$txt = str_replace(' */', '', $txt );
+								$templates[ $clean_filename ] = $txt;
+							}
+						}
+					}
+				}
+				closedir( $handle );
+
+				asort( $templates );
+			}
+
+			return $templates;
+		}
 	}
 }

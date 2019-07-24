@@ -93,6 +93,21 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'label'         => __( 'Show forum title', 'forumwp' ),
 					'helptip'       => __( 'Show forum title at individual topic page and at topics lists', 'forumwp' ),
 				),
+				array(
+					'id'            => 'default_topics_order',
+					'type'          => 'select',
+					'size'          => 'small',
+					'options'       => array(
+						'date_desc'     => __( 'Newest to Oldest', 'forumwp' ),
+						'date_asc'      => __( 'Oldest to Newest', 'forumwp' ),
+						'update_desc'   => __( 'Recently updated', 'forumwp' ),
+						'views_desc'    => __( 'Most views', 'forumwp' ),
+						'replies_desc'  => __( 'Most replies', 'forumwp' ),
+						'likes_desc'    => __( 'Most likes', 'forumwp' ),
+					),
+					'label'         => __( 'Default topics order', 'forumwp' ),
+					'helptip'       => __( 'Default topics order on latest topics list', 'forumwp' ),
+				),
 			);
 
 			if ( defined( 'WP_CACHE' ) && WP_CACHE ) {
@@ -192,7 +207,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 								array(
 									'id'            => 'forum_categories',
 									'type'          => 'checkbox',
-									'label'         => __( 'Forum Categories', 'forumwp' ),
+									'label'         => __( 'Forum categories', 'forumwp' ),
 									'helptip'       => __( 'Enable categories for forums', 'forumwp' ),
 								),
 								array(
@@ -200,8 +215,21 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'type'          => 'select',
 									'size'          => 'medium',
 									'options'       => $forum_options,
-									'label'         => __( 'Default Forum', 'forumwp' ),
+									'label'         => __( 'Default forum', 'forumwp' ),
 									'helptip'       => __( 'When you create a topic from topics list it will be added to the default forum', 'forumwp' ),
+								),
+								array(
+									'id'            => 'default_forums_order',
+									'type'          => 'select',
+									'size'          => 'small',
+									'options'       => array(
+										'date_desc'     => __( 'Newest to Oldest', 'forumwp' ),
+										'date_asc'      => __( 'Oldest to Newest', 'forumwp' ),
+										'order_desc'    => __( 'Most Priority', 'forumwp' ),
+										'order_asc'     => __( 'Lower Priority', 'forumwp' ),
+									),
+									'label'         => __( 'Default forums order', 'forumwp' ),
+									'helptip'       => __( 'Default forums order on latest forums list', 'forumwp' ),
 								),
 							)
 						),
@@ -698,7 +726,11 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			foreach ( $_POST['fmwp_options'] as $slug => $value ) {
 				$edd_action = '';
 				$license_key = '';
-				if ( empty( $this->previous_licenses[ $slug ] ) && ! empty( $value ) || ( ! empty( $this->previous_licenses[ $slug ] ) && ! empty( $value ) && $this->previous_licenses[ $slug ] != $value ) ) {
+
+				delete_transient( "fmwp_{$slug}_license_message" );
+				$license_data = get_option( "fmwp_{$slug}_license_active" );
+
+				if ( ( isset( $license_data->license ) && 'valid' != $license_data->license ) || empty( $this->previous_licenses[ $slug ] ) && ! empty( $value ) || ( ! empty( $this->previous_licenses[ $slug ] ) && ! empty( $value ) && $this->previous_licenses[ $slug ] != $value ) ) {
 					$edd_action = 'activate_license';
 					$license_key = $value;
 				} elseif ( ! empty( $this->previous_licenses[ $slug ] ) && empty( $value ) ) {

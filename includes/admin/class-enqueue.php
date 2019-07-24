@@ -63,13 +63,13 @@ if ( ! class_exists( 'fmwp\admin\Enqueue' ) ) {
 			wp_register_style( 'fmwp-far', fmwp_url . 'assets/common/libs/fontawesome/css/regular' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 			wp_register_style( 'fmwp-fas', fmwp_url . 'assets/common/libs/fontawesome/css/solid' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 			wp_register_style( 'fmwp-fab', fmwp_url . 'assets/common/libs/fontawesome/css/brands' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
-			wp_register_style( 'font-awesome', fmwp_url . 'assets/common/libs/fontawesome/css/fontawesome' . FMWP()->scrips_prefix . '.css', array( 'fmwp-far', 'fmwp-fas', 'fmwp-fab' ), fmwp_version );
+			wp_register_style( 'fmwp-font-awesome', fmwp_url . 'assets/common/libs/fontawesome/css/fontawesome' . FMWP()->scrips_prefix . '.css', array( 'fmwp-far', 'fmwp-fas', 'fmwp-fab' ), fmwp_version );
 
 
 			wp_register_style( 'fmwp-helptip', fmwp_url . 'assets/common/css/helptip' . FMWP()->scrips_prefix . '.css', array( 'dashicons' ), fmwp_version );
 
 			wp_register_style( 'fmwp-common', $this->css_url .'common' . FMWP()->scrips_prefix . '.css', array( 'wp-color-picker' ), fmwp_version );
-			wp_register_style( 'fmwp-forms', $this->css_url . 'forms' . FMWP()->scrips_prefix . '.css', array( 'fmwp-helptip', 'select2', 'font-awesome' ), fmwp_version );
+			wp_register_style( 'fmwp-forms', $this->css_url . 'forms' . FMWP()->scrips_prefix . '.css', array( 'fmwp-helptip', 'select2', 'fmwp-font-awesome' ), fmwp_version );
 
 			wp_register_style( 'fmwp-dashboard-general', $this->css_url . 'dashboard.general' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 
@@ -116,7 +116,7 @@ if ( ! class_exists( 'fmwp\admin\Enqueue' ) ) {
 
 
 		function add_fonawesome() {
-			wp_enqueue_style( 'font-awesome' );
+			wp_enqueue_style( 'fmwp-font-awesome' );
 		}
 	}
 }

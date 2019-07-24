@@ -423,6 +423,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$args['s'] = $_POST['search'];
 			}
 
+			global $wpdb;
+			$exclude_ids = array();
 			if ( ! empty( $_REQUEST['forum_id'] ) ) {
 				$forum = get_post( $_REQUEST['forum_id'] );
 
@@ -438,7 +440,28 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 							'value'     => 'global',
 						)
 					);
+				} else {
+					if ( is_user_logged_in() ) {
+						$exclude_ids = $wpdb->get_col( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} pm LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key='fmwp_visibility' AND p.post_type='fmwp_forum' AND pm.meta_value = 'hidden'" );
+					} else {
+						$exclude_ids = $wpdb->get_col( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} pm LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key='fmwp_visibility' AND p.post_type='fmwp_forum' AND pm.meta_value != 'public'" );
+					}
 				}
+			} else {
+				if ( is_user_logged_in() ) {
+					$exclude_ids = $wpdb->get_col( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} pm LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key='fmwp_visibility' AND p.post_type='fmwp_forum' AND pm.meta_value = 'hidden'" );
+				} else {
+					$exclude_ids = $wpdb->get_col( "SELECT DISTINCT post_id FROM {$wpdb->postmeta} pm LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key='fmwp_visibility' AND p.post_type='fmwp_forum' AND pm.meta_value != 'public'" );
+				}
+			}
+
+			if ( ! empty( $exclude_ids ) ) {
+				$args['meta_query']['relation'] = 'AND';
+				$args['meta_query'][] = array(
+					'key'       => 'fmwp_forum',
+					'value'     => $exclude_ids,
+					'compare'   => 'NOT IN',
+				);
 			}
 
 			if ( ! empty( $_POST['tag'] ) ) {

@@ -5,7 +5,7 @@ Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires at least: 4.7
 Tested up to: 5.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -44,6 +44,15 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 3. For more details, please visit the official [Documentation](http://docs.forumwpplugin.com/) page.
 
 == Changelog ==
+
+= 1.0.2: July 24, 2019 =
+
+* Added settings for order topics and forums in the lists
+* Added individual forum/topic settings for set custom template, stored in theme with predefined comment
+* Fixed forums/topics privacy settings (private, hidden)
+* Fixed templates loading for individual forum/topic
+* Fixed FontAwesome integration
+* Small CSS changes
 
 = 1.0.1: July 22, 2019 =
 

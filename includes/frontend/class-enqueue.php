@@ -145,9 +145,9 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			wp_register_style( 'fmwp-far', fmwp_url . 'assets/common/libs/fontawesome/css/regular' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 			wp_register_style( 'fmwp-fas', fmwp_url . 'assets/common/libs/fontawesome/css/solid' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 			wp_register_style( 'fmwp-fab', fmwp_url . 'assets/common/libs/fontawesome/css/brands' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
-			wp_register_style( 'font-awesome', fmwp_url . 'assets/common/libs/fontawesome/css/fontawesome' . FMWP()->scrips_prefix . '.css', array( 'fmwp-far', 'fmwp-fas', 'fmwp-fab' ), fmwp_version );
+			wp_register_style( 'fmwp-font-awesome', fmwp_url . 'assets/common/libs/fontawesome/css/fontawesome' . FMWP()->scrips_prefix . '.css', array( 'fmwp-far', 'fmwp-fas', 'fmwp-fab' ), fmwp_version );
 
-			wp_register_style( 'fmwp-common', $this->css_url . 'common' . FMWP()->scrips_prefix . '.css', array( 'fmwp-tipsy', 'font-awesome', 'fmwp-helptip' ), fmwp_version );
+			wp_register_style( 'fmwp-common', $this->css_url . 'common' . FMWP()->scrips_prefix . '.css', array( 'fmwp-tipsy', 'fmwp-font-awesome', 'fmwp-helptip' ), fmwp_version );
 
 			wp_register_style( 'fmwp-forums-list', $this->css_url . 'forums-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
 			wp_register_style( 'fmwp-forum-categories-list', $this->css_url . 'forum-categories-list' . FMWP()->scrips_prefix . '.css', array( 'fmwp-common' ), fmwp_version );
