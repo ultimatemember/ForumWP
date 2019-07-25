@@ -12,13 +12,13 @@ $show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['sh
 	 data-locked="<# if ( <?php echo $item; ?>.is_locked ) { #>1<# } #>"
 	 data-pinned="<# if ( <?php echo $item; ?>.is_pinned ) { #>1<# } #>">
 
-    <div class="fmwp-topic-avatar fmwp-responsive fmwp-ui-xs">
-        <a href="{{{<?php echo $item; ?>.author_url}}}" title="{{{<?php echo $item; ?>.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>" data-fmwp_tooltip="{{<?php echo $item; ?>.author_card}}" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
-            {{{<?php echo $item; ?>.author_avatar}}}
-        </a>
-    </div>
+	<div class="fmwp-topic-avatar fmwp-responsive fmwp-ui-xs">
+		<a href="{{{<?php echo $item; ?>.author_url}}}" title="{{{<?php echo $item; ?>.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ) ?>" data-fmwp_tooltip="{{<?php echo $item; ?>.author_card}}" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
+			{{{<?php echo $item; ?>.author_avatar}}}
+		</a>
+	</div>
 
-    <div class="fmwp-topic-row-lines">
+	<div class="fmwp-topic-row-lines">
 		<div class="fmwp-topic-row-line fmwp-topic-primary-data">
 			<span class="fmwp-topic-title-line">
 				<a href="{{{<?php echo $item; ?>.permalink}}}">

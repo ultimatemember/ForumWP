@@ -3,7 +3,7 @@
 Plugin Name: ForumWP
 Plugin URI: https://forumwpplugin.com/
 Description: A full-featured, powerful forum plugin for WordPress
-Version: 1.0.2-beta1
+Version: 1.0.3-beta1
 Author: ForumWP
 Author URI: https://forumwpplugin.com/
 Text Domain: forumwp

@@ -115,7 +115,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$dropdown_actions = $this->actions_list( $topic, get_current_user_id() );
 
 			$people = array();
-			$people[ $topic->post_author ] = array(
+			$people[] = array(
+				'id'        => $topic->post_author,
 				'avatar'    => FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60, array(
 					'class' => 'fmwp-tip-n',
 					'title' => sprintf( __( 'Created by %s', 'forumwp' ), FMWP()->user()->display_name( $author ) )
@@ -126,13 +127,16 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			if ( ! empty( $first_response ) ) {
 				$last_reply_author = get_userdata( $first_response->post_author );
 
-				$people[ $first_response->post_author ] = array(
-					'avatar'    => FMWP()->user()->get_avatar( $first_response->post_author, 'inline', 60, array(
-						'class' => 'fmwp-tip-n',
-						'title' => sprintf( __( 'Last reply by %s', 'forumwp' ), FMWP()->user()->display_name( $last_reply_author ) )
-					) ),
-					'url'       => FMWP()->user()->get_profile_link( $first_response->post_author ),
-				);
+				if ( $people[0]['id'] !== $first_response->post_author ) {
+					$people[] = array(
+						'id'        => $first_response->post_author,
+						'avatar'    => FMWP()->user()->get_avatar( $first_response->post_author, 'inline', 60, array(
+							'class' => 'fmwp-tip-n',
+							'title' => sprintf( __( 'Last reply by %s', 'forumwp' ), FMWP()->user()->display_name( $last_reply_author ) )
+						) ),
+						'url'       => FMWP()->user()->get_profile_link( $first_response->post_author ),
+					);
+				}
 			}
 
 			$forum_id = $this->get_forum_id( $topic->ID );
@@ -151,7 +155,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
 				'last_upgrade'      => $last_upgrade,
 				'replies'           => $this->get_statistics( $topic->ID, 'replies' ),
-//				'respondents'       => array_values( $respondents ),
 				'respondents_count' => $respondents_count,
 				'likes'             => $this->get_statistics( $topic->ID, 'likes' ),
 				'views'             => $this->get_statistics( $topic->ID, 'views' ),
