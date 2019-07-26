@@ -2,7 +2,9 @@ jQuery( document ).ready( function($) {
 
 	jQuery( document ).ready( function($) {
 
-		fmwp_init_tags_suggest( $('#fmwp-topic-tags') );
+		if ( $('#fmwp-topic-tags').length ) {
+			fmwp_init_tags_suggest( $('#fmwp-topic-tags') );
+		}
 
 		$( document.body ).on( 'click', '.fmwp-edit-topic', function(e) {
 			e.preventDefault();

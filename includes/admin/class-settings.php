@@ -321,6 +321,12 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'label' => __( 'Forum', 'forumwp' ),
 								),
 								array(
+									'id'    => 'forum_category_slug',
+									'type'  => 'text',
+									'size'  => 'small',
+									'label' => __( 'Forum Category', 'forumwp' ),
+								),
+								array(
 									'id'    => 'topic_slug',
 									'type'  => 'text',
 									'size'  => 'small',

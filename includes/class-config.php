@@ -84,6 +84,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'forum_slug'                    => 'forum',
 				'topic_slug'                    => 'topic',
 				'topic_tag_slug'                => 'topic-tag',
+				'forum_category_slug'           => 'forum-category',
 				'reply_slug'                    => 'reply',
 				'admin_email'                   => get_bloginfo( 'admin_email' ),
 				'mail_from'                     => get_bloginfo( 'name' ),
@@ -531,6 +532,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'forum_slug',
 				'topic_slug',
 				'topic_tag_slug',
+				'forum_category_slug',
 				'reply_slug',
 			) );
 		}

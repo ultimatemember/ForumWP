@@ -37,7 +37,7 @@ $order = ! empty( $fmwp_forums_list_args['order'] ) ? $fmwp_forums_list_args['or
 
 	<?php FMWP()->get_template_part( 'archive-forum-header' ); ?>
 
-	<div class="fmwp-forums-wrapper" data-category_id="<?php if ( isset( $fmwp_forums_list_args['category'] ) ) { echo esc_attr( $fmwp_forums_list_args['category'] ); } ?>"></div>
+	<div class="fmwp-forums-wrapper" data-category_id="<?php if ( isset( $fmwp_forums_list_args['category'] ) ) { echo esc_attr( $fmwp_forums_list_args['category'] ); } ?>" data-no-forums-text="<?php esc_attr_e( 'No forums have been created.', 'forumwp' ) ?>"></div>
 
 	<div class="fmwp-forums-list-footer">
 		<?php if ( isset( $fmwp_forums_list_args['new_forum'] ) && 'yes' === $fmwp_forums_list_args['new_forum'] ) { ?>

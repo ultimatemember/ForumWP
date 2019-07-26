@@ -46,6 +46,19 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		var $preloader_styles = array();
 
+
+		/**
+		 * @var null
+		 */
+		var $forum_category_request = null;
+
+
+		/**
+		 * @var null
+		 */
+		var $topic_tag_request = null;
+
+
 		/**
 		 * Shortcodes constructor.
 		 */
@@ -73,8 +86,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			add_shortcode( 'fmwp_user_edit', array( &$this, 'user_edit' ) );
 
 			add_filter( 'single_template', array( &$this, 'cpt_template' ) );
-			add_filter( 'taxonomy_template', array( &$this, 'cpt_tax_template' ) );
-
+			add_filter( 'request', array( &$this, 'taxonomy_template' ), 10, 1 );
 
 			//filter edit/show profile handler
 			add_action( 'init', array( &$this, 'submit_form_handler' ) );
@@ -216,18 +228,25 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * Clear the post title
 		 */
 		function on_wp_head_finish() {
-			add_filter( 'the_title', array( $this, 'clear_title' ), 10, 1 );
+			add_filter( 'the_title', array( $this, 'clear_title' ), 10, 2 );
 		}
 
 
 		/**
 		 * Return empty title
 		 * @param $title
+		 * @param $post_id
 		 *
 		 * @return string
 		 */
-		function clear_title( $title ) {
-			return '';
+		function clear_title( $title, $post_id ) {
+			$post = get_post( $post_id );
+
+			if ( $post->post_type == 'fmwp_forum' || $post->post_type == 'fmwp_topic' ) {
+				$title = '';
+			}
+
+			return $title;
 		}
 
 
@@ -254,18 +273,120 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
-		 * @param string $tax_template
+		 * Replace query if load permalink of Topic Tag or Forum Category
+		 *
+		 * @param $query_request
+		 *
+		 * @return array
+		 */
+		function taxonomy_template( $query_request ) {
+			if ( ! empty( $query_request['fmwp_forum_category'] ) ) {
+				$forums_page_id = FMWP()->common()->get_preset_page_id( 'forums' );
+				$forums_slug = '';
+				if ( $forums_page_id ) {
+					$forums_page = get_post( $forums_page_id );
+					if ( ! empty( $forums_page ) && ! is_wp_error( $forums_page ) ) {
+						$forums_slug = $forums_page->post_name;
+					}
+				}
+
+				$this->forum_category_request = $query_request['fmwp_forum_category'];
+
+				$query_request = array(
+					'page' => '',
+					'pagename' => $forums_slug,
+				);
+
+				add_filter( 'the_title', array( &$this, 'tax_title' ), 10, 2 );
+				add_filter( 'the_content', array( &$this, 'tax_content' ), 10, 1 );
+				add_filter( 'post_class', array( &$this, 'tax_class' ), 10, 3 );
+			}
+
+
+			if ( ! empty( $query_request['fmwp_topic_tag'] ) ) {
+				$topics_page_id = FMWP()->common()->get_preset_page_id( 'topics' );
+				$topics_slug = '';
+				if ( $topics_page_id ) {
+					$topics_page = get_post( $topics_page_id );
+					if ( ! empty( $topics_page ) && ! is_wp_error( $topics_page ) ) {
+						$topics_slug = $topics_page->post_name;
+					}
+				}
+
+				$this->topic_tag_request = $query_request['fmwp_topic_tag'];
+
+				$query_request = array(
+					'page' => '',
+					'pagename' => $topics_slug,
+				);
+
+				add_filter( 'the_title', array( &$this, 'tax_title' ), 10, 2 );
+				add_filter( 'the_content', array( &$this, 'tax_content' ), 10, 1 );
+				add_filter( 'post_class', array( &$this, 'tax_class' ), 10, 3 );
+			}
+
+			return $query_request;
+		}
+
+
+		/**
+		 * Replace page title if load CPT terms
+		 *
+		 * @param $title
+		 * @param $post_id
 		 *
 		 * @return string
 		 */
-		function cpt_tax_template( $tax_template ) {
-			if ( is_tax( 'fmwp_forum_category' ) ) {
-				$tax_template = FMWP()->get_template( 'taxonomy-fmwp_forum_category' );
-			} elseif ( is_tax( 'fmwp_topic_tag' ) ) {
-				$tax_template = FMWP()->get_template( 'taxonomy-fmwp_topic_tag' );
+		function tax_title( $title, $post_id ) {
+
+			if ( $post_id == FMWP()->common()->get_preset_page_id( 'forums' ) || $post_id == FMWP()->common()->get_preset_page_id( 'topics' ) ) {
+				if ( ! empty( $this->forum_category_request ) ) {
+					$term = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
+					$title = sprintf( __( 'Forum Category: %s', 'forumwp' ), $term->name );
+				} elseif ( ! empty( $this->topic_tag_request ) ) {
+					$term = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
+					$title = sprintf( __( 'Topic Tag: %s', 'forumwp' ), $term->name );
+				}
 			}
 
-			return $tax_template;
+			return $title;
+		}
+
+
+		/**
+		 * Replace page content if load CPT terms
+		 * @param $content
+		 *
+		 * @return string
+		 */
+		function tax_content( $content ) {
+			if ( ! empty( $this->forum_category_request ) ) {
+				$term = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
+				$content = '[fmwp_forums category="' . $term->term_id . '" new_forum="no" /]';
+			} elseif ( ! empty( $this->topic_tag_request ) ) {
+				$term = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
+				$content = '[fmwp_topics tag="' . $term->term_id . '" new_topic="no" /]';
+			}
+			return $content;
+		}
+
+
+		/**
+		 * Replace page classes if load CPT terms
+		 *
+		 * @param $classes
+		 * @param $class
+		 * @param $post_id
+		 *
+		 * @return array
+		 */
+		function tax_class( $classes, $class, $post_id ) {
+			if ( ! empty( $this->forum_category_request ) ) {
+				$classes[] = 'fmwp-tax-forum-category';
+			} elseif ( ! empty( $this->topic_tag_request ) ) {
+				$classes[] = 'fmwp-tax-topic-tag';
+			}
+			return $classes;
 		}
 
 

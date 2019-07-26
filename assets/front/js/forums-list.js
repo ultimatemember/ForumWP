@@ -1,7 +1,6 @@
 var fmwp_forums_page = 2;
 var fmwp_forums_loading = false;
 
-var fmwp_no_forums_template = '<span class="fmwp-no-forums">' + wp.i18n.__( 'No forums have been created.', 'forumwp' ) + '</span>';
 var fmwp_no_forums_search_template = '<span class="fmwp-no-forums">' + wp.i18n.__( 'No results found.', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
@@ -99,7 +98,7 @@ function fmwp_get_forums( obj, args ) {
 					if ( args.search ) {
 						obj.html( fmwp_no_forums_search_template );
 					} else {
-						obj.html( fmwp_no_forums_template );
+						obj.html( '<span class="fmwp-no-forums">' + obj.data('no-forums-text') + '</span>' );
 					}
 				}
 			} else {
