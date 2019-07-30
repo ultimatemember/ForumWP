@@ -110,15 +110,25 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			}
 
 			global $wpdb;
-			$users = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->users} WHERE display_name LIKE %s", $term . '%' ), ARRAY_A );
+			$users = $wpdb->get_results( $wpdb->prepare(
+				"SELECT u.*, um.meta_value AS permalink
+				FROM {$wpdb->users} u LEFT JOIN {$wpdb->usermeta} um ON ( um.user_id = u.ID AND um.meta_key = 'fmwp_permalink' )
+				WHERE u.display_name LIKE %s OR 
+				      um.meta_value LIKE %s",
+				$term . '%',
+				$term . '%'
+			), ARRAY_A );
 
 			if ( $users ) {
 				foreach ( $users as $k => $user ) {
-					if ( ! stristr( $user['display_name'], $term ) ) {
+					if ( ! stristr( $user['display_name'], $term ) && ! stristr( $user['permalink'], $term ) ) {
 						continue;
 					}
-					$data[ $user['ID'] ]['list_item'] = FMWP()->user()->get_avatar( $user['ID'], 'inline', '24' ) . $user['display_name'];
-					$data[ $user['ID'] ]['replace_item'] = '<a href="' . FMWP()->user()->get_profile_link( $user['ID'] ) . '" data-mention="' . $user['ID'] . '">' . $user['display_name'] . '</a>';
+
+
+					$data[ $user['ID'] ]['list_item'] = FMWP()->user()->get_avatar( $user['ID'], 'inline', '24' ) . '<strong>' . $user['display_name'] . '</strong> (@' . $user['permalink'] . ')';
+					$data[ $user['ID'] ]['replace_item'] = '@' . $user['permalink'];
+					//$data[ $user['ID'] ]['replace_item'] = '<a href="' . FMWP()->user()->get_profile_link( $user['ID'] ) . '" data-mention="' . $user['ID'] . '">' . $user['display_name'] . '</a>';
 				}
 			}
 

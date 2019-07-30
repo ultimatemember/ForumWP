@@ -147,6 +147,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$author_url = FMWP()->user()->get_profile_link( $author->ID );
 
+			$username = get_user_meta( $author->ID, 'fmwp_permalink', true );
+			if ( empty( $username ) ) {
+				$username = FMWP()->user()->get_unique_permalink( $author );
+				update_user_meta( $author->ID, 'fmwp_permalink', $username );
+			}
+
 			$reply_args = array(
 				'reply_id'          => $reply->ID,
 				'post_parent'       => $reply->post_parent,
@@ -166,7 +172,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'answers'           => $child,
 				'more_answers'      => count( $child ) > 2 ? true : false,
 				'total_replies'     => $total_child,
-				'mention'           => '<a href="' . $author_url . '" data-mention="' . $author->ID . '">' . FMWP()->user()->display_name( $author ) . '</a>',
+//				'mention'           => '<a href="' . $author_url . '" data-mention="' . $author->ID . '">' . FMWP()->user()->display_name( $author ) . '</a>',
+				'mention'           => '@' . $username,
 				'is_trashed'        => $this->is_trashed( $reply->ID ),
 				'can_edit'          => $can_edit,
 				'author_tags'       => $this->get_author_tags( $reply ),
@@ -1066,6 +1073,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( $orig_content = trim( $data['content'] ) ) {
 				$safe_content = $this->sanitize_content( $orig_content );
 
+				$safe_content = $this->mention_links( $safe_content );
+
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
 
@@ -1114,6 +1123,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			if ( $orig_content = trim( $data['content'] ) ) {
 				$safe_content = $this->sanitize_content( $orig_content );
+
+				$safe_content = $this->mention_links( $safe_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );

@@ -1015,6 +1015,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			if ( $orig_content = trim( $data['content'] ) ) {
 				$safe_content = $this->sanitize_content( $orig_content );
 
+				$safe_content = $this->mention_links( $safe_content );
+
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
 				$args['post_content'] = $safe_content;
@@ -1097,6 +1099,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			if ( $orig_content = trim( $data['content'] ) ) {
 				$safe_content = $this->sanitize_content( $orig_content );
+
+				$safe_content = $this->mention_links( $safe_content );
 
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );

@@ -155,7 +155,7 @@
   border-bottom: 1px solid #f9f9f9 !important; }
 
 #fmwp-topic-popup-editor ul.ui-autocomplete li.ui-menu-item:hover strong, #fmwp-reply-popup-editor ul.ui-autocomplete li.ui-menu-item:hover strong {
-  color: #fff; }
+  color: #555 !important; }
 
 #fmwp-topic-popup-editor ul.ui-autocomplete li span, #fmwp-reply-popup-editor ul.ui-autocomplete li span {
   color: #bbb !important;
