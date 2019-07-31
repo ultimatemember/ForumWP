@@ -81,6 +81,10 @@
                       border-color: $trashed-row
                       color: $trashed-row
                       display: none
+                    &.#{$reply}tag-pending
+                      border-color: $pending-row
+                      color: $pending-row
+                      display: none
               .#{$reply}subdata
                 color: $sub-color
                 padding: 0 10px
@@ -191,7 +195,16 @@
                       > .#{$reply}tags-wrapper
                         > .#{$reply}tag.#{$reply}tag-reported
                           display: inline
-          &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}private)
+          &.#{$reply}pending
+            > .#{$reply}base
+              > .#{$reply}data
+                > .#{$reply}top
+                  > .#{$reply}head
+                    > .#{$reply}head-data
+                      > .#{$reply}tags-wrapper
+                        > .#{$reply}tag.#{$reply}tag-pending
+                          display: inline
+          &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}pending):not(.#{$reply}private)
             > .#{$reply}base
               > .#{$reply}data
                 > .#{$reply}top
@@ -228,7 +241,16 @@
                           > .#{$reply}tags-wrapper
                             > .#{$reply}tag.#{$reply}tag-reported
                               display: inline
-              &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}private)
+              &.#{$reply}pending
+                > .#{$reply}base
+                  > .#{$reply}data
+                    > .#{$reply}top
+                      > .#{$reply}head
+                        > .#{$reply}head-data
+                          > .#{$reply}tags-wrapper
+                            > .#{$reply}tag.#{$reply}tag-pending
+                              display: inline
+              &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}pending):not(.#{$reply}private)
                 > .#{$reply}base
                   > .#{$reply}data
                     > .#{$reply}top
@@ -306,7 +328,16 @@
                   > .#{$reply}tags-wrapper
                     > .#{$reply}tag.#{$reply}tag-reported
                       display: inline
-      &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}private)
+      &.#{$reply}pending
+        > .#{$reply}base
+          > .#{$reply}data
+            > .#{$reply}top
+              > .#{$reply}head
+                > .#{$reply}head-data
+                  > .#{$reply}tags-wrapper
+                    > .#{$reply}tag.#{$reply}tag-pending
+                      display: inline
+      &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}pending):not(.#{$reply}private)
         > .#{$reply}base
           > .#{$reply}data
             > .#{$reply}top

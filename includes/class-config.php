@@ -300,6 +300,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'subscriber'        => array(
 					'read',
 
+					'edit_fmwp_topics',
+					'edit_fmwp_replies',
+
 					'fmwp_post_reply',
 					'fmwp_edit_own_reply',
 					'fmwp_post_topic',

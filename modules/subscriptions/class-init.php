@@ -64,8 +64,8 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 			add_action( 'wp_ajax_nopriv_fmwp_profile_subscribed_topics', array( FMWP()->profile(), 'ajax_get_profile_subscribed_topics' ) );
 			add_action( 'wp_ajax_fmwp_subscribe_topic', array( FMWP()->topic(), 'ajax_subscribe' ) );
 
-			add_action( 'fmwp_reply_create_completed', array( &$this, 'topic_subscribers' ), 10, 3 );
-			add_action( 'fmwp_topic_create_completed', array( &$this, 'forum_subscribers' ), 10, 3 );
+			add_action( 'fmwp_reply_create_completed', array( &$this, 'topic_subscribers' ), 10, 1 );
+			add_action( 'fmwp_topic_create_completed', array( &$this, 'forum_subscribers' ), 10, 1 );
 
 			add_shortcode( 'fmwp_user_subscriptions', array( &$this, 'user_subscriptions' ) );
 		}
@@ -279,7 +279,7 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 		function forum_subscribers( $post_id ) {
 			$post = get_post( $post_id );
 
-			$send = apply_filters( 'fmwp_send_new_reply_email', true, $post_id, $post );
+			$send = apply_filters( 'fmwp_send_new_topic_email', true, $post_id, $post );
 			if ( $send ) {
 				$author = get_userdata( $post->post_author );
 

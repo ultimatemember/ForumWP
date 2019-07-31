@@ -54,19 +54,19 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		function add_metabox() {
 			global $current_screen;
 
-			if ( $current_screen->id == 'fmwp_forum' ) {
+			if ( $current_screen->id == 'fmwp_forum' && current_user_can( 'manage_fmwp_forums' ) ) {
 
 				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_forum' ) );
 				add_action( 'save_post', array( &$this, 'save_metabox_forum' ), 10, 2 );
 
 				add_action( 'admin_enqueue_scripts', array( FMWP()->admin()->enqueue(), 'add_fonawesome' ) );
 
-			} elseif ( $current_screen->id == 'fmwp_topic' ) {
+			} elseif ( $current_screen->id == 'fmwp_topic' && current_user_can( 'manage_fmwp_topics' ) ) {
 
 				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_topic' ) );
 				add_action( 'save_post', array( &$this, 'save_metabox_topic' ), 10, 2 );
 
-			} elseif ( $current_screen->id == 'fmwp_reply' ) {
+			} elseif ( $current_screen->id == 'fmwp_reply' && current_user_can( 'manage_fmwp_replies' ) ) {
 
 				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_reply' ) );
 				//add_action( 'save_post', array( &$this, 'save_metabox_reply' ), 10, 2 );

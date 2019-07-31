@@ -167,12 +167,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'likes'             => $this->get_likes_count( $reply->ID ),
 				'liked'             => $this->is_liked( $reply->ID, get_current_user_id() ),
 				'in_bookmark'       => $this->in_bookmarks( $reply->ID, get_current_user_id() ),
+				'is_pending'        => $this->is_pending( $reply->ID ),
 				'is_reported'       => false,
 				'is_reported_ms'    => false,
 				'answers'           => $child,
 				'more_answers'      => count( $child ) > 2 ? true : false,
 				'total_replies'     => $total_child,
-//				'mention'           => '<a href="' . $author_url . '" data-mention="' . $author->ID . '">' . FMWP()->user()->display_name( $author ) . '</a>',
 				'mention'           => '@' . $username,
 				'is_trashed'        => $this->is_trashed( $reply->ID ),
 				'can_edit'          => $can_edit,
@@ -409,6 +409,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$replies = get_posts( $args );
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
+					$skip = apply_filters( 'fmwp_skip_reply_response', false, $reply );
+					if ( $skip ) {
+						continue;
+					}
+
 					$response[ $reply->ID ] = $this->response_data( $reply );
 				}
 			}
@@ -915,12 +920,13 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function init_statuses() {
 			$this->post_status = array( 'publish' );
 			if ( is_user_logged_in() ) {
+				$this->post_status[] = 'pending';
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
 //					$this->post_status[] = 'trash';
 					$this->post_status[] = 'fmwp_spam';
-					$this->post_status[] = 'pending';
+					//$this->post_status[] = 'pending';
 				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
-					$this->post_status[] = 'pending';
+					//$this->post_status[] = 'pending';
 				}
 			}
 		}
@@ -1671,6 +1677,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function status_tags() {
 			$tags = array();
 			if ( is_user_logged_in() ) {
+				$tags['pending'] = array(
+					'title' => __( 'Pending', 'forumwp' )
+				);
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
 					$tags['trashed'] = array(
 						'title' => __( 'Trashed', 'forumwp' )
@@ -1764,9 +1773,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				}
 			}
 
+			$items = apply_filters( 'fmwp_reply_dropdown_actions', $items, $user_id, $reply );
 			$items = array_unique( $items );
 
-			$items = apply_filters( 'fmwp_reply_dropdown_actions', $items, $user_id, $reply );
 			return $items;
 		}
 

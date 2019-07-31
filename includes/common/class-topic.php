@@ -404,12 +404,13 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			} else {
 				$post_status = array( 'publish', 'fmwp_locked' );
 				if ( is_user_logged_in() ) {
+					$post_status[] = 'pending';
 					if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
-						$post_status[] = 'pending';
+						//$post_status[] = 'pending';
 						$post_status[] = 'fmwp_spam';
 //						$post_status[] = 'trash';
 					} elseif ( current_user_can( 'manage_fmwp_topics_own' ) ) {
-						$post_status[] = 'pending';
+						//$post_status[] = 'pending';
 					}
 				}
 			}
@@ -482,6 +483,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			if ( ! empty( $topics ) ) {
 				foreach ( $topics as $topic ) {
+					$skip = apply_filters( 'fmwp_skip_topic_response', false, $topic );
+					if ( $skip ) {
+						continue;
+					}
+
 					$response[] = $this->response_data( $topic, $post_status );
 				}
 			}
@@ -1236,13 +1242,14 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$tags = array();
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
-					$tags['pending'] = __( 'Pending', 'forumwp' );
+					//$tags['pending'] = __( 'Pending', 'forumwp' );
 					$tags['trashed'] = __( 'Trashed', 'forumwp' );
 					$tags['spam'] = __( 'Spam', 'forumwp' );
 				} elseif ( current_user_can( 'manage_fmwp_topics_own' ) ) {
-					$tags['pending'] = __( 'Pending', 'forumwp' );
+					//$tags['pending'] = __( 'Pending', 'forumwp' );
 				}
 				$tags['reported'] = __( 'Reported', 'forumwp' );
+				$tags['pending'] = __( 'Pending', 'forumwp' );
 			}
 
 			$statuses = apply_filters( 'fmwp_topic_status_tags', $tags );
@@ -1341,6 +1348,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					) );
 				}
 			}
+
+			$items = apply_filters( 'fmwp_topic_dropdown_actions', $items, $user_id, $topic );
 
 			$items = array_unique( $items );
 
@@ -1464,6 +1473,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 				$args['post_content'] = $safe_content;
 			}
+
+			$args = apply_filters( 'fmwp_create_topic_args', $args );
 
 			$topic_id = wp_insert_post( $args );
 
