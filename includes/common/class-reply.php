@@ -1085,6 +1085,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$safe_content = FMWP()->parse_embed( $safe_content );
 
 				$args['post_content'] = $safe_content;
+				$args['orig_content'] = $orig_content;
 			}
 
 			$args = apply_filters( 'fmwp_create_reply_args', $args );
@@ -1103,11 +1104,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$replies_count = empty( $replies_count ) ? 0 : $replies_count;
 			update_post_meta( $data['topic_id'], 'fmwp_count_replies', $replies_count + 1 );
 
-			$this->update_mentions( $reply_id, $orig_content );
+			$this->update_mentions( $reply_id, $args['orig_content'] );
 
 			if ( isset( $safe_content ) ) {
-				update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
-				$output['orig_content'] = stripslashes_deep( $orig_content );
+				update_post_meta( $reply_id, 'fmwp_original_content', $args['orig_content'] );
+				$output['orig_content'] = stripslashes_deep( $args['orig_content'] );
 			}
 
 			do_action( 'fmwp_reply_create_completed', $reply_id );
@@ -1135,16 +1136,17 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
 				$args['post_content'] = $safe_content;
+				$args['orig_content'] = $orig_content;
 			}
 
 			$args = apply_filters( 'fmwp_edit_reply_args', $args );
 			$reply_id = wp_update_post( $args );
 
 			if ( ! is_wp_error( $reply_id ) ) {
-				$this->update_mentions( $reply_id, $orig_content );
+				$this->update_mentions( $reply_id, $args['orig_content'] );
 
 				if ( isset( $safe_content ) ) {
-					update_post_meta( $reply_id, 'fmwp_original_content', $orig_content );
+					update_post_meta( $reply_id, 'fmwp_original_content', $args['orig_content'] );
 				}
 
 				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );

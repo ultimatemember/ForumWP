@@ -1,5 +1,4 @@
 var fmwp_topics_page = 2;
-var fmwp_topics_loading = false;
 
 var fmwp_no_topics_template = '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'No topics have been created.', 'forumwp' ) + '</span>';
 var fmwp_no_topics_search_template = '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'No results found.', 'forumwp' ) + '</span>';
@@ -24,7 +23,7 @@ jQuery( document ).ready( function($) {
 			delay: 400 //(milliseconds) adjust to the highest acceptable value
 		};
 
-		if( ! fmwp_topics_loading && scrollHandling.allow ) {
+		if( ! fmwp_is_busy( 'topics_list' ) && scrollHandling.allow ) {
 			scrollHandling.allow = false;
 
 			var load_block = $('.fmwp-topics-wrapper .fmwp-load-more');
@@ -49,8 +48,14 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'change', '.fmwp-topics-sort', function(e) {
 		e.preventDefault();
 
+		if ( fmwp_is_busy( 'topics_list' ) ) {
+			return;
+		}
+
 		var order = $(this).val();
 		var search_line = $(this).parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search' );
+
+		fmwp_topics_page = 1;
 
 		fmwp_get_topics( $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-wrapper'), {
 			page: 1,
@@ -63,6 +68,10 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-search-topic', function(e) {
 		e.preventDefault();
 
+		if ( fmwp_is_busy( 'topics_list' ) ) {
+			return;
+		}
+
 		var search_line = $(this).siblings('label').find('.fmwp-topics-search-line').val();
 		var search_data = $(this).parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search' );
 		if ( typeof search_data == 'undefined' && search_line === '' || search_data === search_line ) {
@@ -73,6 +82,8 @@ jQuery( document ).ready( function($) {
 		$(this).parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search', search_line );
 
 		var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').val();
+
+		fmwp_topics_page = 1;
 
 		fmwp_get_topics( $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-wrapper'), {
 			page: 1,
@@ -109,7 +120,7 @@ jQuery( document ).ready( function($) {
  * @param args
  */
 function fmwp_get_topics( obj, args ) {
-	fmwp_topics_loading = true;
+	fmwp_set_busy( 'topics_list', true );
 
 	var ajax_data = {
 		tag: obj.data('topic_tag_id'),
@@ -152,10 +163,11 @@ function fmwp_get_topics( obj, args ) {
 				fmwp_topics_page = parseInt( args.page ) + 1;
 			}
 
-			fmwp_topics_loading = false;
+			fmwp_set_busy( 'topics_list', false );
 		},
 		error: function( data ) {
 			console.log( data );
+			fmwp_set_busy( 'topics_list', false );
 		}
 	});
 }

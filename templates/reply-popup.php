@@ -31,7 +31,11 @@ FMWP()->get_template_part( 'js/single-reply' ); ?>
 				<?php do_action( 'fmwp_reply_popup_actions' ); ?>
 
 				<input type="button" class="fmwp-reply-popup-discard" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>" value="<?php _e( 'Discard', 'forumwp' ) ?>" />
-				<input type="button" class="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
+				<span style="position: relative;">
+					<input type="button" class="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
+					<?php FMWP()->ajax_loader( 25 ); ?>
+				</span>
+
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -60,7 +64,10 @@ FMWP()->get_template_part( 'js/single-reply' ); ?>
 			<?php do_action( 'fmwp_reply_popup_actions' ); ?>
 
 			<input type="button" class="fmwp-reply-popup-discard" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>" value="<?php _e( 'Discard', 'forumwp' ) ?>" />
-			<input type="button" class="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
+			<span style="position: relative;">
+				<input type="button" class="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
+				<?php FMWP()->ajax_loader( 25 ); ?>
+			</span>
 		</span>
 	</form>
 	<div class="clear"></div>

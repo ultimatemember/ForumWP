@@ -1,8 +1,15 @@
 jQuery( document ).ready( function($) {
+
+
 	fmwp_init_categories_suggest( $('input[name="fmwp-forum[categories]"]') );
+
 
 	$( document.body ).on( 'click', '.fmwp-create-forum', function(e) {
 		e.preventDefault();
+
+		if ( fmwp_is_busy( 'forums_list' ) ) {
+			return;
+		}
 
 		var popup = $('#fmwp-forum-popup-wrapper');
 		var popup_textarea = $('#fmwpforumcontent');
@@ -26,6 +33,10 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-edit-forum', function(e) {
 		e.preventDefault();
 
+		if ( fmwp_is_busy( 'forums_list' ) ) {
+			return;
+		}
+
 		var popup = $('#fmwp-forum-popup-wrapper');
 		var popup_textarea = $('#fmwpforumcontent');
 
@@ -36,6 +47,7 @@ jQuery( document ).ready( function($) {
 
 		var forum_id = $(this).closest('.fmwp-forum-row').data('forum_id');
 
+		fmwp_set_busy( 'forums_list', true );
 		wp.ajax.send( 'fmwp_get_forum', {
 			data: {
 				forum_id: forum_id,
@@ -73,6 +85,8 @@ jQuery( document ).ready( function($) {
 				});
 
 				popup.data( 'fmwp-target', 'forums-page' );
+
+				fmwp_set_busy( 'forums_list', false );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -80,6 +94,8 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+
+				fmwp_set_busy( 'forums_list', false );
 			}
 		});
 	});
@@ -87,10 +103,16 @@ jQuery( document ).ready( function($) {
 
 	$( document.body ).on( 'click', '.fmwp-lock-forum', function(e) {
 		e.preventDefault();
+
+		if ( fmwp_is_busy( 'forums_list' ) ) {
+			return;
+		}
+
 		var obj = $(this);
 		var forum_row = $(this).closest('.fmwp-forum-row');
 		var forum_id = forum_row.data('forum_id');
 
+		fmwp_set_busy( 'forums_list', true );
 		wp.ajax.send( 'fmwp_lock_forum', {
 			data: {
 				forum_id: forum_id,
@@ -99,6 +121,7 @@ jQuery( document ).ready( function($) {
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
 				forum_row.data('locked', true).addClass('fmwp-forum-locked');
+				fmwp_set_busy( 'forums_list', false );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -106,6 +129,7 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+				fmwp_set_busy( 'forums_list', false );
 			}
 		});
 	});
@@ -113,10 +137,16 @@ jQuery( document ).ready( function($) {
 
 	$( document.body ).on( 'click', '.fmwp-unlock-forum', function(e) {
 		e.preventDefault();
+
+		if ( fmwp_is_busy( 'forums_list' ) ) {
+			return;
+		}
+
 		var obj = $(this);
 		var forum_row = $(this).closest('.fmwp-forum-row');
 		var forum_id = forum_row.data('forum_id');
 
+		fmwp_set_busy( 'forums_list', true );
 		wp.ajax.send( 'fmwp_unlock_forum', {
 			data: {
 				forum_id: forum_id,
@@ -125,6 +155,7 @@ jQuery( document ).ready( function($) {
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
 				forum_row.data('locked', false).removeClass('fmwp-forum-locked');
+				fmwp_set_busy( 'forums_list', false );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -132,6 +163,7 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+				fmwp_set_busy( 'forums_list', false );
 			}
 		});
 	});
@@ -139,10 +171,17 @@ jQuery( document ).ready( function($) {
 
 	$( document.body ).on( 'click', '.fmwp-trash-forum', function(e) {
 		e.preventDefault();
+
+		if ( fmwp_is_busy( 'forums_list' ) ) {
+			return;
+		}
+
 		var obj = $(this);
 		var forum_row = $(this).closest('.fmwp-forum-row');
 		var forum_id = forum_row.data('forum_id');
 
+
+		fmwp_set_busy( 'forums_list', true );
 		wp.ajax.send( 'fmwp_trash_forum', {
 			data: {
 				forum_id: forum_id,
@@ -150,8 +189,7 @@ jQuery( document ).ready( function($) {
 			},
 			success: function( data ) {
 				forum_row.remove();
-				// fmwp_rebuild_dropdown( data, obj );
-				// forum_row.addClass('fmwp-forum-trashed').removeClass('fmwp-forum-locked').data('trashed', true);
+				fmwp_set_busy( 'forums_list', false );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -159,6 +197,7 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+				fmwp_set_busy( 'forums_list', false );
 			}
 		});
 	});
@@ -166,10 +205,16 @@ jQuery( document ).ready( function($) {
 
 	$( document.body ).on( 'click', '.fmwp-restore-forum', function(e) {
 		e.preventDefault();
+
+		if ( fmwp_is_busy( 'forums_list' ) ) {
+			return;
+		}
+
 		var obj = $(this);
 		var forum_row = $(this).closest('.fmwp-forum-row');
 		var forum_id = forum_row.data('forum_id');
 
+		fmwp_set_busy( 'forums_list', true );
 		wp.ajax.send( 'fmwp_restore_forum', {
 			data: {
 				forum_id: forum_id,
@@ -182,6 +227,8 @@ jQuery( document ).ready( function($) {
 				if ( data.status === 'fmwp_locked' ) {
 					forum_row.addClass('fmwp-forum-locked');
 				}
+
+				fmwp_set_busy( 'forums_list', false );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -189,12 +236,18 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+
+				fmwp_set_busy( 'forums_list', false );
 			}
 		});
 	});
 
 
 	$( document.body ).on( 'click', '.fmwp-remove-forum', function() {
+		if ( fmwp_is_busy( 'forums_list' ) ) {
+			return;
+		}
+
 		if ( ! confirm( wp.i18n.__( 'Are you sure to delete permanently this forum. This operation can not be canceled.', 'forumwp' ) ) ) {
 			return;
 		}
@@ -203,6 +256,8 @@ jQuery( document ).ready( function($) {
 		var forum_row = $(this).closest('.fmwp-forum-row');
 		var forum_id = forum_row.data('forum_id');
 
+
+		fmwp_set_busy( 'forums_list', true );
 		wp.ajax.send( 'fmwp_delete_forum', {
 			data: {
 				forum_id: forum_id,
@@ -214,6 +269,8 @@ jQuery( document ).ready( function($) {
 					obj.parents('.fmwp-forums-wrapper').html( fmwp_no_forums_template );
 				}
 				forum_row.remove();
+
+				fmwp_set_busy( 'forums_list', false );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -221,6 +278,8 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+
+				fmwp_set_busy( 'forums_list', false );
 			}
 		});
 	});

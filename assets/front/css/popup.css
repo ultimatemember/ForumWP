@@ -98,6 +98,8 @@
       align-items: center;
       flex-wrap: nowrap;
       font-size: 14px; }
+      .fmwp-post-popup-header .fmwp-post-popup-header-section.fmwp-post-popup-actions input[type="button"] ~ .fmwp-ajax-loading {
+        display: none; }
       .fmwp-post-popup-header .fmwp-post-popup-header-section.fmwp-post-popup-actions label {
         display: flex;
         flex-direction: row;

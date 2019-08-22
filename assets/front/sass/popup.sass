@@ -72,6 +72,8 @@
     &.#{$popup}actions
       +flex( row, flex-end, center, nowrap )
       font-size: 14px
+      input[type="button"] ~ .#{$prefix}ajax-loading
+        display: none
       label
         +flex( row, flex-start, center, nowrap )
         input

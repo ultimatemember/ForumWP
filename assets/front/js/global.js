@@ -240,3 +240,17 @@ function fmwp_rebuild_dropdown( data, obj ) {
 	});
 	obj.parents('.fmwp-dropdown ul').html( dropdown_html );
 }
+
+
+var fmwp_ajax_busy = {};
+
+
+function fmwp_set_busy( key, value ) {
+	fmwp_ajax_busy[ key ] = value;
+}
+
+
+function fmwp_is_busy( key ) {
+	// the same as "return fmwp_ajax_busy[ key ] ? true : false;"
+	return !!fmwp_ajax_busy[ key ];
+}

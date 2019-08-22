@@ -457,6 +457,19 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 
 		/**
+		 * @since 1.1
+		 *
+		 * @return fmwp\common\Filesystem()
+		 */
+		function filesystem() {
+			if ( empty( $this->classes['fmwp\common\filesystem'] ) ) {
+				$this->classes['fmwp\common\filesystem'] = new fmwp\common\Filesystem();
+			}
+			return $this->classes['fmwp\common\filesystem'];
+		}
+
+
+		/**
 		 * @since 1.0
 		 *
 		 * @return fmwp\common\Options()

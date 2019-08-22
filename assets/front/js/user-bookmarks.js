@@ -1,11 +1,9 @@
 var fmwp_user_bookmarks = {
 	topics:{
 		page: 2,
-		loading: false
 	},
 	replies:{
 		page: 2,
-		loading: false
 	}
 };
 
@@ -13,7 +11,7 @@ var fmwp_user_bookmarks = {
 jQuery( document ).ready( function($) {
 	fmwp_embed_containers.push( ".fmwp-reply-content" );
 
-    var sub_tab = $('.fmwp-user-bookmarks').data('active_tab');
+	var sub_tab = $('.fmwp-user-bookmarks').data('active_tab');
 
 	if ( sub_tab === 'topics' ) {
 		fmwp_user_bookmarked_topics( $('.fmwp-topics-wrapper'), {
@@ -38,7 +36,7 @@ jQuery( document ).ready( function($) {
 		};
 
 		if ( $('.fmwp-user-topics-bookmarks-wrapper:visible').length ) {
-			if( ! fmwp_user_bookmarks.topics.loading && scrollHandling.allow ) {
+			if ( ! fmwp_is_busy( 'bookmark_topics' ) && scrollHandling.allow ) {
 				scrollHandling.allow = false;
 
 				var load_block = $('.fmwp-user-topics-bookmarks-wrapper .fmwp-load-more');
@@ -47,7 +45,7 @@ jQuery( document ).ready( function($) {
 
 					var offset = load_block.offset().top - $( window ).scrollTop();
 					if ( 1000 > offset ) {
-                        fmwp_user_bookmarked_topics( $('.fmwp-user-topics-bookmarks-wrapper .fmwp-topics-wrapper'), {
+						fmwp_user_bookmarked_topics( $('.fmwp-user-topics-bookmarks-wrapper .fmwp-topics-wrapper'), {
 							page: fmwp_user_bookmarks.topics.page,
 							user_id: $('.fmwp-user-bookmarks').data('user_id')
 						});
@@ -55,7 +53,7 @@ jQuery( document ).ready( function($) {
 				}
 			}
 		} else if ( $('.fmwp-user-replies-bookmarks-wrapper:visible').length ) {
-			if( ! fmwp_user_bookmarks.replies.loading && scrollHandling.allow ) {
+			if( ! fmwp_is_busy( 'bookmark_replies' ) && scrollHandling.allow ) {
 				scrollHandling.allow = false;
 
 				var load_block = $('.fmwp-user-replies-bookmarks-wrapper .fmwp-load-more');
@@ -64,7 +62,7 @@ jQuery( document ).ready( function($) {
 
 					var offset = load_block.offset().top - $( window ).scrollTop();
 					if ( 1000 > offset ) {
-                        fmwp_user_bookmarked_replies( $('.fmwp-user-replies-bookmarks-wrapper .fmwp-replies-wrapper'), {
+						fmwp_user_bookmarked_replies( $('.fmwp-user-replies-bookmarks-wrapper .fmwp-replies-wrapper'), {
 							page: fmwp_user_bookmarks.replies.page,
 							user_id: $('.fmwp-user-bookmarks').data('user_id')
 						});
@@ -77,6 +75,10 @@ jQuery( document ).ready( function($) {
 
 	$( document.body ).on( 'click', '.fmwp-user-load-content-link', function(e) {
 		e.preventDefault();
+
+		if ( fmwp_is_busy( 'user_bookmarks' ) || fmwp_is_busy( 'bookmark_topics' ) || fmwp_is_busy( 'bookmark_replies' ) ) {
+			return;
+		}
 
 		if ( $(this).parents( 'li' ).hasClass( 'fmwp-active-tab' ) ) {
 			return;
@@ -110,10 +112,15 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-topic-bookmark', function(e) {
 		e.preventDefault();
 
+		if ( fmwp_is_busy( 'user_bookmarks' ) || fmwp_is_busy( 'bookmark_topics' ) ) {
+			return;
+		}
+
 		var obj = $(this);
 		var topic_id = $(this).parents('.fmwp-topic-row').data('topic_id');
 		var action = $(this).hasClass('fmwp-topic-bookmarked') ? 'remove' : 'add';
 
+		fmwp_set_busy( 'bookmark_topics', true );
 		wp.ajax.send( 'fmwp_bookmark_topic', {
 			data: {
 				topic_id: topic_id,
@@ -130,6 +137,7 @@ jQuery( document ).ready( function($) {
 					obj.tipsy("hide");
 					obj.attr( 'title', obj.data('off_title') );
 				}
+				fmwp_set_busy( 'bookmark_topics', false );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -137,6 +145,7 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+				fmwp_set_busy( 'bookmark_topics', false );
 			}
 		});
 	});
@@ -145,10 +154,15 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '.fmwp-reply-bookmark', function(e) {
 		e.preventDefault();
 
+		if ( fmwp_is_busy( 'user_bookmarks' ) || fmwp_is_busy( 'bookmark_replies' ) ) {
+			return;
+		}
+
 		var obj = $(this);
 		var reply_id = $(this).parents('.fmwp-reply-row').data('reply_id');
 		var action = $(this).hasClass('fmwp-reply-bookmarked') ? 'remove' : 'add';
 
+		fmwp_set_busy( 'bookmark_replies', true );
 		wp.ajax.send( 'fmwp_bookmark_reply', {
 			data: {
 				reply_id: reply_id,
@@ -165,6 +179,8 @@ jQuery( document ).ready( function($) {
 					obj.tipsy("hide");
 					obj.attr( 'title', obj.data('off_title') );
 				}
+
+				fmwp_set_busy( 'bookmark_replies', false );
 			},
 			error: function( data ) {
 				console.log( data );
@@ -172,6 +188,8 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+
+				fmwp_set_busy( 'bookmark_replies', false );
 			}
 		});
 	});
@@ -185,7 +203,8 @@ jQuery( document ).ready( function($) {
  * @param args
  */
 function fmwp_user_bookmarked_topics( obj, args ) {
-	fmwp_user_bookmarks.topics.loading = true;
+	fmwp_set_busy( 'bookmark_topics', true );
+	fmwp_set_busy( 'user_bookmarks', true );
 	obj.find( '.fmwp-ajax-loading' ).show();
 
 	if ( args.page === 1 ) {
@@ -221,7 +240,8 @@ function fmwp_user_bookmarked_topics( obj, args ) {
 				fmwp_user_bookmarks.topics.page = parseInt( args.page ) + 1;
 			}
 
-			fmwp_user_bookmarks.topics.loading = false;
+			fmwp_set_busy( 'bookmark_topics', false );
+			fmwp_set_busy( 'user_bookmarks', false );
 		},
 		error: function( data ) {
 			console.log( data );
@@ -230,7 +250,8 @@ function fmwp_user_bookmarked_topics( obj, args ) {
 				message: data,
 				type: 'error'
 			});
-			fmwp_user_bookmarks.topics.loading = false;
+			fmwp_set_busy( 'bookmark_topics', false );
+			fmwp_set_busy( 'user_bookmarks', false );
 		}
 	});
 }
@@ -244,7 +265,8 @@ function fmwp_user_bookmarked_topics( obj, args ) {
  */
 function fmwp_user_bookmarked_replies( obj, args ) {
 	obj.find( '.fmwp-ajax-loading' ).show();
-	fmwp_user_bookmarks.replies.loading = true;
+	fmwp_set_busy( 'bookmark_replies', true );
+	fmwp_set_busy( 'user_bookmarks', true );
 
 	if ( args.page === 1 ) {
 		obj.html('');
@@ -280,7 +302,9 @@ function fmwp_user_bookmarked_replies( obj, args ) {
 
 				fmwp_user_bookmarks.replies.page = parseInt( args.page ) + 1;
 			}
-			fmwp_user_bookmarks.replies.loading = false;
+
+			fmwp_set_busy( 'bookmark_replies', false );
+			fmwp_set_busy( 'user_bookmarks', false );
 		},
 		error: function( data ) {
 			console.log( data );
@@ -289,7 +313,8 @@ function fmwp_user_bookmarked_replies( obj, args ) {
 				message: data,
 				type: 'error'
 			});
-			fmwp_user_bookmarks.replies.loading = false;
+			fmwp_set_busy( 'bookmark_replies', false );
+			fmwp_set_busy( 'user_bookmarks', false );
 		}
 	});
 }

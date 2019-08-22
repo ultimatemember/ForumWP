@@ -1377,6 +1377,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				// shared a link
 				$safe_content = FMWP()->parse_embed( $safe_content );
 				$args['post_content'] = $safe_content;
+				$args['orig_content'] = $orig_content;
 			}
 
 			$args = apply_filters( 'fmwp_edit_topic_args', $args );
@@ -1428,10 +1429,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					wp_remove_object_terms( $topic_id, $terms_ids, 'fmwp_topic_tag' );
 				}
 
-				$this->update_mentions( $topic_id, $orig_content );
+				$this->update_mentions( $topic_id, $args['orig_content'] );
 
 				if ( isset( $safe_content ) ) {
-					update_post_meta( $topic_id, 'fmwp_original_content', $orig_content );
+					update_post_meta( $topic_id, 'fmwp_original_content', $args['orig_content'] );
 				}
 
 				update_post_meta( $topic_id, 'fmwp_last_update', time() );
@@ -1472,6 +1473,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$safe_content = FMWP()->parse_embed( $safe_content );
 
 				$args['post_content'] = $safe_content;
+				$args['orig_content'] = $orig_content;
 			}
 
 			$args = apply_filters( 'fmwp_create_topic_args', $args );
@@ -1513,10 +1515,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
 			}
 
-			$this->update_mentions( $topic_id, $orig_content );
+			$this->update_mentions( $topic_id, $args['orig_content'] );
 
 			if ( isset( $safe_content ) ) {
-				update_post_meta( $topic_id, 'fmwp_original_content', $orig_content );
+				update_post_meta( $topic_id, 'fmwp_original_content', $args['orig_content'] );
 			}
 
 			do_action( 'fmwp_topic_create_completed', $topic_id );

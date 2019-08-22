@@ -5,7 +5,7 @@ Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires at least: 4.7
 Tested up to: 5.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -44,6 +44,14 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 3. For more details, please visit the official [Documentation](http://docs.forumwpplugin.com/) page.
 
 == Changelog ==
+
+= 1.0.4: August 22, 2019 =
+
+* Added "Photos" module for the attaching image files(png, jpg, jpeg, gif) to the topics and replies
+* Added AJAX preloaders to avoid double posting or any other double actions
+* Fixed double posting
+* Fixed search and pagination for the forums list
+* Small CSS changes
 
 = 1.0.3: August 1, 2019 =
 

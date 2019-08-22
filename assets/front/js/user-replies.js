@@ -1,5 +1,4 @@
 var fmwp_user_replies_page = 2;
-var fmwp_user_replies_loading = false;
 var fmwp_user_no_replies_template = '<span class="fmwp-user-no-replies">' + wp.i18n.__( 'No replies', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
@@ -22,7 +21,7 @@ jQuery( document ).ready( function($) {
 			delay: 400 //(milliseconds) adjust to the highest acceptable value
 		};
 
-		if( ! fmwp_user_replies_loading && scrollHandling.allow ) {
+		if( ! fmwp_is_busy( 'user_replies' ) && scrollHandling.allow ) {
 			scrollHandling.allow = false;
 
 			var load_block = $('.fmwp-replies-wrapper .fmwp-load-more');
@@ -48,7 +47,7 @@ jQuery( document ).ready( function($) {
  * @param args
  */
 function fmwp_user_replies( obj, args ) {
-	fmwp_user_replies_loading = true;
+	fmwp_set_busy( 'user_replies', true );
 
 	wp.ajax.send( 'fmwp_profile_replies', {
 		data: {
@@ -81,7 +80,7 @@ function fmwp_user_replies( obj, args ) {
 				fmwp_user_replies_page = parseInt( args.page ) + 1;
 			}
 
-			fmwp_user_replies_loading = false;
+			fmwp_set_busy( 'user_replies', false );
 		},
 		error: function( data ) {
 			console.log( data );
@@ -90,7 +89,7 @@ function fmwp_user_replies( obj, args ) {
 				message: data,
 				type: 'error'
 			});
-			fmwp_user_replies_loading = false;
+			fmwp_set_busy( 'user_replies', false );
 		}
 	});
 }

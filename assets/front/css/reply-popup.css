@@ -42,10 +42,7 @@
     max-width: calc( 100% - 60px);
     font-size: 1em; }
     #fmwp-reply-popup-wrapper form #fmwp-reply-popup-head #fmwp-reply-popup-quote > span {
-      padding: 0 0 0 5px;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      overflow: hidden; }
+      padding: 0 0 0 5px; }
   #fmwp-reply-popup-wrapper form #fmwp-reply-popup-editors {
     display: flex;
     flex-direction: row;

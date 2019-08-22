@@ -58,6 +58,12 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 							'description'   => __( 'Ability to subscribe to forums and topics', 'forumwp' ),
 							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'subscriptions',
 						),
+						'photos'        => array(
+							'title'         => __( 'Photos', 'forumwp' ),
+							'description'   => __( 'Ability to attach images to topics and replies', 'forumwp' ),
+							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'photos',
+							'url'           => fmwp_url . 'modules/photos/',
+						),
 					),
 				),
 			);

@@ -15,6 +15,10 @@ jQuery( document ).ready( function($) {
 
 
 	$( document.body ).on( 'click', '#fmwp-topic-popup-discard', function() {
+		if ( fmwp_is_busy( 'topic_popup' ) ) {
+			return;
+		}
+
 		var popup = $(this).parents( '#fmwp-topic-popup-wrapper' );
 		popup.hide( 1, function() {
 			$('#fmwptopiccontent').val('');
@@ -40,6 +44,15 @@ jQuery( document ).ready( function($) {
 	$( document.body ).on( 'click', '#fmwp-topic-popup-submit', function(e) {
 		e.preventDefault();
 
+		if ( fmwp_is_busy( 'topic_popup' ) ) {
+			return;
+		}
+
+		var obj = $(this);
+
+		obj.siblings('.fmwp-ajax-loading').css('visibility','visible').show();
+		obj.css('visibility','hidden');
+
 		var popup = $('#fmwp-topic-popup-wrapper');
 		var form = $(this).parents( 'form' );
 		var serialize_data = form.serializeArray();
@@ -56,6 +69,7 @@ jQuery( document ).ready( function($) {
 
 		form.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
+		fmwp_set_busy( 'topic_popup', true );
 		wp.ajax.send( ajax_action, {
 			data: data,
 			success: function( data ) {
@@ -69,6 +83,11 @@ jQuery( document ).ready( function($) {
 
 				form[0].reset();
 				$('#fmwptopiccontent-preview').val('');
+
+				fmwp_set_busy( 'topic_popup', false );
+
+				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden');
+				obj.css('visibility','visible');
 			},
 			error: function( data ) {
 
@@ -83,6 +102,10 @@ jQuery( document ).ready( function($) {
 						type: 'error'
 					});
 				}
+				fmwp_set_busy( 'topic_popup', false );
+
+				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden');
+				obj.css('visibility','visible');
 			}
 		});
 	});
@@ -117,6 +140,8 @@ jQuery( document ).ready( function($) {
 			wrapper.find('.fmwp-forum-no-topics').remove();
 		}
 
+		fmwp_set_busy( 'topic_popup', false );
+
 		//close popup
 		$('#fmwp-topic-popup-discard').trigger('click');
 	}
@@ -146,6 +171,8 @@ jQuery( document ).ready( function($) {
 			}
 		}
 
+		fmwp_set_busy( 'topic_popup', false );
+
 		//close popup
 		$('#fmwp-topic-popup-discard').trigger('click');
 	}
@@ -167,6 +194,11 @@ jQuery( document ).ready( function($) {
 		var editors = $(this).parents( '#fmwp-topic-popup-editors' );
 		if ( ! editors.hasClass( 'fmwp-topic-popup-preview-hidden' ) ) {
 
+			if ( fmwp_is_busy( 'topic_popup_preview' ) ) {
+				return;
+			}
+
+			fmwp_set_busy( 'topic_popup_preview', true );
 			wp.ajax.send( 'fmwp_topic_build_preview', {
 				data: {
 					content: this.value,
@@ -174,6 +206,7 @@ jQuery( document ).ready( function($) {
 				},
 				success: function( data ) {
 					$('#fmwptopiccontent-preview').html( data );
+					fmwp_set_busy( 'topic_popup_preview', false );
 				},
 				error: function( data ) {
 					console.log( data );
@@ -181,6 +214,7 @@ jQuery( document ).ready( function($) {
 						message: data,
 						type: 'error'
 					});
+					fmwp_set_busy( 'topic_popup_preview', false );
 				}
 			});
 

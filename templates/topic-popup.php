@@ -4,7 +4,7 @@ global $wp_query;
 
 $show_forum = true;
 if ( FMWP()->is_forum_page() ) {
-    $show_forum = false;
+	$show_forum = false;
 }
 
 $wp_query->query_vars['fmwp_single_topic_js'] = array(
@@ -40,7 +40,10 @@ FMWP()->get_template_part( 'js/single-topic' ); ?>
 					&nbsp;<?php _e( 'Notify me', 'forumwp' ) ?>
 				</label>
 				<input type="button" id="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
-				<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
+				<span style="position: relative;">
+					<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
+					<?php FMWP()->ajax_loader( 25 ); ?>
+				</span>
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -79,7 +82,10 @@ FMWP()->get_template_part( 'js/single-topic' ); ?>
 				&nbsp;<?php _e( 'Notify me', 'forumwp' ) ?>
 			</label>
 			<input type="button" id="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
-			<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
+			<span style="position: relative;">
+				<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
+				<?php FMWP()->ajax_loader( 25 ); ?>
+			</span>
 		</span>
 	</form>
 	<div class="clear"></div>
