@@ -45,7 +45,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 1.0.4: August 22, 2019 =
+= 1.0.4: August 30, 2019 =
 
 * Added "Photos" module for the attaching image files(png, jpg, jpeg, gif) to the topics and replies
 * Added AJAX preloaders to avoid double posting or any other double actions
