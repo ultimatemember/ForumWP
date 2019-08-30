@@ -123,8 +123,31 @@ exports.common = common;
 exports.common_libs = common_libs;
 exports.fonts = fonts;
 
+function moduleTask( done ) {
+    var destinations = [
+        'photos',
+    ];
+
+    for ( var i = 0; i < destinations.length; i++ ) {
+        var destination = destinations[ i ];
+
+        src([ 'modules/' + destination + '/assets/js/*.js', '!modules/' + destination + '/assets/js/*.min.js' ]) // path to your files
+            .pipe( uglify() )
+            .pipe( rename({ suffix: '.min' }) )
+            .pipe( dest( 'modules/' + destination + '/assets/js/' ) );
+
+        src([ 'modules/' + destination + '/assets/css/*.css', '!modules/' + destination + '/assets/css/*.min.css' ]) // path to your files
+            .pipe( cleanCSS() )
+            .pipe( rename({ suffix: '.min' }) )
+            .pipe( dest( 'modules/' + destination + '/assets/css/' ) );
+
+    }
+    done();
+}
+exports.modules = moduleTask;
+
 function defaultTask( done ) {
-	parallel( admin, front, common );
+	parallel( admin, front, common, moduleTask );
 	done();
 }
 exports.default = defaultTask;
