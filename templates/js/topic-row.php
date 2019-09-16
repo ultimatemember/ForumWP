@@ -4,7 +4,7 @@ $item = isset( $fmwp_topic_row_js['item'] ) ? $fmwp_topic_row_js['item'] : 'topi
 $actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'] : '';
 $show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['show_forum'] : true; ?>
 
-<div class="fmwp-topic-row<# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-topic-trashed<# } #><# if ( <?php echo $item; ?>.is_spam ) { #> fmwp-topic-spam<# } #><# if ( <?php echo $item; ?>.is_pending ) { #> fmwp-topic-pending<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-topic-reported<# } #><# if ( <?php echo $item; ?>.is_locked ) { #> fmwp-topic-locked<# } #><# if ( <?php echo $item; ?>.is_pinned ) { #> fmwp-topic-pinned<# } #><# if ( <?php echo $item; ?>.is_announcement ) { #> fmwp-topic-announcement<# } #><# if ( <?php echo $item; ?>.is_global ) { #> fmwp-topic-global<# } #><?php if ( FMWP()->options()->get('topic_tags') ) { ?><# if ( <?php echo $item; ?>.tags.length > 0 ) { #> fmwp-topic-tagged<# } #><?php } ?>"
+<div class="fmwp-topic-row<# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-topic-trashed<# } #><# if ( <?php echo $item; ?>.is_spam ) { #> fmwp-topic-spam<# } #><# if ( <?php echo $item; ?>.is_pending ) { #> fmwp-topic-pending<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-topic-reported<# } #><# if ( <?php echo $item; ?>.is_locked ) { #> fmwp-topic-locked<# } #><# if ( <?php echo $item; ?>.is_pinned ) { #> fmwp-topic-pinned<# } #><# if ( <?php echo $item; ?>.is_announcement ) { #> fmwp-topic-announcement<# } #><# if ( <?php echo $item; ?>.is_global ) { #> fmwp-topic-global<# } #><?php if ( FMWP()->options()->get('topic_tags') ) { ?><# if ( <?php echo $item; ?>.tags.length > 0 ) { #> fmwp-topic-tagged<# } #><?php } ?><?php do_action( 'fmwp_js_template_topic_row_classes', $item ) ?>"
 	 data-topic_id="{{{<?php echo $item; ?>.topic_id}}}"
 	 data-is_author="<# if ( <?php echo $item; ?>.is_author ) { #>1<# } #>"
 	 data-reported="<# if ( <?php echo $item; ?>.is_reported_ms ) { #>1<# } #>"
@@ -22,18 +22,12 @@ $show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['sh
 		<div class="fmwp-topic-row-line fmwp-topic-primary-data">
 			<span class="fmwp-topic-title-line">
 				<a href="{{{<?php echo $item; ?>.permalink}}}">
-					<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-						<i class="fas fa-lock"></i>
-					</span>
-					<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned', 'forumwp' ) ?>">
-						<i class="fas fa-thumbtack"></i>
-					</span>
-					<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
-						<i class="fas fa-bullhorn"></i>
-					</span>
-					<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
-						<i class="fas fa-globe-americas"></i>
-					</span>
+					<?php foreach ( FMWP()->topic()->status_markers as $class => $data ) { ?>
+						<span class="fmwp-topic-status-marker <?php echo esc_attr( $class ) ?> fmwp-tip-n"
+							  title="<?php echo esc_attr( $data['title'] ) ?>">
+							<i class="<?php echo esc_attr( $data['icon'] ) ?>"></i>
+						</span>
+					<?php } ?>
 					<span class="fmwp-topic-title">
 						{{{<?php echo $item; ?>.title}}}
 					</span>

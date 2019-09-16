@@ -749,6 +749,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 				// Only need to check the cap if $public_only is false.
 				$post_status_sql = "post_status = 'publish' OR post_status = 'fmwp_locked' ";
+				$post_status_sql = apply_filters( 'fmwp_sql_query_statuses', $post_status_sql );
+
 				if ( false === $public_only ) {
 					if ( $cap ) {
 						// Does the user have the capability to view private posts? Guess so.

@@ -94,19 +94,20 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 			) );
 
-			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() ) {
-				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$post_status[] = 'pending';
-					$post_status[] = 'fmwp_spam';
-//					$post_status[] = 'trash';
-				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
-					$post_status[] = 'pending';
-				}
-			}
+//			$post_status = array( 'publish', 'fmwp_locked' );
+//			if ( is_user_logged_in() ) {
+//				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
+//					$post_status[] = 'pending';
+//					$post_status[] = 'fmwp_spam';
+////					$post_status[] = 'trash';
+//				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
+//					$post_status[] = 'pending';
+//				}
+//			}
 
 			foreach ( $replies as $reply ) {
-				$data[] = FMWP()->reply()->response_data( $reply, $post_status );
+//				$data[] = FMWP()->reply()->response_data( $reply, $post_status );
+				$data[] = FMWP()->reply()->response_data( $reply );
 			}
 
 			wp_send_json_success( $data );
@@ -164,20 +165,21 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 			) );
 
-			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() ) {
-				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$post_status[] = 'pending';
-					$post_status[] = 'fmwp_spam';
-//					$post_status[] = 'trash';
-				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
-					$post_status[] = 'pending';
-				}
-			}
+//			$post_status = array( 'publish', 'fmwp_locked' );
+//			if ( is_user_logged_in() ) {
+//				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
+//					$post_status[] = 'pending';
+//					$post_status[] = 'fmwp_spam';
+////					$post_status[] = 'trash';
+//				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
+//					$post_status[] = 'pending';
+//				}
+//			}
 
 			if ( ! empty( $reply_likes ) ) {
 				foreach ( $reply_likes as $reply ) {
-					$replies[] = FMWP()->reply()->response_data( $reply, $post_status );
+					//$replies[] = FMWP()->reply()->response_data( $reply, $post_status );
+					$replies[] = FMWP()->reply()->response_data( $reply );
 				}
 			}
 
@@ -236,20 +238,21 @@ if ( ! class_exists( 'fmwp\common\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 			) );
 
-			$post_status = array( 'publish', 'fmwp_locked' );
-			if ( is_user_logged_in() ) {
-				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$post_status[] = 'pending';
-					$post_status[] = 'fmwp_spam';
-//					$post_status[] = 'trash';
-				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
-					$post_status[] = 'pending';
-				}
-			}
+//			$post_status = array( 'publish', 'fmwp_locked' );
+//			if ( is_user_logged_in() ) {
+//				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
+//					$post_status[] = 'pending';
+//					$post_status[] = 'fmwp_spam';
+////					$post_status[] = 'trash';
+//				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
+//					$post_status[] = 'pending';
+//				}
+//			}
 
 			if ( ! empty( $reply_bookmarks ) ) {
 				foreach ( $reply_bookmarks as $reply ) {
-					$replies[] = FMWP()->reply()->response_data( $reply, $post_status );
+					//$replies[] = FMWP()->reply()->response_data( $reply, $post_status );
+					$replies[] = FMWP()->reply()->response_data( $reply );
 				}
 			}
 

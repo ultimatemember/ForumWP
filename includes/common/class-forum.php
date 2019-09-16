@@ -62,7 +62,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			$author = get_userdata( $forum->post_author );
-			$post_status = array( 'publish', 'fmwp_locked' );
+			$post_status = apply_filters( 'fmwp_forums_topics_statuses', array( 'publish', 'fmwp_locked' ), $forum );
 
 			$topics = get_posts( array(
 				'post_type'         => 'fmwp_topic',
@@ -762,10 +762,11 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		function get_statistics( $forum_id, $key = 'all' ) {
 			$stats = array();
 
-			$post_status = array( 'publish', 'fmwp_locked' );
-
 			switch ( $key ) {
 				case 'topics':
+
+					$post_status = apply_filters( 'fmwp_forums_topics_statuses', array( 'publish', 'fmwp_locked' ), $forum_id );
+
 					$topics = get_posts( array(
 						'post_type'         => 'fmwp_topic',
 						'posts_per_page'    => -1,
@@ -778,6 +779,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					$stats = ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
 					break;
 				case 'posts':
+					$post_status = array( 'publish' );
+
 					$posts = get_posts( array(
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,

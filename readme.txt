@@ -47,7 +47,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 = 1.0.5: August 30, 2019 =
 
-* Modules scripts minification
+* Fixed minification of the modules' scripts
 
 = 1.0.4: August 30, 2019 =
 

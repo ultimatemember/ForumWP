@@ -115,6 +115,8 @@ $topic_dropdown_items = array(); ?>
 			}
 		}
 
+	    $status_classes = apply_filters( 'fmwp_topic_status_classes', $status_classes, $fmwp_topic_args );
+
 		//Topic dropdown actions
 		$topic_dropdown_items = FMWP()->topic()->actions_list( $topic );
 		foreach ( $topic_dropdown_items as $key => &$value ) {
@@ -139,18 +141,12 @@ $topic_dropdown_items = array(); ?>
 							<span class="fmwp-topic-data-head">
 								<span class="fmwp-topic-data-head-section">
 									<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
-										<span class="fmwp-topic-status-marker fmwp-topic-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
-											<i class="fas fa-lock"></i>
-										</span>
-										<span class="fmwp-topic-status-marker fmwp-topic-pinned-marker fmwp-tip-n" title="<?php esc_attr_e( 'Pinned', 'forumwp' ) ?>">
-											<i class="fas fa-thumbtack"></i>
-										</span>
-										<span class="fmwp-topic-status-marker fmwp-topic-announcement-marker fmwp-tip-n" title="<?php esc_attr_e( 'Announcement', 'forumwp' ) ?>">
-											<i class="fas fa-bullhorn"></i>
-										</span>
-										<span class="fmwp-topic-status-marker fmwp-topic-global-marker fmwp-tip-n" title="<?php esc_attr_e( 'Global', 'forumwp' ) ?>">
-											<i class="fas fa-globe-americas"></i>
-										</span>
+										<?php foreach ( FMWP()->topic()->status_markers as $class => $data ) { ?>
+											<span class="fmwp-topic-status-marker <?php echo esc_attr( $class ) ?> fmwp-tip-n"
+												  title="<?php echo esc_attr( $data['title'] ) ?>">
+												<i class="<?php echo esc_attr( $data['icon'] ) ?>"></i>
+											</span>
+										<?php } ?>
 										<?php echo FMWP()->user()->display_name( $author ) ?>
 									</a>
 

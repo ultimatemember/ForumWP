@@ -28,6 +28,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		var $types = array();
 
 
+		/**
+		 * @var array
+		 */
+		var $status_markers = array();
+
+
 		var $already_filtered = false;
 
 
@@ -37,13 +43,23 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function __construct() {
 			parent::__construct();
 
-			$this->statuses = array(
+			add_action( 'fmwp_core_loaded', array( &$this, 'init_variables' ), 2 );
+
+			add_action( 'save_post_fmwp_topic', array( &$this, 'save_post' ), 10, 3 );
+
+			add_action( 'wp_head', array( &$this, 'views_increment' ) );
+			add_action( 'template_redirect', array( &$this, 'cookies_for_views' ) );
+		}
+
+
+		function init_variables() {
+			$this->statuses = apply_filters( 'fmwp_topic_statuses', array(
 				'publish'       => __( 'Open', 'forumwp' ),
 				'fmwp_locked'   => __( 'Locked', 'forumwp' ),
 				'pending'       => __( 'Pending', 'forumwp' ),
 				'fmwp_spam'     => __( 'Spam', 'forumwp' ),
 				'trash'         => __( 'Trash', 'forumwp' ),
-			);
+			) );
 
 			$this->types = array(
 				'normal'        => array(
@@ -64,10 +80,25 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				),
 			);
 
-			add_action( 'save_post_fmwp_topic', array( &$this, 'save_post' ), 10, 3 );
 
-			add_action( 'wp_head', array( &$this, 'views_increment' ) );
-			add_action( 'template_redirect', array( &$this, 'cookies_for_views' ) );
+			$this->status_markers = apply_filters( 'fmwp_topic_status_markers', array(
+				'fmwp-topic-locked-marker' => array(
+					'icon'  => 'fas fa-lock',
+					'title' => __( 'Locked', 'forumwp' ),
+				),
+				'fmwp-topic-pinned-marker' => array(
+					'icon'  => 'fas fa-thumbtack',
+					'title' => __( 'Pinned', 'forumwp' ),
+				),
+				'fmwp-topic-announcement-marker' => array(
+					'icon'  => 'fas fa-bullhorn',
+					'title' => __( 'Announcement', 'forumwp' ),
+				),
+				'fmwp-topic-global-marker' => array(
+					'icon'  => 'fas fa-globe-americas',
+					'title' => __( 'Global', 'forumwp' ),
+				),
+			) );
 		}
 
 
@@ -217,6 +248,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 			}
 
+			$topic_args = apply_filters( 'fmwp_ajax_response_topic_args', $topic_args, $topic );
 			return $topic_args;
 		}
 
@@ -402,7 +434,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 				$post_status = array( $_REQUEST['status'] );
 			} else {
-				$post_status = array( 'publish', 'fmwp_locked' );
+
+				$post_status = apply_filters( 'fmwp_topics_statuses_query', array( 'publish', 'fmwp_locked' ) );
 				if ( is_user_logged_in() ) {
 					$post_status[] = 'pending';
 					if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
@@ -1955,7 +1988,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return array
 		 */
 		function get_topics_by_author( $user_id, $args = array() ) {
-			$post_status = array( 'publish', 'fmwp_locked' );
+			$post_status = apply_filters( 'fmwp_topics_statuses_query', array( 'publish', 'fmwp_locked' ) );
 
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_topic',
@@ -1989,7 +2022,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				return $bookmarks;
 			}
 
-			$post_status = array( 'publish', 'fmwp_locked' );
+			$post_status = apply_filters( 'fmwp_topics_statuses_query', array( 'publish', 'fmwp_locked' ) );
 
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_topic',
@@ -2015,7 +2048,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return array
 		 */
 		function get_likes_by_author( $user_id, $args ) {
-			$post_status = array( 'publish', 'fmwp_locked' );
+			$post_status = apply_filters( 'fmwp_topics_statuses_query', array( 'publish', 'fmwp_locked' ) );
 
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_topic',
@@ -2049,7 +2082,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function get_subscription_by_user( $user_id, $args ) {
 			$subscribed_topics = FMWP()->user()->subscription_topics( $user_id );
 
-			$post_status = array( 'publish', 'fmwp_locked' );
+			$post_status = apply_filters( 'fmwp_topics_statuses_query', array( 'publish', 'fmwp_locked' ) );
 
 			$args = array_merge( array(
 				'post_type'         => 'fmwp_topic',
