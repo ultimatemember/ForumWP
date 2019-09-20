@@ -74,6 +74,11 @@
             background: none;
             border: none; }
     #fmwp-topic-popup-wrapper form #fmwp-topic-popup-editors #fmwp-topic-popup-editor-preview {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: stretch;
+      flex-wrap: nowrap;
       padding: 0 0 0 10px;
       width: 50%;
       box-sizing: border-box;
@@ -81,7 +86,7 @@
       -webkit-box-sizing: border-box; }
       #fmwp-topic-popup-wrapper form #fmwp-topic-popup-editors #fmwp-topic-popup-editor-preview #fmwptopiccontent-preview {
         padding: 36px 5px 5px 5px;
-        height: 100%;
+        width: 100%;
         border: 1px solid #a3a3a3;
         overflow-y: auto; }
     #fmwp-topic-popup-wrapper form #fmwp-topic-popup-editors.fmwp-topic-popup-preview-hidden #fmwp-topic-popup-editor {

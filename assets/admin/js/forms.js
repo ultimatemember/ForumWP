@@ -219,6 +219,7 @@ jQuery( document ).ready( function() {
 						allowHtml: true,
 						templateSelection: iformat,
 						templateResult: iformat,
+                        dropdownCssClass: 'fmwp',
 					});
 				});
 			},

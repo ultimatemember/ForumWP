@@ -512,6 +512,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			$response = array();
+			$args['suppress_filters'] = false;
 			$topics = get_posts( $args );
 
 			if ( ! empty( $topics ) ) {

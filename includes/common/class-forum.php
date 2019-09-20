@@ -298,6 +298,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				}
 			}
 
+			$query_args['suppress_filters'] = false;
 			$query_args = apply_filters( 'fmwp_pre_get_forums_arguments', $query_args );
 
 			//get all forums not hidden

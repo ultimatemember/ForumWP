@@ -64,12 +64,13 @@
                 iframe
                   height: 145px
       ##{$reply}popup-editor-preview
+        +flex( row, flex-start, stretch, nowrap )
         padding: 0 0 0 10px
         width: 50%
         +border-box
         #fmwpreplycontent-preview
           padding: 36px 5px 5px 5px
-          height: 100%
+          width: 100%
           border: 1px solid $sub-color
           overflow-y: auto
       &.#{$reply}popup-preview-hidden

@@ -404,6 +404,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$response = array();
 
+			$args['suppress_filters'] = false;
+
 			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, $_REQUEST['topic_id'] );
 
 			$replies = get_posts( $args );
