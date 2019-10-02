@@ -257,7 +257,8 @@ if ( ! class_exists( 'fmwp\admin\Actions' ) ) {
 						if ( ! empty( $_GET['post_id'] ) ) {
 							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $_GET['post_id'] ) ) {
 								FMWP()->reports()->remove( $_GET['post_id'] );
-								wp_redirect( '' );
+								wp_redirect( remove_query_arg( array( '_wpnonce', 'post_id', 'fmwp_adm_action' ) ) );
+								exit;
 							}
 						}
 

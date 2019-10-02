@@ -86,7 +86,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			if ( $post->post_type == 'fmwp_reply' || $post->post_type == 'fmwp_topic' ) {
 				if ( FMWP()->reports()->is_reported( $post->ID ) ) {
 					$url = add_query_arg( array( 'fmwp_adm_action' => 'clear_reports', 'post_id' => $post->ID, '_wpnonce' => wp_create_nonce( 'fmwp_clear_reports' . $post->ID ) ) );
-					$confirm = 'confirm("' . __( 'Are you sure?', 'forumwp' ) . '");';
+					$confirm = 'return confirm("' . __( 'Are you sure?', 'forumwp' ) . '") ? true : false;';
 					$actions['fmwp_clear_reports'] = '<a href="' . $url . '" onclick="' . esc_attr( $confirm ) . '">' . __( 'Clear Reports', 'forumwp' ) . '</a>';
 				}
 			}

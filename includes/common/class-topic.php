@@ -1161,10 +1161,14 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @param bool $update
 		 */
 		function save_post( $post_ID, $post, $update ) {
-			update_post_meta( $post_ID, 'fmwp_last_update', time() );
-			$forum_id = $this->get_forum_id( $post_ID );
-			if ( ! empty( $forum_id ) ) {
-				update_post_meta( $forum_id, 'fmwp_last_update', time() );
+			$upgrade_last_update = apply_filters( 'fmwp_topic_upgrade_last_update', true, $post_ID );
+
+			if ( $upgrade_last_update ) {
+				update_post_meta( $post_ID, 'fmwp_last_update', time() );
+				$forum_id = $this->get_forum_id( $post_ID );
+				if ( ! empty( $forum_id ) ) {
+					update_post_meta( $forum_id, 'fmwp_last_update', time() );
+				}
 			}
 
 			if ( $update ) {
