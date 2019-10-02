@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ForumWP\n"
-"POT-Creation-Date: 2019-10-02 12:35+0300\n"
-"PO-Revision-Date: 2019-10-02 12:35+0300\n"
+"POT-Creation-Date: 2019-10-02 14:24+0300\n"
+"PO-Revision-Date: 2019-10-02 14:24+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -29,7 +29,7 @@ msgstr ""
 #: includes/admin/class-columns.php:171
 #: includes/admin/templates/dashboard/general.php:220
 #: includes/admin/templates/dashboard/general.php:282
-#: includes/common/class-reply.php:1696 includes/common/class-topic.php:1285
+#: includes/common/class-reply.php:1696 includes/common/class-topic.php:1289
 msgid "Reported"
 msgstr ""
 
@@ -54,7 +54,7 @@ msgstr ""
 #: includes/admin/templates/dashboard/general.php:225
 #: includes/admin/templates/dashboard/general.php:287
 #: includes/common/class-reply.php:1692 includes/common/class-topic.php:60
-#: includes/common/class-topic.php:1281
+#: includes/common/class-topic.php:1285
 msgid "Spam"
 msgstr ""
 
@@ -662,7 +662,7 @@ msgstr ""
 
 #: includes/admin/templates/dashboard/general.php:215
 #: includes/common/class-reply.php:1685 includes/common/class-topic.php:59
-#: includes/common/class-topic.php:1286
+#: includes/common/class-topic.php:1290
 msgid "Pending"
 msgstr ""
 
@@ -1250,7 +1250,7 @@ msgid "Something is wrong with the data"
 msgstr ""
 
 #: includes/common/class-forum.php:645 includes/common/class-reply.php:1689
-#: includes/common/class-topic.php:1280
+#: includes/common/class-topic.php:1284
 msgid "Trashed"
 msgstr ""
 
@@ -1263,7 +1263,7 @@ msgid "Lock forum"
 msgstr ""
 
 #: includes/common/class-forum.php:700 includes/common/class-reply.php:1746
-#: includes/common/class-topic.php:1352
+#: includes/common/class-topic.php:1356
 msgid "Move to trash"
 msgstr ""
 
@@ -1383,11 +1383,11 @@ msgstr ""
 msgid "Edit reply"
 msgstr ""
 
-#: includes/common/class-reply.php:1750 includes/common/class-topic.php:1356
+#: includes/common/class-reply.php:1750 includes/common/class-topic.php:1360
 msgid "Mark as spam"
 msgstr ""
 
-#: includes/common/class-reply.php:1754 includes/common/class-topic.php:1360
+#: includes/common/class-reply.php:1754 includes/common/class-topic.php:1364
 msgid "Isn't spam"
 msgstr ""
 
@@ -1471,39 +1471,39 @@ msgid ""
 "Topic was deleted successfully. You will be redirected to the Forum page"
 msgstr ""
 
-#: includes/common/class-topic.php:1319 includes/common/class-topic.php:1324
+#: includes/common/class-topic.php:1323 includes/common/class-topic.php:1328
 msgid "Edit topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1333
+#: includes/common/class-topic.php:1337
 msgid "Unpin topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1337
+#: includes/common/class-topic.php:1341
 msgid "Pin topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1343
+#: includes/common/class-topic.php:1347
 msgid "Unlock topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1347
+#: includes/common/class-topic.php:1351
 msgid "Lock topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1367
+#: includes/common/class-topic.php:1371
 msgid "Report topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1373
+#: includes/common/class-topic.php:1377
 msgid "Un-report topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1380
+#: includes/common/class-topic.php:1384
 msgid "Restore topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1381
+#: includes/common/class-topic.php:1385
 msgid "Remove topic"
 msgstr ""
 
