@@ -22,6 +22,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		var $post_status;
 
 
+
+		var $sort_by;
+
+
 		/**
 		 * Reply constructor.
 		 */
@@ -30,6 +34,16 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			add_action( 'save_post_fmwp_reply', array( &$this, 'save_post' ), 10, 3 );
 			add_action( 'init', array( &$this, 'init_statuses' ), 10 );
+
+			add_action( 'fmwp_core_loaded', array( &$this, 'init_variables' ), 2 );
+		}
+
+
+		function init_variables() {
+			$this->sort_by = apply_filters( 'fmwp_replies_sorting', array(
+				'date_asc'  => __( 'Oldest to Newest', 'forumwp' ),
+				'date_desc' => __( 'Newest to Oldest', 'forumwp' ),
+			) );
 		}
 
 
@@ -254,15 +268,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( ! empty( $_POST['order'] ) ) {
 				list( $orderby, $order ) = explode( '_', $_POST['order'] );
 
-				if ( $orderby === 'likes' ) {
-					$args['meta_query'] = array(
-						'likes' => array(
-							'key'     => 'fmwp_likes_count',
-							'compare' => 'EXISTS',
-						),
-					);
-				}
+				$args = apply_filters( 'fmwp_get_replies_args_by_order', $args, $orderby );
 			}
+
+			$args['orderby'] = array( $orderby => $order );
+			$args = apply_filters( 'fmwp_get_replies_sort_summary', $args, $orderby, $order );
 
 			$page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
@@ -380,8 +390,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'post_status'       => $this->post_status,
 					'post_parent'       => 0,
 					'paged'             => $page,
-					'orderby'           => $orderby,
-					'order'             => $order,
 				) );
 			} else {
 
@@ -391,8 +399,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					'post_status'       => $this->post_status,
 					'post_parent'       => 0,
 					'paged'             => $page,
-					'orderby'           => $orderby,
-					'order'             => $order,
 				) );
 
 				if ( ! empty( $_REQUEST['offset'] ) ) {
@@ -460,23 +466,17 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( ! empty( $_POST['order'] ) ) {
 				list( $orderby, $order ) = explode( '_', $_POST['order'] );
 
-				if ( $orderby === 'likes' ) {
-					$args['meta_query'] = array(
-						'likes' => array(
-							'key'     => 'fmwp_likes_count',
-							'compare' => 'EXISTS',
-						),
-					);
-				}
+				$args = apply_filters( 'fmwp_get_child_replies_args_by_order', $args, $orderby );
 			}
+
+			$args['orderby'] = array( $orderby => $order );
+			$args = apply_filters( 'fmwp_get_child_replies_sort_summary', $args, $orderby, $order );
 
 			$args = array_merge( $args, array(
 				'post_parent'       => $_REQUEST['reply_id'],
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
 				'post_status'       => $this->post_status,
-				'orderby'           => $orderby,
-				'order'             => $order,
 			) );
 			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $_REQUEST['reply_id'] );
 
@@ -677,7 +677,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			$reply = get_post( $_POST['reply_id'] );
 
-			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $reply, get_current_user_id() ) ) );
+			wp_send_json_success( array( 'dropdown_actions' => $this->actions_list( $reply, get_current_user_id() ), 'status' => $reply->post_status, ) );
 		}
 
 
@@ -775,6 +775,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
 			}
 
+			if ( $this->is_trashed( $_POST['reply_id'] ) || $this->is_spam( $_POST['reply_id'] ) || $this->is_pending( $_POST['reply_id'] ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
 			$likes_author = get_current_user_id();
 			if ( 'like' === $_POST['like_action'] ) {
 				$this->like( $_POST['reply_id'], $likes_author );
@@ -801,6 +805,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			if ( empty( $_POST['bookmark_action'] ) || ! in_array( $_POST['bookmark_action'], array( 'add', 'remove' ) ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
+			if ( $this->is_trashed( $_POST['reply_id'] ) || $this->is_spam( $_POST['reply_id'] ) || $this->is_pending( $_POST['reply_id'] ) ) {
 				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
 			}
 
@@ -924,7 +932,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( is_user_logged_in() ) {
 				$this->post_status[] = 'pending';
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-//					$this->post_status[] = 'trash';
+					$this->post_status[] = 'trash';
 					$this->post_status[] = 'fmwp_spam';
 					//$this->post_status[] = 'pending';
 				} elseif ( current_user_can( 'manage_fmwp_replies_own' ) ) {
@@ -1523,36 +1531,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 */
 		function save_bookmarks( $user_id, $bookmarks ) {
 			update_user_meta( $user_id, 'fmwp_bookmarks', $bookmarks );
-		}
-
-
-		/**
-		 * @param $reply_id
-		 *
-		 * @return bool
-		 */
-		function is_spam( $reply_id ) {
-			$post = get_post( $reply_id );
-
-			if ( isset( $post->post_status ) && 'fmwp_spam' === $post->post_status ) {
-				return true;
-			}
-			return false;
-		}
-
-
-		/**
-		 * @param $reply_id
-		 *
-		 * @return bool
-		 */
-		function is_pending( $reply_id ) {
-			$post = get_post( $reply_id );
-
-			if ( isset( $post->post_status ) && 'pending' === $post->post_status ) {
-				return true;
-			}
-			return false;
 		}
 
 

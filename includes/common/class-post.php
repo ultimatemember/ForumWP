@@ -303,5 +303,39 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 			return $templates;
 		}
+
+
+		/**
+		 * @param int $post_id
+		 *
+		 * @return bool
+		 */
+		function is_spam( $post_id ) {
+			$post = get_post( $post_id );
+
+			if ( isset( $post->post_status ) && 'fmwp_spam' === $post->post_status ) {
+				return true;
+			}
+			return false;
+		}
+
+
+		/**
+		 * @param int $post_id
+		 *
+		 * @return bool
+		 */
+		function is_pending( $post_id ) {
+			$post = get_post( $post_id );
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return true;
+			}
+
+			if ( $post->post_status === 'pending' ) {
+				return true;
+			}
+
+			return false;
+		}
 	}
 }

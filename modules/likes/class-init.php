@@ -46,6 +46,12 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 			add_filter( 'fmwp_settings_defaults', array( &$this, 'default_settings' ), 10, 1 );
 			add_filter( 'fmwp_profile_tabs', array( &$this, 'profile_tab' ), 10, 1 );
 
+			add_filter( 'fmwp_replies_sorting', array( &$this, 'add_replies_sorting' ), 10, 1 );
+			add_filter( 'fmwp_topics_sorting', array( &$this, 'add_topics_sorting' ), 10, 1 );
+			add_filter( 'fmwp_get_replies_args_by_order', array( &$this, 'change_replies_query' ), 10, 2 );
+			add_filter( 'fmwp_get_child_replies_args_by_order', array( &$this, 'change_replies_query' ), 10, 2 );
+			add_filter( 'fmwp_get_topics_args_by_order', array( &$this, 'change_topics_query' ), 10, 2 );
+
 			add_action( 'fmwp_topic_stats', array( &$this, 'topic_stats' ), 10, 1 );
 			add_action( 'fmwp_topic_footer', array( &$this, 'single_topic_like_button' ), 10, 2 );
 
@@ -70,6 +76,68 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 			add_filter( 'fmwp_pre_reply_count_by_anchor', array( &$this, 'pre_reply_count_by_anchor' ), 10, 7 );
 
 			add_shortcode( 'fmwp_user_likes', array( &$this, 'user_likes' ) );
+		}
+
+
+		/**
+		 * @param array $sorts
+		 *
+		 * @return array
+		 */
+		function add_replies_sorting( $sorts ) {
+			$sorts['likes_desc'] = __( 'Most likes', 'forumwp' );
+			return $sorts;
+		}
+
+
+		/**
+		 * @param array $sorts
+		 *
+		 * @return array
+		 */
+		function add_topics_sorting( $sorts ) {
+			$sorts['likes_desc'] = __( 'Most likes', 'forumwp' );
+			return $sorts;
+		}
+
+
+		/**
+		 * @param $args
+		 * @param $orderby
+		 *
+		 * @return mixed
+		 */
+		function change_replies_query( $args, $orderby ) {
+			if ( $orderby === 'likes' ) {
+				$args['meta_query'] = array(
+					'likes' => array(
+						'key'     => 'fmwp_likes_count',
+						'compare' => 'EXISTS',
+					),
+				);
+			}
+
+			return $args;
+		}
+
+
+		/**
+		 * @param $args
+		 * @param $orderby
+		 *
+		 * @return mixed
+		 */
+		function change_topics_query( $args, $orderby ) {
+			if ( $orderby === 'likes' ) {
+				$args['meta_query'] = array(
+					'likes' => array(
+						'key'     => 'fmwp_likes_count',
+						'compare' => 'EXISTS',
+					),
+				);
+			}
+
+			return $args;
 		}
 
 

@@ -97,14 +97,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'id'            => 'default_topics_order',
 					'type'          => 'select',
 					'size'          => 'small',
-					'options'       => array(
-						'date_desc'     => __( 'Newest to Oldest', 'forumwp' ),
-						'date_asc'      => __( 'Oldest to Newest', 'forumwp' ),
-						'update_desc'   => __( 'Recently updated', 'forumwp' ),
-						'views_desc'    => __( 'Most views', 'forumwp' ),
-						'replies_desc'  => __( 'Most replies', 'forumwp' ),
-						'likes_desc'    => __( 'Most likes', 'forumwp' ),
-					),
+					'options'       => FMWP()->topic()->sort_by,
 					'label'         => __( 'Default topics order', 'forumwp' ),
 					'helptip'       => __( 'Default topics order on latest topics list', 'forumwp' ),
 				),
@@ -191,8 +184,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				),
 			);
 
-
-
 			$custom_templates = FMWP()->forum()->get_templates( 'fmwp_forum' );
 			if ( count( $custom_templates ) ) {
 				$forums_fields[] = array(
@@ -213,6 +204,38 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				);
 			}
 
+			$permalink_fields = array(
+				array(
+					'id'    => 'forum_slug',
+					'type'  => 'text',
+					'size'  => 'small',
+					'label' => __( 'Forum', 'forumwp' ),
+				),
+				array(
+					'id'    => 'topic_slug',
+					'type'  => 'text',
+					'size'  => 'small',
+					'label' => __( 'Topic', 'forumwp' ),
+				),
+			);
+
+			if ( FMWP()->options()->get( 'forum_categories' ) ) {
+				$permalink_fields[] = array(
+					'id'    => 'forum_category_slug',
+					'type'  => 'text',
+					'size'  => 'small',
+					'label' => __( 'Forum Category', 'forumwp' ),
+				);
+			}
+
+			if ( FMWP()->options()->get( 'topic_tags' ) ) {
+				$permalink_fields[] = array(
+					'id'    => 'topic_tag_slug',
+					'type'  => 'text',
+					'size'  => 'small',
+					'label' => __( 'Topic Tag', 'forumwp' ),
+				);
+			}
 
 			/**
 			 * FMWP hook
@@ -313,38 +336,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 						),
 						'permalinks'        => array(
 							'title'     => __( 'Permalinks', 'forumwp' ),
-							'fields'    => array(
-								array(
-									'id'    => 'forum_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Forum', 'forumwp' ),
-								),
-								array(
-									'id'    => 'forum_category_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Forum Category', 'forumwp' ),
-								),
-								array(
-									'id'    => 'topic_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Topic', 'forumwp' ),
-								),
-								array(
-									'id'    => 'topic_tag_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Topic Tag', 'forumwp' ),
-								),
-								array(
-									'id'    => 'reply_slug',
-									'type'  => 'text',
-									'size'  => 'small',
-									'label' => __( 'Reply', 'forumwp' ),
-								),
-							)
+							'fields'    => $permalink_fields,
 						),
 					)
 				),

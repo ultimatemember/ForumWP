@@ -34,9 +34,56 @@ $author_link = FMWP()->user()->get_profile_link( $topic->post_author );
 
 setup_postdata( $fmwp_topic_args['id'] );
 
-$topic_dropdown_items = array(); ?>
+$topic_dropdown_items = array();
 
-<div class="fmwp fmwp-topic-main-wrapper">
+$replies_count = FMWP()->topic()->get_statistics( $fmwp_topic_args['id'], 'replies' );
+
+$status_classes = '';
+if ( is_user_logged_in() || $visibility == 'public' ) {
+	if ( FMWP()->topic()->is_spam( $fmwp_topic_args['id'] ) ) {
+		$status_classes .= ' fmwp-topic-spam';
+	}
+
+	if ( FMWP()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) {
+		$status_classes .= ' fmwp-topic-trashed';
+	}
+
+	if ( FMWP()->topic()->is_locked( $fmwp_topic_args['id'] ) ) {
+		$status_classes .= ' fmwp-topic-locked';
+	}
+
+	if ( FMWP()->topic()->is_pending( $fmwp_topic_args['id'] ) ) {
+		$status_classes .= ' fmwp-topic-pending';
+	}
+
+	if ( FMWP()->topic()->is_pinned( $fmwp_topic_args['id'] ) ) {
+		$status_classes .= ' fmwp-topic-pinned';
+	}
+
+	if ( FMWP()->topic()->is_announcement( $fmwp_topic_args['id'] ) ) {
+		$status_classes .= ' fmwp-topic-announcement';
+	}
+
+	if ( FMWP()->topic()->is_global( $fmwp_topic_args['id'] ) ) {
+		$status_classes .= ' fmwp-topic-global';
+	}
+
+	$data_reported = 0;
+	if ( is_user_logged_in() ) {
+		if ( FMWP()->reports()->is_reported_by_user( $fmwp_topic_args['id'], get_current_user_id() ) ) {
+			$status_classes .= ' fmwp-topic-reported';
+			$data_reported = 1;
+		} elseif ( current_user_can( 'fmwp_see_reports' ) ) {
+			if ( FMWP()->reports()->is_reported( $fmwp_topic_args['id'] ) ) {
+				$status_classes .= ' fmwp-topic-reported';
+			}
+		}
+	}
+
+	$status_classes = apply_filters( 'fmwp_topic_status_classes', $status_classes, $fmwp_topic_args );
+} ?>
+
+<div class="fmwp fmwp-topic-main-wrapper <?php echo esc_attr( $status_classes ) ?>">
 	<?php if ( ! is_user_logged_in() && $visibility != 'public' ) {
 
 		printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view topic">login</a> to view this topic', 'forumwp' ), $unlogged_class );
@@ -86,36 +133,7 @@ $topic_dropdown_items = array(); ?>
 			</span>
 		</div>
 
-		<?php $status_classes = '';
-		if ( FMWP()->topic()->is_locked( $fmwp_topic_args['id'] ) ) {
-			$status_classes .= ' fmwp-topic-locked';
-		}
-
-		if ( FMWP()->topic()->is_pinned( $fmwp_topic_args['id'] ) ) {
-			$status_classes .= ' fmwp-topic-pinned';
-		}
-
-		if ( FMWP()->topic()->is_announcement( $fmwp_topic_args['id'] ) ) {
-			$status_classes .= ' fmwp-topic-announcement';
-		}
-
-		if ( FMWP()->topic()->is_global( $fmwp_topic_args['id'] ) ) {
-			$status_classes .= ' fmwp-topic-global';
-		}
-
-		$data_reported = 0;
-		if ( is_user_logged_in() ) {
-			if ( FMWP()->reports()->is_reported_by_user( $fmwp_topic_args['id'], get_current_user_id() ) ) {
-				$status_classes .= ' fmwp-topic-reported';
-				$data_reported = 1;
-			} elseif ( current_user_can( 'fmwp_see_reports' ) ) {
-				if ( FMWP()->reports()->is_reported( $fmwp_topic_args['id'] ) ) {
-					$status_classes .= ' fmwp-topic-reported';
-				}
-			}
-		}
-
-	    $status_classes = apply_filters( 'fmwp_topic_status_classes', $status_classes, $fmwp_topic_args );
+		<?php
 
 		//Topic dropdown actions
 		$topic_dropdown_items = FMWP()->topic()->actions_list( $topic );
@@ -124,8 +142,7 @@ $topic_dropdown_items = array(); ?>
 		} ?>
 
 		<div class="fmwp-topic-content">
-			<div class="fmwp-topic-base <?php echo esc_attr( $status_classes ) ?>"
-				 data-topic_id="<?php echo esc_attr( $fmwp_topic_args['id'] ) ?>"
+			<div class="fmwp-topic-base" data-topic_id="<?php echo esc_attr( $fmwp_topic_args['id'] ) ?>"
 				 data-reported="<?php echo esc_attr( $data_reported ) ?>"
 				 data-trashed="<?php echo ( FMWP()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
 				 data-locked="<?php echo ( FMWP()->topic()->is_locked( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
@@ -157,7 +174,10 @@ $topic_dropdown_items = array(); ?>
 												<span class="fmwp-topic-tag <?php echo ! empty( $tag['class'] ) ? esc_attr( $tag['class'] ) : '' ?>">
 													<?php echo $tag['title'] ?>
 												</span>
-											<?php } ?>
+											<?php }
+
+											FMWP()->get_template_part( 'topic-status-tags' ); ?>
+
 										</span>
 									<?php } ?>
 								</span>
@@ -182,49 +202,41 @@ $topic_dropdown_items = array(); ?>
 				</div>
 				<div class="fmwp-topic-base-footer">
 					<div class="fmwp-topic-left-panel">
-						<?php if ( $topic->post_status != 'fmwp_locked' ) {
-
-							if ( is_user_logged_in() ) {
-								if ( FMWP()->user()->can_reply( $topic->ID ) ) { ?>
-									<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
-								<?php } else {
-									echo apply_filters( 'fmwp_reply_disabled_reply_text', '', $topic->ID );
-								}
-							} else { ?>
+						<?php if ( is_user_logged_in() ) {
+							if ( FMWP()->user()->can_reply( $topic->ID ) ) { ?>
+								<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
+								<span class="fmwp-topic-closed-notice"><?php _e( 'This topic is closed to new replies', 'forumwp' ); ?></span>
+							<?php } else {
+								echo apply_filters( 'fmwp_reply_disabled_reply_text', '<span class="fmwp-topic-closed-notice">' . __( 'This topic is closed to new replies', 'forumwp' ) . '</span>', $topic->ID );
+							}
+						} else {
+							if ( $topic->post_status == 'publish' ) { ?>
 								<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
 							<?php }
-
-						} else {
-
-							 _e( 'This topic is closed to new replies', 'forumwp' );
-
 						} ?>
 
-						<span class="fmwp-topic-sort-wrapper fmwp-responsive fmwp-ui-xs">
+						<span class="fmwp-topic-sort-wrapper fmwp-responsive fmwp-ui-xs<?php if ( $replies_count < 2 ) {?> fmwp-topic-hidden-sort<?php } ?>">
 							<label>
-								<?php _e( 'Sort:', 'forumwp' ) ?>
+								<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 								<select class="fmwp-topic-sort">
-									<option value="date_asc" <?php selected( $fmwp_topic_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
-									<option value="date_desc" <?php selected( $fmwp_topic_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
-									<option value="likes_desc" <?php selected( $fmwp_topic_args['order'], 'likes_desc' ) ?>><?php _e( 'Most Likes', 'forumwp' ) ?></option>
+									<?php foreach ( FMWP()->reply()->sort_by as $key => $title ) { ?>
+										<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_topic_args['order'], $key ) ?>><?php echo $title ?></option>
+									<?php } ?>
 								</select>
 							</label>
 						</span>
 					</div>
 					<div class="fmwp-topic-right-panel">
-						<!--<span class="fmwp-topic-share fmwp-tip-n" title="<?php /*esc_attr_e( 'Share', 'forumwp' ) */?>">
-							<i class="fas fa-share-alt"></i>
-						</span>-->
 
 						<?php do_action( 'fmwp_topic_footer', $fmwp_topic_args['id'], $fmwp_topic_args ); ?>
 
-						<span class="fmwp-topic-sort-wrapper fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+						<span class="fmwp-topic-sort-wrapper fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl<?php if ( $replies_count < 2 ) {?> fmwp-topic-hidden-sort<?php } ?>">
 							<label>
-								<?php _e( 'Sort:', 'forumwp' ) ?>
+								<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 								<select class="fmwp-topic-sort">
-									<option value="date_asc" <?php selected( $fmwp_topic_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
-									<option value="date_desc" <?php selected( $fmwp_topic_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
-									<option value="likes_desc" <?php selected( $fmwp_topic_args['order'], 'likes_desc' ) ?>><?php _e( 'Most Likes', 'forumwp' ) ?></option>
+									<?php foreach ( FMWP()->reply()->sort_by as $key => $title ) { ?>
+										<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_topic_args['order'], $key ) ?>><?php echo $title ?></option>
+									<?php } ?>
 								</select>
 							</label>
 						</span>
@@ -239,20 +251,17 @@ $topic_dropdown_items = array(); ?>
 		</div>
 
 		<div class="fmwp-topic-footer">
-			<?php if ( $topic->post_status != 'fmwp_locked' ) {
-				if ( is_user_logged_in() ) {
-					if ( FMWP()->user()->can_reply( $topic->ID ) ) { ?>
-						<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
-					<?php } else {
-						echo apply_filters( 'fmwp_reply_disabled_reply_text', '', $topic->ID );
-					}
-				} else { ?>
+			<?php if ( is_user_logged_in() ) {
+				if ( FMWP()->user()->can_reply( $topic->ID ) ) { ?>
+					<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
+					<span class="fmwp-topic-closed-notice"><?php _e( 'This topic is closed to new replies', 'forumwp' ); ?></span>
+				<?php } else {
+					echo apply_filters( 'fmwp_reply_disabled_reply_text', '<span class="fmwp-topic-closed-notice">' . __( 'This topic is closed to new replies', 'forumwp' ) . '</span>', $topic->ID );
+				}
+			} else {
+				if ( $topic->post_status == 'publish' ) { ?>
 					<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
 				<?php }
-			} else {
-
-				_e( 'This topic is closed to new replies', 'forumwp' );
-
 			} ?>
 		</div>
 	<?php } ?>

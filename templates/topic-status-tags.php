@@ -3,7 +3,7 @@
 
 foreach ( FMWP()->topic()->status_tags() as $class => $label ) { ?>
 
-	<span class="fmwp-topic-tag fmwp-topic-tag-<?php echo esc_attr( $class ) ?>">
+	<span class="fmwp-topic-tag fmwp-topic-status-tag fmwp-topic-tag-<?php echo esc_attr( $class ) ?>">
 
 		<?php echo $label ?>
 

@@ -9,8 +9,6 @@ $templates = array(
 
 $custom_templates = FMWP()->forum()->get_templates( $post );
 
-
-
 $fields = array();
 if ( count( $custom_templates ) ) {
 	$fields[] = array(

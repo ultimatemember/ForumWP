@@ -67,6 +67,9 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 			add_action( 'fmwp_reply_create_completed', array( &$this, 'topic_subscribers' ), 10, 1 );
 			add_action( 'fmwp_topic_create_completed', array( &$this, 'forum_subscribers' ), 10, 1 );
 
+			//integration with Post Moderation module
+			add_action( 'fmwp_post_approved', array( &$this, 'after_post_approved' ), 10, 1 );
+
 			add_shortcode( 'fmwp_user_subscriptions', array( &$this, 'user_subscriptions' ) );
 		}
 
@@ -310,6 +313,20 @@ if ( ! class_exists( 'fmwpm\subscriptions\Init' ) ) {
 				}
 			}
 		}
+
+
+		/**
+         * Send after post was approved
+         * 
+		 * @param $post
+		 */
+		function after_post_approved( $post ) {
+			if ( $post->post_type == 'fmwp_topic' ) {
+				$this->forum_subscribers( $post->ID );
+			} elseif ( $post->post_type == 'fmwp_reply' ) {
+				$this->topic_subscribers( $post->ID );
+			}
+        }
 
 
 		/**

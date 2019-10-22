@@ -4,25 +4,11 @@ jQuery( document ).ready( function($) {
 		fmwp_image_plupload( {
 			'post_type': 'topic',
 			'nonce': fmwp_front_data.nonce,
-		}, {
-			filters: {
-				mime_types: [
-					{ title: "Image files", extensions: "jpg,jpeg,gif,png" },
-				],
-				prevent_duplicates: true
-			}
 		} );
 	}).on( 'fmwp_edit_topic', function() {
 		fmwp_image_plupload( {
 			'post_type': 'topic',
 			'nonce': fmwp_front_data.nonce,
-		}, {
-			filters: {
-				mime_types: [
-					{ title: "Image files", extensions: "jpg,jpeg,gif,png" },
-				],
-				prevent_duplicates: true
-			}
 		} );
 	});
 
@@ -31,25 +17,11 @@ jQuery( document ).ready( function($) {
 		fmwp_image_plupload( {
 			'post_type': 'reply',
 			'nonce': fmwp_front_data.nonce,
-		}, {
-			filters: {
-				mime_types: [
-					{ title: "Image files", extensions: "jpg,jpeg,gif,png" },
-				],
-				prevent_duplicates: true
-			}
 		} );
 	}).on( 'fmwp_edit_reply', function() {
 		fmwp_image_plupload( {
 			'post_type': 'reply',
 			'nonce': fmwp_front_data.nonce,
-		}, {
-			filters: {
-				mime_types: [
-					{ title: "Image files", extensions: "jpg,jpeg,gif,png" },
-				],
-				prevent_duplicates: true
-			}
 		} );
 	});
 
@@ -82,7 +54,7 @@ function fmwp_image_plupload( args, options ) {
 		return;
 	}
 
-    $button.data('fmwp-uploader-init', 1);
+	$button.data('fmwp-uploader-init', 1);
 
 	var $errorlist = jQuery( '#fmwp_attach_image_errorlist' );
 
@@ -96,7 +68,7 @@ function fmwp_image_plupload( args, options ) {
 		multipart: true,
 		multi_selection: false,
 		filters: {
-			max_file_size: '10mb',
+			max_file_size: fmwp_photos_data.max_size,
 			mime_types: [
 				{ title: "Image files", extensions: "jpg,jpeg,gif,png" },
 			],
@@ -104,11 +76,13 @@ function fmwp_image_plupload( args, options ) {
 		},
 		init: {
 			Error: function ( up, err ) {
-				$errorlist.html( '<p>Error! ' + err.message + '</p>' );
+				jQuery(this).fmwp_notice({
+					message: '<p>Error! ' + err.message + '</p>',
+					type: 'error'
+				});
 			},
 			FileFiltered: function ( up, file ) {
 				$errorlist.empty();
-				//up.removeFile( file );
 			},
 			FilesAdded: function ( up, files ) {
 				up.start();
@@ -119,7 +93,10 @@ function fmwp_image_plupload( args, options ) {
 					var response = JSON.parse( result.response );
 
 					if ( ! response.data ) {
-						$errorlist.append( '<p>Error! Wrong file upload server response.</p>' );
+						jQuery(this).fmwp_notice({
+							message: '<p>Error! Wrong file upload server response.</p>',
+							type: 'error'
+						});
 					} else if ( response.data.error ) {
 						console.error( response.data.error );
 					} else if ( response.data.handle_upload ) {

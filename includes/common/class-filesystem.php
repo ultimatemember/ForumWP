@@ -164,5 +164,27 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 			return $this->upload_url . $url;
 		}
 
+
+		/**
+		 * Format Bytes
+		 *
+		 * @param $size
+		 * @param int $precision
+		 *
+		 * @return string
+		 */
+		function format_bytes( $size, $precision = 1 ) {
+			if ( is_numeric( $size ) ) {
+				$base = log( $size, 1024 );
+				$suffixes = array( '', 'kb', 'MB', 'GB', 'TB' );
+				$computed_size = round( pow( 1024, $base - floor( $base ) ), $precision );
+				$unit = $suffixes[ absint( floor( $base ) ) ];
+
+				return $computed_size . ' ' . $unit;
+			}
+
+			return '';
+		}
+
 	}
 }

@@ -28,7 +28,8 @@ if ( ! class_exists( 'fmwpm\photos\Install' ) ) {
 		function __construct() {
 			//settings defaults
 			$this->settings_defaults = array(
-
+				'max_image_size'   => 10485760,
+				'image_quality'    => 90,
 			);
 		}
 

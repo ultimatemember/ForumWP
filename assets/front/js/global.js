@@ -254,3 +254,11 @@ function fmwp_is_busy( key ) {
 	// the same as "return fmwp_ajax_busy[ key ] ? true : false;"
 	return !!fmwp_ajax_busy[ key ];
 }
+
+function fmwp_change_topic_sorting_visibility( wrapper ) {
+    if ( wrapper.find( '.fmwp-reply-row' ).length > 1 ) {
+        wrapper.siblings('.fmwp-topic-base').find('.fmwp-topic-sort-wrapper').removeClass('fmwp-topic-hidden-sort');
+    } else {
+        wrapper.siblings('.fmwp-topic-base').find('.fmwp-topic-sort-wrapper').addClass('fmwp-topic-hidden-sort');
+    }
+}

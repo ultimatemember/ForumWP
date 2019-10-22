@@ -3,9 +3,10 @@ Author URI: https://forumwpplugin.com/
 Plugin URI: https://forumwpplugin.com/
 Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
+Requires PHP: 5.6
 Requires at least: 4.7
-Tested up to: 5.0
-Stable tag: 1.0.5
+Tested up to: 5.2
+Stable tag: 1.0.6
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -44,6 +45,19 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 3. For more details, please visit the official [Documentation](http://docs.forumwpplugin.com/) page.
 
 == Changelog ==
+
+= 1.0.6: October xx, 2019 =
+
+* Added settings for "Photos" module: Max image size and Image quality (for jpg only)
+* Added ForumWP - Plus modules compatibility
+* Added Forum category, Topic tag IDs column
+* Added hidden styles for topic, forum, reply actions when they aren't possible
+* Added edit topics/replies capabilities for ForumWP Participant user (enable menu view at wp-admin if it's visible)
+* Fixed AJAX preloader styles when scripts are pre-loaded before footer
+* Fixed UI elements styles
+* Fixed Profile page notices whe there is wrong user in query
+* Deprecated reply permalink setting, because it's unusable
+* Changed templates: arhive-topic.php, forum.php, profile/edit.php, topic-status-tags.php, topic.php
 
 = 1.0.5: August 30, 2019 =
 

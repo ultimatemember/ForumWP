@@ -25,6 +25,12 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			add_filter( 'manage_edit-fmwp_forum_columns', array( &$this, 'forum_columns' ) );
 			add_action( 'manage_fmwp_forum_posts_custom_column', array( &$this, 'forum_columns_content' ), 10, 3 );
 
+			add_filter( 'manage_edit-fmwp_forum_category_columns', array( &$this, 'forum_category_columns' ) );
+			add_action( 'manage_fmwp_forum_category_custom_column', array( &$this, 'forum_category_columns_content' ), 10, 3 );
+
+			add_filter( 'manage_edit-fmwp_topic_tag_columns', array( &$this, 'topic_tag_columns' ) );
+			add_action( 'manage_fmwp_topic_tag_custom_column', array( &$this, 'topic_tag_columns_content' ), 10, 3 );
+
 			add_filter( 'manage_edit-fmwp_topic_columns', array( &$this, 'topic_columns' ) );
 			add_action( 'manage_fmwp_topic_posts_custom_column', array( &$this, 'topic_columns_content' ), 10, 3 );
 
@@ -241,6 +247,78 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					echo $visibility;
 					break;
 			}
+		}
+
+
+		/**
+		 * Custom columns for Forum
+		 *
+		 * @param array $columns
+		 *
+		 * @return array
+		 */
+		function forum_category_columns( $columns ) {
+			$additional_columns = array(
+				'ID' => __( 'Category ID', 'forumwp' ),
+			);
+
+			return FMWP()->array_insert_after( $columns, 'slug', $additional_columns );
+		}
+
+
+		/**
+		 * Display custom columns for Forum Category
+		 *
+		 * @param string $content
+		 * @param string $column_name
+		 * @param int $term_id
+		 *
+		 * @return mixed
+		 */
+		function forum_category_columns_content( $content, $column_name, $term_id ) {
+			switch ( $column_name ) {
+				case 'ID':
+					$content = $term_id;
+					break;
+			}
+
+			return $content;
+		}
+
+
+		/**
+		 * Custom columns for Forum
+		 *
+		 * @param array $columns
+		 *
+		 * @return array
+		 */
+		function topic_tag_columns( $columns ) {
+			$additional_columns = array(
+				'ID' => __( 'Tag ID', 'forumwp' ),
+			);
+
+			return FMWP()->array_insert_after( $columns, 'slug', $additional_columns );
+		}
+
+
+		/**
+		 * Display custom columns for Forum Category
+		 *
+		 * @param string $content
+		 * @param string $column_name
+		 * @param int $term_id
+		 *
+		 * @return mixed
+		 */
+		function topic_tag_columns_content( $content, $column_name, $term_id ) {
+			switch ( $column_name ) {
+				case 'ID':
+					$content = $term_id;
+					break;
+			}
+
+			return $content;
 		}
 
 

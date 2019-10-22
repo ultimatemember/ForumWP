@@ -66,6 +66,14 @@ function fontsmin() {
 		.pipe( dest( 'assets/common/libs/fontawesome/css' ) );
 }
 
+
+function minify_libs() {
+	return src( ['assets/common/css/jquery-ui.css'] )
+		.pipe( cleanCSS() )
+		.pipe( rename( { suffix: '.min' } ) )
+		.pipe( dest( 'assets/common/css/' ) );
+}
+
 exports.admin_js = js( 'admin' );
 exports.admin_css = css( 'admin' );
 exports.admin_min_css = min_css( 'admin' );
@@ -77,6 +85,8 @@ exports.front_css = css( 'front' );
 exports.front_min_css = min_css( 'front' );
 exports.fontsmax = fontsmax;
 exports.fontsmin = fontsmin;
+
+exports.minify_libs = minify_libs;
 
 function admin() {
 	parallel( js( 'admin' ), css( 'admin' ), min_css( 'admin' ) );

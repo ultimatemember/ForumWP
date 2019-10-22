@@ -53,6 +53,10 @@ if ( ! class_exists( 'fmwpm\photos\Init' ) ) {
 		 * Init constructor.
 		 */
 		function __construct() {
+			add_filter( 'fmwp_settings_defaults', array( &$this, 'default_settings' ), 10, 1 );
+
+			add_filter( 'fmwp_modules_settings_sections', array( &$this, 'add_settings_section' ), 10, 1 );
+
 			add_action( 'fmwp_topic_editor_extra', array( &$this, 'topic_attach_photo_button' ), 10 );
 			add_action( 'fmwp_reply_editor_extra', array( &$this, 'reply_attach_photo_button' ), 10 );
 
@@ -70,6 +74,51 @@ if ( ! class_exists( 'fmwpm\photos\Init' ) ) {
 			add_filter( 'fmwp_edit_reply_args', array( &$this, 'parse_url_and_replace' ), 10, 1 );
 			add_filter( 'fmwp_create_topic_args', array( &$this, 'parse_url_and_replace' ), 10, 1 );
 			add_filter( 'fmwp_edit_topic_args', array( &$this, 'parse_url_and_replace' ), 10, 1 );
+		}
+
+
+		/**
+		 * @param $defaults
+		 *
+		 * @return array
+		 */
+		function default_settings( $defaults ) {
+			$defaults = array_merge( $defaults, FMWP()->modules()->install( $this->slug )->settings_defaults );
+			return $defaults;
+		}
+
+
+		/**
+		 * Add module's settings section
+		 *
+		 * @param $sections
+		 *
+		 * @return mixed
+		 */
+		function add_settings_section( $sections ) {
+			$data = FMWP()->modules()->get_data( $this->slug );
+
+			$sections[ $this->slug ] = array(
+				'title'     => $data['title'],
+				'fields'    => array(
+					array(
+						'id'        => 'max_image_size',
+						'type'      => 'text',
+						'label'     => __( 'Max image size (in bytes)', 'forumwp' ),
+						'helptip'   => __( 'Set image size limitation, by default 10Mb', 'forumwp' ),
+						'size'      => 'small',
+					),
+					array(
+						'id'        => 'image_quality',
+						'type'      => 'text',
+						'label'     => __( 'Image quality (*.jpg, *.jpeg only)', 'forumwp' ),
+						'helptip'   => __( 'Set image quality < 100, to make auto-shrink after uploading', 'forumwp' ),
+						'size'      => 'small',
+					),
+				),
+			);
+
+			return $sections;
 		}
 
 
@@ -183,6 +232,38 @@ if ( ! class_exists( 'fmwpm\photos\Init' ) ) {
 			return $file;
 		}
 
+		function change_image_upload_quality( $data ) {
+			if ( ! isset( $data['file'] ) || ! isset( $data['type'] ) ) {
+				return $data;
+			}
+
+			// Target jpeg images
+			if ( in_array( $data['type'], [ 'image/jpg', 'image/jpeg' ] ) ) {
+				// Check for a valid image editor
+				$editor = wp_get_image_editor( $data['file'] );
+
+				if ( ! is_wp_error( $editor ) ) {
+					// Set the new image quality
+					$quality = FMWP()->options()->get( 'image_quality' );
+					if ( ! is_numeric( $quality ) ) {
+						$quality = 90;
+					}
+
+//					$image_width = FMWP()->options()->get( 'image_size_w' );
+//					$image_height = FMWP()->options()->get( 'image_size_h' );
+//					$image_crop = FMWP()->options()->get( 'image_crop' );
+//					$editor->resize( $image_width, $image_height, $image_crop );
+
+					$result = $editor->set_quality( $quality );
+					// Re-save the original image file
+					if ( ! is_wp_error( $result ) ) {
+						$editor->save( $data['file'] );
+					}
+				}
+			}
+
+			return $data;
+		}
 
 
 		function image_upload() {
@@ -205,6 +286,7 @@ if ( ! class_exists( 'fmwpm\photos\Init' ) ) {
 
 			add_filter( 'upload_dir', array( $this, 'set_upload_directory' ), 10, 1 );
 			add_filter( 'wp_handle_upload_prefilter', array( $this, 'validate_upload' ) );
+			add_filter( 'wp_handle_upload', array( &$this, 'change_image_upload_quality' ), 10, 1 );
 
 			$allowed_image_mimes = array();
 			foreach ( $this->extensions as $a ) {
@@ -247,6 +329,7 @@ if ( ! class_exists( 'fmwpm\photos\Init' ) ) {
 
 			remove_filter( 'upload_dir', array( $this, 'set_upload_directory' ) );
 			remove_filter( 'wp_handle_upload_prefilter', array( $this, 'validate_upload' ) );
+			remove_filter( 'wp_handle_upload', array( &$this, 'change_image_upload_quality' ) );
 
 			wp_send_json_success( $response );
 			exit;
@@ -264,6 +347,13 @@ if ( ! class_exists( 'fmwpm\photos\Init' ) ) {
 
 				wp_register_style( 'fmwp-photos', $css_url . 'photos' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 				wp_register_script( 'fmwp-photos', $js_url . 'photos' . FMWP()->scrips_prefix . '.js', array( 'jquery', 'wp-util', 'plupload' ), fmwp_version, true );
+
+				$max_size = FMWP()->filesystem()->format_bytes( FMWP()->options()->get( 'max_image_size' ) );
+				$max_size = preg_replace('/\s+/', '', $max_size );
+
+				wp_localize_script( 'fmwp-photos', 'fmwp_photos_data', array(
+					'max_size' => strtolower( $max_size ),
+				) );
 			}
 		}
 

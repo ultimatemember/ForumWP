@@ -38,6 +38,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 
 		/**
+		 * @var array
+		 */
+		var $sort_by = array();
+
+
+		/**
 		 * Rewrite constructor.
 		 */
 		function __construct() {
@@ -98,6 +104,15 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					'icon'  => 'fas fa-globe-americas',
 					'title' => __( 'Global', 'forumwp' ),
 				),
+			) );
+
+
+			$this->sort_by = apply_filters( 'fmwp_topics_sorting', array(
+				'date_asc'      => __( 'Oldest to Newest', 'forumwp' ),
+				'date_desc'     => __( 'Newest to Oldest', 'forumwp' ),
+				'update_desc'   => __( 'Recently updated', 'forumwp' ),
+				'views_desc'    => __( 'Most views', 'forumwp' ),
+				'replies_desc'  => __( 'Most replies', 'forumwp' ),
 			) );
 		}
 
@@ -359,34 +374,34 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			if ( ! empty( $_POST['order'] ) ) {
 				list( $orderby, $order ) = explode( '_', $_POST['order'] );
 
-				if ( $orderby === 'likes' ) {
-					$args['meta_query'] = array(
-						'likes' => array(
-							'key'     => 'fmwp_likes_count',
-							'compare' => 'EXISTS',
-						),
-					);
-				} elseif ( $orderby === 'views' ) {
-					$args['meta_query'] = array(
-						'views' => array(
-							'key'     => 'fmwp_views',
-							'compare' => 'EXISTS',
-						),
-					);
-				} elseif ( $orderby === 'update' ) {
-					$args['meta_query'] = array(
-						'update' => array(
-							'key'     => 'fmwp_last_update',
-							'compare' => 'EXISTS',
-						),
-					);
-				} elseif ( $orderby === 'replies' ) {
-					$args['meta_query'] = array(
-						'replies' => array(
-							'key'     => 'fmwp_count_replies',
-							'compare' => 'EXISTS',
-						),
-					);
+				switch ( $orderby ) {
+					default:
+						$args = apply_filters( 'fmwp_get_topics_args_by_order', $args, $orderby );
+						break;
+					case 'views':
+						$args['meta_query'] = array(
+							'views' => array(
+								'key'     => 'fmwp_views',
+								'compare' => 'EXISTS',
+							),
+						);
+						break;
+					case 'update':
+						$args['meta_query'] = array(
+							'update' => array(
+								'key'     => 'fmwp_last_update',
+								'compare' => 'EXISTS',
+							),
+						);
+						break;
+					case 'replies':
+						$args['meta_query'] = array(
+							'replies' => array(
+								'key'     => 'fmwp_count_replies',
+								'compare' => 'EXISTS',
+							),
+						);
+						break;
 				}
 			}
 
@@ -397,8 +412,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					'value'     => $_REQUEST['type'],
 				);
 
-				$args['orderby'] = $orderby;
-				$args['order'] = $order;
+				$args['orderby'] = array( $orderby => $order );
 			} else {
 				$args['meta_query']['relation'] = 'AND';
 				$args['meta_query']['type_order'] = array(
@@ -409,6 +423,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$args['orderby'] = array( 'type_order' => 'ASC', $orderby => $order );
 			}
 
+			$args = apply_filters( 'fmwp_get_topics_sort_summary', $args, $orderby, $order );
 
 			if ( ! empty( $_REQUEST['status'] ) ) {
 				switch ( $_REQUEST['status'] ) {
@@ -678,6 +693,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
 			}
 
+			if ( $this->is_trashed( $_POST['topic_id'] ) || $this->is_spam( $_POST['topic_id'] ) || $this->is_pending( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
 			$likes_author = get_current_user_id();
 			if ( 'like' === $_POST['like_action'] ) {
 				$this->like( $_POST['topic_id'], $likes_author );
@@ -705,6 +724,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( empty( $_POST['bookmark_action'] ) || ! in_array( $_POST['bookmark_action'], array( 'add', 'remove' ) ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
+			if ( $this->is_trashed( $_POST['topic_id'] ) || $this->is_spam( $_POST['topic_id'] ) || $this->is_pending( $_POST['topic_id'] ) ) {
 				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
 			}
 
@@ -831,6 +854,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( empty( $_POST['subscribe_action'] ) || ! in_array( $_POST['subscribe_action'], array( 'subscribe', 'unsubscribe' ) ) ) {
+				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
+			}
+
+			if ( $this->is_trashed( $_POST['topic_id'] ) || $this->is_spam( $_POST['topic_id'] ) || $this->is_pending( $_POST['topic_id'] ) ) {
 				wp_send_json_error( __( 'Invalid action', 'forumwp' ) );
 			}
 
@@ -1957,25 +1984,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 		/**
 		 * @param $topic_id
-		 *
-		 * @return bool
-		 */
-		function is_pending( $topic_id ) {
-			$post = get_post( $topic_id );
-			if ( empty( $post ) || is_wp_error( $post ) ) {
-				return true;
-			}
-
-			if ( $post->post_status === 'pending' ) {
-				return true;
-			}
-
-			return false;
-		}
-
-
-		/**
-		 * @param $topic_id
 		 * @param $user_id
 		 *
 		 * @return bool
@@ -2178,6 +2186,37 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			return $terms;
+		}
+
+
+		/**
+		 * @param $topic
+		 * @return bool
+		 */
+		function is_reply_hidden( $topic ) {
+			$hidden = false;
+
+			$unlogged_class = FMWP()->shortcodes()->unlogged_class();
+
+			if ( $topic->post_status == 'publish' ) {
+
+				if ( is_user_logged_in() ) {
+					if ( FMWP()->user()->can_reply( $topic->ID ) ) { ?>
+						<input type="button" class="fmwp-write-reply" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" />
+					<?php } else {
+						echo apply_filters( 'fmwp_reply_disabled_reply_text', '', $topic->ID );
+					}
+				} else { ?>
+					<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to reply to this topic', 'forumwp' ) ?>" />
+				<?php }
+
+			} else {
+
+				_e( 'This topic is closed to new replies', 'forumwp' );
+
+			}
+
+			return $hidden;
 		}
 	}
 }

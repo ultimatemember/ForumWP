@@ -40,12 +40,9 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 				<label>
 					<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 					<select class="fmwp-topics-sort">
-						<option value="date_asc" <?php selected( $fmwp_topics_list_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
-						<option value="date_desc" <?php selected( $fmwp_topics_list_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
-						<option value="update_desc" <?php selected( $fmwp_topics_list_args['order'], 'update_desc' ) ?>><?php _e( 'Recently updated', 'forumwp' ) ?></option>
-						<option value="views_desc" <?php selected( $fmwp_topics_list_args['order'], 'views_desc' ) ?>><?php _e( 'Most views', 'forumwp' ) ?></option>
-						<option value="replies_desc" <?php selected( $fmwp_topics_list_args['order'], 'replies_desc' ) ?>><?php _e( 'Most replies', 'forumwp' ) ?></option>
-						<option value="likes_desc" <?php selected( $fmwp_topics_list_args['order'], 'likes_desc' ) ?>><?php _e( 'Most likes', 'forumwp' ) ?></option>
+                        <?php foreach ( FMWP()->topic()->sort_by as $key => $title ) { ?>
+                            <option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_topics_list_args['order'], $key ) ?>><?php echo $title ?></option>
+                        <?php } ?>
 					</select>
 				</label>
 			</span>
@@ -78,12 +75,9 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 					<label>
 						<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 						<select class="fmwp-topics-sort">
-							<option value="date_asc" <?php selected( $fmwp_topics_list_args['order'], 'date_asc' ) ?>><?php _e( 'Oldest to Newest', 'forumwp' ) ?></option>
-							<option value="date_desc" <?php selected( $fmwp_topics_list_args['order'], 'date_desc' ) ?>><?php _e( 'Newest to Oldest', 'forumwp' ) ?></option>
-							<option value="update_desc" <?php selected( $fmwp_topics_list_args['order'], 'update_desc' ) ?>><?php _e( 'Recently updated', 'forumwp' ) ?></option>
-							<option value="views_desc" <?php selected( $fmwp_topics_list_args['order'], 'views_desc' ) ?>><?php _e( 'Most views', 'forumwp' ) ?></option>
-							<option value="replies_desc" <?php selected( $fmwp_topics_list_args['order'], 'replies_desc' ) ?>><?php _e( 'Most replies', 'forumwp' ) ?></option>
-							<option value="likes_desc" <?php selected( $fmwp_topics_list_args['order'], 'likes_desc' ) ?>><?php _e( 'Most likes', 'forumwp' ) ?></option>
+							 <?php foreach ( FMWP()->topic()->sort_by as $key => $title ) { ?>
+                                 <option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_topics_list_args['order'], $key ) ?>><?php echo $title ?></option>
+							 <?php } ?>
 						</select>
 					</label>
 				</span>

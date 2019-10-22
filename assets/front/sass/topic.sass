@@ -65,18 +65,21 @@
                 +flex( row, flex-start, baseline, wrap )
                 max-width: 80%
                 a
+                  +flex( row, flex-start, baseline, nowrap )
                   font-weight: bold
                   font-size: 1.1em
                   +link( $link, $active_link )
                   margin: 0 10px 0 0
                   .#{$topic}status-marker
-                    font-size: 12px
+                    font-size: 14px
                     margin: 0 7px 0 0
                     display: none
                 .#{$topic}author-tags-wrapper
                   +flex( row, flex-start, baseline, wrap )
                   padding: 0 10px 0 0
                   line-height: 1
+                  .#{$topic}status-tag
+                    display: none
                   .#{$topic}tag
                     border: 1px solid $border-color
                     +border-radius( 3px,3px,3px,3px )
@@ -117,6 +120,10 @@
               font-weight: normal
             .#{$topic}sort
               font-weight: normal
+            &.#{$topic}hidden-sort
+              display: none !important
+          span.#{$topic}closed-notice
+            display: none
         .#{$topic}right-panel
           +flex( row, flex-end, baseline, nowrap )
           max-width: calc( 100% - 130px )
@@ -174,38 +181,8 @@
               background: none
               border: solid 1px #ddd
               font-weight: normal
-      &.#{$topic}pinned
-        .#{$topic}base-header
-          .#{$topic}data
-            .#{$topic}data-top
-              .#{$topic}data-head
-                a
-                  .#{$topic}pinned-marker
-                    display: inline
-      &.#{$topic}locked
-        .#{$topic}base-header
-          .#{$topic}data
-            .#{$topic}data-top
-              .#{$topic}data-head
-                a
-                  .#{$topic}locked-marker
-                    display: inline
-      &.#{$topic}announcement
-        .#{$topic}base-header
-          .#{$topic}data
-            .#{$topic}data-top
-              .#{$topic}data-head
-                a
-                  .#{$topic}announcement-marker
-                    display: inline
-      &.#{$topic}global
-        .#{$topic}base-header
-          .#{$topic}data
-            .#{$topic}data-top
-              .#{$topic}data-head
-                a
-                  .#{$topic}global-marker
-                    display: inline
+            &.#{$topic}hidden-sort
+              display: none !important
 
   .#{$topic}wrapper
     border-top: 1px solid $border-color
@@ -218,6 +195,173 @@
     +flex( row, flex-start, baseline, nowrap )
     font-size: 14px
     padding: 0
+    .#{$topic}closed-notice
+      display: none
+
+
+  &.#{$topic}pinned
+    .#{$topic}content
+      .#{$topic}base
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                a
+                  .#{$topic}pinned-marker
+                    display: inline
+  &.#{$topic}locked
+    .#{$topic}content
+      .#{$topic}base
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                a
+                  .#{$topic}locked-marker
+                    display: inline
+        .#{$topic}base-footer
+          .#{$topic}left-panel
+            .#{$topic}closed-notice
+              display: inline
+            .#{$prefix}write-reply
+              display: none
+    .#{$topic}footer
+      .#{$topic}closed-notice
+        display: inline
+      .#{$prefix}write-reply
+        display: none
+  &.#{$topic}announcement
+    .#{$topic}content
+      .#{$topic}base
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                a
+                  .#{$topic}announcement-marker
+                    display: inline
+  &.#{$topic}global
+    .#{$topic}content
+      .#{$topic}base
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                a
+                  .#{$topic}global-marker
+                    display: inline
+
+  &.#{$topic}trashed
+    .#{$topic}content
+      .#{$topic}base
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                .#{$topic}data-head-section
+                  .#{$topic}author-tags-wrapper
+                    .#{$topic}status-tag
+                      &.#{$topic}tag-trashed
+                        color: $trashed-row
+                        border-color: $trashed-row
+                        display: inline
+        .#{$topic}base-footer
+          .#{$topic}right-panel
+            .#{$topic}action
+              opacity: 0.3
+              cursor: default
+            .#{$topic}likes-counter,
+            .#{$prefix}upvotes-counter,
+            .#{$prefix}downvotes-counter
+              opacity: 0.3
+          .#{$topic}left-panel
+            .#{$topic}closed-notice
+              display: inline
+            .#{$prefix}write-reply
+              display: none
+    .#{$topic}footer
+      .#{$topic}closed-notice
+        display: inline
+      .#{$prefix}write-reply
+        display: none
+  &.#{$topic}pending
+    .#{$topic}content
+      .#{$topic}base
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                .#{$topic}data-head-section
+                  .#{$topic}author-tags-wrapper
+                    .#{$topic}status-tag
+                      &.#{$topic}tag-pending
+                        display: inline
+                        color: $pending-row
+                        border-color: $pending-row
+        .#{$topic}base-footer
+          .#{$topic}right-panel
+            .#{$topic}action
+              opacity: 0.3
+              cursor: default
+            .#{$topic}likes-counter,
+            .#{$prefix}upvotes-counter,
+            .#{$prefix}downvotes-counter
+              opacity: 0.3
+          .#{$topic}left-panel
+            .#{$topic}closed-notice
+              display: inline
+            .#{$prefix}write-reply
+              display: none
+    .#{$topic}footer
+      .#{$topic}closed-notice
+        display: inline
+      .#{$prefix}write-reply
+        display: none
+  &.#{$topic}spam
+    .#{$topic}content
+      .#{$topic}base
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                .#{$topic}data-head-section
+                  .#{$topic}author-tags-wrapper
+                    .#{$topic}status-tag
+                      &.#{$topic}tag-spam
+                        display: inline
+        .#{$topic}base-footer
+          .#{$topic}right-panel
+            .#{$topic}action
+              opacity: 0.3
+              cursor: default
+            .#{$topic}likes-counter,
+            .#{$prefix}upvotes-counter,
+            .#{$prefix}downvotes-counter
+              opacity: 0.3
+          .#{$topic}left-panel
+            .#{$topic}closed-notice
+              display: inline
+            .#{$prefix}write-reply
+              display: none
+    .#{$topic}footer
+      .#{$topic}closed-notice
+        display: inline
+      .#{$prefix}write-reply
+        display: none
+
+  &.#{$topic}reported
+    .#{$topic}content
+      .#{$topic}base
+        .#{$topic}base-header
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                .#{$topic}data-head-section
+                  .#{$topic}author-tags-wrapper
+                    .#{$topic}status-tag
+                      &.#{$topic}tag-reported
+                        display: inline
+
 
   &.#{$prefix}ui-xs
     .#{$topic}head

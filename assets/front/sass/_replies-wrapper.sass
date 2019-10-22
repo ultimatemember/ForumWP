@@ -223,6 +223,15 @@
                           > .#{$reply}tags-wrapper
                             > .#{$reply}tag.#{$reply}tag-spam
                               display: inline
+                    > .#{$reply}bottom
+                      > .#{$reply}right-panel
+                        span.#{$reply}action-link
+                          opacity: 0.3
+                          cursor: default
+                          &:hover
+                            color: $sub-color
+                          ~ span
+                            opacity: 0.3
               &.#{$reply}trashed
                 > .#{$reply}base
                   > .#{$reply}data
@@ -232,6 +241,15 @@
                           > .#{$reply}tags-wrapper
                             > .#{$reply}tag.#{$reply}tag-trashed
                               display: inline
+                    > .#{$reply}bottom
+                      > .#{$reply}right-panel
+                        span.#{$reply}action-link
+                          opacity: 0.3
+                          cursor: default
+                          &:hover
+                            color: $sub-color
+                          ~ span
+                            opacity: 0.3
               &.#{$reply}reported
                 > .#{$reply}base
                   > .#{$reply}data
@@ -250,6 +268,15 @@
                           > .#{$reply}tags-wrapper
                             > .#{$reply}tag.#{$reply}tag-pending
                               display: inline
+                    > .#{$reply}bottom
+                      > .#{$reply}right-panel
+                        span.#{$reply}action-link
+                          opacity: 0.3
+                          cursor: default
+                          &:hover
+                            color: $sub-color
+                          ~ span
+                            opacity: 0.3
               &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}pending):not(.#{$reply}private)
                 > .#{$reply}base
                   > .#{$reply}data
@@ -310,6 +337,15 @@
                   > .#{$reply}tags-wrapper
                     > .#{$reply}tag.#{$reply}tag-spam
                       display: inline
+            > .#{$reply}bottom
+              > .#{$reply}right-panel
+                span.#{$reply}action-link
+                  opacity: 0.3
+                  cursor: default
+                  &:hover
+                    color: $sub-color
+                  ~ span
+                    opacity: 0.3
       &.#{$reply}trashed
         > .#{$reply}base
           > .#{$reply}data
@@ -319,6 +355,15 @@
                   > .#{$reply}tags-wrapper
                     > .#{$reply}tag.#{$reply}tag-trashed
                       display: inline
+            > .#{$reply}bottom
+              > .#{$reply}right-panel
+                span.#{$reply}action-link
+                  opacity: 0.3
+                  cursor: default
+                  &:hover
+                    color: $sub-color
+                  ~ span
+                    opacity: 0.3
       &.#{$reply}reported
         > .#{$reply}base
           > .#{$reply}data
@@ -337,6 +382,15 @@
                   > .#{$reply}tags-wrapper
                     > .#{$reply}tag.#{$reply}tag-pending
                       display: inline
+            > .#{$reply}bottom
+              > .#{$reply}right-panel
+                span.#{$reply}action-link
+                  opacity: 0.3
+                  cursor: default
+                  &:hover
+                    color: $sub-color
+                  ~ span
+                    opacity: 0.3
       &:not(.#{$reply}reported):not(.#{$reply}trashed):not(.#{$reply}spam):not(.#{$reply}pending):not(.#{$reply}private)
         > .#{$reply}base
           > .#{$reply}data

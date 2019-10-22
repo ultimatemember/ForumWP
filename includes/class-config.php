@@ -85,7 +85,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'topic_slug'                    => 'topic',
 				'topic_tag_slug'                => 'topic-tag',
 				'forum_category_slug'           => 'forum-category',
-				'reply_slug'                    => 'reply',
 				'admin_email'                   => get_bloginfo( 'admin_email' ),
 				'mail_from'                     => get_bloginfo( 'name' ),
 				'mail_from_addr'                => get_bloginfo( 'admin_email' ),
@@ -438,6 +437,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'fmwp_participant'  => array(
 					'read',
 
+					'edit_fmwp_topics',
+					'edit_fmwp_replies',
+
 					'fmwp_post_reply',
 					'fmwp_edit_own_reply',
 					'fmwp_post_topic',
@@ -536,7 +538,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'topic_slug',
 				'topic_tag_slug',
 				'forum_category_slug',
-				'reply_slug',
 			) );
 		}
 

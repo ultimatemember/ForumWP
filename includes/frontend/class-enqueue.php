@@ -140,7 +140,9 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			wp_register_style( 'fmwp-tipsy', fmwp_url . 'assets/common/libs/tipsy/css/tipsy' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 
-			wp_register_style( 'fmwp-helptip', fmwp_url . 'assets/common/css/helptip' . FMWP()->scrips_prefix . '.css', array( 'dashicons' ), fmwp_version );
+			wp_register_style( 'fmwp-ui', fmwp_url . 'assets/common/css/jquery-ui' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
+
+			wp_register_style( 'fmwp-helptip', fmwp_url . 'assets/common/css/helptip' . FMWP()->scrips_prefix . '.css', array( 'dashicons', 'fmwp-ui' ), fmwp_version );
 
 			wp_register_style( 'fmwp-far', fmwp_url . 'assets/common/libs/fontawesome/css/regular' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );
 			wp_register_style( 'fmwp-fas', fmwp_url . 'assets/common/libs/fontawesome/css/solid' . FMWP()->scrips_prefix . '.css', array(), fmwp_version );

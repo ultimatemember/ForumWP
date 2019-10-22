@@ -488,6 +488,8 @@ jQuery( document ).ready( function($) {
 
 				if ( data.status === 'fmwp_locked' ) {
 					topic_row.addClass('fmwp-topic-locked');
+				} else if ( data.status === 'pending' ) {
+					topic_row.addClass('fmwp-topic-pending');
 				}
 
 				fmwp_set_busy( 'individual_forum', false );
