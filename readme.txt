@@ -46,7 +46,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 1.0.6: October xx, 2019 =
+= 1.0.6: October 24, 2019 =
 
 * Added settings for "Photos" module: Max image size and Image quality (for jpg only)
 * Added ForumWP - Plus modules compatibility
@@ -58,7 +58,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Fixed UI elements styles
 * Fixed Profile page notices whe there is wrong user in query
 * Deprecated reply permalink setting, because it's unusable
-* Changed templates: arhive-topic.php, forum.php, profile/edit.php, topic-status-tags.php, topic.php
+* Changed templates: archive-topic.php, forum.php, profile/edit.php, topic-status-tags.php, topic.php
 
 = 1.0.5: August 30, 2019 =
 
