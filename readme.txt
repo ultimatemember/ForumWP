@@ -51,12 +51,12 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Added settings for "Photos" module: Max image size and Image quality (for jpg only)
 * Added ForumWP - Plus modules compatibility
 * Added Forum category, Topic tag IDs column
-* Added hidden styles for topic, forum, reply actions when they aren't possible
+* Added hidden styles for the topic, forum, reply actions when they aren't possible
 * Added edit topics/replies capabilities for ForumWP Participant user (enable menu view at wp-admin if it's visible)
 * Added with_sub="1|0" attribute for [fmwp_forums /] shortcode to include/exclude subcategories forums when you display forums of the selected category
 * Fixed AJAX preloader styles when scripts are pre-loaded before footer
 * Fixed UI elements styles
-* Fixed Profile page notices whe there is wrong user in query
+* Fixed Profile page notices when there is the wrong user in a query
 * Deprecated reply permalink setting, because it's unusable
 * Changed templates: archive-topic.php, forum.php, profile/edit.php, topic-status-tags.php, topic.php
 
