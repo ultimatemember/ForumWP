@@ -216,6 +216,9 @@ function fmwp_init_tags_suggest( obj ) {
  * @param obj
  */
 function fmwp_init_categories_suggest( obj ) {
+	if ( ! obj.length ) {
+		return;
+	}
 	obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_forum_category", {
 		multiple: true,
 		multipleSep: ",",

@@ -89,6 +89,7 @@ function fmwp_get_forums( obj, args ) {
 		page: args.page,
 		order: args.order,
 		category: obj.data( 'category_id' ),
+		with_sub: obj.data( 'with_subcategories' ),
 		nonce: fmwp_front_data.nonce
 	};
 

@@ -458,6 +458,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				'search'    => 'yes',
 				'new_forum' => 'no',
 				'category'  => '',
+				'with_sub'  => 1,
 				'order'     => FMWP()->options()->get( 'default_forums_order' ),
 			) );
 

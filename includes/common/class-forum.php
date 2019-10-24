@@ -269,9 +269,10 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			if ( ! empty( $_POST['category'] ) ) {
 				$query_args['tax_query'] = array(
 					array(
-						'taxonomy'  => 'fmwp_forum_category',
-						'field'     => 'id',
-						'terms'     => $_POST['category'],
+						'taxonomy'          => 'fmwp_forum_category',
+						'field'             => 'id',
+						'terms'             => $_POST['category'],
+						'include_children'  => isset( $_POST['with_sub'] ) ? (bool) $_POST['with_sub'] : true,
 					),
 				);
 			}
