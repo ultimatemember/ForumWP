@@ -1917,6 +1917,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 */
 		function is_liked( $topic_id, $user_id ) {
 			$likes = get_post_meta( $topic_id, 'fmwp_likes', true );
+			if ( empty( $likes ) ) {
+				$likes = array();
+			}
 			return in_array( $user_id, $likes );
 		}
 

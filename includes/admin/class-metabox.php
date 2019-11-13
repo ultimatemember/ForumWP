@@ -185,6 +185,12 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 				if ( strstr( $k, 'fmwp_' ) ) {
 					update_post_meta( $post_id, $k, $v );
 				}
+
+				if ( $k === 'fmwp_status' ) {
+					global $wpdb;
+					//direct post status upgrade because wp_update_post makes a loop
+					$wpdb->update("{$wpdb->posts}", array( 'post_status' => $v ), array( 'ID' => $post_id ) );
+				}
 			}
 		}
 

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ForumWP\n"
-"POT-Creation-Date: 2019-10-24 15:00+0300\n"
-"PO-Revision-Date: 2019-10-24 15:00+0300\n"
+"POT-Creation-Date: 2019-11-13 13:04+0200\n"
+"PO-Revision-Date: 2019-11-13 13:04+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -917,8 +917,8 @@ msgstr ""
 msgid "No Topics found in trash"
 msgstr ""
 
-#: includes/class-functions.php:255 includes/common/class-topic.php:2205
-#: includes/common/class-topic.php:2210 templates/js/reply-row.php:100
+#: includes/class-functions.php:255 includes/common/class-topic.php:2208
+#: includes/common/class-topic.php:2213 templates/js/reply-row.php:100
 #: templates/js/reply-row.php:113 templates/topic.php:207
 #: templates/topic.php:214 templates/topic.php:256 templates/topic.php:263
 msgid "Reply"
@@ -1504,13 +1504,13 @@ msgstr ""
 msgid "Remove topic"
 msgstr ""
 
-#: includes/common/class-topic.php:2210 templates/js/reply-row.php:103
+#: includes/common/class-topic.php:2213 templates/js/reply-row.php:103
 #: templates/js/reply-row.php:116 templates/topic.php:214
 #: templates/topic.php:263
 msgid "Login to reply to this topic"
 msgstr ""
 
-#: includes/common/class-topic.php:2215 templates/topic.php:208
+#: includes/common/class-topic.php:2218 templates/topic.php:208
 #: templates/topic.php:210 templates/topic.php:257 templates/topic.php:259
 msgid "This topic is closed to new replies"
 msgstr ""
