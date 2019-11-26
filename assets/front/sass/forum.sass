@@ -64,6 +64,9 @@ article.fmwp_forum
           &.#{$forum}content
             margin: 0
             padding: 0
+            position: relative
+            .wp-block-embed
+              width: 100%
           &.#{$forum}new-topic
             justify-content: flex-end
             margin: 0
@@ -342,6 +345,9 @@ article.fmwp_forum
   font-size: 14px
   margin: 0 0 15px 0
   +topics-wrapper( 'edit' )
+  position: relative
+  .wp-block-embed
+    width: 100%
 .#{$forum}footer
   +flex( row, flex-start, baseline, nowrap )
   margin: 0 0 10px 0

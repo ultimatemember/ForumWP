@@ -12,7 +12,6 @@ if ( FMWP()->is_forum_page() ) {
 $show_header = ! empty( $fmwp_forum_info_args['show_header'] ) ? $fmwp_forum_info_args['show_header'] : false;
 $unlogged_class = FMWP()->shortcodes()->unlogged_class(); ?>
 
-
 <span class="fmwp-forum-info">
 	<?php $featured = get_the_post_thumbnail( $forum_id, 'thumbnail' );
 
@@ -84,6 +83,9 @@ $unlogged_class = FMWP()->shortcodes()->unlogged_class(); ?>
 				<?php }
 			} ?>
 		</span>
-		<span class="fmwp-forum-data-line fmwp-forum-content"><?php if ( FMWP()->is_forum_page() && ! $show_header ) { the_content(); } else { echo $forum->post_content; } ?></span>
+
+		<?php remove_filter( 'the_content', array( FMWP()->shortcodes(), 'cpt_content' ) ); ?>
+		<span class="fmwp-forum-data-line fmwp-forum-content"><?php if ( FMWP()->is_forum_page() ) { the_content(); } else { echo $forum->post_content; } ?></span>
+		<?php add_filter( 'the_content', array( FMWP()->shortcodes(), 'cpt_content' ) ); ?>
 	</span>
 </span>

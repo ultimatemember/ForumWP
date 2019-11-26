@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: ForumWP\n"
-"POT-Creation-Date: 2019-11-13 13:04+0200\n"
-"PO-Revision-Date: 2019-11-13 13:04+0200\n"
+"POT-Creation-Date: 2019-11-26 11:44+0200\n"
+"PO-Revision-Date: 2019-11-26 11:44+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -46,7 +46,7 @@ msgstr ""
 #: includes/admin/templates/dashboard/general.php:210
 #: includes/common/class-forum.php:39 includes/common/class-topic.php:64
 #: includes/common/class-topic.php:93 templates/js/forum-row.php:28
-#: templates/single-forum-info.php:62
+#: templates/single-forum-info.php:61
 msgid "Locked"
 msgstr ""
 
@@ -1782,20 +1782,20 @@ msgstr ""
 msgid "Updated"
 msgstr ""
 
-#: templates/archive-forum.php:24 templates/archive-forum.php:45
+#: templates/archive-forum.php:24 templates/archive-forum.php:48
 msgid "Create a new forum"
 msgstr ""
 
 #: templates/archive-forum.php:24 templates/archive-forum.php:26
-#: templates/archive-forum.php:45 templates/archive-forum.php:47
+#: templates/archive-forum.php:48 templates/archive-forum.php:50
 msgid "New forum"
 msgstr ""
 
-#: templates/archive-forum.php:26 templates/archive-forum.php:47
+#: templates/archive-forum.php:26 templates/archive-forum.php:50
 msgid "Login to create"
 msgstr ""
 
-#: templates/archive-forum.php:40
+#: templates/archive-forum.php:43
 msgid "No forums have been created."
 msgstr ""
 
