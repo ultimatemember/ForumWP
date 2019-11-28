@@ -2145,20 +2145,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 
 		/**
-		 * @param int|\WP_Post $topic
-		 *
-		 * @return int
-		 */
-		function get_author_id( $topic ) {
-			if ( is_numeric( $topic ) ) {
-				$topic = get_post( $topic );
-			}
-
-			return $topic->post_author;
-		}
-
-
-		/**
 		 * @param $id
 		 * @param bool $data
 		 *

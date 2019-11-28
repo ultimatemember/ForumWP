@@ -1316,6 +1316,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$replies_delta--;
 				wp_delete_post( $reply_id );
 
+				do_action( 'fmwp_after_delete_reply', $reply_id );
+
 				$sub_delete = FMWP()->options()->get( 'reply_delete' );
 				if ( $sub_delete === 'sub_delete' ) {
 					$child_replies = get_posts( array(
@@ -1331,6 +1333,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 							$replies_delta--;
 							wp_delete_post( $sub_id );
 
+							do_action( 'fmwp_after_delete_reply', $sub_id );
+
 							if ( empty( $reply->post_parent ) ) {
 								$subsub_replies = get_posts( array(
 									'post_parent'       => $sub_id,
@@ -1344,6 +1348,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 									foreach ( $subsub_replies as $subsub_id ) {
 										$replies_delta--;
 										wp_delete_post( $subsub_id );
+
+										do_action( 'fmwp_after_delete_reply', $subsub_id );
 									}
 								}
 							}

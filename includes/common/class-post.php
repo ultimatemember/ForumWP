@@ -337,5 +337,19 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 			return false;
 		}
+
+
+		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return int
+		 */
+		function get_author_id( $post ) {
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+			}
+
+			return $post->post_author;
+		}
 	}
 }
