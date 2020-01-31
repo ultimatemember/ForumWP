@@ -46,7 +46,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 1.0.8: November 26, 2019 =
+= 1.0.8: February xx, 2020 =
 
 * Added hooks for customize forums list columns' title
 * Fixed displaying embed content in Forum page

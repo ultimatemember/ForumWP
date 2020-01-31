@@ -137,6 +137,8 @@ jQuery( document ).ready( function($) {
 			return;
 		}
 
+        var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');
+
 		var popup = $('#fmwp-topic-popup-wrapper');
 		var popup_textarea = $('#fmwptopiccontent');
 
@@ -147,6 +149,7 @@ jQuery( document ).ready( function($) {
 
 		popup.find('input[name="fmwp-action"]').val( 'create-topic' );
 		popup.find('input[name="fmwp-topic[topic_id]"]').val( '' );
+		popup.find('input[name="fmwp-topic[forum_id]"]').val( forum_id );
 
 		popup_textarea.val( '' ).trigger('keyup');
 

@@ -86,12 +86,16 @@ function fmwp_autocomplete_mentions() {
 
 				var editor = tinymce.get( textarea_id );
 				if ( editor && editor instanceof tinymce.Editor ) {
-					editor.setContent( jQuery.trim( terms.join(" ") ), {format: 'html'} );
+
+					editor.setContent( jQuery.trim( terms.join(" ") ) + '&nbsp;', {format: 'html'} );
 
 					tinymce.activeEditor.focus();
 					tinymce.activeEditor.selection.select( tinymce.activeEditor.getBody(), true );
 					tinymce.activeEditor.selection.collapse( false );
 				}
+
+				event.preventDefault();
+				event.stopPropagation();
 
 				return false;
 			}

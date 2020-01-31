@@ -352,8 +352,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'content'       => nl2br( $topic->post_content ),
 				'title'         => $topic->post_title,
 				'subscribe'     => $this->is_subscribed( $topic->ID, get_current_user_id() ),
-				'tags'          => $this->get_tags( $topic->ID, 'names' ),
 			);
+
+			if ( FMWP()->options()->get( 'topic_tags' ) ) {
+				$response['tags'] = $this->get_tags( $topic->ID, 'names' );
+			}
 
 			$response = apply_filters( 'fmwp_ajax_get_topic_args', $response, $topic );
 
@@ -592,14 +595,19 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			$post_status = array( 'publish' );
 
-			$topic_id = $this->create( array(
+			$args = array(
 				'forum_id'  => $request['forum_id'],
 				'title'     => $request['title'],
 				'content'   => $request['content'],
 				'type'      => 'normal',
 				'status'    => 'open',
-				'tags'      => $request['tags']
-			) );
+			);
+
+			if ( FMWP()->options()->get( 'topic_tags' ) ) {
+				$args['tags'] = ! empty( $request['tags'] ) ? $request['tags'] : array();
+			}
+
+			$topic_id = $this->create( $args );
 
 			if ( ! empty( $request['subscribe'] ) ) {
 				FMWP()->user()->subscribe_forum( get_current_user_id(), $request['forum_id'] );
@@ -653,8 +661,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'topic_id'  => $topic_data['topic_id'],
 				'title'     => $topic_data['title'],
 				'content'   => $topic_data['content'],
-				'tags'      => $topic_data['tags']
 			);
+
+			if ( FMWP()->options()->get( 'topic_tags' ) ) {
+				$args['tags'] = ! empty( $topic_data['tags'] ) ? $topic_data['tags'] : array();
+			}
 
 			if ( ! $this->edit( $args ) ) {
 				wp_send_json_error( __( 'Something is wrong with the data', 'forumwp' ) );
@@ -1450,48 +1461,50 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			if ( ! is_wp_error( $topic_id ) ) {
 
-				if ( ! empty( $data['tags'] ) ) {
+				if ( FMWP()->options()->get( 'topic_tags' ) ) {
+					if ( ! empty( $data['tags'] ) ) {
 
-					$terms = $this->get_tags( $topic_id );
+						$terms = $this->get_tags( $topic_id );
 
-					$terms_ids = array();
-					foreach ( $terms as $term ) {
-						$terms_ids[] = $term->term_id;
-					}
-
-					wp_remove_object_terms( $topic_id, $terms_ids, 'fmwp_topic_tag' );
-
-					if ( ! is_array( $data['tags'] ) ) {
-						$list = explode( ',', trim( $data['tags'], ', ' ) );
-						$list = array_map( 'trim', $list );
-						if ( is_array( $list ) ) {
-							$data['tags'] = array_filter( $list );
+						$terms_ids = array();
+						foreach ( $terms as $term ) {
+							$terms_ids[] = $term->term_id;
 						}
-					} else {
-						$data['tags'] = array_filter( $data['tags'] );
-					}
 
-					$ids = array();
-					foreach ( $data['tags'] as $name ) {
-						$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
-						if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
-							$ids[] = $term->term_id;
+						wp_remove_object_terms( $topic_id, $terms_ids, 'fmwp_topic_tag' );
+
+						if ( ! is_array( $data['tags'] ) ) {
+							$list = explode( ',', trim( $data['tags'], ', ' ) );
+							$list = array_map( 'trim', $list );
+							if ( is_array( $list ) ) {
+								$data['tags'] = array_filter( $list );
+							}
 						} else {
-							$term = wp_insert_term( $name, 'fmwp_topic_tag' );
+							$data['tags'] = array_filter( $data['tags'] );
+						}
+
+						$ids = array();
+						foreach ( $data['tags'] as $name ) {
+							$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
 							if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
-								$ids[] = $term['term_id'];
+								$ids[] = $term->term_id;
+							} else {
+								$term = wp_insert_term( $name, 'fmwp_topic_tag' );
+								if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
+									$ids[] = $term['term_id'];
+								}
 							}
 						}
-					}
 
-					wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
-				} else {
-					$terms = $this->get_tags( $topic_id );
-					$terms_ids = array();
-					foreach ( $terms as $term ) {
-						$terms_ids[] = $term->term_id;
+						wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
+					} else {
+						$terms = $this->get_tags( $topic_id );
+						$terms_ids = array();
+						foreach ( $terms as $term ) {
+							$terms_ids[] = $term->term_id;
+						}
+						wp_remove_object_terms( $topic_id, $terms_ids, 'fmwp_topic_tag' );
 					}
-					wp_remove_object_terms( $topic_id, $terms_ids, 'fmwp_topic_tag' );
 				}
 
 				$this->update_mentions( $topic_id, $args['orig_content'] );

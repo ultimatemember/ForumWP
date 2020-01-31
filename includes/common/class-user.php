@@ -113,10 +113,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$users = $wpdb->get_results( $wpdb->prepare(
 				"SELECT u.*, um.meta_value AS permalink
 				FROM {$wpdb->users} u LEFT JOIN {$wpdb->usermeta} um ON ( um.user_id = u.ID AND um.meta_key = 'fmwp_permalink' )
-				WHERE u.display_name LIKE %s OR 
-				      um.meta_value LIKE %s",
+				WHERE ( u.display_name LIKE %s OR 
+				      um.meta_value LIKE %s ) AND ( u.display_name NOT LIKE %s AND 
+				      um.meta_value NOT LIKE %s )",
 				$term . '%',
-				$term . '%'
+				$term . '%',
+				$term,
+				$term
 			), ARRAY_A );
 
 			if ( $users ) {

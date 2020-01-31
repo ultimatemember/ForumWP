@@ -137,7 +137,7 @@
   overflow-y: auto;
   left: auto !important;
   right: 0;
-  top: -208px !important; }
+  top: 0 !important; }
 
 #fmwp-topic-popup-editor ul.ui-autocomplete li.ui-menu-item, #fmwp-reply-popup-editor ul.ui-autocomplete li.ui-menu-item {
   list-style: none;
