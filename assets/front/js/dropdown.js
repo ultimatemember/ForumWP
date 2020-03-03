@@ -39,8 +39,8 @@ jQuery( document ).ready( function($) {
 				obj.data( 'fmwp-dropdown-show', true );
 
 				$( document.body ).bind( 'click', function( event ) {
-					if ( jQuery('.fmwp-dropdown').find( '.' + jQuery( event.target ).attr('class').trim().replace( ' ', '.' ) ).length === 0 &&
-                        '.' + jQuery( event.target ).attr('class').trim() !== element ) {
+					if ( typeof jQuery( event.target ).attr('class') === 'undefined' || ( jQuery('.fmwp-dropdown').find( '.' + jQuery( event.target ).attr('class').trim().replace( ' ', '.' ) ).length === 0 &&
+                        '.' + jQuery( event.target ).attr('class').trim() !== element ) ) {
 
 						//event = ev;
 						$('.fmwp-dropdown').hide();

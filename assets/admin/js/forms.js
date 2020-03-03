@@ -186,7 +186,7 @@ jQuery( document ).ready( function() {
 
 		function iformat( icon ) {
 			var originalOption = icon.element;
-			return $('<span><i class="' + $(originalOption).data('icon') + '"></i> ' + icon.text + '</span>');
+			return jQuery('<span><i class="' + jQuery(originalOption).data('icon') + '"></i> ' + icon.text + '</span>');
 		}
 
 		wp.ajax.send( 'fmwp_get_icons', {

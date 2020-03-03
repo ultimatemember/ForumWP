@@ -1,4 +1,5 @@
 @import "color"
+@import "mixins"
 
 
 #wp-admin-bar-fmwp_edit_topic > .ab-item .ab-icon:before
@@ -48,6 +49,10 @@ body.post-type-fmwp_topic .wp-list-table
       -webkit-box-sizing: border-box
       &.fmwp-notification-is-active
         color: #46b450
+
+
+#fmwp-settings-wrap
+  +flex( column, flex-start, stretch, nowrap )
 
 
 .fmwp-wrap

@@ -432,6 +432,19 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 
 		/**
+		 * @param $current_tab
+		 * @param $current_subtab
+		 *
+		 * @return bool
+		 */
+		function section_is_custom( $current_tab, $current_subtab ) {
+			$custom_section = in_array( $current_tab, apply_filters( 'fmwp_settings_custom_tabs', array() ) )
+			                  || in_array( $current_subtab, apply_filters( 'fmwp_settings_custom_subtabs', array(), $current_tab ) );
+			return $custom_section;
+		}
+
+
+		/**
 		 * Get settings section
 		 *
 		 * @param string $tab
@@ -590,7 +603,10 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			$i = 0;
 			$subtabs = '';
 			foreach ( $this->config[ $tab ]['sections'] as $slug => $subtab ) {
-				if ( empty( $subtab['fields'] ) ) {
+
+				$custom_section = FMWP()->admin()->settings()->section_is_custom( $current_tab, $slug );
+
+				if ( ! $custom_section && empty( $subtab['fields'] ) ) {
 					continue;
 				}
 

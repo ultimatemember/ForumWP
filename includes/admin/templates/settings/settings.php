@@ -27,7 +27,7 @@ $current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] )
 	 */
 	do_action( "fmwp_before_settings_{$current_tab}_{$current_subtab}_content" );
 
-	if ( in_array( $current_tab, apply_filters('fmwp_settings_custom_tabs', array( 'install_info' ) ) ) || in_array( $current_subtab, apply_filters( 'fmwp_settings_custom_subtabs', array(), $current_tab ) ) ) {
+	if ( FMWP()->admin()->settings()->section_is_custom( $current_tab, $current_subtab ) ) {
 
 		/**
 		 * FMWP hook

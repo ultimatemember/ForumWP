@@ -64,7 +64,7 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'photos',
 							'url'           => fmwp_url . 'modules/photos/',
 						),
-						'migration'        => array(
+						'migration'     => array(
 							'title'         => __( 'Migration', 'forumwp' ),
 							'description'   => __( 'Ability to migration forums, topics and replies from bbPress', 'forumwp' ),
 							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'migration',

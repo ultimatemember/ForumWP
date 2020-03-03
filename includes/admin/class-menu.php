@@ -165,7 +165,9 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 
 			$settings_struct = FMWP()->admin()->settings()->get_settings( $current_tab, $current_subtab );
 
-			if ( empty( $settings_struct ) ) {
+			$custom_section = FMWP()->admin()->settings()->section_is_custom( $current_tab, $current_subtab );
+
+			if ( ! $custom_section && empty( $settings_struct ) ) {
 				FMWP()->admin()->js_redirect( add_query_arg( array( 'page' => 'forumwp-settings' ), admin_url( 'admin.php' ) ) );
 			}
 
