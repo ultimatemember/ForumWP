@@ -417,8 +417,8 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 				if ( empty( $this->classes[ strtolower( $class ) ] ) ) {
 					/**
-					 * @var $class fmwpa\fmwp_private_replies\Init
-					 * @var $class fmwpa\fmwp_vote\Init
+					 * @var $class fmwpm\private_replies\Init
+					 * @var $class fmwpm\votes\Init
 					 */
 					$this->classes[ strtolower( $class ) ] = $class::instance();
 				}

@@ -22,7 +22,7 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		function __construct() {
 			add_action( 'admin_menu',  array( &$this, 'menu' ) );
 
-			add_action( 'admin_body_class', array( &$this, 'selected_menu' ) );
+			add_filter( 'admin_body_class', array( &$this, 'selected_menu' ), 10, 1 );
 			add_filter( 'submenu_file', array( &$this, 'wp_admin_submenu_filter' ) );
 		}
 
@@ -91,7 +91,7 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		/**
 		 * Made selected ForumWP menu on Add/Edit CPT and Term Taxonomies
 		 */
-		function selected_menu() {
+		function selected_menu( $classes ) {
 			global $submenu, $pagenow;
 
 			if ( isset( $submenu['forumwp'] ) ) {
@@ -105,6 +105,8 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 
 				add_filter( 'submenu_file', array( &$this, 'change_submenu_file' ), 200, 2 );
 			}
+
+			return $classes;
 		}
 
 
