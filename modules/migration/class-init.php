@@ -29,6 +29,12 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 
 		/**
+		 * @var array
+		 */
+		private $reply_nesting_flow = [];
+
+
+		/**
 		 * @var
 		 */
 		private static $instance;
@@ -339,7 +345,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 						success: function( response ) {
 							fmwp_add_migration_log( response.message );
 
-							//window.location = '';
+							window.location = '';
 						},
 						error: function() {
 							fmwp_wrong_ajax();
@@ -610,12 +616,6 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			$parent_forum = ! empty( $topic->post_parent ) ? $topic->post_parent : FMWP()->options()->get( 'default_forum' );
 			$parent_forum = ! empty( $parent_forum ) ? $parent_forum : 0;
 
-//			if( $parent_forum != 0 ) {
-//				$parent_forum_title = get_post( $parent_forum );
-//				$parent_forum = get_page_by_title($parent_forum_title->post_title, OBJECT, 'fmwp_forum');
-//				$parent_forum = $parent_forum->ID;
-//			}
-
 			$new_data = array(
 				'post_type'         => 'fmwp_topic',
 				'post_parent'       => 0,
@@ -655,9 +655,11 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 								'parent'      => 0,
 								'slug'        => $tag->slug,
 							) );
+
+							update_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', $tag_id->term_id );
 						}
 
-						wp_set_post_terms( $fmwp_topic_id, $tag_id, 'fmwp_topic_tag' );
+						wp_set_post_terms( $fmwp_topic_id, $tag_id->term_id, 'fmwp_topic_tag' );
 					}
 				}
 			}
@@ -714,11 +716,13 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * @param \WP_Term $tag
 		 */
 		function migrate_topic_tag( $tag ) {
-			wp_insert_term( $tag->name, 'fmwp_topic_tag', array(
+			$new_tag = wp_insert_term( $tag->name, 'fmwp_topic_tag', array(
 				'description' => $tag->description,
 				'parent'      => 0,
 				'slug'        => $tag->slug,
 			) );
+
+			update_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', $new_tag->term_id );
 		}
 
 
@@ -762,6 +766,45 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 
 		/**
+		 * @param $reply_id
+		 *
+		 * @return mixed
+		 */
+		function fill_parent_flow( $reply_id ) {
+			$parent_reply_id = get_post_meta( $reply_id, '_bbp_reply_to', true );
+			$this->reply_nesting_flow[] = $parent_reply_id;
+
+			if ( ! in_array( '', $this->reply_nesting_flow ) ) {
+				$parent_reply_id = $this->fill_parent_flow( $parent_reply_id );
+			}
+
+			return $parent_reply_id;
+		}
+
+
+		/**
+		 * @param $reply_id
+		 *
+		 * @return int
+		 */
+		function get_parent_reply( $reply_id ) {
+			$this->reply_nesting_flow = [];
+
+			$this->fill_parent_flow( $reply_id );
+
+			$this->reply_nesting_flow = array_reverse( $this->reply_nesting_flow );
+
+			if ( isset( $this->reply_nesting_flow[2] ) ) {
+				return $this->reply_nesting_flow[2];
+			} elseif ( isset( $this->reply_nesting_flow[1] ) ) {
+				return $this->reply_nesting_flow[1];
+			} else {
+				return 0;
+			}
+		}
+
+
+		/**
 		 * @param \WP_Post $reply
 		 *
 		 * @return int|mixed|\WP_Error
@@ -798,12 +841,12 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			}
 
 			$post_parent = 0;
-			$parent_reply_id = get_post_meta( $reply->ID, '_bbp_reply_to', true );
-			if ( ! empty( $parent_reply_id ) ) {
-				$reply_parent = get_post( $parent_reply_id );
+			$post_parent_id = $this->get_parent_reply( $reply->ID );
+			if ( ! empty( $post_parent_id ) ) {
+				$reply_parent = get_post( $post_parent_id );
 
 				if ( ! is_wp_error( $reply_parent ) && $reply_parent->post_type = 'reply' ) {
-				    $post_parent = $this->migrate_reply( $reply_parent );
+					$post_parent = $this->migrate_reply( $reply_parent );
 				}
 			}
 
