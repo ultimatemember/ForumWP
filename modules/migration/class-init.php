@@ -646,20 +646,26 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
 				$topic_tags = wp_get_post_terms( $topic->ID, 'topic-tag', array( 'fields' => 'all' ) );
-				if ( ! empty( $topic_tags ) ) {
+
+				if ( ! empty( $topic_tags ) && ! is_wp_error( $topic_tags ) ) {
 					foreach ( $topic_tags as $tag ) {
 						$tag_id = get_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', true );
 						if ( empty( $tag_id ) ) {
-							$tag_id = wp_insert_term( $tag->term_name, 'fmwp_topic_tag', array(
+							$new_tag = wp_insert_term( $tag->name, 'fmwp_topic_tag', array(
 								'description' => $tag->description,
 								'parent'      => 0,
 								'slug'        => $tag->slug,
 							) );
 
-							update_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', $tag_id->term_id );
+							if ( ! is_wp_error( $new_tag ) && isset( $new_tag['term_id'] ) ) {
+								$tag_id = $new_tag['term_id'];
+								update_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', $tag_id );
+							}
 						}
 
-						wp_set_post_terms( $fmwp_topic_id, $tag_id->term_id, 'fmwp_topic_tag' );
+						if ( ! empty( $tag_id ) ) {
+							wp_set_post_terms( $fmwp_topic_id, [ absint( $tag_id ) ], 'fmwp_topic_tag' );
+						}
 					}
 				}
 			}
@@ -716,13 +722,20 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * @param \WP_Term $tag
 		 */
 		function migrate_topic_tag( $tag ) {
+			$tag_id = get_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', true );
+			if ( ! empty( $tag_id ) ) {
+				return;
+			}
+
 			$new_tag = wp_insert_term( $tag->name, 'fmwp_topic_tag', array(
 				'description' => $tag->description,
 				'parent'      => 0,
 				'slug'        => $tag->slug,
 			) );
 
-			update_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', $new_tag->term_id );
+			if ( ! is_wp_error( $new_tag ) && isset( $new_tag['term_id'] ) ) {
+				update_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', $new_tag['term_id'] );
+			}
 		}
 
 
