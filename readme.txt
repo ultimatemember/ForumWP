@@ -4,8 +4,8 @@ Plugin URI: https://forumwpplugin.com/
 Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 5.6
-Requires at least: 4.7
-Tested up to: 5.2
+Requires at least: 5.0
+Tested up to: 5.4
 Stable tag: 1.0.8
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
@@ -46,11 +46,16 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 1.0.8: February xx, 2020 =
+= 1.0.8: April 1, 2020 =
 
-* Added hooks for customize forums list columns' title
-* Fixed displaying embed content in Forum page
-* Fixed admin forms CSS
+* Added: Migration module to migrate bbPress to ForumWP
+* Added: Hooks for customize forums list columns' title
+* Added: *.pot file for the translationsin JS files
+* Added: Compatibility with UM:Social Activity and creating activity post on reply created
+* Fixed: Displaying embed content in Forum page
+* Fixed: Admin forms CSS
+* Fixed: Compatibility with themes without page.php template
+* Fixed: Admin bar classes
 
 = 1.0.7: November 13, 2019 =
 

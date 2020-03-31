@@ -468,7 +468,9 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					}
 				}
 
-				wp_insert_post( $new_data );
+				$forum_id = wp_insert_post( $new_data );
+
+				update_post_meta( $forum->ID, 'fmwp_migration_forum_id', $forum_id );
 			}
 		}
 
@@ -605,9 +607,14 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			$type_order = FMWP()->common()->get_type_order( $topic_type );
 
-
 			$parent_forum = ! empty( $topic->post_parent ) ? $topic->post_parent : FMWP()->options()->get( 'default_forum' );
 			$parent_forum = ! empty( $parent_forum ) ? $parent_forum : 0;
+
+//			if( $parent_forum != 0 ) {
+//				$parent_forum_title = get_post( $parent_forum );
+//				$parent_forum = get_page_by_title($parent_forum_title->post_title, OBJECT, 'fmwp_forum');
+//				$parent_forum = $parent_forum->ID;
+//			}
 
 			$new_data = array(
 				'post_type'         => 'fmwp_topic',
@@ -654,6 +661,8 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					}
 				}
 			}
+
+			update_post_meta( $topic->ID, 'fmwp_migration_topic_id', $fmwp_topic_id );
 		}
 
 
@@ -763,92 +772,40 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				return $reply_exists;
 			}
 
+			$forum_id = get_post_meta( $reply->ID, '_bbp_forum_id', true );
+			if ( empty( $forum_id ) || $forum_id == $reply->ID ) {
+				return 0;
+			}
+
+			$forum_id = get_post_meta( $forum_id, 'fmwp_migration_forum_id', true );
+			if ( empty( $forum_id ) ) {
+				return 0;
+			}
+
 			$topic_id = get_post_meta( $reply->ID, '_bbp_topic_id', true );
 			if ( empty( $topic_id ) || $topic_id == $reply->ID ) {
 				return 0;
 			}
 
-			$post_parent = 0;
-			if ( $reply->post_parent != 0 ) {
-				$reply_parent = get_post( $reply->post_parent );
-				if ( $reply_parent->post_type == 'reply' ) {
-				    $post_parent = $this->migrate_parent_reply( $reply_parent );
-				}
-			}
-
-			$post_status = $reply->post_status;
-			if ( $reply->post_status == 'spam' ) {
-				$post_status = 'fmwp_spam';
-			}
-
-			$forum_id = get_post_meta( $reply->ID, '_bbp_forum_id', true );
-			$parent_forum = ! empty( $forum_id ) ? $forum_id : FMWP()->options()->get( 'default_forum' );
-			$parent_forum = ! empty( $parent_forum ) ? $parent_forum : 0;
-
-			$topic_title = get_the_title( $topic_id );
-			$title = sprintf( __( 'Reply To: %s', 'forumwp' ), $topic_title );
-
-			$new_data = array(
-				'post_type'         => 'fmwp_reply',
-				'post_parent'       => $post_parent,
-				'post_title'        => $title,
-				'post_content'      => $reply->post_content,
-				'post_excerpt'      => $reply->post_excerpt,
-				'post_status'       => $post_status,
-				'post_date'         => $reply->post_date,
-				'post_date_gmt'     => $reply->post_date_gmt,
-				'post_modified'     => $reply->post_modified,
-				'post_modified_gmt' => $reply->post_modified_gmt,
-				'meta_input'        => array(
-					'fmwp_likes'            => array(),
-					'fmwp_likes_count'      => 0,
-					'fmwp_forum'            => $parent_forum,
-					'fmwp_topic'            => $topic_id,
-					'fmwp_original_content' => $reply->post_content,
-					'fmwp_last_update'      => strtotime( $reply->post_modified ),
-				),
-			);
-
-			$reply_id = wp_insert_post( $new_data, true );
-
-			update_post_meta( $reply->ID, 'fmwp_reply_migration_id', $reply_id );
-
-			return $reply_id;
-		}
-
-
-		/**
-		 * @param \WP_Post $reply
-		 *
-		 * @return int|mixed|\WP_Error
-		 */
-		function migrate_parent_reply( $reply ) {
-			$reply_exists = get_post_meta( $reply->ID, 'fmwp_reply_migration_id', true );
-			if ( ! empty( $reply_exists ) ) {
-				return $reply_exists;
-			}
-
-			$topic_id = get_post_meta( $reply->ID, '_bbp_topic_id', true );
+			$topic_id = get_post_meta( $topic_id, 'fmwp_migration_topic_id', true );
 			if ( empty( $topic_id ) ) {
 				return 0;
 			}
 
-			$post_parent = 0;
-			if ( $reply->post_parent != 0 ) {
-				$reply_parent = get_post( $reply->post_parent );
-				if ( $reply_parent->post_type == 'reply' ) {
-				    $post_parent = $this->migrate_parent_reply( $reply_parent );
-				}
-			}
-
 			$post_status = $reply->post_status;
 			if ( $reply->post_status == 'spam' ) {
 				$post_status = 'fmwp_spam';
 			}
 
-			$forum_id = get_post_meta( $reply->ID, '_bbp_forum_id', true );
-			$parent_forum = ! empty( $forum_id ) ? $forum_id : FMWP()->options()->get( 'default_forum' );
-			$parent_forum = ! empty( $parent_forum ) ? $parent_forum : 0;
+			$post_parent = 0;
+			$parent_reply_id = get_post_meta( $reply->ID, '_bbp_reply_to', true );
+			if ( ! empty( $parent_reply_id ) ) {
+				$reply_parent = get_post( $parent_reply_id );
+
+				if ( ! is_wp_error( $reply_parent ) && $reply_parent->post_type = 'reply' ) {
+				    $post_parent = $this->migrate_reply( $reply_parent );
+				}
+			}
 
 			$topic_title = get_the_title( $topic_id );
 			$title = sprintf( __( 'Reply To: %s', 'forumwp' ), $topic_title );
@@ -867,7 +824,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'meta_input'        => array(
 					'fmwp_likes'            => array(),
 					'fmwp_likes_count'      => 0,
-					'fmwp_forum'            => $parent_forum,
+					'fmwp_forum'            => $forum_id,
 					'fmwp_topic'            => $topic_id,
 					'fmwp_original_content' => $reply->post_content,
 					'fmwp_last_update'      => strtotime( $reply->post_modified ),
@@ -890,7 +847,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			global $wpdb;
 
-			$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key = 'fmwp_migration_cat_id' OR meta_key = 'fmwp_reply_migration_id'" );
+			$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key = 'fmwp_migration_cat_id' OR meta_key = 'fmwp_reply_migration_id' OR meta_key = 'fmwp_migration_forum_id' OR meta_key = 'fmwp_migration_topic_id'" );
 
 			wp_send_json_success( array( 'message' => __( 'Migration finished', 'forumwp' ) ) );
 		}
