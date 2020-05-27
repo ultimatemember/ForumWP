@@ -99,7 +99,7 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 				<?php } ?>
 			<?php } ?>
 			<span class="fmwp-topic-info">
-				<?php if ( ! empty( FMWP()->options()->get( 'show_forum' ) ) ) { ?>
+				<?php if ( ! empty( FMWP()->options()->get( 'show_forum' ) ) && ! empty( $forum ) ) { ?>
 					<a href="<?php echo esc_attr( $forum_link ) ?>" title="<?php echo esc_attr( $forum->post_title ) ?>" class="fmwp-topic-forum-link">
 						<?php echo $forum->post_title ?>
 					</a>
