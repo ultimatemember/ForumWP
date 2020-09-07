@@ -109,12 +109,16 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 		 */
 		function change_replies_query( $args, $orderby ) {
 			if ( $orderby === 'likes' ) {
-				$args['meta_query'] = array(
+				if ( ! isset( $args['meta_query'] ) ) {
+					$args['meta_query'] = array();
+				}
+
+				$args['meta_query'] = array_merge( $args['meta_query'], array(
 					'likes' => array(
 						'key'     => 'fmwp_likes_count',
 						'compare' => 'EXISTS',
 					),
-				);
+				) );
 			}
 
 			return $args;
@@ -129,12 +133,16 @@ if ( ! class_exists( 'fmwpm\likes\Init' ) ) {
 		 */
 		function change_topics_query( $args, $orderby ) {
 			if ( $orderby === 'likes' ) {
-				$args['meta_query'] = array(
+				if ( ! isset( $args['meta_query'] ) ) {
+					$args['meta_query'] = array();
+				}
+
+				$args['meta_query'] = array_merge( $args['meta_query'], array(
 					'likes' => array(
 						'key'     => 'fmwp_likes_count',
 						'compare' => 'EXISTS',
 					),
-				);
+				) );
 			}
 
 			return $args;
