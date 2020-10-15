@@ -340,11 +340,6 @@
         text-align: center;
         padding-right: 5px;
         box-sizing: border-box; }
-      .fmwp-archive-topics-wrapper .fmwp-topics-wrapper-heading .fmwp-topic-head-line .fmwp-topic-col-likes {
-        width: 50px;
-        text-align: center;
-        padding-right: 5px;
-        box-sizing: border-box; }
       .fmwp-archive-topics-wrapper .fmwp-topics-wrapper-heading .fmwp-topic-head-line .fmwp-topic-col-views {
         width: 50px;
         text-align: center;
@@ -357,8 +352,6 @@
         box-sizing: border-box; }
       .fmwp-archive-topics-wrapper .fmwp-topics-wrapper-heading .fmwp-topic-head-line.fmwp-topic-col-topic {
         width: calc( 100% - 237px); }
-    .fmwp-archive-topics-wrapper .fmwp-topics-wrapper-heading.fmwp-likes-enabled .fmwp-topic-head-line.fmwp-topic-col-topic {
-      width: calc( 100% - 287px); }
   .fmwp-archive-topics-wrapper .fmwp-topics-wrapper {
     display: flex;
     flex-direction: column;
@@ -495,11 +488,6 @@
             margin-right: 5px;
             width: 45px;
             font-size: 0.9em; }
-          .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-statistics-data .fmwp-topic-likes {
-            text-align: center;
-            margin-right: 5px;
-            width: 45px;
-            font-size: 0.9em; }
           .fmwp-archive-topics-wrapper .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-statistics-data .fmwp-topic-views {
             text-align: center;
             margin-right: 5px;
@@ -553,14 +541,10 @@
         display: inline; }
     .fmwp-archive-topics-wrapper .fmwp-topics-wrapper > :first-child {
       padding: 6px 0 9px 0; }
-    .fmwp-archive-topics-wrapper .fmwp-topics-wrapper.fmwp-likes-enabled .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data {
-      width: calc( 100% - 287px); }
   .fmwp-archive-topics-wrapper.fmwp-unlogged-data .fmwp-topics-wrapper-heading {
     padding: 0 0 5px 0; }
     .fmwp-archive-topics-wrapper.fmwp-unlogged-data .fmwp-topics-wrapper-heading .fmwp-topic-col-topic {
       width: calc( 100% - 232px); }
-    .fmwp-archive-topics-wrapper.fmwp-unlogged-data .fmwp-topics-wrapper-heading.fmwp-likes-enabled .fmwp-topic-col-topic {
-      width: calc( 100% - 282px); }
     .fmwp-archive-topics-wrapper.fmwp-unlogged-data .fmwp-topics-wrapper-heading .fmwp-topic-col-updated {
       padding: 0;
       width: 65px; }
@@ -570,10 +554,6 @@
       width: calc( 100% - 232px); }
     .fmwp-archive-topics-wrapper.fmwp-unlogged-data .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-statistics-data .fmwp-topic-last-upgrade {
       margin: 0; }
-  .fmwp-archive-topics-wrapper.fmwp-unlogged-data .fmwp-topics-wrapper.fmwp-likes-enabled .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-primary-data {
-    width: calc( 100% - 282px); }
-  .fmwp-archive-topics-wrapper.fmwp-unlogged-data .fmwp-topics-wrapper.fmwp-likes-enabled .fmwp-topic-actions {
-    display: none; }
   .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head .fmwp-create-topic {
     margin-bottom: 5px; }
   .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-list-head .fmwp-topics-search {
@@ -662,14 +642,9 @@
           .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-statistics-data .fmwp-topic-replies-count {
             margin-right: 10px;
             width: auto; }
-          .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-statistics-data .fmwp-topic-likes {
-            margin-right: 10px;
-            width: auto; }
           .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-statistics-data .fmwp-topic-views {
             margin: 0 5px 0 0;
             width: auto; }
-  .fmwp-archive-topics-wrapper.fmwp-ui-xs .fmwp-topics-wrapper.fmwp-likes-enabled .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-row-line.fmwp-topic-primary-data {
-    width: 100%; }
 
 .fmwp-topics-list-footer {
   display: flex;

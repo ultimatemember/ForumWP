@@ -7,7 +7,7 @@ $wp_query->query_vars['fmwp_forums_list_js'] = array(
 );
 
 FMWP()->get_template_part( 'js/forums-list' );
-$unlogged_class = FMWP()->shortcodes()->unlogged_class();
+$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 
 $align = '';
 if ( isset( $fmwp_forums_list_args['search'] ) && 'yes' === $fmwp_forums_list_args['search'] ) {
@@ -55,4 +55,4 @@ $order = ! empty( $fmwp_forums_list_args['order'] ) ? $fmwp_forums_list_args['or
 <div class="clear"></div>
 
 <?php //Forums dropdown actions wrapper
-FMWP()->shortcodes()->dropdown_menu( '.fmwp-forum-actions-dropdown', 'click' );
+FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-forum-actions-dropdown', 'click' );

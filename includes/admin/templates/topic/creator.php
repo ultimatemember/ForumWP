@@ -5,22 +5,22 @@ global $post, $post_id;
 $author_id = $post->post_author;
 $author = get_userdata( $author_id );
 
-$topics = get_posts( array(
+$topics = get_posts( [
 	'post_type'         => 'fmwp_topic',
 	'post_status'       => 'publish',
 	'posts_per_page'    => -1,
 	'fields'            => 'ids',
 	'author'            =>  $author_id,
-) );
+] );
 $topics_count = ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
 
-$replies = get_posts( array(
+$replies = get_posts( [
 	'post_type'         => 'fmwp_reply',
 	'post_status'       => 'publish',
 	'posts_per_page'    => -1,
 	'fields'            => 'ids',
 	'author'            =>  $author_id,
-) );
+] );
 $replies_count = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0; ?>
 
 <div class="fmwp-metabox">

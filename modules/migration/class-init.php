@@ -11,7 +11,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 	/**
 	 * Class Init
 	 *
-	 * @package fmwpm\likes
+	 * @package fmwpm\migration
 	 */
 	final class Init {
 
@@ -379,7 +379,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * Get forums count
 		 */
 		function get_forums_count() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			global $wpdb;
 			$forums_count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'forum'" );
@@ -393,7 +393,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 *
 		 */
 		function fmwp_run_migration_forums_bbpress() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
@@ -543,7 +543,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * Get topics count
 		 */
 		function get_topics_count() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			global $wpdb;
 			$topics_count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'topic'" );
@@ -556,7 +556,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 *
 		 */
 		function fmwp_run_migration_topics_bbpress() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
@@ -629,8 +629,6 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'post_modified_gmt' => $topic->post_modified_gmt,
 				'meta_input'        => array(
 					'fmwp_last_update'      => $last_update,
-					'fmwp_likes'            => array(),
-					'fmwp_likes_count'      => 0,
 					'fmwp_views'            => 0,
 					'fmwp_count_replies'    => get_post_meta( $topic->ID, '_bbp_reply_count', true ),
 					'fmwp_forum'            => $parent_forum,
@@ -678,7 +676,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * Get topic tags count
 		 */
 		function get_topic_tags_count() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			$terms_count = get_terms( array(
 				'taxonomy'      => 'topic-tag',
@@ -696,7 +694,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 *
 		 */
 		function fmwp_run_migration_topic_tags_bbpress() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
@@ -743,7 +741,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * Get replies count
 		 */
 		function get_replies_count() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			global $wpdb;
 			$replies_count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'reply'" );
@@ -756,7 +754,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 *
 		 */
 		function fmwp_run_migration_replies_bbpress() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
@@ -878,8 +876,6 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'post_modified'     => $reply->post_modified,
 				'post_modified_gmt' => $reply->post_modified_gmt,
 				'meta_input'        => array(
-					'fmwp_likes'            => array(),
-					'fmwp_likes_count'      => 0,
 					'fmwp_forum'            => $forum_id,
 					'fmwp_topic'            => $topic_id,
 					'fmwp_original_content' => $reply->post_content,
@@ -899,7 +895,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * AJAX response for finishing migration
 		 */
 		function fmwp_migration_finished() {
-			FMWP()->admin()->check_ajax_nonce();
+			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			global $wpdb;
 

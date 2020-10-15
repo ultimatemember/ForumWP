@@ -6,8 +6,8 @@ $first_name = ! empty( $_POST['first_name'] ) ? $_POST['first_name'] : '';
 $last_name = ! empty( $_POST['last_name'] ) ? $_POST['last_name'] : ''; ?>
 
 <div id="fmwp-register-form-wrapper">
-	<?php if ( FMWP()->forms()->has_error( 'global' ) ) { ?>
-		<?php foreach ( FMWP()->forms()->get_errors( 'global' ) as $error ) { ?>
+	<?php if ( FMWP()->frontend()->forms()->has_error( 'global' ) ) { ?>
+		<?php foreach ( FMWP()->frontend()->forms()->get_errors( 'global' ) as $error ) { ?>
 			<span class="fmwp-register-form-notice"><?php echo $error ?></span>
 		<?php } ?>
 	<?php } ?>
@@ -17,26 +17,26 @@ $last_name = ! empty( $_POST['last_name'] ) ? $_POST['last_name'] : ''; ?>
 		<input type="hidden" name="redirect_to" value="<?php echo ! empty( $fmwp_registration_args['redirect'] ) ? esc_attr( $fmwp_registration_args['redirect'] ) : '' ?>" />
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-registration' ) ) ?>" />
 
-		<?php $login_error = FMWP()->forms()->has_error( 'user_login' ) ? 'fmwp-form-error-row' : ''; ?>
+		<?php $login_error = FMWP()->frontend()->forms()->has_error( 'user_login' ) ? 'fmwp-form-error-row' : ''; ?>
 		<p class="<?php echo $login_error ?>">
 			<label for="fmwp_user_login"><?php _e( 'Username', 'forumwp' ) ?></label>
 			<span class="fmwp-form-field-content">
 				<input type="text" id="fmwp_user_login" name="user_login" value="<?php echo esc_attr( $user_login ) ?>" />
 
 				<?php if ( ! empty( $login_error ) ) { ?>
-					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'user_login' ) ?></span>
+					<span class="fmwp-form-field-error"><?php echo FMWP()->frontend()->forms()->get_errors( 'user_login' ) ?></span>
 				<?php } ?>
 			</span>
 		</p>
 
-		<?php $email_error = FMWP()->forms()->has_error( 'user_email' ) ? 'fmwp-form-error-row' : ''; ?>
+		<?php $email_error = FMWP()->frontend()->forms()->has_error( 'user_email' ) ? 'fmwp-form-error-row' : ''; ?>
 		<p class="<?php echo $email_error ?>">
 			<label for="fmwp_user_email"><?php _e( 'Email', 'forumwp' ) ?></label>
 			<span class="fmwp-form-field-content">
 				<input type="email" id="fmwp_user_email" name="user_email" value="<?php echo esc_attr( $user_email ) ?>" />
 
 				<?php if ( ! empty( $email_error ) ) { ?>
-					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'user_email' ) ?></span>
+					<span class="fmwp-form-field-error"><?php echo FMWP()->frontend()->forms()->get_errors( 'user_email' ) ?></span>
 				<?php } ?>
 			</span>
 		</p>
@@ -59,26 +59,26 @@ $last_name = ! empty( $_POST['last_name'] ) ? $_POST['last_name'] : ''; ?>
 			</p>
 		<?php } ?>
 
-		<?php $password_error = FMWP()->forms()->has_error( 'user_pass' ) ? 'fmwp-form-error-row' : ''; ?>
+		<?php $password_error = FMWP()->frontend()->forms()->has_error( 'user_pass' ) ? 'fmwp-form-error-row' : ''; ?>
 		<p class="<?php echo $password_error ?>">
 			<label for="fmwp_user_pass"><?php _e( 'Password', 'forumwp' ) ?></label>
 			<span class="fmwp-form-field-content">
 				<input type="password" id="fmwp_user_pass" name="user_pass" value="" />
 
 				<?php if ( ! empty( $password_error ) ) { ?>
-					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'user_pass' ) ?></span>
+					<span class="fmwp-form-field-error"><?php echo FMWP()->frontend()->forms()->get_errors( 'user_pass' ) ?></span>
 				<?php } ?>
 			</span>
 		</p>
 
-		<?php $password2_error = FMWP()->forms()->has_error( 'user_pass2' ) ? 'fmwp-form-error-row' : ''; ?>
+		<?php $password2_error = FMWP()->frontend()->forms()->has_error( 'user_pass2' ) ? 'fmwp-form-error-row' : ''; ?>
 		<p class="<?php echo $password2_error ?>">
 			<label for="fmwp_user_pass2"><?php _e( 'Password Confirm', 'forumwp' ) ?></label>
 			<span class="fmwp-form-field-content">
 				<input type="password" id="fmwp_user_pass2" name="user_pass2" value="" />
 
 				<?php if ( ! empty( $password2_error ) ) { ?>
-					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'user_pass2' ) ?></span>
+					<span class="fmwp-form-field-error"><?php echo FMWP()->frontend()->forms()->get_errors( 'user_pass2' ) ?></span>
 				<?php } ?>
 			</span>
 		</p>

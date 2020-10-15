@@ -35,22 +35,11 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 		 * @since 1.0
 		 */
 		function activation() {
-
 			$this->install_process = true;
 
+			$this->single_site_activation();
 			if ( is_multisite() ) {
-				//get all blogs
-				$blogs = get_sites();
-				if ( ! empty( $blogs ) ) {
-					foreach ( $blogs as $blog ) {
-						switch_to_blog( $blog->blog_id );
-						//make activation script for each sites blog
-						$this->single_site_activation();
-						restore_current_blog();
-					}
-				}
-			} else {
-				$this->single_site_activation();
+				update_network_option( get_current_network_id(), 'fmwp_maybe_network_wide_activation', 1 );
 			}
 
 			$this->install_process = false;
@@ -72,22 +61,93 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 				update_option( 'fmwp_version', fmwp_version );
 			}
 
-
-
 			//create custom roles + upgrade capabilities
 			FMWP()->options()->set_defaults( FMWP()->config()->get( 'defaults' ) );
-			FMWP()->roles()->create_roles();
+
+			$this->create_roles();
 
 			FMWP()->user()->generate_permalinks();
 
 			$this->db_create();
 
-			FMWP()->rewrite()->reset_rules();
+			FMWP()->common()->rewrite()->reset_rules();
+		}
+
+
+		/**
+		 * Check if plugin is network activated make the first installation on all blogs
+		 *
+		 * @since 1.0
+		 */
+		function maybe_network_activation() {
+			$maybe_activation = get_network_option( get_current_network_id(), 'fmwp_maybe_network_wide_activation' );
+
+			if ( $maybe_activation ) {
+
+				delete_network_option( get_current_network_id(), 'fmwp_maybe_network_wide_activation' );
+
+				if ( is_plugin_active_for_network( fmwp_plugin ) ) {
+					// get all blogs
+					$blogs = get_sites();
+					if ( ! empty( $blogs ) ) {
+						foreach( $blogs as $blog ) {
+							switch_to_blog( $blog->blog_id );
+							//make activation script for each sites blog
+							$this->single_site_activation();
+							restore_current_blog();
+						}
+					}
+				}
+			}
+		}
+
+
+		/**
+		 * Create ForumWP roles and update capabilities
+		 *
+		 * @since 2.0
+		 */
+		function create_roles() {
+			global $wp_roles;
+
+			if ( ! class_exists( '\WP_Roles' ) ) {
+				return;
+			}
+
+			if ( ! isset( $wp_roles ) ) {
+				$wp_roles = new \WP_Roles();
+			}
+
+			$all_caps = FMWP()->config()->get( 'all_caps' );
+			$custom_roles = FMWP()->config()->get( 'custom_roles' );
+			$capabilities_map = FMWP()->config()->get( 'capabilities_map' );
+
+			foreach ( $custom_roles as $role_id => $role_title ) {
+				$wp_roles->remove_role( $role_id );
+
+				if ( empty( $capabilities_map[ $role_id ] ) ) {
+					$capabilities_map[ $role_id ] = array();
+				}
+
+				add_role( $role_id, $role_title, $capabilities_map[ $role_id ] );
+			}
+
+			foreach ( $capabilities_map as $role_id => $caps ) {
+				foreach ( array_diff( $caps, $all_caps ) as $cap ) {
+					$wp_roles->remove_cap( $role_id, $cap );
+				}
+
+				foreach ( $caps as $cap ) {
+					$wp_roles->add_cap( $role_id, $cap );
+				}
+			}
 		}
 
 
 		/**
 		 * Install Core Pages
+		 *
+		 * @since 1.0
 		 */
 		function core_pages() {
 			foreach ( FMWP()->config()->get( 'core_pages' ) as $slug => $array ) {
@@ -138,33 +198,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 
 
 		/**
-		 * Are FMWP pages installed
-		 *
-		 * @return bool
-		 */
-		function are_pages_installed() {
-			$installed = true;
-
-			$pages = FMWP()->options()->pages;
-			if ( empty( $pages ) ) {
-				$installed = false;
-			} else {
-				foreach ( $pages as $page_id ) {
-					$page = get_post( $page_id );
-
-					if ( ! isset( $page->ID ) ) {
-						$installed = false;
-						break;
-					}
-				}
-			}
-
-			return $installed;
-		}
-
-
-		/**
-		 *
+		 * @since 1.0
 		 */
 		function db_create() {
 			global $wpdb;

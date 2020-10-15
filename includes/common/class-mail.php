@@ -19,44 +19,13 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		/**
 		 * @var array
 		 */
-		var $path_by_slug = array();
+		var $paths = array();
 
 
 		/**
 		 * Mail constructor.
 		 */
 		function __construct() {
-			$this->init_paths();
-		}
-
-
-		/**
-		 * Init paths for email notifications
-		 */
-		function init_paths() {
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype filter
-			 * @title fmwp_email_templates_extends
-			 * @description Extend email templates path
-			 * @input_vars
-			 * [{"var":"$paths","type":"array","desc":"Email slug -> Template Path"}]
-			 * @change_log
-			 * ["Since: 1.0"]
-			 * @usage
-			 * <?php add_filter( 'fmwp_email_templates_extends', 'function_name', 10, 1 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'fmwp_email_templates_extends', 'my_email_templates_path_by_slug', 10, 1 );
-			 * function my_email_templates_path_by_slug( $paths ) {
-			 *     $paths['new_follower'] = extension_path . 'templates/email/';
-			 *     // your code here
-			 *     return $paths;
-			 * }
-			 * ?>
-			 */
-			$this->path_by_slug = apply_filters( 'fmwp_email_templates_extends', $this->path_by_slug );
 		}
 
 
@@ -99,33 +68,11 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			//if there isn't template at theme folder get template file from plugin dir
 			if ( ! $template ) {
-				$path = ! empty( $this->path_by_slug[ $template_name ] ) ? $this->path_by_slug[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'emails';
+				$path = ! empty( $this->paths[ $template_name ] ) ? $this->paths[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'emails';
 				$template = trailingslashit( $path ) . $template_name . '.php';
 			}
 
 			// Return what we found.
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype filter
-			 * @title fmwp_locate_email_template
-			 * @description Change email notification template path
-			 * @input_vars
-			 * [{"var":"$template","type":"string","desc":"Template Path"},
-			 * {"var":"$template_name","type":"string","desc":"Template Name"}]
-			 * @change_log
-			 * ["Since: 1.0"]
-			 * @usage
-			 * <?php add_filter( 'fmwp_locate_email_template', 'function_name', 10, 2 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'fmwp_locate_email_template', 'my_locate_email_template', 10, 2 );
-			 * function my_email_template_body_attrs( $template, $template_name ) {
-			 *     // your code here
-			 *     return $template;
-			 * }
-			 * ?>
-			 */
 			return apply_filters( 'fmwp_locate_email_template', $template, $template_name );
 		}
 
@@ -139,29 +86,6 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		function get_template( $slug, $args = array() ) {
 			$located = $this->locate_template( $slug );
 
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype filter
-			 * @title fmwp_email_template_path
-			 * @description Change email template location
-			 * @input_vars
-			 * [{"var":"$located","type":"string","desc":"Template Location"},
-			 * {"var":"$slug","type":"string","desc":"Template Key"},
-			 * {"var":"$args","type":"array","desc":"Template settings"}]
-			 * @change_log
-			 * ["Since: 1.0"]
-			 * @usage
-			 * <?php add_filter( 'fmwp_email_template_path', 'function_name', 10, 3 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'fmwp_email_template_path', 'my_email_send_subject', 10, 3 );
-			 * function my_email_send_subject( $located, $slug, $args ) {
-			 *     // your code here
-			 *     return $located;
-			 * }
-			 * ?>
-			 */
 			$located = apply_filters( 'fmwp_email_template_path', $located, $slug, $args );
 
 			if ( ! file_exists( $located ) ) {
@@ -170,51 +94,11 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			}
 
 			ob_start();
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype action
-			 * @title fmwp_before_email_template_part
-			 * @description Action before email template loading
-			 * @input_vars
-			 * [{"var":"$slug","type":"string","desc":"Email template slug"},
-			 * {"var":"$located","type":"string","desc":"Email template location"},
-			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
-			 * @change_log
-			 * ["Since: 1.0"]
-			 * @usage add_action( 'fmwp_before_email_template_part', 'function_name', 10, 3 );
-			 * @example
-			 * <?php
-			 * add_action( 'fmwp_before_email_template_part', 'my_before_email_template_part', 10, 3 );
-			 * function my_before_email_template_part( $slug, $located, $args ) {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
+
 			do_action( 'fmwp_before_email_template_part', $slug, $located, $args );
 
 			include( $located );
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype action
-			 * @title fmwp_after_email_template_part
-			 * @description Action after email template loading
-			 * @input_vars
-			 * [{"var":"$slug","type":"string","desc":"Email template slug"},
-			 * {"var":"$located","type":"string","desc":"Email template location"},
-			 * {"var":"$args","type":"array","desc":"Email template arguments"}]
-			 * @change_log
-			 * ["Since: 1.0"]
-			 * @usage add_action( 'fmwp_after_email_template_part', 'function_name', 10, 3 );
-			 * @example
-			 * <?php
-			 * add_action( 'fmwp_after_email_template_part', 'my_after_email_template_part', 10, 3 );
-			 * function my_after_email_template_part( $slug, $located, $args ) {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
+
 			do_action( 'fmwp_after_email_template_part', $slug, $located, $args );
 
 			return ob_get_clean();
@@ -243,7 +127,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 					$template_path = trailingslashit( get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR . 'emails' . $blog_id ). $template_name_file . '.php';
 					break;
 				case 'plugin':
-					$path = ! empty( $this->path_by_slug[ $template_name ] ) ? $this->path_by_slug[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'emails';
+					$path = ! empty( $this->paths[ $template_name ] ) ? $this->paths[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'emails';
 					$template_path = trailingslashit( $path ) . $template_name . '.php';
 					break;
 			}
@@ -258,27 +142,6 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @return string
 		 */
 		function get_template_filename( $template_name ) {
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype filter
-			 * @title fmwp_change_email_template_file
-			 * @description Change email notification template path
-			 * @input_vars
-			 * [{"var":"$template_name","type":"string","desc":"Template Name"}]
-			 * @change_log
-			 * ["Since: 1.0"]
-			 * @usage
-			 * <?php add_filter( 'fmwp_change_email_template_file', 'function_name', 10, 1 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'fmwp_change_email_template_file', 'my_change_email_template_file', 10, 1 );
-			 * function my_change_email_template_file( $template, $template_name ) {
-			 *     // your code here
-			 *     return $template;
-			 * }
-			 * ?>
-			 */
 			return apply_filters( 'fmwp_change_email_template_file', $template_name );
 		}
 
@@ -384,29 +247,6 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			$message = ob_get_clean();
 
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype filter
-			 * @title fmwp_email_send_message_content
-			 * @description Change email notification message content
-			 * @input_vars
-			 * [{"var":"$message","type":"string","desc":"Message Content"},
-			 * {"var":"$template","type":"string","desc":"Template Key"},
-			 * {"var":"$args","type":"string","desc":"Notification Arguments"}]
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage
-			 * <?php add_filter( 'fmwp_email_send_message_content', 'function_name', 10, 3 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'fmwp_email_send_message_content', 'my_email_send_message_content', 10, 3 );
-			 * function my_email_send_message_content( $message, $template, $args ) {
-			 *     // your code here
-			 *     return $message;
-			 * }
-			 * ?>
-			 */
 			$message = apply_filters( 'fmwp_email_template_content', $message, $slug, $args );
 
 			// Convert tags in email template

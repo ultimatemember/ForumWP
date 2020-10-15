@@ -24,8 +24,5 @@ $wpdb->query(
 	FROM {$wpdb->usermeta} 
 	WHERE meta_key = 'fmwp_latest_reply_date' OR
 		  meta_key = 'fmwp_permalink' OR 
-		  meta_key = 'fmwp_bookmarks' OR 
-		  meta_key = 'fmwp_latest_topic_date' OR 
-		  meta_key = 'fmwp_forum_subscriptions' OR 
-		  meta_key = 'fmwp_topic_subscriptions'"
+		  meta_key = 'fmwp_latest_topic_date'"
 );

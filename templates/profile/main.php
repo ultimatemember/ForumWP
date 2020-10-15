@@ -12,7 +12,7 @@ $user = get_user_by( 'ID', $user_id );
 $active_tab = get_query_var( 'fmwp_profiletab' );
 $active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
 
-$menu_items = FMWP()->profile()->get_profile_tabs( $user );
+$menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user );
 foreach ( $menu_items as $tab => $item ) {
 	if ( $item['ajax'] ) {
 		FMWP()->get_template_part( 'profile/js/' . $tab );
@@ -79,7 +79,7 @@ foreach ( $menu_items as $tab => $item ) {
 			}
 
 			$active_subtab = false;
-			$submenu_items = FMWP()->profile()->get_profile_subtabs( $user, $tab );
+			$submenu_items = FMWP()->frontend()->profile()->get_profile_subtabs( $user, $tab );
 			if ( ! empty( $submenu_items ) ) {
 				if ( $tab == $active_tab ) {
 					$slug_array = array_keys( $submenu_items );

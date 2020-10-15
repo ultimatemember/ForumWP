@@ -139,31 +139,6 @@
               color: $sub-color
               &:hover
                 color: $sub-color-hover
-            span.#{$reply}like
-              &:hover
-                color: $active-like
-              .fa-heart.far
-                display: inline
-              .fa-heart.fas
-                display: none
-              &.#{$reply}liked
-                color: $like
-                &:hover
-                  color: $active-like
-                .fa-heart.fas
-                  display: inline
-                .fa-heart.far
-                  display: none
-            span.#{$reply}bookmark
-              .fa-bookmark.far
-                display: block
-              .fa-bookmark.fas
-                display: none
-              &.#{$reply}bookmarked
-                .fa-bookmark.fas
-                  display: block
-                .fa-bookmark.far
-                  display: none
       .#{$reply}children
         margin: 0
         padding: 15px 0 0 0
@@ -405,16 +380,6 @@
         .#{$reply}data
           .#{$reply}top
             .#{$reply}head
-              @if $type == 'likes'
-                width: calc( 100% - 14px )
-              @else if $type == 'bookmarks'
-                width: calc( 100% - 11px )
-              @else
-                width: 100%
+              width: 100%
             .#{$reply}top-actions
-              @if $type == 'likes'
-                width: 14px
-              @else if $type == 'bookmarks'
-                width: 11px
-              @else
-                display: none
+              display: none

@@ -40,12 +40,6 @@ jQuery( document ).ready( function($) {
 				popup.find('input[name="fmwp-topic[title]"]').val( data.title );
 				popup.find('input[name="fmwp-topic[tags]"]').val( data.tags );
 
-				if ( data.subscribe ) {
-					popup.find('input[name="fmwp-topic[subscribe]"]').prop( 'checked', true ).attr( 'checked', true );
-				} else {
-					popup.find('input[name="fmwp-topic[subscribe]"]').prop( 'checked', false ).attr( 'checked', false );
-				}
-
 				if ( typeof tinymce != "undefined" ) {
 					var editor = tinymce.get( 'fmwptopiccontent' );
 					if( editor && editor instanceof tinymce.Editor ) {
@@ -69,51 +63,6 @@ jQuery( document ).ready( function($) {
 				});
 
 				popup.data( 'fmwp-target', 'forum-page' );
-
-				fmwp_set_busy( 'individual_forum', false );
-			},
-			error: function( data ) {
-				console.log( data );
-				$(this).fmwp_notice({
-					message: data,
-					type: 'error'
-				});
-
-				fmwp_set_busy( 'individual_forum', false );
-			}
-		});
-	});
-
-
-	$( document.body ).on( 'click', '.fmwp-forum-subscribe', function(e) {
-		e.preventDefault();
-
-		if ( fmwp_is_busy( 'individual_forum' ) ) {
-			return;
-		}
-
-		var obj = $(this);
-		var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');
-		var action = $(this).hasClass('fmwp-forum-subscribed') ? 'unsubscribe' : 'subscribe';
-
-		fmwp_set_busy( 'individual_forum', true );
-		wp.ajax.send( 'fmwp_subscribe_forum', {
-			data: {
-				forum_id: forum_id,
-				subscribe_action: action,
-				nonce: fmwp_front_data.nonce
-			},
-			success: function( data ) {
-				if ( action === 'unsubscribe' ) {
-					obj.removeClass('fmwp-forum-subscribed');
-					obj.tipsy("hide");
-					obj.removeClass('fmwp-forum-subscribed');
-					obj.attr( 'title', obj.data('on_title') ).attr( 'original-title', obj.data('on_title') );
-				} else if ( action === 'subscribe' ) {
-					obj.addClass('fmwp-forum-subscribed');
-					obj.tipsy("hide");
-					obj.attr( 'title', obj.data('off_title') ).attr( 'original-title', obj.data('off_title') );
-				}
 
 				fmwp_set_busy( 'individual_forum', false );
 			},

@@ -20,12 +20,18 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * Common constructor.
 		 */
 		function __construct() {
-			//run hook for extensions init
-			add_action( 'plugins_loaded', array( &$this, 'core_loaded' ), -19 );
-			add_action( 'fmwp_core_loaded', array( FMWP()->modules(), 'load_modules' ), 1 );
 
-			add_action( 'init',  array( &$this, 'create_post_types' ), 1 );
-			add_action( 'init',  array( &$this, 'register_post_statuses' ), 2 );
+			//run hook for extensions init
+			add_action( 'plugins_loaded', [ &$this, 'on_plugins_loaded' ], -19 );
+
+			// loading modules when forumwp is loaded
+			add_action( 'forumwp_loaded', [ FMWP()->modules(), 'load_modules' ], 1 );
+
+			add_action( 'init', [ $this, 'init' ], 0 );
+
+
+
+
 
 			//add_action( 'template_redirect', array( &$this, 'remove_wpautop' ), 9999 );
 
@@ -46,6 +52,134 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 
 		/**
+		 * Create classes' instances where __construct isn't empty for hooks init
+		 *
+		 * @used-by \FMWP::includes()
+		 */
+		function includes() {
+			$this->rewrite();
+			$this->forum();
+			$this->topic();
+			$this->reply();
+		}
+
+
+		/**
+		 * Loaded core hook for external integrations
+		 */
+		function on_plugins_loaded() {
+			do_action( 'forumwp_loaded' );
+		}
+
+
+		/**
+		 *
+		 * @uses Common::set_variables()
+		 * @uses Common::localize()
+		 */
+		function init() {
+			do_action( 'before_forumwp_init' );
+
+			$this->set_variables();
+			$this->localize();
+
+			$this->create_post_types();
+			$this->register_post_statuses();
+
+			do_action( 'forumwp_init' );
+		}
+
+
+		/**
+		 * @used-by Common::init()
+		 */
+		function set_variables() {
+			if ( get_option( 'permalink_structure' ) ) {
+				FMWP()->is_permalinks = true;
+			}
+
+			$this->mail()->paths = apply_filters( 'fmwp_email_templates_extends', [] );
+
+			FMWP()->templates_path = fmwp_path . 'templates' . DIRECTORY_SEPARATOR;
+			FMWP()->theme_templates = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR;
+		}
+
+
+		/**
+		 * Loading FMWP textdomain, 'forumwp' by default
+		 *
+		 * @used-by Common::init()
+		 */
+		function localize() {
+			$language_locale = ( get_locale() != '' ) ? get_locale() : 'en_US';
+
+			$language_locale = apply_filters( 'fmwp_language_locale', $language_locale );
+
+			$language_domain = apply_filters( 'fmwp_language_textdomain', 'forumwp' );
+
+			$language_file = WP_LANG_DIR . DIRECTORY_SEPARATOR . 'plugins' . DIRECTORY_SEPARATOR . $language_domain . '-' . $language_locale . '.mo';
+
+			$language_file = apply_filters( 'fmwp_language_file', $language_file );
+
+			load_textdomain( $language_domain, $language_file );
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Rewrite
+		 */
+		function rewrite() {
+			if ( empty( FMWP()->classes['fmwp\common\rewrite'] ) ) {
+				FMWP()->classes['fmwp\common\rewrite'] = new Rewrite();
+			}
+
+			return FMWP()->classes['fmwp\common\rewrite'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Mail
+		 */
+		function mail() {
+			if ( empty( FMWP()->classes['fmwp\common\mail'] ) ) {
+				FMWP()->classes['fmwp\common\mail'] = new Mail();
+			}
+
+			return FMWP()->classes['fmwp\common\mail'];
+		}
+
+
+		/**
+		 * @since 1.1
+		 *
+		 * @return Filesystem
+		 */
+		function filesystem() {
+			if ( empty( FMWP()->classes['fmwp\common\filesystem'] ) ) {
+				FMWP()->classes['fmwp\common\filesystem'] = new Filesystem();
+			}
+			return FMWP()->classes['fmwp\common\filesystem'];
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Options
+		 */
+		function options() {
+			if ( empty( FMWP()->classes['fmwp\common\options'] ) ) {
+				FMWP()->classes['fmwp\common\options'] = new Options();
+			}
+			return FMWP()->classes['fmwp\common\options'];
+		}
+
+
+		/**
 		 * @param array $meta
 		 * @param \WP_User $user
 		 * @param bool $update
@@ -54,7 +188,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 */
 		function update_user_permalink( $meta, $user, $update ) {
 			$meta['fmwp_permalink'] = FMWP()->user()->get_unique_permalink( $user );
-
 			return $meta;
 		}
 
@@ -81,14 +214,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$count = $wpdb->get_var( "SELECT COUNT(*) FROM $wpdb->posts $where" );
 
 			return $count;
-		}
-
-
-		/**
-		 * Loaded core hook for external integrations
-		 */
-		function core_loaded() {
-			do_action( 'fmwp_core_loaded' );
 		}
 
 
@@ -150,7 +275,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$post = get_post( $post_id );
 
 			if ( $post->post_type == 'fmwp_reply' ) {
-				$topic_id = FMWP()->reply()->get_topic_id( $post_id );
+				$topic_id = FMWP()->common()->reply()->get_topic_id( $post_id );
 				$topic = get_post( $topic_id );
 			} elseif ( $post->post_type == 'fmwp_topic' ) {
 				$topic_id = $post_id;
@@ -166,7 +291,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 					$send = apply_filters( 'fmwp_send_mention_email', true, $post_id, $post );
 					if ( $send ) {
-						FMWP()->mail()->send( $userdata->user_email, 'mention', array(
+						FMWP()->common()->mail()->send( $userdata->user_email, 'mention', array(
 							'topic_url'     => get_permalink( $topic_id ),
 							'topic_title'   => $topic->post_title,
 							'post_content'  => $post->post_content,
@@ -264,16 +389,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 
 		/**
-		 * Remove wpautop filter for post content if it's FMWP core page
-		 */
-		/*function remove_wpautop() {
-			if ( FMWP()->rewrite()->is_core_page( 'profile' ) ) {
-				remove_filter( 'the_content', 'wpautop' );
-			}
-		}*/
-
-
-		/**
 		 * Create CPT & Taxonomies
 		 */
 		function create_post_types() {
@@ -327,11 +442,68 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @return int
 		 */
 		function get_type_order( $type ) {
-			if ( ! in_array( $type, array_keys( FMWP()->topic()->types ) ) ) {
+			if ( ! in_array( $type, array_keys( FMWP()->common()->topic()->types ) ) ) {
 				return 0;
 			}
 
-			return FMWP()->topic()->types[ $type ]['order'];
+			return FMWP()->common()->topic()->types[ $type ]['order'];
+		}
+
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @return Forum_Category
+		 */
+		function forum_category() {
+			if ( empty( FMWP()->classes['fmwp\common\forum_category'] ) ) {
+				FMWP()->classes['fmwp\common\forum_category'] = new Forum_Category();
+			}
+
+			return FMWP()->classes['fmwp\common\forum_category'];
+		}
+
+
+		/**
+		 * @since 2.0
+		 *
+		 * @return Forum
+		 */
+		function forum() {
+			if ( empty( FMWP()->classes['fmwp\common\forum'] ) ) {
+				FMWP()->classes['fmwp\common\forum'] = new Forum();
+			}
+
+			return FMWP()->classes['fmwp\common\forum'];
+		}
+
+
+		/**
+		 * @since 2.0
+		 *
+		 * @return Topic
+		 */
+		function topic() {
+			if ( empty( FMWP()->classes['fmwp\common\topic'] ) ) {
+				FMWP()->classes['fmwp\common\topic'] = new Topic();
+			}
+
+			return FMWP()->classes['fmwp\common\topic'];
+		}
+
+
+		/**
+		 * @since 2.0
+		 *
+		 * @return Reply
+		 */
+		function reply() {
+			if ( empty( FMWP()->classes['fmwp\common\reply'] ) ) {
+				FMWP()->classes['fmwp\common\reply'] = new Reply();
+			}
+
+			return FMWP()->classes['fmwp\common\reply'];
 		}
 	}
 }

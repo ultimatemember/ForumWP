@@ -21,82 +21,51 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 *
 		 * @var array
 		 */
-		var $list = array();
+		var $list = [];
 
 
 		/**
 		 * Notices constructor.
 		 */
 		function __construct() {
-			add_action( 'admin_init', array( &$this, 'create_list' ), 10 );
-			add_action( 'admin_notices', array( &$this, 'render_notices' ), 1 );
+			add_action( 'admin_init', [ &$this, 'create_list' ], 10 );
+			add_action( 'admin_notices', [ &$this, 'render' ], 1 );
 		}
 
 
 		/**
 		 *
+		 * @since 1.0
 		 */
 		function create_list() {
 			$this->install_core_page_notice();
 
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype action
-			 * @title fmwp_admin_create_notices
-			 * @description Add notices to wp-admin
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage add_action( 'fmwp_admin_create_notices', 'function_name', 10 );
-			 * @example
-			 * <?php
-			 * add_action( 'fmwp_admin_create_notices', 'my_admin_create_notices', 10 );
-			 * function my_admin_create_notices() {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
 			do_action( 'fmwp_admin_create_notices' );
 		}
 
 
 		/**
 		 * Render all admin notices
+		 *
+		 * @since 2.0
 		 */
-		function render_notices() {
+		function render() {
 			if ( ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
 
 			$admin_notices = $this->get_admin_notices();
 
-			$hidden = get_option( 'fmwp_hidden_admin_notices', array() );
+			$hidden = get_option( 'fmwp_hidden_admin_notices', [] );
 
-			uasort( $admin_notices, array( &$this, 'notice_priority_sort' ) );
+			uasort( $admin_notices, [ &$this, 'priority_sort' ] );
 
 			foreach ( $admin_notices as $key => $admin_notice ) {
 				if ( empty( $hidden ) || ! in_array( $key, $hidden ) ) {
-					$this->display_notice( $key );
+					$this->display( $key );
 				}
 			}
 
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype action
-			 * @title fmwp_admin_after_main_notices
-			 * @description Insert some content after main admin notices
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage add_action( 'fmwp_admin_after_main_notices', 'function_name', 10 );
-			 * @example
-			 * <?php
-			 * add_action( 'fmwp_admin_after_main_notices', 'my_admin_after_main_notices', 10 );
-			 * function my_admin_after_main_notices() {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
 			do_action( 'fmwp_admin_after_main_notices' );
 		}
 
@@ -123,7 +92,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 *
 		 * @return mixed
 		 */
-		function notice_priority_sort( $a, $b ) {
+		function priority_sort( $a, $b ) {
 			if ( $a['priority'] == $b['priority'] ) {
 				return 0;
 			}
@@ -137,12 +106,17 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 * @param string $key
 		 * @param array $data
 		 * @param int $priority
+		 *
+		 * @uses Notices::get_admin_notices()
+		 * @uses Notices::set_admin_notices()
+		 *
+		 * @since 2.0
 		 */
-		function add_notice( $key, $data, $priority = 10 ) {
+		function add( $key, $data, $priority = 10 ) {
 			$admin_notices = $this->get_admin_notices();
 
 			if ( empty( $admin_notices[ $key ] ) ) {
-				$admin_notices[ $key ] = array_merge( $data, array( 'priority' => $priority ) );
+				$admin_notices[ $key ] = array_merge( $data, [ 'priority' => $priority ] );
 				$this->set_admin_notices( $admin_notices );
 			}
 		}
@@ -152,8 +126,13 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 * Remove notice from FMWP notices array
 		 *
 		 * @param string $key
+		 *
+		 * @uses Notices::get_admin_notices()
+		 * @uses Notices::set_admin_notices()
+		 *
+		 * @since 2.0
 		 */
-		function remove_notice( $key ) {
+		function remove( $key ) {
 			$admin_notices = $this->get_admin_notices();
 
 			if ( ! empty( $admin_notices[ $key ] ) ) {
@@ -164,14 +143,30 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 
 		/**
+		 * Dismiss notices by key
+		 *
+		 * @param string $key
+		 */
+		function dismiss( $key ) {
+			$hidden_notices = get_option( 'fmwp_hidden_admin_notices', [] );
+			$hidden_notices[] = $key;
+			update_option( 'fmwp_hidden_admin_notices', $hidden_notices );
+		}
+
+
+		/**
 		 * Display single admin notice
 		 *
 		 * @param string $key
 		 * @param bool $echo
 		 *
+		 * @uses Notices::get_admin_notices()
+		 *
+		 * @since 2.0
+		 *
 		 * @return string
 		 */
-		function display_notice( $key, $echo = true ) {
+		function display( $key, $echo = true ) {
 			$admin_notices = $this->get_admin_notices();
 
 			if ( empty( $admin_notices[ $key ] ) ) {
@@ -208,9 +203,13 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 		/**
 		 * Regarding page setup
+		 *
+		 * @uses Notices::add()
+		 *
+		 * @since 1.0
 		 */
 		function install_core_page_notice() {
-			if ( FMWP()->install()->are_pages_installed() || ! current_user_can( 'manage_options' ) ) {
+			if ( FMWP()->options()->are_pages_installed() || ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
 
@@ -231,38 +230,11 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 			<?php $message = ob_get_clean();
 
-			$this->add_notice( 'wrong_pages', array(
+			$this->add( 'wrong_pages', [
 				'class'         => 'updated',
 				'message'       => $message,
 				'dismissible'   => true
-			), 20 );
-		}
-
-
-		/**
-		 * AJAX dismiss notices
-		 */
-		function ajax_dismiss_notice() {
-			FMWP()->admin()->check_ajax_nonce();
-
-			if ( empty( $_POST['key'] ) ) {
-				wp_send_json_error( __( 'Wrong Data', 'forumwp' ) );
-			}
-
-			$this->dismiss_notice( $_POST['key'] );
-			wp_send_json_success();
-		}
-
-
-		/**
-		 * Dismiss notices by key
-		 *
-		 * @param string $key
-		 */
-		function dismiss_notice( $key ) {
-			$hidden_notices = get_option( 'fmwp_hidden_admin_notices', array() );
-			$hidden_notices[] = $key;
-			update_option( 'fmwp_hidden_admin_notices', $hidden_notices );
+			], 20 );
 		}
 	}
 }

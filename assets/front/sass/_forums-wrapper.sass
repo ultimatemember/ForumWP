@@ -162,31 +162,21 @@
   @else
 
     .#{$forums}wrapper-heading
-      @if $type == 'subscriptions'
-        padding: 0 13px 5px 0
-      @else
-        padding: 0 0 5px 0
-        .#{$forum}col-forum
-          width: calc( 100% - 164px )
-        .#{$forum}col-updated
-          padding: 0
-          width: 65px
+      padding: 0 0 5px 0
+      .#{$forum}col-forum
+        width: calc( 100% - 164px )
+      .#{$forum}col-updated
+        padding: 0
+        width: 65px
 
     .#{$forums}wrapper
       .#{$forum}row
         .#{$forum}row-lines
-          @if $type == 'subscriptions'
-            width: calc( 100% - 13px )
-          @else
-            width: 100%
-            .#{$forum}primary-data
-              width: calc( 100% - 164px )
-            .#{$forum}statistics-data
-              .#{$forum}last-upgrade
-                margin: 0
+          width: 100%
+          .#{$forum}primary-data
+            width: calc( 100% - 164px )
+          .#{$forum}statistics-data
+            .#{$forum}last-upgrade
+              margin: 0
         .#{$forum}actions
-          @if $type == 'subscriptions'
-            width: 13px
-            margin-top: 1px
-          @else
-            display: none
+          display: none

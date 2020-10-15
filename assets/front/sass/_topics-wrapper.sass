@@ -19,11 +19,6 @@
           text-align: center
           padding-right: 5px
           box-sizing: border-box
-        .#{$topic}col-likes
-          width: 50px
-          text-align: center
-          padding-right: 5px
-          box-sizing: border-box
         .#{$topic}col-views
           width: 50px
           text-align: center
@@ -36,9 +31,6 @@
           box-sizing: border-box
         &.#{$topic}col-topic
           width: calc( 100% - 237px )
-      &.#{$prefix}likes-enabled
-        .#{$topic}head-line.#{$topic}col-topic
-          width: calc( 100% - 287px )
 
     .#{$topics}wrapper
       +flex( column, flex-start, stretch, nowrap )
@@ -133,11 +125,6 @@
                 margin-right: 5px
                 width: 45px
                 font-size: 0.9em
-              .#{$topic}likes
-                text-align: center
-                margin-right: 5px
-                width: 45px
-                font-size: 0.9em
               .#{$topic}views
                 text-align: center
                 margin-right: 5px
@@ -226,59 +213,22 @@
                   display: inline
       & > :first-child
         padding: 6px 0 9px 0
-      &.#{$prefix}likes-enabled
-        .#{$topic}row
-          .#{$topic}row-lines
-            .#{$topic}row-line.#{$topic}primary-data
-              width: calc( 100% - 287px )
 
   @else
 
     .#{$topics}wrapper-heading
-      @if $type == 'likes'
-        padding: 0 14px 5px 0
-      @else if $type == 'bookmarks'
-        padding: 0 11px 5px 0
-      @else if $type == 'subscriptions'
-        padding: 0 13px 5px 0
-      @else
-        padding: 0 0 5px 0
-        .#{$topic}col-topic
-          width: calc( 100% - 232px )
-        &.#{$prefix}likes-enabled
-          .#{$topic}col-topic
-            width: calc( 100% - 282px )
-        .#{$topic}col-updated
-          padding: 0
-          width: 65px
+      padding: 0 0 5px 0
+      .#{$topic}col-topic
+        width: calc( 100% - 232px )
+      .#{$topic}col-updated
+        padding: 0
+        width: 65px
     .#{$topics}wrapper
       .#{$topic}row
         .#{$topic}row-lines
-          @if $type == 'likes'
-            width: calc( 100% - 14px )
-          @else if $type == 'bookmarks'
-            width: calc( 100% - 11px )
-          @else if $type == 'subscriptions'
-            width: calc( 100% - 13px )
-          @else
-            width: 100%
-            .#{$topic}primary-data
-              width: calc( 100% - 232px )
-            .#{$topic}statistics-data
-              .#{$topic}last-upgrade
-                margin: 0
-      &.#{$prefix}likes-enabled
-        .#{$topic}row
-          .#{$topic}row-lines
-            @if $type == ''
-              .#{$topic}primary-data
-                width: calc( 100% - 282px )
-        .#{$topic}actions
-          @if $type == 'likes'
-            width: 14px
-          @else if $type == 'bookmarks'
-            width: 11px
-          @else if $type == 'subscriptions'
-            width: 13px
-          @else
-            display: none
+          width: 100%
+          .#{$topic}primary-data
+            width: calc( 100% - 232px )
+          .#{$topic}statistics-data
+            .#{$topic}last-upgrade
+              margin: 0

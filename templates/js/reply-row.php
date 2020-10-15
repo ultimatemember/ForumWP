@@ -109,7 +109,7 @@ $show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['sh
 						} else { ?>
 							<# if ( ! data.sub_template || ! <?php echo $item; ?>.is_subsub ) { #>
 								<# if ( ! <?php echo $item; ?>.is_locked ) { #>
-									<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class(); ?>"
+									<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo FMWP()->frontend()->shortcodes()->unlogged_class(); ?>"
 										  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
 										  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 										  data-mention="{{<?php echo $item; ?>.mention}}"

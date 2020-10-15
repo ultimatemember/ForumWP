@@ -19,32 +19,15 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		/**
 		 * @var array
 		 */
-		var $nonce = array();
+		var $nonce = [];
 
 
 		/**
 		 * Metabox constructor.
 		 */
 		function __construct() {
-			add_action( 'load-post.php', array( &$this, 'add_metabox' ), 9 );
-			add_action( 'load-post-new.php', array( &$this, 'add_metabox' ), 9 );
-
-			//todo WP Dashboar widget
-			//add_action( 'wp_dashboard_setup', array( &$this, 'add_dashboard_widgets' ) );
-		}
-
-
-		function add_dashboard_widgets() {
-			FMWP()->admin()->enqueue()->admin_dashboard = true;
-			wp_add_dashboard_widget( 'fmwp_stats', __( 'ForumWP', 'forumwp' ), array( &$this, 'fmwp_stats_cb' ) );
-		}
-
-		/**
-		 * Create the function to output the contents of our Dashboard Widget.
-		 */
-		function fmwp_stats_cb() {
-			// Display whatever it is you want to show.
-			require_once FMWP()->admin()->templates_path . 'dashboard' . DIRECTORY_SEPARATOR . 'general.php';
+			add_action( 'load-post.php', [ &$this, 'add_metabox' ], 9 );
+			add_action( 'load-post-new.php', [ &$this, 'add_metabox' ], 9 );
 		}
 
 
@@ -56,20 +39,17 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 
 			if ( $current_screen->id == 'fmwp_forum' && current_user_can( 'manage_fmwp_forums' ) ) {
 
-				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_forum' ) );
-				add_action( 'save_post', array( &$this, 'save_metabox_forum' ), 10, 2 );
-
-				add_action( 'admin_enqueue_scripts', array( FMWP()->admin()->enqueue(), 'add_fonawesome' ) );
+				add_action( 'add_meta_boxes', [ &$this, 'add_metabox_forum' ] );
+				add_action( 'save_post', [ &$this, 'save_metabox_forum' ], 10, 2 );
 
 			} elseif ( $current_screen->id == 'fmwp_topic' && current_user_can( 'manage_fmwp_topics' ) ) {
 
-				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_topic' ) );
-				add_action( 'save_post', array( &$this, 'save_metabox_topic' ), 10, 2 );
+				add_action( 'add_meta_boxes', [ &$this, 'add_metabox_topic' ] );
+				add_action( 'save_post', [ &$this, 'save_metabox_topic' ], 10, 2 );
 
 			} elseif ( $current_screen->id == 'fmwp_reply' && current_user_can( 'manage_fmwp_replies' ) ) {
 
-				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_reply' ) );
-				//add_action( 'save_post', array( &$this, 'save_metabox_reply' ), 10, 2 );
+				add_action( 'add_meta_boxes', [ &$this, 'add_metabox_reply' ] );
 
 			}
 		}
@@ -134,8 +114,8 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 * Add form metabox
 		 */
 		function add_metabox_forum() {
-			add_meta_box( 'fmwp-forum-attributes', __( 'Forum Settings', 'forumwp' ), array( &$this, 'load_metabox_forum' ), 'fmwp_forum', 'side', 'core' );
-			add_meta_box( 'fmwp-forum-styling', __( 'Forum Styling', 'forumwp' ), array( &$this, 'load_metabox_forum' ), 'fmwp_forum', 'side', 'core' );
+			add_meta_box( 'fmwp-forum-attributes', __( 'Forum Settings', 'forumwp' ), [ &$this, 'load_metabox_forum' ], 'fmwp_forum', 'side', 'core' );
+			add_meta_box( 'fmwp-forum-styling', __( 'Forum Styling', 'forumwp' ), [ &$this, 'load_metabox_forum' ], 'fmwp_forum', 'side', 'core' );
 		}
 
 
@@ -143,9 +123,9 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 * Add form metabox
 		 */
 		function add_metabox_topic() {
-			add_meta_box( 'fmwp-topic-attributes', __( 'Topic Settings', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
-			add_meta_box( 'fmwp-topic-styling', __( 'Topic Styling', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
-			add_meta_box( 'fmwp-topic-creator', __( 'Topic Creator', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
+			add_meta_box( 'fmwp-topic-attributes', __( 'Topic Settings', 'forumwp' ), [ &$this, 'load_metabox_topic' ], 'fmwp_topic', 'side', 'core' );
+			add_meta_box( 'fmwp-topic-styling', __( 'Topic Styling', 'forumwp' ), [ &$this, 'load_metabox_topic' ], 'fmwp_topic', 'side', 'core' );
+			add_meta_box( 'fmwp-topic-creator', __( 'Topic Creator', 'forumwp' ), [ &$this, 'load_metabox_topic' ], 'fmwp_topic', 'side', 'core' );
 		}
 
 
@@ -153,7 +133,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 * Add form metabox
 		 */
 		function add_metabox_reply() {
-			add_meta_box( 'fmwp-reply-creator', __( 'Reply Creator', 'forumwp' ), array( &$this, 'load_metabox_reply' ), 'fmwp_reply', 'side', 'core' );
+			add_meta_box( 'fmwp-reply-creator', __( 'Reply Creator', 'forumwp' ), [ &$this, 'load_metabox_reply' ], 'fmwp_reply', 'side', 'core' );
 		}
 
 
@@ -189,7 +169,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 				if ( $k === 'fmwp_status' ) {
 					global $wpdb;
 					//direct post status upgrade because wp_update_post makes a loop
-					$wpdb->update("{$wpdb->posts}", array( 'post_status' => $v ), array( 'ID' => $post_id ) );
+					$wpdb->update("{$wpdb->posts}", [ 'post_status' => $v ], [ 'ID' => $post_id ] );
 				}
 			}
 		}
@@ -223,12 +203,12 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 				if ( strstr( $k, 'fmwp_' ) ) {
 					update_post_meta( $post_id, $k, $v );
 					if ( $k == 'fmwp_type' ) {
-						update_post_meta( $post_id, 'fmwp_type_order', FMWP()->topic()->types[ $v ]['order'] );
+						update_post_meta( $post_id, 'fmwp_type_order', FMWP()->common()->topic()->types[ $v ]['order'] );
 					}
 				} elseif ( $k === 'post_status' ) {
 					global $wpdb;
 					//direct post status upgrade because wp_update_post makes a loop
-					$wpdb->update("{$wpdb->posts}", array( 'post_status' => $v ), array( 'ID' => $post_id ) );
+					$wpdb->update("{$wpdb->posts}", [ 'post_status' => $v ], [ 'ID' => $post_id ] );
 				}
 			}
 		}

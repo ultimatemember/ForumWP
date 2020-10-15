@@ -184,6 +184,22 @@
     justify-content: flex-end;
     align-items: baseline;
     flex-wrap: nowrap; }
+  .fmwp-forums-list-head .fmwp-forums-search {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    flex-wrap: nowrap; }
+    .fmwp-forums-list-head .fmwp-forums-search label {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      margin: 0 5px 0 0;
+      padding: 0; }
+      .fmwp-forums-list-head .fmwp-forums-search label input {
+        margin: 0; }
 
 .fmwp-archive-forums-wrapper {
   display: flex;

@@ -42,7 +42,7 @@ $actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'
 							<# } #>
 						<?php }
 
-						foreach ( FMWP()->forum()->status_tags() as $class => $label ) { ?>
+						foreach ( FMWP()->common()->forum()->status_tags() as $class => $label ) { ?>
 							<span class="fmwp-forum-category fmwp-forum-category-<?php echo esc_attr( $class ) ?>">
 								<?php echo $label ?>
 							</span>

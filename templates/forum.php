@@ -9,7 +9,7 @@ $wp_query->query_vars['fmwp_topics_list_js'] = array(
 
 FMWP()->get_template_part( 'js/topics-list' );
 
-$unlogged_class = FMWP()->shortcodes()->unlogged_class();
+$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 
 $forum_id = $fmwp_forum_args['id'];
 $show_header = ( isset( $fmwp_forum_args['show_header'] ) && $fmwp_forum_args['show_header'] == 'yes' ) ? true : false;
@@ -35,7 +35,7 @@ setup_postdata( $forum_id ); ?>
 				FMWP()->get_template_part( 'single-forum-info' );
 			} ?>
 
-			<div class="fmwp-forum-nav-bar fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+			<div class="fmwp-forum-nav-bar fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 				<?php if ( get_post_status( $forum_id ) != 'fmwp_locked' ) {
 					if ( is_user_logged_in() ) {
 						if ( FMWP()->user()->can_create_topic( $forum_id ) ) {?>
@@ -53,7 +53,7 @@ setup_postdata( $forum_id ); ?>
 						<label>
 							<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 							<select class="fmwp-forum-sort">
-                                <?php foreach ( FMWP()->topic()->sort_by as $key => $title ) { ?>
+                                <?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
                                     <option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum_args['order'], $key ) ?>><?php echo $title ?></option>
                                 <?php } ?>
 							</select>
@@ -71,7 +71,7 @@ setup_postdata( $forum_id ); ?>
 				</div>
 			</div>
 
-			<div class="fmwp-forum-nav-bar-mobile fmwp-responsive fmwp-ui-xs">
+			<div class="fmwp-forum-nav-bar-mobile fmwp-responsive fmwp-ui-s fmwp-ui-xs">
 				<div class="fmwp-forum-nav-bar-line-mobile">
 					<?php if ( get_post_status( $forum_id ) != 'fmwp_locked' ) {
 						if ( is_user_logged_in() ) {
@@ -90,7 +90,7 @@ setup_postdata( $forum_id ); ?>
 							<label>
 								<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 								<select class="fmwp-forum-sort">
-									<?php foreach ( FMWP()->topic()->sort_by as $key => $title ) { ?>
+									<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
                                         <option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum_args['order'], $key ) ?>><?php echo $title ?></option>
 									<?php } ?>
 								</select>
@@ -148,6 +148,6 @@ setup_postdata( $forum_id ); ?>
 <?php do_action( 'fmwp_after_individual_forum_wrapper', $forum_id );
 
 //Topics dropdown actions
-FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );
+FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );
 
 wp_reset_postdata();

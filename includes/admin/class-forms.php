@@ -129,7 +129,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 					if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
-						$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+						$html .= call_user_func( [ &$this, 'render_' . $data['type'] ], $data );
 
 					} else {
 
@@ -150,7 +150,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 						if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
-							$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+							$html .= call_user_func( [ &$this, 'render_' . $data['type'] ], $data );
 
 						} else {
 
@@ -169,7 +169,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 						if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
-							$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+							$html .= call_user_func( [ &$this, 'render_' . $data['type'] ], $data );
 
 						} else {
 
@@ -193,7 +193,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 					if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
-						$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+						$html .= call_user_func( [ &$this, 'render_' . $data['type'] ], $data );
 
 					} else {
 
@@ -215,7 +215,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 						if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
-							$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+							$html .= call_user_func( [ &$this, 'render_' . $data['type'] ], $data );
 
 						} else {
 
@@ -236,7 +236,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 						if ( method_exists( $this, 'render_' . $data['type'] ) ) {
 
-							$html .= call_user_func( array( &$this, 'render_' . $data['type'] ), $data );
+							$html .= call_user_func( [ &$this, 'render_' . $data['type'] ], $data );
 
 						} else {
 
@@ -260,32 +260,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		/**
 		 * @param $data
 		 *
-		 * @return mixed|void
+		 * @return mixed
 		 */
 		function render_field_by_hook( $data ) {
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype filter
-			 * @title um_render_field_type_{$type}
-			 * @description Render admin form field by hook
-			 * @input_vars
-			 * [{"var":"$html","type":"string","desc":"Field's HTML"},
-			 * {"var":"$data","type":"array","desc":"Field's data"},
-			 * {"var":"$form_data","type":"array","desc":"Form data"},
-			 * {"var":"$admin_form","type":"object","desc":"Forms class object"}]
-			 * @change_log
-			 * ["Since: 1.0"]
-			 * @usage add_filter( 'fmwp_render_field_type_{$type}', 'function_name', 10, 4 );
-			 * @example
-			 * <?php
-			 * add_filter( 'fmwp_render_field_type_{$type}', 'my_render_field_type', 10, 4 );
-			 * function my_render_field_type( $html, $data, $form_data, $admin_form ) {
-			 *     // your code here
-			 *     return $html;
-			 * }
-			 * ?>
-			 */
 			return apply_filters( 'fmwp_render_field_type_' . $data['type'], '', $data, $this->form_data, $this );
 		}
 
@@ -331,9 +308,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
 			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
-			$data = array(
-				'field_id' => $field_data['id']
-			);
+			$data = [
+				'field_id' => $field_data['id'],
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
@@ -372,9 +349,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
 			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
-			$data = array(
-				'field_id' => $field_data['id']
-			);
+			$data = [
+				'field_id' => $field_data['id'],
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
@@ -415,20 +392,20 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
 			$class_attr = ' class="fmwp-forms-field fmwp-icon-select-field ' . $class . '" ';
 
-			$data = array(
-				'field_id' => $field_data['id']
-			);
+			$data = [
+				'field_id' => $field_data['id'],
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
 				$data_attr .= " data-{$key}=\"{$value}\" ";
 			}
 
-			$placeholder_attr = ! empty( $field_data['placeholder'] ) ? ' placeholder="' . $field_data['placeholder'] . '"' : '';
+			//$placeholder_attr = ! empty( $field_data['placeholder'] ) ? ' placeholder="' . $field_data['placeholder'] . '"' : '';
 
 			$name = $field_data['id'];
 			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
-			$hidden_name_attr = ' name="' . $name . '" ';
+			//$hidden_name_attr = ' name="' . $name . '" ';
 			$name_attr = ' name="' . $name . '" ';
 
 			$value = $this->get_field_value( $field_data );
@@ -437,13 +414,6 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$html = "<select $id_attr $name_attr $class_attr $data_attr $value_attr></select>";
 
 			return $html;
-		}
-
-
-		function ajax_icons() {
-			FMWP()->admin()->check_ajax_nonce();
-			$icons = file_get_contents( fmwp_path . 'assets/common/libs/fontawesome/metadata/icons.json' );
-			wp_send_json_success( json_decode( $icons ) );
 		}
 
 
@@ -466,9 +436,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
 			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
-			$data = array(
-				'field_id' => $field_data['id']
-			);
+			$data = [
+				'field_id' => $field_data['id'],
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
@@ -509,9 +479,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class .= ' fmwp-admin-colorpicker ';
 			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
-			$data = array(
-				'field_id' => $field_data['id']
-			);
+			$data = [
+				'field_id' => $field_data['id'],
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
@@ -593,9 +563,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
 			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
-			$data = array(
-				'field_id' => $field_data['id']
-			);
+			$data = [
+				'field_id' => $field_data['id'],
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
@@ -634,9 +604,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
 			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
-			$data = array(
-				'field_id' => $field_data['id']
-			);
+			$data = [
+				'field_id' => $field_data['id'],
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
@@ -676,9 +646,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
 			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
 
-			$data = array(
+			$data = [
 				'field_id' => $field_data['id']
-			);
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
@@ -698,8 +668,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 				foreach ( $field_data['options'] as $key => $option ) {
 					if ( ! empty( $field_data['multi'] ) ) {
 
-						if ( ! is_array( $value ) || empty( $value ) )
-							$value = array();
+						if ( ! is_array( $value ) || empty( $value ) ) {
+							$value = [];
+						}
 
 						$options .= '<option value="' . $key . '" ' . selected( in_array( $key, $value ), true, false ) . '>' . esc_html( $option ) . '</option>';
 					} else {
@@ -783,9 +754,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
 			$class_attr = ' class="fmwp-forms-field fmwp-media-upload-data-url ' . $class . '"';
 
-			$data = array(
+			$data = [
 				'field_id' => $field_data['id'] . '_url',
-			);
+			];
 
 			if ( ! empty( $field_data['default']['url'] ) )
 				$data['default'] = esc_attr( $field_data['default']['url'] );
@@ -844,9 +815,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
 			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
 
-			$data = array(
+			$data = [
 				'field_id' => $field_data['id']
-			);
+			];
 
 			$data_attr = '';
 			foreach ( $data as $key => $value ) {
@@ -863,14 +834,14 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			<div class="email_template_wrapper <?php echo $field_data['in_theme'] ? 'in_theme' : '' ?>" data-key="<?php echo $field_data['id'] ?>" style="position: relative;">
 				<?php wp_editor( $value,
 					$id,
-					array(
+					[
 						'textarea_name' => $name,
 						'textarea_rows' => 20,
 						'editor_height' => 425,
 						'wpautop'       => false,
 						'media_buttons' => false,
 						'editor_class'  => $class
-					)
+					]
 				); ?>
 			</div>
 
@@ -908,7 +879,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 * @return string|array
 		 */
 		function get_field_value( $field_data, $i = '' ) {
-			$default = ( $field_data['type'] == 'multi_checkbox' ) ? array() : '';
+			$default = ( $field_data['type'] == 'multi_checkbox' ) ? [] : '';
 			$default = isset( $field_data[ 'default' . $i ] ) ? $field_data[ 'default' . $i ] : $default;
 
 			if ( $field_data['type'] == 'checkbox' || $field_data['type'] == 'multi_checkbox' ) {
@@ -920,51 +891,6 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value = is_string( $value ) ? stripslashes( $value ) : $value;
 
 			return $value;
-		}
-
-
-		/**
-		 * Help Tip displaying
-		 *
-		 * Function for render/displaying UltimateMember help tip
-		 *
-		 * @since  2.0.0
-		 *
-		 * @param string $tip Help tip text
-		 * @param bool $allow_html Allow sanitized HTML if true or escape
-		 * @param bool $echo Return HTML or echo
-		 * @return string
-		 */
-		function tooltip( $tip, $allow_html = false, $echo = true ) {
-
-			if ( $allow_html ) {
-				$tip = htmlspecialchars( wp_kses( html_entity_decode( $tip ), array(
-					'br'     => array(),
-					'em'     => array(),
-					'strong' => array(),
-					'small'  => array(),
-					'span'   => array(),
-					'ul'     => array(),
-					'li'     => array(),
-					'ol'     => array(),
-					'p'      => array(),
-				) ) );
-
-			} else {
-				$tip = esc_attr( $tip );
-			}
-
-			ob_start(); ?>
-
-			<span class="fmwp-tooltip dashicons dashicons-editor-help" title="<?php echo $tip ?>"></span>
-
-			<?php if ( $echo ) {
-				ob_get_flush();
-				return '';
-			} else {
-				return ob_get_clean();
-			}
-
 		}
 	}
 }

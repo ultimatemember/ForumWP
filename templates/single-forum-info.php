@@ -10,7 +10,7 @@ if ( FMWP()->is_forum_page() ) {
 }
 
 $show_header = ! empty( $fmwp_forum_info_args['show_header'] ) ? $fmwp_forum_info_args['show_header'] : false;
-$unlogged_class = FMWP()->shortcodes()->unlogged_class(); ?>
+$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class(); ?>
 
 <span class="fmwp-forum-info">
 	<?php $featured = get_the_post_thumbnail( $forum_id, 'thumbnail' );
@@ -68,7 +68,7 @@ $unlogged_class = FMWP()->shortcodes()->unlogged_class(); ?>
 			<?php }
 
 			if ( FMWP()->options()->get( 'forum_categories' ) ) {
-				$forum_categories = FMWP()->forum()->get_categories( $forum_id );
+				$forum_categories = FMWP()->common()->forum()->get_categories( $forum_id );
 
 				if ( count( $forum_categories ) ) { ?>
 					<span class="fmwp-forum-categories">
@@ -84,8 +84,8 @@ $unlogged_class = FMWP()->shortcodes()->unlogged_class(); ?>
 			} ?>
 		</span>
 
-		<?php remove_filter( 'the_content', array( FMWP()->shortcodes(), 'cpt_content' ) ); ?>
+		<?php remove_filter( 'the_content', array( FMWP()->frontend()->shortcodes(), 'cpt_content' ) ); ?>
 		<span class="fmwp-forum-data-line fmwp-forum-content"><?php if ( FMWP()->is_forum_page() ) { the_content(); } else { echo $forum->post_content; } ?></span>
-		<?php add_filter( 'the_content', array( FMWP()->shortcodes(), 'cpt_content' ) ); ?>
+		<?php add_filter( 'the_content', array( FMWP()->frontend()->shortcodes(), 'cpt_content' ) ); ?>
 	</span>
 </span>

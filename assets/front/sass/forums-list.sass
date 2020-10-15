@@ -15,6 +15,15 @@
   padding: 0 0 7px 0
   &.#{$prefix}align-right
     +flex( row, flex-end, baseline, nowrap )
+  .#{$forums}search
+    +flex( row, flex-start, baseline, nowrap )
+    label
+      +flex( row, flex-start, baseline, nowrap )
+      margin: 0 5px 0 0
+      padding: 0
+      input
+        margin: 0
+
 
 .#{$prefix}archive-forums-wrapper
   +flex( column, flex-start, stretch, nowrap )

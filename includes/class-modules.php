@@ -21,7 +21,7 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 		 *
 		 * @var array
 		 */
-		private $list = array();
+		private $list = [];
 
 
 		/**
@@ -38,41 +38,19 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 		 * @return array
 		 */
 		private function predefined_modules() {
-			$modules = array(
-				'basic' => array(
+			$modules = [
+				'basic' => [
 					'title'     => __( 'Basic', 'forumwp' ),
-					'modules'   => array(
-						'bookmarks'     => array(
-							'plan'          => 'basic',
-							'title'         => __( 'Bookmarks', 'forumwp' ),
-							'description'   => __( 'Ability to bookmark topics and replies', 'forumwp' ),
-							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'bookmarks',
-						),
-						'likes'         => array(
-							'title'         => __( 'Likes', 'forumwp' ),
-							'description'   => __( 'Ability to like topics and replies', 'forumwp' ),
-							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'likes',
-						),
-						'subscriptions' => array(
-							'title'         => __( 'Subscriptions', 'forumwp' ),
-							'description'   => __( 'Ability to subscribe to forums and topics', 'forumwp' ),
-							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'subscriptions',
-						),
-						'photos'        => array(
-							'title'         => __( 'Photos', 'forumwp' ),
-							'description'   => __( 'Ability to attach images to topics and replies', 'forumwp' ),
-							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'photos',
-							'url'           => fmwp_url . 'modules/photos/',
-						),
-						'migration'     => array(
+					'modules'   => [
+						'migration' => [
 							'title'         => __( 'Migration', 'forumwp' ),
 							'description'   => __( 'Ability to migration forums, topics and replies from bbPress', 'forumwp' ),
 							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'migration',
 							'url'           => fmwp_url . 'modules/migration/',
-						),
-					),
-				),
-			);
+						],
+					],
+				],
+			];
 
 			$modules = apply_filters( 'fmwp_predefined_modules', $modules );
 
@@ -97,10 +75,10 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 			$modules = $this->get_list();
 
 			if ( empty( $modules ) ) {
-				return array();
+				return [];
 			}
 
-			$raw_list = array();
+			$raw_list = [];
 			foreach ( $modules as $plan_key => $plan_data ) {
 				if ( empty( $plan_data['modules'] ) ) {
 					continue;

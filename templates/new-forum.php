@@ -13,8 +13,8 @@ $visibility = ! empty( $request['fmwp_visibility'] ) ? $request['fmwp_visibility
 		<span class="fmwp-new-forum-form-success"><?php _e( 'Forum created successfully', 'forumwp' ) ?></span>
 	<?php } ?>
 
-	<?php if ( FMWP()->forms()->has_error( 'global' ) ) { ?>
-		<?php foreach ( FMWP()->forms()->get_errors( 'global' ) as $error ) { ?>
+	<?php if ( FMWP()->frontend()->forms()->has_error( 'global' ) ) { ?>
+		<?php foreach ( FMWP()->frontend()->forms()->get_errors( 'global' ) as $error ) { ?>
 			<span class="fmwp-new-forum-form-notice"><?php echo $error ?></span>
 		<?php } ?>
 	<?php } ?>
@@ -23,26 +23,26 @@ $visibility = ! empty( $request['fmwp_visibility'] ) ? $request['fmwp_visibility
 		<input type="hidden" name="fmwp-action" value="create-forum" />
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-forum' ) ) ?>" />
 
-		<?php $title_error = FMWP()->forms()->has_error( 'fmwp-forum[title]' ) ? 'fmwp-form-error-row' : ''; ?>
+		<?php $title_error = FMWP()->frontend()->forms()->has_error( 'fmwp-forum[title]' ) ? 'fmwp-form-error-row' : ''; ?>
 		<div class="fmwp-form-line <?php echo $title_error ?>">
 			<label for="fmwp-forum-title"><?php _e( 'Name', 'forumwp' ) ?></label>
 			<div class="fmwp-form-field-content">
 				<input type="text" id="fmwp-forum-title" name="fmwp-forum[title]" value="<?php echo ! empty( $request['title'] ) ? esc_attr( $request['title'] ) : '' ?>" />
 
 				<?php if ( ! empty( $title_error ) ) { ?>
-					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'fmwp-forum[title]' ) ?></span>
+					<span class="fmwp-form-field-error"><?php echo FMWP()->frontend()->forms()->get_errors( 'fmwp-forum[title]' ) ?></span>
 				<?php } ?>
 			</div>
 		</div>
 
-		<?php $content_error = FMWP()->forms()->has_error( 'fmwp-forum[content]' ) ? 'fmwp-form-error-row' : ''; ?>
+		<?php $content_error = FMWP()->frontend()->forms()->has_error( 'fmwp-forum[content]' ) ? 'fmwp-form-error-row' : ''; ?>
 		<div class="fmwp-form-line <?php echo $content_error ?>">
 			<label for="fmwpforumcontent"><?php _e( 'Description', 'forumwp' ) ?></label>
 			<div class="fmwp-form-field-content">
 				<textarea name="fmwp-forum[content]" id="fmwpforumcontent"><?php echo ! empty( $request['content'] ) ? esc_textarea( $request['content'] ) : '' ?></textarea>
 
 				<?php if ( ! empty( $content_error ) ) { ?>
-					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'fmwp-forum[content]' ) ?></span>
+					<span class="fmwp-form-field-error"><?php echo FMWP()->frontend()->forms()->get_errors( 'fmwp-forum[content]' ) ?></span>
 				<?php } ?>
 			</div>
 		</div>

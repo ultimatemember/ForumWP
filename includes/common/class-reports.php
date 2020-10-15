@@ -196,7 +196,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		 * Remove post report
 		 *
 		 * @param int $post_id
-		 * @param int $user_id
+		 * @param bool|int $user_id
 		 *
 		 * @return bool
 		 */

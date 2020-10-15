@@ -12,7 +12,7 @@ $wp_query->query_vars['fmwp_topics_list_js'] = array(
 FMWP()->get_template_part( 'js/topics-list' );
 
 
-$unlogged_class = FMWP()->shortcodes()->unlogged_class();
+$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 
 $align = '';
 if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_args['search'] ) {
@@ -22,7 +22,7 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 } ?>
 
 <div class="fmwp fmwp-archive-topics-wrapper">
-	<div class="fmwp-topics-list-head fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl <?php echo esc_attr( $align ) ?>">
+	<div class="fmwp-topics-list-head fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl <?php echo esc_attr( $align ) ?>">
 		<?php if ( isset( $fmwp_topics_list_args['new_topic'] ) && 'yes' === $fmwp_topics_list_args['new_topic'] ) { ?>
 			<?php if ( is_user_logged_in() ) {
 				if ( FMWP()->user()->can_create_topic( $fmwp_topics_list_args['default_forum'] ) ) { ?>
@@ -40,7 +40,7 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 				<label>
 					<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 					<select class="fmwp-topics-sort">
-                        <?php foreach ( FMWP()->topic()->sort_by as $key => $title ) { ?>
+                        <?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
                             <option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_topics_list_args['order'], $key ) ?>><?php echo $title ?></option>
                         <?php } ?>
 					</select>
@@ -56,7 +56,7 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 		</div>
 	</div>
 
-	<div class="fmwp-topics-list-head-mobile fmwp-responsive fmwp-ui-xs">
+	<div class="fmwp-topics-list-head-mobile fmwp-responsive fmwp-ui-xs fmwp-ui-s">
 		<div class="fmwp-topics-list-head-line-mobile">
 			<?php if ( isset( $fmwp_topics_list_args['new_topic'] ) && 'yes' === $fmwp_topics_list_args['new_topic'] ) { ?>
 				<?php if ( is_user_logged_in() ) {
@@ -75,7 +75,7 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 					<label>
 						<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 						<select class="fmwp-topics-sort">
-							 <?php foreach ( FMWP()->topic()->sort_by as $key => $title ) { ?>
+							 <?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
                                  <option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_topics_list_args['order'], $key ) ?>><?php echo $title ?></option>
 							 <?php } ?>
 						</select>
@@ -127,4 +127,4 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 <div class="clear"></div>
 
 <?php //Topics dropdown actions
-FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );
+FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );

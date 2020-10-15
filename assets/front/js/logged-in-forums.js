@@ -62,12 +62,6 @@ jQuery( document ).ready( function($) {
 				popup.find('input[name="fmwp-forum[title]"]').val( data.title );
 				popup.find('input[name="fmwp-forum[categories]"]').val( data.categories );
 
-				if ( data.subscribe ) {
-					popup.find('input[name="fmwp-forum[subscribe]"]').prop( 'checked', true ).attr( 'checked', true );
-				} else {
-					popup.find('input[name="fmwp-forum[subscribe]"]').prop( 'checked', false ).attr( 'checked', false );
-				}
-
 				if ( typeof tinymce != "undefined" ) {
 					var editor = tinymce.get( 'fmwpforumcontent' );
 					if( editor && editor instanceof tinymce.Editor ) {

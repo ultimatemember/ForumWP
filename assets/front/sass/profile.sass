@@ -11,8 +11,8 @@
 @import "replies-wrapper"
 @import "replies-wrapper-mobile"
 
-$tabs: ( 'topics', 'replies', 'likes', 'bookmarks', 'subscriptions', 'edit' )
-$subtabs_arr: ( likes:( 'topics', 'replies' ), bookmarks:( 'topics', 'replies' ), subscriptions:( 'forums', 'topics' ) )
+$tabs: ( 'topics', 'replies', 'edit' )
+$subtabs_arr: ()
 
 =tabs-css
   @each $tab in $tabs
@@ -23,8 +23,6 @@ $subtabs_arr: ( likes:( 'topics', 'replies' ), bookmarks:( 'topics', 'replies' )
 body.#{$prefix}page-profile
   .#{$profile}wrapper
     +flex( row, flex-start, stretch, nowrap )
-    margin: 0
-    padding: 0
     font-size: 14px
     .#{$profile}nav
       +flex( column, flex-start, stretch, nowrap )
@@ -119,119 +117,6 @@ body.#{$prefix}page-profile
 
     .#{$profile}replies-content
       +replies-wrapper('')
-
-    .#{$profile}topics-likes-wrapper
-      +topics-wrapper( 'likes' )
-
-      .#{$topic}like
-        cursor: pointer
-        &:hover
-          color: $active-like
-        .fa-heart.far
-          display: inline
-        .fa-heart.fas
-          display: none
-        &.#{$topic}liked
-          color: $like
-          &:hover
-            color: $active-like
-          .fa-heart.fas
-            display: inline
-          .fa-heart.far
-            display: none
-    .#{$profile}replies-likes-wrapper
-      +replies-wrapper( 'likes' )
-
-      .#{$reply}row
-        .#{$reply}base
-          .#{$reply}data
-            .#{$reply}top
-              .#{$reply}top-actions
-                .#{$reply}like
-                  cursor: pointer
-                  &:hover
-                    color: $active-like
-                  .fa-heart.far
-                    display: inline
-                  .fa-heart.fas
-                    display: none
-                  &.#{$reply}liked
-                    color: $like
-                    &:hover
-                      color: $active-like
-                    .fa-heart.fas
-                      display: inline
-                    .fa-heart.far
-                      display: none
-    .#{$profile}topics-bookmarks-wrapper
-      +topics-wrapper( 'bookmarks' )
-
-      .#{$topic}bookmark
-        cursor: pointer
-        i
-          color: $sub-color
-          &:hover
-            color: $sub-color-hover
-        .fa-bookmark.far
-          display: inline
-        .fa-bookmark.fas
-          display: none
-        &.#{$topic}bookmarked
-          .fa-bookmark.fas
-            display: inline
-          .fa-bookmark.far
-            display: none
-    .#{$profile}replies-bookmarks-wrapper
-      +replies-wrapper( 'bookmarks' )
-
-      .#{$reply}bookmark
-        cursor: pointer
-        .fa-bookmark.far
-          display: block
-        .fa-bookmark.fas
-          display: none
-        &.#{$reply}bookmarked
-          .fa-bookmark.fas
-            display: block
-          .fa-bookmark.far
-            display: none
-    .#{$profile}forums-subscriptions-wrapper
-      +forums-wrapper( 'edit' )
-      +forums-wrapper( 'subscriptions' )
-
-      .#{$forum}subscribe
-        cursor: pointer
-        i
-          color: $sub-color
-          &:hover
-            color: $sub-color-hover
-        .fas.fa-bell
-          display: none
-        .far.fa-bell
-          display: inline
-        &.#{$forum}subscribed
-          .far.fa-bell
-            display: none
-          .fas.fa-bell
-            display: inline
-    .#{$profile}topics-subscriptions-wrapper
-      +topics-wrapper( 'subscriptions' )
-
-      .#{$topic}subscribe
-        cursor: pointer
-        i
-          color: $sub-color
-          &:hover
-            color: $sub-color-hover
-        .fas.fa-bell
-          display: none
-        .far.fa-bell
-          display: inline
-        &.#{$topic}subscribed
-          .far.fa-bell
-            display: none
-          .fas.fa-bell
-            display: inline
 
 
     ##{$prefix}edit-profile

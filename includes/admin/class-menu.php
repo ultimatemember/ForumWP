@@ -10,25 +10,30 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 
 
 	/**
-	 * Class Common
+	 * Class Menu
+	 *
 	 * @package fmwp\common
 	 */
 	class Menu {
 
 
 		/**
-		 * Common constructor.
+		 * Menu constructor.
 		 */
 		function __construct() {
-			add_action( 'admin_menu',  array( &$this, 'menu' ) );
+			add_action( 'admin_menu',  [ &$this, 'menu' ] );
 
-			add_filter( 'admin_body_class', array( &$this, 'selected_menu' ), 10, 1 );
-			add_filter( 'submenu_file', array( &$this, 'wp_admin_submenu_filter' ) );
+			add_filter( 'admin_body_class', [ &$this, 'selected_menu' ], 10, 1 );
+			add_filter( 'submenu_file', [ &$this, 'wp_admin_submenu_filter' ] );
+
+			add_action( 'admin_init', [ &$this, 'wrong_settings' ], 9999 );
 		}
 
 
 		/**
-		 * Loaded core hook for external integrations
+		 * Creates the plugin's menu
+		 *
+		 * @since 1.0
 		 */
 		function menu() {
 			$capability = current_user_can( 'fmwp_see_admin_menu' ) ? 'fmwp_see_admin_menu' : 'manage_options';
@@ -56,22 +61,25 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 
 			add_submenu_page( 'forumwp', __( 'Replies', 'forumwp' ), __( 'Replies', 'forumwp' ), $manage_replies_cap, 'edit.php?post_type=fmwp_reply' );
 
-			add_submenu_page( 'forumwp', __( 'Settings', 'forumwp' ), __( 'Settings', 'forumwp' ), 'manage_options', 'forumwp-settings', array( &$this, 'settings' ) );
+			add_submenu_page( 'forumwp', __( 'Settings', 'forumwp' ), __( 'Settings', 'forumwp' ), 'manage_options', 'forumwp-settings', [ &$this, 'settings' ] );
 		}
 
 
 		/**
 		 * Hide first submenu and replace to Forums
-		 * @param $submenu_file
+		 *
+		 * @param string $submenu_file
 		 *
 		 * @return string
+		 *
+		 * @since 1.0
 		 */
 		function wp_admin_submenu_filter( $submenu_file ) {
 			global $plugin_page;
 
-			$hidden_submenus = array(
+			$hidden_submenus = [
 				'forumwp',
-			);
+			];
 
 			// Select another submenu item to highlight (optional).
 			if ( $plugin_page && isset( $hidden_submenus[ $plugin_page ] ) ) {
@@ -87,23 +95,28 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		}
 
 
-
 		/**
 		 * Made selected ForumWP menu on Add/Edit CPT and Term Taxonomies
+		 *
+		 * @param string $classes
+		 *
+		 * @return string
+		 *
+		 * @since 1.0
 		 */
 		function selected_menu( $classes ) {
 			global $submenu, $pagenow;
 
 			if ( isset( $submenu['forumwp'] ) ) {
 				if ( isset( $_GET['post_type'] ) && ( 'fmwp_forum' == $_GET['post_type'] || 'fmwp_topic' == $_GET['post_type'] || 'fmwp_reply' == $_GET['post_type'] ) ) {
-					add_filter( 'parent_file', array( &$this, 'change_parent_file' ), 200, 1 );
+					add_filter( 'parent_file', [ &$this, 'change_parent_file' ], 200, 1 );
 				}
 
 				if ( 'post.php' == $pagenow && ( isset( $_GET['post'] ) && ( 'fmwp_forum' == get_post_type( $_GET['post'] ) || 'fmwp_topic' == get_post_type( $_GET['post'] ) || 'fmwp_reply' == get_post_type( $_GET['post'] ) ) ) ) {
-					add_filter( 'parent_file', array( &$this, 'change_parent_file' ), 200, 1 );
+					add_filter( 'parent_file', [ &$this, 'change_parent_file' ], 200, 1 );
 				}
 
-				add_filter( 'submenu_file', array( &$this, 'change_submenu_file' ), 200, 2 );
+				add_filter( 'submenu_file', [ &$this, 'change_submenu_file' ], 200, 2 );
 			}
 
 			return $classes;
@@ -113,9 +126,11 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		/**
 		 * Return admin submenu variable for display pages
 		 *
-		 * @param $parent_file
+		 * @param string $parent_file
 		 *
 		 * @return string
+		 *
+		 * @since 1.0
 		 */
 		function change_parent_file( $parent_file ) {
 			global $pagenow;
@@ -133,10 +148,12 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		/**
 		 * Return admin submenu variable for display pages
 		 *
-		 * @param $submenu_file
-		 * @param $parent_file
+		 * @param string $submenu_file
+		 * @param string $parent_file
 		 *
 		 * @return string
+		 *
+		 * @since 1.0
 		 */
 		function change_submenu_file( $submenu_file, $parent_file ) {
 			global $pagenow;
@@ -160,20 +177,45 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 
 		/**
 		 * Settings page callback
+		 *
+		 * @since 1.0
 		 */
 		function settings() {
-			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( $_GET['tab'] );
-			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] );
-
-			$settings_struct = FMWP()->admin()->settings()->get_settings( $current_tab, $current_subtab );
-
-			$custom_section = FMWP()->admin()->settings()->section_is_custom( $current_tab, $current_subtab );
-
-			if ( ! $custom_section && empty( $settings_struct ) ) {
-				FMWP()->admin()->js_redirect( add_query_arg( array( 'page' => 'forumwp-settings' ), admin_url( 'admin.php' ) ) );
-			}
-
 			include_once FMWP()->admin()->templates_path . 'settings' . DIRECTORY_SEPARATOR . 'settings.php';
+		}
+
+
+		/**
+		 * Handle redirect if wrong settings tab is open
+		 *
+		 * @since 2.0
+		 */
+		function wrong_settings() {
+			global $pagenow;
+
+			if ( 'admin.php' == $pagenow && isset( $_GET['page'] ) && 'forumwp-settings' == $_GET['page'] ) {
+				$current_tab = empty( $_GET['tab'] ) ? '' : sanitize_key( urldecode( $_GET['tab'] ) );
+				$current_subtab = empty( $_GET['section'] ) ? '' : sanitize_key( urldecode( $_GET['section'] ) );
+
+				$settings_struct = FMWP()->admin()->settings()->get_settings( $current_tab, $current_subtab );
+				$custom_section = FMWP()->admin()->settings()->section_is_custom( $current_tab, $current_subtab );
+
+				if ( ! $custom_section && empty( $settings_struct ) ) {
+					wp_redirect( add_query_arg( [ 'page' => 'forumwp-settings' ], admin_url( 'admin.php' ) ) );
+					exit;
+				} else {
+					//remove extra query arg for Email list table
+					$email_key = empty( $_GET['email'] ) ? '' : urldecode( $_GET['email'] );
+					$email_notifications = FMWP()->config()->get( 'email_notifications' );
+
+					if ( empty( $email_key ) || empty( $email_notifications[ $email_key ] ) ) {
+						if ( ! empty( $_GET['_wp_http_referer'] ) ) {
+							wp_redirect( remove_query_arg( [ '_wp_http_referer', '_wpnonce' ], wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
+							exit;
+						}
+					}
+				}
+			}
 		}
 	}
 }

@@ -18,9 +18,9 @@ if ( FMWP()->options()->get( 'topic_tags' ) ) {
 	FMWP()->get_template_part( 'js/single-topic-tags' );
 }
 
-$unlogged_class = FMWP()->shortcodes()->unlogged_class();
+$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 
-$forum_id = FMWP()->topic()->get_forum_id( $fmwp_topic_args['id'] );
+$forum_id = FMWP()->common()->topic()->get_forum_id( $fmwp_topic_args['id'] );
 
 $visibility = get_post_meta( $forum_id, 'fmwp_visibility', true );
 
@@ -36,35 +36,35 @@ setup_postdata( $fmwp_topic_args['id'] );
 
 $topic_dropdown_items = array();
 
-$replies_count = FMWP()->topic()->get_statistics( $fmwp_topic_args['id'], 'replies' );
+$replies_count = FMWP()->common()->topic()->get_statistics( $fmwp_topic_args['id'], 'replies' );
 
 $status_classes = '';
 if ( is_user_logged_in() || $visibility == 'public' ) {
-	if ( FMWP()->topic()->is_spam( $fmwp_topic_args['id'] ) ) {
+	if ( FMWP()->common()->topic()->is_spam( $fmwp_topic_args['id'] ) ) {
 		$status_classes .= ' fmwp-topic-spam';
 	}
 
-	if ( FMWP()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) {
+	if ( FMWP()->common()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) {
 		$status_classes .= ' fmwp-topic-trashed';
 	}
 
-	if ( FMWP()->topic()->is_locked( $fmwp_topic_args['id'] ) ) {
+	if ( FMWP()->common()->topic()->is_locked( $fmwp_topic_args['id'] ) ) {
 		$status_classes .= ' fmwp-topic-locked';
 	}
 
-	if ( FMWP()->topic()->is_pending( $fmwp_topic_args['id'] ) ) {
+	if ( FMWP()->common()->topic()->is_pending( $fmwp_topic_args['id'] ) ) {
 		$status_classes .= ' fmwp-topic-pending';
 	}
 
-	if ( FMWP()->topic()->is_pinned( $fmwp_topic_args['id'] ) ) {
+	if ( FMWP()->common()->topic()->is_pinned( $fmwp_topic_args['id'] ) ) {
 		$status_classes .= ' fmwp-topic-pinned';
 	}
 
-	if ( FMWP()->topic()->is_announcement( $fmwp_topic_args['id'] ) ) {
+	if ( FMWP()->common()->topic()->is_announcement( $fmwp_topic_args['id'] ) ) {
 		$status_classes .= ' fmwp-topic-announcement';
 	}
 
-	if ( FMWP()->topic()->is_global( $fmwp_topic_args['id'] ) ) {
+	if ( FMWP()->common()->topic()->is_global( $fmwp_topic_args['id'] ) ) {
 		$status_classes .= ' fmwp-topic-global';
 	}
 
@@ -105,18 +105,18 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 					</a>
 				<?php } ?>
 				<span class="fmwp-topic-stats">
-					<?php $replies = FMWP()->topic()->get_statistics( $fmwp_topic_args['id'], 'replies' );
+					<?php $replies = FMWP()->common()->topic()->get_statistics( $fmwp_topic_args['id'], 'replies' );
 					printf( _n( '<span id="fmwp-replies-total">%s</span> reply', '<span id="fmwp-replies-total">%s</span> replies', $replies, 'forumwp' ), $replies ); ?>
 				</span>
 
 				<?php do_action( 'fmwp_topic_stats', $fmwp_topic_args ); ?>
 
 				<span class="fmwp-topic-stats">
-					<?php $views = FMWP()->topic()->get_statistics( $fmwp_topic_args['id'], 'views' );
+					<?php $views = FMWP()->common()->topic()->get_statistics( $fmwp_topic_args['id'], 'views' );
 					printf( _n( '<span id="fmwp-views-total">%s</span> view', '<span id="fmwp-views-total">%s</span> views', $views, 'forumwp' ), $views ); ?>
 				</span>
 				<?php if ( FMWP()->options()->get( 'topic_tags' ) ) { ?>
-					<?php $topic_tags = FMWP()->topic()->get_tags( $topic->ID );
+					<?php $topic_tags = FMWP()->common()->topic()->get_tags( $topic->ID );
 
 					if ( count( $topic_tags ) ) { ?>
 						<span class="fmwp-topic-stats fmwp-tags-stats">
@@ -136,7 +136,7 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 		<?php
 
 		//Topic dropdown actions
-		$topic_dropdown_items = FMWP()->topic()->actions_list( $topic );
+		$topic_dropdown_items = FMWP()->common()->topic()->actions_list( $topic );
 		foreach ( $topic_dropdown_items as $key => &$value ) {
 			$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
 		} ?>
@@ -144,9 +144,9 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 		<div class="fmwp-topic-content">
 			<div class="fmwp-topic-base" data-topic_id="<?php echo esc_attr( $fmwp_topic_args['id'] ) ?>"
 				 data-reported="<?php echo esc_attr( $data_reported ) ?>"
-				 data-trashed="<?php echo ( FMWP()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
-				 data-locked="<?php echo ( FMWP()->topic()->is_locked( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
-				 data-pinned="<?php echo ( FMWP()->topic()->is_pinned( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>">
+				 data-trashed="<?php echo ( FMWP()->common()->topic()->is_trashed( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
+				 data-locked="<?php echo ( FMWP()->common()->topic()->is_locked( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>"
+				 data-pinned="<?php echo ( FMWP()->common()->topic()->is_pinned( $fmwp_topic_args['id'] ) ) ? 1 : 0 ?>">
 				<div class="fmwp-topic-base-header">
 					<div class="fmwp-topic-avatar">
 						<a href="<?php echo FMWP()->user()->get_profile_link( $topic->post_author ) ?>" data-fmwp_tooltip="<?php echo esc_attr( FMWP()->user()->generate_card( $topic->post_author ) ) ?>" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
@@ -158,7 +158,7 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 							<span class="fmwp-topic-data-head">
 								<span class="fmwp-topic-data-head-section">
 									<a href="<?php echo esc_attr( $author_link ) ?>" title="<?php printf( esc_attr( '%s Profile', 'forumwp' ), FMWP()->user()->display_name( $author ) ) ?>">
-										<?php foreach ( FMWP()->topic()->status_markers as $class => $data ) { ?>
+										<?php foreach ( FMWP()->common()->topic()->status_markers as $class => $data ) { ?>
 											<span class="fmwp-topic-status-marker <?php echo esc_attr( $class ) ?> fmwp-tip-n"
 												  title="<?php echo esc_attr( $data['title'] ) ?>">
 												<i class="<?php echo esc_attr( $data['icon'] ) ?>"></i>
@@ -167,7 +167,7 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 										<?php echo FMWP()->user()->display_name( $author ) ?>
 									</a>
 
-									<?php $topic_author_tags = FMWP()->topic()->get_author_tags( $topic );
+									<?php $topic_author_tags = FMWP()->common()->topic()->get_author_tags( $topic );
 									if ( count( $topic_author_tags ) ) { ?>
 										<span class="fmwp-topic-author-tags-wrapper fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 											<?php foreach ( $topic_author_tags as $tag ) { ?>
@@ -219,7 +219,7 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 							<label>
 								<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 								<select class="fmwp-topic-sort">
-									<?php foreach ( FMWP()->reply()->sort_by as $key => $title ) { ?>
+									<?php foreach ( FMWP()->common()->reply()->sort_by as $key => $title ) { ?>
 										<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_topic_args['order'], $key ) ?>><?php echo $title ?></option>
 									<?php } ?>
 								</select>
@@ -234,7 +234,7 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 							<label>
 								<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 								<select class="fmwp-topic-sort">
-									<?php foreach ( FMWP()->reply()->sort_by as $key => $title ) { ?>
+									<?php foreach ( FMWP()->common()->reply()->sort_by as $key => $title ) { ?>
 										<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_topic_args['order'], $key ) ?>><?php echo $title ?></option>
 									<?php } ?>
 								</select>
@@ -271,9 +271,9 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 <div class="clear"></div>
 
 <?php //Topic dropdown actions
-FMWP()->shortcodes()->dropdown_menu( '.fmwp-topic-top-actions-dropdown', 'click', $topic_dropdown_items );
+FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-top-actions-dropdown', 'click', $topic_dropdown_items );
 
 //Reply dropdown actions
-FMWP()->shortcodes()->dropdown_menu( '.fmwp-reply-top-actions-dropdown', 'click' );
+FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-reply-top-actions-dropdown', 'click' );
 
 wp_reset_postdata();

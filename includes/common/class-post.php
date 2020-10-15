@@ -46,50 +46,6 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 
 		/**
-		 * Build preview via AJAX request
-		 */
-		function ajax_build_preview() {
-			FMWP()->check_ajax_nonce();
-
-			/*$safe_content = wp_kses( $orig_content, array(
-				'br'                => array(),
-				'iframe'            => array(
-					'width'         => true,
-					'height'        => true,
-					'src'           => true,
-					'frameborder'   => true,
-					'scrolling'     => true,
-				),
-				'blockquote' => array(
-					'class' => true,
-					'lang'  => true,
-					'data-id' => true,
-				),
-				'script' => array(
-					'src' => true,
-					'charset' => true,
-					'async' => true,
-				),
-				'a' => array(
-					'href' => true
-				)
-			) );*/
-
-			$safe_content = '';
-			if ( $orig_content = trim( $_POST['content'] ) ) {
-				$safe_content = $this->sanitize_content( $orig_content );
-
-				$safe_content = $this->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-			}
-
-			wp_send_json_success( stripslashes( nl2br( $safe_content ) ) );
-		}
-
-
-		/**
 		 * @param $content
 		 *
 		 * @return mixed
@@ -281,7 +237,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 						$clean_filename = $this->get_template_name( $filename );
 
 						$source = file_get_contents( $dir . DIRECTORY_SEPARATOR . $filename );
-						$tokens = token_get_all( $source );
+						$tokens = @\token_get_all( $source );
 						$comment = array(
 							T_COMMENT, // All comments since PHP5
 							T_DOC_COMMENT, // PHPDoc comments

@@ -324,28 +324,6 @@
             color: #a3a3a3; }
             .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-action-link:hover {
               color: #7d7d7d; }
-          .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like:hover {
-            color: rgba(241, 58, 55, 0.8); }
-          .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like .fa-heart.far {
-            display: inline; }
-          .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like .fa-heart.fas {
-            display: none; }
-          .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like.fmwp-reply-liked {
-            color: #f13a37; }
-            .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like.fmwp-reply-liked:hover {
-              color: rgba(241, 58, 55, 0.8); }
-            .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like.fmwp-reply-liked .fa-heart.fas {
-              display: inline; }
-            .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-like.fmwp-reply-liked .fa-heart.far {
-              display: none; }
-          .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-bookmark .fa-bookmark.far {
-            display: block; }
-          .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-bookmark .fa-bookmark.fas {
-            display: none; }
-          .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-bookmark.fmwp-reply-bookmarked .fa-bookmark.fas {
-            display: block; }
-          .fmwp-user-replies .fmwp-reply-row .fmwp-reply-base .fmwp-reply-bottom .fmwp-reply-right-panel span.fmwp-reply-bookmark.fmwp-reply-bookmarked .fa-bookmark.far {
-            display: none; }
     .fmwp-user-replies .fmwp-reply-row .fmwp-reply-children {
       margin: 0;
       padding: 15px 0 0 0; }

@@ -9,7 +9,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 
 	/**
-	 * Class Ajax_Hooks
+	 * Class Forms
 	 *
 	 * @package fmwp\frontend
 	 */
@@ -23,7 +23,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 
 		/**
-		 * Ajax_Hooks constructor.
+		 * Forms constructor.
 		 */
 		function __construct() {
 		}

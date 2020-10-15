@@ -32,15 +32,6 @@ jQuery( document ).ready( function($) {
 	});
 
 
-	$( document.body ).on( 'click', '.fmwp-topic-subscribe-checkbox', function(e) {
-		if ( $(this).is(':checked') ) {
-			$('.fmwp-topic-subscribe-checkbox').attr('checked', true).prop('checked', true);
-		} else {
-			$('.fmwp-topic-subscribe-checkbox').attr('checked', false).prop('checked', false);
-		}
-	});
-
-
 	$( document.body ).on( 'click', '#fmwp-topic-popup-submit', function(e) {
 		e.preventDefault();
 
@@ -162,12 +153,6 @@ jQuery( document ).ready( function($) {
 				var tags_line = wp.template( 'fmwp-topic-tags-line' );
 				var tags_line_content = tags_line( data.tags );
 				$('.fmwp-topic-stats.fmwp-tags-stats').html( tags_line_content );
-			}
-
-			if ( data.is_subscribed ) {
-				$('.fmwp-topic-action.fmwp-topic-subscribe').addClass( 'fmwp-topic-subscribed' );
-			} else {
-				$('.fmwp-topic-action.fmwp-topic-subscribe').removeClass( 'fmwp-topic-subscribed' );
 			}
 		}
 

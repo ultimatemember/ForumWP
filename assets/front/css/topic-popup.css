@@ -141,8 +141,6 @@
 
 #fmwp-topic-popup-wrapper.fmwp-ui-m form #fmwp-topic-popup-head .fmwp-post-popup-header-section {
   min-width: auto; }
-  #fmwp-topic-popup-wrapper.fmwp-ui-m form #fmwp-topic-popup-head .fmwp-post-popup-header-section .fmwp-topic-subscribe-label {
-    font-size: 14px; }
 
 #fmwp-topic-popup-wrapper.fmwp-ui-l form #fmwp-topic-popup-head > :not(:last-child) {
   min-width: 50%; }

@@ -136,41 +136,6 @@
               color: $sub-color-hover
           > span.#{$topic}action
             margin-left: 10px
-          span.#{$topic}like
-            &:hover
-              color: $active-like
-            .fa-heart.far
-              display: inline
-            .fa-heart.fas
-              display: none
-            &.#{$topic}liked
-              color: $like
-              &:hover
-                color: $active-like
-              .fa-heart.fas
-                display: inline
-              .fa-heart.far
-                display: none
-          span.#{$topic}bookmark
-            .fa-bookmark.far
-              display: inline
-            .fa-bookmark.fas
-              display: none
-            &.#{$topic}bookmarked
-              .fa-bookmark.fas
-                display: inline
-              .fa-bookmark.far
-                display: none
-          span.#{$topic}subscribe
-            .fas.fa-bell
-              display: none
-            .far.fa-bell
-              display: inline
-            &.#{$topic}subscribed
-              .far.fa-bell
-                display: none
-              .fas.fa-bell
-                display: inline
           span.#{$topic}sort-wrapper
             margin-left: 10px
             +flex( row, flex-start, baseline, nowrap )
@@ -270,7 +235,6 @@
             .#{$topic}action
               opacity: 0.3
               cursor: default
-            .#{$topic}likes-counter,
             .#{$prefix}upvotes-counter,
             .#{$prefix}downvotes-counter
               opacity: 0.3
@@ -303,7 +267,6 @@
             .#{$topic}action
               opacity: 0.3
               cursor: default
-            .#{$topic}likes-counter,
             .#{$prefix}upvotes-counter,
             .#{$prefix}downvotes-counter
               opacity: 0.3
@@ -334,7 +297,6 @@
             .#{$topic}action
               opacity: 0.3
               cursor: default
-            .#{$topic}likes-counter,
             .#{$prefix}upvotes-counter,
             .#{$prefix}downvotes-counter
               opacity: 0.3

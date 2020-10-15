@@ -72,27 +72,6 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function get( $option_id ) {
 			if ( isset( $this->options[ $option_id ] ) ) {
-				/**
-				 * FMWP hook
-				 *
-				 * @hooktype filter
-				 * @title fmwp_get_option_filter__{$option_id}
-				 * @description Change FMWP option on get by $option_id
-				 * @input_vars
-				 * [{"var":"$option","type":"array","desc":"Option Value"}]
-				 * @change_log
-				 * ["Since: 1.0"]
-				 * @usage
-				 * <?php add_filter( 'fmwp_get_option_filter__{$option_id}', 'function_name', 10, 1 ); ?>
-				 * @example
-				 * <?php
-				 * add_filter( 'fmwp_get_option_filter__{$option_id}', 'my_get_option_filter', 10, 1 );
-				 * function my_get_option_filter( $option ) {
-				 *     // your code here
-				 *     return $option;
-				 * }
-				 * ?>
-				 */
 				return apply_filters( "fmwp_get_option_filter__{$option_id}", $this->options[ $option_id ] );
 			}
 
@@ -104,6 +83,20 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 					return '';
 					break;
 			}
+		}
+
+
+		/**
+		 * Returns options key
+		 *
+		 * @param string $option
+		 *
+		 * @return string
+		 *
+		 * @since 1.0
+		 */
+		function get_key( $option ) {
+			return apply_filters( 'fmwp_options_key', "fmwp_{$option}", $option );
 		}
 
 
@@ -184,6 +177,34 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 			if ( $need_update ) {
 				update_option( 'fmwp_options', $options );
 			}
+		}
+
+
+
+		/**
+		 * Are FMWP pages installed
+		 *
+		 * @since 2.0
+		 *
+		 * @return bool
+		 */
+		function are_pages_installed() {
+			$installed = true;
+
+			if ( empty( $this->pages ) ) {
+				$installed = false;
+			} else {
+				foreach ( $this->pages as $page_id ) {
+					$page = get_post( $page_id );
+
+					if ( ! isset( $page->ID ) ) {
+						$installed = false;
+						break;
+					}
+				}
+			}
+
+			return $installed;
 		}
 
 	}
