@@ -143,7 +143,7 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			wp_register_style( 'fmwp-forms', $this->css_url['frontend'] . 'forms' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 			wp_register_style( 'fmwp-login', $this->css_url['frontend'] . 'login' . $this->scripts_prefix . '.css', [ 'fmwp-forms' ], fmwp_version );
-			wp_register_style( 'fmwp-register', $this->css_url['frontend'] . 'register' . $this->scripts_prefix . '.css', [ 'fmwp-forms' ], fmwp_version );
+			//wp_register_style( 'fmwp-register', $this->css_url['frontend'] . 'register' . $this->scripts_prefix . '.css', [ 'fmwp-forms' ], fmwp_version );
 
 			wp_register_style( 'fmwp-new-forum', $this->css_url['frontend'] . 'new-forum' . $this->scripts_prefix . '.css', [ 'fmwp-common', 'fmwp-forms' ], fmwp_version );
 		}

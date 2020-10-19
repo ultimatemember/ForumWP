@@ -29,6 +29,7 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 		 * @used-by \FMWP::includes()
 		 */
 		function includes() {
+			$this->actions_listener();
 			$this->enqueue();
 			$this->shortcodes();
 		}
@@ -65,14 +66,16 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 		/**
 		 * @since 1.0
 		 *
+		 * @param bool|array $data
+		 *
 		 * @return Forms
 		 */
-		function forms() {
-			if ( empty( FMWP()->classes['fmwp\frontend\forms'] ) ) {
-				FMWP()->classes['fmwp\frontend\forms'] = new Forms();
+		function forms( $data = false ) {
+			if ( empty( FMWP()->classes[ 'fmwp\frontend\forms' . $data['id'] ] ) ) {
+				FMWP()->classes[ 'fmwp\frontend\forms' . $data['id'] ] = new Forms( $data );
 			}
 
-			return FMWP()->classes['fmwp\frontend\forms'];
+			return FMWP()->classes[ 'fmwp\frontend\forms' . $data['id'] ];
 		}
 
 

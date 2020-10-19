@@ -766,7 +766,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				return __( 'You are already logged in', 'forumwp' );
 			}
 
-			$self_redirect = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+			$self_redirect = FMWP()->get_current_url();
 			$default_redirect = $self_redirect;
 			$login_redirect = FMWP()->options()->get( 'login_redirect' );
 			if ( ! empty( $login_redirect ) ) {
@@ -781,41 +781,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			$args = shortcode_atts( $default_args, $args );
 
 			if ( ! empty( $args['is_popup'] ) ) {
-				$redirect = $self_redirect;
+				$args['redirect'] = $self_redirect;
 			} else {
-				$redirect = ! empty( $_GET['redirect_to'] ) ? urldecode( $_GET['redirect_to'] ) : $args['redirect'];
+				$args['redirect'] = ! empty( $_GET['redirect_to'] ) ? urldecode( $_GET['redirect_to'] ) : $args['redirect'];
 			}
 
-			$content = '<div id="fmwp-login-form-wrapper">';
+			ob_start();
 
-			if ( isset( $_GET['login'] ) && 'failed' === $_GET['login'] ) {
-				$content .= '<span id="fmwp-login-form-notice">' . __( 'Invalid username, email address or incorrect password.', 'forumwp' ) . '</span>';
-			}
+			FMWP()->get_template_part( 'login', $args );
 
-			$login_args = array(
-				'echo'           => false,
-				'remember'       => true,
-				'redirect'       => $redirect,
-				'form_id'        => 'fmwp-loginform',
-				'id_username'    => 'user_login',
-				'id_password'    => 'user_pass',
-				'id_remember'    => 'rememberme',
-				'id_submit'      => 'wp-submit',
-				'label_username' => __( 'Username or Email Address', 'forumwp' ),
-				'label_password' => __( 'Password', 'forumwp' ),
-				'label_remember' => __( 'Remember Me', 'forumwp' ),
-				'label_log_in'   => __( 'Log In', 'forumwp' ),
-				'value_username' => '',
-				'value_remember' => false
-			);
-
-			$content .= wp_login_form( $login_args );
-
-			$content .= '<span id="fmwp-rp-link"><a href="' . wp_lostpassword_url( get_permalink() ) . '" title="' . esc_attr( 'Forgot Password?', 'forumwp' ) . '">' . __( 'Forgot Password?', 'forumwp' ) . '</a></span><div class="clear"></div>';
-
-			$content .= '</div>';
-
-			return $content;
+			return ob_get_clean();
 		}
 
 
@@ -825,13 +800,14 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function registration( $args ) {
-			wp_enqueue_style( 'fmwp-register' );
+
+			wp_enqueue_script( 'fmwp-front-global' );
+			wp_enqueue_style( 'fmwp-forms' );
+			//wp_enqueue_style( 'fmwp-register' );
 
 			if ( is_user_logged_in() ) {
 				return __( 'You are already logged in', 'forumwp' );
 			}
-
-			global $wp_query;
 
 			$default_redirect = '';
 			$register_redirect = FMWP()->options()->get( 'register_redirect' );
@@ -847,11 +823,9 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$args = shortcode_atts( $default_args, $args );
 
-			$wp_query->query_vars['fmwp_registration_args'] = $args;
-
 			ob_start();
 
-			FMWP()->get_template_part( 'registration' );
+			FMWP()->get_template_part( 'registration', $args );
 
 			return ob_get_clean();
 		}
@@ -867,21 +841,40 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				return '';
 			}
 
+			if ( ! FMWP()->user()->can_create_forum() ) {
+				return '';
+			}
+
 			wp_enqueue_script( 'fmwp-new-forum' );
-			wp_enqueue_style( 'fmwp-new-forum' );
+			wp_enqueue_style( 'fmwp-forms' );
 
-			global $wp_query;
-
-			$default_args = apply_filters( 'fmwp_new_forum_shortcode_default_args', array(
-			) );
+			$default_args = apply_filters( 'fmwp_new_forum_shortcode_default_args', [] );
 
 			$args = shortcode_atts( $default_args, $args );
 
-			$wp_query->query_vars['fmwp_new_forum_args'] = $args;
+			$new_forum = FMWP()->frontend()->forms( [ 'id' => 'fmwp-create-forum', ] );
+
+			if ( ! empty( $_GET['msg'] ) ) {
+				switch ( sanitize_key( $_GET['msg'] ) ) {
+					case 'forum-created':
+
+						if ( ! $new_forum->has_errors() ) {
+
+							$new_forum->add_notice(
+								__( 'Forum created successfully', 'jobboardwp' ),
+								'forum-created'
+							);
+
+						}
+
+						break;
+				}
+			}
+
 
 			ob_start();
 
-			FMWP()->get_template_part( 'new-forum' );
+			FMWP()->get_template_part( 'new-forum', $args );
 
 			return ob_get_clean();
 		}

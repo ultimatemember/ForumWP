@@ -200,10 +200,13 @@ function fmwp_responsive() {
  * @param obj
  */
 function fmwp_init_tags_suggest( obj ) {
+	if ( ! obj.length ) {
+		return;
+	}
+
 	obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_topic_tag", {
 		multiple: true,
 		multipleSep: ",",
-		onSelect: function() {},
 		resultsClass: 'fmwp-ac-results',
 		selectClass: 'fmwp-ac-over',
 		matchClass: 'fmwp-ac-match'
@@ -222,7 +225,6 @@ function fmwp_init_categories_suggest( obj ) {
 	obj.suggest( wp.ajax.settings.url + "?action=ajax-tag-search&tax=fmwp_forum_category", {
 		multiple: true,
 		multipleSep: ",",
-		onSelect: function() {},
 		resultsClass: 'fmwp-ac-results',
 		selectClass: 'fmwp-ac-over',
 		matchClass: 'fmwp-ac-match'
@@ -259,9 +261,9 @@ function fmwp_is_busy( key ) {
 }
 
 function fmwp_change_topic_sorting_visibility( wrapper ) {
-    if ( wrapper.find( '.fmwp-reply-row' ).length > 1 ) {
-        wrapper.siblings('.fmwp-topic-base').find('.fmwp-topic-sort-wrapper').removeClass('fmwp-topic-hidden-sort');
-    } else {
-        wrapper.siblings('.fmwp-topic-base').find('.fmwp-topic-sort-wrapper').addClass('fmwp-topic-hidden-sort');
-    }
+	if ( wrapper.find( '.fmwp-reply-row' ).length > 1 ) {
+		wrapper.siblings('.fmwp-topic-base').find('.fmwp-topic-sort-wrapper').removeClass('fmwp-topic-hidden-sort');
+	} else {
+		wrapper.siblings('.fmwp-topic-base').find('.fmwp-topic-sort-wrapper').addClass('fmwp-topic-hidden-sort');
+	}
 }

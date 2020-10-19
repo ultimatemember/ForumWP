@@ -457,11 +457,17 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		}
 
 
+		/**
+		 * @return bool
+		 */
 		function is_topic_page() {
 			return is_singular( [ 'fmwp_topic' ] );
 		}
 
 
+		/**
+		 * @return bool
+		 */
 		function is_forum_page() {
 			return is_singular( [ 'fmwp_forum' ] );
 		}
