@@ -88,6 +88,14 @@
 
 .#{$popup}actions-bottom
   +flex( row, flex-end, baseline, nowrap )
+  font-size: 14px
+  input[type="button"] ~ .#{$prefix}ajax-loading
+    display: none
+  label
+    +flex( row, flex-start, center, nowrap )
+    input
+      margin: 0
+
   & > :not(:last-child)
     margin: 0 5px 0 0
 
