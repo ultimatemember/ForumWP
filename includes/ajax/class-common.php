@@ -28,13 +28,28 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 
 
 			//front
-			add_action( 'wp_ajax_fmwp_get_forums', [ $this->forum(), 'ajax_get_forums' ] );
-			add_action( 'wp_ajax_nopriv_fmwp_get_forums', [ $this->forum(), 'ajax_get_forums' ] );
+
+			// default user profile actions
+			add_action( 'wp_ajax_fmwp_profile_get_content', [ $this->profile(), 'get_tab_content' ] );
+			add_action( 'wp_ajax_nopriv_fmwp_profile_get_content', [ $this->profile(), 'get_tab_content' ] );
+			add_action( 'wp_ajax_fmwp_profile_topics', [ $this->profile(), 'get_profile_topics' ] );
+			add_action( 'wp_ajax_nopriv_fmwp_profile_topics', [ $this->profile(), 'get_profile_topics' ] );
+			add_action( 'wp_ajax_fmwp_profile_replies', [ $this->profile(), 'get_profile_replies' ] );
+			add_action( 'wp_ajax_nopriv_fmwp_profile_replies', [ $this->profile(), 'get_profile_replies' ] );
+
+			// forums list actions
+			add_action( 'wp_ajax_fmwp_get_forums', [ $this->forum(), 'get_forums' ] );
+			add_action( 'wp_ajax_nopriv_fmwp_get_forums', [ $this->forum(), 'get_forums' ] );
+			add_action( 'wp_ajax_fmwp_lock_forum', [ $this->forum(), 'lock' ] );
+			add_action( 'wp_ajax_fmwp_unlock_forum', [ $this->forum(), 'unlock' ] );
+			add_action( 'wp_ajax_fmwp_trash_forum', [ $this->forum(), 'trash' ] );
+			add_action( 'wp_ajax_fmwp_restore_forum', [ $this->forum(), 'restore' ] );
+			add_action( 'wp_ajax_fmwp_delete_forum', [ $this->forum(), 'delete' ] );
+
 
 			add_action( 'wp_ajax_fmwp_get_forum_categories', [ $this->forum_category(), 'get_list' ] );
 			add_action( 'wp_ajax_nopriv_fmwp_get_forum_categories', [ $this->forum_category(), 'get_list' ] );
 
-			add_action( 'wp_ajax_fmwp_get_forum', [ $this->forum(), 'ajax_get_forum' ] );
 			add_action( 'wp_ajax_fmwp_get_topic', [ $this->topic(), 'ajax_get_topic' ] );
 
 			add_action( 'wp_ajax_fmwp_get_topics', [ $this->topic(), 'ajax_get_topics' ] );
@@ -48,9 +63,6 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 
 			add_action( 'wp_ajax_fmwp_create_topic', [ $this->topic(), 'ajax_create' ] );
 			add_action( 'wp_ajax_fmwp_edit_topic', [ $this->topic(), 'ajax_edit' ] );
-
-			add_action( 'wp_ajax_fmwp_create_forum', [ $this->forum(), 'ajax_create' ] );
-			add_action( 'wp_ajax_fmwp_edit_forum', [ $this->forum(), 'ajax_edit' ] );
 
 			add_action( 'wp_ajax_fmwp_reply_build_preview', [ $this->reply(), 'ajax_build_preview' ] );
 			add_action( 'wp_ajax_fmwp_create_reply', [ $this->reply(), 'ajax_create' ] );
@@ -71,9 +83,6 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 			add_action( 'wp_ajax_fmwp_lock_topic', [ $this->topic(), 'ajax_lock' ] );
 			add_action( 'wp_ajax_fmwp_unlock_topic', [ $this->topic(), 'ajax_unlock' ] );
 
-			add_action( 'wp_ajax_fmwp_lock_forum', [ $this->forum(), 'ajax_lock' ] );
-			add_action( 'wp_ajax_fmwp_unlock_forum', [ $this->forum(), 'ajax_unlock' ] );
-
 			add_action( 'wp_ajax_fmwp_pin_topic', [ $this->topic(), 'ajax_pin' ] );
 			add_action( 'wp_ajax_fmwp_unpin_topic', [ $this->topic(), 'ajax_unpin' ] );
 
@@ -84,22 +93,9 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 			add_action( 'wp_ajax_fmwp_restore_topic', [ $this->topic(), 'ajax_restore' ] );
 			add_action( 'wp_ajax_fmwp_delete_topic', [ $this->topic(), 'ajax_delete' ] );
 
-			add_action( 'wp_ajax_fmwp_trash_forum', [ $this->forum(), 'ajax_trash' ] );
-			add_action( 'wp_ajax_fmwp_restore_forum', [ $this->forum(), 'ajax_restore' ] );
-			add_action( 'wp_ajax_fmwp_delete_forum', [ $this->forum(), 'ajax_delete' ] );
 
-			add_action( 'wp_ajax_fmwp_profile_get_content', [ $this->profile(), 'ajax_get_tab_content' ] );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_get_content', [ $this->profile(), 'ajax_get_tab_content' ] );
-
-			add_action( 'wp_ajax_fmwp_profile_topics', [ $this->profile(), 'ajax_get_profile_topics' ] );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_topics', [ $this->profile(), 'ajax_get_profile_topics' ] );
-			add_action( 'wp_ajax_fmwp_profile_replies', [ $this->profile(), 'ajax_get_profile_replies' ] );
-			add_action( 'wp_ajax_nopriv_fmwp_profile_replies', [ $this->profile(), 'ajax_get_profile_replies' ] );
 
 			add_action( 'wp_ajax_fmwp_topic_build_preview', [ $this->topic(), 'ajax_build_preview' ] );
-
-			add_action( 'wp_ajax_fmwp_forum_build_preview', [ $this->forum(), 'ajax_build_preview' ] );
-
 
 			### Function: Increment Topic Views
 			add_action( 'wp_ajax_fmwp_topic_views', [ $this->topic(), 'ajax_increment_views' ] );

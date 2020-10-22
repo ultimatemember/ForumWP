@@ -65,11 +65,9 @@ foreach ( $menu_items as $tab => $item ) {
 				<span class="fmwp-profile-user-top-info">
 					<?php _e( 'Website:', 'forumwp' ) ?> <a href="<?php echo esc_attr( $user->user_url ) ?>"><?php echo $user->user_url ?></a>
 				</span>
-			<?php }
+			<?php } ?>
 
-			$user_description = get_user_meta( $user->ID, 'description', true ); ?>
-
-			<span class="fmwp-profile-user-description fmwp-profile-user-top-info"><?php echo nl2br( $user_description ) ?></span>
+			<span class="fmwp-profile-user-description fmwp-profile-user-top-info"><?php echo nl2br( $user->description ) ?></span>
 		</span>
 
 		<?php foreach ( $menu_items as $tab => $item ) {

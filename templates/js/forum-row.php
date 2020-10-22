@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$item = isset( $fmwp_forum_row_js['item'] ) ? $fmwp_forum_row_js['item'] : 'forum';
-$actions = isset( $fmwp_forum_row_js['actions'] ) ? $fmwp_forum_row_js['actions'] : ''; ?>
+$item = isset( $fmwp_js_forum_row['item'] ) ? $fmwp_js_forum_row['item'] : 'forum';
+$actions = isset( $fmwp_js_forum_row['actions'] ) ? $fmwp_js_forum_row['actions'] : ''; ?>
 
 <div class="fmwp-forum-row<# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-forum-trashed<# } #><# if ( <?php echo $item; ?>.is_locked ) { #> fmwp-forum-locked<# } #><# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length === 0 ) { #> fmwp-forum-no-actions<# } #>" data-forum_id="{{{<?php echo $item; ?>.forum_id}}}">
 	<div class="fmwp-forum-row-lines">

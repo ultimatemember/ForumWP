@@ -126,5 +126,5 @@ if ( isset( $fmwp_topics_list_args['search'] ) && 'yes' === $fmwp_topics_list_ar
 </div>
 <div class="clear"></div>
 
-<?php //Topics dropdown actions
+<?php //Topics' dropdown actions
 FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );

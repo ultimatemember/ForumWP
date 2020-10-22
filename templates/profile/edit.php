@@ -12,7 +12,7 @@ if ( empty( $user ) || is_wp_error( $user ) ) {
 	$last_name = ! empty( $_POST['last_name'] ) ? $_POST['last_name'] : $user->last_name;
 	$url = ! empty( $_POST['user_url'] ) ? $_POST['user_url'] : $user->user_url;
 
-	$user_description = ! empty( $_POST['description'] ) ? $_POST['description'] : get_user_meta( $user->ID, 'description', true );
+	$user_description = ! empty( $_POST['description'] ) ? $_POST['description'] : $user->description;
 
 	global $wp_query;
 

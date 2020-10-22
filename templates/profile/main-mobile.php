@@ -50,10 +50,9 @@ $menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user ); ?>
 			</div>
 		<?php } ?>
 
-		<?php $user_description = get_user_meta( $user->ID, 'description', true );
-		if ( ! empty( $user_description ) ) { ?>
+		<?php if ( ! empty( $user->description ) ) { ?>
 			<div class="fmwp-profile-info-line fmwp-profile-user-top-info">
-				<?php echo nl2br( $user_description ) ?>
+				<?php echo nl2br( $user->description ) ?>
 			</div>
 		<?php } ?>
 	</div>

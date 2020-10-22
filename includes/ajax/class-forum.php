@@ -171,7 +171,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		}
 
 
-		function ajax_get_forums() {
+		function get_forums() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			$response = array();
@@ -269,7 +269,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		 * AJAX handler for Delete Forum
 		 *
 		 */
-		function ajax_trash() {
+		function trash() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			if ( empty( $_POST['forum_id'] ) ) {
@@ -299,7 +299,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		 * AJAX handler for Restore Forum
 		 *
 		 */
-		function ajax_restore() {
+		function restore() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			if ( empty( $_POST['forum_id'] ) ) {
@@ -330,7 +330,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		 * AJAX handler for Delete Forum
 		 *
 		 */
-		function ajax_delete() {
+		function delete() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			if ( empty( $_POST['forum_id'] ) ) {
@@ -390,140 +390,9 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 
 
 		/**
-		 * AJAX handler for get forum edit
 		 *
 		 */
-		function ajax_get_forum() {
-			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
-
-			if ( empty( $_POST['forum_id'] ) ) {
-				wp_send_json_error( __( 'Invalid forum ID', 'forumwp' ) );
-			}
-
-			$forum = get_post( $_POST['forum_id'] );
-			if ( empty( $forum ) || is_wp_error( $forum ) ) {
-				wp_send_json_error( __( 'Invalid reply', 'forumwp' ) );
-			}
-
-			if ( ! FMWP()->user()->can_edit_forum( get_current_user_id(), $forum ) ) {
-				wp_send_json_error( __( 'You haven\'t an ability to edit this forum', 'forumwp' ) );
-			}
-
-			$original_content = get_post_meta( $forum->ID, 'fmwp_original_content', true );
-			$original_content = empty( $original_content ) ? $forum->post_content : $original_content;
-
-			$response = array(
-				'id'            => $forum->ID,
-				'orig_content'  => $original_content,
-				'content'       => nl2br( $forum->post_content ),
-				'title'         => $forum->post_title,
-				'categories'    => FMWP()->common()->forum()->get_categories( $forum->ID, 'names' ),
-			);
-
-			$response = apply_filters( 'fmwp_ajax_get_forum_args', $response, $forum );
-
-			wp_send_json_success( $response );
-		}
-
-
-		/**
-		 * AJAX handler for Create Forum Form
-		 *
-		 */
-		function ajax_create() {
-			FMWP()->ajax()->check_nonce( 'fmwp-create-forum' );
-
-			if ( ! FMWP()->user()->can_create_forum() ) {
-				wp_send_json_error( __( 'You haven\'t capabilities to make this action', 'forumwp' ) );
-			}
-
-			if ( empty( $_POST['fmwp-forum'] ) ) {
-				wp_send_json_error( __( 'Invalid Data', 'forumwp' ) );
-			}
-
-			$request = $_POST['fmwp-forum'];
-
-			if ( empty( $request['title'] ) ) {
-				wp_send_json_error( __( 'Title is required', 'forumwp' ) );
-			}
-
-			if ( empty( $request['content'] ) ) {
-				wp_send_json_error( __( 'Content is required', 'forumwp' ) );
-			}
-
-			//$post_status = array( 'publish' );
-
-			$forum_id = FMWP()->common()->forum()->create( array(
-				'title'         => $request['title'],
-				'content'       => $request['content'],
-				'categories'    => $request['categories'],
-				'visibility'    => 'public'
-			) );
-
-			$forum = get_post( $forum_id );
-
-			$response = $this->response_data( $forum );
-
-			wp_send_json_success( $response );
-		}
-
-
-		/**
-		 * AJAX handler for Create Forum Form
-		 *
-		 */
-		function ajax_edit() {
-			FMWP()->ajax()->check_nonce( 'fmwp-create-forum' );
-
-			if ( empty( $_POST['fmwp-forum'] ) ) {
-				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
-			}
-
-			$forum_data = $_POST['fmwp-forum'];
-
-			if ( empty( $forum_data['forum_id'] ) ) {
-				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
-			}
-
-			$forum = get_post( $forum_data['forum_id'] );
-			if ( ! FMWP()->user()->can_edit_forum( get_current_user_id(), $forum ) ) {
-				wp_send_json_error( __( 'You do not have the ability to edit this forum', 'forumwp' ) );
-			}
-
-			if ( empty( $forum_data['title'] ) ) {
-				wp_send_json_error( __( 'Title is required', 'forumwp' ) );
-			}
-
-			if ( empty( $forum_data['content'] ) ) {
-				wp_send_json_error( __( 'Content is required', 'forumwp' ) );
-			}
-
-			$args = array(
-				'forum_id'      => $forum_data['forum_id'],
-				'title'         => $forum_data['title'],
-				'content'       => $forum_data['content'],
-				'categories'    => $forum_data['categories']
-			);
-
-			if ( ! FMWP()->common()->forum()->edit( $args ) ) {
-				wp_send_json_error( __( 'Something is wrong with the data', 'forumwp' ) );
-			} else {
-				do_action( 'fmwp_forum_edited', $forum_data['forum_id'], $forum_data );
-			}
-
-			$forum = get_post( $forum_data['forum_id'] );
-
-			$response = $this->response_data( $forum );
-
-			wp_send_json_success( $response );
-		}
-
-
-
-		/**
-		 *
-		 */
-		function ajax_lock() {
+		function lock() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			if ( empty( $_POST['forum_id'] ) ) {
@@ -551,7 +420,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		/**
 		 *
 		 */
-		function ajax_unlock() {
+		function unlock() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			if ( empty( $_POST['forum_id'] ) ) {

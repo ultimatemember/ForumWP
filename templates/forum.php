@@ -29,7 +29,7 @@ setup_postdata( $forum_id ); ?>
 			<?php if ( ! FMWP()->is_forum_page() || $show_header ) {
 				$wp_query->query_vars['fmwp_forum_info_args'] = array(
 					'id'            => $forum_id,
-                    'show_header'   => $show_header,
+					'show_header'   => $show_header,
 				);
 
 				FMWP()->get_template_part( 'single-forum-info' );
@@ -53,9 +53,9 @@ setup_postdata( $forum_id ); ?>
 						<label>
 							<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 							<select class="fmwp-forum-sort">
-                                <?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
-                                    <option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum_args['order'], $key ) ?>><?php echo $title ?></option>
-                                <?php } ?>
+								<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
+									<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum_args['order'], $key ) ?>><?php echo $title ?></option>
+								<?php } ?>
 							</select>
 						</label>
 					</span>
@@ -91,7 +91,7 @@ setup_postdata( $forum_id ); ?>
 								<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 								<select class="fmwp-forum-sort">
 									<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
-                                        <option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum_args['order'], $key ) ?>><?php echo $title ?></option>
+										<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum_args['order'], $key ) ?>><?php echo $title ?></option>
 									<?php } ?>
 								</select>
 							</label>
@@ -121,7 +121,8 @@ setup_postdata( $forum_id ); ?>
 
 			$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
 
-			<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum_args['id'] ) ?>"
+			<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>"
+				 data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum_args['id'] ) ?>"
 				 data-order="<?php echo esc_attr( $fmwp_forum_args['order'] ) ?>">
 			</div>
 		</div>
@@ -147,7 +148,7 @@ setup_postdata( $forum_id ); ?>
 
 <?php do_action( 'fmwp_after_individual_forum_wrapper', $forum_id );
 
-//Topics dropdown actions
+//Topics' dropdown actions
 FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );
 
 wp_reset_postdata();

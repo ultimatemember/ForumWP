@@ -15,6 +15,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 	 */
 	class Forms {
 
+
 		/**
 		 * @var bool
 		 *
@@ -52,6 +53,12 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @var array
 		 */
 		var $errors = [];
+
+
+		/**
+		 * @var array
+		 */
+		var $notices = [];
 
 
 		/**

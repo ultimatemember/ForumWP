@@ -42,7 +42,7 @@ $user = $wp_query->fmwp_user_card ?>
 			</div>
 		<?php } ?>
 		<div class="fmwp-user-card-description">
-			<?php echo nl2br( get_user_meta( $user->ID, 'description', true ) ); ?>
+			<?php echo nl2br( $user->description ); ?>
 		</div>
 
 		<span class="fmwp-user-card-stats">

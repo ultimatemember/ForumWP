@@ -68,16 +68,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			//page shortcodes
 			add_shortcode( 'fmwp_login_form', array( &$this, 'login' ) );
 			add_shortcode( 'fmwp_registration_form', array( &$this, 'registration' ) );
-			add_shortcode( 'fmwp_user_profile', array( &$this, 'user_profile' ) );
+			add_shortcode( 'fmwp_new_forum', array( &$this, 'forum_form' ) );
 			add_shortcode( 'fmwp_forums', array( &$this, 'forums_list' ) );
+
+			add_shortcode( 'fmwp_user_profile', array( &$this, 'user_profile' ) );
 			add_shortcode( 'fmwp_topics', array( &$this, 'topics_list' ) );
 
 			add_shortcode( 'fmwp_forum_categories', array( &$this, 'forum_categories_list' ) );
 
 			add_shortcode( 'fmwp_forum', array( &$this, 'forum' ) );
 			add_shortcode( 'fmwp_topic', array( &$this, 'topic' ) );
-
-			add_shortcode( 'fmwp_new_forum', array( &$this, 'forum_form' ) );
 
 
 			/**
@@ -457,36 +457,36 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
-		 * @param $args
+		 * Forums list shortcode callback
+		 *
+		 * [fmwp_forums /]
+		 *
+		 * @param array $args
 		 *
 		 * @return string
+		 *
+		 * @version 2.0
 		 */
 		function forums_list( $args ) {
-			global $wp_query;
-
-			$default_args = apply_filters( 'fmwp_forums_list_shortcode_default_args', array(
+			$default_args = apply_filters( 'fmwp_forums_list_shortcode_default_args', [
 				'search'    => 'yes',
-				'new_forum' => 'no',
 				'category'  => '',
 				'with_sub'  => 1,
 				'order'     => FMWP()->options()->get( 'default_forums_order' ),
-			) );
+			] );
 
 			$args = shortcode_atts( $default_args, $args );
 
-			$wp_query->query_vars['fmwp_forums_list_args'] = $args;
-
-			if ( is_user_logged_in() ) {
-				wp_enqueue_script( 'fmwp-forums-logged' );
-			} else {
-				wp_enqueue_script( 'fmwp-forums-list' );
-				wp_enqueue_script( 'fmwp-unlogged-user' );
-			}
+			wp_enqueue_script( 'fmwp-forums-list' );
 			wp_enqueue_style( 'fmwp-forums-list' );
 
 			ob_start();
 
-			FMWP()->get_template_part( 'archive-forum' );
+			FMWP()->get_template_part( 'js/forums-list', [
+				'actions'   => 'edit',
+			] );
+
+			FMWP()->get_template_part( 'archive-forum', $args );
 
 			return ob_get_clean();
 		}
@@ -715,27 +715,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		/**
 		 *
 		 */
-		function forum_popup() {
-			if ( $this->forum_popup_loaded ) {
-				return;
-			}
-
-			$this->forum_popup_loaded = true;
-
-			wp_enqueue_script( 'fmwp-forum-popup' );
-			wp_enqueue_style( 'fmwp-forum-popup' );
-
-			ob_start();
-
-			FMWP()->get_template_part( 'forum-popup' );
-
-			ob_get_flush();
-		}
-
-
-		/**
-		 *
-		 */
 		function login_popup() {
 			if ( $this->login_popup_loaded ) {
 				return;
@@ -743,21 +722,22 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$this->login_popup_loaded = true;
 
-//			wp_enqueue_script( 'fmwp-login-popup' );
 			wp_enqueue_style( 'fmwp-login-popup' );
 
 			ob_start();
 
-			FMWP()->get_template_part( 'login-popup' );
+			FMWP()->get_template_part( 'login-popup', [] );
 
 			ob_get_flush();
 		}
 
 
 		/**
-		 * @param $args
+		 * @param array $args
 		 *
 		 * @return string
+		 *
+		 * @version 2.0
 		 */
 		function login( $args ) {
 			wp_enqueue_style( 'fmwp-login' );
@@ -795,15 +775,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
-		 * @param $args
+		 * @param array $args
 		 *
 		 * @return string
+		 *
+		 * @version 2.0
 		 */
 		function registration( $args ) {
 
 			wp_enqueue_script( 'fmwp-front-global' );
 			wp_enqueue_style( 'fmwp-forms' );
-			//wp_enqueue_style( 'fmwp-register' );
 
 			if ( is_user_logged_in() ) {
 				return __( 'You are already logged in', 'forumwp' );
@@ -835,6 +816,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @param $args
 		 *
 		 * @return string
+		 *
+		 * @version 2.0
 		 */
 		function forum_form( $args ) {
 			if ( ! is_user_logged_in() ) {
@@ -852,8 +835,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$args = shortcode_atts( $default_args, $args );
 
+			// handle $_GET['msg'] via Form's notices
 			$new_forum = FMWP()->frontend()->forms( [ 'id' => 'fmwp-create-forum', ] );
-
 			if ( ! empty( $_GET['msg'] ) ) {
 				switch ( sanitize_key( $_GET['msg'] ) ) {
 					case 'forum-created':
@@ -870,7 +853,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 						break;
 				}
 			}
-
 
 			ob_start();
 
@@ -889,9 +871,13 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			wp_enqueue_script( 'fmwp-profile' );
 			wp_enqueue_style( 'fmwp-profile' );
 
+			$default_args = apply_filters( 'fmwp_user_profile_shortcode_default_args', [] );
+
+			$args = shortcode_atts( $default_args, $args );
+
 			ob_start();
 
-			FMWP()->get_template_part( 'profile/main' );
+			FMWP()->get_template_part( 'profile/main', $args );
 
 			return ob_get_clean();
 		}

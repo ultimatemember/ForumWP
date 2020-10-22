@@ -20,26 +20,25 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 * Profile constructor.
 		 */
 		function __construct() {
-			add_filter( 'fmwp_profile_tab_visible', array( &$this, 'tab_visibility' ), 10, 3 );
 		}
 
 
 		/**
-		 * @param $user
+		 * @param \WP_User $user
 		 *
 		 * @return array
 		 */
 		function get_edit_tab_data( $user ) {
 
-			$data = array(
+			$data = [
 				'id'            => $user->ID,
 				'login'         => $user->user_login,
 				'email'         => $user->user_email,
 				'first_name'    => $user->first_name,
 				'last_name'     => $user->last_name,
 				'url'           => $user->user_url,
-				'description'   => get_user_meta( $user->ID, 'description', true )
-			);
+				'description'   => $user->description,
+			];
 
 			return $data;
 		}
@@ -51,20 +50,20 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 * @return array
 		 */
 		function tabs_list() {
-			$tabs = array(
-				'topics'        => array(
+			$tabs = [
+				'topics'    => [
 					'title' => __( 'Topics', 'forumwp' ),
 					'ajax'  => false,
-				),
-				'replies'       => array(
+				],
+				'replies'   => [
 					'title' => __( 'Replies', 'forumwp' ),
 					'ajax'  => false,
-				),
-				'edit'          =>array(
+				],
+				'edit'      => [
 					'title' => __( 'Edit Profile', 'forumwp' ),
 					'ajax'  => true,
-				),
-			);
+				],
+			];
 
 			$tabs = apply_filters( 'fmwp_profile_tabs', $tabs );
 			return $tabs;
@@ -85,19 +84,36 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 
 
 		/**
-		 * @param $visible
-		 * @param $slug
-		 * @param $user
+		 * @param string $slug
+		 * @param \WP_User $user
 		 *
 		 * @return bool
 		 */
-		function tab_visibility( $visible, $slug, $user ) {
-			if ( in_array( $slug, array( 'edit' ) ) ) {
+		function tab_visibility( $slug, $user ) {
+			$visible = true;
+
+			if ( $slug == 'edit' ) {
 				if ( ! is_user_logged_in() || $user->ID != get_current_user_id() ) {
 					$visible = false;
 				}
 			}
 
+			$visible = apply_filters( 'fmwp_profile_tab_visible', $visible, $slug, $user );
+			return $visible;
+		}
+
+
+		/**
+		 * @param string $slug
+		 * @param string $tab
+		 * @param \WP_User $user
+		 *
+		 * @return bool
+		 */
+		function subtab_visibility( $slug, $tab, $user ) {
+			$visible = true;
+
+			$visible = apply_filters( 'fmwp_profile_subtab_visible', $visible, $slug, $tab, $user );
 			return $visible;
 		}
 
@@ -110,20 +126,21 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 * @return array
 		 */
 		function get_profile_tabs( $user ) {
-			$menu_items = array();
+			$menu_items = [];
 
 			$tabs = $this->tabs_list();
 			foreach ( $tabs as $slug => $data ) {
-				$visible = apply_filters( 'fmwp_profile_tab_visible', true, $slug, $user );
+
+				$visible = $this->tab_visibility( $slug, $user );
 				if ( ! $visible ) {
 					continue;
 				}
 
-				$menu_items[ $slug ] = array(
+				$menu_items[ $slug ] = [
 					'title' => $data['title'],
 					'link'  => FMWP()->user()->get_profile_link( $user->ID, $slug ),
 					'ajax'  => $data['ajax'],
-				);
+				];
 			}
 
 			return $menu_items;
@@ -139,7 +156,7 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 * @return array
 		 */
 		function get_profile_subtabs( $user, $tab ) {
-			$menu_items = array();
+			$menu_items = [];
 
 			$subtabs = $this->subtabs_list();
 			if ( empty( $subtabs[ $tab ] ) ) {
@@ -147,15 +164,15 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 			}
 
 			foreach ( $subtabs[ $tab ] as $slug => $title ) {
-				$visible = apply_filters( 'fmwp_profile_subtab_visible', true, $slug, $tab, $user );
+				$visible = $this->subtab_visibility( $slug, $tab, $user );
 				if ( ! $visible ) {
 					continue;
 				}
 
-				$menu_items[ $slug ] = array(
+				$menu_items[ $slug ] = [
 					'title' => $title,
 					'link'  => FMWP()->user()->get_profile_link( $user->ID, $tab, $slug ),
-				);
+				];
 			}
 
 			return $menu_items;
