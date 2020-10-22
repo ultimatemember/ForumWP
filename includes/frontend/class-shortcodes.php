@@ -70,9 +70,9 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			add_shortcode( 'fmwp_registration_form', array( &$this, 'registration' ) );
 			add_shortcode( 'fmwp_new_forum', array( &$this, 'forum_form' ) );
 			add_shortcode( 'fmwp_forums', array( &$this, 'forums_list' ) );
+			add_shortcode( 'fmwp_topics', array( &$this, 'topics_list' ) );
 
 			add_shortcode( 'fmwp_user_profile', array( &$this, 'user_profile' ) );
-			add_shortcode( 'fmwp_topics', array( &$this, 'topics_list' ) );
 
 			add_shortcode( 'fmwp_forum_categories', array( &$this, 'forum_categories_list' ) );
 
@@ -429,34 +429,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 
 		/**
-		 * @param $args
-		 *
-		 * @return string
-		 */
-		function forum_categories_list( $args ) {
-			global $wp_query;
-
-			$default_args = apply_filters( 'fmwp_forum_categories_list_shortcode_default_args', array(
-				'search'    => 'yes',
-				'order'     => 'date_desc',
-			) );
-
-			$args = shortcode_atts( $default_args, $args );
-
-			$wp_query->query_vars['fmwp_forum_categories_list_args'] = $args;
-
-			wp_enqueue_script( 'fmwp-forum-categories-list' );
-			wp_enqueue_style( 'fmwp-forum-categories-list' );
-
-			ob_start();
-
-			FMWP()->get_template_part( 'archive-forum-category' );
-
-			return ob_get_clean();
-		}
-
-
-		/**
 		 * Forums list shortcode callback
 		 *
 		 * [fmwp_forums /]
@@ -487,6 +459,69 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			] );
 
 			FMWP()->get_template_part( 'archive-forum', $args );
+
+			return ob_get_clean();
+		}
+
+
+		/**
+		 * Topics list shortcode callback
+		 *
+		 * [fmwp_topics /]
+		 *
+		 * @param array $args
+		 *
+		 *
+		 * search yes|no
+		 * new_topic yes|no
+		 *
+		 * tag Topic Tag ID
+		 *
+		 * status open|pending|locked|spam|trash <- these values need to be operated via WP native Post Status
+		 * type normal|pinned|announcement|global <- these values from meta
+		 *
+		 * order any value from sort dropdown
+		 *
+		 * @return string
+		 */
+		function topics_list( $args ) {
+			$default_args = apply_filters( 'fmwp_topics_list_shortcode_default_args', [
+				'search'        => 'yes',
+				'new_topic'     => 'yes',
+				'show_forum'    => FMWP()->options()->get( 'show_forum' ) ? 'yes' : 'no',
+				'tag'           => '',
+				'status'        => '',
+				'type'          => '',
+				'order'         => FMWP()->options()->get( 'default_topics_order' ),
+				'default_forum' => FMWP()->options()->get( 'default_forum' ),
+			] );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			wp_enqueue_script( 'fmwp-topics-list' );
+			wp_enqueue_style( 'fmwp-topics-list' );
+
+
+
+			do_action( 'fmwp_on_topics_shortcode_init' );
+
+			if ( is_user_logged_in() && $args['new_topic'] == 'yes' && ! empty( $args['default_forum'] ) && FMWP()->user()->can_create_topic( $args['default_forum'] ) ) {
+				// pre-init ajax loader styles
+				FMWP()->ajax_loader_styles( 25 );
+
+				add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
+			} elseif ( ! is_user_logged_in() ) {
+				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+			}
+
+			ob_start();
+
+			FMWP()->get_template_part( 'js/topics-list', [
+				'actions'       => 'edit',
+				'show_forum'    => ( 'yes' === $args['show_forum'] ),
+			] );
+
+			FMWP()->get_template_part( 'archive-topic', $args );
 
 			return ob_get_clean();
 		}
@@ -535,70 +570,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			ob_start();
 
 			FMWP()->get_template_part( 'forum' );
-
-			return ob_get_clean();
-		}
-
-
-		/**
-		 * @param $args
-		 *
-		 *
-		 * search yes|no
-		 * new_topic yes|no
-		 *
-		 * tag Topic Tag ID
-		 *
-		 * status open|pending|locked|spam|trash <- these values need to be operated via WP native Post Status
-		 * type normal|pinned|announcement|global <- these values from meta
-		 *
-		 * order any value from sort dropdown
-		 *
-		 * @return string
-		 */
-		function topics_list( $args ) {
-			global $wp_query;
-
-			$default_forum_id = FMWP()->options()->get( 'default_forum' );
-			$show_forum = ( FMWP()->options()->get( 'show_forum' ) ) ? 'yes' : 'no';
-
-			$default_args = apply_filters( 'fmwp_topics_list_shortcode_default_args', array(
-				'search'        => 'yes',
-				'new_topic'     => 'yes',
-				'show_forum'    => $show_forum,
-				'tag'           => '',
-				'status'        => '',
-				'type'          => '',
-				'order'         => FMWP()->options()->get( 'default_topics_order' ),
-			) );
-
-			$args = shortcode_atts( $default_args, $args );
-
-			$wp_query->query_vars['fmwp_topics_list_args'] = $args;
-			$wp_query->query_vars['fmwp_topics_list_args']['default_forum'] = $default_forum_id;
-
-			if ( is_user_logged_in() ) {
-				wp_enqueue_script( 'fmwp-topics-logged' );
-			} else {
-				wp_enqueue_script( 'fmwp-topics-list' );
-				wp_enqueue_script( 'fmwp-unlogged-user' );
-			}
-			wp_enqueue_style( 'fmwp-topics-list' );
-
-			do_action( 'fmwp_on_topics_shortcode_init' );
-
-			if ( is_user_logged_in() && $args['new_topic'] == 'yes' && ! empty( $default_forum_id ) && FMWP()->user()->can_create_topic( $default_forum_id ) ) {
-				// pre-init ajax loader styles
-				FMWP()->ajax_loader_styles( 25 );
-
-				add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
-			} elseif ( ! is_user_logged_in() ) {
-				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
-			}
-
-			ob_start();
-
-			FMWP()->get_template_part( 'archive-topic' );
 
 			return ob_get_clean();
 		}
@@ -844,7 +815,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 						if ( ! $new_forum->has_errors() ) {
 
 							$new_forum->add_notice(
-								__( 'Forum created successfully', 'jobboardwp' ),
+								__( 'Forum created successfully', 'forumwp' ),
 								'forum-created'
 							);
 
@@ -1082,6 +1053,34 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					exit();
 				}
 			}
+		}
+
+
+		/**
+		 * @param $args
+		 *
+		 * @return string
+		 */
+		function forum_categories_list( $args ) {
+			global $wp_query;
+
+			$default_args = apply_filters( 'fmwp_forum_categories_list_shortcode_default_args', array(
+				'search'    => 'yes',
+				'order'     => 'date_desc',
+			) );
+
+			$args = shortcode_atts( $default_args, $args );
+
+			$wp_query->query_vars['fmwp_forum_categories_list_args'] = $args;
+
+			wp_enqueue_script( 'fmwp-forum-categories-list' );
+			wp_enqueue_style( 'fmwp-forum-categories-list' );
+
+			ob_start();
+
+			FMWP()->get_template_part( 'archive-forum-category' );
+
+			return ob_get_clean();
 		}
 	}
 }

@@ -24,6 +24,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 		/**
 		 * Forms constructor.
+         *
 		 * @param bool $form_data
 		 */
 		function __construct( $form_data = false ) {
@@ -382,8 +383,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 */
 		function render_icon_select( $field_data ) {
 
-			if ( empty( $field_data['id'] ) )
+			if ( empty( $field_data['id'] ) ) {
 				return false;
+			}
 
 			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
 			$id_attr = ' id="' . $id . '" ';
@@ -401,11 +403,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 				$data_attr .= " data-{$key}=\"{$value}\" ";
 			}
 
-			//$placeholder_attr = ! empty( $field_data['placeholder'] ) ? ' placeholder="' . $field_data['placeholder'] . '"' : '';
-
 			$name = $field_data['id'];
 			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
-			//$hidden_name_attr = ' name="' . $name . '" ';
 			$name_attr = ' name="' . $name . '" ';
 
 			$value = $this->get_field_value( $field_data );
@@ -498,49 +497,6 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value_attr = ' value="' . $value . '" ';
 
 			$html = "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr />";
-
-			return $html;
-		}
-
-
-		/**
-		 * @param $field_data
-		 *
-		 * @return bool|string
-		 */
-		function render_icon( $field_data ) {
-
-			if ( empty( $field_data['id'] ) )
-				return false;
-
-			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
-			$id_attr = ' id="' . $id . '" ';
-
-			$name = $field_data['id'];
-			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
-			$name_attr = ' name="' . $name . '" ';
-
-			$value = $this->get_field_value( $field_data );
-			$value_attr = ' value="' . $value . '" ';
-
-			$html = '<a href="#" class="button" data-modal="FMWP_fonticons" data-modal-size="normal" data-dynamic-content="um_admin_fonticon_selector" data-arg1="" data-arg2="" data-back="">' . __( 'Choose Icon', 'forumwp' ) . '</a>
-				<span class="fmwp-admin-icon-value">';
-
-			if ( ! empty( $value ) ) {
-				$html .= '<i class="' . $value . '"></i>';
-			} else {
-				$html .= __( 'No Icon', 'forumwp' );
-			}
-
-			$html .= '</span><input type="hidden" ' . $name_attr . ' ' . $id_attr . ' ' . $value_attr . ' />';
-
-			if ( get_post_meta( get_the_ID(), '_um_icon', true ) ) {
-				$html .= '<span class="fmwp-admin-icon-clear show"><i class="fmwp-icon-android-cancel"></i></span>';
-			} else {
-				$html .= '<span class="fmwp-admin-icon-clear"><i class="fmwp-icon-android-cancel"></i></span>';
-			}
-
-			$html .= '</span>';
 
 			return $html;
 		}

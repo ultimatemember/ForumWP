@@ -1,8 +1,8 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$item = isset( $fmwp_topic_row_js['item'] ) ? $fmwp_topic_row_js['item'] : 'topic';
-$actions = isset( $fmwp_topic_row_js['actions'] ) ? $fmwp_topic_row_js['actions'] : '';
-$show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['show_forum'] : true; ?>
+$item = isset( $fmwp_js_topic_row['item'] ) ? $fmwp_js_topic_row['item'] : 'topic';
+$actions = isset( $fmwp_js_topic_row['actions'] ) ? $fmwp_js_topic_row['actions'] : '';
+$show_forum = isset( $fmwp_js_topic_row['show_forum'] ) ? $fmwp_js_topic_row['show_forum'] : true; ?>
 
 <div class="fmwp-topic-row<# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-topic-trashed<# } #><# if ( <?php echo $item; ?>.is_spam ) { #> fmwp-topic-spam<# } #><# if ( <?php echo $item; ?>.is_pending ) { #> fmwp-topic-pending<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-topic-reported<# } #><# if ( <?php echo $item; ?>.is_locked ) { #> fmwp-topic-locked<# } #><# if ( <?php echo $item; ?>.is_pinned ) { #> fmwp-topic-pinned<# } #><# if ( <?php echo $item; ?>.is_announcement ) { #> fmwp-topic-announcement<# } #><# if ( <?php echo $item; ?>.is_global ) { #> fmwp-topic-global<# } #><?php if ( FMWP()->options()->get('topic_tags') ) { ?><# if ( <?php echo $item; ?>.tags.length > 0 ) { #> fmwp-topic-tagged<# } #><?php } ?><?php do_action( 'fmwp_js_template_topic_row_classes', $item ) ?>"
 	 data-topic_id="{{{<?php echo $item; ?>.topic_id}}}"
@@ -82,7 +82,6 @@ $show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['sh
 	<div class="fmwp-topic-actions">
 		<?php if ( is_user_logged_in() ) {
 			if ( $actions === 'edit' ) { ?>
-
 				<# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length > 0 ) { #>
 					<div class="fmwp-topic-actions-dropdown">
 						<i class="fas fa-angle-down" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>"></i>
@@ -95,7 +94,6 @@ $show_forum = isset( $fmwp_topic_row_js['show_forum'] ) ? $fmwp_topic_row_js['sh
 						</div>
 					</div>
 				<# } #>
-
 			<?php }
 
 			do_action( 'fmwp_topic_row_actions', $item, $actions );

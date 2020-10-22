@@ -5,8 +5,8 @@ Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 5.6
 Requires at least: 5.0
-Tested up to: 5.4
-Stable tag: 1.0.8
+Tested up to: 5.5
+Stable tag: 2.0
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -45,6 +45,10 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 3. For more details, please visit the official [Documentation](http://docs.forumwpplugin.com/) page.
 
 == Changelog ==
+
+= 2.0: November 2, 2020 =
+
+
 
 = 1.0.8: April 1, 2020 =
 

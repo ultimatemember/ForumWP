@@ -1,17 +1,8 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-global $wp_query;
-
-$show_forum = true;
-if ( FMWP()->is_forum_page() ) {
-	$show_forum = false;
-}
-
-$wp_query->query_vars['fmwp_single_topic_js'] = array(
-	'show_forum'    => $show_forum,
-);
-
-FMWP()->get_template_part( 'js/single-topic' ); ?>
+FMWP()->get_template_part( 'js/single-topic', [
+	'show_forum'    => ! FMWP()->is_forum_page(),
+] ); ?>
 
 <div id="fmwp-topic-popup-wrapper" class="fmwp fmwp-post-popup-wrapper">
 	<span class="fmwp-post-popup-toolbar">

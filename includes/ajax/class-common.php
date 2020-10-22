@@ -43,9 +43,6 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 			add_action( 'wp_ajax_fmwp_lock_forum', [ $this->forum(), 'lock' ] );
 			add_action( 'wp_ajax_fmwp_unlock_forum', [ $this->forum(), 'unlock' ] );
 			add_action( 'wp_ajax_fmwp_trash_forum', [ $this->forum(), 'trash' ] );
-			add_action( 'wp_ajax_fmwp_restore_forum', [ $this->forum(), 'restore' ] );
-			add_action( 'wp_ajax_fmwp_delete_forum', [ $this->forum(), 'delete' ] );
-
 
 			add_action( 'wp_ajax_fmwp_get_forum_categories', [ $this->forum_category(), 'get_list' ] );
 			add_action( 'wp_ajax_nopriv_fmwp_get_forum_categories', [ $this->forum_category(), 'get_list' ] );

@@ -91,8 +91,6 @@
 .#{$prefix}archive-topics-wrapper
   font-size: 14px
   +topics-wrapper( 'edit' )
-  &.#{$prefix}unlogged-data
-    +topics-wrapper('')
   &.#{$prefix}ui-xs
     .#{$topics}list-head
       .#{$prefix}create-topic
@@ -113,7 +111,11 @@
       &.#{$prefix}align-right
         .#{$topics}search
           +flex( row, flex-end, center, nowrap )
-    +topics-wrapper-mobile
+    +topics-wrapper-mobile('edit')
+  &.#{$prefix}unlogged-data
+    +topics-wrapper('')
+    &.#{$prefix}ui-xs
+      +topics-wrapper-mobile('')
 
 .#{$topics}list-footer
   +flex( row, flex-start, stretch, nowrap )

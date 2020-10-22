@@ -802,6 +802,8 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
       width: calc( 100% - 232px); }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-topics-content .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-statistics-data .fmwp-topic-last-upgrade {
       margin: 0; }
+  body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-topics-content .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-actions {
+    display: none; }
   body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-replies-content .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head {
     width: 100%; }
   body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-replies-content .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-top-actions {

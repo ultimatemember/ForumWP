@@ -29,7 +29,7 @@ if ( ! class_exists( 'fmwp\ajax\Notices' ) ) {
 			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
 			if ( empty( $_POST['key'] ) ) {
-				wp_send_json_error( __( 'Wrong Data', 'jobboardwp' ) );
+				wp_send_json_error( __( 'Wrong Data', 'forumwp' ) );
 			}
 
 			FMWP()->admin()->notices()->dismiss( sanitize_key( $_POST['key'] ) );

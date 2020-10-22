@@ -52,14 +52,14 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			switch ( $screen->id ) {
 				case 'options-permalink':
 					add_settings_field(
-						FMWP()->options()->get_key( 'job-slug' ),
+						FMWP()->options()->get_key( 'forum_slug' ),
 						__( 'Forum base', 'forumwp' ),
 						[ $this, 'forum_slug_input' ],
 						'permalink',
 						'optional'
 					);
 					add_settings_field(
-						FMWP()->options()->get_key( 'job-type-slug' ),
+						FMWP()->options()->get_key( 'topic_slug' ),
 						__( 'Topic base', 'forumwp' ),
 						[ $this, 'topic_slug_input' ],
 						'permalink',
@@ -68,7 +68,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 					if ( FMWP()->options()->get( 'forum_categories' ) ) {
 						add_settings_field(
-							FMWP()->options()->get_key( 'job-category-slug' ),
+							FMWP()->options()->get_key( 'forum_category_slug' ),
 							__( 'Forum Category base', 'forumwp' ),
 							[ $this, 'forum_category_slug_input' ],
 							'permalink',
@@ -78,7 +78,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 					if ( FMWP()->options()->get( 'topic_tags' ) ) {
 						add_settings_field(
-							FMWP()->options()->get_key( 'topic-tag-slug' ),
+							FMWP()->options()->get_key( 'topic_tag_slug' ),
 							__( 'Topic Tag base', 'forumwp' ),
 							[ $this, 'topic_tag_slug_input' ],
 							'permalink',
@@ -92,7 +92,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 
 		/**
-		 * Show a slug input box for job post type slug.
+		 * Show a slug input box for CPT Forum slug.
 		 *
 		 * @since 1.0
 		 */
@@ -108,7 +108,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 
 		/**
-		 * Show a slug input box for job type slug.
+		 * Show a slug input box for Topic CPT slug.
 		 *
 		 * @since 1.0
 		 */
@@ -124,7 +124,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 
 		/**
-		 * Show a slug input box for job category slug.
+		 * Show a slug input box for Forum Category slug.
 		 *
 		 * @since 1.0
 		 */
@@ -140,7 +140,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 
 		/**
-		 * Show a slug input box for job category slug.
+		 * Show a slug input box for Topic Tag slug.
 		 *
 		 * @since 1.0
 		 */

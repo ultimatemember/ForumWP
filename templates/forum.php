@@ -1,13 +1,11 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-global $wp_query;
-
-$wp_query->query_vars['fmwp_topics_list_js'] = array(
+FMWP()->get_template_part( 'js/topics-list', [
 	'actions'       => 'edit',
 	'show_forum'    => false,
-);
+] );
 
-FMWP()->get_template_part( 'js/topics-list' );
+global $wp_query;
 
 $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 

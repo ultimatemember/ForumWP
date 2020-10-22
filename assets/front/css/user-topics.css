@@ -348,6 +348,8 @@
       width: calc( 100% - 232px); }
     .fmwp-user-topics .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-row-lines .fmwp-topic-statistics-data .fmwp-topic-last-upgrade {
       margin: 0; }
+  .fmwp-user-topics .fmwp-topics-wrapper .fmwp-topic-row .fmwp-topic-actions {
+    display: none; }
   .fmwp-user-topics.fmwp-ui-xs .fmwp-topics-wrapper-heading {
     display: none; }
   .fmwp-user-topics.fmwp-ui-xs .fmwp-topics-wrapper .fmwp-topic-row {

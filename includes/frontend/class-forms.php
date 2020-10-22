@@ -371,7 +371,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 			$type = isset( $data['type'] ) ? $data['type'] : 'submit';
 			$name = isset( $data['name'] ) ? $data['name'] : $id;
-			$label = isset( $data['label'] ) ? $data['label'] : __( 'Submit', 'jobboardwp' );
+			$label = isset( $data['label'] ) ? $data['label'] : __( 'Submit', 'forumwp' );
 
 			$classes = ['fmwp-form-button'];
 			$classes[] = 'fmwp-form-button-' . $type;
@@ -454,7 +454,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$label = $data['label'];
 			$disable_star = apply_filters( 'fmwp_frontend_forms_required_star_disabled', false );
 			if ( ! empty( $data['required'] ) && ! $disable_star ) {
-				$label = $label . '<span class="fmwp-req" title="'. esc_attr__( 'Required', 'jobboardwp' ).'">*</span>';
+				$label = $label . '<span class="fmwp-req" title="'. esc_attr__( 'Required', 'forumwp' ).'">*</span>';
 			}
 
 			$helptip = ! empty( $data['helptip'] ) ? ' ' . FMWP()->helptip( $data['helptip'], false, false ) : '';
@@ -712,13 +712,13 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 			add_filter( 'mce_buttons', [ $this, 'filter_mce_buttons' ], 10, 2 );
 
-			add_action( 'after_wp_tiny_mce', function( $settings ) {
-				if ( isset( $settings['fmwp_job_description']['plugins'] ) && false !== strpos( $settings['fmwp_job_description']['plugins'], 'wplink' ) ) {
-					echo '<style>
-						#link-selector > .howto, #link-selector > #search-panel { display:none; }
-					</style>';
-				}
-			} );
+//			add_action( 'after_wp_tiny_mce', function( $settings ) {
+//				if ( isset( $settings['fmwp_job_description']['plugins'] ) && false !== strpos( $settings['fmwp_job_description']['plugins'], 'wplink' ) ) {
+//					echo '<style>
+//						#link-selector > .howto, #link-selector > #search-panel { display:none; }
+//					</style>';
+//				}
+//			} );
 
 			$editor_settings = apply_filters( 'fmwp_content_editor_options', [
 				'textarea_name' => $name,
