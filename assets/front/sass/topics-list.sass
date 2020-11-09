@@ -28,16 +28,17 @@
     .#{$topics}search
       +flex( row, flex-start, baseline, nowrap )
       label
+        +flex( row, flex-start, baseline, nowrap )
         margin: 0 5px 0 0
         padding: 0
+        input
+          margin: 0
   &.#{$prefix}align-right
-    .#{$topics}search
-      +flex( row, flex-end, baseline, nowrap )
+    .#{$topics}list-head-line
       width: 100%
-      label
-        +flex( row, flex-start, baseline, nowrap )
-        margin: 0
-        padding: 0
+      justify-content: flex-end
+    .#{$topics}search
+      justify-content: flex-end
 
 .#{$topics}list-head-mobile
   +flex( column, flex-start, stretch, nowrap )
@@ -87,6 +88,9 @@
           min-width: 70%
   & > :not(:last-child)
     margin: 0 0 5px 0
+  &.#{$prefix}align-right
+    .#{$topics}list-head-line-mobile
+      justify-content: flex-end
 
 .#{$prefix}archive-topics-wrapper
   font-size: 14px

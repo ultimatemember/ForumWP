@@ -501,17 +501,18 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			wp_enqueue_script( 'fmwp-topics-list' );
 			wp_enqueue_style( 'fmwp-topics-list' );
 
-
-
 			do_action( 'fmwp_on_topics_shortcode_init' );
 
-			if ( is_user_logged_in() && $args['new_topic'] == 'yes' && ! empty( $args['default_forum'] ) && FMWP()->user()->can_create_topic( $args['default_forum'] ) ) {
-				// pre-init ajax loader styles
-				FMWP()->ajax_loader_styles( 25 );
-
-				add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
-			} elseif ( ! is_user_logged_in() ) {
+			if ( ! is_user_logged_in() ) {
 				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+			} else {
+				if ( $args['new_topic'] == 'yes' && ! empty( $args['default_forum'] ) &&
+					 FMWP()->user()->can_create_topic( $args['default_forum'] ) ) {
+					// pre-init ajax loader styles
+					FMWP()->ajax_loader_styles( 25 );
+
+					add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
+				}
 			}
 
 			ob_start();

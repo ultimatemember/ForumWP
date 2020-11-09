@@ -216,7 +216,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			}
 
 			$query_args['suppress_filters'] = false;
-			$query_args = apply_filters( 'fmwp_pre_get_forums_arguments', $query_args );
+			$query_args = apply_filters( 'fmwp_get_forums_arguments', $query_args );
 
 			$forums = get_posts( $query_args );
 			if ( ! empty( $forums ) ) {

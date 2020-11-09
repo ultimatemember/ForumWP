@@ -934,7 +934,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @param $topic
 		 * @return bool
 		 */
-		function is_reply_hidden( $topic ) {
+		function is_reply_button_hidden( $topic ) {
 			$hidden = false;
 
 			$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
@@ -958,6 +958,46 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			return $hidden;
+		}
+
+
+		/**
+		 * @param \WP_Post $topic
+		 */
+		function pin( $topic ) {
+			update_post_meta( $topic->ID, 'fmwp_type', 'pinned' );
+			update_post_meta( $topic->ID, 'fmwp_type_order', $this->types['pinned']['order'] );
+		}
+
+
+		/**
+		 * @param \WP_Post $topic
+		 */
+		function unpin( $topic ) {
+			update_post_meta( $topic->ID, 'fmwp_type', 'normal' );
+			update_post_meta( $topic->ID, 'fmwp_type_order', $this->types['normal']['order'] );
+		}
+
+
+		/**
+		 * @param \WP_Post $topic
+		 */
+		function lock( $topic ) {
+			wp_update_post( [
+				'ID'            => $topic->ID,
+				'post_status'   => 'fmwp_locked',
+			] );
+		}
+
+
+		/**
+		 * @param \WP_Post $topic
+		 */
+		function unlock( $topic ) {
+			wp_update_post( [
+				'ID'            => $topic->ID,
+				'post_status'   => 'publish',
+			] );
 		}
 	}
 }

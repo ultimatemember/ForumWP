@@ -22,12 +22,12 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 		}
 
 
-		function ajax_get_suggestions() {
+		function get_suggestions() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			$data = array();
 			$term = str_replace( '@', '', $_GET['term'] );
-			$term = urldecode( $term );
+			$term = sanitize_text_field( urldecode( $term ) );
 
 			if ( empty( $term ) ) {
 				wp_send_json( $data );
@@ -46,7 +46,7 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 				$term
 			), ARRAY_A );
 
-			if ( $users ) {
+			if ( ! empty( $users ) ) {
 				foreach ( $users as $k => $user ) {
 					if ( ! stristr( $user['display_name'], $term ) && ! stristr( $user['permalink'], $term ) ) {
 						continue;

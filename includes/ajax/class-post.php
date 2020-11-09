@@ -26,7 +26,7 @@ if ( ! class_exists( 'fmwp\ajax\Post' ) ) {
 		/**
 		 * Build preview via AJAX request
 		 */
-		function ajax_build_preview() {
+		function build_preview() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			$safe_content = '';
