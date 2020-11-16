@@ -1,12 +1,12 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$user_id = isset( $fmwp_edit_form['user_id'] ) ? $fmwp_edit_form['user_id'] : '{{{data.id}}}';
-$user_login = isset( $fmwp_edit_form['user_login'] ) ? $fmwp_edit_form['user_login'] : '{{{data.login}}}';
-$user_email = isset( $fmwp_edit_form['user_email'] ) ? $fmwp_edit_form['user_email'] : '{{{data.email}}}';
-$first_name = isset( $fmwp_edit_form['first_name'] ) ? $fmwp_edit_form['first_name'] : '{{{data.first_name}}}';
-$last_name = isset( $fmwp_edit_form['last_name'] ) ? $fmwp_edit_form['last_name'] : '{{{data.last_name}}}';
-$user_url = isset( $fmwp_edit_form['user_url'] ) ? $fmwp_edit_form['user_url'] : '{{{data.url}}}';
-$description = isset( $fmwp_edit_form['description'] ) ? $fmwp_edit_form['description'] : '{{{data.description}}}'; ?>
+$user_id = isset( $fmwp_profile_edit_form['user_id'] ) ? $fmwp_profile_edit_form['user_id'] : '{{{data.id}}}';
+$user_login = isset( $fmwp_profile_edit_form['user_login'] ) ? $fmwp_profile_edit_form['user_login'] : '{{{data.login}}}';
+$user_email = isset( $fmwp_profile_edit_form['user_email'] ) ? $fmwp_profile_edit_form['user_email'] : '{{{data.email}}}';
+$first_name = isset( $fmwp_profile_edit_form['first_name'] ) ? $fmwp_profile_edit_form['first_name'] : '{{{data.first_name}}}';
+$last_name = isset( $fmwp_profile_edit_form['last_name'] ) ? $fmwp_profile_edit_form['last_name'] : '{{{data.last_name}}}';
+$user_url = isset( $fmwp_profile_edit_form['user_url'] ) ? $fmwp_profile_edit_form['user_url'] : '{{{data.url}}}';
+$description = isset( $fmwp_profile_edit_form['description'] ) ? $fmwp_profile_edit_form['description'] : '{{{data.description}}}'; ?>
 
 <form action="" method="post" name="fmwp-edit-profile" id="fmwp-edit-profile">
 	<input type="hidden" name="fmwp-action" value="edit-profile" />

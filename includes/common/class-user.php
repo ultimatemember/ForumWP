@@ -477,13 +477,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function generate_card( $user_id ) {
 			$user = get_userdata( $user_id );
 
-			global $wp_query;
-
-			$wp_query->fmwp_user_card = $user;
-
 			ob_start();
 
-			FMWP()->get_template_part( 'user_card' );
+			FMWP()->get_template_part( 'user_card', $user );
 
 			$content = ob_get_clean();
 			return $content;

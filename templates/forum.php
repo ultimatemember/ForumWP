@@ -1,16 +1,9 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-FMWP()->get_template_part( 'js/topics-list', [
-	'actions'       => 'edit',
-	'show_forum'    => false,
-] );
-
-global $wp_query;
-
 $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 
-$forum_id = $fmwp_forum_args['id'];
-$show_header = ( isset( $fmwp_forum_args['show_header'] ) && $fmwp_forum_args['show_header'] == 'yes' ) ? true : false;
+$forum_id = $fmwp_forum['id'];
+$show_header = ( isset( $fmwp_forum['show_header'] ) && $fmwp_forum['show_header'] == 'yes' ) ? true : false;
 $forum = get_post( $forum_id );
 
 $visibility = get_post_meta( $forum_id, 'fmwp_visibility', true );
@@ -23,14 +16,12 @@ setup_postdata( $forum_id ); ?>
 		printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class );
 	} else { ?>
 
-		<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum_args['id'] ) ?>">
+		<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>">
 			<?php if ( ! FMWP()->is_forum_page() || $show_header ) {
-				$wp_query->query_vars['fmwp_forum_info_args'] = array(
+				FMWP()->get_template_part( 'single-forum-info', [
 					'id'            => $forum_id,
 					'show_header'   => $show_header,
-				);
-
-				FMWP()->get_template_part( 'single-forum-info' );
+				] );
 			} ?>
 
 			<div class="fmwp-forum-nav-bar fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
@@ -52,13 +43,13 @@ setup_postdata( $forum_id ); ?>
 							<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 							<select class="fmwp-forum-sort">
 								<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
-									<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum_args['order'], $key ) ?>><?php echo $title ?></option>
+									<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum['order'], $key ) ?>><?php echo $title ?></option>
 								<?php } ?>
 							</select>
 						</label>
 					</span>
 
-					<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum_args ); ?>
+					<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum ); ?>
 
 					<span class="fmwp-forum-search-bar">
 						<label>
@@ -89,13 +80,13 @@ setup_postdata( $forum_id ); ?>
 								<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
 								<select class="fmwp-forum-sort">
 									<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
-										<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum_args['order'], $key ) ?>><?php echo $title ?></option>
+										<option value="<?php echo esc_attr( $key ) ?>" <?php selected( $fmwp_forum['order'], $key ) ?>><?php echo $title ?></option>
 									<?php } ?>
 								</select>
 							</label>
 						</span>
 
-						<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum_args ); ?>
+						<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum ); ?>
 
 						<span class="fmwp-search-toggle" title="<?php esc_attr_e( 'Search', 'forumwp' ); ?>">
 							<i class="fas fa-search"></i>
@@ -120,8 +111,8 @@ setup_postdata( $forum_id ); ?>
 			$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
 
 			<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>"
-				 data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum_args['id'] ) ?>"
-				 data-order="<?php echo esc_attr( $fmwp_forum_args['order'] ) ?>">
+				 data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>"
+				 data-order="<?php echo esc_attr( $fmwp_forum['order'] ) ?>">
 			</div>
 		</div>
 

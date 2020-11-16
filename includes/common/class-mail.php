@@ -236,14 +236,11 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @return mixed|string
 		 */
 		function prepare_template( $slug, $args = array() ) {
-			global $wp_query;
-
 			$args['slug'] = $slug;
-			$wp_query->query_vars['fmwp_email_content'] = $args;
 
 			ob_start();
 
-			FMWP()->get_template_part( 'emails/base_wrapper' );
+			FMWP()->get_template_part( 'emails/base_wrapper', $args );
 
 			$message = ob_get_clean();
 

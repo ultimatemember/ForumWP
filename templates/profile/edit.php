@@ -14,9 +14,7 @@ if ( empty( $user ) || is_wp_error( $user ) ) {
 
 	$user_description = ! empty( $_POST['description'] ) ? $_POST['description'] : $user->description;
 
-	global $wp_query;
-
-	$wp_query->query_vars['fmwp_edit_form'] = array(
+	FMWP()->get_template_part( 'profile/edit-form', [
 		'user_id'       => $user->ID,
 		'user_login'    => $user_login,
 		'user_email'    => $user_email,
@@ -24,7 +22,5 @@ if ( empty( $user ) || is_wp_error( $user ) ) {
 		'last_name'     => $last_name,
 		'user_url'      => $url,
 		'description'   => $user_description,
-	);
-
-	FMWP()->get_template_part( 'profile/edit-form' );
+	] );
 }

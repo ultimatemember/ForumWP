@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'reply';
-$active = isset( $fmwp_reply_row_js['active'] ) ? $fmwp_reply_row_js['active'] : false; ?>
+$item = isset( $fmwp_js_reply_row_answers['item'] ) ? $fmwp_js_reply_row_answers['item'] : 'reply';
+$active = isset( $fmwp_js_reply_row_answers['active'] ) ? $fmwp_js_reply_row_answers['active'] : false; ?>
 
 <# if ( <?php echo $item; ?>.has_children ) { #>
 	<# if ( <?php echo $item; ?>.answers.length > 0 ) { #>

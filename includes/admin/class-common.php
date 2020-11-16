@@ -163,9 +163,13 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 		 *
 		 * @param array|bool $data
 		 *
-		 * @return Forms
+		 * @return bool|Forms
 		 */
 		function forms( $data = false ) {
+			if ( ! $data ) {
+				return false;
+			}
+
 			if ( empty( FMWP()->classes[ 'admin_forms_' . $data['class'] ] ) ) {
 				FMWP()->classes[ 'admin_forms_' . $data['class'] ] = new Forms( $data );
 			}

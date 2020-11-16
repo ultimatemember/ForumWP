@@ -11,7 +11,7 @@
 
 	<?php echo do_shortcode( '[fmwp_login_form is_popup="1" /]' ); ?>
 
-    <span>
+	<span>
 		<?php _e( 'Don\'t have an account?', 'forumwp' ) ?>
 		<a href="<?php echo esc_attr( FMWP()->common()->get_preset_page_link( 'register' ) ) ?>">
 			<?php _e( 'Sign up', 'forumwp' ) ?>

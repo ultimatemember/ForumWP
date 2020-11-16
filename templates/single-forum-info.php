@@ -2,14 +2,14 @@
 
 global $post;
 
-$forum_id = $fmwp_forum_info_args['id'];
+$forum_id = $fmwp_single_forum_info['id'];
 if ( FMWP()->is_forum_page() ) {
 	$forum = $post;
 } else {
 	$forum = get_post( $forum_id );
 }
 
-$show_header = ! empty( $fmwp_forum_info_args['show_header'] ) ? $fmwp_forum_info_args['show_header'] : false;
+$show_header = ! empty( $fmwp_single_forum_info['show_header'] ) ? $fmwp_single_forum_info['show_header'] : false;
 $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class(); ?>
 
 <span class="fmwp-forum-info">

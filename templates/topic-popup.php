@@ -1,8 +1,4 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
-
-FMWP()->get_template_part( 'js/single-topic', [
-	'show_forum'    => ! FMWP()->is_forum_page(),
-] ); ?>
+<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 
 <div id="fmwp-topic-popup-wrapper" class="fmwp fmwp-post-popup-wrapper">
 	<span class="fmwp-post-popup-toolbar">

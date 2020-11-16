@@ -57,6 +57,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @used-by \FMWP::includes()
 		 */
 		function includes() {
+			$this->login();
 			$this->rewrite();
 			$this->forum();
 			$this->topic();
@@ -122,6 +123,20 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$language_file = apply_filters( 'fmwp_language_file', $language_file );
 
 			load_textdomain( $language_domain, $language_file );
+		}
+
+
+		/**
+		 * @since 2.0
+		 *
+		 * @return Login
+		 */
+		function login() {
+			if ( empty( FMWP()->classes['fmwp\common\login'] ) ) {
+				FMWP()->classes['fmwp\common\login'] = new Login();
+			}
+
+			return FMWP()->classes['fmwp\common\login'];
 		}
 
 
@@ -291,7 +306,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 					$send = apply_filters( 'fmwp_send_mention_email', true, $post_id, $post );
 					if ( $send ) {
-						FMWP()->common()->mail()->send( $userdata->user_email, 'mention', array(
+						FMWP()->common()->mail()->send( $userdata->user_email, 'mention', [
 							'topic_url'     => get_permalink( $topic_id ),
 							'topic_title'   => $topic->post_title,
 							'post_content'  => $post->post_content,
@@ -300,7 +315,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 							'site_url'      => get_bloginfo( 'url' ),
 							'author_name'   => FMWP()->user()->display_name( $author ),
 							'author_url'    => FMWP()->user()->get_profile_link( $author->ID ),
-						) );
+						] );
 					}
 				}
 			}
