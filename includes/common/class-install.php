@@ -126,7 +126,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 				$wp_roles->remove_role( $role_id );
 
 				if ( empty( $capabilities_map[ $role_id ] ) ) {
-					$capabilities_map[ $role_id ] = array();
+					$capabilities_map[ $role_id ] = [];
 				}
 
 				add_role( $role_id, $role_title, $capabilities_map[ $role_id ] );
@@ -177,15 +177,15 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 					$content = '[fmwp_forum_categories /]';
 				}
 
-				$user_page = array(
+				$user_page = [
 					'post_title'        => $array['title'],
 					'post_content'      => $content,
 					'post_name'         => $slug,
 					'post_type'         => 'page',
 					'post_status'       => 'publish',
 					'post_author'       => get_current_user_id(),
-					'comment_status'    => 'closed'
-				);
+					'comment_status'    => 'closed',
+				];
 
 				$post_id = wp_insert_post( $user_page );
 				if ( empty( $post_id ) || is_wp_error( $post_id ) ) {

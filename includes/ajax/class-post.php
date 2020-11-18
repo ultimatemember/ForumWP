@@ -61,8 +61,8 @@ if ( ! class_exists( 'fmwp\ajax\Post' ) ) {
 					$user = get_userdata( $user_id );
 					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
 
-						$args = apply_filters( 'fmwp_mention_link_args', array(), $user );
-						$tag_args = array();
+						$args = apply_filters( 'fmwp_mention_link_args', [], $user );
+						$tag_args = [];
 						foreach ( $args as $arg => $value ) {
 							$value = esc_attr( $value );
 							$tag_args[] = "{$arg}=\"{$value}\"";

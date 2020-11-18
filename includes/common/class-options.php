@@ -19,19 +19,19 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		/**
 		 * @var array
 		 */
-		var $options = array();
+		var $options = [];
 
 
 		/**
 		 * @var array
 		 */
-		var $pages = array();
+		var $pages = [];
 
 
 		/**
 		 * @var array
 		 */
-		var $variables = array();
+		var $variables = [];
 
 
 		/**
@@ -47,7 +47,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * Set variables
 		 */
 		function init() {
-			$this->options = get_option( 'fmwp_options', array() );
+			$this->options = get_option( 'fmwp_options', [] );
 		}
 
 
@@ -162,7 +162,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function set_defaults( $defaults ) {
 			$need_update = false;
-			$options = get_option( 'fmwp_options', array() );
+			$options = get_option( 'fmwp_options', [] );
 
 			if ( ! empty( $defaults ) ) {
 				foreach ( $defaults as $key => $value ) {

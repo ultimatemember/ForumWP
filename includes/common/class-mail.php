@@ -19,7 +19,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		/**
 		 * @var array
 		 */
-		var $paths = array();
+		var $paths = [];
 
 
 		/**
@@ -55,15 +55,15 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			$blog_id = $this->get_blog_id();
 
 			//get template file from current blog ID folder
-			$template = locate_template( array(
+			$template = locate_template( [
 				trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'emails' . $blog_id ) . $template_name . '.php'
-			) );
+			] );
 
 			//if there isn't template at theme folder for current blog ID get template file from theme folder
 			if ( is_multisite() && ! $template ) {
-				$template = locate_template( array(
+				$template = locate_template( [
 					trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'emails' ) . $template_name . '.php'
-				) );
+				] );
 			}
 
 			//if there isn't template at theme folder get template file from plugin dir
@@ -83,7 +83,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 *
 		 * @return bool|string
 		 */
-		function get_template( $slug, $args = array() ) {
+		function get_template( $slug, $args = [] ) {
 			$located = $this->locate_template( $slug );
 
 			$located = apply_filters( 'fmwp_email_template_path', $located, $slug, $args );
@@ -198,9 +198,9 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			$blog_id = $this->get_blog_id();
 
 			// check if there is template at theme blog ID folder
-			$template = locate_template( array(
+			$template = locate_template( [
 				trailingslashit( 'forumwp' . DIRECTORY_SEPARATOR . 'emails' . $blog_id ) . $template_name_file . '.php'
-			) );
+			] );
 
 			// Return what we found.
 			return ! $template ? false : true;
@@ -212,7 +212,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @param $args
 		 * @return bool|string
 		 */
-		function get_email_template( $slug, $args = array() ) {
+		function get_email_template( $slug, $args = [] ) {
 			$located = $this->locate_template( $slug );
 
 			if ( ! file_exists( $located ) ) {
@@ -235,7 +235,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @param $args
 		 * @return mixed|string
 		 */
-		function prepare_template( $slug, $args = array() ) {
+		function prepare_template( $slug, $args = [] ) {
 			$args['slug'] = $slug;
 
 			ob_start();
@@ -259,7 +259,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @param null $template
 		 * @param array $args
 		 */
-		function send( $email, $template, $args = array() ) {
+		function send( $email, $template, $args = [] ) {
 			if ( ! is_email( $email ) ) {
 				return;
 			}

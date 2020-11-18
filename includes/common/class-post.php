@@ -63,8 +63,8 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 					$user = get_userdata( $user_id );
 					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
 
-						$args = apply_filters( 'fmwp_mention_link_args', array(), $user );
-						$tag_args = array();
+						$args = apply_filters( 'fmwp_mention_link_args', [], $user );
+						$tag_args = [];
 						foreach ( $args as $arg => $value ) {
 							$value = esc_attr( $value );
 							$tag_args[] = "{$arg}=\"{$value}\"";
@@ -149,7 +149,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 			preg_match_all( '/\@([\S]+)/', $content, $matches );
 
-			$users = array();
+			$users = [];
 			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
 				foreach ( $matches[1] as $match ) {
 					$match = strip_tags( $match );
@@ -208,7 +208,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		 */
 		function get_templates( $post ) {
 
-			if ( is_string( $post ) && in_array( $post, array( 'fmwp_topic', 'fmwp_forum' ) ) ) {
+			if ( is_string( $post ) && in_array( $post, [ 'fmwp_topic', 'fmwp_forum' ] ) ) {
 				if ( $post == 'fmwp_forum' ) {
 					$prefix = 'Forum';
 				} elseif ( $post == 'fmwp_topic' ) {
@@ -223,12 +223,12 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 			}
 
 			if ( ! isset( $prefix ) ) {
-				return array();
+				return [];
 			}
 
 			$dir = FMWP()->theme_templates;
 
-			$templates = array();
+			$templates = [];
 			if ( is_dir( $dir ) ) {
 				$handle = opendir( $dir );
 				while ( false !== ( $filename = readdir( $handle ) ) ) {
@@ -238,10 +238,10 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 						$source = file_get_contents( $dir . DIRECTORY_SEPARATOR . $filename );
 						$tokens = @\token_get_all( $source );
-						$comment = array(
+						$comment = [
 							T_COMMENT, // All comments since PHP5
 							T_DOC_COMMENT, // PHPDoc comments
-						);
+						];
 						foreach ( $tokens as $token ) {
 							if ( in_array( $token[0], $comment ) && strstr( $token[1], '/* ' . $prefix . ' Template:' ) ) {
 								$txt = $token[1];

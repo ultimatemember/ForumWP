@@ -56,25 +56,25 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 */
 		function __construct() {
 			if ( FMWP()->is_request( 'admin' ) ) {
-				add_filter( 'fmwp_settings_custom_subtabs', array( &$this, 'add_custom_subtab' ), 10, 2 );
-				add_filter( 'fmwp_modules_settings_sections', array( &$this, 'add_settings_section' ), 10, 1 );
-				add_filter( 'fmwp_settings_section_modules_migration_content', array( &$this, 'add_settings_migration_section' ), 10, 1 );
+				add_filter( 'fmwp_settings_custom_subtabs', [ &$this, 'add_custom_subtab' ], 10, 2 );
+				add_filter( 'fmwp_modules_settings_sections', [ &$this, 'add_settings_section' ], 10, 1 );
+				add_filter( 'fmwp_settings_section_modules_migration_content', [ &$this, 'add_settings_migration_section' ], 10, 1 );
 
-				add_action( 'admin_enqueue_scripts', array( &$this, 'add_scripts' ) );
+				add_action( 'admin_enqueue_scripts', [ &$this, 'add_scripts' ] );
 			}
 
 			if ( FMWP()->is_request( 'ajax' ) ) {
-				add_action( 'wp_ajax_fmwp_get_bbpress_forums_count', array( $this, 'get_forums_count' ) );
-				add_action( 'wp_ajax_fmwp_get_bbpress_topics_count', array( $this, 'get_topics_count' ) );
-				add_action( 'wp_ajax_fmwp_get_bbpress_topic_tags_count', array( $this, 'get_topic_tags_count' ) );
-				add_action( 'wp_ajax_fmwp_get_bbpress_replies_count', array( $this, 'get_replies_count' ) );
+				add_action( 'wp_ajax_fmwp_get_bbpress_forums_count', [ $this, 'get_forums_count' ] );
+				add_action( 'wp_ajax_fmwp_get_bbpress_topics_count', [ $this, 'get_topics_count' ] );
+				add_action( 'wp_ajax_fmwp_get_bbpress_topic_tags_count', [ $this, 'get_topic_tags_count' ] );
+				add_action( 'wp_ajax_fmwp_get_bbpress_replies_count', [ $this, 'get_replies_count' ] );
 
-				add_action( 'wp_ajax_fmwp_run_migration_forums_bbpress', array( $this, 'fmwp_run_migration_forums_bbpress' ) );
-				add_action( 'wp_ajax_fmwp_run_migration_topics_bbpress', array( $this, 'fmwp_run_migration_topics_bbpress' ) );
-				add_action( 'wp_ajax_fmwp_run_migration_topic_tags_bbpress', array( $this, 'fmwp_run_migration_topic_tags_bbpress' ) );
+				add_action( 'wp_ajax_fmwp_run_migration_forums_bbpress', [ $this, 'fmwp_run_migration_forums_bbpress' ] );
+				add_action( 'wp_ajax_fmwp_run_migration_topics_bbpress', [ $this, 'fmwp_run_migration_topics_bbpress' ] );
+				add_action( 'wp_ajax_fmwp_run_migration_topic_tags_bbpress', [ $this, 'fmwp_run_migration_topic_tags_bbpress' ] );
 
-				add_action( 'wp_ajax_fmwp_run_migration_replies_bbpress', array( $this, 'fmwp_run_migration_replies_bbpress' ) );
-				add_action( 'wp_ajax_fmwp_migration_finished', array( $this, 'fmwp_migration_finished' ) );
+				add_action( 'wp_ajax_fmwp_run_migration_replies_bbpress', [ $this, 'fmwp_run_migration_replies_bbpress' ] );
+				add_action( 'wp_ajax_fmwp_migration_finished', [ $this, 'fmwp_migration_finished' ] );
 			}
 		}
 
@@ -113,10 +113,10 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		function add_settings_section( $sections ) {
 			$data = FMWP()->modules()->get_data( $this->slug );
 
-			$sections[ $this->slug ] = array(
+			$sections[ $this->slug ] = [
 				'title'     => $data['title'],
-				'fields'    => array(),
-			);
+				'fields'    => [],
+			];
 
 			return $sections;
 		}
@@ -384,7 +384,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			global $wpdb;
 			$forums_count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'forum'" );
 
-			wp_send_json_success( array( 'count' => $forums_count ) );
+			wp_send_json_success( [ 'count' => $forums_count ] );
 		}
 
 
@@ -397,12 +397,12 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
-			$forums = get_posts( array(
+			$forums = get_posts( [
 				'post_type'         => 'forum',
 				'posts_per_page'    => $this->posts_per_page,
 				'post_status'       => 'any',
 				'offset'            => $this->posts_per_page * ( $current_page - 1 ),
-			) );
+			] );
 
 			foreach ( $forums as $forum ) {
 				$this->migrate_forum( $forum );
@@ -411,7 +411,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			$from = ( $current_page * $this->posts_per_page ) - $this->posts_per_page + 1;
 			$to = $current_page * $this->posts_per_page;
 
-			wp_send_json_success( array( 'message' => sprintf( __( 'Forums from %d to %d are migrated', 'forumwp' ), $from, $to ) ) );
+			wp_send_json_success( [ 'message' => sprintf( __( 'Forums from %d to %d are migrated', 'forumwp' ), $from, $to ) ] );
 		}
 
 
@@ -441,7 +441,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			} else {
 
-				$new_data = array(
+				$new_data = [
 					'post_type'         => 'fmwp_forum',
 					'post_parent'       => 0,
 					'post_title'        => $forum->post_title,
@@ -452,7 +452,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					'post_date_gmt'     => $forum->post_date_gmt,
 					'post_modified'     => $forum->post_modified,
 					'post_modified_gmt' => $forum->post_modified_gmt,
-					'meta_input'        => array(
+					'meta_input'        => [
 						'fmwp_status'           => $forum_status,
 						'fmwp_visibility'       => $visibility,
 						'fmwp_order'            => $forum->menu_order,
@@ -461,16 +461,16 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 						'fmwp_icon_color'       => '',
 						'fmwp_last_update'      => strtotime( $forum->post_modified ),
 						'fmwp_bbpress_forum'    => $forum->ID,
-					),
-				);
+					],
+				];
 
 
 				if ( FMWP()->options()->get( 'forum_categories' ) ) {
 					if ( $forum->post_parent != 0 ) {
 						$cat_id = $this->migrate_forum_category( $forum );
-						$new_data['tax_input'] = array(
-							'fmwp_forum_category'   => array( $cat_id ),
-						);
+						$new_data['tax_input'] = [
+							'fmwp_forum_category'   => [ $cat_id ],
+						];
 					}
 				}
 
@@ -493,12 +493,12 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			}
 
 			$parent_forum = get_post( $forum->post_parent );
-			$insert_forum_cat = array(
+			$insert_forum_cat = [
 				'taxonomy'              => 'fmwp_forum_category',
 				'cat_name'              => $parent_forum->post_title,
 				'category_description'  => $parent_forum->post_content,
 				'category_nicename'     => $parent_forum->post_name,
-			);
+			];
 
 			if ( $parent_forum->post_parent != 0 ) {
 				$insert_forum_cat['category_parent'] = $this->migrate_forum_category( $parent_forum );
@@ -521,12 +521,12 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				return $category_exists;
 			}
 
-			$insert_forum_cat = array(
+			$insert_forum_cat = [
 				'taxonomy'              => 'fmwp_forum_category',
 				'cat_name'              => $forum->post_title,
 				'category_description'  => $forum->post_content,
 				'category_nicename'     => $forum->post_name,
-			);
+			];
 
 			if ( $forum->post_parent != 0 ) {
 				$parent_forum = get_post( $forum->post_parent );
@@ -548,7 +548,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			global $wpdb;
 			$topics_count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'topic'" );
 
-			wp_send_json_success( array( 'count' => $topics_count ) );
+			wp_send_json_success( [ 'count' => $topics_count ] );
 		}
 
 
@@ -560,12 +560,12 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
-			$topics = get_posts( array(
+			$topics = get_posts( [
 				'post_type'         => 'topic',
 				'posts_per_page'    => $this->posts_per_page,
 				'post_status'       => 'any',
 				'offset'            => $this->posts_per_page * ( $current_page - 1 ),
-			) );
+			] );
 
 			foreach ( $topics as $topic ) {
 				$this->migrate_topic( $topic );
@@ -574,7 +574,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			$from = ( $current_page * $this->posts_per_page ) - $this->posts_per_page + 1;
 			$to = $current_page * $this->posts_per_page;
 
-			wp_send_json_success( array( 'message' => sprintf( __( 'Topics from %d to %d are migrated', 'forumwp' ), $from, $to ) ) );
+			wp_send_json_success( [ 'message' => sprintf( __( 'Topics from %d to %d are migrated', 'forumwp' ), $from, $to ) ] );
 		}
 
 
@@ -616,7 +616,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			$parent_forum = ! empty( $topic->post_parent ) ? $topic->post_parent : FMWP()->options()->get( 'default_forum' );
 			$parent_forum = ! empty( $parent_forum ) ? $parent_forum : 0;
 
-			$new_data = array(
+			$new_data = [
 				'post_type'         => 'fmwp_topic',
 				'post_parent'       => 0,
 				'post_title'        => $topic->post_title,
@@ -627,7 +627,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'post_date_gmt'     => $topic->post_date_gmt,
 				'post_modified'     => $topic->post_modified,
 				'post_modified_gmt' => $topic->post_modified_gmt,
-				'meta_input'        => array(
+				'meta_input'        => [
 					'fmwp_last_update'      => $last_update,
 					'fmwp_views'            => 0,
 					'fmwp_count_replies'    => get_post_meta( $topic->ID, '_bbp_reply_count', true ),
@@ -636,24 +636,24 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					'fmwp_type_order'       => $type_order,
 					'fmwp_status'           => 'open',
 					'fmwp_original_content' => $topic->post_content,
-					'fmwp_template'         => ''
-				),
-			);
+					'fmwp_template'         => '',
+				],
+			];
 
 			$fmwp_topic_id = wp_insert_post( $new_data, true );
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$topic_tags = wp_get_post_terms( $topic->ID, 'topic-tag', array( 'fields' => 'all' ) );
+				$topic_tags = wp_get_post_terms( $topic->ID, 'topic-tag', [ 'fields' => 'all' ] );
 
 				if ( ! empty( $topic_tags ) && ! is_wp_error( $topic_tags ) ) {
 					foreach ( $topic_tags as $tag ) {
 						$tag_id = get_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', true );
 						if ( empty( $tag_id ) ) {
-							$new_tag = wp_insert_term( $tag->name, 'fmwp_topic_tag', array(
+							$new_tag = wp_insert_term( $tag->name, 'fmwp_topic_tag', [
 								'description' => $tag->description,
 								'parent'      => 0,
 								'slug'        => $tag->slug,
-							) );
+							] );
 
 							if ( ! is_wp_error( $new_tag ) && isset( $new_tag['term_id'] ) ) {
 								$tag_id = $new_tag['term_id'];
@@ -678,15 +678,15 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		function get_topic_tags_count() {
 			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
-			$terms_count = get_terms( array(
+			$terms_count = get_terms( [
 				'taxonomy'      => 'topic-tag',
 				'hide_empty'    => false,
 				'count'         => true,
-			) );
+			] );
 
 			$count = ! empty( $terms_count ) ? count( $terms_count ) : 0;
 
-			wp_send_json_success( array( 'count' => $count ) );
+			wp_send_json_success( [ 'count' => $count ] );
 		}
 
 
@@ -698,12 +698,12 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
-			$topic_tags = get_terms( array(
+			$topic_tags = get_terms( [
 				'taxonomy'      => 'topic-tag',
 				'hide_empty'    => false,
 				'number'        => $this->posts_per_page,
 				'offset'        => $this->posts_per_page * ( $current_page - 1 ),
-			) );
+			] );
 
 			foreach ( $topic_tags as $topic_tag ) {
 				$this->migrate_topic_tag( $topic_tag );
@@ -712,7 +712,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			$from = ( $current_page * $this->posts_per_page ) - $this->posts_per_page + 1;
 			$to = $current_page * $this->posts_per_page;
 
-			wp_send_json_success( array( 'message' => sprintf( __( 'Topic tags from %d to %d are migrated', 'forumwp' ), $from, $to ) ) );
+			wp_send_json_success( [ 'message' => sprintf( __( 'Topic tags from %d to %d are migrated', 'forumwp' ), $from, $to ) ] );
 		}
 
 
@@ -725,11 +725,11 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				return;
 			}
 
-			$new_tag = wp_insert_term( $tag->name, 'fmwp_topic_tag', array(
+			$new_tag = wp_insert_term( $tag->name, 'fmwp_topic_tag', [
 				'description' => $tag->description,
 				'parent'      => 0,
 				'slug'        => $tag->slug,
-			) );
+			] );
 
 			if ( ! is_wp_error( $new_tag ) && isset( $new_tag['term_id'] ) ) {
 				update_term_meta( $tag->term_id, 'fmwp_migrated_tag_id', $new_tag['term_id'] );
@@ -746,7 +746,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			global $wpdb;
 			$replies_count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'reply'" );
 
-			wp_send_json_success( array( 'count' => $replies_count ) );
+			wp_send_json_success( [ 'count' => $replies_count ] );
 		}
 
 
@@ -758,12 +758,12 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
 
-			$replies = get_posts( array(
+			$replies = get_posts( [
 				'post_type'         => 'reply',
 				'posts_per_page'    => $this->posts_per_page,
 				'post_status'       => 'any,trash,spam',
 				'offset'            => $this->posts_per_page * ( $current_page - 1 ),
-			) );
+			] );
 
 			foreach ( $replies as $reply ) {
 				$this->migrate_reply( $reply );
@@ -772,7 +772,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			$from = ( $current_page * $this->posts_per_page ) - $this->posts_per_page + 1;
 			$to = $current_page * $this->posts_per_page;
 
-			wp_send_json_success( array( 'message' => sprintf( __( 'Replies from %d to %d are migrated', 'forumwp' ), $from, $to ) ) );
+			wp_send_json_success( [ 'message' => sprintf( __( 'Replies from %d to %d are migrated', 'forumwp' ), $from, $to ) ] );
 		}
 
 
@@ -864,7 +864,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			$topic_title = get_the_title( $topic_id );
 			$title = sprintf( __( 'Reply To: %s', 'forumwp' ), $topic_title );
 
-			$new_data = array(
+			$new_data = [
 				'post_type'         => 'fmwp_reply',
 				'post_parent'       => $post_parent,
 				'post_title'        => $title,
@@ -875,13 +875,13 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'post_date_gmt'     => $reply->post_date_gmt,
 				'post_modified'     => $reply->post_modified,
 				'post_modified_gmt' => $reply->post_modified_gmt,
-				'meta_input'        => array(
+				'meta_input'        => [
 					'fmwp_forum'            => $forum_id,
 					'fmwp_topic'            => $topic_id,
 					'fmwp_original_content' => $reply->post_content,
 					'fmwp_last_update'      => strtotime( $reply->post_modified ),
-				),
-			);
+				],
+			];
 
 			$reply_id = wp_insert_post( $new_data, true );
 
@@ -901,7 +901,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key = 'fmwp_migration_cat_id' OR meta_key = 'fmwp_reply_migration_id' OR meta_key = 'fmwp_migration_forum_id' OR meta_key = 'fmwp_migration_topic_id'" );
 
-			wp_send_json_success( array( 'message' => __( 'Migration finished', 'forumwp' ) ) );
+			wp_send_json_success( [ 'message' => __( 'Migration finished', 'forumwp' ) ] );
 		}
 	}
 }

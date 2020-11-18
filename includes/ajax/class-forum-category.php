@@ -39,11 +39,11 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 				$skip_parent = true;
 			}
 
-			$data = array(
-				'taxonomy'      => 'fmwp_forum_category',
-				'get'           => 'all',
-				'fields'        => 'id=>parent',
-			);
+			$data = [
+				'taxonomy'  => 'fmwp_forum_category',
+				'get'       => 'all',
+				'fields'    => 'id=>parent',
+			];
 
 			if ( ! empty( $search ) ) {
 				$data['search'] = $search;
@@ -51,7 +51,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 
 			$terms_all = get_terms( $data );
 
-			$data = array(
+			$data = [
 				'taxonomy'      => 'fmwp_forum_category',
 				'number'        => FMWP()->options()->get_variable( 'forum_categories_per_page' ),
 				'offset'        => $offset,
@@ -59,7 +59,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 				'hide_empty'    => false,
 				'orderby'       => 'name',
 				'order'         => 'ASC',
-			);
+			];
 
 			if ( ! empty( $search ) ) {
 				$data['search'] = $search;
@@ -70,21 +70,21 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 			$parent_enabled = true;
 
 			if ( ! empty( $search ) && empty( $terms ) && ! empty( $terms_all ) ) {
-				$data = array(
-					'taxonomy'      => 'fmwp_forum_category',
-					'number'        => FMWP()->options()->get_variable( 'forum_categories_per_page' ),
-					'offset'        => $offset,
-					'include'       => array_values( $terms_all ),
-					'orderby'       => 'name',
-					'order'         => 'ASC',
-				);
+				$data = [
+					'taxonomy'  => 'fmwp_forum_category',
+					'number'    => FMWP()->options()->get_variable( 'forum_categories_per_page' ),
+					'offset'    => $offset,
+					'include'   => array_values( $terms_all ),
+					'orderby'   => 'name',
+					'order'     => 'ASC',
+				];
 
 				$terms = get_terms( $data );
 
 				$parent_enabled = false;
 			}
 
-			$response = array();
+			$response = [];
 			if ( ! empty( $terms ) ) {
 				foreach ( $terms as $term ) {
 
@@ -93,19 +93,19 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 					}
 
 					if ( ! $skip_parent ) {
-						$term_args = array(
+						$term_args = [
 							'id'                => $term->term_id,
 							'title'             => $term->name,
 							'content'           => $term->description,
 							'permalink'         => get_term_link( $term, 'fmwp_forum_category' ),
 							'child'             => false,
 							'has_children'      => false,
-							'dropdown_actions'  => array(),
+							'dropdown_actions'  => [],
 							'forums'            => $term->count,
 							'topics'            => FMWP()->common()->forum_category()->get_topics_count( $term->term_id ),
 							'replies'           => FMWP()->common()->forum_category()->get_replies_count( $term->term_id ),
 							'enabled'           => $parent_enabled,
-						);
+						];
 
 						$response[ $term->term_id ] = $term_args;
 
@@ -115,7 +115,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 					$offset++;
 
 
-					$data = array(
+					$data = [
 						'taxonomy'      => 'fmwp_forum_category',
 						'number'        => FMWP()->options()->get_variable( 'forum_categories_per_page' ),
 						'offset'        => $child_offset,
@@ -123,7 +123,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 						'hide_empty'    => false,
 						'orderby'       => 'name',
 						'order'         => 'ASC',
-					);
+					];
 
 					if ( ! empty( $search ) ) {
 						$data['search'] = $search;
@@ -142,7 +142,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 								break;
 							}
 
-							$term_args = array(
+							$term_args = [
 								'id'                => $child_term->term_id,
 								'title'             => $child_term->name,
 								'content'           => $child_term->description,
@@ -152,8 +152,8 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 								'replies'           => FMWP()->common()->forum_category()->get_replies_count( $child_term->term_id ),
 								'child'             => true,
 								'has_children'      => false,
-								'dropdown_actions'  => array(),
-							);
+								'dropdown_actions'  => [],
+							];
 
 							$response[ $child_term->term_id ] = $term_args;
 							$child_offset++;
@@ -164,13 +164,13 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 				}
 			}
 
-			wp_send_json_success( array(
+			wp_send_json_success( [
 				'categories'    => array_values( $response ),
-				'pagination'    => array(
+				'pagination'    => [
 					'offset'        => $offset,
 					'child_offset'  => $child_offset,
-				)
-			) );
+				],
+			] );
 		}
 
 	}

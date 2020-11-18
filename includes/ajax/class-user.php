@@ -25,7 +25,12 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 		function get_suggestions() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
-			$data = array();
+			$data = [];
+
+			if ( empty( $_GET['term'] ) ) {
+				wp_send_json( $data );
+			}
+
 			$term = str_replace( '@', '', $_GET['term'] );
 			$term = sanitize_text_field( urldecode( $term ) );
 

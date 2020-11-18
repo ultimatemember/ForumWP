@@ -28,7 +28,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			$exsist_meta = $wpdb->get_col( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink'" );
 			if ( empty( $exsist_meta ) ) {
-				$exsist_meta = array();
+				$exsist_meta = [];
 			}
 
 
@@ -128,9 +128,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 					}
 				}
 			} else {
-				$args = array(
-					'fmwp_user' => $username
-				);
+				$args = [
+					'fmwp_user' => $username,
+				];
 
 				if ( ! empty( $tab ) ) {
 					$args['fmwp_profiletab'] = $tab;
@@ -223,10 +223,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 *
 		 * @return bool|mixed
 		 */
-		function get_avatar( $user_id, $displaying = 'inline', $size = 50, $attrs = array() ) {
+		function get_avatar( $user_id, $displaying = 'inline', $size = 50, $attrs = [] ) {
 			$classes = ! empty( $attrs['class'] ) ? $attrs['class'] : '';
 			$title = ! empty( $attrs['title'] ) ? $attrs['title'] : '';
-			return get_avatar( $user_id, $size, '', '', array( 'class' => "fmwp-user-avatar fmwp-$displaying $classes", 'extra_attr' => 'title="' . $title . '"' ) );
+			return get_avatar( $user_id, $size, '', '', [
+				'class'         => "fmwp-user-avatar fmwp-$displaying $classes",
+				'extra_attr'    => 'title="' . $title . '"'
+			] );
 		}
 
 
@@ -522,10 +525,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			if ( is_array( $post_type ) ) {
 				$post_types = $post_type;
 			} else {
-				$post_types = array( $post_type );
+				$post_types = [ $post_type ];
 			}
 
-			$post_type_clauses = array();
+			$post_type_clauses = [];
 			foreach ( $post_types as $post_type ) {
 				$post_type_obj = get_post_type_object( $post_type );
 				if ( ! $post_type_obj ) {

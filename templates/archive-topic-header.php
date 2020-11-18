@@ -1,11 +1,11 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$stats_cols = array(
+$stats_cols = [
 	'people'    => __( 'People', 'forumwp' ),
 	'replies'   => __( 'Replies', 'forumwp' ),
 	'views'     => __( 'Views', 'forumwp' ),
 	'updated'   => __( 'Updated', 'forumwp' ),
-);
+];
 $stats_cols = apply_filters( 'fmwp_topics_header_columns', $stats_cols );
 
 $classes = apply_filters( 'fmwp_topics_header_classes', '' ); ?>

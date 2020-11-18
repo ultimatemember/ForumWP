@@ -84,8 +84,8 @@ $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class(); ?>
 			} ?>
 		</span>
 
-		<?php remove_filter( 'the_content', array( FMWP()->frontend()->shortcodes(), 'cpt_content' ) ); ?>
+		<?php remove_filter( 'the_content', [ FMWP()->frontend()->shortcodes(), 'cpt_content' ] ); ?>
 		<span class="fmwp-forum-data-line fmwp-forum-content"><?php if ( FMWP()->is_forum_page() ) { the_content(); } else { echo $forum->post_content; } ?></span>
-		<?php add_filter( 'the_content', array( FMWP()->frontend()->shortcodes(), 'cpt_content' ) ); ?>
+		<?php add_filter( 'the_content', [ FMWP()->frontend()->shortcodes(), 'cpt_content' ] ); ?>
 	</span>
 </span>

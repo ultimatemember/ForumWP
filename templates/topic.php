@@ -32,7 +32,7 @@ $author_link = FMWP()->user()->get_profile_link( $topic->post_author );
 
 setup_postdata( $fmwp_topic['id'] );
 
-$topic_dropdown_items = array();
+$topic_dropdown_items = [];
 
 $replies_count = FMWP()->common()->topic()->get_statistics( $fmwp_topic['id'], 'replies' );
 

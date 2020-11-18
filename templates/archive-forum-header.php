@@ -1,10 +1,10 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$stats_cols = array(
+$stats_cols = [
 	'topics'    => __( 'Topics', 'forumwp' ),
 	'replies'   => __( 'Replies', 'forumwp' ),
 	'updated'   => __( 'Updated', 'forumwp' ),
-);
+];
 $stats_cols = apply_filters( 'fmwp_forums_header_columns', $stats_cols, $fmwp_archive_forum_header ); ?>
 
 <div class="fmwp-forums-wrapper-heading">

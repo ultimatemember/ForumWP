@@ -17,13 +17,13 @@
 				<?php global $wp_roles;
 				$user_roles = FMWP()->user()->get_roles( $fmwp_user_card );
 
-				$tags = array();
+				$tags = [];
 				if ( ! empty( $user_roles ) ) {
 					foreach ( $user_roles as $role ) {
 						$name = translate_user_role( $wp_roles->roles[ $role ]['name'] );
-						$tags[] = array(
+						$tags[] = [
 							'title' => $name,
-						);
+						];
 					}
 				}
 				if ( count( $tags ) ) { ?>

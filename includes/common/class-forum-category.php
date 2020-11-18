@@ -66,19 +66,19 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 		 * @return int[]|\WP_Post[]
 		 */
 		function get_forums( $category_id, $fields = 'ids' ) {
-			$forums = get_posts( array(
+			$forums = get_posts( [
 				'numberposts'   => -1,
 				'post_type'     => 'fmwp_forum',
-				'tax_query'     => array(
-					array(
+				'tax_query'     => [
+					[
 						'taxonomy'          => 'fmwp_forum_category',
 						'field'             => 'term_id ',
-						'terms'             => array( $category_id ),
+						'terms'             => [ $category_id ],
 						'include_children ' => false
-					)
-				),
-				'fields'        => $fields
-			) );
+					],
+				],
+				'fields'        => $fields,
+			] );
 
 			return $forums;
 		}

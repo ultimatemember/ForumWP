@@ -21,14 +21,14 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 */
 		function __construct() {
 			if ( ! defined( 'DOING_AJAX' ) ) {
-				add_filter( 'wp_loaded', array( $this, 'maybe_flush_rewrite_rules' ) );
+				add_filter( 'wp_loaded', [ $this, 'maybe_flush_rewrite_rules' ] );
 			}
 
-			add_filter( 'query_vars', array(&$this, 'query_vars'), 10, 1 );
-			add_filter( 'rewrite_rules_array', array( &$this, 'rewrite_rules' ), 10, 1 );
+			add_filter( 'query_vars', [ &$this, 'query_vars' ], 10, 1 );
+			add_filter( 'rewrite_rules_array', [ &$this, 'rewrite_rules' ], 10, 1 );
 
 			//empty profile redirect to current user
-			add_action( 'template_redirect', array( &$this, 'locate_user_profile' ), 9999 );
+			add_action( 'template_redirect', [ &$this, 'locate_user_profile' ], 9999 );
 		}
 
 
@@ -61,11 +61,11 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 * @return array
 		 */
 		function query_vars( $query_vars ) {
-			$query_vars = array_merge( $query_vars, array(
+			$query_vars = array_merge( $query_vars, [
 				'fmwp_user',
 				'fmwp_profiletab',
 				'fmwp_profilesubtab',
-			) );
+			] );
 
 			return $query_vars;
 		}
@@ -79,7 +79,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 * @return array
 		 */
 		function rewrite_rules( $rules ) {
-			$newrules = array();
+			$newrules = [];
 
 			$profile_page_id = FMWP()->common()->get_preset_page_id( 'profile' );
 			if ( ! empty( $profile_page_id ) ) {
@@ -133,7 +133,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			if ( ! is_user_logged_in() ) {
 				$login_link = FMWP()->common()->get_preset_page_link( 'login' );
-				$login_link = add_query_arg( array( 'redirect_to' => urldecode( FMWP()->get_current_url() ) ), $login_link );
+				$login_link = add_query_arg( [ 'redirect_to' => urldecode( FMWP()->get_current_url() ) ], $login_link );
 
 				wp_redirect( $login_link );
 				exit;

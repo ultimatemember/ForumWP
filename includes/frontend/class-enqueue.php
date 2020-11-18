@@ -52,6 +52,8 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			wp_register_script( 'fmwp-front-global', $this->js_url['frontend'] . 'global' . $this->scripts_prefix . '.js', [ 'jquery', 'wp-util', 'fmwp-tipsy', 'fmwp-notice', 'fmwp-tooltip', 'wp-i18n', 'fmwp-helptip' ], fmwp_version, true );
 
+			wp_set_script_translations( 'fmwp-front-global', 'forumwp' );
+
 			$localize_data = apply_filters( 'fmwp_enqueue_localize', [
 				'nonce' => wp_create_nonce( 'fmwp-frontend-nonce' ),
 			] );
