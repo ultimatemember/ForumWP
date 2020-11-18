@@ -14,7 +14,7 @@ jQuery( document ).ready( function($) {
 	});
 
 
-	$( document.body ).on( 'click', '#fmwp-topic-popup-discard', function() {
+	$( document.body ).on( 'click', '.fmwp-topic-popup-discard', function() {
 		if ( fmwp_is_busy( 'topic_popup' ) ) {
 			return;
 		}
@@ -32,7 +32,7 @@ jQuery( document ).ready( function($) {
 	});
 
 
-	$( document.body ).on( 'click', '#fmwp-topic-popup-submit', function(e) {
+	$( document.body ).on( 'click', '.fmwp-topic-popup-submit', function(e) {
 		e.preventDefault();
 
 		if ( fmwp_is_busy( 'topic_popup' ) ) {
@@ -134,7 +134,7 @@ jQuery( document ).ready( function($) {
 		fmwp_set_busy( 'topic_popup', false );
 
 		//close popup
-		$('#fmwp-topic-popup-discard').trigger('click');
+		$('.fmwp-topic-popup-discard:first').trigger('click');
 	}
 
 
@@ -159,7 +159,7 @@ jQuery( document ).ready( function($) {
 		fmwp_set_busy( 'topic_popup', false );
 
 		//close popup
-		$('#fmwp-topic-popup-discard').trigger('click');
+        $('.fmwp-topic-popup-discard:first').trigger('click');
 	}
 
 
@@ -182,6 +182,15 @@ jQuery( document ).ready( function($) {
 			if ( fmwp_is_busy( 'topic_popup_preview' ) ) {
 				return;
 			}
+
+			// reduce AJAX queries for getting preview
+			var hash = fmwp_stringToHash( this.value );
+			var data_hash = $(this).data('content-hash');
+			if ( hash == data_hash ) {
+				return;
+			}
+
+			$(this).data( 'content-hash', hash );
 
 			fmwp_set_busy( 'topic_popup_preview', true );
 			wp.ajax.send( 'fmwp_topic_build_preview', {

@@ -40,6 +40,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		var $types = [
 			'text',
 			'email',
+			'url',
 			'password',
 			'hidden',
 			'select',
@@ -496,6 +497,8 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 			$placeholder_attr = ! empty( $field_data['placeholder'] ) ? ' placeholder="' . $field_data['placeholder'] . '"' : '';
 			$required = ! empty( $field_data['required'] ) ? ' required' : '';
+			$disabled = ! empty( $field_data['disabled'] ) ? ' disabled' : '';
+			$readonly = ! empty( $field_data['readonly'] ) ? ' readonly' : '';
 
 			$name = isset( $field_data['name'] ) ? $field_data['name'] : $field_data['id'];
 			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
@@ -504,7 +507,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
-			$html = "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
+			$html = "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required $disabled $readonly />";
 
 			return $html;
 		}
@@ -552,6 +555,53 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
 			$html = "<input type=\"email\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
+
+			return $html;
+		}
+
+
+		/**
+		 * Render text field
+		 *
+		 * @param array $field_data
+		 *
+		 * @return string
+		 *
+		 * @since 1.0
+		 */
+		function render_url( $field_data ) {
+
+			if ( empty( $field_data['id'] ) ) {
+				return '';
+			}
+
+			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '_' : '' ) . $field_data['id'];
+			$id_attr = ' id="' . $id . '" ';
+
+			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
+			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
+
+			$data = [
+				'field_id' => $field_data['id']
+			];
+
+			$data_attr = '';
+			foreach ( $data as $key => $value ) {
+				$data_attr .= " data-{$key}=\"{$value}\" ";
+			}
+
+			$placeholder_attr = ! empty( $field_data['placeholder'] ) ? ' placeholder="' . $field_data['placeholder'] . '"' : '';
+			$required = ! empty( $field_data['required'] ) ? ' required' : '';
+
+			$name = isset( $field_data['name'] ) ? $field_data['name'] : $field_data['id'];
+			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
+			$name_attr = ' name="' . $name . '" ';
+
+			$value = $this->get_field_value( $field_data );
+			$value_attr = ' value="' . esc_attr( $value ) . '" ';
+
+			$html = "<input type=\"url\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
 
 			return $html;
 		}

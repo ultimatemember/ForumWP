@@ -66,11 +66,15 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 		/**
 		 * @since 1.0
 		 *
-		 * @param bool|array $data
+		 * @param array $data
 		 *
-		 * @return Forms
+		 * @return bool|Forms
 		 */
-		function forms( $data = false ) {
+		function forms( $data ) {
+			if ( ! array_key_exists( 'id', $data ) ) {
+				return false;
+			}
+
 			if ( empty( FMWP()->classes[ 'fmwp\frontend\forms' . $data['id'] ] ) ) {
 				FMWP()->classes[ 'fmwp\frontend\forms' . $data['id'] ] = new Forms( $data );
 			}

@@ -163,7 +163,7 @@ jQuery( document ).ready( function($) {
 		total_wrapper.html( parseInt( total_wrapper.html() ) + 1 );
 
 		/*todo separate function to calculate replies after each action*/
-        fmwp_change_topic_sorting_visibility( wrapper );
+		fmwp_change_topic_sorting_visibility( wrapper );
 		// if ( wrapper.find( '.fmwp-reply-row' ).length > 1 ) {
 		// 	wrapper.siblings('.fmwp-topic-base').find('.fmwp-topic-sort-wrapper').removeClass('fmwp-topic-hidden-sort');
 		// } else {
@@ -222,6 +222,15 @@ jQuery( document ).ready( function($) {
 			if ( fmwp_is_busy( 'reply_popup_preview' ) ) {
 				return;
 			}
+
+            // reduce AJAX queries for getting preview
+			var hash = fmwp_stringToHash( this.value );
+			var data_hash = $(this).data('content-hash');
+			if ( hash == data_hash ) {
+				return;
+			}
+
+			$(this).data( 'content-hash', hash );
 
 			fmwp_set_busy( 'reply_popup_preview', true );
 			wp.ajax.send( 'fmwp_reply_build_preview', {

@@ -161,19 +161,19 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 		/**
 		 * @since 1.0
 		 *
-		 * @param array|bool $data
+		 * @param array $data
 		 *
 		 * @return bool|Forms
 		 */
-		function forms( $data = false ) {
-			if ( ! $data ) {
+		function forms( $data ) {
+			if ( ! array_key_exists( 'class', $data ) ) {
 				return false;
 			}
 
-			if ( empty( FMWP()->classes[ 'admin_forms_' . $data['class'] ] ) ) {
-				FMWP()->classes[ 'admin_forms_' . $data['class'] ] = new Forms( $data );
+			if ( empty( FMWP()->classes[ 'fmwp\admin\forms' . $data['class'] ] ) ) {
+				FMWP()->classes[ 'fmwp\admin\forms' . $data['class'] ] = new Forms( $data );
 			}
-			return FMWP()->classes[ 'admin_forms_' . $data['class'] ];
+			return FMWP()->classes[ 'fmwp\admin\forms' . $data['class'] ];
 		}
 
 

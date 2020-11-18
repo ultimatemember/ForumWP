@@ -1,4 +1,14 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
+
+ob_start(); ?>
+
+<input type="button" class="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
+<span style="position: relative;">
+	<input type="button" class="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
+	<?php FMWP()->ajax_loader( 25 ); ?>
+</span>
+
+<?php $buttons = ob_get_clean(); ?>
 
 <div id="fmwp-topic-popup-wrapper" class="fmwp fmwp-post-popup-wrapper">
 	<span class="fmwp-post-popup-toolbar">
@@ -22,11 +32,7 @@
 			</span>
 
 			<span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-				<input type="button" id="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
-				<span style="position: relative;">
-					<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
-					<?php FMWP()->ajax_loader( 25 ); ?>
-				</span>
+				<?php echo $buttons; ?>
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -60,11 +66,7 @@
 		</div>
 
 		<span class="fmwp-post-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
-			<input type="button" id="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
-			<span style="position: relative;">
-				<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
-				<?php FMWP()->ajax_loader( 25 ); ?>
-			</span>
+			<?php echo $buttons; ?>
 		</span>
 	</form>
 	<div class="clear"></div>

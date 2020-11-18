@@ -8,41 +8,72 @@ $last_name = isset( $fmwp_profile_edit_form['last_name'] ) ? $fmwp_profile_edit_
 $user_url = isset( $fmwp_profile_edit_form['user_url'] ) ? $fmwp_profile_edit_form['user_url'] : '{{{data.url}}}';
 $description = isset( $fmwp_profile_edit_form['description'] ) ? $fmwp_profile_edit_form['description'] : '{{{data.description}}}'; ?>
 
-<form action="" method="post" name="fmwp-edit-profile" id="fmwp-edit-profile">
-	<input type="hidden" name="fmwp-action" value="edit-profile" />
-	<input type="hidden" name="user_id" value="<?php echo esc_attr( $user_id ) ?>" />
-	<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-edit-profile' ) ) ?>" />
 
-	<p>
-		<label for="fmwp-profile-user_login"><?php _e( 'Username', 'forumwp' ) ?></label>
-		<input type="text" name="user_login" id="fmwp-profile-user_login" value="<?php echo esc_attr( $user_login ) ?>" disabled readonly />
-	</p>
+<div id="fmwp-edit-profile-form-wrapper" class="fmwp">
 
-	<p>
-		<label for="fmwp-profile-user_email"><?php _e( 'Email', 'forumwp' ) ?></label>
-		<input type="email" name="user_email" id="fmwp-profile-user_email" value="<?php echo esc_attr( $user_email ) ?>" />
-	</p>
+	<?php $edit_profile = FMWP()->frontend()->forms( [
+		'id'    => 'fmwp-edit-profile',
+	] );
 
-	<p>
-		<label for="fmwp-profile-first_name"><?php _e( 'First Name', 'forumwp' ) ?></label>
-		<input type="text" name="first_name" id="fmwp-profile-first_name" value="<?php echo esc_attr( $first_name ) ?>" />
-	</p>
+	$fields = [
+		[
+			'type'      => 'text',
+			'label'     =>  __( 'Username', 'forumwp' ),
+			'id'        => 'user_login',
+			'value'     => $user_login,
+			'disabled'  => true,
+			'readonly'  => true,
+		],
+		[
+			'type'      => 'email',
+			'label'     =>  __( 'Email', 'forumwp' ),
+			'id'        => 'user_email',
+			'required'  => true,
+			'value'     => $user_email,
+		],
+		[
+			'type'  => 'text',
+			'label' =>  __( 'First Name', 'forumwp' ),
+			'id'    => 'first_name',
+			'value' => $first_name,
+		],
+		[
+			'type'  => 'text',
+			'label' =>  __( 'Last Name', 'forumwp' ),
+			'id'    => 'last_name',
+			'value' => $last_name,
+		],
+		[
+			'type'  => 'url',
+			'label' =>  __( 'Website', 'forumwp' ),
+			'id'    => 'user_url',
+			'value' => $user_url,
+		],
+		[
+			'type'  => 'textarea',
+			'label' =>  __( 'Description', 'forumwp' ),
+			'id'    => 'description',
+			'value' => $description,
+		],
+	];
 
-	<p>
-		<label for="fmwp-profile-last_name"><?php _e( 'Last Name', 'forumwp' ) ?></label>
-		<input type="text" name="last_name" id="fmwp-profile-last_name" value="<?php echo esc_attr( $last_name ) ?>" />
-	</p>
+	$edit_profile->set_data( [
+		'id'        => 'fmwp-edit-profile',
+		'class'     => '',
+		'prefix_id' => '',
+		'fields'    => $fields,
+		'hiddens'   => [
+			'fmwp-action'   => 'edit-profile',
+			'user_id'       => ! empty( $user_id ) ? $user_id : '',
+			'nonce'         => wp_create_nonce( 'fmwp-edit-profile' ),
+		],
+		'buttons'   => [
+			'update'    => [
+				'type'  => 'submit',
+				'label' => __( 'Update', 'forumwp' ),
+			],
+		],
+	] );
 
-	<p>
-		<label for="fmwp-profile-user_url"><?php _e( 'Website', 'forumwp' ) ?></label>
-		<input type="url" name="user_url" id="fmwp-profile-user_url" value="<?php echo esc_attr( $user_url ) ?>" />
-	</p>
-
-	<p>
-		<label for="fmwp-profile-description"><?php _e( 'Description', 'forumwp' ) ?></label>
-		<textarea name="description" id="fmwp-profile-description"><?php echo esc_textarea( $description ); ?></textarea>
-	</p>
-	<p class="fmwp-submit-row">
-		<input type="submit" value="<?php esc_attr_e( 'Update', 'forumwp' ) ?>" name="submit" />
-	</p>
-</form>
+	$edit_profile->display(); ?>
+</div>

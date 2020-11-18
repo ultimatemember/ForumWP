@@ -123,12 +123,19 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 				}
 				case 'edit-profile': {
 
+					global $edit_profile;
+
+					$edit_profile = FMWP()->frontend()->forms( [ 'id'   => 'fmwp-edit-profile', ] );
+
+					$edit_profile->flush_errors();
+					$edit_profile->flush_notices();
+
 					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-edit-profile' ) ) {
-						FMWP()->frontend()->forms()->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
+						$edit_profile->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
 					}
 
 					if ( empty( $_POST['user_id'] ) ) {
-						FMWP()->frontend()->forms()->add_error( 'global', __( 'Empty User', 'forumwp' ) );
+						$edit_profile->add_error( 'global', __( 'Empty User', 'forumwp' ) );
 					}
 
 					$user_id = absint( $_POST['user_id'] );
@@ -136,23 +143,23 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					$previous_data = get_userdata( $user_id );
 
 					if ( empty( $_POST['user_email'] ) ) {
-						FMWP()->frontend()->forms()->add_error( 'user_email', __( 'Empty Email', 'forumwp' ) );
+						$edit_profile->add_error( 'user_email', __( 'Empty Email', 'forumwp' ) );
 					}
 					$user_email = trim( $_POST['user_email'] );
 					if ( ! is_email( $user_email ) ) {
-						FMWP()->frontend()->forms()->add_error( 'user_email', __( 'Invalid email', 'forumwp' ) );
+						$edit_profile->add_error( 'user_email', __( 'Invalid email', 'forumwp' ) );
 					}
 					if ( $previous_data->user_email != $user_email && email_exists( $user_email ) ) {
-						FMWP()->frontend()->forms()->add_error( 'user_email', __( 'Email already exists', 'forumwp' ) );
+						$edit_profile->add_error( 'user_email', __( 'Email already exists', 'forumwp' ) );
 					}
 
 					if ( ! empty( $_POST['user_url'] ) && filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) === false ) {
-						FMWP()->frontend()->forms()->add_error( 'user_url', __( 'Invalid user URL', 'forumwp' ) );
+						$edit_profile->add_error( 'user_url', __( 'Invalid user URL', 'forumwp' ) );
 					}
 
-					do_action( 'fmwp_before_submit_profile', $user_profile );
+					do_action( 'fmwp_before_submit_profile', $edit_profile );
 
-					if ( ! FMWP()->frontend()->forms()->has_errors() ) {
+					if ( ! $edit_profile->has_errors() ) {
 						$first_name = ! empty( $_POST['first_name'] ) ? trim( $_POST['first_name'] ) : '';
 						$last_name = ! empty( $_POST['last_name'] ) ? trim( $_POST['last_name'] ) : '';
 						$display_name = $first_name . ' ' . $last_name;
@@ -169,7 +176,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 							'description'   => trim( $_POST['description'] ),
 						];
 
-						$userdata = apply_filters( 'fmwp_onsubmit_profile_args', $userdata, $user_profile );
+						$userdata = apply_filters( 'fmwp_onsubmit_profile_args', $userdata, $edit_profile );
 
 						wp_update_user( $userdata );
 

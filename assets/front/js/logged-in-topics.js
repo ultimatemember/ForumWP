@@ -46,6 +46,8 @@ jQuery( document ).ready( function($) {
 
 				popup.trigger( 'fmwp_topic_popup_loaded', {data:data} );
 
+				popup.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
+
 				popup.show( 1, function() {
 					popup_textarea.focus();
 					$( document ).trigger( 'fmwp_edit_topic' );
@@ -87,6 +89,8 @@ jQuery( document ).ready( function($) {
 		popup.find('input[name="fmwp-topic[topic_id]"]').val( '' );
 
 		popup_textarea.val( '' ).trigger('keyup');
+
+		popup.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
 		popup.show( 1, function() {
 			popup_textarea.focus();

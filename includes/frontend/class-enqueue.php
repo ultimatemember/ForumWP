@@ -130,6 +130,7 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			$common_frontend_deps = apply_filters( 'fmwp_frontend_common_styles_deps', [ 'fmwp-tipsy', 'fmwp-helptip' ] );
 			wp_register_style( 'fmwp-common', $this->css_url['frontend'] . 'common' . $this->scripts_prefix . '.css', $common_frontend_deps, fmwp_version );
+			wp_register_style( 'fmwp-forms', $this->css_url['frontend'] . 'forms' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 
 			wp_register_style( 'fmwp-forums-list', $this->css_url['frontend'] . 'forums-list' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 			wp_register_style( 'fmwp-forum-categories-list', $this->css_url['frontend'] . 'forum-categories-list' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
@@ -143,7 +144,7 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 
 			wp_register_style( 'fmwp-forum', $this->css_url['frontend'] . 'forum' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 
-			wp_register_style( 'fmwp-profile', $this->css_url['frontend'] . 'profile' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
+			wp_register_style( 'fmwp-profile', $this->css_url['frontend'] . 'profile' . $this->scripts_prefix . '.css', [ 'fmwp-common', 'fmwp-forms' ], fmwp_version );
 
 			wp_register_style( 'fmwp-user-topics', $this->css_url['frontend'] . 'user-topics' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 			wp_register_style( 'fmwp-user-replies', $this->css_url['frontend'] . 'user-replies' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
@@ -152,7 +153,6 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 				wp_register_style( 'fmwp-login-popup', $this->css_url['frontend'] . 'login-popup' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 			}
 
-			wp_register_style( 'fmwp-forms', $this->css_url['frontend'] . 'forms' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 			wp_register_style( 'fmwp-login', $this->css_url['frontend'] . 'login' . $this->scripts_prefix . '.css', [ 'fmwp-forms' ], fmwp_version );
 			//wp_register_style( 'fmwp-register', $this->css_url['frontend'] . 'register' . $this->scripts_prefix . '.css', [ 'fmwp-forms' ], fmwp_version );
 

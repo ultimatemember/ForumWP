@@ -46,7 +46,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.0: November 2, 2020 =
+= 2.0: November xx, 2020 =
 
 
 

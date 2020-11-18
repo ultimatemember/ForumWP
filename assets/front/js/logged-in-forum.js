@@ -54,6 +54,8 @@ jQuery( document ).ready( function($) {
 
 				popup.trigger( 'fmwp_topic_popup_loaded', {data:data} );
 
+				popup.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
+
 				popup.show( 1, function() {
 					popup_textarea.focus();
 					fmwp_resize_popup();
@@ -86,7 +88,7 @@ jQuery( document ).ready( function($) {
 			return;
 		}
 
-        var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');
+		var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');
 
 		var popup = $('#fmwp-topic-popup-wrapper');
 		var popup_textarea = $('#fmwptopiccontent');
@@ -101,6 +103,8 @@ jQuery( document ).ready( function($) {
 		popup.find('input[name="fmwp-topic[forum_id]"]').val( forum_id );
 
 		popup_textarea.val( '' ).trigger('keyup');
+
+		popup.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
 		popup.show( 1, function() {
 			popup_textarea.focus();

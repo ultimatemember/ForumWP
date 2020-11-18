@@ -45,6 +45,8 @@ jQuery( document ).ready( function($) {
 
 				popup.trigger( 'fmwp_topic_popup_loaded', {data:data} );
 
+				popup.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
+
 				popup.show( 1, function() {
 					popup_textarea.focus();
 					fmwp_resize_popup();
@@ -108,6 +110,8 @@ jQuery( document ).ready( function($) {
 			popup.find('input[name="fmwp-reply[parent_id]"]').val( '' );
 		}
 
+		popup.find('input, #wp-fmwpreplycontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
+
 		popup.show( 1, function() {
 			fmwp_responsive();
 			popup_textarea.focus();
@@ -170,6 +174,8 @@ jQuery( document ).ready( function($) {
 				$('#fmwpreplycontent-preview').html( data.content );
 
 				popup.trigger( 'fmwp_reply_popup_loaded', {data:data} );
+
+				popup.find('input, #wp-fmwpreplycontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
 				popup.show( 1, function() {
 					popup_textarea.focus();

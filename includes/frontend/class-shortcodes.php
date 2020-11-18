@@ -91,19 +91,15 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function unlogged_class() {
-			$unlogged_class = '';
-			if ( ! is_user_logged_in() ) {
-				$unlogged_class = 'fmwp-login-to-action';
-			}
-
-			return $unlogged_class;
+			$unlogged_class = ! is_user_logged_in() ? 'fmwp-login-to-action' : '';
+			return apply_filters( 'fmwp_unlogged_class', $unlogged_class );
 		}
 
 
 		/**
 		 * Extend body classes
 		 *
-		 * @param $classes
+		 * @param array $classes
 		 *
 		 * @return array
 		 */

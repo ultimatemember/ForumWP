@@ -2,7 +2,19 @@
 
 $topic_id = ! empty( $fmwp_reply_popup['topic_id'] ) ? $fmwp_reply_popup['topic_id'] : false;
 
-FMWP()->get_template_part( 'js/single-reply', [ 'topic_id' => $topic_id ] ); ?>
+FMWP()->get_template_part( 'js/single-reply', [ 'topic_id' => $topic_id ] );
+
+ob_start();
+
+do_action( 'fmwp_reply_popup_actions' ); ?>
+
+<input type="button" class="fmwp-reply-popup-discard" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>" value="<?php _e( 'Discard', 'forumwp' ) ?>" />
+<span style="position: relative;">
+	<input type="button" class="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
+	<?php FMWP()->ajax_loader( 25 ); ?>
+</span>
+
+<?php $buttons = ob_get_clean(); ?>
 
 <div id="fmwp-reply-popup-wrapper" class="fmwp fmwp-post-popup-wrapper">
 	<span class="fmwp-post-popup-toolbar">
@@ -25,14 +37,7 @@ FMWP()->get_template_part( 'js/single-reply', [ 'topic_id' => $topic_id ] ); ?>
 				</span>
 			</span>
 			<span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-				<?php do_action( 'fmwp_reply_popup_actions' ); ?>
-
-				<input type="button" class="fmwp-reply-popup-discard" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>" value="<?php _e( 'Discard', 'forumwp' ) ?>" />
-				<span style="position: relative;">
-					<input type="button" class="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
-					<?php FMWP()->ajax_loader( 25 ); ?>
-				</span>
-
+				<?php echo $buttons; ?>
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -58,13 +63,7 @@ FMWP()->get_template_part( 'js/single-reply', [ 'topic_id' => $topic_id ] ); ?>
 		</div>
 
 		<span class="fmwp-post-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
-			<?php do_action( 'fmwp_reply_popup_actions' ); ?>
-
-			<input type="button" class="fmwp-reply-popup-discard" title="<?php esc_attr_e( 'Back to topic', 'forumwp' ) ?>" value="<?php _e( 'Discard', 'forumwp' ) ?>" />
-			<span style="position: relative;">
-				<input type="button" class="fmwp-reply-popup-submit" title="<?php esc_attr_e( 'Submit Reply', 'forumwp' ) ?>" value="<?php _e( 'Submit Reply', 'forumwp' ) ?>" />
-				<?php FMWP()->ajax_loader( 25 ); ?>
-			</span>
+			<?php echo $buttons; ?>
 		</span>
 	</form>
 	<div class="clear"></div>
