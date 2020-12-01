@@ -128,6 +128,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				$forum_args['categories'] = $categories_data;
 			}
 
+			$forum_args = apply_filters( 'fmwp_ajax_response_forum_args', $forum_args, $forum );
 			return $forum_args;
 		}
 

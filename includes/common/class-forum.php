@@ -368,7 +368,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			$this->update_mentions( $forum_id, $orig_content );
 
-			do_action( 'fmwp_forum_create_completed', $forum_id );
+			do_action( 'fmwp_forum_create_completed', $forum_id, $data );
 
 			return $forum_id;
 		}

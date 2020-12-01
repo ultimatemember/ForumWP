@@ -28,16 +28,15 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 		 * Modules constructor.
 		 */
 		function __construct() {
-			$this->list = $this->predefined_modules();
+			add_action( 'forumwp_loaded', [ &$this, 'predefined_modules' ], 0 );
 		}
 
 
 		/**
 		 * Set modules list
 		 *
-		 * @return array
 		 */
-		private function predefined_modules() {
+		function predefined_modules() {
 			$modules = [
 				'basic' => [
 					'title'     => __( 'Basic', 'forumwp' ),
@@ -52,9 +51,7 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 				],
 			];
 
-			$modules = apply_filters( 'fmwp_predefined_modules', $modules );
-
-			return $modules;
+			$this->list = apply_filters( 'fmwp_predefined_modules', $modules );
 		}
 
 

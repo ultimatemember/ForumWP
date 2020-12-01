@@ -1,6 +1,8 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-ob_start(); ?>
+ob_start();
+
+do_action( 'fmwp_topic_popup_actions' ); ?>
 
 <input type="button" class="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
 <span style="position: relative;">

@@ -34,6 +34,8 @@
 		];
 	}
 
+	$fields = apply_filters( 'fmwp_new_forum_fields', $fields, $new_forum );
+
 	$new_forum->set_data( [
 		'id'        => 'fmwp-create-forum',
 		'class'     => '',

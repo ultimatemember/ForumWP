@@ -47,6 +47,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			'wp_editor',
 			'label',
 			'textarea',
+			'checkbox',
 		];
 
 
@@ -214,10 +215,9 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		function get_field_value( $field_data, $i = '' ) {
-			$default = ( $field_data['type'] == 'multi_checkbox' ) ? [] : '';
-			$default = isset( $field_data[ 'default' . $i ] ) ? $field_data[ 'default' . $i ] : $default;
+			$default = isset( $field_data[ 'default' . $i ] ) ? $field_data[ 'default' . $i ] : '';
 
-			if ( $field_data['type'] == 'checkbox' || $field_data['type'] == 'multi_checkbox' ) {
+			if ( $field_data['type'] == 'checkbox' ) {
 				$value = ( isset( $field_data[ 'value' . $i ] ) && '' !== $field_data[ 'value' . $i ] ) ? $field_data[ 'value' . $i ] : $default;
 			} else {
 				$value = isset( $field_data[ 'value' . $i ] ) ? $field_data[ 'value' . $i ] : $default;
@@ -508,6 +508,53 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
 			$html = "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required $disabled $readonly />";
+
+			return $html;
+		}
+
+
+		/**
+		 * Render text field
+		 *
+		 * @param array $field_data
+		 *
+		 * @return string
+		 *
+		 * @since 1.0
+		 */
+		function render_checkbox( $field_data ) {
+			if ( empty( $field_data['id'] ) ) {
+				return '';
+			}
+
+			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
+			$id_attr = ' id="' . $id . '" ';
+			$id_attr_hidden = ' id="' . $id . '_hidden" ';
+
+			$class = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
+			$class .= ! empty( $field_data['size'] ) ? 'fmwp-' . $field_data['size'] . '-field' : 'fmwp-long-field';
+			$class_attr = ' class="fmwp-forms-field ' . $class . '" ';
+
+			$data = [
+				'field_id' => $field_data['id'],
+			];
+
+			$data_attr = '';
+			foreach ( $data as $key => $value ) {
+				$data_attr .= " data-{$key}=\"{$value}\" ";
+			}
+
+			$name = isset( $field_data['name'] ) ? $field_data['name'] : $field_data['id'];
+			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
+			$name_attr = ' name="' . $name . '" ';
+
+			$value = $this->get_field_value( $field_data );
+			$value_attr = ' value="' . ( isset( $field_data['value'] ) ? $field_data['value'] : '1' ) . '"';
+
+			$checked = checked( $value, true, false );
+
+			$html = "<input type=\"hidden\" $id_attr_hidden $name_attr value=\"0\" />
+			<input type=\"checkbox\" $id_attr $class_attr $name_attr $data_attr $value_attr $checked />";
 
 			return $html;
 		}

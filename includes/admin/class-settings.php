@@ -22,9 +22,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		var $config;
 
 
-		var $previous_licenses;
-
-
 		/**
 		 * Settings constructor.
 		 */

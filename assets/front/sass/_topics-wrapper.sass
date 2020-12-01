@@ -59,9 +59,10 @@
                 margin: 0
                 font-size: 1em
                 a
+                  +flex( row, flex-start, baseline, nowrap )
                   width: 100%
                   +link( $link, $active_link )
-                  display: inline
+                  //display: inline
                   .#{$topic}title
                     font-weight: bold
                     word-break: break-word

@@ -42,8 +42,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'fmwp_reply_edit_completed', [ &$this, 'mention_notification' ], 10, 1 );
 			add_action( 'fmwp_topic_create_completed', [ &$this, 'mention_notification' ], 10, 1 );
 			add_action( 'fmwp_topic_edit_completed', [ &$this, 'mention_notification' ], 10, 1 );
+
 			add_action( 'fmwp_forum_create_completed', [ &$this, 'mention_notification' ], 10, 1 );
-			add_action( 'fmwp_forum_edit_completed', [ &$this, 'mention_notification' ], 10, 1 );
 
 			add_filter( 'get_usernumposts', [ &$this, 'change_post_count_query' ], 10, 4 );
 
@@ -300,6 +300,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$author = get_userdata( $post->post_author );
 			$users = get_post_meta( $post_id, 'fmwp_mentions', true );
 
+			$users = apply_filters( 'fmwp_notify_mentioned_users_list', $users, $post );
+
 			if ( ! empty( $users ) ) {
 				foreach ( $users as $user_id ) {
 					$userdata = get_userdata( $user_id );
@@ -473,6 +475,20 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			}
 
 			return FMWP()->classes['fmwp\common\forum_category'];
+		}
+
+
+		/**
+		 * @since 2.0
+		 *
+		 * @return Post
+		 */
+		function post() {
+			if ( empty( FMWP()->classes['fmwp\common\post'] ) ) {
+				FMWP()->classes['fmwp\common\post'] = new Post();
+			}
+
+			return FMWP()->classes['fmwp\common\post'];
 		}
 
 

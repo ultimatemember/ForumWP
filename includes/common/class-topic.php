@@ -543,7 +543,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$forum_id = $this->get_forum_id( $topic_id );
 				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
-				do_action( 'fmwp_topic_edit_completed', $topic_id );
+				do_action( 'fmwp_topic_edit_completed', $topic_id, $data );
 			}
 
 			return $topic_id;
@@ -625,7 +625,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				update_post_meta( $topic_id, 'fmwp_original_content', $args['orig_content'] );
 			}
 
-			do_action( 'fmwp_topic_create_completed', $topic_id );
+			do_action( 'fmwp_topic_create_completed', $topic_id, $data );
 
 			return $topic_id;
 		}
@@ -682,10 +682,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$stats = $views;
 					break;
 				case 'all':
-					$keys = [
+					$keys = apply_filters( 'fmwp_topic_statistic_keys', [
 						'replies',
 						'views',
-					];
+					] );
 					foreach ( $keys as $attr ) {
 						$stats[ $attr ] = $this->get_statistics( $topic_id, $attr );
 					}

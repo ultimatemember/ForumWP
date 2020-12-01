@@ -359,6 +359,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$args = apply_filters( 'fmwp_get_topics_arguments', $args );
 
 			$topics = get_posts( $args );
+
 			if ( ! empty( $topics ) ) {
 				foreach ( $topics as $topic ) {
 					$skip = apply_filters( 'fmwp_skip_topic_response', false, $topic );
@@ -440,7 +441,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				$args['tags'] = ! empty( $request['tags'] ) ? $request['tags'] : [];
 			}
 
-			$args = apply_filters( 'fmwp_ajax_create_topic_args', $args );
+			$args = apply_filters( 'fmwp_ajax_create_topic_args', $args, $request );
 
 			$topic_id = FMWP()->common()->topic()->create( $args );
 
@@ -506,7 +507,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				$args['tags'] = ! empty( $topic_data['tags'] ) ? $topic_data['tags'] : [];
 			}
 
-			$args = apply_filters( 'fmwp_ajax_edit_topic_args', $args, $topic_id );
+			$args = apply_filters( 'fmwp_ajax_edit_topic_args', $args, $topic_data );
 
 			if ( ! FMWP()->common()->topic()->edit( $args ) ) {
 				wp_send_json_error( __( 'Something is wrong with the data', 'forumwp' ) );
