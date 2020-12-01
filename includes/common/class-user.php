@@ -108,15 +108,12 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function get_profile_link( $user_id, $tab = false, $subtab = false ) {
 			$profile_page_link = FMWP()->common()->get_preset_page_link( 'profile' );
 
-
-
 			$username = get_user_meta( $user_id, 'fmwp_permalink', true );
 			if ( empty( $username ) ) {
 				$user = get_userdata( $user_id );
 				$username = $this->get_unique_permalink( $user );
 				update_user_meta( $user_id, 'fmwp_permalink', $username );
 			}
-
 
 			if ( FMWP()->is_permalinks ) {
 				$link = user_trailingslashit( $profile_page_link ) . $username;
