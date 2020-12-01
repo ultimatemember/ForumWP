@@ -103,14 +103,19 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 						do_action( 'fmwp_user_register', $user_id );
 
-						//login after registration
-						wp_signon( [
+						// auto-login after registration
+						$user = wp_signon( [
 							'user_login'    => $user_login,
 							'user_password' => $user_pass
 						] );
 
-						//redirect to profile page
-						$redirect = FMWP()->user()->get_profile_link( get_current_user_id() );
+						if ( is_wp_error( $user ) ) {
+							$redirect = FMWP()->common()->get_preset_page_link( 'register' );
+						} else {
+							//redirect to profile page
+							$redirect = FMWP()->user()->get_profile_link( $user->ID );
+						}
+
 						if ( ! empty( $_POST['redirect_to'] ) ) {
 							$redirect = $_POST['redirect_to'];
 						}
