@@ -33,6 +33,8 @@ jQuery( document ).ready( function($) {
 				popup.find('input[name="fmwp-topic[title]"]').val( data.title );
 				popup.find('input[name="fmwp-topic[tags]"]').val( data.tags );
 
+				wp.hooks.doAction( 'fmwp_on_open_edit_topic_popup', data, popup );
+
 				if ( typeof tinymce != "undefined" ) {
 					var editor = tinymce.get( 'fmwptopiccontent' );
 					if( editor && editor instanceof tinymce.Editor ) {
@@ -107,46 +109,46 @@ jQuery( document ).ready( function($) {
 
 		popup.find('input, #wp-fmwpreplycontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
-        if ( popup.is(':visible') ) {
-            fmwp_responsive();
-            popup_textarea.focus();
-            if ( typeof tinymce != "undefined" ) {
-                var editor = tinymce.get( 'fmwpreplycontent' );
-                if( editor && editor instanceof tinymce.Editor ) {
-                    editor.setContent( popup_textarea.val(), {format : 'html'} );
-                }
+		if ( popup.is(':visible') ) {
+			fmwp_responsive();
+			popup_textarea.focus();
+			if ( typeof tinymce != "undefined" ) {
+				var editor = tinymce.get( 'fmwpreplycontent' );
+				if( editor && editor instanceof tinymce.Editor ) {
+					editor.setContent( popup_textarea.val(), {format : 'html'} );
+				}
 
-                tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
-                tinymce.activeEditor.focus();
-                tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
-                tinymce.activeEditor.selection.collapse(false);
-            }
+				tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
+				tinymce.activeEditor.focus();
+				tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
+				tinymce.activeEditor.selection.collapse(false);
+			}
 
-            fmwp_resize_popup();
-            fmwp_autocomplete_mentions();
+			fmwp_resize_popup();
+			fmwp_autocomplete_mentions();
 
-            $( document ).trigger( 'fmwp_create_reply' );
+			$( document ).trigger( 'fmwp_create_reply' );
 		} else {
-            popup.show( 1, function() {
-                fmwp_responsive();
-                popup_textarea.focus();
-                if ( typeof tinymce != "undefined" ) {
-                    var editor = tinymce.get( 'fmwpreplycontent' );
-                    if( editor && editor instanceof tinymce.Editor ) {
-                        editor.setContent( popup_textarea.val(), {format : 'html'} );
-                    }
+			popup.show( 1, function() {
+				fmwp_responsive();
+				popup_textarea.focus();
+				if ( typeof tinymce != "undefined" ) {
+					var editor = tinymce.get( 'fmwpreplycontent' );
+					if( editor && editor instanceof tinymce.Editor ) {
+						editor.setContent( popup_textarea.val(), {format : 'html'} );
+					}
 
-                    tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
-                    tinymce.activeEditor.focus();
-                    tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
-                    tinymce.activeEditor.selection.collapse(false);
-                }
+					tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
+					tinymce.activeEditor.focus();
+					tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
+					tinymce.activeEditor.selection.collapse(false);
+				}
 
-                fmwp_resize_popup();
-                fmwp_autocomplete_mentions();
+				fmwp_resize_popup();
+				fmwp_autocomplete_mentions();
 
-                $( document ).trigger( 'fmwp_create_reply' );
-            });
+				$( document ).trigger( 'fmwp_create_reply' );
+			});
 		}
 	});
 
@@ -188,20 +190,20 @@ jQuery( document ).ready( function($) {
 
 				popup.find('input, #wp-fmwpreplycontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
-                if ( popup.is(':visible') ) {
-                    popup_textarea.focus();
-                    fmwp_resize_popup();
-                    fmwp_autocomplete_mentions();
+				if ( popup.is(':visible') ) {
+					popup_textarea.focus();
+					fmwp_resize_popup();
+					fmwp_autocomplete_mentions();
 
-                    $( document ).trigger( 'fmwp_edit_reply' );
+					$( document ).trigger( 'fmwp_edit_reply' );
 				} else {
-                    popup.show( 1, function() {
-                        popup_textarea.focus();
-                        fmwp_resize_popup();
-                        fmwp_autocomplete_mentions();
+					popup.show( 1, function() {
+						popup_textarea.focus();
+						fmwp_resize_popup();
+						fmwp_autocomplete_mentions();
 
-                        $( document ).trigger( 'fmwp_edit_reply' );
-                    });
+						$( document ).trigger( 'fmwp_edit_reply' );
+					});
 				}
 
 

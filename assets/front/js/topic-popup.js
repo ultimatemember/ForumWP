@@ -153,6 +153,8 @@ jQuery( document ).ready( function($) {
 				var tags_line_content = tags_line( data.tags );
 				$('.fmwp-topic-stats.fmwp-tags-stats').html( tags_line_content );
 			}
+
+            wp.hooks.doAction( 'fmwp_after_edit_topic', data );
 		}
 
 		fmwp_set_busy( 'topic_popup', false );

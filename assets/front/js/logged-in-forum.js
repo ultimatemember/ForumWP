@@ -31,6 +31,8 @@ jQuery( document ).ready( function($) {
 				popup.find('input[name="fmwp-topic[title]"]').val( data.title );
 				popup.find('input[name="fmwp-topic[tags]"]').val( data.tags );
 
+				wp.hooks.doAction( 'fmwp_on_open_edit_topic_popup', data, popup );
+
 				if ( typeof tinymce != "undefined" ) {
 					var editor = tinymce.get( 'fmwptopiccontent' );
 					if( editor && editor instanceof tinymce.Editor ) {
