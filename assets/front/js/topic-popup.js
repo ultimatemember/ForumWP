@@ -6,7 +6,7 @@ jQuery( document ).ready( function($) {
 			editors.removeClass( 'fmwp-topic-popup-preview-hidden' );
 			$(this).html( $(this).data( 'hide_label' ) );
 
-			$('#fmwptopiccontent-preview').val( $('#fmwptopiccontent').val() );
+			$('#fmwptopiccontent-preview').html( $('#fmwptopiccontent').val() );
 		} else {
 			editors.addClass( 'fmwp-topic-popup-preview-hidden' );
 			$(this).html( $(this).data( 'show_label' ) );
@@ -21,8 +21,12 @@ jQuery( document ).ready( function($) {
 
 		var popup = $(this).parents( '#fmwp-topic-popup-wrapper' );
 		popup.hide( 1, function() {
+
+			var form = popup.find( 'form' );
+			form[0].reset();
+
 			$('#fmwptopiccontent').val('');
-			$('#fmwptopiccontent-preview').val('');
+			$('#fmwptopiccontent-preview').html('');
 			popup.removeClass( 'fmwp-fullsize' );
 
 			var editors_button = popup.find( '#fmwp-topic-popup-preview-action' );
@@ -71,11 +75,6 @@ jQuery( document ).ready( function($) {
 				} else {
 					fmwp_create_topic_cb( data, forum_id );
 				}
-
-				form[0].reset();
-				$('#fmwptopiccontent-preview').val('');
-
-				fmwp_set_busy( 'topic_popup', false );
 
 				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden');
 				obj.css('visibility','visible');
@@ -159,7 +158,7 @@ jQuery( document ).ready( function($) {
 		fmwp_set_busy( 'topic_popup', false );
 
 		//close popup
-        $('.fmwp-topic-popup-discard:first').trigger('click');
+		$('.fmwp-topic-popup-discard:first').trigger('click');
 	}
 
 

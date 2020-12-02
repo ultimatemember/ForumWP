@@ -12,11 +12,6 @@ jQuery( document ).ready( function($) {
 		var popup = $('#fmwp-topic-popup-wrapper');
 		var popup_textarea = $('#fmwptopiccontent');
 
-		if ( popup.is(':visible') ) {
-			popup_textarea.focus();
-			return;
-		}
-
 		var topic_id = $(this).closest('.fmwp-topic-row').data('topic_id');
 
 		fmwp_set_busy( 'topics_list', true );
@@ -48,10 +43,16 @@ jQuery( document ).ready( function($) {
 
 				popup.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
-				popup.show( 1, function() {
+				if ( popup.is(':visible') ) {
 					popup_textarea.focus();
 					$( document ).trigger( 'fmwp_edit_topic' );
-				});
+				} else {
+					popup.show( 1, function() {
+						popup_textarea.focus();
+						$( document ).trigger( 'fmwp_edit_topic' );
+					});
+
+				}
 
 				popup.data( 'fmwp-target', 'topics-page' );
 

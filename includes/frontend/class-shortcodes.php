@@ -491,8 +491,40 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( ! is_user_logged_in() ) {
 				add_action( 'wp_footer', [ &$this, 'login_popup' ], -1 );
 			} else {
-				if ( $args['new_topic'] == 'yes' && ! empty( $args['default_forum'] ) &&
-					 FMWP()->user()->can_create_topic( $args['default_forum'] ) ) {
+
+				$add_new = $args['new_topic'] == 'yes' && ! empty( $args['default_forum'] ) &&
+						   FMWP()->user()->can_create_topic( $args['default_forum'] );
+
+
+				$edit_topics = false;
+				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
+
+					$posts = get_posts( [
+						'post_type'         => 'fmwp_topic',
+						'post_status'       => apply_filters( 'fmwp_topics_statuses_query', [ 'publish', 'fmwp_locked' ] ),
+						'posts_per_page'    => 1,
+						'paged'             => 1,
+					] );
+					if ( ! empty( $posts ) ) {
+						$edit_topics = true;
+					}
+
+				} else {
+
+					if ( current_user_can( 'fmwp_edit_own_topic' ) ) {
+						$topics = FMWP()->common()->topic()->get_topics_by_author( get_current_user_id(), [
+							'paged'             => 1,
+							'posts_per_page'    => 1,
+						] );
+
+						if ( ! empty( $topics ) ) {
+							$edit_topics = true;
+						}
+					}
+
+				}
+
+				if ( $add_new || $edit_topics ) {
 					// pre-init ajax loader styles
 					FMWP()->ajax_loader_styles( 25 );
 

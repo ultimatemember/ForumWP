@@ -87,11 +87,6 @@ jQuery( document ).ready( function($) {
 		var popup = $('#fmwp-reply-popup-wrapper');
 		var popup_textarea = $('#fmwpreplycontent');
 
-		if ( popup.is(':visible') ) {
-			popup_textarea.focus();
-			return;
-		}
-
 		popup.find('input[name="fmwp-action"]').val( 'create-reply' );
 		popup.find('input[name="fmwp-reply[reply_id]"]').val( '' );
 
@@ -112,26 +107,47 @@ jQuery( document ).ready( function($) {
 
 		popup.find('input, #wp-fmwpreplycontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
-		popup.show( 1, function() {
-			fmwp_responsive();
-			popup_textarea.focus();
-			if ( typeof tinymce != "undefined" ) {
-				var editor = tinymce.get( 'fmwpreplycontent' );
-				if( editor && editor instanceof tinymce.Editor ) {
-					editor.setContent( popup_textarea.val(), {format : 'html'} );
-				}
+        if ( popup.is(':visible') ) {
+            fmwp_responsive();
+            popup_textarea.focus();
+            if ( typeof tinymce != "undefined" ) {
+                var editor = tinymce.get( 'fmwpreplycontent' );
+                if( editor && editor instanceof tinymce.Editor ) {
+                    editor.setContent( popup_textarea.val(), {format : 'html'} );
+                }
 
-				tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
-				tinymce.activeEditor.focus();
-				tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
-				tinymce.activeEditor.selection.collapse(false);
-			}
+                tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
+                tinymce.activeEditor.focus();
+                tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
+                tinymce.activeEditor.selection.collapse(false);
+            }
 
-			fmwp_resize_popup();
-			fmwp_autocomplete_mentions();
+            fmwp_resize_popup();
+            fmwp_autocomplete_mentions();
 
-			$( document ).trigger( 'fmwp_create_reply' );
-		});
+            $( document ).trigger( 'fmwp_create_reply' );
+		} else {
+            popup.show( 1, function() {
+                fmwp_responsive();
+                popup_textarea.focus();
+                if ( typeof tinymce != "undefined" ) {
+                    var editor = tinymce.get( 'fmwpreplycontent' );
+                    if( editor && editor instanceof tinymce.Editor ) {
+                        editor.setContent( popup_textarea.val(), {format : 'html'} );
+                    }
+
+                    tinymce.execCommand('mceFocus',false,'fmwpreplycontent');
+                    tinymce.activeEditor.focus();
+                    tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
+                    tinymce.activeEditor.selection.collapse(false);
+                }
+
+                fmwp_resize_popup();
+                fmwp_autocomplete_mentions();
+
+                $( document ).trigger( 'fmwp_create_reply' );
+            });
+		}
 	});
 
 
@@ -144,11 +160,6 @@ jQuery( document ).ready( function($) {
 
 		var popup = $('#fmwp-reply-popup-wrapper');
 		var popup_textarea = $('#fmwpreplycontent');
-
-		if ( popup.is(':visible') ) {
-			popup_textarea.focus();
-			return;
-		}
 
 		var reply_id = $(this).closest('.fmwp-reply-row').data('reply_id');
 
@@ -177,13 +188,22 @@ jQuery( document ).ready( function($) {
 
 				popup.find('input, #wp-fmwpreplycontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
-				popup.show( 1, function() {
-					popup_textarea.focus();
-					fmwp_resize_popup();
-					fmwp_autocomplete_mentions();
+                if ( popup.is(':visible') ) {
+                    popup_textarea.focus();
+                    fmwp_resize_popup();
+                    fmwp_autocomplete_mentions();
 
-					$( document ).trigger( 'fmwp_edit_reply' );
-				});
+                    $( document ).trigger( 'fmwp_edit_reply' );
+				} else {
+                    popup.show( 1, function() {
+                        popup_textarea.focus();
+                        fmwp_resize_popup();
+                        fmwp_autocomplete_mentions();
+
+                        $( document ).trigger( 'fmwp_edit_reply' );
+                    });
+				}
+
 
 				fmwp_set_busy( 'individual_topic', false );
 			},

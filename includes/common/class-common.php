@@ -29,12 +29,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			add_action( 'init', [ $this, 'init' ], 0 );
 
-
-
-
-
-			//add_action( 'template_redirect', array( &$this, 'remove_wpautop' ), 9999 );
-
 			add_action( 'admin_bar_menu', [ &$this, 'toolbar_links' ], 999, 1 );
 			add_action( 'admin_bar_menu', [ &$this, 'new_cpt_links' ], 999, 1 );
 

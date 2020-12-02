@@ -148,33 +148,37 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 		 * Install Core Pages
 		 *
 		 * @since 1.0
+		 * @version 2.0 Added $content_map, added flushing rewrite rules
 		 */
 		function core_pages() {
+			$flush_rewrite = false;
+
+			$content_map = [
+				'login'             => '[fmwp_login_form /]',
+				'register'          => '[fmwp_registration_form /]',
+				'profile'           => '[fmwp_user_profile /]',
+				'forums'            => '[fmwp_forums /]',
+				'topics'            => '[fmwp_topics /]',
+				'forum_categories'  => '[fmwp_forum_categories /]',
+			];
+
+			$content_map = apply_filters( 'fmwp_core_pages_content_map', $content_map );
+
 			foreach ( FMWP()->config()->get( 'core_pages' ) as $slug => $array ) {
 
 				$page_id = FMWP()->options()->get( $slug . '_page' );
 				if ( ! empty( $page_id ) ) {
 					$page = get_post( $page_id );
 
-					if ( isset( $page->ID ) ) {
+					if ( is_a( $page, 'WP_Post' ) ) {
 						continue;
 					}
 				}
 
 				//If page does not exist - create it
 				$content = '';
-				if ( $slug == 'login' ) {
-					$content = '[fmwp_login_form /]';
-				} elseif ( $slug == 'register' ) {
-					$content = '[fmwp_registration_form /]';
-				} elseif ( $slug == 'profile' ) {
-					$content = '[fmwp_user_profile /]';
-				} elseif ( $slug == 'forums' ) {
-					$content = '[fmwp_forums /]';
-				} elseif ( $slug == 'topics' ) {
-					$content = '[fmwp_topics /]';
-				} elseif ( $slug == 'forum_categories' ) {
-					$content = '[fmwp_forum_categories /]';
+				if ( array_key_exists( $slug, $content_map ) ) {
+					$content = $content_map[ $slug ];
 				}
 
 				$user_page = [
@@ -193,6 +197,12 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 				}
 
 				FMWP()->options()->update( $slug . '_page', $post_id );
+
+				$flush_rewrite = true;
+			}
+
+			if ( $flush_rewrite ) {
+				FMWP()->common()->rewrite()->reset_rules();
 			}
 		}
 

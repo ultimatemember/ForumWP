@@ -331,7 +331,13 @@ function fmwp_get_replies( obj, args ) {
 							}
 
 							if ( data.expand_child ) {
-								jQuery( '#fmwp-reply-' +  data.scroll_to ).find('.fmwp-show-child-replies').trigger('click');
+								if ( jQuery( '#fmwp-reply-' +  data.scroll_to ).find('.fmwp-show-child-replies').length ) {
+									jQuery( '#fmwp-reply-' +  data.scroll_to ).find('.fmwp-show-child-replies').trigger('click');
+								} else {
+									fmwp_selected_reply = false;
+									fmwp_delay_reply_loading = false;
+								}
+
 							} else {
 								fmwp_selected_reply = false;
 								fmwp_delay_reply_loading = false;

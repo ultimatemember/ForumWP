@@ -6,7 +6,7 @@ jQuery( document ).ready( function($) {
 			editors.removeClass( 'fmwp-reply-popup-preview-hidden' );
 			$(this).html( $(this).data( 'hide_label' ) );
 
-			$('#fmwpreplycontent-preview').val( $('#fmwpreplycontent').val() );
+			$('#fmwpreplycontent-preview').html( $('#fmwpreplycontent').val() );
 		} else {
 			editors.addClass( 'fmwp-reply-popup-preview-hidden' );
 			$(this).html( $(this).data( 'show_label' ) );
@@ -21,8 +21,11 @@ jQuery( document ).ready( function($) {
 
 		var popup = $(this).parents( '#fmwp-reply-popup-wrapper' );
 		popup.hide( 1, function() {
+			var form = popup.find( 'form' );
+			form[0].reset();
+
 			$('#fmwpreplycontent').val('');
-			$('#fmwpreplycontent-preview').val('');
+			$('#fmwpreplycontent-preview').html('');
 			popup.removeClass( 'fmwp-fullsize' );
 
 			var editors_button = popup.find( '#fmwp-reply-popup-preview-action' );
@@ -156,7 +159,7 @@ jQuery( document ).ready( function($) {
 		fmwp_set_busy( 'reply_popup', false );
 
 		//close popup
-		$('.fmwp-reply-popup-discard').trigger('click');
+		$('.fmwp-reply-popup-discard:first').trigger('click');
 
 		//upgrade total counter
 		var total_wrapper = $('#fmwp-replies-total');
@@ -199,7 +202,7 @@ jQuery( document ).ready( function($) {
 		fmwp_set_busy( 'reply_popup', false );
 
 		//close popup
-		$('.fmwp-reply-popup-discard').trigger('click');
+		$('.fmwp-reply-popup-discard:first').trigger('click');
 	}
 
 
@@ -223,7 +226,7 @@ jQuery( document ).ready( function($) {
 				return;
 			}
 
-            // reduce AJAX queries for getting preview
+			// reduce AJAX queries for getting preview
 			var hash = fmwp_stringToHash( this.value );
 			var data_hash = $(this).data('content-hash');
 			if ( hash == data_hash ) {
