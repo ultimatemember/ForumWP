@@ -437,6 +437,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			wp_enqueue_script( 'fmwp-forums-list' );
 			wp_enqueue_style( 'fmwp-forums-list' );
 
+			do_action( 'fmwp_on_forums_shortcode_init' );
+
 			ob_start();
 
 			FMWP()->get_template_part( 'js/forums-list', [
