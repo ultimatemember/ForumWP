@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-08-12T16:15:43+03:00\n"
+"POT-Creation-Date: 2020-12-16T16:22:29+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: forumwp\n"
@@ -1107,8 +1107,8 @@ msgid "Ability to bookmark topics and replies"
 msgstr ""
 
 #: includes/class-modules.php:52
-#: modules/likes/class-init.php:241
-#: modules/likes/class-init.php:345
+#: modules/likes/class-init.php:249
+#: modules/likes/class-init.php:353
 msgid "Likes"
 msgstr ""
 
@@ -1749,32 +1749,32 @@ msgstr ""
 msgid "Most likes"
 msgstr ""
 
-#: modules/likes/class-init.php:254
+#: modules/likes/class-init.php:262
 msgid "<span id=\"fmwp-likes-total\">%s</span> like"
 msgid_plural "<span id=\"fmwp-likes-total\">%s</span> likes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: modules/likes/class-init.php:270
-#: modules/likes/class-init.php:289
-#: modules/likes/class-init.php:304
-#: modules/likes/class-init.php:323
+#: modules/likes/class-init.php:278
+#: modules/likes/class-init.php:297
+#: modules/likes/class-init.php:312
+#: modules/likes/class-init.php:331
 msgid "Like"
 msgstr ""
 
-#: modules/likes/class-init.php:271
+#: modules/likes/class-init.php:279
 msgid "Login to like this topic"
 msgstr ""
 
-#: modules/likes/class-init.php:305
+#: modules/likes/class-init.php:313
 msgid "Login to like this reply"
 msgstr ""
 
-#: modules/likes/class-init.php:335
+#: modules/likes/class-init.php:343
 msgid "people like this"
 msgstr ""
 
-#: modules/likes/class-init.php:336
+#: modules/likes/class-init.php:344
 msgid "likes"
 msgstr ""
 
