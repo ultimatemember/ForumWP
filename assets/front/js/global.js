@@ -2,13 +2,6 @@ var fmwp_embed_selector = "iframe[src*='//player.vimeo.com'], iframe[src*='//www
 var fmwp_embed_containers = [];
 
 jQuery( document ).ready( function($) {
-
-	$('.fmwp-tip-n').tipsy({gravity: 'n', opacity: 1, live: 'a.live', offset: 3 });
-	$('.fmwp-tip-w').tipsy({gravity: 'w', opacity: 1, live: 'a.live', offset: 3 });
-	$('.fmwp-tip-e').tipsy({gravity: 'e', opacity: 1, live: 'a.live', offset: 3 });
-	$('.fmwp-tip-s').tipsy({gravity: 's', opacity: 1, live: 'a.live', offset: 3 });
-
-
 	$(document.body).on( 'click', '#fmwp-popup-overlay', function() {
 		$('.fmwp-popup').hide();
 		$(this).hide();
@@ -30,8 +23,19 @@ jQuery( document ).ready( function($) {
 		fmwp_responsive();
 		fmwp_embed_resize_async();
 		fmwp_init_helptips();
+		fmwp_init_tipsy();
 	});
 });
+
+
+function fmwp_init_tipsy() {
+	if ( typeof( jQuery.fn.tipsy ) === "function" ) {
+		jQuery('.fmwp-tip-n').tipsy({gravity: 'n', opacity: 1, live: 'a.live', offset: 3 });
+		jQuery('.fmwp-tip-w').tipsy({gravity: 'w', opacity: 1, live: 'a.live', offset: 3 });
+		jQuery('.fmwp-tip-e').tipsy({gravity: 'e', opacity: 1, live: 'a.live', offset: 3 });
+		jQuery('.fmwp-tip-s').tipsy({gravity: 's', opacity: 1, live: 'a.live', offset: 3 });
+	}
+}
 
 
 function fmwp_stringToHash( string ) {

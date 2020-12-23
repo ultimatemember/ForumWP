@@ -276,6 +276,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			$subject = apply_filters( 'fmwp_email_send_subject', FMWP()->options()->get( $template . '_sub' ), $template, $email );
 			$subject = $this->replace_placeholders( $subject, $args );
+			$subject = stripslashes( $subject );
 
 			$message = $this->prepare_template( $template, $args );
 
