@@ -6,7 +6,6 @@
 @import "notice"
 @import "tooltip"
 @import "topics-wrapper"
-@import "topics-wrapper-mobile"
 
 article.fmwp_forum
   header.fmwp
@@ -238,14 +237,14 @@ article.fmwp_forum
       .#{$forum}data
         +flex( column, flex-start, stretch, nowrap )
         width: calc( 100% - 75px )
-  +topics-wrapper-mobile('edit')
+  +topics-wrapper-mobile
 
 
 .#{$forum}content
   +flex( column, flex-start, stretch, nowrap )
   font-size: 14px
   margin: 0 0 15px 0
-  +topics-wrapper( 'edit' )
+  +topics-wrapper
   position: relative
   .wp-block-embed
     width: 100%
@@ -253,3 +252,30 @@ article.fmwp_forum
   +flex( row, flex-start, baseline, nowrap )
   margin: 0 0 10px 0
   font-size: 16px
+
+.#{$forum}wrapper.#{$prefix}unlogged-data
+  .#{$forum}content
+    .#{$topics}wrapper-heading
+      padding: 0 0 5px 0
+      .#{$topic}col-topic
+        width: calc( 100% - 232px )
+      .#{$topic}col-updated
+        padding: 0
+        width: 65px
+    .#{$topics}wrapper
+      .#{$topic}row
+        .#{$topic}row-lines
+          width: 100%
+          .#{$topic}primary-data
+            width: calc( 100% - 232px )
+          .#{$topic}statistics-data
+            .#{$topic}last-upgrade
+              margin: 0
+        .#{$topic}actions
+          display: none
+  &.#{$prefix}ui-xs
+    .#{$forum}content
+      .#{$topics}wrapper
+        .#{$topic}row
+          .#{$topic}row-lines
+            width: calc( 100% - 50px )

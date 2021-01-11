@@ -26,6 +26,34 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 
 		/**
+		 * Password strength test
+		 *
+		 * @param string $candidate
+		 *
+		 * @return bool
+		 */
+		function strong_pass( $candidate ) {
+
+			if ( strlen( $candidate ) < 8) {
+				return false;
+			}
+
+			// are used Unicode Regular Expressions
+			$regexps = [
+				'/[\p{Lu}]/u', // any Letter Uppercase symbol
+				'/[\p{Ll}]/u', // any Letter Lowercase symbol
+				'/[\p{N}]/u', // any Number symbol
+			];
+			foreach ( $regexps as $regexp ) {
+				if ( preg_match_all( $regexp, $candidate, $o ) < 1 ) {
+					return false;
+				}
+			}
+			return true;
+		}
+
+
+		/**
 		 * Handler $_POST forms to avoid headers already sent after wp_redirect function
 		 *
 		 * @since 2.0
@@ -82,6 +110,11 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					}
 					$user_pass = trim( $_POST['user_pass'] );
 					$user_pass2 = trim( $_POST['user_pass2'] );
+
+					if ( ! $this->strong_pass( $user_pass ) ) {
+						$registration->add_error( 'user_pass', __( 'Your password must contain at least one lowercase letter, one capital letter and one number and be at least 8 characters', 'forumwp' ) );
+					}
+
 					if ( $user_pass != $user_pass2 ) {
 						$registration->add_error( 'user_pass2', __( 'Sorry, passwords do not match!', 'forumwp' ) );
 					}

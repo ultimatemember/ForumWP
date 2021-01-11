@@ -1,5 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
+$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
+
 $user_login = get_query_var( 'fmwp_user' );
 if ( empty( $user_login ) && current_user_can( 'manage_options' ) ) {
 	$user_id = get_current_user_id();
@@ -15,11 +17,12 @@ $active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
 $menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user );
 foreach ( $menu_items as $tab => $item ) {
 	if ( $item['ajax'] ) {
-		FMWP()->get_template_part( 'profile/js/' . $tab );
+	    $module = isset( $item['module'] ) ? $item['module'] : '';
+		FMWP()->get_template_part( 'profile/js/' . $tab, [], $module );
 	}
 } ?>
 
-<div class="fmwp fmwp-profile-wrapper" data-user_id="<?php echo esc_attr( $user->ID ) ?>">
+<div class="fmwp fmwp-profile-wrapper<?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>" data-user_id="<?php echo esc_attr( $user->ID ) ?>">
 
 	<!-- Mobile -->
 	<?php FMWP()->get_template_part( 'profile/main-mobile' ); ?>
@@ -76,6 +79,8 @@ foreach ( $menu_items as $tab => $item ) {
 				continue;
 			}
 
+			$module = isset( $item['module'] ) ? $item['module'] : '';
+
 			$active_subtab = false;
 			$submenu_items = FMWP()->frontend()->profile()->get_profile_subtabs( $user, $tab );
 			if ( ! empty( $submenu_items ) ) {
@@ -104,7 +109,7 @@ foreach ( $menu_items as $tab => $item ) {
 
 						<div class="fmwp-profile-subtab-content fmwp-profile-<?php echo esc_attr( $subtab ) ?>-<?php echo esc_attr( $tab ) ?>-wrapper">
 
-							<?php FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab );
+							<?php FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab, [], $module );
 
 							FMWP()->ajax_loader( 50 ); ?>
 
@@ -112,7 +117,7 @@ foreach ( $menu_items as $tab => $item ) {
 
 					<?php }
 				} else {
-					FMWP()->get_template_part( 'profile/' . $tab );
+					FMWP()->get_template_part( 'profile/' . $tab, [], $module );
 				}
 
 				if ( empty( $submenu_items ) ) {

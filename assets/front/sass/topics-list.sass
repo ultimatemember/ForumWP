@@ -6,7 +6,6 @@
 @import "notice"
 @import "tooltip"
 @import "topics-wrapper"
-@import "topics-wrapper-mobile"
 
 .#{$topics}list-head
   +flex( row, space-between, baseline, nowrap )
@@ -94,7 +93,7 @@
 
 .#{$prefix}archive-topics-wrapper
   font-size: 14px
-  +topics-wrapper( 'edit' )
+  +topics-wrapper
   &.#{$prefix}ui-xs
     .#{$topics}list-head
       .#{$prefix}create-topic
@@ -115,11 +114,31 @@
       &.#{$prefix}align-right
         .#{$topics}search
           +flex( row, flex-end, center, nowrap )
-    +topics-wrapper-mobile('edit')
+    +topics-wrapper-mobile
   &.#{$prefix}unlogged-data
-    +topics-wrapper('')
+    .#{$topics}wrapper-heading
+      padding: 0 0 5px 0
+      .#{$topic}col-topic
+        width: calc( 100% - 232px )
+      .#{$topic}col-updated
+        padding: 0
+        width: 65px
+    .#{$topics}wrapper
+      .#{$topic}row
+        .#{$topic}row-lines
+          width: 100%
+          .#{$topic}primary-data
+            width: calc( 100% - 232px )
+          .#{$topic}statistics-data
+            .#{$topic}last-upgrade
+              margin: 0
+        .#{$topic}actions
+          display: none
     &.#{$prefix}ui-xs
-      +topics-wrapper-mobile('')
+      .#{$topics}wrapper
+        .#{$topic}row
+          .#{$topic}row-lines
+            width: calc( 100% - 50px )
 
 .#{$topics}list-footer
   +flex( row, flex-start, stretch, nowrap )

@@ -5,11 +5,8 @@
 @import "dropdown"
 @import "notice"
 @import "forums-wrapper"
-@import "forums-wrapper-mobile"
 @import "topics-wrapper"
-@import "topics-wrapper-mobile"
 @import "replies-wrapper"
-@import "replies-wrapper-mobile"
 
 $tabs: ( 'topics', 'replies', 'edit' )
 $subtabs_arr: ()
@@ -109,14 +106,38 @@ body.#{$prefix}page-profile
             font-weight: bold
 
 
-    +topics-wrapper( 'edit' )
-    +replies-wrapper( 'edit' )
+    +topics-wrapper
+    +replies-wrapper
 
     .#{$profile}topics-content
-      +topics-wrapper('')
+      .#{$topics}wrapper-heading
+        padding: 0 0 5px 0
+        .#{$topic}col-topic
+          width: calc( 100% - 232px )
+        .#{$topic}col-updated
+          padding: 0
+          width: 65px
+      .#{$topics}wrapper
+        .#{$topic}row
+          .#{$topic}row-lines
+            width: 100%
+            .#{$topic}primary-data
+              width: calc( 100% - 232px )
+            .#{$topic}statistics-data
+              .#{$topic}last-upgrade
+                margin: 0
+          .#{$topic}actions
+            display: none
 
     .#{$profile}replies-content
-      +replies-wrapper('')
+      .#{$reply}row
+        .#{$reply}base
+          .#{$reply}data
+            .#{$reply}top
+              .#{$reply}head
+                width: 100%
+              .#{$reply}top-actions
+                display: none
 
 
     ##{$prefix}edit-profile
@@ -296,5 +317,5 @@ body.#{$prefix}page-profile
 
 
       .#{$profile}mobile
-        +topics-wrapper-mobile('edit')
+        +topics-wrapper-mobile
         +forums-wrapper-mobile

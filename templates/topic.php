@@ -81,7 +81,7 @@ if ( is_user_logged_in() || $visibility == 'public' ) {
 	$status_classes = apply_filters( 'fmwp_topic_status_classes', $status_classes, $fmwp_topic );
 } ?>
 
-<div class="fmwp fmwp-topic-main-wrapper <?php echo esc_attr( $status_classes ) ?>">
+<div class="fmwp fmwp-topic-main-wrapper <?php echo esc_attr( $status_classes ) ?><?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
 	<?php if ( ! is_user_logged_in() && $visibility != 'public' ) {
 
 		printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view topic">login</a> to view this topic', 'forumwp' ), $unlogged_class );

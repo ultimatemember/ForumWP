@@ -75,6 +75,8 @@ $menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user ); ?>
 	<div class="fmwp-profile-scroll-content">
 		<?php foreach ( $menu_items as $tab => $item ) {
 
+			$module = isset( $item['module'] ) ? $item['module'] : '';
+
 			$active_subtab = false;
 			$submenu_items = FMWP()->frontend()->profile()->get_profile_subtabs( $user, $tab );
 			if ( ! empty( $submenu_items ) ) {
@@ -103,7 +105,7 @@ $menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user ); ?>
 
 						<div class="fmwp-profile-subtab-content fmwp-profile-<?php echo esc_attr( $subtab ) ?>-<?php echo esc_attr( $tab ) ?>-wrapper">
 
-							<?php FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab );
+							<?php FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab, [], $module );
 
 							FMWP()->ajax_loader( 50 ); ?>
 
@@ -111,7 +113,7 @@ $menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user ); ?>
 
 					<?php }
 				} else {
-					FMWP()->get_template_part( 'profile/' . $tab );
+					FMWP()->get_template_part( 'profile/' . $tab, [], $module );
 				}
 
 				if ( empty( $submenu_items ) ) {

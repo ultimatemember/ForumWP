@@ -141,6 +141,10 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 					'link'  => FMWP()->user()->get_profile_link( $user->ID, $slug ),
 					'ajax'  => $data['ajax'],
 				];
+
+				if ( ! empty( $data['module'] ) ) {
+					$menu_items[ $slug ]['module'] = $data['module'];
+				}
 			}
 
 			return $menu_items;

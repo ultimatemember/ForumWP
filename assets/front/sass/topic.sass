@@ -6,7 +6,6 @@
 @import "notice"
 @import "tooltip"
 @import "replies-wrapper"
-@import "replies-wrapper-mobile"
 
 .#{$topic}main-wrapper
   .#{$topic}head
@@ -155,7 +154,7 @@
     +flex( column, flex-start, stretch, nowrap )
     .#{$topic}no-replies
       width: 100%
-    +replies-wrapper('edit')
+    +replies-wrapper
   .#{$topic}footer
     +flex( row, flex-start, baseline, nowrap )
     font-size: 14px

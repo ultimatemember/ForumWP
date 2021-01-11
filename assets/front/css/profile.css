@@ -812,8 +812,6 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
     width: 100%; }
   body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-replies-content .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-top-actions {
     display: none; }
-  body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-replies-content .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-content {
-    margin-bottom: 0; }
   body.fmwp-page-profile .fmwp-profile-wrapper #fmwp-edit-profile {
     display: flex;
     flex-direction: column;
