@@ -1,6 +1,6 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-global $post, $post_id;
+global $post;
 
 $templates = [
 	''                          => __( 'Global settings', 'forumwp' ),
@@ -15,7 +15,7 @@ if ( count( $custom_templates ) ) {
 		'id'        => 'fmwp_template',
 		'type'      => 'select',
 		'label'     => __( 'Template', 'forumwp' ),
-		'value'     => get_post_meta( $post_id, 'fmwp_template', true ),
+		'value'     => get_post_meta( $post->ID, 'fmwp_template', true ),
 		'options'   => array_merge( $templates, $custom_templates ),
 	];
 } else {
@@ -23,6 +23,11 @@ if ( count( $custom_templates ) ) {
 		'id'    => 'fmwp_template',
 		'type'  => 'hidden',
 		'value' => '',
+	];
+	$fields[] = [
+		'id'    => 'fmwp_template_text',
+		'type'  => 'info_text',
+		'value' => __( 'You could create custom templates to customize topics', 'forumwp' ),
 	];
 } ?>
 
