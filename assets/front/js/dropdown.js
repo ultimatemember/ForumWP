@@ -38,14 +38,14 @@ jQuery( document ).ready( function($) {
 
 				obj.data( 'fmwp-dropdown-show', true );
 
-				$( document.body ).bind( 'click', function( event ) {
+				$( document.body ).on( 'click', function( event ) {
 					if ( typeof jQuery( event.target ).attr('class') === 'undefined' || ( jQuery('.fmwp-dropdown').find( '.' + jQuery( event.target ).attr('class').trim().replace( ' ', '.' ) ).length === 0 &&
                         '.' + jQuery( event.target ).attr('class').trim() !== element ) ) {
 
 						//event = ev;
 						$('.fmwp-dropdown').hide();
 						$('.fmwp-dropdown').parent().data( 'fmwp-dropdown-show', false );
-						$( document.body ).unbind( event );
+						$( document.body ).off( event );
 
 					}
 				});

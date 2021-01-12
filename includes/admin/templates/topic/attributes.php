@@ -29,11 +29,19 @@ foreach ( FMWP()->common()->topic()->types as $value => $type ) {
 		'prefix_id' => 'fmwp_metadata',
 		'fields'    => [
 			[
+				'id'        => 'status_changed',
+				'type'      => 'hidden',
+				'value'     => '',
+				'data'      => [
+					'post-status'   => $post->post_status,
+				],
+			],
+			[
 				'id'        => 'fmwp_type',
 				'type'      => 'select',
 				'label'     => __( 'Type', 'forumwp' ),
 				'options'   => $types,
-				'value'     => get_post_meta( $post_id, 'fmwp_type', true ),
+				'value'     => get_post_meta( $post->ID, 'fmwp_type', true ),
 			],
 			[
 				'id'        => 'post_status',
@@ -47,7 +55,7 @@ foreach ( FMWP()->common()->topic()->types as $value => $type ) {
 				'type'      => 'select',
 				'label'     => __( 'Forum', 'forumwp' ),
 				'options'   => $forum_options,
-				'value'     => get_post_meta( $post_id, 'fmwp_forum', true ),
+				'value'     => get_post_meta( $post->ID, 'fmwp_forum', true ),
 			],
 		],
 	] )->display(); ?>

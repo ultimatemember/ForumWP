@@ -1,33 +1,41 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-global $post_id; ?>
+global $post; ?>
 
 <div class="fmwp-admin-metabox fmwp">
 
 	<?php $fields = [
 		[
+			'id'        => 'status_changed',
+			'type'      => 'hidden',
+			'value'     => '',
+			'data'      => [
+				'post-status'   => $post->post_status,
+			],
+		],
+		[
 			'id'        => 'fmwp_status',
 			'type'      => 'select',
 			'label'     => __( 'Status', 'forumwp' ),
 			'options'   => FMWP()->common()->forum()->statuses,
-			'value'     => get_post_meta( $post_id, 'fmwp_status', true ),
+			'value'     => get_post_meta( $post->ID, 'fmwp_status', true ),
 		],
 		[
 			'id'        => 'fmwp_visibility',
 			'type'      => 'select',
 			'label'     => __( 'Visibility', 'forumwp' ),
 			'options'   => FMWP()->common()->forum()->visibilities,
-			'value'     => get_post_meta( $post_id, 'fmwp_visibility', true ),
+			'value'     => get_post_meta( $post->ID, 'fmwp_visibility', true ),
 		],
 		[
 			'id'    => 'fmwp_order',
 			'type'  => 'number',
 			'label' => __( 'Order', 'forumwp' ),
-			'value' => get_post_meta( $post_id, 'fmwp_order', true ),
+			'value' => get_post_meta( $post->ID, 'fmwp_order', true ),
 		],
 	];
 
-	$fields = apply_filters( 'fmwp_forum_admin_settings_fields', $fields, $post_id );
+	$fields = apply_filters( 'fmwp_forum_admin_settings_fields', $fields, $post->ID );
 
 	FMWP()->admin()->forms( [
 		'class'     => 'fmwp-forum-attributes fmwp-top-label',

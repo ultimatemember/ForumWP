@@ -166,7 +166,8 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 					update_post_meta( $post_id, $k, $v );
 				}
 
-				if ( $k === 'fmwp_status' ) {
+				// avoid the conflict with WP native "Move to Trash" button
+				if ( $k === 'fmwp_status' && ! empty( $_POST['fmwp_metadata']['status_changed'] ) ) {
 					global $wpdb;
 					//direct post status upgrade because wp_update_post makes a loop
 					$wpdb->update("{$wpdb->posts}", [ 'post_status' => $v ], [ 'ID' => $post_id ] );
@@ -205,7 +206,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 					if ( $k == 'fmwp_type' ) {
 						update_post_meta( $post_id, 'fmwp_type_order', FMWP()->common()->topic()->types[ $v ]['order'] );
 					}
-				} elseif ( $k === 'post_status' ) {
+				} elseif ( $k === 'post_status' && ! empty( $_POST['fmwp_metadata']['status_changed'] ) ) {
 					global $wpdb;
 					//direct post status upgrade because wp_update_post makes a loop
 					$wpdb->update("{$wpdb->posts}", [ 'post_status' => $v ], [ 'ID' => $post_id ] );
