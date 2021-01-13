@@ -89,7 +89,7 @@ jQuery( document ).ready( function($) {
 			return;
 		}
 
-		var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');
+		var forum_id = $(this).data('fmwp_forum_id');
 
 		var popup = $('#fmwp-topic-popup-wrapper');
 		var popup_textarea = $('#fmwptopiccontent');

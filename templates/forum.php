@@ -15,7 +15,7 @@ ob_start();
 if ( get_post_status( $forum_id ) != 'fmwp_locked' ) {
 	if ( is_user_logged_in() ) {
 		if ( FMWP()->user()->can_create_topic( $forum_id ) ) {?>
-            <input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" />
+            <input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>" />
 		<?php } else {
 			echo apply_filters( 'fmwp_create_topic_disabled_text', "&nbsp;", $forum_id );
 		}
