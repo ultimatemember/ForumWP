@@ -42,6 +42,32 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_filter( 'get_usernumposts', [ &$this, 'change_post_count_query' ], 10, 4 );
 
 			add_filter( 'insert_user_meta', [ &$this, 'update_user_permalink' ], 10, 3 );
+
+			add_action( 'delete_post', [ &$this, 'delete_sub_posts' ], 10, 2 );
+		}
+
+
+		function delete_sub_posts( $post_id, $post ) {
+			if ( $post->post_type == 'fmwp_forum' ) {
+
+				$topic_ids = $this->forum()->get_topics( $post_id );
+				if ( ! empty( $topic_ids ) ) {
+					foreach ( $topic_ids as $topic_id ) {
+						wp_delete_post( $topic_id, true );
+					}
+				}
+			}
+
+			if ( $post->post_type == 'fmwp_topic' ) {
+				$replies_ids = $this->topic()->get_replies( $post_id );
+				if ( ! empty( $replies_ids ) ) {
+					foreach ( $replies_ids as $reply_id ) {
+						wp_delete_post( $reply_id, true );
+					}
+				}
+			}
+
+			return;
 		}
 
 
