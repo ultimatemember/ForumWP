@@ -55,7 +55,9 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			wp_set_script_translations( 'fmwp-front-global', 'forumwp' );
 
 			$localize_data = apply_filters( 'fmwp_enqueue_localize', [
-				'nonce' => wp_create_nonce( 'fmwp-frontend-nonce' ),
+				'can_reply' => is_user_logged_in() && current_user_can( 'fmwp_post_reply' ),
+				'can_topic' => is_user_logged_in() && current_user_can( 'fmwp_post_topic' ),
+				'nonce'     => wp_create_nonce( 'fmwp-frontend-nonce' ),
 			] );
 			wp_localize_script( 'fmwp-front-global', 'fmwp_front_data', $localize_data );
 

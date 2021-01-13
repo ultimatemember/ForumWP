@@ -1,6 +1,6 @@
 var fmwp_topics_page = 2;
 
-var fmwp_no_topics_template = '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'No one has created a topic in this forum. Be the first and <a href="javascript:void(0);" class="fmwp-create-topic fmwp-login-to-action">create a topic</a>.', 'forumwp' ) + '</span>';
+var fmwp_no_topics_template = fmwp_front_data.can_topic ? '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'No one has created a topic in this forum. Be the first and <a href="javascript:void(0);" class="fmwp-create-topic fmwp-login-to-action">create a topic</a>.', 'forumwp' ) + '</span>' : '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'No one has created a topic in this forum.', 'forumwp' ) + '</span>';
 var fmwp_no_topics_search_template = '<span class="fmwp-forum-no-topics">' + wp.i18n.__( 'No topics found for this search.', 'forumwp' ) + '</span>';
 
 jQuery( document ).ready( function($) {
