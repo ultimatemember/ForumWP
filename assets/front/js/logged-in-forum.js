@@ -90,7 +90,9 @@ jQuery( document ).ready( function($) {
 		}
 
 		var forum_id = $(this).data('fmwp_forum_id');
-
+		if ( ! forum_id ) {
+            forum_id = $(this).parents('.fmwp-forum-wrapper').find('.fmwp-forum-head').data('fmwp_forum_id');
+		}
 		var popup = $('#fmwp-topic-popup-wrapper');
 		var popup_textarea = $('#fmwptopiccontent');
 
