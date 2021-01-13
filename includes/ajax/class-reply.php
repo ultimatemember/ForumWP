@@ -677,7 +677,6 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 		 */
 		function delete() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
-
 			if ( empty( $_POST['reply_id'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
 			}
@@ -693,9 +692,11 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to delete this reply', 'forumwp' ) );
 			}
 
+			$topic_id = FMWP()->common()->reply()->get_topic_id( $reply_id );
 			$sub_replies = FMWP()->common()->reply()->delete( $reply_id );
 
 			$sub_delete = FMWP()->options()->get( 'reply_delete' );
+			$sub_delete = empty( $sub_delete ) ? 'sub_delete' : $sub_delete;
 
 			$child_replies = [];
 			if ( $sub_delete == 'change_level' ) {
@@ -706,8 +707,6 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 					}
 				}
 			}
-
-			$topic_id = FMWP()->common()->reply()->get_topic_id( $reply_id );
 
 			wp_send_json_success( [
 				'sub_delete'    => $sub_delete,

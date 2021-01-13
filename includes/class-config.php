@@ -98,6 +98,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'default_topics_template'       => '',
 				'ajax_increment_views'          => false,
 				'reply_throttle'                => 10,
+				'reply_delete'                  => 'sub_delete',
 				'forum_slug'                    => 'forum',
 				'topic_slug'                    => 'topic',
 				'topic_tag_slug'                => 'topic-tag',
