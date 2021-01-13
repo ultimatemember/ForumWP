@@ -55,6 +55,41 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			add_action( 'wp_head', [ &$this, 'views_increment' ] );
 			add_action( 'template_redirect', [ &$this, 'cookies_for_views' ] );
+
+			add_filter( 'the_posts', [ &$this, 'filter_topics_from_trashed_forums' ], 99, 2 );
+		}
+
+
+		/**
+		 * Make invisible topics from trashed forums
+		 *
+		 * @param $posts
+		 * @param $query
+		 *
+		 * @return array
+		 */
+		function filter_topics_from_trashed_forums( $posts, $query ) {
+			$filtered_posts = array();
+
+			//if empty
+			if ( empty( $posts ) ) {
+				return $posts;
+			}
+
+			foreach ( $posts as $post ) {
+				if ( $post->post_type != 'fmwp_topic' ) {
+					$filtered_posts[] = $post;
+					continue;
+				}
+
+				$forum_id = $this->get_forum_id( $post->ID );
+				$forum = get_post( $forum_id );
+				if ( $forum->post_status != 'trash' ) {
+					$filtered_posts[] = $post;
+				}
+			}
+			$posts = $filtered_posts;
+			return $posts;
 		}
 
 
@@ -143,33 +178,33 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$should_count = true;
 					$bots = [
 						'Google Bot'    => 'google',
-                        'MSN'           => 'msnbot',
-                        'Alex'          => 'ia_archiver',
-                        'Lycos'         => 'lycos',
-                        'Ask Jeeves'    => 'jeeves',
-                        'Altavista'     => 'scooter',
-                        'AllTheWeb'     => 'fast-webcrawler',
-                        'Inktomi'       => 'slurp@inktomi',
-                        'Turnitin.com'  => 'turnitinbot',
-                        'Technorati'    => 'technorati',
-                        'Yahoo'         => 'yahoo',
-                        'Findexa'       => 'findexa',
-                        'NextLinks'     => 'findlinks',
-                        'Gais'          => 'gaisbo',
-                        'WiseNut'       => 'zyborg',
-                        'WhoisSource'   => 'surveybot',
-                        'Bloglines'     => 'bloglines',
-                        'BlogSearch'    => 'blogsearch',
-                        'PubSub'        => 'pubsub',
-                        'Syndic8'       => 'syndic8',
-                        'RadioUserland' => 'userland',
-                        'Gigabot'       => 'gigabot',
-                        'Become.com'    => 'become.com',
-                        'Baidu'         => 'baiduspider',
-                        'so.com'        => '360spider',
-                        'Sogou'         => 'spider',
-                        'soso.com'      => 'sosospider',
-                        'Yandex'        => 'yandex',
+						'MSN'           => 'msnbot',
+						'Alex'          => 'ia_archiver',
+						'Lycos'         => 'lycos',
+						'Ask Jeeves'    => 'jeeves',
+						'Altavista'     => 'scooter',
+						'AllTheWeb'     => 'fast-webcrawler',
+						'Inktomi'       => 'slurp@inktomi',
+						'Turnitin.com'  => 'turnitinbot',
+						'Technorati'    => 'technorati',
+						'Yahoo'         => 'yahoo',
+						'Findexa'       => 'findexa',
+						'NextLinks'     => 'findlinks',
+						'Gais'          => 'gaisbo',
+						'WiseNut'       => 'zyborg',
+						'WhoisSource'   => 'surveybot',
+						'Bloglines'     => 'bloglines',
+						'BlogSearch'    => 'blogsearch',
+						'PubSub'        => 'pubsub',
+						'Syndic8'       => 'syndic8',
+						'RadioUserland' => 'userland',
+						'Gigabot'       => 'gigabot',
+						'Become.com'    => 'become.com',
+						'Baidu'         => 'baiduspider',
+						'so.com'        => '360spider',
+						'Sogou'         => 'spider',
+						'soso.com'      => 'sosospider',
+						'Yandex'        => 'yandex',
 					];
 					$useragent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? $_SERVER['HTTP_USER_AGENT'] : '';
 					foreach ( $bots as $name => $lookfor ) {
