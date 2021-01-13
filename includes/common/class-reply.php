@@ -107,6 +107,25 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 *
 		 * @return bool
 		 */
+		function is_sub( $reply ) {
+			$parent_post = get_post( $reply->post_parent );
+			if ( empty( $parent_post ) || is_wp_error( $parent_post ) ) {
+				return false;
+			}
+
+			if ( ! empty( $parent_post->post_parent ) ) {
+				return false;
+			}
+
+			return true;
+		}
+
+
+		/**
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
 		function is_subsub( $reply ) {
 			$parent_post = get_post( $reply->post_parent );
 			if ( empty( $parent_post ) || is_wp_error( $parent_post ) ) {

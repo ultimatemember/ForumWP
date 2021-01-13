@@ -445,8 +445,8 @@ jQuery( document ).ready( function($) {
 		var reply_row = $(this).closest('.fmwp-reply-row');
 		var reply_id = reply_row.data('reply_id');
 
-		var is_sub = reply_row.closest('.fmwp-reply-row').length;
-		var is_sub_sub = reply_row.closest('.fmwp-reply-row').closest('.fmwp-reply-row').length;
+		var is_sub = reply_row.parent().closest('.fmwp-reply-row').length;
+		var is_sub_sub = reply_row.parent().closest('.fmwp-reply-row').parent().closest('.fmwp-reply-row').length;
 
 		fmwp_set_busy( 'individual_topic', true );
 		wp.ajax.send( 'fmwp_delete_reply', {
@@ -456,6 +456,13 @@ jQuery( document ).ready( function($) {
 			},
 			success: function( data ) {
 				var wrapper = reply_row.parents('.fmwp-topic-wrapper');
+
+                if ( is_sub_sub ) {
+                    var parent_wrapper = reply_row.parent().closest('.fmwp-reply-row');
+                    var parent_parent_wrapper = parent_wrapper.parent().closest('.fmwp-reply-row');
+                } else if ( is_sub ) {
+                    var parent_wrapper = reply_row.parent().closest('.fmwp-reply-row');
+                }
 
 				if ( data.sub_delete === 'sub_delete' ) {
 
@@ -492,6 +499,20 @@ jQuery( document ).ready( function($) {
 					fmwp_embed_resize_async();
 				}
 
+                // change the count of the parent reply's replies
+                if ( is_sub_sub ) {
+                    var parent_replies_layout = wp.template( 'fmwp-subreplies-list' )( data.parent_data );
+                    var parent_parent_replies_layout = wp.template( 'fmwp-subreplies-list' )( data.parent_parent_data );
+
+                    parent_wrapper.find('> .fmwp-reply-base .fmwp-reply-avatars').replaceWith( parent_replies_layout );
+                    parent_parent_wrapper.find('> .fmwp-reply-base .fmwp-reply-avatars').replaceWith( parent_parent_replies_layout );
+                } else if ( is_sub ) {
+                    var parent_replies_layout = wp.template( 'fmwp-subreplies-list' )( data.parent_data );
+
+                    parent_wrapper.find('> .fmwp-reply-base .fmwp-reply-avatars').replaceWith( parent_replies_layout );
+                }
+
+				//change total replies count
 				$('#fmwp-replies-total').html( data.statistic.replies );
 
 				fmwp_change_topic_sorting_visibility( wrapper );

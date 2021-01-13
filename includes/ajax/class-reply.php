@@ -693,10 +693,22 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			}
 
 			$topic_id = FMWP()->common()->reply()->get_topic_id( $reply_id );
-			$sub_replies = FMWP()->common()->reply()->delete( $reply_id );
+
+			$is_sub = FMWP()->common()->reply()->is_sub( $reply );
+			$is_subsub = FMWP()->common()->reply()->is_subsub( $reply );
+
+			if ( $is_subsub ) {
+				$parent_reply_id = $reply->post_parent;
+				$parent_reply = get_post( $parent_reply_id );
+				$parent_parent_reply_id = $parent_reply->post_parent;
+			} elseif ( $is_sub ) {
+				$parent_reply_id = $reply->post_parent;
+			}
 
 			$sub_delete = FMWP()->options()->get( 'reply_delete' );
 			$sub_delete = empty( $sub_delete ) ? 'sub_delete' : $sub_delete;
+
+			$sub_replies = FMWP()->common()->reply()->delete( $reply_id );
 
 			$child_replies = [];
 			if ( $sub_delete == 'change_level' ) {
@@ -708,13 +720,62 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				}
 			}
 
-			wp_send_json_success( [
+			$response = [
 				'sub_delete'    => $sub_delete,
 				'child_replies' => $child_replies,
 				'statistic'     => [
 					'replies'   => FMWP()->common()->topic()->get_statistics( $topic_id, 'replies' ),
 				],
-			] );
+			];
+
+			if ( $is_subsub ) {
+				$parent_reply = get_post( $parent_reply_id );
+				if ( ! empty( $parent_reply ) && ! is_wp_error( $parent_reply ) ) {
+					$child = FMWP()->common()->reply()->build_replies_avatars( $parent_reply );
+					if ( count( $child ) > 2 ) {
+						$child = array_slice( $child, 0, 2 );
+					}
+
+					$response['parent_data'] = [
+						'has_children'  => true,
+						'total_replies' => FMWP()->common()->reply()->get_child_replies_count( $parent_reply_id ),
+						'answers'       => $child,
+						'more_answers'  => count( $child ) > 2 ? true : false,
+					];
+				}
+
+				$parent_parent_reply = get_post( $parent_reply_id );
+				if ( ! empty( $parent_parent_reply ) && ! is_wp_error( $parent_parent_reply ) ) {
+					$child = FMWP()->common()->reply()->build_replies_avatars( $parent_parent_reply );
+					if ( count( $child ) > 2 ) {
+						$child = array_slice( $child, 0, 2 );
+					}
+
+					$response['parent_parent_data'] = [
+						'has_children'  => true,
+						'total_replies' => FMWP()->common()->reply()->get_child_replies_count( $parent_parent_reply_id ),
+						'answers'       => $child,
+						'more_answers'  => count( $child ) > 2 ? true : false,
+					];
+				}
+			} elseif ( $is_sub ) {
+				$parent_reply = get_post( $parent_reply_id );
+				if ( ! empty( $parent_reply ) && ! is_wp_error( $parent_reply ) ) {
+					$child = FMWP()->common()->reply()->build_replies_avatars( $parent_reply );
+					if ( count( $child ) > 2 ) {
+						$child = array_slice( $child, 0, 2 );
+					}
+
+					$response['parent_data'] = [
+						'has_children'  => true,
+						'total_replies' => FMWP()->common()->reply()->get_child_replies_count( $parent_reply_id ),
+						'answers'       => $child,
+						'more_answers'  => count( $child ) > 2 ? true : false,
+					];
+				}
+			}
+
+			wp_send_json_success( $response );
 		}
 
 
