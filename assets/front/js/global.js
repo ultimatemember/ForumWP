@@ -12,19 +12,6 @@ jQuery( document ).ready( function($) {
 		$(this).parents('.fmwp-popup').hide();
 		$(this).tipsy('hide');
 	});
-
-	$( window ).on( 'resize', function() {
-		fmwp_popup_resize( false );
-		fmwp_responsive();
-		fmwp_embed_resize();
-	});
-
-	$( window ).on( 'load',function() {
-		fmwp_responsive();
-		fmwp_embed_resize_async();
-		fmwp_init_helptips();
-		fmwp_init_tipsy();
-	});
 });
 
 
@@ -287,3 +274,16 @@ function fmwp_change_topic_sorting_visibility( wrapper ) {
 		wrapper.siblings('.fmwp-topic-base').find('.fmwp-topic-sort-wrapper').addClass('fmwp-topic-hidden-sort');
 	}
 }
+
+jQuery( window ).on( 'resize', function() {
+    fmwp_popup_resize( false );
+    fmwp_responsive();
+    fmwp_embed_resize();
+});
+
+jQuery( window ).on( 'load', function() {
+    fmwp_responsive();
+    fmwp_embed_resize_async();
+    fmwp_init_helptips();
+    fmwp_init_tipsy();
+});
