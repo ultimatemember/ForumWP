@@ -730,6 +730,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @version 2.0
 		 */
 		function login( $args ) {
+			wp_enqueue_script( 'fmwp-front-global' );
 			wp_enqueue_style( 'fmwp-login' );
 
 			if ( is_user_logged_in() ) {
@@ -927,7 +928,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function user_edit( $args ) {
-			ob_start();
+			wp_enqueue_script( 'fmwp-new-forum' );
+			wp_enqueue_style( 'fmwp-forms' );
+			
+		    ob_start();
 
 			FMWP()->get_template_part( 'profile/edit' );
 
