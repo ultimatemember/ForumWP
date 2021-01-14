@@ -510,10 +510,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		/**
 		 * Delete Reply handler
 		 *
-		 * @param $reply_id
+		 * @param int $reply_id
+		 * @param array $args
+		 *
 		 * @return array
 		 */
-		function delete( $reply_id ) {
+		function delete( $reply_id, $args = [] ) {
 			$reply = get_post( $reply_id );
 
 			$post_status = [ 'publish' ];
@@ -577,13 +579,20 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 					return [];
 				} elseif ( $sub_delete === 'change_level' ) {
-					$child_replies = get_posts( [
+
+					$request = [
 						'post_parent'       => $reply_id,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
 						'post_status'       => $post_status,
 						'fields'            => 'ids',
-					] );
+					];
+					if ( ! empty( $args['order'] ) ) {
+						list( $orderby, $order ) = explode( '_', $args['order'] );
+						$request['orderby'] = $orderby;
+						$request['order'] = $order;
+					}
+					$child_replies = get_posts( $request );
 
 					if ( ! empty( $child_replies ) ) {
 						foreach ( $child_replies as $sub_id ) {

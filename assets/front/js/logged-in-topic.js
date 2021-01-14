@@ -451,6 +451,7 @@ jQuery( document ).ready( function($) {
 		fmwp_set_busy( 'individual_topic', true );
 		wp.ajax.send( 'fmwp_delete_reply', {
 			data: {
+				order: $('.fmwp-topic-wrapper').data('order'),
 				reply_id: reply_id,
 				nonce: fmwp_front_data.nonce
 			},

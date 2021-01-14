@@ -708,7 +708,10 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$sub_delete = FMWP()->options()->get( 'reply_delete' );
 			$sub_delete = empty( $sub_delete ) ? 'sub_delete' : $sub_delete;
 
-			$sub_replies = FMWP()->common()->reply()->delete( $reply_id );
+			$args = [];
+			$args['order'] = ! empty( $_POST['order'] ) ? sanitize_key( $_POST['order'] ) : 'date_asc';
+
+			$sub_replies = FMWP()->common()->reply()->delete( $reply_id, $args );
 
 			$child_replies = [];
 			if ( $sub_delete == 'change_level' ) {
