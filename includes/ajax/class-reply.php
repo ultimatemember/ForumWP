@@ -744,7 +744,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 					];
 				}
 
-				$parent_parent_reply = get_post( $parent_reply_id );
+				$parent_parent_reply = get_post( $parent_parent_reply_id );
 				if ( ! empty( $parent_parent_reply ) && ! is_wp_error( $parent_parent_reply ) ) {
 					$child = FMWP()->common()->reply()->build_replies_avatars( $parent_parent_reply );
 					if ( count( $child ) > 2 ) {

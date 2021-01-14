@@ -242,7 +242,11 @@ jQuery( document ).ready( function($) {
 					nonce: fmwp_front_data.nonce
 				},
 				success: function( data ) {
-					$('#fmwpreplycontent-preview').html( data );
+					if ( $('#fmwpreplycontent-preview').is(':visible') ) {
+						$('#fmwpreplycontent-preview').html( data );
+					} else {
+                        $('#fmwpreplycontent-preview').html( '' );
+					}
 
 					fmwp_set_busy( 'reply_popup_preview', false );
 				},

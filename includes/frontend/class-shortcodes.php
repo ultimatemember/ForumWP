@@ -930,7 +930,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function user_edit( $args ) {
 			wp_enqueue_script( 'fmwp-new-forum' );
 			wp_enqueue_style( 'fmwp-forms' );
-			
+
 		    ob_start();
 
 			FMWP()->get_template_part( 'profile/edit' );
