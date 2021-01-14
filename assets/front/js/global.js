@@ -198,6 +198,8 @@ function fmwp_responsive() {
 				return false;
 			}
 		});
+
+        obj.css('visibility','visible');
 	});
 }
 

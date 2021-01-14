@@ -1,17 +1,15 @@
-.fmwp.fmwp-ui-xs .fmwp-responsive:not(.fmwp-ui-xs) {
-  display: none !important; }
-
-.fmwp.fmwp-ui-s .fmwp-responsive:not(.fmwp-ui-s) {
-  display: none !important; }
-
-.fmwp.fmwp-ui-m .fmwp-responsive:not(.fmwp-ui-m) {
-  display: none !important; }
-
-.fmwp.fmwp-ui-l .fmwp-responsive:not(.fmwp-ui-l) {
-  display: none !important; }
-
-.fmwp.fmwp-ui-xl .fmwp-responsive:not(.fmwp-ui-xl) {
-  display: none !important; }
+.fmwp {
+  visibility: hidden; }
+  .fmwp.fmwp-ui-xs .fmwp-responsive:not(.fmwp-ui-xs) {
+    display: none !important; }
+  .fmwp.fmwp-ui-s .fmwp-responsive:not(.fmwp-ui-s) {
+    display: none !important; }
+  .fmwp.fmwp-ui-m .fmwp-responsive:not(.fmwp-ui-m) {
+    display: none !important; }
+  .fmwp.fmwp-ui-l .fmwp-responsive:not(.fmwp-ui-l) {
+    display: none !important; }
+  .fmwp.fmwp-ui-xl .fmwp-responsive:not(.fmwp-ui-xl) {
+    display: none !important; }
 
 #wp-admin-bar-fmwp_edit_topic > .ab-item .ab-icon:before {
   content: "\f464";
