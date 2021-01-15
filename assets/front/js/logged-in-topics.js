@@ -51,6 +51,8 @@ jQuery( document ).ready( function($) {
 				} else {
 					popup.show( 1, function() {
 						popup_textarea.focus();
+                        fmwp_resize_popup();
+                        fmwp_responsive();
 						$( document ).trigger( 'fmwp_edit_topic' );
 					});
 
