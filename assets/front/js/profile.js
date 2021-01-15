@@ -182,6 +182,10 @@ jQuery( document ).ready( function($) {
 							);
 
 							insert_to.find('.fmwp-profile-' + active_tab + '-content').show();
+
+
+                            fmwp_responsive();
+
 							fmwp_profile_hide_loader( insert_to );
 
 							insert_to.trigger( 'fmwp_profile_tab_loaded', {tab:active_tab, user_id: user_id} );
@@ -298,7 +302,7 @@ jQuery( document ).ready( function($) {
 						//scroll data tabs
 
 
-
+                        fmwp_responsive();
 
 						fmwp_profile_hide_loader( insert_to );
 					},
@@ -379,6 +383,8 @@ function fmwp_profile_replies( obj, args ) {
 				fmwp_profile.replies.page = parseInt( args.page ) + 1;
 			}
 			fmwp_profile.replies.loading = false;
+
+            fmwp_responsive();
 		},
 		error: function( data ) {
 			console.log( data );
@@ -439,6 +445,8 @@ function fmwp_profile_topics( obj, args ) {
 			}
 
 			fmwp_profile.topics.loading = false;
+
+            fmwp_responsive();
 		},
 		error: function( data ) {
 			console.log( data );

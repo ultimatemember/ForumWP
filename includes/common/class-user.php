@@ -51,6 +51,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 					}
 
 					$exsist_meta[] = $permalink;
+
+					$permalink = urldecode( $permalink );
+
 					update_user_meta( $user->ID, 'fmwp_permalink', $permalink );
 				}
 			}
@@ -76,6 +79,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				}
 			}
 
+			$permalink = urldecode( $permalink );
+
 			return $permalink;
 		}
 
@@ -88,7 +93,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function get_user_by_permalink( $permalink ) {
 			global $wpdb;
 
-			$user_id = $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key='fmwp_permalink' AND meta_value = %s", $permalink ) );
+			$user_id = $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key='fmwp_permalink' AND meta_value = %s", urldecode( $permalink ) ) );
 
 			if ( empty( $user_id ) ) {
 				$user_id = false;
