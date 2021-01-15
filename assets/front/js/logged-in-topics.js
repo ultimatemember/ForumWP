@@ -97,6 +97,8 @@ jQuery( document ).ready( function($) {
 
 		popup.show( 1, function() {
 			popup_textarea.focus();
+            fmwp_resize_popup();
+            fmwp_responsive();
 			$( document ).trigger( 'fmwp_create_topic' );
 		});
 	});
