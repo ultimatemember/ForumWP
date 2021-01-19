@@ -8,8 +8,8 @@ jQuery( document ).ready( function($) {
 			popup.addClass( 'fmwp-fullsize' );
 		}
 
-        fmwp_resize_popup();
-        fmwp_responsive();
+		fmwp_resize_popup();
+		fmwp_responsive();
 	});
 
 
