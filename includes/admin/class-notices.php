@@ -38,6 +38,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 */
 		function create_list() {
 			$this->install_core_page_notice();
+			$this->future_upgrade();
 
 			/**
 			 * FMWP hook
@@ -236,6 +237,27 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 				'message'       => $message,
 				'dismissible'   => true
 			), 20 );
+		}
+
+
+		function future_upgrade() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
+			ob_start(); ?>
+
+            <p>
+				<?php printf( __( 'Thanks for using our plugin! We are planning to move to a new plugin\'s structure. We will change the list of modules available by default for free users. See more <a href="#">details</a>. You can just dismiss this notice and waiting for the 2.0 version', 'forumwp' ), fmwp_plugin_name ); ?>
+            </p>
+
+			<?php $message = ob_get_clean();
+
+			$this->add_notice( 'future_upgrade', [
+				'class'         => 'notice-info',
+				'message'       => $message,
+				'dismissible'   => true,
+			], 20 );
 		}
 
 
