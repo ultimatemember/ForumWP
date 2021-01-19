@@ -28,7 +28,8 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 		 * Modules constructor.
 		 */
 		function __construct() {
-			$this->list = $this->predefined_modules();
+			add_action( 'fmwp_core_loaded', [ &$this, 'predefined_modules' ], 0 );
+			//$this->list = $this->predefined_modules();
 		}
 
 
@@ -37,8 +38,8 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 		 *
 		 * @return array
 		 */
-		private function predefined_modules() {
-			$modules = array(
+		function predefined_modules() {
+			$this->list = array(
 				'basic' => array(
 					'title'     => __( 'Basic', 'forumwp' ),
 					'modules'   => array(
@@ -74,9 +75,9 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 				),
 			);
 
-			$modules = apply_filters( 'fmwp_predefined_modules', $modules );
+			$this->list = apply_filters( 'fmwp_predefined_modules', $this->list );
 
-			return $modules;
+			return $this->list;
 		}
 
 

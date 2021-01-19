@@ -327,6 +327,8 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 * @return void
 		 */
 		public function includes() {
+			$this->modules();
+
 			$this->updater();
 
 			$this->common();
