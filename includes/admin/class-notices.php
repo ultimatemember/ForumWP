@@ -39,6 +39,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 */
 		function create_list() {
 			$this->install_core_page_notice();
+			$this->old_customers();
 
 			do_action( 'fmwp_admin_create_notices' );
 		}
@@ -234,6 +235,40 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 				'class'         => 'updated',
 				'message'       => $message,
 				'dismissible'   => true
+			], 20 );
+		}
+
+
+		/**
+		 * Regarding old customers upgrade
+		 *
+		 * @uses Notices::add()
+		 *
+		 * @since 1.0
+		 */
+		function old_customers() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
+			$first_activation = get_option( 'fmwp_first_activation_date', false );
+
+			if ( ! $first_activation || $first_activation >= 1610928000 ) {
+				return;
+			}
+
+			ob_start(); ?>
+
+			<p>
+				<?php printf( __( 'Thanks for using our plugin! We have been moved to a new plugin\'s structure. You can just dismiss this notice if you have already installed <a href="#">ForumWP - Pro</a>.<br /> We have changed the list of modules available by default for free users. In order to continue using Pro modules that extend standard free functions, please install ForumWP - Pro. See more <a href="#">details</a>.', 'forumwp' ), fmwp_plugin_name ); ?>
+			</p>
+
+			<?php $message = ob_get_clean();
+
+			$this->add( 'replace_plus', [
+				'class'         => 'notice-warning',
+				'message'       => $message,
+				'dismissible'   => true,
 			], 20 );
 		}
 	}
