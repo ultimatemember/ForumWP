@@ -253,7 +253,8 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 			$first_activation = get_option( 'fmwp_first_activation_date', false );
 
-			if ( ! $first_activation || $first_activation >= 1610928000 ) {
+			// {first activation date}
+			if ( ! $first_activation || $first_activation <= 1610928000 ) {
 				return;
 			}
 
