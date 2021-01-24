@@ -36,6 +36,8 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 		 * @used-by \FMWP::includes()
 		 */
 		function includes() {
+			$this->upgrade();
+
 			$this->settings();
 
 			$this->menu();
@@ -201,6 +203,20 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 			}
 
 			return FMWP()->classes['fmwp\admin\columns'];
+		}
+
+
+		/**
+		 * @since 2.0
+		 *
+		 * @return Upgrade()
+		 */
+		function upgrade() {
+			if ( empty( FMWP()->classes['fmwp\admin\upgrade'] ) ) {
+				FMWP()->classes['fmwp\admin\upgrade'] = new Upgrade();
+			}
+
+			return FMWP()->classes['fmwp\admin\upgrade'];
 		}
 	}
 }

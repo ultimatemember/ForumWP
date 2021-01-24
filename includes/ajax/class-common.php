@@ -106,6 +106,8 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 		function includes() {
 			FMWP()->admin()->metabox();
 			FMWP()->admin()->columns();
+
+			FMWP()->admin()->upgrade()->init_packages_ajax_handlers();
 		}
 
 

@@ -1,0 +1,41 @@
+<?php if ( ! defined( 'ABSPATH' ) ) exit;
+
+
+/**
+ * @param $marker
+ * @param $post_id
+ *
+ * @return bool
+ */
+function fmwp_topic_stop_update_last_date( $marker, $post_id ) {
+	return false;
+}
+
+
+/**
+ *
+ */
+function fmwp_upgrade_solved20() {
+	FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
+
+	@set_time_limit( 0 );
+
+	include 'solved.php';
+
+	update_option( 'fmwp_last_version_upgrade', '2.0' );
+
+	wp_send_json_success( array( 'message' => __( 'Solved posts were upgraded successfully', 'forumwp' ) ) );
+}
+
+
+/**
+ *
+ */
+function fmwp_upgrade_subscriptions20() {
+	FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
+
+	@set_time_limit( 0 );
+
+	include 'subscriptions.php';
+	wp_send_json_success( array( 'message' => __( 'Subscriptions were upgraded successfully', 'forumwp' ) ) );
+}

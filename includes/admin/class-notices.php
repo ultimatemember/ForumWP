@@ -272,5 +272,40 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 				'dismissible'   => true,
 			], 20 );
 		}
+
+
+		function need_upgrade() {
+			if ( ! empty( FMWP()->admin()->upgrade()->necessary_packages ) ) {
+
+				$url = add_query_arg( array( 'page' => 'fmwp_upgrade' ), admin_url( 'admin.php' ) );
+
+				ob_start(); ?>
+
+                <p>
+					<?php printf( __( '<strong>%s version %s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%s %s</strong>.<br />Please visit <a href="%s">"Upgrade"</a> page and run the upgrade process.', 'forumwp' ), fmwp_plugin_name, fmwp_version, fmwp_plugin_name, fmwp_version, $url ); ?>
+                </p>
+
+                <p>
+                    <a href="<?php echo esc_url( $url ) ?>" class="button button-primary"><?php _e( 'Upgrade Now', 'forumwp' ) ?></a>
+                    &nbsp;
+                </p>
+
+				<?php $message = ob_get_clean();
+
+				$this->add( 'upgrade', array(
+					'class'     => 'error',
+					'message'   => $message,
+				), 4 );
+			} else {
+				if ( isset( $_GET['msg'] ) && 'updated' == sanitize_key( $_GET['msg'] ) ) {
+					if ( isset( $_GET['page'] ) && 'forumwp-settings' == sanitize_key( $_GET['page'] ) ) {
+						$this->add( 'settings_upgrade', array(
+							'class'     => 'updated',
+							'message'   => '<p>' . sprintf( __( '<strong>%s %s</strong> Successfully Upgraded', 'forumwp' ), fmwp_plugin_name, fmwp_version ) . '</p>',
+						), 4 );
+					}
+				}
+			}
+		}
 	}
 }

@@ -69,7 +69,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return array
 		 */
 		function filter_topics_from_trashed_forums( $posts, $query ) {
-			$filtered_posts = array();
+			$filtered_posts = [];
 
 			//if empty
 			if ( empty( $posts ) ) {

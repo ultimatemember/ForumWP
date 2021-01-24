@@ -16,48 +16,53 @@ $forums = ( ! empty( $forums ) && ! is_wp_error( $forums ) ) ? $forums : [];
 foreach ( $forums as $forum ) {
 	$forum_options[ $forum->ID ] = $forum->post_title;
 }
-$types = [];
 
+$types = [];
 foreach ( FMWP()->common()->topic()->types as $value => $type ) {
 	$types[ $value ] = $type['title'];
-} ?>
+}
+
+
+$fields = [
+	[
+		'id'        => 'status_changed',
+		'type'      => 'hidden',
+		'value'     => '',
+		'data'      => [
+			'post-status'   => $post->post_status,
+		],
+	],
+	[
+		'id'        => 'fmwp_type',
+		'type'      => 'select',
+		'label'     => __( 'Type', 'forumwp' ),
+		'options'   => $types,
+		'value'     => get_post_meta( $post->ID, 'fmwp_type', true ),
+	],
+	[
+		'id'        => 'post_status',
+		'type'      => 'select',
+		'label'     => __( 'Status', 'forumwp' ),
+		'options'   => FMWP()->common()->topic()->statuses,
+		'value'     => $post->post_status,
+	],
+	[
+		'id'        => 'fmwp_forum',
+		'type'      => 'select',
+		'label'     => __( 'Forum', 'forumwp' ),
+		'options'   => $forum_options,
+		'value'     => get_post_meta( $post->ID, 'fmwp_forum', true ),
+	],
+];
+
+$fields = apply_filters( 'fmwp_topic_admin_settings_fields', $fields, $post->ID ); ?>
 
 <div class="fmwp-admin-metabox fmwp">
 
 	<?php FMWP()->admin()->forms( [
 		'class'     => 'fmwp-topic-attributes fmwp-top-label',
 		'prefix_id' => 'fmwp_metadata',
-		'fields'    => [
-			[
-				'id'        => 'status_changed',
-				'type'      => 'hidden',
-				'value'     => '',
-				'data'      => [
-					'post-status'   => $post->post_status,
-				],
-			],
-			[
-				'id'        => 'fmwp_type',
-				'type'      => 'select',
-				'label'     => __( 'Type', 'forumwp' ),
-				'options'   => $types,
-				'value'     => get_post_meta( $post->ID, 'fmwp_type', true ),
-			],
-			[
-				'id'        => 'post_status',
-				'type'      => 'select',
-				'label'     => __( 'Status', 'forumwp' ),
-				'options'   => FMWP()->common()->topic()->statuses,
-				'value'     => $post->post_status,
-			],
-			[
-				'id'        => 'fmwp_forum',
-				'type'      => 'select',
-				'label'     => __( 'Forum', 'forumwp' ),
-				'options'   => $forum_options,
-				'value'     => get_post_meta( $post->ID, 'fmwp_forum', true ),
-			],
-		],
+		'fields'    => $fields,
 	] )->display(); ?>
 
 	<div class="clear"></div>
