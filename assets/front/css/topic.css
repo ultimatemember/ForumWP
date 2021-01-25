@@ -544,12 +544,12 @@
                   line-height: 1;
                   cursor: default; }
                   .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head .fmwp-reply-head-data .fmwp-reply-tags-wrapper .fmwp-reply-tag.fmwp-reply-tag-trashed, .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head .fmwp-reply-head-data .fmwp-reply-tags-wrapper .fmwp-reply-tag.fmwp-reply-tag-reported, .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head .fmwp-reply-head-data .fmwp-reply-tags-wrapper .fmwp-reply-tag.fmwp-reply-tag-spam {
-                    border-color: #ff787b;
-                    color: #ff787b;
+                    border-color: #ff474c;
+                    color: #ff474c;
                     display: none; }
                   .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head .fmwp-reply-head-data .fmwp-reply-tags-wrapper .fmwp-reply-tag.fmwp-reply-tag-pending {
-                    border-color: #ffd096;
-                    color: #ffd096;
+                    border-color: #ff920a;
+                    color: #ff920a;
                     display: none; }
             .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row .fmwp-reply-base .fmwp-reply-data .fmwp-reply-top .fmwp-reply-head .fmwp-reply-subdata {
               color: #a3a3a3;
@@ -783,8 +783,8 @@
   display: inline; }
 
 .fmwp-topic-main-wrapper.fmwp-topic-trashed .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-header .fmwp-topic-data .fmwp-topic-data-top .fmwp-topic-data-head .fmwp-topic-data-head-section .fmwp-topic-author-tags-wrapper .fmwp-topic-status-tag.fmwp-topic-tag-trashed {
-  color: #ff787b;
-  border-color: #ff787b;
+  color: #ff474c;
+  border-color: #ff474c;
   display: inline; }
 
 .fmwp-topic-main-wrapper.fmwp-topic-trashed .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel .fmwp-topic-action {
@@ -809,8 +809,8 @@
 
 .fmwp-topic-main-wrapper.fmwp-topic-pending .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-header .fmwp-topic-data .fmwp-topic-data-top .fmwp-topic-data-head .fmwp-topic-data-head-section .fmwp-topic-author-tags-wrapper .fmwp-topic-status-tag.fmwp-topic-tag-pending {
   display: inline;
-  color: #ffd096;
-  border-color: #ffd096; }
+  color: #ff920a;
+  border-color: #ff920a; }
 
 .fmwp-topic-main-wrapper.fmwp-topic-pending .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer .fmwp-topic-right-panel .fmwp-topic-action {
   opacity: 0.3;
