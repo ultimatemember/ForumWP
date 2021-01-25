@@ -698,6 +698,8 @@
           margin: 7px 0 0 0; }
           .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row.fmwp-child-reply .fmwp-reply-children .fmwp-child-reply.fmwp-reply-trashed {
             border-radius: 25px 10px 10px 10px; }
+          .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row.fmwp-child-reply .fmwp-reply-children .fmwp-child-reply.fmwp-reply-pending > .fmwp-reply-base > .fmwp-reply-data > .fmwp-reply-bottom > .fmwp-reply-right-panel .fmwp-reply-likes-wrapper .fmwp-reply-likes-counter {
+            opacity: 0.3; }
         .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row.fmwp-child-reply .fmwp-reply-children > :first-child {
           margin: 15px 0 0 0; }
         .fmwp-topic-main-wrapper .fmwp-topic-wrapper .fmwp-reply-row.fmwp-child-reply .fmwp-reply-children > :not(:last-child) {

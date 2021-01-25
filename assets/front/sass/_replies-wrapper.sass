@@ -282,6 +282,14 @@
           margin: 7px 0 0 0
           &.#{$reply}trashed
             border-radius: 25px 10px 10px 10px
+          &.#{$reply}pending
+            > .#{$reply}base
+              > .#{$reply}data
+                > .#{$reply}bottom
+                  > .#{$reply}right-panel
+                    .#{$reply}likes-wrapper
+                      .#{$reply}likes-counter
+                        opacity: 0.3
         & > :first-child
           margin: 15px 0 0 0
         & > :not(:last-child)

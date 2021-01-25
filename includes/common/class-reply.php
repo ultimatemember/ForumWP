@@ -37,6 +37,21 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			add_action( 'save_post_fmwp_reply', [ &$this, 'save_post' ], 10, 3 );
 			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
 
+			add_filter( 'posts_where' , [ &$this, 'useless_condition' ], 10, 2 );
+
+		}
+
+
+		function useless_condition ( $where, $wp_query ) {
+			if ( isset( $wp_query->query['post_type'] ) && $wp_query->query['post_type'] == 'fmwp_reply' ) {
+				if ( in_array( 'pending', $wp_query->query['post_status'] ) ) {
+					global $wpdb;
+					if ( ! current_user_can( 'manage_fmwp_replies_all' ) ) {
+						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . get_current_user_id() . "' )", $where );
+					}
+				}
+			}
+			return $where;
 		}
 
 
@@ -87,8 +102,14 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'post_status'       => $this->post_status,
 				'fields'            => 'ids',
 			];
+
+			$args['suppress_filters'] = false;
+
 			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $reply_id );
 			$subreplies = get_posts( $args );
+
+			//var_dump( $this->post_status );
+			//var_dump( $subreplies );
 
 			if ( ! empty( $subreplies ) && ! is_wp_error( $subreplies ) ) {
 				$total_child += count( $subreplies );

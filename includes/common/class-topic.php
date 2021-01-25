@@ -706,6 +706,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						'meta_value'        => $topic_id,
 						'fields'            => 'ids',
 					];
+
+					$args['suppress_filters'] = false;
+
 					$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, $topic_id );
 
 					$replies = get_posts( $args );

@@ -411,6 +411,9 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'posts_per_page'    => -1,
 				'post_status'       => FMWP()->common()->reply()->post_status,
 			] );
+
+			$args['suppress_filters'] = false;
+
 			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $reply_id );
 
 			$replies = get_posts( $args );
