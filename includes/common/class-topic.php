@@ -69,6 +69,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return array
 		 */
 		function filter_topics_from_trashed_forums( $posts, $query ) {
+			if ( FMWP()->is_request( 'admin' ) && ! FMWP()->is_request( 'ajax' ) ) {
+				return $posts;
+			}
+
 			$filtered_posts = [];
 
 			//if empty
@@ -84,7 +88,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 				$forum_id = $this->get_forum_id( $post->ID );
 				$forum = get_post( $forum_id );
-				if ( $forum->post_status != 'trash' ) {
+				if ( $forum->post_status == 'publish' ) {
 					$filtered_posts[] = $post;
 				}
 			}
