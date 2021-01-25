@@ -59,7 +59,9 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 					continue;
 				}
 
-				$first_response = $reply;
+				if ( empty( $first_response ) ) {
+					$first_response = $reply;
+				}
 
 				$respondents[] = $reply->post_author;
 			}
