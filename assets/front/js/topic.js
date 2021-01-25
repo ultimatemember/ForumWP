@@ -81,15 +81,16 @@ jQuery( document ).ready( function($) {
 		}
 
 		var obj = $(this);
-		var reply_id = obj.closest('.fmwp-reply-row').data('reply_id');
-		var child_wrapper = obj.closest('.fmwp-reply-row').find( '.fmwp-reply-children' );
+		var reply_row = obj.closest('.fmwp-reply-row');
+		var reply_id = reply_row.data('reply_id');
+		var child_wrapper = reply_row.find( '.fmwp-reply-children' );
 
 		if ( obj.hasClass( 'fmwp-replies-loaded' ) ) {
 			if ( child_wrapper.is( ':visible' ) ) {
-				obj.closest('.fmwp-reply-row').find('> .fmwp-reply-child-connect').hide();
+				reply_row.find('> .fmwp-reply-child-connect').hide();
 				child_wrapper.slideUp();
 			} else {
-				obj.closest('.fmwp-reply-row').find('> .fmwp-reply-child-connect').show();
+				reply_row.find('> .fmwp-reply-child-connect').show();
 				child_wrapper.slideDown();
 			}
 		} else {
@@ -127,7 +128,9 @@ jQuery( document ).ready( function($) {
 					}
 
 					child_wrapper.append( template_content );
-					obj.closest('.fmwp-reply-row').find('> .fmwp-reply-child-connect').show();
+
+					reply_row.find('> .fmwp-reply-child-connect').show();
+					child_wrapper.slideDown();
 
 					fmwp_embed_resize_async();
 
