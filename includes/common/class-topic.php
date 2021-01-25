@@ -884,6 +884,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return array
 		 */
 		function get_topics_by_author( $user_id, $args = [] ) {
+			global $wpdb;
+
 			$post_status = apply_filters( 'fmwp_topics_statuses_query', [ 'publish', 'fmwp_locked' ] );
 
 			$args = array_merge( [
@@ -893,6 +895,33 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'author'            => $user_id,
 				'order'             => 'desc',
 			], $args );
+
+			if ( is_user_logged_in() ) {
+				$exclude_ids = $wpdb->get_col(
+				"SELECT DISTINCT post_id 
+					FROM {$wpdb->postmeta} pm 
+					LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
+					WHERE p.post_type='fmwp_forum' AND 
+						  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value = 'hidden' ) OR p.post_status != 'publish' )"
+				);
+			} else {
+				$exclude_ids = $wpdb->get_col(
+				"SELECT DISTINCT post_id 
+					FROM {$wpdb->postmeta} pm 
+					LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
+					WHERE p.post_type='fmwp_forum' AND 
+						  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value != 'public' ) OR p.post_status != 'publish' )"
+				);
+			}
+
+			if ( ! empty( $exclude_ids ) ) {
+				$args['meta_query']['relation'] = 'AND';
+				$args['meta_query'][] = [
+					'key'       => 'fmwp_forum',
+					'value'     => $exclude_ids,
+					'compare'   => 'NOT IN',
+				];
+			}
 
 			$topics = get_posts( $args );
 

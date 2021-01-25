@@ -297,18 +297,16 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 							"SELECT DISTINCT post_id 
 							FROM {$wpdb->postmeta} pm 
 							LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-							WHERE ( pm.meta_key='fmwp_visibility' AND 
-								  p.post_type='fmwp_forum' AND 
-								  pm.meta_value = 'hidden' ) OR p.post_status = 'trash'"
+							WHERE p.post_type='fmwp_forum' AND 
+								  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value = 'hidden' ) OR p.post_status != 'publish' )"
 						);
 					} else {
 						$exclude_ids = $wpdb->get_col(
 							"SELECT DISTINCT post_id 
 							FROM {$wpdb->postmeta} pm 
 							LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-							WHERE ( pm.meta_key='fmwp_visibility' AND 
-								  p.post_type='fmwp_forum' AND 
-								  pm.meta_value != 'public' ) OR p.post_status = 'trash'"
+							WHERE p.post_type='fmwp_forum' AND 
+								  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value != 'public' ) OR p.post_status != 'publish' )"
 						);
 					}
 				}
@@ -318,18 +316,16 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 						"SELECT DISTINCT post_id 
 						FROM {$wpdb->postmeta} pm 
 						LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-						WHERE ( pm.meta_key='fmwp_visibility' AND 
-							  p.post_type='fmwp_forum' AND 
-							  pm.meta_value = 'hidden' ) OR p.post_status = 'trash'"
+						WHERE p.post_type='fmwp_forum' AND 
+							  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value = 'hidden' ) OR p.post_status != 'publish' )"
 					);
 				} else {
 					$exclude_ids = $wpdb->get_col(
 						"SELECT DISTINCT post_id 
 						FROM {$wpdb->postmeta} pm 
 						LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-						WHERE ( pm.meta_key='fmwp_visibility' AND 
-							  p.post_type='fmwp_forum' AND 
-							  pm.meta_value != 'public' ) OR p.post_status = 'trash'"
+						WHERE p.post_type='fmwp_forum' AND 
+							  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value != 'public' ) OR p.post_status != 'publish' )"
 					);
 				}
 			}
