@@ -1,5 +1,14 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
+register_post_status( 'fmwp_solved', [
+	'label'                     => _x( 'Solved', 'Solved status', 'forumwp-pro' ),
+	'public'                    => true,
+	'exclude_from_search'       => false,
+	'show_in_admin_all_list'    => true,
+	'show_in_admin_status_list' => true,
+	'label_count'               => _n_noop( 'Solved <span class="count">(%s)</span>', 'Solved <span class="count">(%s)</span>', 'forumwp-pro' ),
+] );
+
 $solved_topics = get_posts( [
 	'post_type'         => 'fmwp_topic',
 	'posts_per_page'    => -1,

@@ -108,9 +108,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $reply_id );
 			$subreplies = get_posts( $args );
 
-			//var_dump( $this->post_status );
-			//var_dump( $subreplies );
-
 			if ( ! empty( $subreplies ) && ! is_wp_error( $subreplies ) ) {
 				$total_child += count( $subreplies );
 
