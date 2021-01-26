@@ -40,6 +40,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		function create_list() {
 			$this->install_core_page_notice();
 			$this->old_customers();
+			$this->need_upgrade();
 
 			do_action( 'fmwp_admin_create_notices' );
 		}

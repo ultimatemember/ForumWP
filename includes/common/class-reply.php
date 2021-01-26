@@ -215,6 +215,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'order'             => 'desc',
 				'fields'            => [ 'post_author' ],
 			];
+
+			$args['suppress_filters'] = false;
+
 			$args = apply_filters( 'fmwp_ajax_get_sub_replies_args', $args, $reply->ID );
 			$child_replies = get_posts( $args );
 
