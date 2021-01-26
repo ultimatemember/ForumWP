@@ -42,9 +42,15 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		}
 
 
+		/**
+		 * @param $where
+		 * @param $wp_query
+		 *
+		 * @return mixed
+		 */
 		function filter_pending_for_author( $where, $wp_query ) {
 			if ( isset( $wp_query->query['post_type'] ) && $wp_query->query['post_type'] == 'fmwp_reply' ) {
-				if ( in_array( 'pending', $wp_query->query['post_status'] ) ) {
+				if ( isset( $wp_query->query['post_status'] ) && ( 'pending' == $wp_query->query['post_status'] || ( is_array( $wp_query->query['post_status'] ) && in_array( 'pending', $wp_query->query['post_status'] ) ) ) ) {
 					global $wpdb;
 					if ( ! current_user_can( 'manage_fmwp_replies_all' ) ) {
 						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . get_current_user_id() . "' )", $where );
