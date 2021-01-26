@@ -37,12 +37,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			add_action( 'save_post_fmwp_reply', [ &$this, 'save_post' ], 10, 3 );
 			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
 
-			add_filter( 'posts_where' , [ &$this, 'useless_condition' ], 10, 2 );
+			add_filter( 'posts_where' , [ &$this, 'filter_pending_for_author' ], 10, 2 );
 
 		}
 
 
-		function useless_condition ( $where, $wp_query ) {
+		function filter_pending_for_author( $where, $wp_query ) {
 			if ( isset( $wp_query->query['post_type'] ) && $wp_query->query['post_type'] == 'fmwp_reply' ) {
 				if ( in_array( 'pending', $wp_query->query['post_status'] ) ) {
 					global $wpdb;
