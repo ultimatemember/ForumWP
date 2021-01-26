@@ -542,7 +542,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function delete( $reply_id, $args = [] ) {
 			$reply = get_post( $reply_id );
 
-			$post_status = 'any';
+			$post_status = [ 'any', 'trash' ];
 
 			$replies_delta = 0;
 
