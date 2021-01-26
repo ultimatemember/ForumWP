@@ -138,6 +138,9 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 					$redirect_to = apply_filters( 'logout_redirect', $redirect_to, $requested_redirect_to, $user );
 					wp_safe_redirect( $redirect_to );
 					exit();
+				} elseif ( ! is_user_logged_in() && isset( $_GET['action'] ) && 'logout' == $_GET['action'] ) {
+					wp_safe_redirect( FMWP()->common()->get_preset_page_link( 'login' ) );
+					exit();
 				}
 			}
 		}
