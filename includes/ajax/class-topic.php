@@ -26,11 +26,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 		/**
 		 * @param int|\WP_Post $topic
-		 * @param string|array $post_status
 		 *
 		 * @return array
 		 */
-		function response_data( $topic, $post_status ) {
+		function response_data( $topic ) {
 			if ( is_numeric( $topic ) ) {
 				$topic = get_post( $topic );
 
@@ -41,15 +40,20 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$author = get_userdata( $topic->post_author );
 
-			$replies = get_posts( [
+			$args = [
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => $post_status,
+				'post_status'       => FMWP()->common()->reply()->post_status,
 				'meta_key'          => 'fmwp_topic',
 				'meta_value'        => $topic->ID,
 				'orderby'           => 'date',
 				'order'             => 'desc',
-			] );
+			];
+			$args['suppress_filters'] = false;
+
+			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, $topic->ID );
+
+			$replies = get_posts( $args );
 
 			$respondents = [];
 
@@ -365,7 +369,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 						continue;
 					}
 
-					$response[] = $this->response_data( $topic, $post_status );
+					$response[] = $this->response_data( $topic );
 				}
 			}
 
@@ -445,7 +449,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$topic = get_post( $topic_id );
 
-			$response = $this->response_data( $topic, $post_status );
+			$response = $this->response_data( $topic );
 
 			wp_send_json_success( $response );
 		}
@@ -515,7 +519,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$topic = get_post( $topic_id );
 
-			$response = $this->response_data( $topic, [ 'publish' ] );
+			$response = $this->response_data( $topic );
 
 			wp_send_json_success( $response );
 		}
