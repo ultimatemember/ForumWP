@@ -378,7 +378,7 @@ jQuery( document ).ready( function($) {
 			},
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
-				reply_row.addClass('fmwp-reply-trashed').data('trashed', true);
+				reply_row.addClass('fmwp-reply-trashed').removeClass('fmwp-reply-pending').data('trashed', true);
 				fmwp_set_busy( 'individual_topic', false );
 			},
 			error: function( data ) {
