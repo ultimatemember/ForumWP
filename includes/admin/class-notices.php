@@ -247,9 +247,14 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 			ob_start(); ?>
 
-            <p>
-				<?php printf( __( 'Thanks for using our plugin! We are planning to move to a new plugin\'s structure. We will change the list of modules available by default for free users. See more <a href="#">details</a>. You can just dismiss this notice and waiting for the 2.0 version', 'forumwp' ), fmwp_plugin_name ); ?>
-            </p>
+			<p>
+				<?php __( 'ForumWP: Upcoming changes -  We will be making some changes to ForumWP shortly and releasing a free version of the plugin onto the official WordPress plugin directory. Please see this <a href="https://forumwpplugin.com/topic/changes-to-forumwp/" target="_blank">topic</a> for more information on what will happen and what you need to do when you update to version 2.0 of ForumWP.', 'forumwp' ); ?>
+			</p>
+			<p>
+				<a href="javascript:void(0);" class="button-secondary fmwp_secondary_dimiss">
+					<?php _e( 'Dismiss', 'forumwp' ) ?>
+				</a>
+			</p>
 
 			<?php $message = ob_get_clean();
 
