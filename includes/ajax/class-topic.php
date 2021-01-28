@@ -358,16 +358,17 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			}
 
 			$args['suppress_filters'] = false;
+
 			$args = apply_filters( 'fmwp_get_topics_arguments', $args );
 
 			$topics = get_posts( $args );
 
 			if ( ! empty( $topics ) ) {
 				foreach ( $topics as $topic ) {
-					$skip = apply_filters( 'fmwp_skip_topic_response', false, $topic );
-					if ( $skip ) {
-						continue;
-					}
+//					$skip = apply_filters( 'fmwp_skip_topic_response', false, $topic );
+//					if ( $skip ) {
+//						continue;
+//					}
 
 					$response[] = $this->response_data( $topic );
 				}

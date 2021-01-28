@@ -497,34 +497,25 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				$add_new = $args['new_topic'] == 'yes' && ! empty( $args['default_forum'] ) &&
 						   FMWP()->user()->can_create_topic( $args['default_forum'] );
 
-
-				$edit_topics = false;
 				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
 
 					$posts = get_posts( [
 						'post_type'         => 'fmwp_topic',
-						'post_status'       => apply_filters( 'fmwp_topics_statuses_query', [ 'publish', 'fmwp_locked' ] ),
+						'post_status'       => FMWP()->common()->topic()->post_status,
 						'posts_per_page'    => 1,
 						'paged'             => 1,
 					] );
-					if ( ! empty( $posts ) ) {
-						$edit_topics = true;
-					}
 
-				} else {
+				} elseif ( current_user_can( 'fmwp_edit_own_topic' ) ) {
 
-					if ( current_user_can( 'fmwp_edit_own_topic' ) ) {
-						$topics = FMWP()->common()->topic()->get_topics_by_author( get_current_user_id(), [
-							'paged'             => 1,
-							'posts_per_page'    => 1,
-						] );
-
-						if ( ! empty( $topics ) ) {
-							$edit_topics = true;
-						}
-					}
+					$posts = FMWP()->common()->topic()->get_topics_by_author( get_current_user_id(), [
+						'paged'             => 1,
+						'posts_per_page'    => 1,
+					] );
 
 				}
+
+				$edit_topics = ! empty( $posts );
 
 				if ( $add_new || $edit_topics ) {
 					// pre-init ajax loader styles
@@ -931,7 +922,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			wp_enqueue_script( 'fmwp-new-forum' );
 			wp_enqueue_style( 'fmwp-forms' );
 
-		    ob_start();
+			ob_start();
 
 			FMWP()->get_template_part( 'profile/edit' );
 

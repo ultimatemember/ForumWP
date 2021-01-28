@@ -43,6 +43,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		var $sort_by = [];
 
 
+		var $post_status = [];
+
+
 		/**
 		 * Rewrite constructor.
 		 */
@@ -57,6 +60,44 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			add_action( 'template_redirect', [ &$this, 'cookies_for_views' ] );
 
 			add_filter( 'the_posts', [ &$this, 'filter_topics_from_trashed_forums' ], 99, 2 );
+
+			add_filter( 'posts_where' , [ &$this, 'filter_pending_for_author' ], 10, 2 );
+
+			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
+		}
+
+
+		/**
+		 * Set statuses
+		 */
+		function init_statuses() {
+			$this->post_status = [ 'publish' ];
+			if ( is_user_logged_in() ) {
+				$this->post_status[] = 'pending';
+//				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
+//					$this->post_status[] = 'trash';
+//					$this->post_status[] = 'fmwp_spam';
+//				}
+			}
+		}
+
+
+		/**
+		 * @param $where
+		 * @param $wp_query
+		 *
+		 * @return mixed
+		 */
+		function filter_pending_for_author( $where, $wp_query ) {
+			if ( isset( $wp_query->query['post_type'] ) && $wp_query->query['post_type'] == 'fmwp_topic' ) {
+				if ( isset( $wp_query->query['post_status'] ) && ( 'pending' == $wp_query->query['post_status'] || ( is_array( $wp_query->query['post_status'] ) && in_array( 'pending', $wp_query->query['post_status'] ) ) ) ) {
+					global $wpdb;
+					if ( ! current_user_can( 'manage_fmwp_topics_all' ) ) {
+						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . get_current_user_id() . "' )", $where );
+					}
+				}
+			}
+			return $where;
 		}
 
 
@@ -151,7 +192,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				'date_desc'     => __( 'Newest to Oldest', 'forumwp' ),
 				'update_desc'   => __( 'Recently updated', 'forumwp' ),
 				'views_desc'    => __( 'Most views', 'forumwp' ),
-				'replies_desc'  => __( 'Most replies', 'forumwp' ),
+//				'replies_desc'  => __( 'Most replies', 'forumwp' ),
 			] );
 		}
 
@@ -286,7 +327,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			update_user_meta( $post->post_author, 'fmwp_latest_topic_date', time() );
 
 			update_post_meta( $post_ID, 'fmwp_views', 0 );
-			update_post_meta( $post_ID, 'fmwp_count_replies', 0 );
+			//update_post_meta( $post_ID, 'fmwp_count_replies', 0 );
 		}
 
 
@@ -301,7 +342,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$replies = get_posts( [
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => 'all',
+				'post_status'       => [ 'any', 'trash' ],
 				'meta_query'        => [
 					'topic' => [
 						'key'      => 'fmwp_topic',

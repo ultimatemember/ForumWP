@@ -630,7 +630,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'meta_input'        => [
 					'fmwp_last_update'      => $last_update,
 					'fmwp_views'            => 0,
-					'fmwp_count_replies'    => get_post_meta( $topic->ID, '_bbp_reply_count', true ),
+					//'fmwp_count_replies'    => get_post_meta( $topic->ID, '_bbp_reply_count', true ),
 					'fmwp_forum'            => $parent_forum,
 					'fmwp_type'             => $topic_type,
 					'fmwp_type_order'       => $type_order,

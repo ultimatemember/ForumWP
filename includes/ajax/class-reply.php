@@ -325,19 +325,19 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				}
 			}
 
-			$response = [];
-
 			$args['suppress_filters'] = false;
 
 			$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, $topic_id );
 
 			$replies = get_posts( $args );
+
+			$response = [];
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
-					$skip = apply_filters( 'fmwp_skip_reply_response', false, $reply );
-					if ( $skip ) {
-						continue;
-					}
+//					$skip = apply_filters( 'fmwp_skip_reply_response', false, $reply );
+//					if ( $skip ) {
+//						continue;
+//					}
 
 					$response[ $reply->ID ] = $this->response_data( $reply );
 				}

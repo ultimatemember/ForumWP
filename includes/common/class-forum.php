@@ -29,6 +29,12 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 
 		/**
+		 * @var array
+		 */
+		var $post_status;
+
+
+		/**
 		 * Forum constructor.
 		 */
 		function __construct() {
@@ -44,6 +50,19 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				'private'   => __( 'Private', 'forumwp' ),
 				'hidden'    => __( 'Hidden', 'forumwp' ),
 			];
+
+			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
+		}
+
+
+		/**
+		 * Set statuses
+		 */
+		function init_statuses() {
+			$this->post_status = [ 'publish', 'fmwp_locked' ];
+			if ( is_user_logged_in() ) {
+				$this->post_status[] = 'pending';
+			}
 		}
 
 
@@ -92,6 +111,37 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 		/**
 		 * @param int $forum_id
+		 *
+		 * @return array|int[]|\WP_Post|\WP_Post[]|null
+		 */
+		function get_last_topic( $forum_id ) {
+			$args = [
+				'post_type'         => 'fmwp_topic',
+				'posts_per_page'    => 1,
+				'post_status'       => FMWP()->common()->topic()->post_status,
+				'meta_key'          => 'fmwp_forum',
+				'meta_value'        => $forum_id,
+				'fields'            => 'ids',
+				'orderby'           => 'date',
+				'order'             => 'desc',
+			];
+
+			$args['suppress_filters'] = false;
+
+			$args = apply_filters( 'fmwp_get_topics_arguments', $args );
+
+			$topic = get_posts( $args );
+
+			if ( ! empty( $topic ) && ! is_wp_error( $topic ) ) {
+				$topic = get_post( $topic[0] );
+			}
+
+			return $topic;
+		}
+
+
+		/**
+		 * @param int $forum_id
 		 * @param string $key
 		 *
 		 * @return int|array
@@ -101,32 +151,44 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			switch ( $key ) {
 				case 'topics':
-
-					$post_status = apply_filters( 'fmwp_forums_topics_statuses', [ 'publish', 'fmwp_locked' ], $forum_id );
-
-					$topics = get_posts( [
+					$args = [
 						'post_type'         => 'fmwp_topic',
 						'posts_per_page'    => -1,
-						'post_status'       => $post_status,
+						'post_status'       => FMWP()->common()->topic()->post_status,
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum_id,
 						'fields'            => 'ids',
-					] );
+					];
+
+					$args['suppress_filters'] = false;
+
+					$args = apply_filters( 'fmwp_get_topics_arguments', $args );
+
+					$topics = get_posts( $args );
 
 					$stats = ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
 					break;
 				case 'posts':
 
-					$posts = get_posts( [
-						'post_type'         => 'fmwp_reply',
+					$args = [
+						'post_type'         => 'fmwp_topic',
 						'posts_per_page'    => -1,
-						'post_status'       => [ 'publish' ],
+						'post_status'       => FMWP()->common()->topic()->post_status,
 						'meta_key'          => 'fmwp_forum',
 						'meta_value'        => $forum_id,
 						'fields'            => 'ids',
-					] );
+					];
 
-					$stats = ( ! empty( $posts ) && ! is_wp_error( $posts ) ) ? count( $posts ) : 0;
+					$args['suppress_filters'] = false;
+
+					$args = apply_filters( 'fmwp_get_topics_arguments', $args );
+
+					$topics = get_posts( $args );
+
+					$stats = 0;
+					foreach ( $topics as $topic_id ) {
+						$stats += FMWP()->common()->topic()->get_statistics( $topic_id, 'replies' );
+					}
 					break;
 				case 'all':
 					$keys = [
@@ -255,7 +317,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			$topics = get_posts( [
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
-				'post_status'       => 'all',
+				'post_status'       => [ 'any', 'trash' ],
 				'meta_query'        => [
 					'topic' => [
 						'key'   => 'fmwp_forum',
@@ -282,7 +344,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			$replies = get_posts( [
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => 'all',
+				'post_status'       => [ 'any', 'trash' ],
 				'meta_query'        => [
 					'topic' => [
 						'key'   => 'fmwp_forum',

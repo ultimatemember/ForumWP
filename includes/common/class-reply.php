@@ -269,6 +269,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'fields'            => 'ids',
 			];
 
+			$args['suppress_filters'] = false;
+
 			if ( $this->is_child( $reply_id ) ) {
 				$args = apply_filters( 'fmwp_ajax_get_subsub_replies_args', $args, $reply_id );
 			} else {
@@ -354,9 +356,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			update_post_meta( $data['topic_id'], 'fmwp_last_update', time() );
 			update_post_meta( $data['forum_id'], 'fmwp_last_update', time() );
 
-			$replies_count = get_post_meta( $data['topic_id'], 'fmwp_count_replies', true );
-			$replies_count = empty( $replies_count ) ? 0 : $replies_count;
-			update_post_meta( $data['topic_id'], 'fmwp_count_replies', $replies_count + 1 );
+			//$replies_count = get_post_meta( $data['topic_id'], 'fmwp_count_replies', true );
+			//$replies_count = empty( $replies_count ) ? 0 : $replies_count;
+			//update_post_meta( $data['topic_id'], 'fmwp_count_replies', $replies_count + 1 );
 
 			$this->update_mentions( $reply_id, $args['orig_content'] );
 
@@ -545,9 +547,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function delete( $reply_id, $args = [] ) {
 			$reply = get_post( $reply_id );
 
-			$post_status = [ 'any', 'trash' ];
-
-			$replies_delta = 0;
+			//$replies_delta = 0;
 
 			if ( ! empty( $reply ) && ! is_wp_error( $reply ) ) {
 				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
@@ -556,10 +556,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
 				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
-				$replies_count = get_post_meta( $topic_id, 'fmwp_count_replies', true );
-				$replies_count = empty( $replies_count ) ? 0 : $replies_count;
+				//$replies_count = get_post_meta( $topic_id, 'fmwp_count_replies', true );
+				//$replies_count = empty( $replies_count ) ? 0 : $replies_count;
 
-				$replies_delta--;
+				//$replies_delta--;
 				wp_delete_post( $reply_id );
 
 				do_action( 'fmwp_after_delete_reply', $reply_id );
@@ -570,13 +570,13 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'post_parent'       => $reply_id,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => $post_status,
+						'post_status'       => [ 'any', 'trash' ],
 						'fields'            => 'ids',
 					] );
 
 					if ( ! empty( $child_replies ) ) {
 						foreach ( $child_replies as $sub_id ) {
-							$replies_delta--;
+							//$replies_delta--;
 							wp_delete_post( $sub_id );
 
 							do_action( 'fmwp_after_delete_reply', $sub_id );
@@ -586,13 +586,13 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 									'post_parent'       => $sub_id,
 									'post_type'         => 'fmwp_reply',
 									'posts_per_page'    => -1,
-									'post_status'       => $post_status,
+									'post_status'       => [ 'any', 'trash' ],
 									'fields'            => 'ids',
 								] );
 
 								if ( ! empty( $subsub_replies ) ) {
 									foreach ( $subsub_replies as $subsub_id ) {
-										$replies_delta--;
+										//$replies_delta--;
 										wp_delete_post( $subsub_id );
 
 										do_action( 'fmwp_after_delete_reply', $subsub_id );
@@ -602,7 +602,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						}
 					}
 
-					update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
+					//update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
 
 					return [];
 				} elseif ( $sub_delete === 'change_level' ) {
@@ -611,7 +611,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'post_parent'       => $reply_id,
 						'post_type'         => 'fmwp_reply',
 						'posts_per_page'    => -1,
-						'post_status'       => $post_status,
+						'post_status'       => [ 'any', 'trash' ],
 						'fields'            => 'ids',
 					];
 					if ( ! empty( $args['order'] ) ) {
@@ -630,7 +630,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						}
 					}
 
-					update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
+					//update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
 
 					return $child_replies;
 				}

@@ -39,36 +39,15 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			}
 
 			$author = get_userdata( $forum->post_author );
-			$post_status = apply_filters( 'fmwp_forums_topics_statuses', [ 'publish', 'fmwp_locked' ], $forum );
 
-			$topics = get_posts( [
-				'post_type'         => 'fmwp_topic',
-				'posts_per_page'    => -1,
-				'post_status'       => $post_status,
-				'meta_key'          => 'fmwp_forum',
-				'meta_value'        => $forum->ID,
-				'fields'            => 'ids',
-				'orderby'           => 'date',
-				'order'             => 'DESC',
-			] );
-			$topics_count = ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
+			$topics_count = FMWP()->common()->forum()->get_statistics( $forum->ID, 'topics' );
+			$replies_count = FMWP()->common()->forum()->get_statistics( $forum->ID, 'posts' );
 
-			$replies = get_posts( [
-				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => -1,
-				'post_status'       => $post_status,
-				'meta_key'          => 'fmwp_forum',
-				'meta_value'        => $forum->ID,
-				'fields'            => [ 'ID', 'post_author' ],
-				'orderby'           => 'date',
-				'order'             => 'desc',
-			] );
-			$replies_count = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
+			$last_topic = FMWP()->common()->forum()->get_last_topic( $forum->ID );
+			$last_topic = ! empty( $last_topic ) && ! is_wp_error( $last_topic ) ? $last_topic : false;
 
-			$last_topic = false;
 			$last_topic_url = '';
-			if ( ! empty( $topics ) ) {
-				$last_topic = get_post( $topics[0] );
+			if ( $last_topic ) {
 				$last_topic_url = get_permalink( $last_topic );
 				$last_topic = $last_topic->post_title;
 			}
@@ -141,16 +120,9 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 
 			$response = [];
 
-			$post_status = [ 'publish', 'fmwp_locked' ];
-			if ( is_user_logged_in() ) {
-				if ( current_user_can( 'manage_fmwp_forums_all' ) || current_user_can( 'manage_fmwp_forums_own' ) ) {
-					$post_status[] = 'pending';
-				}
-			}
-
 			$query_args = [
 				'post_type'         => 'fmwp_forum',
-				'post_status'       => $post_status,
+				'post_status'       => FMWP()->common()->forum()->post_status,
 				'posts_per_page'    => FMWP()->options()->get_variable( 'forums_per_page' ),
 				'paged'             => absint( $_REQUEST['page'] ),
 			];
