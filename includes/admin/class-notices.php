@@ -255,14 +255,14 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			$first_activation = get_option( 'fmwp_first_activation_date', false );
 
 			// {first activation date}
-			if ( ! $first_activation || $first_activation <= 1610928000 ) {
+			if ( ! $first_activation || $first_activation <= 1612137600 ) {
 				return;
 			}
 
 			ob_start(); ?>
 
 			<p>
-				<?php printf( __( 'Thanks for using our plugin! We have been moved to a new plugin\'s structure. You can just dismiss this notice if you have already installed <a href="#">ForumWP - Pro</a>.<br /> We have changed the list of modules available by default for free users. In order to continue using Pro modules that extend standard free functions, please install ForumWP - Pro. See more <a href="#">details</a>.', 'forumwp' ), fmwp_plugin_name ); ?>
+				<?php __( 'ForumWP - We have made some changes to ForumWP and launched a free version of the plugin. If you are were using ForumWP prior to this update you will need to install <a href="https://forumwpplugin.com/addons/forumwp-pro/">ForumWP - Pro</a> as the basic modules are not available in the free version. In order to continue using the modules that extend the functionality of the free plugin, please install ForumWP - Pro. <a href="https://forumwpplugin.com/topic/changes-to-forumwp/">details</a>.', 'forumwp' ); ?>
 			</p>
 
 			<?php $message = ob_get_clean();

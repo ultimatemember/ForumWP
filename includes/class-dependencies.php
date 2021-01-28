@@ -58,7 +58,7 @@ if ( ! class_exists( 'fmwp\Dependencies' ) ) {
 			$active_plugins = self::get_active_plugins();
 
 			if ( in_array( $slug, $active_plugins ) || array_key_exists( $slug, $active_plugins ) ) {
-				return sprintf( __( '<strong>%s</strong> requires inactive <strong>ForumWP - Plus Modules</strong> plugin to work properly.', 'forumwp' ), fmwp_plugin_name );
+				return __( 'ForumWP 2.0 is not compatible with the ForumWP - Plus Modules plugin. Please download the ForumWP - Pro plugin from your account page <a href="https://forumwpplugin.com/account" target="_blank">here</a> and install/activate this plugin on your site to replace the Plus Modules plugin.', 'forumwp' );
 			}
 
 			return false;
