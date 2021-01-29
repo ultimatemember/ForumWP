@@ -1,51 +1,57 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
-
 $forum_id = $fmwp_forum['id'];
-$show_header = ( isset( $fmwp_forum['show_header'] ) && $fmwp_forum['show_header'] == 'yes' ) ? true : false;
 $forum = get_post( $forum_id );
 
-$visibility = get_post_meta( $forum_id, 'fmwp_visibility', true );
+if ( post_password_required( $forum ) ) {
 
-setup_postdata( $forum_id );
+	echo get_the_password_form( $forum );
 
-ob_start();
+} else {
+	$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 
-if ( ! FMWP()->common()->forum()->is_locked( $forum_id ) ) {
-	if ( is_user_logged_in() ) {
-		if ( FMWP()->user()->can_create_topic( $forum_id ) ) {?>
-            <input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>" />
-		<?php } else {
-			echo apply_filters( 'fmwp_create_topic_disabled_text', "&nbsp;", $forum_id );
-		}
-	} else { ?>
-        <input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
-	<?php }
-}
+	$show_header = ( isset( $fmwp_forum['show_header'] ) && $fmwp_forum['show_header'] == 'yes' ) ? true : false;
 
-$new_topic_button = ob_get_clean();
-?>
+	$visibility = get_post_meta( $forum_id, 'fmwp_visibility', true );
 
-<div class="fmwp fmwp-forum-wrapper<?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
+	setup_postdata( $forum_id );
 
-	<?php if ( ! is_user_logged_in() && $visibility != 'public' ) {
-		printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class );
-	} else { ?>
+	ob_start();
 
-		<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>">
-			<?php if ( ! FMWP()->is_forum_page() || $show_header ) {
-				FMWP()->get_template_part( 'single-forum-info', [
-					'id'            => $forum_id,
-					'show_header'   => $show_header,
-				] );
-			} ?>
+	if ( ! FMWP()->common()->forum()->is_locked( $forum_id ) ) {
+		if ( is_user_logged_in() ) {
+			if ( FMWP()->user()->can_create_topic( $forum_id ) ) {?>
+				<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>" />
+			<?php } else {
+				echo apply_filters( 'fmwp_create_topic_disabled_text', "&nbsp;", $forum_id );
+			}
+		} else { ?>
+			<input type="button" class="<?php echo $unlogged_class ?>" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ) ?>" />
+		<?php }
+	}
 
-			<div class="fmwp-forum-nav-bar fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+	$new_topic_button = ob_get_clean();
+	?>
 
-                <?php echo $new_topic_button; ?>
+	<div class="fmwp fmwp-forum-wrapper<?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
 
-				<div class="fmwp-forum-nav-bar-line">
+		<?php if ( ! is_user_logged_in() && $visibility != 'public' ) {
+			printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class );
+		} else { ?>
+
+			<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>">
+				<?php if ( ! FMWP()->is_forum_page() || $show_header ) {
+					FMWP()->get_template_part( 'single-forum-info', [
+						'id'            => $forum_id,
+						'show_header'   => $show_header,
+					] );
+				} ?>
+
+				<div class="fmwp-forum-nav-bar fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
+
+					<?php echo $new_topic_button; ?>
+
+					<div class="fmwp-forum-nav-bar-line">
 					<span class="fmwp-forum-sort-wrapper">
 						<label>
 							<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
@@ -57,23 +63,23 @@ $new_topic_button = ob_get_clean();
 						</label>
 					</span>
 
-					<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum ); ?>
+						<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum ); ?>
 
-					<span class="fmwp-forum-search-bar">
+						<span class="fmwp-forum-search-bar">
 						<label>
 							<input type="text" value="" class="fmwp-forum-search-line" placeholder="<?php esc_attr_e( 'Search forum topics', 'forumwp' ) ?>" />
 						</label>
 						<input type="button" class="fmwp-search-topic" title="<?php esc_attr_e( 'Search in Forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Search', 'forumwp' ) ?>" />
 					</span>
+					</div>
 				</div>
-			</div>
 
-			<div class="fmwp-forum-nav-bar-mobile fmwp-responsive fmwp-ui-s fmwp-ui-xs">
-				<div class="fmwp-forum-nav-bar-line-mobile">
+				<div class="fmwp-forum-nav-bar-mobile fmwp-responsive fmwp-ui-s fmwp-ui-xs">
+					<div class="fmwp-forum-nav-bar-line-mobile">
 
-                    <?php echo $new_topic_button; ?>
+						<?php echo $new_topic_button; ?>
 
-					<div class="fmwp-forum-nav-bar-subline-mobile">
+						<div class="fmwp-forum-nav-bar-subline-mobile">
 						<span class="fmwp-forum-sort-wrapper">
 							<label>
 								<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
@@ -85,48 +91,49 @@ $new_topic_button = ob_get_clean();
 							</label>
 						</span>
 
-						<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum ); ?>
+							<?php do_action( 'fmwp_single_forum_after_first_nav_line', $forum, $fmwp_forum ); ?>
 
-						<span class="fmwp-search-toggle" title="<?php esc_attr_e( 'Search', 'forumwp' ); ?>">
+							<span class="fmwp-search-toggle" title="<?php esc_attr_e( 'Search', 'forumwp' ); ?>">
 							<i class="fas fa-search"></i>
 						</span>
+						</div>
 					</div>
-				</div>
-				<div class="fmwp-forum-nav-bar-line-mobile fmwp-search-wrapper">
+					<div class="fmwp-forum-nav-bar-line-mobile fmwp-search-wrapper">
 					<span class="fmwp-forum-search-bar">
 						<label>
 							<input type="text" value="" class="fmwp-forum-search-line" placeholder="<?php esc_attr_e( 'Search forum topics', 'forumwp' ) ?>" />
 						</label>
 						<input type="button" class="fmwp-search-topic" title="<?php esc_attr_e( 'Search in Forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Search', 'forumwp' ) ?>" />
 					</span>
+					</div>
+				</div>
+
+			</div>
+
+			<div class="fmwp-forum-content">
+				<?php FMWP()->get_template_part( 'archive-topic-header' );
+
+				$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
+
+				<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>"
+					 data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>"
+					 data-order="<?php echo esc_attr( $fmwp_forum['order'] ) ?>">
 				</div>
 			</div>
 
-		</div>
-
-		<div class="fmwp-forum-content">
-			<?php FMWP()->get_template_part( 'archive-topic-header' );
-
-			$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
-
-			<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>"
-				 data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>"
-				 data-order="<?php echo esc_attr( $fmwp_forum['order'] ) ?>">
+			<div class="fmwp-forum-footer">
+				<?php echo $new_topic_button; ?>
 			</div>
-		</div>
 
-		<div class="fmwp-forum-footer">
-			<?php echo $new_topic_button; ?>
-		</div>
+		<?php } ?>
+	</div>
 
-	<?php } ?>
-</div>
+	<div class="clear"></div>
 
-<div class="clear"></div>
+	<?php do_action( 'fmwp_after_individual_forum_wrapper', $forum_id );
 
-<?php do_action( 'fmwp_after_individual_forum_wrapper', $forum_id );
+	//Topics' dropdown actions
+	FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );
 
-//Topics' dropdown actions
-FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );
-
-wp_reset_postdata();
+	wp_reset_postdata();
+}

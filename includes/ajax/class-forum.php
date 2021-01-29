@@ -73,6 +73,11 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			$last_upgrade = get_post_meta( $forum->ID, 'fmwp_last_update', true );
 			$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : human_time_diff( strtotime( $forum->post_date ) );
 
+			$strip_content = '';
+			if ( ! post_password_required( $forum ) ) {
+				$strip_content = wp_strip_all_tags( apply_filters( 'the_content', $forum->post_content, $forum->ID ) );
+			}
+
 			$forum_args = [
 				'forum_id'          => $forum->ID,
 				'title'             => $forum->post_title,
@@ -81,7 +86,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				'author_url'        => FMWP()->user()->get_profile_link( $author->ID ),
 				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
 				'last_upgrade'      => $last_upgrade,
-				'strip_content'     => wp_strip_all_tags( apply_filters( 'the_content', $forum->post_content, $forum->ID ) ),
+				'strip_content'     => $strip_content,
 				'topics'            => $topics_count,
 				'replies'           => $replies_count,
 				'thumbnail'         => $thumbnail,
