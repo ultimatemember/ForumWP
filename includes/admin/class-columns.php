@@ -165,16 +165,30 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 						$post_states[ 'fmwp_page_' . $page_key ] = sprintf( 'ForumWP %s', $page_value['title'] );
 					}
 				}
-			} elseif ( $post->post_type == 'fmwp_topic' || $post->post_type == 'fmwp_reply' ) {
-				if ( $post->post_status == 'fmwp_locked' && ( ! isset( $_GET['post_status'] ) || 'fmwp_locked' != $_GET['post_status'] ) ) {
-					$post_states[ 'fmwp_status' ] = __( 'Locked', 'forumwp' );
+			} elseif ( $post->post_type == 'fmwp_forum' ) {
+				if ( FMWP()->common()->forum()->is_locked( $post ) && ( ! isset( $_GET['post_status'] ) || 'fmwp_locked' != $_GET['post_status'] ) ) {
+					$post_states['fmwp_status'] = __( 'Locked', 'forumwp' );
+				}
+			} elseif ( $post->post_type == 'fmwp_topic' ) {
+				if ( FMWP()->common()->topic()->is_locked( $post ) && ( ! isset( $_GET['post_status'] ) || 'fmwp_locked' != $_GET['post_status'] ) ) {
+					$post_states['fmwp_status'] = __( 'Locked', 'forumwp' );
 				} elseif ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
-					$post_states[ 'fmwp_status' ] = __( 'Spam', 'forumwp' );
+					$post_states['fmwp_status'] = __( 'Spam', 'forumwp' );
 				}
 
 				if ( ! isset( $_GET['post_status'] ) || 'fmwp_reported' != $_GET['post_status'] ) {
 					if ( FMWP()->reports()->is_reported( $post->ID ) ) {
-						$post_states[ 'fmwp_reported' ] = __( 'Reported', 'forumwp' );
+						$post_states['fmwp_reported'] = __( 'Reported', 'forumwp' );
+					}
+				}
+			} elseif ( $post->post_type == 'fmwp_reply' ) {
+				if ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
+					$post_states['fmwp_status'] = __( 'Spam', 'forumwp' );
+				}
+
+				if ( ! isset( $_GET['post_status'] ) || 'fmwp_reported' != $_GET['post_status'] ) {
+					if ( FMWP()->reports()->is_reported( $post->ID ) ) {
+						$post_states['fmwp_reported'] = __( 'Reported', 'forumwp' );
 					}
 				}
 			}
@@ -238,7 +252,14 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					break;
 				case 'status':
 					$post = get_post( $id );
-					$status = ! empty( FMWP()->common()->forum()->statuses[ $post->post_status ] ) ? FMWP()->common()->forum()->statuses[ $post->post_status ] : $post->post_status;
+
+					if ( FMWP()->common()->forum()->is_locked( $post ) ) {
+						$status = __( 'Locked', 'forumwp' );
+					} else {
+						$status_obj = get_post_status_object( $post->post_status );
+						$status = ! empty( $status_obj->label ) ? $status_obj->label : $post->post_status;
+					}
+
 					echo $status;
 					break;
 				case 'visibility':

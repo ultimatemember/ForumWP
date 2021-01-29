@@ -100,7 +100,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'can_edit'          => $can_edit,
 				'author_tags'       => FMWP()->common()->reply()->get_author_tags( $reply ),
 				'author_card'       => FMWP()->user()->generate_card( $author->ID ),
-				'is_locked'         => $topic->post_status == 'fmwp_locked',
+				'is_locked'         => FMWP()->common()->reply()->is_locked( $reply ),
 				'is_author'         => ( is_user_logged_in() && $author->ID === get_current_user_id() ),
 				'dropdown_actions'  => $dropdown_actions,
 				'can_actions'       => count( $dropdown_actions ),
@@ -334,11 +334,6 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$response = [];
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
-//					$skip = apply_filters( 'fmwp_skip_reply_response', false, $reply );
-//					if ( $skip ) {
-//						continue;
-//					}
-
 					$response[ $reply->ID ] = $this->response_data( $reply );
 				}
 			}

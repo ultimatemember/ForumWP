@@ -620,7 +620,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$topic = get_post( $args['id'] );
 			if ( is_user_logged_in() ) {
-				if ( $topic->post_status != 'fmwp_locked' && FMWP()->user()->can_reply( $topic->ID ) ) {
+				if ( FMWP()->user()->can_reply( $topic->ID ) ) {
 					// pre-init ajax loader styles
 					FMWP()->ajax_loader_styles( 25 );
 					add_action( 'wp_footer', [ &$this, 'reply_popup' ], -1 );

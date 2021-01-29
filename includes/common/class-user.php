@@ -180,7 +180,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$user_id = get_current_user_id();
 			}
 
-			if ( get_post_status( $forum_id ) == 'fmwp_locked' ) {
+			if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) {
 				return false;
 			}
 
@@ -204,7 +204,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$user_id = get_current_user_id();
 			}
 
-			if ( get_post_status( $topic_id ) == 'fmwp_locked' ) {
+			if ( FMWP()->common()->topic()->is_locked( $topic_id ) ) {
 				return false;
 			}
 
@@ -440,7 +440,21 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return integer
 		 */
 		function get_topics_count( $user_id ) {
-			return count_user_posts( $user_id , 'fmwp_topic' );
+			$args = [
+				'post_type'         => 'fmwp_topic',
+				'posts_per_page'    => -1,
+				'post_status'       => FMWP()->common()->topic()->post_status,
+				'author'            => $user_id,
+				'fields'            => 'ids',
+			];
+
+			$args['suppress_filters'] = false;
+
+			$args = apply_filters( 'fmwp_get_topics_arguments', $args );
+
+			$topics = get_posts( $args );
+
+			return ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
 		}
 
 
@@ -450,7 +464,20 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return integer
 		 */
 		function get_replies_count( $user_id ) {
-			return count_user_posts( $user_id , 'fmwp_reply' );
+			$args = [
+				'post_type'         => 'fmwp_reply',
+				'posts_per_page'    => -1,
+				'post_status'       => FMWP()->common()->reply()->post_status,
+				'author'            => $user_id,
+				'fields'            => 'ids',
+			];
+			$args['suppress_filters'] = false;
+
+			$args = apply_filters( 'fmwp_ajax_get_replies_by_author_args', $args );
+
+			$replies = get_posts( $args );
+
+			return ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
 		}
 
 
@@ -505,88 +532,6 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			}
 
 			return $can_unreport;
-		}
-
-
-		/**
-		 * Function for getting SQL string for getting posts count by author
-		 *
-		 * @see get_posts_by_author_sql WP native function as base
-		 * added only custom post statuses 'fmwp_locked'
-		 *
-		 * @param $post_type
-		 * @param bool $full
-		 * @param null $post_author
-		 * @param bool $public_only
-		 *
-		 * @return string
-		 */
-		function get_sql_for_author( $post_type, $full = true, $post_author = null, $public_only = false ) {
-			global $wpdb;
-
-			if ( is_array( $post_type ) ) {
-				$post_types = $post_type;
-			} else {
-				$post_types = [ $post_type ];
-			}
-
-			$post_type_clauses = [];
-			foreach ( $post_types as $post_type ) {
-				$post_type_obj = get_post_type_object( $post_type );
-				if ( ! $post_type_obj ) {
-					continue;
-				}
-
-				/**
-				 * Filters the capability to read private posts for a custom post type
-				 * when generating SQL for getting posts by author.
-				 *
-				 * @since 2.2.0
-				 * @deprecated 3.2.0 The hook transitioned from "somewhat useless" to "totally useless".
-				 *
-				 * @param string $cap Capability.
-				 */
-				if ( ! $cap = apply_filters( 'pub_priv_sql_capability', '' ) ) {
-					$cap = current_user_can( $post_type_obj->cap->read_private_posts );
-				}
-
-				// Only need to check the cap if $public_only is false.
-				$post_status_sql = "post_status = 'publish' OR post_status = 'fmwp_locked' ";
-				$post_status_sql = apply_filters( 'fmwp_sql_query_statuses', $post_status_sql );
-
-				if ( false === $public_only ) {
-					if ( $cap ) {
-						// Does the user have the capability to view private posts? Guess so.
-						$post_status_sql .= " OR post_status = 'private'";
-					} elseif ( is_user_logged_in() ) {
-						// Users can view their own private posts.
-						$id = get_current_user_id();
-						if ( null === $post_author || ! $full ) {
-							$post_status_sql .= " OR post_status = 'private' AND post_author = $id";
-						} elseif ( $id == (int) $post_author ) {
-							$post_status_sql .= " OR post_status = 'private'";
-						} // else none
-					} // else none
-				}
-
-				$post_type_clauses[] = "( post_type = '" . $post_type . "' AND ( $post_status_sql ) )";
-			}
-
-			if ( empty( $post_type_clauses ) ) {
-				return $full ? 'WHERE 1 = 0' : '1 = 0';
-			}
-
-			$sql = '( ' . implode( ' OR ', $post_type_clauses ) . ' )';
-
-			if ( null !== $post_author ) {
-				$sql .= $wpdb->prepare( ' AND post_author = %d', $post_author );
-			}
-
-			if ( $full ) {
-				$sql = 'WHERE ' . $sql;
-			}
-
-			return $sql;
 		}
 	}
 }

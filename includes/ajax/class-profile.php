@@ -77,15 +77,9 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
 			] );
 
-			$post_status = [ 'publish', 'fmwp_locked' ];
-			if ( is_user_logged_in() && current_user_can( 'manage_fmwp_topics' ) ) {
-				$post_status[] = 'pending';
-				$post_status[] = 'fmwp_spam';
-			}
-
 			$data = [];
 			foreach ( $topics as $topic ) {
-				$data[] = FMWP()->ajax()->topic()->response_data( $topic, $post_status );
+				$data[] = FMWP()->ajax()->topic()->response_data( $topic );
 			}
 
 			wp_send_json_success( $data );

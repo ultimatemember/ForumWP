@@ -105,20 +105,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		 * @return bool|null
 		 */
 		function is_locked( $post ) {
-			$locked = false;
-			if ( is_numeric( $post ) ) {
-				$post = get_post( $post );
-
-				if ( empty( $post ) || is_wp_error( $post ) ) {
-					return null;
-				}
-			}
-
-			if ( $post->post_status == 'fmwp_locked' ) {
-				$locked = true;
-			}
-
-			return $locked;
+			return false;
 		}
 
 

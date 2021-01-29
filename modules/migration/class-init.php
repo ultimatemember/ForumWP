@@ -420,10 +420,11 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 */
 		function migrate_forum( $forum ) {
 
+			$forum_status = 'publish';
 			if ( get_post_meta( $forum->ID, '_bbp_status', true ) == 'closed' ) {
-				$forum_status = 'fmwp_locked';
+				$is_locked = true;
 			} else {
-				$forum_status = 'publish';
+				$is_locked = false;
 			}
 
 			$visibility = 'public';
@@ -453,7 +454,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					'post_modified'     => $forum->post_modified,
 					'post_modified_gmt' => $forum->post_modified_gmt,
 					'meta_input'        => [
-						'fmwp_status'           => $forum_status,
+						'fmwp_locked'           => $is_locked,
 						'fmwp_visibility'       => $visibility,
 						'fmwp_order'            => $forum->menu_order,
 						'fmwp_template'         => '',
@@ -630,7 +631,6 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'meta_input'        => [
 					'fmwp_last_update'      => $last_update,
 					'fmwp_views'            => 0,
-					//'fmwp_count_replies'    => get_post_meta( $topic->ID, '_bbp_reply_count', true ),
 					'fmwp_forum'            => $parent_forum,
 					'fmwp_type'             => $topic_type,
 					'fmwp_type_order'       => $type_order,

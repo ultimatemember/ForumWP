@@ -138,6 +138,36 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		}
 
 
+		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool
+		 */
+		function is_locked( $post ) {
+			$locked = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return $locked;
+				}
+			}
+
+			if ( $post->post_type == 'fmwp_topic' ) {
+				if ( $post->post_status == 'fmwp_locked' ) {
+					$locked = true;
+				} else {
+					$forum_id = $this->get_forum_id( $post->ID );
+					if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) {
+						$locked = true;
+					}
+				}
+			}
+
+			return $locked;
+		}
+
+
 		function init_variables() {
 			$this->statuses = apply_filters( 'fmwp_topic_statuses', [
 				'publish'       => __( 'Open', 'forumwp' ),
@@ -327,7 +357,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			update_user_meta( $post->post_author, 'fmwp_latest_topic_date', time() );
 
 			update_post_meta( $post_ID, 'fmwp_views', 0 );
-			//update_post_meta( $post_ID, 'fmwp_count_replies', 0 );
 		}
 
 
@@ -462,7 +491,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			if ( $topic->post_status != 'trash' ) {
 				if ( FMWP()->user()->can_edit_topic( $user_id, $topic ) ) {
 					if ( $topic->post_author == $user_id ) {
-						if ( $topic->post_status != 'fmwp_locked' ) {
+						if ( ! $this->is_locked( $topic ) ) {
 							$items = array_merge( $items, [
 								'fmwp-edit-topic' => __( 'Edit topic', 'forumwp' ),
 							] );
@@ -934,12 +963,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function get_topics_by_author( $user_id, $args = [] ) {
 			global $wpdb;
 
-			$post_status = apply_filters( 'fmwp_topics_statuses_query', [ 'publish', 'fmwp_locked' ] );
-
 			$args = array_merge( [
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
-				'post_status'       => $post_status,
+				'post_status'       => FMWP()->common()->topic()->post_status,
 				'author'            => $user_id,
 				'order'             => 'desc',
 			], $args );
@@ -970,6 +997,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					'compare'   => 'NOT IN',
 				];
 			}
+
+			$args['suppress_filters'] = false;
+
+			$args = apply_filters( 'fmwp_get_topics_arguments', $args );
 
 			$topics = get_posts( $args );
 
@@ -1095,6 +1126,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @param \WP_Post $topic
 		 */
 		function lock( $topic ) {
+
+		    if ( $this->is_locked( $topic ) ) {
+		        return;
+            }
+
 			wp_update_post( [
 				'ID'            => $topic->ID,
 				'post_status'   => 'fmwp_locked',
@@ -1106,6 +1142,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @param \WP_Post $topic
 		 */
 		function unlock( $topic ) {
+			if ( ! $this->is_locked( $topic ) ) {
+				return;
+			}
+
 			wp_update_post( [
 				'ID'            => $topic->ID,
 				'post_status'   => 'publish',

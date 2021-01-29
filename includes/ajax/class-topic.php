@@ -218,12 +218,12 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 						];
 						break;
 					case 'replies':
-						$args['meta_query'] = [
-							'replies' => [
-								'key'     => 'fmwp_count_replies',
-								'compare' => 'EXISTS',
-							],
-						];
+//						$args['meta_query'] = [
+//							'replies' => [
+//								'key'     => 'fmwp_count_replies',
+//								'compare' => 'EXISTS',
+//							],
+//						];
 						break;
 				}
 			}
@@ -248,6 +248,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$args = apply_filters( 'fmwp_get_topics_sort_summary', $args, $orderby, $order );
 
+			$post_status = FMWP()->common()->topic()->post_status;
 			if ( ! empty( $_REQUEST['status'] ) ) {
 
 				$status_map = [
@@ -259,18 +260,8 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				];
 
 				$status = sanitize_key( $_REQUEST['status'] );
-				$post_status = isset( $status_map[ $status ] ) ? $status_map[ $status ] : 'publish';
+				$post_status = isset( $status_map[ $status ] ) ? $status_map[ $status ] : $post_status;
 
-			} else {
-
-				$post_status = apply_filters( 'fmwp_topics_statuses_query', [ 'publish', 'fmwp_locked' ] );
-
-				if ( is_user_logged_in() ) {
-					$post_status[] = 'pending';
-					if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
-						$post_status[] = 'fmwp_spam';
-					}
-				}
 			}
 
 			$args['post_status'] = $post_status;
@@ -365,11 +356,6 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			if ( ! empty( $topics ) ) {
 				foreach ( $topics as $topic ) {
-//					$skip = apply_filters( 'fmwp_skip_topic_response', false, $topic );
-//					if ( $skip ) {
-//						continue;
-//					}
-
 					$response[] = $this->response_data( $topic );
 				}
 			}

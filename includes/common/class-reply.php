@@ -356,10 +356,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			update_post_meta( $data['topic_id'], 'fmwp_last_update', time() );
 			update_post_meta( $data['forum_id'], 'fmwp_last_update', time() );
 
-			//$replies_count = get_post_meta( $data['topic_id'], 'fmwp_count_replies', true );
-			//$replies_count = empty( $replies_count ) ? 0 : $replies_count;
-			//update_post_meta( $data['topic_id'], 'fmwp_count_replies', $replies_count + 1 );
-
 			$this->update_mentions( $reply_id, $args['orig_content'] );
 
 			if ( isset( $safe_content ) ) {
@@ -556,10 +552,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
 				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
-				//$replies_count = get_post_meta( $topic_id, 'fmwp_count_replies', true );
-				//$replies_count = empty( $replies_count ) ? 0 : $replies_count;
-
-				//$replies_delta--;
 				wp_delete_post( $reply_id );
 
 				do_action( 'fmwp_after_delete_reply', $reply_id );
@@ -576,7 +568,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 					if ( ! empty( $child_replies ) ) {
 						foreach ( $child_replies as $sub_id ) {
-							//$replies_delta--;
 							wp_delete_post( $sub_id );
 
 							do_action( 'fmwp_after_delete_reply', $sub_id );
@@ -592,7 +583,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 								if ( ! empty( $subsub_replies ) ) {
 									foreach ( $subsub_replies as $subsub_id ) {
-										//$replies_delta--;
 										wp_delete_post( $subsub_id );
 
 										do_action( 'fmwp_after_delete_reply', $subsub_id );
@@ -601,8 +591,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 							}
 						}
 					}
-
-					//update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
 
 					return [];
 				} elseif ( $sub_delete === 'change_level' ) {
@@ -630,8 +618,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						}
 					}
 
-					//update_post_meta( $topic_id, 'fmwp_count_replies', $replies_count + $replies_delta );
-
 					return $child_replies;
 				}
 			}
@@ -649,12 +635,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function get_replies_by_author( $user_id, $args = [] ) {
 			global $wpdb;
 
-			$post_status = [ 'publish' ];
-
 			$args = array_merge( [
 				'post_type'         => 'fmwp_reply',
 				'posts_per_page'    => -1,
-				'post_status'       => $post_status,
+				'post_status'       => FMWP()->common()->reply()->post_status,
 				'author'            => $user_id,
 				'order'             => 'desc',
 			], $args );
@@ -662,7 +646,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$topic_args = [
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
-				'post_status'       => apply_filters( 'fmwp_topics_statuses_query', [ 'publish', 'fmwp_locked' ] ),
+				'post_status'       => FMWP()->common()->topic()->post_status,
 				'fields'            => 'ids',
 			];
 
@@ -693,6 +677,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				];
 			}
 
+			$topic_args['suppress_filters'] = false;
+
+			$topic_args = apply_filters( 'fmwp_get_topics_arguments', $topic_args );
+
 			$topics = get_posts( $topic_args );
 
 			if ( empty( $topics ) || is_wp_error( $topics ) ) {
@@ -705,6 +693,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				'value'     => $topics,
 				'compare'   => 'IN',
 			];
+
+			$args['suppress_filters'] = false;
 
 			$args = apply_filters( 'fmwp_ajax_get_replies_by_author_args', $args );
 
@@ -771,6 +761,38 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 
 		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool
+		 */
+		function is_locked( $post ) {
+			$locked = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return $locked;
+				}
+			}
+
+			if ( $post->post_type == 'fmwp_reply' ) {
+				$topic_id = $this->get_topic_id( $post->ID );
+
+				if ( FMWP()->common()->topic()->is_locked( $topic_id ) ) {
+					$locked = true;
+				} else {
+					$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+					if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) {
+						$locked = true;
+					}
+				}
+			}
+
+			return $locked;
+		}
+
+
+		/**
 		 *
 		 * @param \WP_Post $reply
 		 * @param int|bool $user_id
@@ -792,11 +814,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( $reply->post_status != 'trash' ) {
 				if ( FMWP()->user()->can_edit_reply( $user_id, $reply ) ) {
 					if ( $reply->post_author == $user_id ) {
-
-						$topic_id = $this->get_topic_id( $reply->ID );
-						$topic = get_post( $topic_id );
-
-						if ( $topic->post_status != 'fmwp_locked' ) {
+						if ( ! $this->is_locked( $reply ) ) {
 							$items = array_merge( $items, [
 								'fmwp-edit-reply' => __( 'Edit reply', 'forumwp' ),
 							] );

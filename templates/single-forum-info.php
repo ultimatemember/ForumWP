@@ -57,7 +57,7 @@ $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class(); ?>
 				the_title( '<h1 class="entry-title">', '</h1>' );
 			} else { ?>
 				<h3>
-					<?php if ( get_post_status( $forum_id ) == 'fmwp_locked' ) { ?>
+					<?php if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) { ?>
 						<span class="fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
 							<i class="fas fa-lock"></i>
 						</span>

@@ -37,20 +37,25 @@
 				<?php } ?>
 			</div>
 		<?php } ?>
+
 		<div class="fmwp-user-card-description">
 			<?php echo nl2br( $fmwp_user_card->description ); ?>
 		</div>
 
 		<span class="fmwp-user-card-stats">
 			<span>
-				<a href="<?php echo FMWP()->user()->get_profile_link( $fmwp_user_card->ID, 'topics' ) ?>" title="<?php esc_attr_e( 'User Topics', 'forumwp' ) ?>">
+				<a href="<?php echo FMWP()->user()->get_profile_link( $fmwp_user_card->ID, 'topics' ) ?>"
+                   title="<?php esc_attr_e( 'User Topics', 'forumwp' ) ?>">
 				<?php $topics = FMWP()->user()->get_topics_count( $fmwp_user_card->ID );
+
 				printf( _n( '%s topic', '%s topics', $topics, 'forumwp' ), $topics ); ?>
 				</a>
 			</span>
 			<span>
-				<a href="<?php echo FMWP()->user()->get_profile_link( $fmwp_user_card->ID, 'replies' ) ?>" title="<?php esc_attr_e( 'User Replies', 'forumwp' ) ?>">
+				<a href="<?php echo FMWP()->user()->get_profile_link( $fmwp_user_card->ID, 'replies' ) ?>"
+                   title="<?php esc_attr_e( 'User Replies', 'forumwp' ) ?>">
 					<?php $replies = FMWP()->user()->get_replies_count( $fmwp_user_card->ID );
+
 					printf( _n( '%s reply', '%s replies', $replies, 'forumwp' ), $replies ); ?>
 				</a>
 			</span>

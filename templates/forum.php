@@ -12,7 +12,7 @@ setup_postdata( $forum_id );
 
 ob_start();
 
-if ( get_post_status( $forum_id ) != 'fmwp_locked' ) {
+if ( ! FMWP()->common()->forum()->is_locked( $forum_id ) ) {
 	if ( is_user_logged_in() ) {
 		if ( FMWP()->user()->can_create_topic( $forum_id ) ) {?>
             <input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ) ?>" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>" />
