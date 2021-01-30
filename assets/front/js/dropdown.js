@@ -1,6 +1,12 @@
 if ( typeof forumwp === 'undefined' )
 	var forumwp = {};
 
+/**
+ * The constructor of the dropdown object
+ * @param   {int|object}        i        The index if called in the "each" loop. The element if called manually.
+ * @param   {object|undefined}  element  The element if called in the "each" loop. Empty if called manually.
+ * @returns {object}                     The dropdown object
+ */
 forumwp.Dropdown = function (i, element) {
 	var self = this;
 
@@ -8,17 +14,7 @@ forumwp.Dropdown = function (i, element) {
 
 	self.data = self.$menu.data();
 
-	self.$element = self.$menu.closest( self.data.element );
-
-	self.hideAll = function () {
-		jQuery('body > div.fmwp-dropdown').remove();
-		jQuery('.fmwp-dropdown-shown').removeClass('fmwp-dropdown-shown').data('fmwp-dropdown-show', false);
-	};
-
-	self.hide = function () {
-		self.$dropdown.remove();
-		self.$element.removeClass('fmwp-dropdown-shown').data('fmwp-dropdown-show', false);
-	}
+	self.$element = self.$menu.closest(self.data.element);
 
 	self.show = function () {
 		self.hideAll();
@@ -26,10 +22,12 @@ forumwp.Dropdown = function (i, element) {
 		/* add dropdown into the <body> */
 		self.$menu = self.$element.find('.fmwp-dropdown');
 		self.$dropdown = self.$menu.clone();
-		self.$dropdown.data('$element', self.$element); /* link dropdown with the element */
-		self.$dropdown.on('click', 'li a', self.itemHandler); /* add handler for menu items */
+		self.$dropdown.data('$element', self.$element);
+		self.$dropdown.on('click', 'li a', self.itemHandler); /* add the handler for menu items */
+		jQuery(window).on('resize', self.updatePosition); /* update the position on window resize */
 		jQuery(document.body).append(self.$dropdown);
 
+		/* trigger event */
 		self.$element.trigger('fmwp_dropdown_render', {
 			dropdown_layout: self.$dropdown,
 			trigger: self.data.trigger,
@@ -38,17 +36,26 @@ forumwp.Dropdown = function (i, element) {
 		});
 
 		/* set styles and show */
-		self.$dropdown.css(self.getPosition()).show();
-
-		self.$element.data('fmwp-dropdown-show', true).addClass('fmwp-dropdown-shown');
+		self.$dropdown.css(self.calculatePosition()).show();
+		self.$element.addClass('fmwp-dropdown-shown').data('fmwp-dropdown-show', true);
 	};
 
-	self.getPosition = function () {
+	self.hide = function () {
+		self.$dropdown.remove();
+		self.$element.removeClass('fmwp-dropdown-shown').data('fmwp-dropdown-show', false);
+	}
+
+	self.hideAll = function () {
+		jQuery('body > div.fmwp-dropdown').remove();
+		jQuery('.fmwp-dropdown-shown').removeClass('fmwp-dropdown-shown').data('fmwp-dropdown-show', false);
+	};
+
+	self.calculatePosition = function () {
 		var offset = self.$element.offset(),
-						rect = self.$element.get(0).getBoundingClientRect(),
-						height = self.$dropdown.innerHeight() || 150,
-						width = self.data.width || 150,
-						place = '';
+				rect = self.$element.get(0).getBoundingClientRect(),
+				height = self.$dropdown.innerHeight() || 150,
+				width = self.data.width || 150,
+				place = '';
 
 		var css = {
 			position: 'absolute',
@@ -76,20 +83,29 @@ forumwp.Dropdown = function (i, element) {
 		/* border */
 		switch ( place ) {
 			case 'bottom-right':
-				css.borderTopLeftRadius = '0px';
+				css.borderRadius = '0px 5px 5px 5px';
 				break;
 			case 'bottom-left':
-				css.borderTopRightRadius = '0px';
+				css.borderRadius = '5px 0px 5px 5px';
 				break;
 			case 'top-right':
-				css.borderBottomLeftRadius = '0px';
+				css.borderRadius = '5px 5px 5px 0px';
 				break;
 			case 'top-left':
-				css.borderBottomRightRadius = '0px';
+				css.borderRadius = '5px 5px 0px 5px';
 				break;
 		}
 
 		return css;
+	};
+
+	self.updatePosition = function () {
+		if ( self.$dropdown.is(':visible') ) {
+			self.$dropdown.hide();
+			setTimeout(function () { /* we must wait until the browser rebuild the page */
+				self.$dropdown.css(self.calculatePosition()).show();
+			}, 20);
+		}
 	};
 
 	self.itemHandler = function (e) {
@@ -124,6 +140,6 @@ forumwp.Dropdown = function (i, element) {
 };
 
 
-jQuery(document).ready(function ($) {
-	$('.fmwp-dropdown').each(forumwp.Dropdown);
+jQuery(document).on('ready', function () {
+	jQuery('.fmwp-dropdown').each(forumwp.Dropdown);
 });
