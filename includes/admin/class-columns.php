@@ -46,6 +46,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 			add_filter( 'views_edit-fmwp_forum', [ $this, 'add_locked_forum_folder' ], 10, 1 );
 			add_filter( 'views_edit-fmwp_topic', [ $this, 'add_locked_topic_folder' ], 10, 1 );
+			add_action( 'pre_get_posts', [ &$this, 'locked_posts' ], 10, 1 );
 		}
 
 
@@ -95,9 +96,11 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				'post_type'         => 'fmwp_forum',
 				'posts_per_page'    => -1,
 				'meta_query'        => [
-					'key'       => 'fmwp_locked',
-					'value'     => true,
-					'compare'   => '=',
+					[
+						'key'       => 'fmwp_locked',
+						'value'     => true,
+						'compare'   => '=',
+					]
 				],
 				'fields'            => 'ids',
 			] );
@@ -125,9 +128,11 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				'post_type'         => 'fmwp_topic',
 				'posts_per_page'    => -1,
 				'meta_query'        => [
-					'key'       => 'fmwp_locked',
-					'value'     => true,
-					'compare'   => '=',
+					[
+						'key'       => 'fmwp_locked',
+						'value'     => true,
+						'compare'   => '=',
+					]
 				],
 				'fields'            => 'ids',
 			] );
@@ -142,6 +147,50 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			$views['fmwp_locked'] = '<a href="edit.php?post_type=fmwp_topic&post_status=fmwp_locked" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Locked', 'forumwp' ) . ' <span class="count">(' . $locked_topics . ')</span></a>';
 
 			return $views;
+		}
+
+
+		/**
+		 * @param $query
+		 */
+		function locked_posts( $query ) {
+			global $pagenow;
+
+			if ( ! $query->is_admin ) {
+				return;
+			}
+
+			if ( $pagenow !== 'edit.php' ) {
+				return;
+			}
+
+			if ( $query->query['post_type'] !== 'fmwp_forum' && $query->query['post_type'] !== 'fmwp_topic' ) {
+				return;
+			}
+
+			if ( isset( $_GET['post_status'] ) && 'fmwp_locked' == $_GET['post_status'] ) {
+				if ( ! isset( $query->query_vars['meta_query'] ) ) {
+					$query->query_vars['meta_query'] = [];
+					$query->query_vars['meta_query']['relation'] = 'AND';
+				}
+
+				if ( ! isset( $query->query['meta_query'] ) ) {
+					$query->query['meta_query'] = [];
+					$query->query['meta_query']['relation'] = 'AND';
+				}
+
+				$query->query_vars['meta_query'][] = [
+					'key'       => 'fmwp_locked',
+					'value'     => true,
+					'compare'   => '=',
+				];
+
+				$query->query['meta_query'][] = [
+					'key'       => 'fmwp_locked',
+					'value'     => true,
+					'compare'   => '=',
+				];
+			}
 		}
 
 
