@@ -262,7 +262,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			ob_start(); ?>
 
 			<p>
-				<?php __( 'ForumWP - We have made some changes to ForumWP and launched a free version of the plugin. If you are were using ForumWP prior to this update you will need to install <a href="https://forumwpplugin.com/addons/forumwp-pro/">ForumWP - Pro</a> as the basic modules are not available in the free version. In order to continue using the modules that extend the functionality of the free plugin, please install ForumWP - Pro. <a href="https://forumwpplugin.com/topic/changes-to-forumwp/">details</a>.', 'forumwp' ); ?>
+				<?php _e( 'ForumWP - We have made some changes to ForumWP and launched a free version of the plugin. If you are were using ForumWP prior to this update you will need to install <a href="https://forumwpplugin.com/addons/forumwp-pro/">ForumWP - Pro</a> as the basic modules are not available in the free version. In order to continue using the modules that extend the functionality of the free plugin, please install ForumWP - Pro. <a href="https://forumwpplugin.com/topic/changes-to-forumwp/">details</a>.', 'forumwp' ); ?>
 			</p>
 
 			<?php $message = ob_get_clean();
@@ -283,7 +283,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 				ob_start(); ?>
 
                 <p>
-					<?php printf( __( '<strong>%s version %s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%s %s</strong>.<br />Please visit <a href="%s">"Upgrade"</a> page and run the upgrade process.', 'forumwp' ), fmwp_plugin_name, fmwp_version, fmwp_plugin_name, fmwp_version, $url ); ?>
+					<?php printf( __( '<strong>%s version %s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%s %s</strong>.<br />Please visit "<a href="%s">Upgrade</a>" page and run the upgrade process.', 'forumwp' ), fmwp_plugin_name, fmwp_version, fmwp_plugin_name, fmwp_version, $url ); ?>
                 </p>
 
                 <p>

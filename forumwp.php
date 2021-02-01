@@ -70,3 +70,30 @@ if ( ! function_exists( 'fmwp_check_dependencies' ) ) {
 }
 
 add_action( 'plugins_loaded', 'fmwp_check_dependencies', -21 );
+
+
+if ( ! function_exists( 'fmwp_activation' ) ) {
+	function fmwp_activation() {
+		require_once 'includes/class-functions.php';
+		require_once 'includes/class-init.php';
+
+		//run
+		FMWP()->install()->activation();
+	}
+}
+
+register_activation_hook( fmwp_plugin, 'fmwp_activation' );
+
+
+if ( ! function_exists( 'fmwp_maybe_network_activation' ) ) {
+	function fmwp_maybe_network_activation() {
+		require_once 'includes/class-functions.php';
+		require_once 'includes/class-init.php';
+
+		//run
+		FMWP()->install()->maybe_network_activation();
+	}
+}
+if ( is_multisite() && ! defined( 'DOING_AJAX' ) ) {
+	add_action( 'wp_loaded', 'fmwp_maybe_network_activation' );
+}

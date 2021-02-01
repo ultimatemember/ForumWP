@@ -111,7 +111,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 			spl_autoload_register( [ $this, 'fmwp__autoloader' ] );
 
 			if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-				$this->activation();
 				$this->includes();
 			}
 		}
@@ -175,17 +174,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 
 		/**
-		 * @since 2.0
-		 */
-		function activation() {
-			register_activation_hook( fmwp_plugin, [ $this->install(), 'activation' ] );
-			if ( is_multisite() && ! defined( 'DOING_AJAX' ) ) {
-				add_action( 'wp_loaded', [ $this->install(), 'maybe_network_activation' ] );
-			}
-		}
-
-
-		/**
 		 * Include required core files used in admin and on the frontend.
 		 *
 		 * @since 1.0
@@ -204,31 +192,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 			} elseif ( $this->is_request( 'frontend' ) ) {
 				$this->frontend()->includes();
 			}
-
-
-
-//			$this->common();
-//			$this->rewrite();
-//
-//			$this->topic();
-//			$this->reply();
-//
-//			if ( $this->is_request( 'ajax' ) ) {
-//				FMWP()->admin()->ajax_hooks();
-//				FMWP()->ajax_hooks();
-//				FMWP()->admin()->columns();
-//				FMWP()->shortcodes();
-//			} elseif ( $this->is_request( 'admin' ) ) {
-//				FMWP()->admin()->menu();
-//				FMWP()->admin()->metabox();
-//				FMWP()->admin()->enqueue();
-//				FMWP()->admin()->actions();
-//				FMWP()->admin()->notices();
-//				FMWP()->admin()->columns();
-//			} elseif ( $this->is_request( 'frontend' ) ) {
-//				FMWP()->enqueue();
-//				FMWP()->shortcodes();
-//			}
 		}
 
 

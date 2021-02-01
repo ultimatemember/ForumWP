@@ -47,6 +47,16 @@ $fields = [
 		'value'     => $post->post_status,
 	],
 	[
+		'id'        => 'fmwp_locked',
+		'type'      => 'select',
+		'label'     => __( 'Is Locked?', 'forumwp' ),
+		'options'   => [
+			'0' => __( 'No', 'forumwp' ),
+			'1' => __( 'Yes', 'forumwp' ),
+		],
+		'value'     => get_post_meta( $post->ID, 'fmwp_locked', true ),
+	],
+	[
 		'id'        => 'fmwp_forum',
 		'type'      => 'select',
 		'label'     => __( 'Forum', 'forumwp' ),

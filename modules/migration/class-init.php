@@ -585,10 +585,14 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		function migrate_topic( $topic ) {
 
 			$post_status = $topic->post_status;
-			if ( $topic->post_status == 'closed' ) {
-				$post_status = 'fmwp_locked';
-			} elseif ( $topic->post_status == 'spam' ) {
+			if ( $topic->post_status == 'spam' ) {
 				$post_status = 'fmwp_spam';
+			}
+
+			if ( $topic->post_status == 'closed' ) {
+				$is_locked = true;
+			} else {
+				$is_locked = false;
 			}
 
 			$last_update = strtotime( get_post_meta( $topic->ID, '_bbp_last_active_time', true ) );
@@ -629,6 +633,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'post_modified'     => $topic->post_modified,
 				'post_modified_gmt' => $topic->post_modified_gmt,
 				'meta_input'        => [
+					'fmwp_locked'           => $is_locked,
 					'fmwp_last_update'      => $last_update,
 					'fmwp_views'            => 0,
 					'fmwp_forum'            => $parent_forum,

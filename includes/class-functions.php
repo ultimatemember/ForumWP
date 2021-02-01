@@ -402,14 +402,6 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 */
 		function get_post_statuses() {
 			$order_statuses = apply_filters( 'fmwp_custom_post_statuses', [
-				'fmwp_locked'   => [
-					'label'                     => _x( 'Locked', 'Locked status', 'forumwp' ),
-					'public'                    => true,
-					'exclude_from_search'       => false,
-					'show_in_admin_all_list'    => true,
-					'show_in_admin_status_list' => true,
-					'label_count'               => _n_noop( 'Locked <span class="count">(%s)</span>', 'Locked <span class="count">(%s)</span>', 'forumwp' ),
-				],
 				'fmwp_spam'     => [
 					'label'                     => _x( 'Spam', 'Spam status', 'forumwp' ),
 					'public'                    => false,

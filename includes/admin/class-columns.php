@@ -43,6 +43,9 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			add_filter( 'views_edit-fmwp_reply', [ &$this, 'add_reported_reply_folder' ], 10, 1 );
 			add_filter( 'views_edit-fmwp_topic', [ &$this, 'add_reported_topic_folder' ], 10, 1 );
 			add_filter( 'post_row_actions', [ &$this, 'row_actions' ], 10, 2 );
+
+			add_filter( 'views_edit-fmwp_forum', [ $this, 'add_locked_forum_folder' ], 10, 1 );
+			add_filter( 'views_edit-fmwp_topic', [ $this, 'add_locked_topic_folder' ], 10, 1 );
 		}
 
 
@@ -78,6 +81,66 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			if ( ! empty( $reported_replies ) ) {
 				$views['fmwp_reported'] = '<a href="edit.php?post_type=fmwp_reply&post_status=fmwp_reported" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Reported', 'forumwp' ) . ' <span class="count">(' . $reported_replies . ')</span></a>';
 			}
+			return $views;
+		}
+
+
+		/**
+		 * @param array $views
+		 *
+		 * @return array
+		 */
+		function add_locked_forum_folder( $views ) {
+			$locked_forums = get_posts( [
+				'post_type'         => 'fmwp_forum',
+				'posts_per_page'    => -1,
+				'meta_query'        => [
+					'key'       => 'fmwp_locked',
+					'value'     => true,
+					'compare'   => '=',
+				],
+				'fields'            => 'ids',
+			] );
+
+			if ( ! empty( $locked_forums ) && ! is_wp_error( $locked_forums ) ) {
+				$locked_forums = count( $locked_forums );
+			} else {
+				return $views;
+			}
+
+			$current = isset( $_GET['post_status'] ) && 'fmwp_locked' == $_GET['post_status'];
+			$views['fmwp_locked'] = '<a href="edit.php?post_type=fmwp_forum&post_status=fmwp_locked" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Locked', 'forumwp' ) . ' <span class="count">(' . $locked_forums . ')</span></a>';
+
+			return $views;
+		}
+
+
+		/**
+		 * @param array $views
+		 *
+		 * @return array
+		 */
+		function add_locked_topic_folder( $views ) {
+			$locked_topics = get_posts( [
+				'post_type'         => 'fmwp_topic',
+				'posts_per_page'    => -1,
+				'meta_query'        => [
+					'key'       => 'fmwp_locked',
+					'value'     => true,
+					'compare'   => '=',
+				],
+				'fields'            => 'ids',
+			] );
+
+			if ( ! empty( $locked_topics ) && ! is_wp_error( $locked_topics ) ) {
+				$locked_topics = count( $locked_topics );
+			} else {
+				return $views;
+			}
+
+			$current = isset( $_GET['post_status'] ) && 'fmwp_locked' == $_GET['post_status'];
+			$views['fmwp_locked'] = '<a href="edit.php?post_type=fmwp_topic&post_status=fmwp_locked" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Locked', 'forumwp' ) . ' <span class="count">(' . $locked_topics . ')</span></a>';
+
 			return $views;
 		}
 
@@ -167,12 +230,14 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				}
 			} elseif ( $post->post_type == 'fmwp_forum' ) {
 				if ( FMWP()->common()->forum()->is_locked( $post ) && ( ! isset( $_GET['post_status'] ) || 'fmwp_locked' != $_GET['post_status'] ) ) {
-					$post_states['fmwp_status'] = __( 'Locked', 'forumwp' );
+					$post_states['fmwp_locked'] = __( 'Locked', 'forumwp' );
 				}
 			} elseif ( $post->post_type == 'fmwp_topic' ) {
 				if ( FMWP()->common()->topic()->is_locked( $post ) && ( ! isset( $_GET['post_status'] ) || 'fmwp_locked' != $_GET['post_status'] ) ) {
-					$post_states['fmwp_status'] = __( 'Locked', 'forumwp' );
-				} elseif ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
+					$post_states['fmwp_locked'] = __( 'Locked', 'forumwp' );
+				}
+
+				if ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
 					$post_states['fmwp_status'] = __( 'Spam', 'forumwp' );
 				}
 

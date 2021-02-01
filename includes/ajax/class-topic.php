@@ -256,7 +256,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 					'pending'   => 'pending',
 					'trash'     => 'trash',
 					'spam'      => 'fmwp_spam',
-					'locked'    => 'fmwp_locked',
+//					'locked'    => 'fmwp_locked',
 				];
 
 				$status = sanitize_key( $_REQUEST['status'] );

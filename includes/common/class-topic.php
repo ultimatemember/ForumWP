@@ -154,27 +154,23 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			if ( $post->post_type == 'fmwp_topic' ) {
-				if ( $post->post_status == 'fmwp_locked' ) {
-					$locked = true;
-				} else {
-					$forum_id = $this->get_forum_id( $post->ID );
-					if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) {
-						$locked = true;
-					}
-				}
+				$is_locked = get_post_meta( $post->ID, 'fmwp_locked', true );
+				$locked = ! empty( $is_locked );
 			}
 
 			return $locked;
 		}
 
 
+		/**
+		 *
+		 */
 		function init_variables() {
 			$this->statuses = apply_filters( 'fmwp_topic_statuses', [
-				'publish'       => __( 'Open', 'forumwp' ),
-				'fmwp_locked'   => __( 'Locked', 'forumwp' ),
-				'pending'       => __( 'Pending', 'forumwp' ),
-				'fmwp_spam'     => __( 'Spam', 'forumwp' ),
-				'trash'         => __( 'Trash', 'forumwp' ),
+				'publish'   => __( 'Open', 'forumwp' ),
+				'pending'   => __( 'Pending', 'forumwp' ),
+				'fmwp_spam' => __( 'Spam', 'forumwp' ),
+				'trash'     => __( 'Trash', 'forumwp' ),
 			] );
 
 			$this->types = [
@@ -1123,33 +1119,42 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 
 		/**
-		 * @param \WP_Post $topic
+		 * @param int $topic_id
 		 */
-		function lock( $topic ) {
+		function lock( $topic_id ) {
+			$post = get_post( $topic_id );
 
-		    if ( $this->is_locked( $topic ) ) {
-		        return;
-            }
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return;
+			}
 
-			wp_update_post( [
-				'ID'            => $topic->ID,
-				'post_status'   => 'fmwp_locked',
-			] );
+			if ( $this->is_locked( $post ) ) {
+				return;
+			}
+
+			update_post_meta( $topic_id, 'fmwp_locked', true );
+
+			do_action( 'fmwp_after_lock_topic', $topic_id );
 		}
 
 
 		/**
-		 * @param \WP_Post $topic
+		 * @param int $topic_id
 		 */
-		function unlock( $topic ) {
-			if ( ! $this->is_locked( $topic ) ) {
+		function unlock( $topic_id ) {
+			$post = get_post( $topic_id );
+
+			if ( empty( $post ) || is_wp_error( $post ) ) {
 				return;
 			}
 
-			wp_update_post( [
-				'ID'            => $topic->ID,
-				'post_status'   => 'publish',
-			] );
+			if ( ! $this->is_locked( $post ) ) {
+				return;
+			}
+
+			update_post_meta( $topic_id, 'fmwp_locked', false );
+
+			do_action( 'fmwp_after_unlock_topic', $topic_id );
 		}
 	}
 }
