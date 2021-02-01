@@ -176,7 +176,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 				}
 				closedir( $handle );
 
-				usort( $update_versions, array( &$this, 'version_compare_sort' ) );
+				usort( $update_versions, [ &$this, 'version_compare_sort' ] );
 			}
 
 			return $update_versions;
@@ -298,7 +298,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 							});
 						}, fmwp_request_throttle );
 					} else {
-						window.location = '<?php echo add_query_arg( array( 'page' => 'forumwp-settings', 'msg' => 'updated' ), admin_url( 'admin.php' ) ) ?>'
+						window.location = '<?php echo add_query_arg( [ 'page' => 'forumwp-settings', 'msg' => 'updated' ], admin_url( 'admin.php' ) ) ?>'
 					}
 
 					return false;
@@ -365,7 +365,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 		 * Parse packages dir for packages files
 		 */
 		function set_update_versions() {
-			$update_versions = array();
+			$update_versions = [];
 			$handle = opendir( $this->packages_dir );
 			if ( $handle ) {
 				while ( false !== ( $filename = readdir( $handle ) ) ) {

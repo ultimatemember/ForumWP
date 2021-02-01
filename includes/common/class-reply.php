@@ -543,8 +543,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function delete( $reply_id, $args = [] ) {
 			$reply = get_post( $reply_id );
 
-			//$replies_delta = 0;
-
 			if ( ! empty( $reply ) && ! is_wp_error( $reply ) ) {
 				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
 

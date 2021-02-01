@@ -924,33 +924,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 
 		/**
-		 * Delete Topic handler
-		 *
-		 * @param $topic_id
-		 */
-		function delete( $topic_id ) {
-			$topic = get_post( $topic_id );
-
-			do_action( 'fmwp_before_delete_topic', $topic_id, $topic );
-
-			if ( ! empty( $topic ) && ! is_wp_error( $topic ) ) {
-				$replies = $this->get_replies( $topic_id );
-
-				foreach ( $replies as $reply_id ) {
-					FMWP()->common()->reply()->delete( $reply_id );
-				}
-
-				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
-				update_post_meta( $forum_id, 'fmwp_last_update', time() );
-
-				wp_delete_post( $topic_id );
-
-				do_action( 'fmwp_after_delete_topic', $topic_id );
-			}
-		}
-
-
-		/**
 		 * @param int $user_id
 		 * @param array $args
 		 *

@@ -32,7 +32,7 @@ function fmwp_upgrade_solved20() {
 
 	include 'solved.php';
 
-	wp_send_json_success( array( 'message' => __( 'Solved posts were upgraded successfully', 'forumwp' ) ) );
+	wp_send_json_success( [ 'message' => __( 'Solved posts were upgraded successfully', 'forumwp' ) ] );
 }
 
 
@@ -48,7 +48,7 @@ function fmwp_upgrade_locked20() {
 
 	update_option( 'fmwp_last_version_upgrade', '2.0' );
 
-	wp_send_json_success( array( 'message' => __( 'Locked forums were upgraded successfully', 'forumwp' ) ) );
+	wp_send_json_success( [ 'message' => __( 'Locked forums were upgraded successfully', 'forumwp' ) ] );
 }
 
 
@@ -61,5 +61,5 @@ function fmwp_upgrade_subscriptions20() {
 	@set_time_limit( 0 );
 
 	include 'subscriptions.php';
-	wp_send_json_success( array( 'message' => __( 'Subscriptions were upgraded successfully', 'forumwp' ) ) );
+	wp_send_json_success( [ 'message' => __( 'Subscriptions were upgraded successfully', 'forumwp' ) ] );
 }

@@ -136,13 +136,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				'relation'  => 'AND',
 			];
 
-			if ( is_user_logged_in() ) {
-				$query_args['meta_query'][] = [
-					'key'       => 'fmwp_visibility',
-					'value'     => 'hidden',
-					'compare'   => '!=',
-				];
-			} else {
+			if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_forums_all' ) ) {
 				$query_args['meta_query'][] = [
 					'key'       => 'fmwp_visibility',
 					'value'     => 'public',

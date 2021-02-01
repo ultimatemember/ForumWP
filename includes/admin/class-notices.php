@@ -278,7 +278,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		function need_upgrade() {
 			if ( ! empty( FMWP()->admin()->upgrade()->necessary_packages ) ) {
 
-				$url = add_query_arg( array( 'page' => 'fmwp_upgrade' ), admin_url( 'admin.php' ) );
+				$url = add_query_arg( [ 'page' => 'fmwp_upgrade' ], admin_url( 'admin.php' ) );
 
 				ob_start(); ?>
 
@@ -293,17 +293,17 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 				<?php $message = ob_get_clean();
 
-				$this->add( 'upgrade', array(
+				$this->add( 'upgrade', [
 					'class'     => 'error',
 					'message'   => $message,
-				), 4 );
+				], 4 );
 			} else {
 				if ( isset( $_GET['msg'] ) && 'updated' == sanitize_key( $_GET['msg'] ) ) {
 					if ( isset( $_GET['page'] ) && 'forumwp-settings' == sanitize_key( $_GET['page'] ) ) {
-						$this->add( 'settings_upgrade', array(
+						$this->add( 'settings_upgrade', [
 							'class'     => 'updated',
 							'message'   => '<p>' . sprintf( __( '<strong>%s %s</strong> Successfully Upgraded', 'forumwp' ), fmwp_plugin_name, fmwp_version ) . '</p>',
-						), 4 );
+						], 4 );
 					}
 				}
 			}

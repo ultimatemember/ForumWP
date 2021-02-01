@@ -48,7 +48,19 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		function delete_sub_posts( $post_id, $post ) {
 			if ( $post->post_type == 'fmwp_forum' ) {
 
-				$topic_ids = $this->forum()->get_topics( $post_id );
+				$topic_ids = get_posts( [
+					'post_type'         => 'fmwp_topic',
+					'posts_per_page'    => -1,
+					'post_status'       => [ 'any', 'trash' ],
+					'meta_query'        => [
+						[
+							'key'   => 'fmwp_forum',
+							'value' => $post_id,
+						],
+					],
+					'fields'            => 'ids',
+				] );
+
 				if ( ! empty( $topic_ids ) ) {
 					foreach ( $topic_ids as $topic_id ) {
 						wp_delete_post( $topic_id, true );
@@ -57,6 +69,9 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			}
 
 			if ( $post->post_type == 'fmwp_topic' ) {
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $post->ID );
+				update_post_meta( $forum_id, 'fmwp_last_update', time() );
+
 				$replies_ids = $this->topic()->get_replies( $post_id );
 				if ( ! empty( $replies_ids ) ) {
 					foreach ( $replies_ids as $reply_id ) {
