@@ -151,7 +151,7 @@ if ( post_password_required( $topic ) ) {
 					 data-trashed="<?php echo ( FMWP()->common()->topic()->is_trashed( $fmwp_topic['id'] ) ) ? 1 : 0 ?>"
 					 data-locked="<?php echo ( FMWP()->common()->topic()->is_locked( $fmwp_topic['id'] ) ) ? 1 : 0 ?>"
 					 data-pinned="<?php echo ( FMWP()->common()->topic()->is_pinned( $fmwp_topic['id'] ) ) ? 1 : 0 ?>">
-					<div class="fmwp-topic-base-header">
+					<div class="fmwp-topic-base-header<?php if ( !( is_user_logged_in() && count( $topic_dropdown_items ) > 0 ) ) { ?> fmwp-topic-no-actions<?php } ?>">
 						<div class="fmwp-topic-avatar">
 							<a href="<?php echo FMWP()->user()->get_profile_link( $topic->post_author ) ?>" data-fmwp_tooltip="<?php echo esc_attr( FMWP()->user()->generate_card( $topic->post_author ) ) ?>" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
 								<?php echo FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60 ) ?>
@@ -191,13 +191,13 @@ if ( post_password_required( $topic ) ) {
 									</span>
 								</span>
 
-								<span class="fmwp-topic-top-actions">
-									<?php if ( is_user_logged_in() && count( $topic_dropdown_items ) > 0 ) { ?>
+								<?php if ( is_user_logged_in() && count( $topic_dropdown_items ) > 0 ) { ?>
+									<span class="fmwp-topic-top-actions">
 										<span class="fmwp-topic-top-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
 											<i class="fas fa-angle-down"></i>
 										</span>
-									<?php } ?>
-								</span>
+									</span>
+								<?php } ?>
 							</div>
 							<div class="fmwp-topic-data-content">
 								<?php echo $topic->post_content; ?>

@@ -105,6 +105,14 @@
           .#{$topic}data-content
             width: 100%
             word-wrap: break-word
+        &.#{$topic}no-actions
+          .#{$topic}data
+            .#{$topic}data-top
+              .#{$topic}data-head
+                width: 100%
+                .#{$topic}subdata
+                  padding: 0 0 0 10px
+
       .#{$topic}base-footer
         +flex( row, space-between, baseline, nowrap )
         width: 100%

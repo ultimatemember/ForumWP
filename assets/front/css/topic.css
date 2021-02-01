@@ -333,6 +333,10 @@
         .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-header .fmwp-topic-data .fmwp-topic-data-content {
           width: 100%;
           word-wrap: break-word; }
+      .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-header.fmwp-topic-no-actions .fmwp-topic-data .fmwp-topic-data-top .fmwp-topic-data-head {
+        width: 100%; }
+        .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-header.fmwp-topic-no-actions .fmwp-topic-data .fmwp-topic-data-top .fmwp-topic-data-head .fmwp-topic-subdata {
+          padding: 0 0 0 10px; }
     .fmwp-topic-main-wrapper .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-footer {
       display: flex;
       flex-direction: row;
