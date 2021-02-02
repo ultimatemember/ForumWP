@@ -47,10 +47,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 == Changelog ==
 
 = 2.0: November xx, 2020 =
-
-
-
-= 1.0.8: April 1, 2020 =
+= 1.0.8: February 2, 2021 =
 
 * Added: Migration module to migrate bbPress to ForumWP
 * Added: Hooks for customize forums list columns' title
