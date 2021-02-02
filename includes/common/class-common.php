@@ -66,9 +66,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						wp_delete_post( $topic_id, true );
 					}
 				}
-			}
-
-			if ( $post->post_type == 'fmwp_topic' ) {
+			} elseif ( $post->post_type == 'fmwp_topic' ) {
 				$forum_id = FMWP()->common()->topic()->get_forum_id( $post->ID );
 				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
@@ -89,6 +87,47 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				if ( ! empty( $replies_ids ) ) {
 					foreach ( $replies_ids as $reply_id ) {
 						wp_delete_post( $reply_id, true );
+					}
+				}
+			} elseif ( $post->post_type == 'fmwp_reply' ) {
+				$topic_id = get_post_meta( $post->ID, 'fmwp_topic', true );
+
+				update_post_meta( $topic_id, 'fmwp_last_update', time() );
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+				update_post_meta( $forum_id, 'fmwp_last_update', time() );
+
+				$sub_delete = FMWP()->options()->get( 'reply_delete' );
+				if ( $sub_delete === 'sub_delete' ) {
+					$child_replies = get_posts( [
+						'post_parent'       => $post->ID,
+						'post_type'         => 'fmwp_reply',
+						'posts_per_page'    => -1,
+						'post_status'       => [ 'any', 'trash' ],
+						'fields'            => 'ids',
+					] );
+
+					if ( ! empty( $child_replies ) ) {
+						foreach ( $child_replies as $sub_id ) {
+							wp_delete_post( $sub_id, true );
+						}
+					}
+				} elseif ( $sub_delete === 'change_level' ) {
+					$request = [
+						'post_parent'       => $post->ID,
+						'post_type'         => 'fmwp_reply',
+						'posts_per_page'    => -1,
+						'post_status'       => [ 'any', 'trash' ],
+						'fields'            => 'ids',
+					];
+					$child_replies = get_posts( $request );
+
+					if ( ! empty( $child_replies ) ) {
+						foreach ( $child_replies as $sub_id ) {
+							wp_update_post( [
+								'ID'            => $sub_id,
+								'post_parent'   => $post->post_parent,
+							] );
+						}
 					}
 				}
 			}

@@ -543,56 +543,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		function delete( $reply_id, $args = [] ) {
 			$reply = get_post( $reply_id );
 
+			$child_replies = [];
+
 			if ( ! empty( $reply ) && ! is_wp_error( $reply ) ) {
-				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
-
-				update_post_meta( $topic_id, 'fmwp_last_update', time() );
-				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
-				update_post_meta( $forum_id, 'fmwp_last_update', time() );
-
-				wp_delete_post( $reply_id );
-
-				do_action( 'fmwp_after_delete_reply', $reply_id );
-
 				$sub_delete = FMWP()->options()->get( 'reply_delete' );
-				if ( $sub_delete === 'sub_delete' ) {
-					$child_replies = get_posts( [
-						'post_parent'       => $reply_id,
-						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => -1,
-						'post_status'       => [ 'any', 'trash' ],
-						'fields'            => 'ids',
-					] );
 
-					if ( ! empty( $child_replies ) ) {
-						foreach ( $child_replies as $sub_id ) {
-							wp_delete_post( $sub_id );
-
-							do_action( 'fmwp_after_delete_reply', $sub_id );
-
-							if ( empty( $reply->post_parent ) ) {
-								$subsub_replies = get_posts( [
-									'post_parent'       => $sub_id,
-									'post_type'         => 'fmwp_reply',
-									'posts_per_page'    => -1,
-									'post_status'       => [ 'any', 'trash' ],
-									'fields'            => 'ids',
-								] );
-
-								if ( ! empty( $subsub_replies ) ) {
-									foreach ( $subsub_replies as $subsub_id ) {
-										wp_delete_post( $subsub_id );
-
-										do_action( 'fmwp_after_delete_reply', $subsub_id );
-									}
-								}
-							}
-						}
-					}
-
-					return [];
-				} elseif ( $sub_delete === 'change_level' ) {
-
+				if ( $sub_delete === 'change_level' ) {
 					$request = [
 						'post_parent'       => $reply_id,
 						'post_type'         => 'fmwp_reply',
@@ -607,20 +563,15 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					}
 					$child_replies = get_posts( $request );
 
-					if ( ! empty( $child_replies ) ) {
-						foreach ( $child_replies as $sub_id ) {
-							wp_update_post( [
-								'ID'            => $sub_id,
-								'post_parent'   => $reply->post_parent,
-							] );
-						}
+					if ( empty( $child_replies ) ) {
+						$child_replies = [];
 					}
-
-					return $child_replies;
 				}
+
+				wp_delete_post( $reply_id, true );
 			}
 
-			return [];
+			return $child_replies;
 		}
 
 
