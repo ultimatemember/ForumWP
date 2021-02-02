@@ -259,7 +259,60 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return bool
 		 */
 		function can_view_reply( $user_id, $reply_id ) {
-			return apply_filters( 'fmwp_user_can_view_reply', true, $user_id, $reply_id );
+			$can_view = true;
+
+			$reply = get_post( $reply_id );
+
+			$topic_id = FMWP()->common()->reply()->get_topic_id( $reply_id );
+			$topic = get_post( $topic_id );
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+			$forum = get_post( $forum_id );
+
+			if ( $forum->post_status !== 'publish' ) {
+				$can_view = false;
+				if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( $forum->post_status == 'pending' || $forum->post_status == 'private' ) {
+						$can_view = true;
+					}
+				} else {
+					if ( $forum->post_status == 'pending' && $forum->post_author == $user_id ) {
+						$can_view = true;
+					}
+				}
+			}
+
+			if ( $can_view ) {
+				if ( $topic->post_status !== 'publish' ) {
+					$can_view = false;
+					if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+						if ( $topic->post_status == 'pending' || $topic->post_status == 'private' ) {
+							$can_view = true;
+						}
+					} else {
+						if ( $topic->post_status == 'pending' && $topic->post_author == $user_id ) {
+							$can_view = true;
+						}
+					}
+				}
+			}
+
+			if ( $can_view ) {
+				if ( $reply->post_status !== 'publish' ) {
+					$can_view = false;
+					if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+						if ( $reply->post_status == 'pending' || $reply->post_status == 'trash' || $reply->post_status == 'fmwp_spam' ) {
+							$can_view = true;
+						}
+					} else {
+						if ( $reply->post_status == 'pending' && $reply->post_author == $user_id ) {
+							$can_view = true;
+						}
+					}
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_view_reply', $can_view, $user_id, $reply_id );
 		}
 
 

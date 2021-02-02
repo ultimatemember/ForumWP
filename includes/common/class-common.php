@@ -366,7 +366,53 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				foreach ( $users as $user_id ) {
 					$userdata = get_userdata( $user_id );
 
-					$send = apply_filters( 'fmwp_send_mention_email', true, $post_id, $post );
+					$send = true;
+
+					if ( $post->post_type == 'fmwp_reply' ) {
+						$topic_id = FMWP()->common()->reply()->get_topic_id( $post_id );
+						$topic = get_post( $topic_id );
+
+						$send = FMWP()->user()->can_view_reply( $user_id, $post_id );
+
+					} elseif ( $post->post_type == 'fmwp_topic' ) {
+						$topic_id = $post_id;
+						$topic = $post;
+
+						$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+						$forum = get_post( $forum_id );
+
+						if ( $forum->post_status !== 'publish' ) {
+							$send = false;
+							if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+								if ( $forum->post_status == 'pending' || $forum->post_status == 'private' ) {
+									$send = true;
+								}
+							}
+						}
+
+						if ( $send ) {
+							if ( $post->post_status !== 'publish' ) {
+								$send = false;
+								if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+									if ( $post->post_status == 'pending' || $post->post_status == 'private' ) {
+										$send = true;
+									}
+								}
+							}
+						}
+
+					} elseif ( $post->post_type == 'fmwp_forum' ) {
+						if ( $post->post_status !== 'publish' ) {
+							$send = false;
+							if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+								if ( $post->post_status == 'pending' || $post->post_status == 'private' ) {
+									$send = true;
+								}
+							}
+						}
+					}
+
+					$send = apply_filters( 'fmwp_send_mention_email', $send, $post_id, $post );
 					if ( $send ) {
 						FMWP()->common()->mail()->send( $userdata->user_email, 'mention', [
 							'topic_url'     => get_permalink( $topic_id ),
