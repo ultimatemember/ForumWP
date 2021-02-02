@@ -653,6 +653,18 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			if ( empty( $forum_ids ) ) {
 				return [];
+			} else {
+				foreach ( $forum_ids as $k => $forum_id ) {
+					if ( post_password_required( $forum_id ) ) {
+						unset( $forum_ids[ $k ] );
+					}
+				}
+
+				$forum_ids = array_values( $forum_ids );
+
+				if ( empty( $forum_ids ) ) {
+					return [];
+				}
 			}
 
 			$topic_args = [
@@ -676,6 +688,18 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			if ( empty( $topics ) || is_wp_error( $topics ) ) {
 				return [];
+			} else {
+				foreach ( $topics as $k => $topic_id ) {
+					if ( post_password_required( $topic_id ) ) {
+						unset( $topics[ $k ] );
+					}
+				}
+
+				$topics = array_values( $topics );
+
+				if ( empty( $topics ) ) {
+					return [];
+				}
 			}
 
 			$args = array_merge( [

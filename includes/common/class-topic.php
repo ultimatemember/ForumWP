@@ -747,30 +747,38 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					$stats = apply_filters( 'fmwp_calculate_topic_stats', 0, $topic_id, $key );
 					break;
 				case 'replies':
-					$args = [
-						'post_type'         => 'fmwp_reply',
-						'posts_per_page'    => -1,
-						'post_status'       => FMWP()->common()->reply()->post_status,
-						'meta_key'          => 'fmwp_topic',
-						'meta_value'        => $topic_id,
-						'fields'            => 'ids',
-					];
+					if ( post_password_required( $topic_id ) ) {
+						$stats = 0;
+					} else {
+						$args = [
+							'post_type'         => 'fmwp_reply',
+							'posts_per_page'    => -1,
+							'post_status'       => FMWP()->common()->reply()->post_status,
+							'meta_key'          => 'fmwp_topic',
+							'meta_value'        => $topic_id,
+							'fields'            => 'ids',
+						];
 
-					$args['suppress_filters'] = false;
+						$args['suppress_filters'] = false;
 
-					$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, $topic_id );
+						$args = apply_filters( 'fmwp_ajax_get_replies_args', $args, $topic_id );
 
-					$replies = get_posts( $args );
+						$replies = get_posts( $args );
 
-					$stats = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
+						$stats = ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
+					}
 					break;
 				case 'views':
-					$views = get_post_meta( $topic_id, 'fmwp_views', true );
-					if ( empty( $views ) ) {
-						$views = 0;
-					}
+					if ( post_password_required( $topic_id ) ) {
+						$stats = 0;
+					} else {
+						$views = get_post_meta( $topic_id, 'fmwp_views', true );
+						if ( empty( $views ) ) {
+							$views = 0;
+						}
 
-					$stats = $views;
+						$stats = $views;
+					}
 					break;
 				case 'all':
 					$keys = apply_filters( 'fmwp_topic_statistic_keys', [
@@ -935,6 +943,18 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			if ( empty( $forum_ids ) ) {
 				return [];
+			} else {
+				foreach ( $forum_ids as $k => $forum_id ) {
+					if ( post_password_required( $forum_id ) ) {
+						unset( $forum_ids[ $k ] );
+					}
+				}
+
+				$forum_ids = array_values( $forum_ids );
+
+				if ( empty( $forum_ids ) ) {
+					return [];
+				}
 			}
 
 			$args = array_merge( [

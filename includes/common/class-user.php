@@ -444,7 +444,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return integer
 		 */
 		function get_topics_count( $user_id ) {
-			$topics = FMWP()->common()->topic()->get_topics_by_author( $user_id );
+			$topics = FMWP()->common()->topic()->get_topics_by_author( $user_id, [ 'fields' => 'ids' ] );
 
 			return ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
 		}
@@ -456,18 +456,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return integer
 		 */
 		function get_replies_count( $user_id ) {
-			$args = [
-				'post_type'         => 'fmwp_reply',
-				'posts_per_page'    => -1,
-				'post_status'       => FMWP()->common()->reply()->post_status,
-				'author'            => $user_id,
-				'fields'            => 'ids',
-			];
-			$args['suppress_filters'] = false;
-
-			$args = apply_filters( 'fmwp_ajax_get_replies_by_author_args', $args );
-
-			$replies = get_posts( $args );
+			$replies = FMWP()->common()->reply()->get_replies_by_author( $user_id, [ 'fields' => 'ids' ] );
 
 			return ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
 		}

@@ -521,19 +521,30 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					$forum_ids = get_posts( $query_args );
 
 					if ( ! empty( $forum_ids ) ) {
-						$posts = get_posts( [
-							'post_type'         => 'fmwp_topic',
-							'post_status'       => FMWP()->common()->topic()->post_status,
-							'posts_per_page'    => 1,
-							'paged'             => 1,
-							'meta_query'        => [
-                                [
-                                    'key'       => 'fmwp_forum',
-                                    'value'     => $forum_ids,
-                                    'compare'   => 'IN',
-						        ]
-                            ],
-						] );
+
+						foreach ( $forum_ids as $k => $forum_id ) {
+							if ( post_password_required( $forum_id ) ) {
+								unset( $forum_ids[ $k ] );
+							}
+						}
+
+						$forum_ids = array_values( $forum_ids );
+
+						if ( ! empty( $forum_ids ) ) {
+							$posts = get_posts( [
+								'post_type'         => 'fmwp_topic',
+								'post_status'       => FMWP()->common()->topic()->post_status,
+								'posts_per_page'    => 1,
+								'paged'             => 1,
+								'meta_query'        => [
+									[
+										'key'       => 'fmwp_forum',
+										'value'     => $forum_ids,
+										'compare'   => 'IN',
+									]
+								],
+							] );
+						}
 					}
 
 				} elseif ( current_user_can( 'fmwp_edit_own_topic' ) ) {

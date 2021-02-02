@@ -93,6 +93,14 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 
 			$forums = get_posts( $query_args );
 
+			foreach ( $forums as $k => $forum_id ) {
+				if ( post_password_required( $forum_id ) ) {
+					unset( $forums[ $k ] );
+				}
+			}
+
+			$forums = array_values( $forums );
+
 			return $forums;
 		}
 	}

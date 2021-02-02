@@ -291,6 +291,18 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			if ( empty( $forum_ids ) ) {
 				wp_send_json_success( $response );
+			} else {
+				foreach ( $forum_ids as $k => $forum_id ) {
+					if ( post_password_required( $forum_id ) ) {
+						unset( $forum_ids[ $k ] );
+					}
+				}
+
+				$forum_ids = array_values( $forum_ids );
+
+				if ( empty( $forum_ids ) ) {
+					wp_send_json_success( $response );
+				}
 			}
 
 			if ( ! empty( $_REQUEST['forum_id'] ) ) {
