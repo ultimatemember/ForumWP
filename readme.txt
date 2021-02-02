@@ -5,7 +5,7 @@ Contributors: nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 5.6
 Requires at least: 5.0
-Tested up to: 5.5
+Tested up to: 5.6
 Stable tag: 2.0
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
@@ -46,7 +46,10 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.0: November xx, 2020 =
+= 2.0: February 3, 2020 =
+
+* Tweak: wp.org release
+
 = 1.0.8: February 2, 2021 =
 
 * Added: Migration module to migrate bbPress to ForumWP
