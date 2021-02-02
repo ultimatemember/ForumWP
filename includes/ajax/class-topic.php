@@ -256,7 +256,6 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 					'pending'   => 'pending',
 					'trash'     => 'trash',
 					'spam'      => 'fmwp_spam',
-//					'locked'    => 'fmwp_locked',
 				];
 
 				$status = sanitize_key( $_REQUEST['status'] );
@@ -270,8 +269,30 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				$args['s'] = sanitize_text_field( $_REQUEST['search'] );
 			}
 
-			global $wpdb;
-			$exclude_ids = [];
+			$query_args = [
+				'post_type'         => 'fmwp_forum',
+				'post_status'       => FMWP()->common()->forum()->post_status,
+				'posts_per_page'    => -1,
+				'fields'            => 'ids',
+				'suppress_filters'  => false,
+			];
+
+			if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_forums_all' ) ) {
+				$query_args['meta_query'][] = [
+					'key'       => 'fmwp_visibility',
+					'value'     => 'public',
+					'compare'   => '=',
+				];
+			}
+
+			$query_args = apply_filters( 'fmwp_get_forums_arguments', $query_args );
+
+			$forum_ids = get_posts( $query_args );
+
+			if ( empty( $forum_ids ) ) {
+				wp_send_json_success( $response );
+			}
+
 			if ( ! empty( $_REQUEST['forum_id'] ) ) {
 				$forum_id = absint( $_REQUEST['forum_id'] );
 				$forum = get_post( $forum_id );
@@ -284,55 +305,27 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 							'value' => $forum_id,
 						],
 						[
-							'key'   => 'fmwp_type',
-							'value' => 'global',
+							'relation' => 'AND',
+							[
+								'key'       => 'fmwp_forum',
+								'value'     => $forum_ids,
+								'compare'   => 'IN',
+							],
+							[
+								'key'   => 'fmwp_type',
+								'value' => 'global',
+							],
 						],
 					];
-				} else {
-					if ( is_user_logged_in() ) {
-						$exclude_ids = $wpdb->get_col(
-							"SELECT DISTINCT post_id 
-							FROM {$wpdb->postmeta} pm 
-							LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-							WHERE p.post_type='fmwp_forum' AND 
-								  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value = 'hidden' ) OR p.post_status != 'publish' )"
-						);
-					} else {
-						$exclude_ids = $wpdb->get_col(
-							"SELECT DISTINCT post_id 
-							FROM {$wpdb->postmeta} pm 
-							LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-							WHERE p.post_type='fmwp_forum' AND 
-								  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value != 'public' ) OR p.post_status != 'publish' )"
-						);
-					}
-				}
-			} else {
-				if ( is_user_logged_in() ) {
-					$exclude_ids = $wpdb->get_col(
-						"SELECT DISTINCT post_id 
-						FROM {$wpdb->postmeta} pm 
-						LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-						WHERE p.post_type='fmwp_forum' AND 
-							  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value = 'hidden' ) OR p.post_status != 'publish' )"
-					);
-				} else {
-					$exclude_ids = $wpdb->get_col(
-						"SELECT DISTINCT post_id 
-						FROM {$wpdb->postmeta} pm 
-						LEFT JOIN {$wpdb->posts} p ON p.ID = pm.post_id 
-						WHERE p.post_type='fmwp_forum' AND 
-							  ( ( pm.meta_key='fmwp_visibility' AND pm.meta_value != 'public' ) OR p.post_status != 'publish' )"
-					);
 				}
 			}
 
-			if ( ! empty( $exclude_ids ) ) {
+			if ( ! empty( $forum_ids ) ) {
 				$args['meta_query']['relation'] = 'AND';
 				$args['meta_query'][] = [
 					'key'       => 'fmwp_forum',
-					'value'     => $exclude_ids,
-					'compare'   => 'NOT IN',
+					'value'     => $forum_ids,
+					'compare'   => 'IN',
 				];
 			}
 
@@ -415,8 +408,6 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( ! empty( $last_topic_time ) && $last_topic_time + $topic_delay > time() ) {
 				wp_send_json_error( sprintf( __( 'You cannot create topics faster than %s seconds', 'forumwp' ), $topic_delay ) );
 			}
-
-			$post_status = [ 'publish' ];
 
 			$args = [
 				'forum_id'  => $forum_id,
@@ -631,7 +622,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
 			}
 
-			FMWP()->common()->topic()->lock( $topic );
+			FMWP()->common()->topic()->lock( $topic_id );
 
 			$topic = get_post( $topic_id );
 			wp_send_json_success( [

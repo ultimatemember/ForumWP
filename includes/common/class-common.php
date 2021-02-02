@@ -72,7 +72,20 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				$forum_id = FMWP()->common()->topic()->get_forum_id( $post->ID );
 				update_post_meta( $forum_id, 'fmwp_last_update', time() );
 
-				$replies_ids = $this->topic()->get_replies( $post_id );
+				$replies_ids = get_posts( [
+					'post_type'         => 'fmwp_reply',
+					'posts_per_page'    => -1,
+					'post_status'       => [ 'any', 'trash' ],
+					'meta_query'        => [
+						'topic' => [
+							'key'      => 'fmwp_topic',
+							'value'    => $post->ID,
+						],
+					],
+					'fields'            => 'ids',
+				] );
+
+
 				if ( ! empty( $replies_ids ) ) {
 					foreach ( $replies_ids as $reply_id ) {
 						wp_delete_post( $reply_id, true );

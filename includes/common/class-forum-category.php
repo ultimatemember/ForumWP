@@ -60,16 +60,16 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 
 
 		/**
-		 * @param $category_id
+		 * @param int $category_id
 		 * @param string $fields
 		 *
 		 * @return int[]|\WP_Post[]
 		 */
 		function get_forums( $category_id, $fields = 'ids' ) {
-			$forums = get_posts( [
-				'numberposts'   => -1,
-				'post_type'     => 'fmwp_forum',
-				'tax_query'     => [
+			$query_args = [
+				'posts_per_page'    => -1,
+				'post_type'         => 'fmwp_forum',
+				'tax_query'         => [
 					[
 						'taxonomy'          => 'fmwp_forum_category',
 						'field'             => 'term_id ',
@@ -77,8 +77,21 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 						'include_children ' => false
 					],
 				],
-				'fields'        => $fields,
-			] );
+				'fields'            => $fields,
+				'suppress_filters'  => false,
+			];
+
+			if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_forums_all' ) ) {
+				$query_args['meta_query'][] = [
+					'key'       => 'fmwp_visibility',
+					'value'     => 'public',
+					'compare'   => '=',
+				];
+			}
+
+			$query_args = apply_filters( 'fmwp_get_forums_arguments', $query_args );
+
+			$forums = get_posts( $query_args );
 
 			return $forums;
 		}

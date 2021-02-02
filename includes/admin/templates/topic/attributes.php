@@ -4,7 +4,7 @@ global $post_id, $post;
 
 $forums = get_posts( [
 	'post_type'         => 'fmwp_forum',
-	'post_status'       => 'publish',
+	'post_status'       => [ 'any', 'trash' ],
 	'posts_per_page'    => -1,
 	'fields'            => [ 'ID', 'post_title' ],
 	'orderby'           => 'post_title',

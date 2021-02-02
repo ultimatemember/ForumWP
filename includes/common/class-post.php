@@ -292,7 +292,11 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 				$post = get_post( $post );
 			}
 
-			return $post->post_author;
+			if ( ! empty( $post ) && ! is_wp_error( $post ) ) {
+				return $post->post_author;
+			}
+
+			return false;
 		}
 	}
 }

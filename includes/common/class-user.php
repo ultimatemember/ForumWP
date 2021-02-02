@@ -180,6 +180,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$user_id = get_current_user_id();
 			}
 
+			if ( post_password_required( $forum_id ) ) {
+				return false;
+			}
+
 			if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) {
 				return false;
 			}
@@ -440,19 +444,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return integer
 		 */
 		function get_topics_count( $user_id ) {
-			$args = [
-				'post_type'         => 'fmwp_topic',
-				'posts_per_page'    => -1,
-				'post_status'       => FMWP()->common()->topic()->post_status,
-				'author'            => $user_id,
-				'fields'            => 'ids',
-			];
-
-			$args['suppress_filters'] = false;
-
-			$args = apply_filters( 'fmwp_get_topics_arguments', $args );
-
-			$topics = get_posts( $args );
+			$topics = FMWP()->common()->topic()->get_topics_by_author( $user_id );
 
 			return ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
 		}

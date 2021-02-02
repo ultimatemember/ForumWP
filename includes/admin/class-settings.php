@@ -287,6 +287,13 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				'post_type'         => 'fmwp_forum',
 				'posts_per_page'    => -1,
 				'post_status'       => 'publish',
+				'meta_query'        => [
+					[
+						'key'       => 'fmwp_visibility',
+						'value'     => 'public',
+						'compare'   => '=',
+					],
+				],
 				'fields'            => [ 'ID', 'post_title' ],
 			] );
 

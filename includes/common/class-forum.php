@@ -117,7 +117,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
-					$this->post_status[] = 'draft';
+//					$this->post_status[] = 'trash';
+//					$this->post_status[] = 'draft';
 					$this->post_status[] = 'private';
 					$this->post_status[] = 'pending';
 				}
