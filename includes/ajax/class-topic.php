@@ -305,6 +305,8 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				}
 			}
 
+			$args['meta_query']['relation'] = 'AND';
+
 			if ( ! empty( $_REQUEST['forum_id'] ) ) {
 				$forum_id = absint( $_REQUEST['forum_id'] );
 				$forum = get_post( $forum_id );
@@ -332,14 +334,11 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				}
 			}
 
-			if ( ! empty( $forum_ids ) ) {
-				$args['meta_query']['relation'] = 'AND';
-				$args['meta_query'][] = [
-					'key'       => 'fmwp_forum',
-					'value'     => $forum_ids,
-					'compare'   => 'IN',
-				];
-			}
+			$args['meta_query'][] = [
+				'key'       => 'fmwp_forum',
+				'value'     => $forum_ids,
+				'compare'   => 'IN',
+			];
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
 				if ( ! empty( $_POST['tag'] ) ) {

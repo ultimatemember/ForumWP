@@ -99,6 +99,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 				}
 			}
+
 			return $where;
 		}
 
@@ -138,7 +139,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
 						$filtered_posts[] = $post;
 					} else {
-						$visibility = get_post_meta( $post->ID, 'fmwp_visibility', true );
+						$visibility = get_post_meta( $forum_id, 'fmwp_visibility', true );
 						if ( $visibility == 'public' ) {
 							$filtered_posts[] = $post;
 						}
