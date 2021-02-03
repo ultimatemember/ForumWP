@@ -85,6 +85,13 @@ if ( post_password_required( $topic ) ) {
 		}
 
 		$status_classes = apply_filters( 'fmwp_topic_status_classes', $status_classes, $fmwp_topic );
+
+
+		//Topic dropdown actions
+		$topic_dropdown_items = FMWP()->common()->topic()->actions_list( $topic );
+		foreach ( $topic_dropdown_items as $key => &$value ) {
+			$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
+		}
 	} ?>
 
 	<div class="fmwp fmwp-topic-main-wrapper <?php echo esc_attr( $status_classes ) ?><?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
@@ -136,14 +143,6 @@ if ( post_password_required( $topic ) ) {
 					} ?>
 				</span>
 			</div>
-
-			<?php
-
-			//Topic dropdown actions
-			$topic_dropdown_items = FMWP()->common()->topic()->actions_list( $topic );
-			foreach ( $topic_dropdown_items as $key => &$value ) {
-				$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
-			} ?>
 
 			<div class="fmwp-topic-content">
 				<div class="fmwp-topic-base" data-topic_id="<?php echo esc_attr( $fmwp_topic['id'] ) ?>"
@@ -197,7 +196,10 @@ if ( post_password_required( $topic ) ) {
 											<i class="fas fa-angle-down"></i>
 										</span>
 									</span>
-								<?php } ?>
+								<?php
+								//Topic dropdown actions
+								FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-top-actions-dropdown', 'click', $topic_dropdown_items );
+								} ?>
 							</div>
 							<div class="fmwp-topic-data-content">
 								<?php echo $topic->post_content; ?>
@@ -274,8 +276,7 @@ if ( post_password_required( $topic ) ) {
 
 	<div class="clear"></div>
 
-	<?php //Topic dropdown actions
-	FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-top-actions-dropdown', 'click', $topic_dropdown_items );
+	<?php
 
 	//Reply dropdown actions
 	FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-reply-top-actions-dropdown', 'click' );
