@@ -33,7 +33,7 @@ if ( post_password_required( $forum ) ) {
 	$new_topic_button = ob_get_clean();
 	?>
 
-	<div class="fmwp fmwp-forum-wrapper<?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
+	<div class="fmwp fmwp-forum-wrapper<?php if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) { ?> fmwp-forum-locked<?php } ?><?php if ( $forum->post_status == 'pending' ) { ?> fmwp-forum-pending<?php } ?><?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
 
 		<?php if ( ! is_user_logged_in() && $visibility != 'public' ) {
 			printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class );
