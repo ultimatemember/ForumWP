@@ -1,7 +1,7 @@
 ﻿=== ForumWP - Powerful Forum Plugin ===
 Author URI: https://forumwpplugin.com/
-Plugin URI: https://forumwpplugin.com/
-Contributors: nsinelnikov
+Plugin URI: https://wordpress.org/plugins/forumwp/
+Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 5.6
 Requires at least: 5.0

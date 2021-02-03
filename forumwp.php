@@ -5,7 +5,6 @@ Plugin URI: https://forumwpplugin.com/
 Description: A full-featured, powerful forum plugin for WordPress
 Version: 2.0
 Author: ForumWP
-Author URI: https://forumwpplugin.com/
 Text Domain: forumwp
 Domain Path: /languages
 */
