@@ -7,6 +7,18 @@ $forums = get_posts( [
 	'post_status'       => [ 'any', 'trash' ],
 	'posts_per_page'    => -1,
 	'fields'            => [ 'ID', 'post_title' ],
+	'meta_query'        => [
+        'relation'  => 'OR',
+		[
+			'key'       => 'fmwp_locked',
+			'compare'   => 'NOT EXISTS',
+		],
+		[
+			'key'       => 'fmwp_locked',
+			'value'     => true,
+			'compare'   => '!=',
+		]
+	],
 	'orderby'           => 'post_title',
 	'order'             => 'ASC',
 ] );
