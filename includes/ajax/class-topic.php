@@ -661,7 +661,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
 			}
 
-			FMWP()->common()->topic()->unlock( $topic );
+			FMWP()->common()->topic()->unlock( $topic_id );
 
 			$topic = get_post( $topic_id );
 			wp_send_json_success( [
