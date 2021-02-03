@@ -1100,7 +1100,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @param int $topic_id
 		 */
 		function lock( $topic_id ) {
-			$post = get_post( $topic_id );
+			if ( is_a( $topic_id, 'WP_Post' ) ) {
+				$post = $topic_id;
+				$topic_id = $post->ID;
+			} else {
+				$post = get_post( $topic_id );
+			}
 
 			if ( empty( $post ) || is_wp_error( $post ) ) {
 				return;
@@ -1120,7 +1125,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @param int $topic_id
 		 */
 		function unlock( $topic_id ) {
-			$post = get_post( $topic_id );
+			if ( is_a( $topic_id, 'WP_Post' ) ) {
+				$post = $topic_id;
+				$topic_id = $post->ID;
+			} else {
+				$post = get_post( $topic_id );
+			}
 
 			if ( empty( $post ) || is_wp_error( $post ) ) {
 				return;
