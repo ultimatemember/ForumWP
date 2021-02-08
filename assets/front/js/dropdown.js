@@ -8,6 +8,10 @@
 	function dropdownMenu(element) {
 
 		var self = {
+			get: function(){
+				return self;
+			},
+
 			show: function () {
 				self.hideAll();
 
@@ -38,6 +42,7 @@
 
 			hide: function () {
 				if ( self.$dropdown && self.$dropdown.is(':visible') ) {
+					$(window).off('resize', self.updatePosition);
 					self.$dropdown.remove();
 					self.$element.removeClass('fmwp-dropdown-shown').data('fmwp-dropdown-show', false);
 				}
@@ -46,6 +51,7 @@
 			},
 
 			hideAll: function () {
+				self.hide();
 				$('body > div.fmwp-dropdown').remove();
 				$('.fmwp-dropdown-shown').removeClass('fmwp-dropdown-shown').data('fmwp-dropdown-show', false);
 
@@ -162,13 +168,17 @@
 	}
 
 	/* Add the method dropdownMenu() to the jQuery */
-	$.fn.dropdownMenu = function (menu) {
-		if ( typeof menu === 'number' ) {
-			return dropdownMenu(this.get(menu));
+	$.fn.dropdownMenu = function (action) {
+		if ( typeof action === 'string' && action ) {
+			return this.map( function (i, menu) {
+				var obj = dropdownMenu( menu );
+				return typeof obj[action] === 'function' ? obj[action]() : obj[action];
+			} ).toArray();
+		} else {
+			return this.each( function (i, menu) {
+				dropdownMenu( menu );
+			} );
 		}
-		return this.each(function (i, menu) {
-			dropdownMenu(menu);
-		});
 	};
 
 })(jQuery);
