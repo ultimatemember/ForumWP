@@ -89,6 +89,7 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 			add_action( 'wp_ajax_fmwp_restore_spam_reply', [ $this->reply(), 'restore_spam' ] );
 			add_action( 'wp_ajax_fmwp_report_reply', [ $this->reply(), 'report' ] );
 			add_action( 'wp_ajax_fmwp_unreport_reply', [ $this->reply(), 'unreport' ] );
+			add_action( 'wp_ajax_fmwp_clear_reports_reply', [ $this->reply(), 'clear_reports' ] );
 			add_action( 'wp_ajax_fmwp_reply_build_preview', [ $this->reply(), 'build_preview' ] );
 
 			// user suggestions

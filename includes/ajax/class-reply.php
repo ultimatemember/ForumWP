@@ -893,5 +893,32 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
 			] );
 		}
+
+
+		/**
+		 * AJAX handler for clear reply reports
+		 *
+		 * @version 2.0
+		 */
+		function clear_reports() {
+			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
+
+			if ( empty( $_POST['reply_id'] ) ) {
+				wp_send_json_error( __( 'Empty Reply ID', 'forumwp' ) );
+			}
+
+			$reply_id = absint( $_POST['reply_id'] );
+
+			$removed = FMWP()->reports()->clear( $reply_id );
+
+			if ( $removed ) {
+				$reply = get_post( $reply_id );
+				wp_send_json_success( [
+					'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
+				] );
+			} else {
+				wp_send_json_error( __( 'Security Issue', 'forumwp' ) );
+			}
+		}
 	}
 }
