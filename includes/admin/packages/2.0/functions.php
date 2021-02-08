@@ -46,8 +46,6 @@ function fmwp_upgrade_locked20() {
 
 	include 'locked.php';
 
-	update_option( 'fmwp_last_version_upgrade', '2.0' );
-
 	wp_send_json_success( [ 'message' => __( 'Locked forums were upgraded successfully', 'forumwp' ) ] );
 }
 
@@ -61,5 +59,8 @@ function fmwp_upgrade_subscriptions20() {
 	@set_time_limit( 0 );
 
 	include 'subscriptions.php';
+
+	update_option( 'fmwp_last_version_upgrade', '2.0' );
+
 	wp_send_json_success( [ 'message' => __( 'Subscriptions were upgraded successfully', 'forumwp' ) ] );
 }
