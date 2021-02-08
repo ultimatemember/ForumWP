@@ -825,7 +825,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					}
 				}
 
-				if ( FMWP()->reports()->is_reported( $reply->ID ) && FMWP()->user()->can_clear_reports( $user_id, $reply->ID ) ) {
+				if ( FMWP()->reports()->is_reported( $reply->ID ) && FMWP()->user()->can_clear_reports( $user_id ) ) {
 					$items = array_merge( $items, [
 						'fmwp-clear-reports-reply' => __( 'Clear reply\'s reports', 'forumwp' ),
 					] );

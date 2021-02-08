@@ -530,7 +530,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
                     }
 				}
 
-				if ( FMWP()->reports()->is_reported( $topic->ID ) && FMWP()->user()->can_clear_reports( $user_id, $topic->ID ) ) {
+				if ( FMWP()->reports()->is_reported( $topic->ID ) && FMWP()->user()->can_clear_reports( $user_id ) ) {
 					$items = array_merge( $items, [
 						'fmwp-clear-reports-topic' => __( 'Clear topic\'s reports', 'forumwp' ),
 					] );

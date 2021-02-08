@@ -233,7 +233,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		function clear( $post_id ) {
 			global $wpdb;
 
-			if ( current_user_can( 'fmwp_remove_reports' ) ) {
+			if ( FMWP()->user()->can_clear_reports() ) {
 				$deleted = $wpdb->delete(
 					"{$wpdb->prefix}fmwp_reports",
 					[

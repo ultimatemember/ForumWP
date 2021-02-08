@@ -576,12 +576,14 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 
 		/**
-		 * @param $user_id
-		 * @param $post_id
+		 * @param bool|int $user_id
 		 *
 		 * @return bool
 		 */
-		function can_clear_reports( $user_id, $post_id ) {
+		function can_clear_reports( $user_id = false ) {
+			if ( ! $user_id ) {
+				$user_id = get_current_user_id();
+			}
 			$can_clear = user_can( $user_id, 'fmwp_remove_reports' );
 			return $can_clear;
 		}
