@@ -862,7 +862,9 @@
   display: none; }
 
 .fmwp-topic-main-wrapper.fmwp-topic-reported .fmwp-topic-content .fmwp-topic-base .fmwp-topic-base-header .fmwp-topic-data .fmwp-topic-data-top .fmwp-topic-data-head .fmwp-topic-data-head-section .fmwp-topic-author-tags-wrapper .fmwp-topic-status-tag.fmwp-topic-tag-reported {
-  display: inline; }
+  display: inline;
+  border-color: #ff474c;
+  color: #ff474c; }
 
 .fmwp-topic-main-wrapper.fmwp-ui-xs .fmwp-topic-head .fmwp-topic-info .fmwp-topic-forum-link {
   margin: 0 9px 0 0;

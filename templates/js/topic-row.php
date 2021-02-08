@@ -7,7 +7,6 @@ $show_forum = isset( $fmwp_js_topic_row['show_forum'] ) ? $fmwp_js_topic_row['sh
 <div class="fmwp-topic-row<# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-topic-trashed<# } #><# if ( <?php echo $item; ?>.is_spam ) { #> fmwp-topic-spam<# } #><# if ( <?php echo $item; ?>.is_pending ) { #> fmwp-topic-pending<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-topic-reported<# } #><# if ( <?php echo $item; ?>.is_locked ) { #> fmwp-topic-locked<# } #><# if ( <?php echo $item; ?>.is_pinned ) { #> fmwp-topic-pinned<# } #><# if ( <?php echo $item; ?>.is_announcement ) { #> fmwp-topic-announcement<# } #><# if ( <?php echo $item; ?>.is_global ) { #> fmwp-topic-global<# } #><?php if ( FMWP()->options()->get('topic_tags') ) { ?><# if ( <?php echo $item; ?>.tags.length > 0 ) { #> fmwp-topic-tagged<# } #><?php } ?><?php do_action( 'fmwp_js_template_topic_row_classes', $item ) ?>"
 	 data-topic_id="{{{<?php echo $item; ?>.topic_id}}}"
 	 data-is_author="<# if ( <?php echo $item; ?>.is_author ) { #>1<# } #>"
-	 data-reported="<# if ( <?php echo $item; ?>.is_reported_ms ) { #>1<# } #>"
 	 data-trashed="<# if ( <?php echo $item; ?>.is_trashed ) { #>1<# } #>"
 	 data-locked="<# if ( <?php echo $item; ?>.is_locked ) { #>1<# } #>"
 	 data-pinned="<# if ( <?php echo $item; ?>.is_pinned ) { #>1<# } #>">

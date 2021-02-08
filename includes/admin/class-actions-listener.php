@@ -169,7 +169,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 					case 'clear_reports': {
 						if ( ! empty( $_GET['post_id'] ) ) {
 							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $_GET['post_id'] ) ) {
-								FMWP()->reports()->remove( $_GET['post_id'] );
+								FMWP()->reports()->clear( absint( $_GET['post_id'] ) );
 								wp_redirect( remove_query_arg( [ '_wpnonce', 'post_id', 'fmwp_adm_action' ] ) );
 								exit;
 							}

@@ -818,13 +818,17 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						$items = array_merge( $items, [
 							'fmwp-report-reply' => __( 'Report reply', 'forumwp' ),
 						] );
-					}
-
-					if ( FMWP()->reports()->is_reported( $reply->ID ) && FMWP()->user()->can_unreport( $user_id, $reply->ID ) ) {
+					} else {
 						$items = array_merge( $items, [
 							'fmwp-unreport-reply' => __( 'Un-report reply', 'forumwp' ),
 						] );
 					}
+				}
+
+				if ( FMWP()->reports()->is_reported( $reply->ID ) && FMWP()->user()->can_clear_reports( $user_id, $reply->ID ) ) {
+					$items = array_merge( $items, [
+						'fmwp-clear-reports-reply' => __( 'Clear reply\'s reports', 'forumwp' ),
+					] );
 				}
 			} else {
 				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {

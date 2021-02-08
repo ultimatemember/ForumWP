@@ -72,15 +72,11 @@ if ( post_password_required( $topic ) ) {
 			$status_classes .= ' fmwp-topic-global';
 		}
 
-		$data_reported = 0;
 		if ( is_user_logged_in() ) {
 			if ( FMWP()->reports()->is_reported_by_user( $fmwp_topic['id'], get_current_user_id() ) ) {
 				$status_classes .= ' fmwp-topic-reported';
-				$data_reported = 1;
-			} elseif ( current_user_can( 'fmwp_see_reports' ) ) {
-				if ( FMWP()->reports()->is_reported( $fmwp_topic['id'] ) ) {
-					$status_classes .= ' fmwp-topic-reported';
-				}
+			} elseif ( current_user_can( 'fmwp_see_reports' ) && FMWP()->reports()->is_reported( $fmwp_topic['id'] ) ) {
+				$status_classes .= ' fmwp-topic-reported';
 			}
 		}
 
@@ -147,7 +143,6 @@ if ( post_password_required( $topic ) ) {
 
 			<div class="fmwp-topic-content">
 				<div class="fmwp-topic-base" data-topic_id="<?php echo esc_attr( $fmwp_topic['id'] ) ?>"
-					 data-reported="<?php echo esc_attr( $data_reported ) ?>"
 					 data-trashed="<?php echo ( FMWP()->common()->topic()->is_trashed( $fmwp_topic['id'] ) ) ? 1 : 0 ?>"
 					 data-locked="<?php echo ( FMWP()->common()->topic()->is_locked( $fmwp_topic['id'] ) ) ? 1 : 0 ?>"
 					 data-pinned="<?php echo ( FMWP()->common()->topic()->is_pinned( $fmwp_topic['id'] ) ) ? 1 : 0 ?>">

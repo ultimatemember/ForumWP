@@ -125,7 +125,6 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				'people'            => $people,
 				'is_locked'         => FMWP()->common()->topic()->is_locked( $topic ),
 				'is_reported'       => false,
-				'is_reported_ms'    => false,
 				'is_trashed'        => FMWP()->common()->topic()->is_trashed( $topic->ID ),
 				'is_pending'        => FMWP()->common()->topic()->is_pending( $topic->ID ),
 				'is_pinned'         => FMWP()->common()->topic()->is_pinned( $topic->ID ),
@@ -141,14 +140,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( is_user_logged_in() ) {
 				if ( FMWP()->reports()->is_reported_by_user( $topic->ID, get_current_user_id() ) ) {
 					$topic_args['is_reported'] = true;
-					$topic_args['is_reported_ms'] = true;
-				} elseif ( current_user_can( 'fmwp_see_reports' ) ) {
-					if ( FMWP()->reports()->is_reported( $topic->ID ) ) {
-						$topic_args['is_reported'] = true;
-					}
+				} elseif ( current_user_can( 'fmwp_see_reports' ) && FMWP()->reports()->is_reported( $topic->ID ) ) {
+					$topic_args['is_reported'] = true;
 				}
 			}
-
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
 				$topic_tags = FMWP()->common()->topic()->get_tags( $topic->ID );
@@ -703,6 +698,71 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 
 		/**
+		 * AJAX handler for Restore Topic
+		 *
+		 */
+		function restore() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
+			}
+
+			$topic = get_post( $_POST['topic_id'] );
+
+			if ( empty( $topic ) || is_wp_error( $topic ) ) {
+				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_delete_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You do not have the ability to restore this topic', 'forumwp' ) );
+			}
+
+			FMWP()->common()->topic()->restore( $_POST['topic_id'] );
+
+			$topic = get_post( $_POST['topic_id'] );
+			wp_send_json_success( [
+				'status'            => $topic->post_status,
+				'dropdown_actions'  => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() )
+			] );
+		}
+
+
+		/**
+		 * AJAX handler for Delete Reply
+		 *
+		 */
+		function delete() {
+			FMWP()->check_ajax_nonce();
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
+			}
+
+			$topic = get_post( $_POST['topic_id'] );
+
+			if ( empty( $topic ) || is_wp_error( $topic ) ) {
+				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_delete_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You do not have the ability to delete this topic', 'forumwp' ) );
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $_POST['topic_id'] );
+			$forum_link = get_permalink( $forum_id );
+
+			FMWP()->common()->topic()->delete( $_POST['topic_id'] );
+
+			wp_send_json_success( [
+				'message'   => __( 'Topic was deleted successfully. You will be redirected to the Forum page', 'forumwp' ),
+				'statistic' => [ 'topics' => FMWP()->common()->forum()->get_statistics( $forum_id, 'topics' ) ],
+				'redirect'  => $forum_link,
+			] );
+		}
+
+
+		/**
 		 * AJAX handler for marking a topic as spam
 		 *
 		 * @version 2.0
@@ -810,6 +870,33 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$topic_id = absint( $_POST['topic_id'] );
 
 			$removed = FMWP()->reports()->remove( $topic_id, get_current_user_id() );
+
+			if ( $removed ) {
+				$topic = get_post( $topic_id );
+				wp_send_json_success( [
+					'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+				] );
+			} else {
+				wp_send_json_error( __( 'Security Issue', 'forumwp' ) );
+			}
+		}
+
+
+		/**
+		 * AJAX handler for clear topic reports
+		 *
+		 * @version 2.0
+		 */
+		function clear_reports() {
+			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
+
+			if ( empty( $_POST['topic_id'] ) ) {
+				wp_send_json_error( __( 'Empty Topic ID', 'forumwp' ) );
+			}
+
+			$topic_id = absint( $_POST['topic_id'] );
+
+			$removed = FMWP()->reports()->clear( $topic_id );
 
 			if ( $removed ) {
 				$topic = get_post( $topic_id );

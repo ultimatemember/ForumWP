@@ -58,10 +58,14 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 			add_action( 'wp_ajax_fmwp_lock_topic', [ $this->topic(), 'lock' ] );
 			add_action( 'wp_ajax_fmwp_unlock_topic', [ $this->topic(), 'unlock' ] );
 			add_action( 'wp_ajax_fmwp_trash_topic', [ $this->topic(), 'trash' ] );
+			add_action( 'wp_ajax_fmwp_restore_topic', [ $this->topic(), 'restore' ] );
+			add_action( 'wp_ajax_fmwp_delete_topic', [ $this->topic(), 'delete' ] );
+
 			add_action( 'wp_ajax_fmwp_mark_spam_topic', [ $this->topic(), 'spam' ] );
 			add_action( 'wp_ajax_fmwp_restore_spam_topic', [ $this->topic(), 'restore_spam' ] );
 			add_action( 'wp_ajax_fmwp_report_topic', [ $this->topic(), 'report' ] );
 			add_action( 'wp_ajax_fmwp_unreport_topic', [ $this->topic(), 'unreport' ] );
+			add_action( 'wp_ajax_fmwp_clear_reports_topic', [ $this->topic(), 'clear_reports' ] );
 			add_action( 'wp_ajax_fmwp_topic_build_preview', [ $this->topic(), 'build_preview' ] );
 
 			### Function: Increment Topic Views

@@ -68,7 +68,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function get_unique_permalink( $user ) {
 			global $wpdb;
 
-			$meta = $wpdb->get_col( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink' AND user_id != %d", $user->ID ) );
+			$meta = $wpdb->get_col( $wpdb->prepare(
+				"SELECT meta_value 
+				FROM {$wpdb->usermeta} 
+				WHERE meta_key = 'fmwp_permalink' AND 
+				user_id != %d",
+				$user->ID
+			) );
 
 			$i = 1;
 			$permalink = sanitize_title( $user->display_name );
@@ -93,7 +99,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function get_user_by_permalink( $permalink ) {
 			global $wpdb;
 
-			$user_id = $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key='fmwp_permalink' AND meta_value = %s", urldecode( $permalink ) ) );
+			$user_id = $wpdb->get_var( $wpdb->prepare(
+				"SELECT user_id 
+				FROM {$wpdb->usermeta} 
+				WHERE meta_key='fmwp_permalink' AND 
+				      meta_value = %s",
+				urldecode( $permalink )
+			) );
 
 			if ( empty( $user_id ) ) {
 				$user_id = false;
@@ -559,13 +571,19 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return bool
 		 */
 		function can_unreport( $user_id, $post_id ) {
-			if ( user_can( $user_id, 'fmwp_remove_reports' ) ) {
-				$can_unreport = true;
-			} else {
-				$can_unreport = FMWP()->reports()->is_reported_by_user( $post_id, $user_id );
-			}
+			return FMWP()->reports()->is_reported_by_user( $post_id, $user_id );
+		}
 
-			return $can_unreport;
+
+		/**
+		 * @param $user_id
+		 * @param $post_id
+		 *
+		 * @return bool
+		 */
+		function can_clear_reports( $user_id, $post_id ) {
+			$can_clear = user_can( $user_id, 'fmwp_remove_reports' );
+			return $can_clear;
 		}
 	}
 }

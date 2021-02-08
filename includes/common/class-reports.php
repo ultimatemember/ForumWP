@@ -196,38 +196,50 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		 * Remove post report
 		 *
 		 * @param int $post_id
-		 * @param bool|int $user_id
+		 * @param int $user_id
 		 *
 		 * @return bool
 		 */
-		function remove( $post_id, $user_id = false ) {
+		function remove( $post_id, $user_id ) {
 			global $wpdb;
 
-			if ( empty( $user_id ) ) {
-				if ( current_user_can( 'fmwp_remove_reports' ) ) {
-					$deleted = $wpdb->delete(
-						"{$wpdb->prefix}fmwp_reports",
-						[
-							'post_id'   => $post_id,
-						],
-						[
-							'%d',
-						]
-					);
-				}
-			} else {
-				if ( ! FMWP()->user()->can_unreport( $user_id, $post_id ) ) {
-					return false;
-				}
+			if ( ! FMWP()->user()->can_unreport( $user_id, $post_id ) ) {
+				return false;
+			}
 
+			$deleted = $wpdb->delete(
+				"{$wpdb->prefix}fmwp_reports",
+				[
+					'post_id'   => $post_id,
+					'user_id'   => $user_id,
+				],
+				[
+					'%d',
+					'%d',
+				]
+			);
+
+			return ! empty( $deleted );
+		}
+
+
+		/**
+		 * Remove post report
+		 *
+		 * @param int $post_id
+		 *
+		 * @return bool
+		 */
+		function clear( $post_id ) {
+			global $wpdb;
+
+			if ( current_user_can( 'fmwp_remove_reports' ) ) {
 				$deleted = $wpdb->delete(
 					"{$wpdb->prefix}fmwp_reports",
 					[
 						'post_id'   => $post_id,
-						'user_id'   => $user_id,
 					],
 					[
-						'%d',
 						'%d',
 					]
 				);

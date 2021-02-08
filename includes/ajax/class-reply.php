@@ -91,7 +91,6 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'has_children'      => ( $total_child > 0 ),
 				'is_pending'        => FMWP()->common()->reply()->is_pending( $reply->ID ),
 				'is_reported'       => false,
-				'is_reported_ms'    => false,
 				'answers'           => $child,
 				'more_answers'      => count( $child ) > 2 ? true : false,
 				'total_replies'     => $total_child,
@@ -112,14 +111,11 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			//Reports data
 			if ( is_user_logged_in() ) {
 				if ( FMWP()->reports()->is_reported_by_user( $reply->ID, get_current_user_id() ) ) {
-					$reply_args['is_reported_ms'] = true;
-				}
-
-				if ( FMWP()->reports()->is_reported( $reply->ID ) && FMWP()->user()->can_unreport( get_current_user_id(), $reply->ID ) ) {
+					$reply_args['is_reported'] = true;
+				} elseif ( current_user_can( 'fmwp_see_reports' ) && FMWP()->reports()->is_reported( $reply->ID ) ) {
 					$reply_args['is_reported'] = true;
 				}
 			}
-
 
 			if ( $with_parent ) {
 				if ( ! empty( $reply->post_parent ) ) {
@@ -886,9 +882,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			}
 
 			$reply_id = absint( $_POST['reply_id'] );
-			$user_id = get_current_user_id();
-
-			$removed = FMWP()->reports()->remove( $reply_id, $user_id );
+			$removed = FMWP()->reports()->remove( $reply_id, get_current_user_id() );
 
 			if ( ! $removed ) {
 				wp_send_json_error( __( 'Security Issue', 'forumwp' ) );
