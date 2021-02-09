@@ -37,7 +37,7 @@
   -webkit-box-sizing: border-box; }
   .fmwp-post-popup-wrapper.fmwp-fullsize {
     top: 32px;
-    height: auto; }
+    height: auto !important; }
     .fmwp-post-popup-wrapper.fmwp-fullsize .fmwp-post-popup-action-fullsize .fa-expand-arrows-alt {
       display: none; }
     .fmwp-post-popup-wrapper.fmwp-fullsize .fmwp-post-popup-action-fullsize .fa-compress-arrows-alt {

@@ -11,6 +11,8 @@ jQuery( document ).ready( function($) {
 			editors.addClass( 'fmwp-reply-popup-preview-hidden' );
 			$(this).html( $(this).data( 'show_label' ) );
 		}
+
+        fmwp_resize_popup();
 	});
 
 
