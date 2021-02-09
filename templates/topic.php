@@ -94,7 +94,17 @@ if ( post_password_required( $topic ) ) {
 
 			printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view topic">login</a> to view this topic', 'forumwp' ), $unlogged_class );
 
-		} else { ?>
+		} else {
+
+			if ( ! empty( $_GET['msg'] ) ) {
+
+				switch ( $_GET['msg'] ) {
+					default:
+						do_action( 'fmwp_topic_header_message', $topic, $_GET['msg'] );
+						break;
+				}
+
+			} ?>
 
 			<div class="fmwp-topic-head">
 				<?php if ( ! FMWP()->is_topic_page() || $show_header ) {
@@ -191,7 +201,7 @@ if ( post_password_required( $topic ) ) {
 										</span>
 									</span>
 
-                                    <?php
+									<?php
 									//Topic dropdown actions
 									FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-top-actions-dropdown', 'click', $topic_dropdown_items );
 								} ?>

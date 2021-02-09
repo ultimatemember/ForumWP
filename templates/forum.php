@@ -37,7 +37,17 @@ if ( post_password_required( $forum ) ) {
 
 		<?php if ( ! is_user_logged_in() && $visibility != 'public' ) {
 			printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class );
-		} else { ?>
+		} else {
+
+			if ( ! empty( $_GET['msg'] ) ) {
+
+				switch ( $_GET['msg'] ) {
+					default:
+						do_action( 'fmwp_forum_header_message', $forum, $_GET['msg'] );
+						break;
+				}
+
+			} ?>
 
 			<div class="fmwp-forum-head" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>">
 				<?php if ( ! FMWP()->is_forum_page() || $show_header ) {
