@@ -24,6 +24,29 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 
 		/**
+		 * @param string $content
+		 * @param string $post_type
+		 *
+		 * @return array
+		 */
+		function prepare_content( $content, $post_type ) {
+			$post_content = trim( $content );
+			$origin_content = $post_content;
+
+			if ( $post_content ) {
+				$safe_content = $this->sanitize_content( $post_content );
+
+				$safe_content = FMWP()->common()->mention_links( $safe_content );
+
+				// shared a link
+				$post_content = FMWP()->parse_embed( $safe_content );
+			}
+
+			return apply_filters( 'fmwp_prepare_content', [ $origin_content, $post_content ], $post_type );
+		}
+
+
+		/**
 		 * Check if post exists
 		 *
 		 * @param int $post_id
@@ -42,41 +65,6 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 			}
 
 			return true;
-		}
-
-
-		/**
-		 * @param $content
-		 *
-		 * @return mixed
-		 */
-		function mention_links( $content ) {
-			preg_match_all( '/\@([\S]+)/', $content, $matches );
-
-			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
-				foreach ( $matches[1] as $match ) {
-					$match = strip_tags( $match );
-					$user_id = FMWP()->user()->get_user_by_permalink( $match );
-					if ( empty( $user_id ) ) {
-						continue;
-					}
-					$user = get_userdata( $user_id );
-					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
-
-						$args = apply_filters( 'fmwp_mention_link_args', [], $user );
-						$tag_args = [];
-						foreach ( $args as $arg => $value ) {
-							$value = esc_attr( $value );
-							$tag_args[] = "{$arg}=\"{$value}\"";
-						}
-
-						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link fmwp-mention-link" ' . implode( ' ', $tag_args ) . '>' . $user->display_name . '</a>';
-						$content = str_replace( '@' . $match, $link, $content );
-					}
-				}
-			}
-
-			return $content;
 		}
 
 
@@ -106,52 +94,6 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		 */
 		function is_locked( $post ) {
 			return false;
-		}
-
-
-		/**
-		 * Update post meta with mentions for send mentions email notification
-		 *
-		 * @param int $post_id
-		 * @param string $content
-		 */
-		function update_mentions( $post_id, $content ) {
-			$mentions = $this->parse_mentions( $content );
-
-			if ( ! empty( $mentions ) ) {
-				update_post_meta( $post_id, 'fmwp_mentions', $mentions );
-			}
-		}
-
-
-		/**
-		 * Get mentions user IDs
-		 *
-		 * @param $content
-		 *
-		 * @return mixed
-		 */
-		function parse_mentions( $content ) {
-			$content = $this->sanitize_content( $content );
-
-			preg_match_all( '/\@([\S]+)/', $content, $matches );
-
-			$users = [];
-			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
-				foreach ( $matches[1] as $match ) {
-					$match = strip_tags( $match );
-					$user_id = FMWP()->user()->get_user_by_permalink( $match );
-					if ( empty( $user_id ) ) {
-						continue;
-					}
-					$user = get_userdata( $user_id );
-					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
-						$users[] = $user_id;
-					}
-				}
-			}
-
-			return array_unique( $users );
 		}
 
 

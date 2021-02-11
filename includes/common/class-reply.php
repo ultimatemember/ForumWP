@@ -190,6 +190,20 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @param bool $update
 		 */
 		function save_post( $post_ID, $post, $update ) {
+			$upgrade_last_update = apply_filters( 'fmwp_reply_upgrade_last_update', true, $post_ID );
+
+			if ( $upgrade_last_update ) {
+				$topic_id = $this->get_topic_id( $post_ID );
+				if ( ! empty( $topic_id ) ) {
+					update_post_meta( $topic_id, 'fmwp_last_update', time() );
+
+					$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+					if ( ! empty( $forum_id ) ) {
+						update_post_meta( $forum_id, 'fmwp_last_update', time() );
+					}
+				}
+			}
+
 			if ( $update ) {
 				return;
 			}
@@ -322,48 +336,29 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$topic = get_post( $data['topic_id'] );
 			$author = ! empty( $data['author_id'] ) ? $data['author_id'] : get_current_user_id();
 
+			list( $orig_content, $post_content ) = $this->prepare_content( $data['content'], 'fmwp_reply' );
+
 			$args = [
 				'post_type'     => 'fmwp_reply',
 				'post_status'   => 'publish',
 				'post_title'    => sprintf( __( 'Reply To: %s', 'forumwp' ), $topic->post_title ),
-				'post_content'  => $data['content'],
+				'post_content'  => $post_content,
 				'post_author'   => $author,
 				'post_parent'   => isset( $data['post_parent'] ) ? $data['post_parent'] : 0,
+				'meta_input'    => [
+					'fmwp_original_content' => $orig_content,
+					'fmwp_forum'            => $data['forum_id'],
+					'fmwp_topic'            => $data['topic_id'],
+				],
 			];
 
-			$output['link'] = '';
-			if ( $orig_content = trim( $data['content'] ) ) {
-				$safe_content = $this->sanitize_content( $orig_content );
+			$args = apply_filters( 'fmwp_create_reply_args', $args, $data );
 
-				$safe_content = $this->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-
-				$args['post_content'] = $safe_content;
-				$args['orig_content'] = $orig_content;
-			}
-
-			$args = apply_filters( 'fmwp_create_reply_args', $args );
 			$reply_id = wp_insert_post( $args );
 
-			update_post_meta( $reply_id, 'fmwp_forum', $data['forum_id'] );
-			update_post_meta( $reply_id, 'fmwp_topic', $data['topic_id'] );
-
-
-			do_action( 'fmwp_reply_created', $reply_id, $data );
-
-			update_post_meta( $data['topic_id'], 'fmwp_last_update', time() );
-			update_post_meta( $data['forum_id'], 'fmwp_last_update', time() );
-
-			$this->update_mentions( $reply_id, $args['orig_content'] );
-
-			if ( isset( $safe_content ) ) {
-				update_post_meta( $reply_id, 'fmwp_original_content', $args['orig_content'] );
-				$output['orig_content'] = stripslashes_deep( $args['orig_content'] );
+			if ( ! is_wp_error( $reply_id ) ) {
+				do_action( 'fmwp_reply_create_completed', $reply_id );
 			}
-
-			do_action( 'fmwp_reply_create_completed', $reply_id );
 
 			return $reply_id;
 		}
@@ -375,38 +370,21 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @return int
 		 */
 		function edit( $data ) {
+			list( $orig_content, $post_content ) = $this->prepare_content( $data['content'], 'fmwp_reply' );
+
 			$args = [
 				'ID'            => $data['reply_id'],
-				'post_content'  => $data['content'],
+				'post_content'  => $post_content,
+				'meta_input'    => [
+					'fmwp_original_content' => $orig_content,
+				],
 			];
 
-			if ( $orig_content = trim( $data['content'] ) ) {
-				$safe_content = $this->sanitize_content( $orig_content );
-
-				$safe_content = $this->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-				$args['post_content'] = $safe_content;
-				$args['orig_content'] = $orig_content;
-			}
-
 			$args = apply_filters( 'fmwp_edit_reply_args', $args );
+
 			$reply_id = wp_update_post( $args );
 
 			if ( ! is_wp_error( $reply_id ) ) {
-				$this->update_mentions( $reply_id, $args['orig_content'] );
-
-				if ( isset( $safe_content ) ) {
-					update_post_meta( $reply_id, 'fmwp_original_content', $args['orig_content'] );
-				}
-
-				$topic_id = get_post_meta( $reply_id, 'fmwp_topic', true );
-				update_post_meta( $topic_id, 'fmwp_last_update', time() );
-
-				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
-				update_post_meta( $forum_id, 'fmwp_last_update', time() );
-
 				do_action( 'fmwp_reply_edit_completed', $reply_id );
 			}
 
@@ -430,11 +408,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				return;
 			}
 
-			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
-
 			wp_update_post( [
 				'ID'            => $post->ID,
 				'post_status'   => 'fmwp_spam',
+				'meta_input'    => [
+					'fmwp_prev_status' => $post->post_status,
+				],
 			] );
 
 			do_action( 'fmwp_after_spam_reply', $reply_id );
@@ -489,11 +468,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				return;
 			}
 
-			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
-
 			wp_update_post( [
 				'ID'            => $post->ID,
 				'post_status'   => 'trash',
+				'meta_input'    => [
+					'fmwp_prev_status' => $post->post_status,
+				],
 			] );
 
 			do_action( 'fmwp_after_trash_reply', $reply_id );

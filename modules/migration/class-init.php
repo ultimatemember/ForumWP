@@ -639,7 +639,6 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					'fmwp_forum'            => $parent_forum,
 					'fmwp_type'             => $topic_type,
 					'fmwp_type_order'       => $type_order,
-					'fmwp_status'           => 'open',
 					'fmwp_original_content' => $topic->post_content,
 					'fmwp_template'         => '',
 				],

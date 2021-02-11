@@ -791,7 +791,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 			ob_start(); ?>
 
-			<div class="email_template_wrapper <?php echo $field_data['in_theme'] ? 'in_theme' : '' ?>" data-key="<?php echo $field_data['id'] ?>" style="position: relative;">
+			<div class="email_template_wrapper" data-key="<?php echo $field_data['id'] ?>" style="position: relative;">
 				<?php wp_editor( $value,
 					$id,
 					[

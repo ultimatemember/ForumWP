@@ -388,11 +388,12 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				return;
 			}
 
-			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
-
 			wp_update_post( [
 				'ID'            => $post->ID,
 				'post_status'   => 'trash',
+				'meta_input'    => [
+					'fmwp_prev_status' => $post->post_status,
+				],
 			] );
 
 			do_action( 'fmwp_after_trash_forum', $forum_id );
@@ -413,61 +414,51 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				$data['visibility'] = 'public';
 			}
 
+			list( $orig_content, $post_content ) = $this->prepare_content( $data['content'], 'fmwp_forum' );
+
 			$args = [
 				'post_type'     => 'fmwp_forum',
 				'post_status'   => 'publish',
 				'post_title'    => $data['title'],
-				'post_content'  => $data['content'],
+				'post_content'  => $post_content,
 				'post_author'   => $author,
 				'meta_input'    => [
-					'fmwp_visibility'   => $data['visibility'],
+					'fmwp_visibility'       => $data['visibility'],
+					'fmwp_original_content' => $orig_content,
 				],
 			];
 
-			if ( $orig_content = trim( $data['content'] ) ) {
-				$safe_content = $this->sanitize_content( $orig_content );
-
-				$safe_content = $this->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-
-				$args['post_content'] = $safe_content;
-			}
-
-			if ( isset( $safe_content ) ) {
-				$args['meta_input']['fmwp_original_content'] = $orig_content;
-			}
+			$args = apply_filters( 'fmwp_create_forum_args', $args, $data );
 
 			$forum_id = wp_insert_post( $args );
 
-			if ( FMWP()->options()->get( 'forum_categories' ) ) {
-				if ( ! empty( $data['categories'] ) ) {
-					if ( ! is_array( $data['categories'] ) ) {
-						$list = explode( ',', trim( $data['categories'], ', ' ) );
-						$list = array_map( 'trim', $list );
-						if ( is_array( $list ) ) {
-							$data['categories'] = array_filter( $list );
+			if ( ! is_wp_error( $forum_id ) ) {
+				if ( FMWP()->options()->get( 'forum_categories' ) ) {
+					if ( ! empty( $data['categories'] ) ) {
+						if ( ! is_array( $data['categories'] ) ) {
+							$list = explode( ',', trim( $data['categories'], ', ' ) );
+							$list = array_map( 'trim', $list );
+							if ( is_array( $list ) ) {
+								$data['categories'] = array_filter( $list );
+							}
+						} else {
+							$data['categories'] = array_filter( $data['categories'] );
 						}
-					} else {
-						$data['categories'] = array_filter( $data['categories'] );
-					}
 
-					$ids = [];
-					foreach ( $data['categories'] as $name ) {
-						$term = get_term_by( 'name', $name, 'fmwp_forum_category' );
-						if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
-							$ids[] = (int) $term->term_id;
+						$ids = [];
+						foreach ( $data['categories'] as $name ) {
+							$term = get_term_by( 'name', $name, 'fmwp_forum_category' );
+							if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
+								$ids[] = (int) $term->term_id;
+							}
 						}
-					}
 
-					wp_set_post_terms( $forum_id, $ids, 'fmwp_forum_category' );
+						wp_set_post_terms( $forum_id, $ids, 'fmwp_forum_category' );
+					}
 				}
+
+				do_action( 'fmwp_forum_create_completed', $forum_id, $data );
 			}
-
-			$this->update_mentions( $forum_id, $orig_content );
-
-			do_action( 'fmwp_forum_create_completed', $forum_id, $data );
 
 			return $forum_id;
 		}

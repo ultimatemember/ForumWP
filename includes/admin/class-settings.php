@@ -773,9 +773,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				return $fields;
 			}
 
-			//$in_theme = UM()->mail()->template_in_theme( $email_key );
-			$in_theme = false;
-
 			$fields = apply_filters( 'fmwp_settings_email_section_fields', [
 				[
 					'id'            => 'fmwp_email_template',
@@ -801,7 +798,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'label'         => __( 'Message Body', 'forumwp' ),
 					'helptip'       => __( 'This is the content of the e-mail', 'forumwp' ),
 					'value'         => FMWP()->common()->mail()->get_template( $email_key ),
-					'in_theme'      => $in_theme,
 					'conditional'   => [ $email_key . '_on', '=', 1 ],
 				],
 			], $email_key );

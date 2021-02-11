@@ -527,7 +527,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						$items = array_merge( $items, [
 							'fmwp-unreport-topic' => __( 'Un-report topic', 'forumwp' ),
 						] );
-                    }
+					}
 				}
 
 				if ( FMWP()->reports()->is_reported( $topic->ID ) && FMWP()->user()->can_clear_reports( $user_id ) ) {
@@ -558,24 +558,19 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return int
 		 */
 		function edit( $data ) {
+			list( $orig_content, $post_content ) = $this->prepare_content( $data['content'], 'fmwp_topic' );
+
 			$args = [
 				'ID'            => $data['topic_id'],
 				'post_title'    => $data['title'],
-				'post_content'  => $data['content'],
+				'post_content'  => $post_content,
+				'meta_input'    => [
+					'fmwp_original_content' => $orig_content,
+				],
 			];
 
-			if ( $orig_content = trim( $data['content'] ) ) {
-				$safe_content = $this->sanitize_content( $orig_content );
-
-				$safe_content = $this->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-				$args['post_content'] = $safe_content;
-				$args['orig_content'] = $orig_content;
-			}
-
 			$args = apply_filters( 'fmwp_edit_topic_args', $args );
+
 			$topic_id = wp_update_post( $args );
 
 			if ( ! is_wp_error( $topic_id ) ) {
@@ -626,16 +621,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 				}
 
-				$this->update_mentions( $topic_id, $args['orig_content'] );
-
-				if ( isset( $safe_content ) ) {
-					update_post_meta( $topic_id, 'fmwp_original_content', $args['orig_content'] );
-				}
-
-				update_post_meta( $topic_id, 'fmwp_last_update', time() );
-				$forum_id = $this->get_forum_id( $topic_id );
-				update_post_meta( $forum_id, 'fmwp_last_update', time() );
-
 				do_action( 'fmwp_topic_edit_completed', $topic_id, $data );
 			}
 
@@ -653,72 +638,57 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function create( $data ) {
 			$author = ! empty( $data['author_id'] ) ? $data['author_id'] : get_current_user_id();
 
+			list( $orig_content, $post_content ) = $this->prepare_content( $data['content'], 'fmwp_topic' );
+
 			$args = [
 				'post_type'     => 'fmwp_topic',
 				'post_status'   => 'publish',
 				'post_title'    => $data['title'],
-				'post_content'  => $data['content'],
+				'post_content'  => $post_content,
 				'post_author'   => $author,
+				'meta_input'    => [
+					'fmwp_original_content' => $orig_content,
+					'fmwp_forum'            => $data['forum_id'],
+					'fmwp_type'             => $data['type'],
+					'fmwp_type_order'       => $this->types[ $data['type'] ]['order'],
+				],
 			];
-
-			if ( $orig_content = trim( $data['content'] ) ) {
-				$safe_content = $this->sanitize_content( $orig_content );
-
-				$safe_content = $this->mention_links( $safe_content );
-
-				// shared a link
-				$safe_content = FMWP()->parse_embed( $safe_content );
-
-				$args['post_content'] = $safe_content;
-				$args['orig_content'] = $orig_content;
-			}
 
 			$args = apply_filters( 'fmwp_create_topic_args', $args );
 
 			$topic_id = wp_insert_post( $args );
 
-			update_post_meta( $topic_id, 'fmwp_forum', $data['forum_id'] );
-			update_post_meta( $data['forum_id'], 'fmwp_last_update', time() );
+			if ( ! is_wp_error( $topic_id ) ) {
 
-			update_post_meta( $topic_id, 'fmwp_type', $data['type'] );
-			update_post_meta( $topic_id, 'fmwp_type_order', $this->types[ $data['type'] ]['order'] );
-
-			update_post_meta( $topic_id, 'fmwp_status', $data['status'] );
-
-			if ( ! empty( $data['tags'] ) ) {
-				if ( ! is_array( $data['tags'] ) ) {
-					$list = explode( ',', trim( $data['tags'], ', ' ) );
-					$list = array_map( 'trim', $list );
-					if ( is_array( $list ) ) {
-						$data['tags'] = array_filter( $list );
-					}
-				} else {
-					$data['tags'] = array_filter( $data['tags'] );
-				}
-
-				$ids = [];
-				foreach ( $data['tags'] as $name ) {
-					$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
-					if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
-						$ids[] = $term->term_id;
+				if ( ! empty( $data['tags'] ) ) {
+					if ( ! is_array( $data['tags'] ) ) {
+						$list = explode( ',', trim( $data['tags'], ', ' ) );
+						$list = array_map( 'trim', $list );
+						if ( is_array( $list ) ) {
+							$data['tags'] = array_filter( $list );
+						}
 					} else {
-						$term = wp_insert_term( $name, 'fmwp_topic_tag' );
+						$data['tags'] = array_filter( $data['tags'] );
+					}
+
+					$ids = [];
+					foreach ( $data['tags'] as $name ) {
+						$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
 						if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
-							$ids[] = $term['term_id'];
+							$ids[] = $term->term_id;
+						} else {
+							$term = wp_insert_term( $name, 'fmwp_topic_tag' );
+							if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
+								$ids[] = $term['term_id'];
+							}
 						}
 					}
+
+					wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
 				}
 
-				wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
+				do_action( 'fmwp_topic_create_completed', $topic_id, $data );
 			}
-
-			$this->update_mentions( $topic_id, $args['orig_content'] );
-
-			if ( isset( $safe_content ) ) {
-				update_post_meta( $topic_id, 'fmwp_original_content', $args['orig_content'] );
-			}
-
-			do_action( 'fmwp_topic_create_completed', $topic_id, $data );
 
 			return $topic_id;
 		}
@@ -817,11 +787,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				return;
 			}
 
-			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
-
 			wp_update_post( [
 				'ID'            => $post->ID,
 				'post_status'   => 'fmwp_spam',
+				'meta_input'    => [
+					'fmwp_prev_status' => $post->post_status,
+				],
 			] );
 
 			do_action( 'fmwp_after_spam_topic', $topic_id );
@@ -876,11 +847,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				return;
 			}
 
-			update_post_meta( $post->ID, 'fmwp_prev_status', $post->post_status );
-
 			wp_update_post( [
 				'ID'            => $post->ID,
 				'post_status'   => 'trash',
+				'meta_input'    => [
+					'fmwp_prev_status' => $post->post_status,
+				],
 			] );
 
 			do_action( 'fmwp_after_trash_topic', $topic_id );

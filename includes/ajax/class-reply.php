@@ -531,10 +531,13 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to edit this reply', 'forumwp' ) );
 			}
 
+			$original_content = get_post_meta( $reply->ID, 'fmwp_original_content', true );
+			$original_content = empty( $original_content ) ? $reply->post_content : $original_content;
+
 			$response = [
 				'id'            => $reply->ID,
 				'parent_id'     => $reply->post_parent,
-				'orig_content'  => get_post_meta( $reply->ID, 'fmwp_original_content', true ),
+				'orig_content'  => $original_content,
 				'content'       => nl2br( $reply->post_content ),
 			];
 
