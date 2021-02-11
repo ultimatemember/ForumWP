@@ -497,6 +497,40 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 						$need_mention = [];
 					}
+				} else {
+					$need_mention = [];
+
+					if ( empty( $users ) ) {
+						return;
+					}
+
+					foreach ( $users as $user_id ) {
+						if ( $user_id == $post->post_author ) {
+							continue;
+						}
+
+						if ( $post->post_type == 'fmwp_reply' ) {
+							if ( FMWP()->user()->can_view_reply( $user_id, $post_ID ) ) {
+								continue;
+							}
+						} elseif ( $post->post_type == 'fmwp_topic' ) {
+							if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+								if ( $post->post_status == 'pending' || $post->post_status == 'private' ) {
+									continue;
+								}
+							}
+						} elseif ( $post->post_type == 'fmwp_forum' ) {
+							if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+								if ( $post->post_status == 'pending' || $post->post_status == 'private' ) {
+									continue;
+								}
+							}
+						}
+
+						$need_mention[] = $user_id;
+					}
+
+					update_post_meta( $post_ID, 'fmwp_need_mention', $need_mention );
 				}
 			}
 
