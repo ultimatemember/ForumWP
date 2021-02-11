@@ -494,6 +494,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						$users = array_unique( array_merge( $users, $need_mention ) );
 
 						delete_post_meta( $post_ID, 'fmwp_need_mention' );
+
+						$need_mention = [];
 					}
 				}
 			}
@@ -584,7 +586,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			}
 
 			// update mentioned users, don't remove old mentioned users. Avoid re-send mentioned email notification
-			$mentioned_users = array_unique( array_merge( $mentioned_users, $users ) );
+			$mentioned_users = array_diff( array_unique( array_merge( $mentioned_users, $users ) ), $need_mention );
 			update_post_meta( $post_ID, 'fmwp_mentioned', $mentioned_users );
 		}
 
