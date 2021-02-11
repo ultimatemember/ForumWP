@@ -1,7 +1,7 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( $_GET['tab'] );
-$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] ); ?>
+$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( sanitize_key( $_GET['tab'] ) );
+$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( sanitize_key( $_GET['section'] ) ); ?>
 
 <div id="fmwp-settings-wrap" class="wrap">
 	<h2><?php printf( __( '%s - Settings', 'forumwp' ), fmwp_plugin_name ) ?></h2>

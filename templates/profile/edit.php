@@ -15,13 +15,15 @@ if ( empty( $user_id ) ) {
 		_e( 'Wrong user in query', 'forumwp' );
 
 	} else {
-		$user_login = ! empty( $_POST['user_login'] ) ? $_POST['user_login'] : $user->user_login;
-		$user_email = ! empty( $_POST['user_email'] ) ? $_POST['user_email'] : $user->user_email;
-		$first_name = ! empty( $_POST['first_name'] ) ? $_POST['first_name'] : $user->first_name;
-		$last_name = ! empty( $_POST['last_name'] ) ? $_POST['last_name'] : $user->last_name;
-		$url = ! empty( $_POST['user_url'] ) ? $_POST['user_url'] : $user->user_url;
+		$user_login = ! empty( $_POST['user_login'] ) ? sanitize_user( $_POST['user_login'] ) : $user->user_login;
+		$user_email = ! empty( $_POST['user_email'] ) ? sanitize_email( $_POST['user_email'] ) : $user->user_email;
+		$first_name = ! empty( $_POST['first_name'] ) ? sanitize_text_field( $_POST['first_name'] ) : $user->first_name;
+		$last_name = ! empty( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last_name'] ) : $user->last_name;
 
-		$user_description = ! empty( $_POST['description'] ) ? $_POST['description'] : $user->description;
+		$url = ! empty( $_POST['user_url'] ) ? filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) : $user->user_url;
+		$url = $url === false ? $user->user_url : $url;
+
+		$user_description = ! empty( $_POST['description'] ) ? sanitize_textarea_field( $_POST['description'] ) : $user->description;
 
 		FMWP()->get_template_part( 'profile/edit-form', [
 			'user_id'       => $user->ID,

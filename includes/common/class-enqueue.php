@@ -91,15 +91,11 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		 * @since 2.0
 		 */
 		function common_libs() {
-			global $wp_scripts;
-
 			wp_register_script( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', [ 'jquery', 'jquery-ui-tooltip' ], fmwp_version, true );
 
-			// getting the same version for CSS library to make it compatible with jquery-ui in WordPress core
-			$jquery_version = isset( $wp_scripts->registered['jquery-ui-core']->ver ) ? $wp_scripts->registered['jquery-ui-core']->ver : '1.9.2';
-			wp_register_style( 'jquery-ui', '//code.jquery.com/ui/' . $jquery_version . '/themes/smoothness/jquery-ui' . $this->scripts_prefix . '.css', [], $jquery_version );
+			wp_register_style( 'fmwp-jquery-ui', $this->url['common'] . 'libs/jquery-ui/jquery-ui' . $this->scripts_prefix . '.css', [], '1.12.1' );
 
-			wp_register_style( 'fmwp-helptip', $this->css_url['common'] . 'helptip' . $this->scripts_prefix . '.css', [ 'dashicons', 'jquery-ui' ], fmwp_version );
+			wp_register_style( 'fmwp-helptip', $this->css_url['common'] . 'helptip' . $this->scripts_prefix . '.css', [ 'dashicons', 'fmwp-jquery-ui' ], fmwp_version );
 
 			if ( ! FMWP()->options()->get( 'disable-fa-styles' ) ) {
 				wp_register_style( 'fmwp-far', $this->url['common'] . 'libs/fontawesome/css/regular' . $this->scripts_prefix . '.css', [], $this->fa_version );

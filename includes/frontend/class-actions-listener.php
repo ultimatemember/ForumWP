@@ -183,7 +183,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					if ( empty( $_POST['user_email'] ) ) {
 						$edit_profile->add_error( 'user_email', __( 'Empty Email', 'forumwp' ) );
 					}
-					$user_email = trim( $_POST['user_email'] );
+					$user_email = sanitize_email( trim( $_POST['user_email'] ) );
 					if ( ! is_email( $user_email ) ) {
 						$edit_profile->add_error( 'user_email', __( 'Invalid email', 'forumwp' ) );
 					}
@@ -191,17 +191,16 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$edit_profile->add_error( 'user_email', __( 'Email already exists', 'forumwp' ) );
 					}
 
-					if ( ! empty( $_POST['user_url'] ) && filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) === false ) {
+					if ( ! empty( $_POST['user_url'] ) && $filter_url = filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) === false ) {
 						$edit_profile->add_error( 'user_url', __( 'Invalid user URL', 'forumwp' ) );
 					}
 
 					do_action( 'fmwp_before_submit_profile', $edit_profile );
 
 					if ( ! $edit_profile->has_errors() ) {
-						$first_name = ! empty( $_POST['first_name'] ) ? trim( $_POST['first_name'] ) : '';
-						$last_name = ! empty( $_POST['last_name'] ) ? trim( $_POST['last_name'] ) : '';
+						$first_name = ! empty( $_POST['first_name'] ) ? sanitize_text_field( trim( $_POST['first_name'] ) ) : '';
+						$last_name = ! empty( $_POST['last_name'] ) ? sanitize_text_field( trim( $_POST['last_name'] ) ) : '';
 						$display_name = $first_name . ' ' . $last_name;
-						$display_name = trim( $display_name );
 						$display_name = empty( $display_name ) ? $previous_data->user_login : $display_name;
 
 						$userdata = [
@@ -209,9 +208,9 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 							'user_email'    => $user_email,
 							'first_name'    => $first_name,
 							'last_name'     => $last_name,
-							'user_url'      => ! empty( $_POST['user_url'] ) ? trim( $_POST['user_url'] ) : '',
+							'user_url'      => $filter_url ? $filter_url : '',
 							'display_name'  => $display_name,
-							'description'   => trim( $_POST['description'] ),
+							'description'   => sanitize_textarea_field( trim( $_POST['description'] ) ),
 						];
 
 						$userdata = apply_filters( 'fmwp_onsubmit_profile_args', $userdata, $edit_profile );

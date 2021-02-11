@@ -28,10 +28,10 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 		function get_list() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
-			$child_offset = ! empty( $_POST['child_offset'] ) ? $_POST['child_offset'] : 0;
-			$offset = ! empty( $_POST['offset'] ) ? $_POST['offset'] : 0;
+			$child_offset = ! empty( $_POST['child_offset'] ) ? (int) $_POST['child_offset'] : 0;
+			$offset = ! empty( $_POST['offset'] ) ? (int) $_POST['offset'] : 0;
 
-			$search = ! empty( $_POST['search'] ) ? $_POST['search'] : '';
+			$search = ! empty( $_POST['search'] ) ? sanitize_text_field( $_POST['search'] ) : '';
 
 			$skip_parent = false;
 			if ( ! empty( $child_offset ) ) {

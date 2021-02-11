@@ -1,9 +1,9 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$user_login = ! empty( $_POST['user_login'] ) ? $_POST['user_login'] : '';
-$user_email = ! empty( $_POST['user_email'] ) ? $_POST['user_email'] : '';
-$first_name = ! empty( $_POST['first_name'] ) ? $_POST['first_name'] : '';
-$last_name = ! empty( $_POST['last_name'] ) ? $_POST['last_name'] : ''; ?>
+$user_login = ! empty( $_POST['user_login'] ) ? sanitize_user( $_POST['user_login'] ) : '';
+$user_email = ! empty( $_POST['user_email'] ) ? sanitize_email( $_POST['user_email'] ) : '';
+$first_name = ! empty( $_POST['first_name'] ) ? sanitize_text_field( $_POST['first_name'] ) : '';
+$last_name = ! empty( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last_name'] ) : ''; ?>
 
 <div id="fmwp-register-form-wrapper" class="fmwp">
 

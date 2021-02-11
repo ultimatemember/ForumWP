@@ -70,10 +70,10 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 				'page' => 'forumwp-settings',
 			];
 			if ( ! empty( $_GET['tab'] ) ) {
-				$arg['tab'] = $_GET['tab'];
+				$arg['tab'] = sanitize_key( $_GET['tab'] );
 			}
 			if ( ! empty( $_GET['section'] ) ) {
-				$arg['section'] = $_GET['section'];
+				$arg['section'] = sanitize_key( $_GET['section'] );
 			}
 
 			wp_redirect( add_query_arg( $arg, admin_url( 'admin.php' ) ) );
@@ -117,8 +117,8 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 		 * @return mixed
 		 */
 		function multi_checkbox_formatting( $settings ) {
-			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( $_GET['tab'] );
-			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] );
+			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( sanitize_key( $_GET['tab'] ) );
+			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( sanitize_key( $_GET['section'] ) );
 
 			$fields = FMWP()->admin()->settings()->get_settings( $current_tab, $current_subtab, true );
 
@@ -168,8 +168,9 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 				switch ( $_REQUEST['fmwp_adm_action'] ) {
 					case 'clear_reports': {
 						if ( ! empty( $_GET['post_id'] ) ) {
-							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $_GET['post_id'] ) ) {
-								FMWP()->reports()->clear( absint( $_GET['post_id'] ) );
+							$post_id = absint( $_GET['post_id'] );
+							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $post_id ) ) {
+								FMWP()->reports()->clear( $post_id );
 								wp_redirect( remove_query_arg( [ '_wpnonce', 'post_id', 'fmwp_adm_action' ] ) );
 								exit;
 							}

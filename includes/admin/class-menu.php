@@ -205,7 +205,7 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 					exit;
 				} else {
 					//remove extra query arg for Email list table
-					$email_key = empty( $_GET['email'] ) ? '' : urldecode( $_GET['email'] );
+					$email_key = empty( $_GET['email'] ) ? '' : sanitize_key( urldecode( $_GET['email'] ) );
 					$email_notifications = FMWP()->config()->get( 'email_notifications' );
 
 					if ( empty( $email_key ) || empty( $email_notifications[ $email_key ] ) ) {

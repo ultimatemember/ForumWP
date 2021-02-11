@@ -163,7 +163,23 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			//save metadata
 			foreach ( $_POST['fmwp_metadata'] as $k => $v ) {
 				if ( strstr( $k, 'fmwp_' ) ) {
-					update_post_meta( $post_id, $k, $v );
+					switch ( $k ) {
+						default:
+							// sanitize as text field by default but can use filter for 3rd-party integration
+							$v = apply_filters( 'fmwp_sanitize_forum_metadata', sanitize_text_field( $v ), $v, $k );
+							break;
+						case 'fmwp_locked':
+							$v = (bool) $v;
+							break;
+						case 'fmwp_visibility':
+							$v = sanitize_key( $v );
+							break;
+						case 'fmwp_order':
+							$v = (int) $v;
+							break;
+					}
+
+					update_post_meta( $post_id, sanitize_key( $k ), $v );
 				}
 			}
 		}
@@ -195,14 +211,32 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			//save metadata
 			foreach ( $_POST['fmwp_metadata'] as $k => $v ) {
 				if ( strstr( $k, 'fmwp_' ) ) {
-					update_post_meta( $post_id, $k, $v );
+
+					switch ( $k ) {
+						default:
+							// sanitize as text field by default but can use filter for 3rd-party integration
+							$v = apply_filters( 'fmwp_sanitize_topic_metadata', sanitize_text_field( $v ), $v, $k );
+							break;
+						case 'fmwp_locked':
+							$v = (bool) $v;
+							break;
+						case 'fmwp_type':
+							$v = sanitize_key( $v );
+							break;
+						case 'fmwp_forum':
+							$v = absint( $v );
+							break;
+					}
+
+
+					update_post_meta( $post_id, sanitize_key( $k ), $v );
 					if ( $k == 'fmwp_type' ) {
 						update_post_meta( $post_id, 'fmwp_type_order', FMWP()->common()->topic()->types[ $v ]['order'] );
 					}
 				} elseif ( $k === 'post_status' && ! empty( $_POST['fmwp_metadata']['status_changed'] ) ) {
 					global $wpdb;
 					//direct post status upgrade because wp_update_post makes a loop
-					$wpdb->update("{$wpdb->posts}", [ 'post_status' => $v ], [ 'ID' => $post_id ] );
+					$wpdb->update("{$wpdb->posts}", [ 'post_status' => sanitize_key( $v ) ], [ 'ID' => $post_id ] );
 				}
 			}
 		}

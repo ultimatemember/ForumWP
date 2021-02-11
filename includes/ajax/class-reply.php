@@ -177,7 +177,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$orderby = 'date';
 			$order = 'desc';
 			if ( ! empty( $_POST['order'] ) ) {
-				list( $orderby, $order ) = explode( '_', $_POST['order'] );
+				list( $orderby, $order ) = explode( '_', sanitize_text_field( $_POST['order'] ) );
 
 				$args = apply_filters( 'fmwp_get_replies_args_by_order', $args, $orderby );
 			}
@@ -188,8 +188,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$page = ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
 
 			$search_by_anchor = false;
-			if ( ! empty( $_POST['reply_id'] ) && 1 == $page && FMWP()->user()->can_view_reply( get_current_user_id(), $_POST['reply_id'] ) ) {
-				$reply = get_post( $_POST['reply_id'] );
+			if ( ! empty( $_POST['reply_id'] ) && 1 == $page && FMWP()->user()->can_view_reply( get_current_user_id(), absint( $_POST['reply_id'] ) ) ) {
+				$reply = get_post( absint( $_POST['reply_id'] ) );
 				if ( ! empty( $reply ) && ! is_wp_error( $reply ) ) {
 					$search_by_anchor = true;
 				}
@@ -315,7 +315,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				] );
 
 				if ( ! empty( $_REQUEST['offset'] ) ) {
-					$args['offset'] = absint( $_REQUEST['offset'] );
+					$args['offset'] = (int) $_REQUEST['offset'];
 					$args['posts_per_page'] = FMWP()->options()->get_variable( 'replies_per_page' ) - $args['offset'];
 					$args['paged'] = 1;
 				}
@@ -388,7 +388,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$orderby = 'date';
 			$order = 'desc';
 			if ( ! empty( $_POST['order'] ) ) {
-				list( $orderby, $order ) = explode( '_', $_POST['order'] );
+				list( $orderby, $order ) = explode( '_', sanitize_text_field( $_POST['order'] ) );
 
 				$args = apply_filters( 'fmwp_get_child_replies_args_by_order', $args, $orderby );
 			}

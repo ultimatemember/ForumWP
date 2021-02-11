@@ -190,7 +190,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$orderby = 'date';
 			$order = 'desc';
 			if ( ! empty( $_POST['order'] ) ) {
-				list( $orderby, $order ) = explode( '_', $_POST['order'] );
+				list( $orderby, $order ) = explode( '_', sanitize_text_field( $_POST['order'] ) );
 
 				switch ( $orderby ) {
 					default:
@@ -227,7 +227,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				$args['meta_query']['relation'] = 'AND';
 				$args['meta_query']['type'] = [
 					'key'   => 'fmwp_type',
-					'value' => $_REQUEST['type'],
+					'value' => sanitize_key( $_REQUEST['type'] ),
 				];
 
 				$args['orderby'] = [ $orderby => $order ];
@@ -341,7 +341,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 						[
 							'taxonomy'  => 'fmwp_topic_tag',
 							'field'     => 'id',
-							'terms'     => $_POST['tag'],
+							'terms'     => absint( $_POST['tag'] ),
 						],
 					];
 				}
@@ -382,7 +382,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$forum_id = absint( $request['forum_id'] );
 			if ( ! FMWP()->user()->can_create_topic( $forum_id ) ) {
-				$text = apply_filters( 'fmwp_create_topic_disabled_text', __( 'You do not have the capability to perform this action', 'forumwp' ), $request['forum_id'] );
+				$text = apply_filters( 'fmwp_create_topic_disabled_text', __( 'You do not have the capability to perform this action', 'forumwp' ), $forum_id );
 				wp_send_json_error( $text );
 			}
 
@@ -718,9 +718,9 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to restore this topic', 'forumwp' ) );
 			}
 
-			FMWP()->common()->topic()->restore( $_POST['topic_id'] );
+			FMWP()->common()->topic()->restore( absint( $_POST['topic_id'] ) );
 
-			$topic = get_post( $_POST['topic_id'] );
+			$topic = get_post( absint( $_POST['topic_id'] ) );
 			wp_send_json_success( [
 				'status'            => $topic->post_status,
 				'dropdown_actions'  => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() )
@@ -739,7 +739,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
 			}
 
-			$topic = get_post( $_POST['topic_id'] );
+			$topic = get_post( absint( $_POST['topic_id'] ) );
 
 			if ( empty( $topic ) || is_wp_error( $topic ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
@@ -749,10 +749,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to delete this topic', 'forumwp' ) );
 			}
 
-			$forum_id = FMWP()->common()->topic()->get_forum_id( $_POST['topic_id'] );
+			$forum_id = FMWP()->common()->topic()->get_forum_id( absint( $_POST['topic_id'] ) );
 			$forum_link = get_permalink( $forum_id );
 
-			FMWP()->common()->topic()->delete( $_POST['topic_id'] );
+			FMWP()->common()->topic()->delete( absint( $_POST['topic_id'] ) );
 
 			wp_send_json_success( [
 				'message'   => __( 'Topic was deleted successfully. You will be redirected to the Forum page', 'forumwp' ),

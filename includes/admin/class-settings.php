@@ -604,7 +604,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		function tabs_menu( $page = 'settings' ) {
 			switch( $page ) {
 				case 'settings': {
-					$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( $_GET['tab'] );
+					$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( sanitize_key( $_GET['tab'] ) );
 					if ( empty( $current_tab ) ) {
 						$all_tabs = array_keys( $this->config );
 						$current_tab = $all_tabs[0];
@@ -669,9 +669,9 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				return '';
 			}
 
-			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( $_GET['tab'] );
+			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( sanitize_key( $_GET['tab'] ) );
 
-			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( $_GET['section'] );
+			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( sanitize_key( $_GET['section'] ) );
 			if ( empty( $current_subtab ) ) {
 				$sections = array_keys( $this->config[ $tab ]['sections'] );
 				$current_subtab = $sections[0];
@@ -744,7 +744,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		 * Display Email Notifications Templates List
 		 */
 		function email_templates_list_table() {
-			$email_key = empty( $_GET['email'] ) ? '' : urldecode( $_GET['email'] );
+			$email_key = empty( $_GET['email'] ) ? '' : urldecode( sanitize_key( $_GET['email'] ) );
 			$email_notifications = FMWP()->config()->get( 'email_notifications' );
 
 			if ( empty( $email_key ) || empty( $email_notifications[ $email_key ] ) ) {
@@ -767,7 +767,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				return $fields;
 			}
 
-			$email_key = empty( $_GET['email'] ) ? '' : urldecode( $_GET['email'] );
+			$email_key = empty( $_GET['email'] ) ? '' : urldecode( sanitize_key( $_GET['email'] ) );
 			$email_notifications = FMWP()->config()->get( 'email_notifications' );
 			if ( empty( $email_key ) || empty( $email_notifications[ $email_key ] ) ) {
 				return $fields;

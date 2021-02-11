@@ -395,7 +395,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		function fmwp_run_migration_forums_bbpress() {
 			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
-			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
+			$current_page = ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
 
 			$forums = get_posts( [
 				'post_type'         => 'forum',
@@ -559,7 +559,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		function fmwp_run_migration_topics_bbpress() {
 			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
-			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
+			$current_page = ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
 
 			$topics = get_posts( [
 				'post_type'         => 'topic',
@@ -700,7 +700,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		function fmwp_run_migration_topic_tags_bbpress() {
 			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
-			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
+			$current_page = ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
 
 			$topic_tags = get_terms( [
 				'taxonomy'      => 'topic-tag',
@@ -760,7 +760,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		function fmwp_run_migration_replies_bbpress() {
 			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
-			$current_page = ! empty( $_POST['page'] ) ? $_POST['page'] : 1;
+			$current_page = ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : 1;
 
 			$replies = get_posts( [
 				'post_type'         => 'reply',
