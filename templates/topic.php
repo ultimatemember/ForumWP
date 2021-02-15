@@ -98,9 +98,11 @@ if ( post_password_required( $topic ) ) {
 
 			if ( ! empty( $_GET['msg'] ) ) {
 
-				switch ( $_GET['msg'] ) {
+				$msg = sanitize_key( $_GET['msg'] );
+
+				switch ( $msg ) {
 					default:
-						do_action( 'fmwp_topic_header_message', $topic, $_GET['msg'] );
+						do_action( 'fmwp_topic_header_message', $topic, $msg );
 						break;
 				}
 

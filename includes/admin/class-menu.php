@@ -162,9 +162,9 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 				if ( $parent_file == 'forumwp' ) {
 					if ( isset( $_GET['post_type'] ) && ( 'fmwp_forum' == $_GET['post_type'] || 'fmwp_topic' == $_GET['post_type'] ) &&
 					     isset( $_GET['taxonomy'] ) && ( 'fmwp_forum_category' == $_GET['taxonomy'] || 'fmwp_topic_tag' == $_GET['taxonomy'] ) ) {
-						$submenu_file  = 'edit-tags.php?taxonomy=' . $_GET['taxonomy'] . '&post_type=' . $_GET['post_type'];
+						$submenu_file = 'edit-tags.php?taxonomy=' . sanitize_key( $_GET['taxonomy'] ) . '&post_type=' . sanitize_key( $_GET['post_type'] );
 					} elseif ( 'post-new.php' == $pagenow && isset( $_GET['post_type'] ) && ( 'fmwp_forum' == $_GET['post_type'] || 'fmwp_topic' == $_GET['post_type'] || 'fmwp_reply' == $_GET['post_type'] ) ) {
-						$submenu_file  = 'edit.php?post_type=' . $_GET['post_type'];
+						$submenu_file = 'edit.php?post_type=' . sanitize_key( $_GET['post_type'] );
 					}
 
 					$pagenow = 'admin.php';

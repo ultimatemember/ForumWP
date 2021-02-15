@@ -84,8 +84,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'default_role'                  => 'fmwp_participant',
 				'login_redirect'                => '',
 				'register_redirect'             => '',
-				'pagination_layout'             => '1',
-				'pagination_extra_pages'        => 2,
 				'forum_categories'              => true,
 				'default_forum'                 => '',
 				'default_forums_order'          => 'date_desc',
@@ -99,6 +97,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'ajax_increment_views'          => false,
 				'reply_throttle'                => 10,
 				'reply_delete'                  => 'sub_delete',
+				'reply_user_role'               => false,
 				'forum_slug'                    => 'forum',
 				'topic_slug'                    => 'topic',
 				'topic_tag_slug'                => 'topic-tag',
@@ -109,7 +108,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'mention_on'                    => true,
 				'mention_sub'                   => '{author_name} has mentioned you in {topic_title}',
 
-				'disable-styles'                => false,
 				'disable-fa-styles'             => false,
 				'uninstall-delete-settings'     => false,
 			] );

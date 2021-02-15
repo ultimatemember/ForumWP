@@ -503,12 +503,6 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			$this->config['advanced'] = [
 				'title'     => __( 'Advanced', 'forumwp' ),
 				'fields'    => [
-//					[
-//						'id'        => 'disable-styles',
-//						'type'      => 'checkbox',
-//						'label'     => __( 'Disable styles', 'forumwp' ),
-//						'helptip'   => __( 'Check this to disable all included styling of buttons, and all other elements.', 'forumwp' ),
-//					],
 					[
 						'id'        => 'disable-fa-styles',
 						'type'      => 'checkbox',

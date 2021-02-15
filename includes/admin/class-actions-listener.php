@@ -59,6 +59,8 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 
 			$settings = apply_filters( 'fmwp_change_settings_before_save', $_POST['fmwp_options'] );
 
+			$settings = FMWP()->options()->sanitize( $settings );
+
 			foreach ( $settings as $key => $value ) {
 				FMWP()->options()->update( $key, $value );
 			}

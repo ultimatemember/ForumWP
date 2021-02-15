@@ -150,7 +150,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						}
 
 						if ( ! empty( $_POST['redirect_to'] ) ) {
-							$redirect = $_POST['redirect_to'];
+							$redirect = esc_url_raw( $_POST['redirect_to'] );
 						}
 
 						wp_safe_redirect( $redirect );
@@ -269,8 +269,8 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 						$data = [
 							'title'         => sanitize_text_field( $request['title'] ),
-							'content'       => sanitize_textarea_field( $request['content'] ),
-							'categories'    => $request['categories'],
+							'content'       => wp_kses_post( sanitize_textarea_field( $request['content'] ) ),
+							'categories'    => sanitize_text_field( $request['categories'] ),
 							'visibility'    => sanitize_key( $request['visibility'] ),
 						];
 

@@ -31,8 +31,8 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 				wp_send_json( $data );
 			}
 
-			$term = str_replace( '@', '', $_GET['term'] );
-			$term = sanitize_text_field( urldecode( $term ) );
+			$term = urldecode( sanitize_text_field( $_GET['term'] ) );
+			$term = str_replace( '@', '', $term );
 
 			if ( empty( $term ) ) {
 				wp_send_json( $data );

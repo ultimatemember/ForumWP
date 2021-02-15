@@ -41,9 +41,11 @@ if ( post_password_required( $forum ) ) {
 
 			if ( ! empty( $_GET['msg'] ) ) {
 
-				switch ( $_GET['msg'] ) {
+				$msg = sanitize_key( $_GET['msg'] );
+
+				switch ( $msg ) {
 					default:
-						do_action( 'fmwp_forum_header_message', $forum, $_GET['msg'] );
+						do_action( 'fmwp_forum_header_message', $forum, $msg );
 						break;
 				}
 

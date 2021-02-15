@@ -447,6 +447,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 						$ids = [];
 						foreach ( $data['categories'] as $name ) {
+							$name = sanitize_text_field( $name );
 							$term = get_term_by( 'name', $name, 'fmwp_forum_category' );
 							if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
 								$ids[] = (int) $term->term_id;

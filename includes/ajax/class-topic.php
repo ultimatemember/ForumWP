@@ -418,13 +418,13 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$args = [
 				'forum_id'  => $forum_id,
 				'title'     => sanitize_text_field( $request['title'] ),
-				'content'   => wp_kses_post( $request['content'] ),
+				'content'   => wp_kses_post( sanitize_textarea_field( $request['content'] ) ),
 				'type'      => 'normal',
 				'status'    => 'open',
 			];
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$args['tags'] = ! empty( $request['tags'] ) ? $request['tags'] : [];
+				$args['tags'] = ! empty( $request['tags'] ) ? sanitize_text_field( $request['tags'] ) : [];
 			}
 
 			$args = apply_filters( 'fmwp_ajax_create_topic_args', $args, $request );
@@ -486,11 +486,11 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$args = [
 				'topic_id'  => $topic_id,
 				'title'     => sanitize_text_field( $topic_data['title'] ),
-				'content'   => wp_kses_post( $topic_data['content'] ),
+				'content'   => wp_kses_post( sanitize_textarea_field( $topic_data['content'] ) ),
 			];
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$args['tags'] = ! empty( $topic_data['tags'] ) ? $topic_data['tags'] : [];
+				$args['tags'] = ! empty( $topic_data['tags'] ) ? sanitize_text_field( $topic_data['tags'] ) : [];
 			}
 
 			$args = apply_filters( 'fmwp_ajax_edit_topic_args', $args, $topic_data );

@@ -599,6 +599,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 						$ids = [];
 						foreach ( $data['tags'] as $name ) {
+							$name = sanitize_text_field( $name );
 							$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
 							if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
 								$ids[] = $term->term_id;
@@ -673,6 +674,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 					$ids = [];
 					foreach ( $data['tags'] as $name ) {
+						$name = sanitize_text_field( $name );
 						$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
 						if ( ! empty( $term ) && ! is_wp_error( $term ) ) {
 							$ids[] = $term->term_id;

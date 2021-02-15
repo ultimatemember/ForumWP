@@ -46,6 +46,66 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'save_post', [ &$this, 'update_origin_content' ], 10, 3 );
 
 			add_action( 'save_post', [ &$this, 'mention_notification' ], 999, 3 );
+
+			add_filter( 'fmwp_sanitize_option_value', [ &$this, 'sanitize_option_value' ], 10, 3 );
+		}
+
+
+		/**
+		 * @param mixed $sanitized_value
+		 * @param mixed $value
+		 * @param string $key
+		 *
+		 * @return mixed
+		 */
+		function sanitize_option_value( $sanitized_value, $value, $key ) {
+			$pages_keys = [];
+			foreach ( FMWP()->config()->get( 'core_pages' ) as $page_key => $page_value ) {
+				$pages_keys[] = $page_key . '_page';
+			}
+
+			if ( in_array( $key, $pages_keys ) ) {
+				return absint( $value );
+			}
+
+			$email_notifications = FMWP()->config()->get( 'email_notifications' );
+			if ( ! empty( $email_notifications ) ) {
+				$emails_on_keys = [];
+				$emails_sub_keys = [];
+				foreach ( array_keys( $email_notifications ) as $email_key ) {
+					$emails_on_keys[] = $email_key . '_on';
+					$emails_sub_keys[] = $email_key . '_sub';
+				}
+
+				if ( in_array( $key, $emails_on_keys ) ) {
+					return (bool) $value;
+				}
+
+				if ( in_array( $key, $emails_sub_keys ) ) {
+					return sanitize_text_field( $value );
+				}
+			}
+
+			$module_plans = FMWP()->modules()->get_list();
+			if ( ! empty( $module_plans ) ) {
+				$modules_keys = [];
+
+				foreach ( $module_plans as $plan_key => $plan_data ) {
+					if ( empty( $plan_data['modules'] ) ) {
+						continue;
+					}
+
+					foreach ( $plan_data['modules'] as $slug => $data ) {
+						$modules_keys[] = 'module_' . $slug . '_on';
+					}
+				}
+
+				if ( in_array( $key, $modules_keys ) ) {
+					return (bool) $value;
+				}
+			}
+
+			return $sanitized_value;
 		}
 
 

@@ -120,7 +120,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 					wp_logout();
 
 					if ( ! empty( $_REQUEST['redirect_to'] ) ) {
-						$redirect_to = $requested_redirect_to = $_REQUEST['redirect_to'];
+						$redirect_to = $requested_redirect_to = esc_url_raw( $_REQUEST['redirect_to'] );
 					} else {
 						$redirect_to           = 'wp-login.php?loggedout=true';
 						$requested_redirect_to = '';

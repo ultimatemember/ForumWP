@@ -113,6 +113,59 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 
 
 		/**
+		 * Sanitize option value before insert to DB
+		 *
+		 * @param array $settings
+		 * @return array
+		 */
+		function sanitize( $settings ) {
+			foreach ( $settings as $key => &$value ) {
+				switch ( $key ) {
+					default:
+						$value = apply_filters( 'fmwp_sanitize_option_value', sanitize_text_field( $value ), $value, $key );
+						break;
+					case 'default_role':
+					case 'default_forums_order':
+					case 'default_topics_order':
+					case 'reply_delete':
+						$value = sanitize_key( $value );
+						break;
+					case 'login_redirect':
+					case 'register_redirect':
+						$value = esc_url_raw( $value );
+						break;
+					case 'forum_categories':
+					case 'topic_tags':
+					case 'raw_html_enabled':
+					case 'show_forum':
+					case 'ajax_increment_views':
+					case 'reply_user_role':
+					case 'disable-fa-styles':
+					case 'uninstall-delete-settings':
+						$value = (bool) $value;
+						break;
+					case 'default_forum':
+					case 'topic_throttle':
+					case 'reply_throttle':
+						$value = absint( $value );
+						break;
+					case 'default_forums_template':
+					case 'default_topics_template':
+					case 'mail_from':
+						$value = sanitize_text_field( $value );
+						break;
+					case 'admin_email':
+					case 'mail_from_addr':
+						$value = sanitize_email( $value );
+						break;
+				}
+			}
+
+			return $settings;
+		}
+
+
+		/**
 		 * Delete FMWP option
 		 *
 		 * @param $option_id

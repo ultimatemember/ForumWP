@@ -34,10 +34,10 @@ if ( ! class_exists( 'fmwp\ajax\Post' ) ) {
 
 				switch ( $_REQUEST['action'] ) {
 					case 'fmwp_topic_build_preview':
-						list( $origin_content, $content ) = FMWP()->common()->post()->prepare_content( $_REQUEST['content'], 'fmwp_topic' );
+						list( $origin_content, $content ) = FMWP()->common()->post()->prepare_content( sanitize_textarea_field( $_REQUEST['content'] ), 'fmwp_topic' );
 						break;
 					case 'fmwp_reply_build_preview':
-						list( $origin_content, $content ) = FMWP()->common()->post()->prepare_content( $_REQUEST['content'], 'fmwp_reply' );
+						list( $origin_content, $content ) = FMWP()->common()->post()->prepare_content( sanitize_textarea_field( $_REQUEST['content'] ), 'fmwp_reply' );
 						break;
 				}
 

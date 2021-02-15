@@ -786,7 +786,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( ! empty( $args['is_popup'] ) ) {
 				$args['redirect'] = $self_redirect;
 			} else {
-				$args['redirect'] = ! empty( $_GET['redirect_to'] ) ? urldecode( $_GET['redirect_to'] ) : $args['redirect'];
+				$args['redirect'] = ! empty( $_GET['redirect_to'] ) ? urldecode( esc_url_raw( $_GET['redirect_to'] ) ) : $args['redirect'];
 			}
 
 			ob_start();
