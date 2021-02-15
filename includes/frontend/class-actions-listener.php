@@ -269,7 +269,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 						$data = [
 							'title'         => sanitize_text_field( $request['title'] ),
-							'content'       => wp_kses_post( sanitize_textarea_field( $request['content'] ) ),
+							'content'       => wp_kses_post( $request['content'] ),
 							'categories'    => sanitize_text_field( $request['categories'] ),
 							'visibility'    => sanitize_key( $request['visibility'] ),
 						];

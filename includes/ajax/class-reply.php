@@ -489,7 +489,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$args = [
 				'forum_id'  => $forum_id,
 				'topic_id'  => $topic_id,
-				'content'   => wp_kses_post( sanitize_textarea_field( $reply_data['content'] ) ),
+				'content'   => wp_kses_post( $reply_data['content'] ),
 			];
 
 			if ( ! empty( $reply_data['parent_id'] ) ) {
@@ -585,7 +585,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			$args = [
 				'reply_id'  => $reply_id,
-				'content'   => wp_kses_post( sanitize_textarea_field( $reply_data['content'] ) ),
+				'content'   => wp_kses_post( $reply_data['content'] ),
 			];
 
 			if ( ! FMWP()->common()->reply()->edit( $args ) ) {

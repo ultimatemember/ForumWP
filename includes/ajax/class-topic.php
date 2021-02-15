@@ -418,7 +418,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$args = [
 				'forum_id'  => $forum_id,
 				'title'     => sanitize_text_field( $request['title'] ),
-				'content'   => wp_kses_post( sanitize_textarea_field( $request['content'] ) ),
+				'content'   => wp_kses_post( $request['content'] ),
 				'type'      => 'normal',
 				'status'    => 'open',
 			];
@@ -486,7 +486,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$args = [
 				'topic_id'  => $topic_id,
 				'title'     => sanitize_text_field( $topic_data['title'] ),
-				'content'   => wp_kses_post( sanitize_textarea_field( $topic_data['content'] ) ),
+				'content'   => wp_kses_post( $topic_data['content'] ),
 			];
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
