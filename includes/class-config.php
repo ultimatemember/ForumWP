@@ -143,9 +143,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'fmwp_see_reports',
 					'fmwp_remove_reports',
 
-					'edit_fmwp_forum',
-					'read_fmwp_forum',
-					'delete_fmwp_forum',
 					'edit_fmwp_forums',
 					'edit_others_fmwp_forums',
 					'publish_fmwp_forums',
@@ -158,9 +155,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'edit_published_fmwp_forums',
 					'create_fmwp_forums',
 
-					'edit_fmwp_topic',
-					'read_fmwp_topic',
-					'delete_fmwp_topic',
 					'edit_fmwp_topics',
 					'edit_others_fmwp_topics',
 					'publish_fmwp_topics',
@@ -173,9 +167,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'edit_published_fmwp_topics',
 					'create_fmwp_topics',
 
-					'edit_fmwp_reply',
-					'read_fmwp_reply',
-					'delete_fmwp_reply',
 					'edit_fmwp_replies',
 					'edit_others_fmwp_replies',
 					'publish_fmwp_replies',
@@ -352,9 +343,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'fmwp_edit_own_topic',
 					'fmwp_post_forum',
 
-					'edit_fmwp_forum',
-					'read_fmwp_forum',
-					'delete_fmwp_forum',
 					'edit_fmwp_forums',
 					'edit_others_fmwp_forums',
 					'publish_fmwp_forums',
@@ -367,9 +355,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'edit_published_fmwp_forums',
 					'create_fmwp_forums',
 
-					'edit_fmwp_topic',
-					'read_fmwp_topic',
-					'delete_fmwp_topic',
 					'edit_fmwp_topics',
 					'edit_others_fmwp_topics',
 					'publish_fmwp_topics',
@@ -382,9 +367,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'edit_published_fmwp_topics',
 					'create_fmwp_topics',
 
-					'edit_fmwp_reply',
-					'read_fmwp_reply',
-					'delete_fmwp_reply',
 					'edit_fmwp_replies',
 					'edit_others_fmwp_replies',
 					//'create_fmwp_replies', lock the creation of replies via wp-admin
@@ -418,9 +400,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'fmwp_see_reports',
 					'fmwp_remove_reports',
 
-					'edit_fmwp_topic',
-					'read_fmwp_topic',
-					'delete_fmwp_topic',
 					'edit_fmwp_topics',
 					'edit_others_fmwp_topics',
 					'publish_fmwp_topics',
@@ -433,9 +412,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 					'edit_published_fmwp_topics',
 					'create_fmwp_topics',
 
-					'edit_fmwp_reply',
-					'read_fmwp_reply',
-					'delete_fmwp_reply',
 					'edit_fmwp_replies',
 					'edit_others_fmwp_replies',
 					//'create_fmwp_replies', lock the creation of replies via wp-admin
@@ -462,6 +438,9 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				],
 				'fmwp_participant'  => [
 					'read',
+
+//					'edit_posts',
+//					'edit_published_fmwp_topics',
 
 					'edit_fmwp_topics',
 					'edit_fmwp_replies',
@@ -497,9 +476,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'fmwp_see_reports',
 				'fmwp_remove_reports',
 
-				'edit_fmwp_forum',
-				'read_fmwp_forum',
-				'delete_fmwp_forum',
 				'edit_fmwp_forums',
 				'edit_others_fmwp_forums',
 				'publish_fmwp_forums',
@@ -512,9 +488,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'edit_published_fmwp_forums',
 				'create_fmwp_forums',
 
-				'edit_fmwp_topic',
-				'read_fmwp_topic',
-				'delete_fmwp_topic',
 				'edit_fmwp_topics',
 				'edit_others_fmwp_topics',
 				'publish_fmwp_topics',
@@ -527,9 +500,6 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'edit_published_fmwp_topics',
 				'create_fmwp_topics',
 
-				'edit_fmwp_reply',
-				'read_fmwp_reply',
-				'delete_fmwp_reply',
 				'edit_fmwp_replies',
 				'edit_others_fmwp_replies',
 				'create_fmwp_replies',

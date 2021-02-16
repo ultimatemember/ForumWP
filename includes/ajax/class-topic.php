@@ -70,7 +70,11 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				$respondents[] = $reply->post_author;
 			}
 
-			$respondents_count = count( array_unique( $respondents ) );
+			if ( post_password_required( $topic ) ) {
+				$respondents_count = 0;
+			} else {
+				$respondents_count = count( array_unique( $respondents ) );
+			}
 
 			$dropdown_actions = FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() );
 
@@ -84,7 +88,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				'url'       => FMWP()->user()->get_profile_link( $topic->post_author ),
 			];
 
-			if ( ! empty( $first_response ) ) {
+			if ( ! empty( $first_response ) && ! post_password_required( $topic ) ) {
 				$last_reply_author = get_userdata( $first_response->post_author );
 
 				if ( $people[0]['id'] !== $first_response->post_author ) {
@@ -117,11 +121,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				'replies'           => FMWP()->common()->topic()->get_statistics( $topic->ID, 'replies' ),
 				'respondents_count' => $respondents_count,
 				'views'             => FMWP()->common()->topic()->get_statistics( $topic->ID, 'views' ),
-				'content'           => apply_filters( 'the_content', $topic->post_content, $topic->ID ),
+				'content'           => post_password_required( $topic ) ? '' : apply_filters( 'the_content', $topic->post_content, $topic->ID ),
 				'dropdown_actions'  => $dropdown_actions,
 				'can_edit'          => FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ),
 				'can_actions'       => count( $dropdown_actions ),
-				'avatar_tooltip'    => FMWP()->user()->generate_card( $topic->post_author ),
 				'people'            => $people,
 				'is_locked'         => FMWP()->common()->topic()->is_locked( $topic ),
 				'is_reported'       => false,

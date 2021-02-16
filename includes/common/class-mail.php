@@ -153,7 +153,6 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @return bool
 		 */
 		function copy_template( $template ) {
-
 			$in_theme = $this->template_in_theme( $template );
 			if ( $in_theme ) {
 				return false;

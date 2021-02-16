@@ -98,15 +98,19 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 
 			$theme_template_path = FMWP()->common()->mail()->get_template_file( 'theme', $template );
 
-			FMWP()->common()->mail()->copy_template( $template );
+			if ( ! file_exists( $theme_template_path ) ) {
+				FMWP()->common()->mail()->copy_template( $template );
+			}
 
-			$fp = fopen( $theme_template_path, "w" );
-			$result = fputs( $fp, $content );
-			fclose( $fp );
+			if ( file_exists( $theme_template_path ) ) {
+				$fp = fopen( $theme_template_path, "w" );
+				$result = fputs( $fp, $content );
+				fclose( $fp );
 
-			if ( $result !== false ) {
-				unset( $settings['fmwp_email_template'] );
-				unset( $settings[ $template ] );
+				if ( $result !== false ) {
+					unset( $settings['fmwp_email_template'] );
+					unset( $settings[ $template ] );
+				}
 			}
 
 			return $settings;
