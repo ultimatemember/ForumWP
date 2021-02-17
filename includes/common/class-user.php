@@ -488,7 +488,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			if ( $reply->post_status != 'trash' ) {
 				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-					$can_spam = true;
+					if ( $user_id != $reply->post_author && $reply->post_status != 'fmwp_spam' ) {
+						$can_spam = true;
+					}
 				}
 
 				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
