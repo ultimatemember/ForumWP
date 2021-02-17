@@ -687,7 +687,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
 			}
 
-			if ( ! FMWP()->user()->can_delete_topic( get_current_user_id(), $topic ) ) {
+			if ( ! FMWP()->user()->can_trash_topic( get_current_user_id(), $topic ) ) {
 				wp_send_json_error( __( 'You do not have the ability to move this topic to trash', 'forumwp' ) );
 			}
 
@@ -717,7 +717,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
 			}
 
-			if ( ! FMWP()->user()->can_delete_topic( get_current_user_id(), $topic ) ) {
+			if ( ! FMWP()->user()->can_restore_topic( get_current_user_id(), $topic ) ) {
 				wp_send_json_error( __( 'You do not have the ability to restore this topic', 'forumwp' ) );
 			}
 
