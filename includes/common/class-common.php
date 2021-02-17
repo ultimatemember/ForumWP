@@ -613,7 +613,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				$userdata = get_userdata( $user_id );
 
 				$email_args = [
-					'post_content'  => $post->post_content,
+					'post_content'  => ! empty( $post->post_password ) ? '' : $post->post_content,
 					'login_url'     => $this->get_preset_page_link( 'login' ),
 					'site_name'     => get_bloginfo( 'name' ),
 					'site_url'      => get_bloginfo( 'url' ),
