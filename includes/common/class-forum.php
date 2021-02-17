@@ -117,8 +117,6 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
-//					$this->post_status[] = 'trash';
-//					$this->post_status[] = 'draft';
 					$this->post_status[] = 'private';
 					$this->post_status[] = 'pending';
 				}
@@ -144,23 +142,20 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				}
 			}
 
-			if ( $forum->post_status != 'trash' ) {
-				if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
-
-					if ( $this->is_locked( $forum ) ) {
-						$items = array_merge( $items, [
-							'fmwp-unlock-forum' => __( 'Unlock forum', 'forumwp' ),
-						] );
-					} else {
-						$items = array_merge( $items, [
-							'fmwp-lock-forum'   => __( 'Lock forum', 'forumwp' ),
-						] );
-					}
-
+			if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( $this->is_locked( $forum ) ) {
 					$items = array_merge( $items, [
-						'fmwp-trash-forum'  => __( 'Move to trash', 'forumwp' ),
+						'fmwp-unlock-forum' => __( 'Unlock forum', 'forumwp' ),
+					] );
+				} else {
+					$items = array_merge( $items, [
+						'fmwp-lock-forum'   => __( 'Lock forum', 'forumwp' ),
 					] );
 				}
+
+				$items = array_merge( $items, [
+					'fmwp-trash-forum'  => __( 'Move to trash', 'forumwp' ),
+				] );
 			}
 
 			$items = array_unique( $items );

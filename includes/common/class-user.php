@@ -337,15 +337,108 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_edit_reply( $user_id, $reply ) {
 			$can_edit = false;
 
-			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-				$can_edit = true;
-			} else {
-				if ( user_can( $user_id, 'fmwp_edit_own_reply' ) && $user_id == $reply->post_author ) {
+			if ( $reply->post_status != 'trash' ) {
+
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
 					$can_edit = true;
+				} else {
+					if ( user_can( $user_id, 'fmwp_edit_own_reply' ) && $user_id == $reply->post_author ) {
+						$can_edit = true;
+					}
+				}
+
+				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+				$topic = get_post( $topic_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_edit = false;
+					}
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_edit = false;
+					}
 				}
 			}
 
-			return $can_edit;
+			return apply_filters( 'fmwp_user_can_edit_reply', $can_edit, $user_id, $reply );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
+		function can_trash_reply( $user_id, $reply ) {
+			$can_trash = false;
+
+			if ( $reply->post_status != 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+					$can_trash = true;
+				}
+
+				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+				$topic = get_post( $topic_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_trash = false;
+					}
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_trash = false;
+					}
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_trash_reply', $can_trash, $user_id, $reply );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
+		function can_restore_reply( $user_id, $reply ) {
+			$can_restore = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) && $reply->post_status == 'trash' ) {
+				$can_restore = true;
+			}
+
+			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+			$topic = get_post( $topic_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+					$can_restore = false;
+				}
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_restore = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_restore_reply', $can_restore, $user_id, $reply );
 		}
 
 
@@ -357,11 +450,30 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_delete_reply( $user_id, $reply ) {
 			$can_delete = false;
-			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+
+			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) && $reply->post_status == 'trash' ) {
 				$can_delete = true;
 			}
 
-			return $can_delete;
+			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+			$topic = get_post( $topic_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+					$can_delete = false;
+				}
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_delete = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_delete_reply', $can_delete, $user_id, $reply );
 		}
 
 
@@ -373,11 +485,32 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_spam_reply( $user_id, $reply ) {
 			$can_spam = false;
-			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-				$can_spam = true;
+
+			if ( $reply->post_status != 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+					$can_spam = true;
+				}
+
+				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+				$topic = get_post( $topic_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_spam = false;
+					}
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_spam = false;
+					}
+				}
 			}
 
-			return $can_spam;
+			return apply_filters( 'fmwp_user_can_spam_reply', $can_spam, $user_id, $reply );
 		}
 
 
@@ -389,11 +522,32 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_restore_spam_reply( $user_id, $reply ) {
 			$can_restore_spam = false;
+
 			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-				$can_restore_spam = true;
+				if ( $user_id != $reply->post_author && $reply->post_status == 'fmwp_spam' ) {
+					$can_restore_spam = true;
+				}
 			}
 
-			return $can_restore_spam;
+			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+			$topic = get_post( $topic_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+					$can_restore_spam = false;
+				}
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_restore_spam = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_restore_spam_reply', $can_restore_spam, $user_id, $reply );
 		}
 
 
@@ -406,10 +560,21 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_spam_topic( $user_id, $topic ) {
 			$can_spam = false;
 			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				$can_spam = true;
+				if ( $user_id != $topic->post_author && $topic->post_status != 'fmwp_spam' ) {
+					$can_spam = true;
+				}
 			}
 
-			return $can_spam;
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_spam = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_spam_topic', $can_spam, $user_id, $topic );
 		}
 
 
@@ -422,10 +587,21 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_restore_spam_topic( $user_id, $topic ) {
 			$can_restore_spam = false;
 			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				$can_restore_spam = true;
+				if ( $user_id != $topic->post_author && $topic->post_status == 'fmwp_spam' ) {
+					$can_restore_spam = true;
+				}
 			}
 
-			return $can_restore_spam;
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_restore_spam = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_restore_spam_topic', $can_restore_spam, $user_id, $topic );
 		}
 
 
@@ -442,11 +618,154 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$can_edit = true;
 			} else {
 				if ( user_can( $user_id, 'fmwp_edit_own_topic' ) && $user_id == $topic->post_author ) {
-					$can_edit = true;
+					if ( ! FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_edit = true;
+					}
 				}
 			}
 
-			return $can_edit;
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_edit = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_edit_topic', $can_edit, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_pin_topic( $user_id, $topic ) {
+			$can_pin = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && ! FMWP()->common()->topic()->is_pinned( $topic ) ) {
+				$can_pin = true;
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_pin = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_pin_topic', $can_pin, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_unpin_topic( $user_id, $topic ) {
+			$can_unpin = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_pinned( $topic ) ) {
+				$can_unpin = true;
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_unpin = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_unpin_topic', $can_unpin, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_lock_topic( $user_id, $topic ) {
+			$can_lock = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && ! FMWP()->common()->topic()->is_locked( $topic ) ) {
+				$can_lock = true;
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_lock = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_lock_topic', $can_lock, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_unlock_topic( $user_id, $topic ) {
+			$can_unlock = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+				$can_unlock = true;
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_unlock = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_unlock_topic', $can_unlock, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_trash_topic( $user_id, $topic ) {
+			$can_trash = false;
+
+			if ( $topic->post_status != 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					$can_trash = true;
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_trash = false;
+					}
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_trash_topic', $can_trash, $user_id, $topic );
 		}
 
 
@@ -467,7 +786,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				}
 			}
 
-			return $can_edit;
+			return apply_filters( 'fmwp_user_can_edit_forum', $can_edit, $user_id, $forum );
 		}
 
 
@@ -483,7 +802,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$can_delete = true;
 			}
 
-			return $can_delete;
+			return apply_filters( 'fmwp_user_can_delete_forum', $can_delete, $user_id, $forum );
 		}
 
 
@@ -499,7 +818,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$can_delete = true;
 			}
 
-			return $can_delete;
+			return apply_filters( 'fmwp_user_can_delete_topic', $can_delete, $user_id, $topic );
 		}
 
 

@@ -764,35 +764,31 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				}
 			}
 
+			if ( FMWP()->user()->can_edit_reply( $user_id, $reply ) ) {
+				$items = array_merge( $items, [
+					'fmwp-edit-reply' => __( 'Edit reply', 'forumwp' ),
+				] );
+			}
+
+			if ( FMWP()->user()->can_trash_reply( $user_id, $reply ) ) {
+				$items = array_merge( $items, [
+					'fmwp-trash-reply'  => __( 'Move to trash', 'forumwp' ),
+				] );
+			}
+
+			if ( FMWP()->user()->can_spam_reply( $user_id, $reply ) ) {
+				$items = array_merge( $items, [
+					'fmwp-mark-spam-reply'  => __( 'Mark as spam', 'forumwp' ),
+				] );
+			}
+
+			if ( FMWP()->user()->can_restore_spam_reply( $user_id, $reply ) ) {
+				$items = array_merge( $items, [
+					'fmwp-restore-spam-reply'  => __( 'Isn\'t spam', 'forumwp' ),
+				] );
+			}
+
 			if ( $reply->post_status != 'trash' ) {
-				if ( FMWP()->user()->can_edit_reply( $user_id, $reply ) ) {
-					if ( $reply->post_author == $user_id ) {
-						if ( ! $this->is_locked( $reply ) ) {
-							$items = array_merge( $items, [
-								'fmwp-edit-reply' => __( 'Edit reply', 'forumwp' ),
-							] );
-						}
-					} else {
-						$items = array_merge( $items, [
-							'fmwp-edit-reply'   => __( 'Edit reply', 'forumwp' ),
-						] );
-					}
-				}
-
-				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-					$items = array_merge( $items, [
-						'fmwp-trash-reply'  => __( 'Move to trash', 'forumwp' ),
-					] );
-
-					if ( $user_id != $reply->post_author && $reply->post_status != 'fmwp_spam' ) {
-						$items['fmwp-mark-spam-reply'] = __( 'Mark as spam', 'forumwp' );
-					}
-
-					if ( $user_id != $reply->post_author && $reply->post_status == 'fmwp_spam' ) {
-						$items['fmwp-restore-spam-reply'] = __( 'Isn\'t spam', 'forumwp' );
-					}
-				}
-
 				if ( $user_id != $reply->post_author ) {
 					if ( ! FMWP()->reports()->is_reported_by_user( $reply->ID, $user_id ) ) {
 						$items = array_merge( $items, [
@@ -810,13 +806,18 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 						'fmwp-clear-reports-reply' => __( 'Clear reply\'s reports', 'forumwp' ),
 					] );
 				}
-			} else {
-				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-					$items = array_merge( $items, [
-						'fmwp-restore-reply'    => __( 'Restore reply', 'forumwp' ),
-						'fmwp-remove-reply'     => __( 'Remove reply', 'forumwp' ),
-					] );
-				}
+			}
+
+			if ( FMWP()->user()->can_restore_reply( $user_id, $reply ) ) {
+				$items = array_merge( $items, [
+					'fmwp-restore-reply'    => __( 'Restore reply', 'forumwp' ),
+				] );
+			}
+
+			if ( FMWP()->user()->can_delete_reply( $user_id, $reply ) ) {
+				$items = array_merge( $items, [
+					'fmwp-remove-reply'     => __( 'Remove reply', 'forumwp' ),
+				] );
 			}
 
 			$items = apply_filters( 'fmwp_reply_dropdown_actions', $items, $user_id, $reply );

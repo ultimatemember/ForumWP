@@ -76,7 +76,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				$respondents_count = count( array_unique( $respondents ) );
 			}
 
-			$dropdown_actions = FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() );
+			$dropdown_actions = FMWP()->common()->topic()->actions_list( $topic );
 
 			$people = [];
 			$people[] = [
@@ -579,7 +579,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$topic = get_post( $topic_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 			] );
 		}
 
@@ -607,7 +607,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$topic = get_post( $topic_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 			] );
 		}
 
@@ -635,7 +635,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$topic = get_post( $topic_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 			] );
 		}
 
@@ -663,7 +663,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$topic = get_post( $topic_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 			] );
 		}
 
@@ -695,7 +695,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$topic = get_post( $topic_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 			] );
 		}
 
@@ -726,7 +726,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$topic = get_post( absint( $_POST['topic_id'] ) );
 			wp_send_json_success( [
 				'status'            => $topic->post_status,
-				'dropdown_actions'  => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() )
+				'dropdown_actions'  => FMWP()->common()->topic()->actions_list( $topic ),
 			] );
 		}
 
@@ -793,7 +793,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$topic = get_post( $topic_id );
 
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 			] );
 		}
 
@@ -826,7 +826,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$topic = get_post( $topic_id );
 
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 			] );
 		}
 
@@ -850,7 +850,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				$topic = get_post( $topic_id );
 
 				wp_send_json_success( [
-					'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+					'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 				] );
 			} else {
 				wp_send_json_error( __( 'Something wrong with reports', 'forumwp' ) );
@@ -877,7 +877,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( $removed ) {
 				$topic = get_post( $topic_id );
 				wp_send_json_success( [
-					'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+					'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 				] );
 			} else {
 				wp_send_json_error( __( 'Security Issue', 'forumwp' ) );
@@ -904,7 +904,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( $removed ) {
 				$topic = get_post( $topic_id );
 				wp_send_json_success( [
-					'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic, get_current_user_id() ),
+					'dropdown_actions' => FMWP()->common()->topic()->actions_list( $topic ),
 				] );
 			} else {
 				wp_send_json_error( __( 'Security Issue', 'forumwp' ) );

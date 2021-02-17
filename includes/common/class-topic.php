@@ -73,12 +73,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		function init_statuses() {
 			$this->post_status = [ 'publish' ];
 			if ( is_user_logged_in() ) {
-				$this->post_status[] = 'pending';
+				$this->post_status[] = 'pending'; //pending can be visible for author
 				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
 					$this->post_status[] = 'private';
-//					$this->post_status[] = 'trash';
-//					$this->post_status[] = 'fmwp_spam';
-//					$this->post_status[] = 'draft';
 				}
 			}
 		}
@@ -468,80 +465,70 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 			}
 
-			if ( $topic->post_status != 'trash' ) {
-				if ( FMWP()->user()->can_edit_topic( $user_id, $topic ) ) {
-					if ( $topic->post_author == $user_id ) {
-						if ( ! $this->is_locked( $topic ) ) {
-							$items = array_merge( $items, [
-								'fmwp-edit-topic' => __( 'Edit topic', 'forumwp' ),
-							] );
-						}
-					} else {
-						$items = array_merge( $items, [
-							'fmwp-edit-topic'   => __( 'Edit topic', 'forumwp' ),
-						] );
-					}
-				}
+			if ( FMWP()->user()->can_edit_topic( $user_id, $topic ) ) {
+				$items = array_merge( $items, [
+					'fmwp-edit-topic'   => __( 'Edit topic', 'forumwp' ),
+				] );
+			}
 
-				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+			if ( FMWP()->user()->can_pin_topic( $user_id, $topic ) ) {
+				$items = array_merge( $items, [
+					'fmwp-pin-topic'    => __( 'Pin topic', 'forumwp' ),
+				] );
+			}
 
-					if ( $this->is_pinned( $topic ) ) {
-						$items = array_merge( $items, [
-							'fmwp-unpin-topic'  => __( 'Unpin topic', 'forumwp' ),
-						] );
-					} else {
-						$items = array_merge( $items, [
-							'fmwp-pin-topic'    => __( 'Pin topic', 'forumwp' ),
-						] );
-					}
+			if ( FMWP()->user()->can_unpin_topic( $user_id, $topic ) ) {
+				$items = array_merge( $items, [
+					'fmwp-unpin-topic'  => __( 'Unpin topic', 'forumwp' ),
+				] );
+			}
 
-					if ( $this->is_locked( $topic ) ) {
-						$items = array_merge( $items, [
-							'fmwp-unlock-topic' => __( 'Unlock topic', 'forumwp' ),
-						] );
-					} else {
-						$items = array_merge( $items, [
-							'fmwp-lock-topic'   => __( 'Lock topic', 'forumwp' ),
-						] );
-					}
+			if ( FMWP()->user()->can_lock_topic( $user_id, $topic ) ) {
+				$items = array_merge( $items, [
+					'fmwp-lock-topic'   => __( 'Lock topic', 'forumwp' ),
+				] );
+			}
 
+			if ( FMWP()->user()->can_unlock_topic( $user_id, $topic ) ) {
+				$items = array_merge( $items, [
+					'fmwp-unlock-topic' => __( 'Unlock topic', 'forumwp' ),
+				] );
+			}
+
+			if ( FMWP()->user()->can_trash_topic( $user_id, $topic ) ) {
+				$items = array_merge( $items, [
+					'fmwp-trash-topic'  => __( 'Move to trash', 'forumwp' ),
+				] );
+			}
+
+			if ( FMWP()->user()->can_spam_topic( $user_id, $topic ) ) {
+				$items = array_merge( $items, [
+					'fmwp-mark-spam-topic' => __( 'Mark as spam', 'forumwp' ),
+				] );
+			}
+
+			if ( FMWP()->user()->can_restore_spam_topic( $user_id, $topic ) ) {
+				$items = array_merge( $items, [
+					'fmwp-restore-spam-topic' => __( 'Isn\'t spam', 'forumwp' ),
+				] );
+			}
+
+			if ( $user_id != $topic->post_author ) {
+				if ( ! FMWP()->reports()->is_reported_by_user( $topic->ID, $user_id ) ) {
 					$items = array_merge( $items, [
-						'fmwp-trash-topic'  => __( 'Move to trash', 'forumwp' ),
+						'fmwp-report-topic' => __( 'Report topic', 'forumwp' ),
 					] );
-
-					if ( $user_id != $topic->post_author && $topic->post_status != 'fmwp_spam' ) {
-						$items['fmwp-mark-spam-topic'] = __( 'Mark as spam', 'forumwp' );
-					}
-
-					if ( $user_id != $topic->post_author && $topic->post_status == 'fmwp_spam' ) {
-						$items['fmwp-restore-spam-topic'] = __( 'Isn\'t spam', 'forumwp' );
-					}
-				}
-
-				if ( $user_id != $topic->post_author ) {
-					if ( ! FMWP()->reports()->is_reported_by_user( $topic->ID, $user_id ) ) {
-						$items = array_merge( $items, [
-							'fmwp-report-topic' => __( 'Report topic', 'forumwp' ),
-						] );
-					} else {
-						$items = array_merge( $items, [
-							'fmwp-unreport-topic' => __( 'Un-report topic', 'forumwp' ),
-						] );
-					}
-				}
-
-				if ( FMWP()->reports()->is_reported( $topic->ID ) && FMWP()->user()->can_clear_reports( $user_id ) ) {
+				} else {
 					$items = array_merge( $items, [
-						'fmwp-clear-reports-topic' => __( 'Clear topic\'s reports', 'forumwp' ),
+						'fmwp-unreport-topic' => __( 'Un-report topic', 'forumwp' ),
 					] );
 				}
-			} else {
-				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-					$items = array_merge( $items, [
-						'fmwp-restore-topic'    => __( 'Restore topic', 'forumwp' ),
-						'fmwp-remove-topic'     => __( 'Remove topic', 'forumwp' ),
-					] );
-				}
+			}
+
+			if ( FMWP()->reports()->is_reported( $topic->ID ) && FMWP()->user()->can_clear_reports( $user_id ) ) {
+				$items = array_merge( $items, [
+					'fmwp-clear-reports-topic' => __( 'Clear topic\'s reports', 'forumwp' ),
+				] );
 			}
 
 			$items = apply_filters( 'fmwp_topic_dropdown_actions', $items, $user_id, $topic );

@@ -52,7 +52,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				$last_topic = $last_topic->post_title;
 			}
 
-			$dropdown_actions = FMWP()->common()->forum()->actions_list( $forum, get_current_user_id() );
+			$dropdown_actions = FMWP()->common()->forum()->actions_list( $forum );
 
 			$thumbnail = get_the_post_thumbnail( $forum, 'thumbnail' );
 			$icon = false;
@@ -227,7 +227,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 
 			$forum = get_post( $forum_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->forum()->actions_list( $forum, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->forum()->actions_list( $forum ),
 			] );
 		}
 
@@ -253,7 +253,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 
 			$forum = get_post( $forum_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->forum()->actions_list( $forum, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->forum()->actions_list( $forum ),
 			] );
 		}
 
@@ -279,7 +279,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 
 			$forum = get_post( $forum_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->forum()->actions_list( $forum, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->forum()->actions_list( $forum ),
 			] );
 		}
 	}

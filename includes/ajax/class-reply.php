@@ -68,7 +68,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				$can_edit = FMWP()->user()->can_edit_reply( get_current_user_id(), $reply );
 			}
 
-			$dropdown_actions = FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() );
+			$dropdown_actions = FMWP()->common()->reply()->actions_list( $reply );
 
 			$author_url = FMWP()->user()->get_profile_link( $author->ID );
 
@@ -619,7 +619,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( __( 'Reply ID is invalid', 'forumwp' ) );
 			}
 
-			if ( ! FMWP()->user()->can_delete_reply( get_current_user_id(), $reply ) ) {
+			if ( ! FMWP()->user()->can_trash_reply( get_current_user_id(), $reply ) ) {
 				wp_send_json_error( __( 'You do not have the ability to move this reply to trash', 'forumwp' ) );
 			}
 
@@ -628,7 +628,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$reply = get_post( $reply_id );
 
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply ),
 			] );
 		}
 
@@ -652,7 +652,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( __( 'Reply ID is invalid', 'forumwp' ) );
 			}
 
-			if ( ! FMWP()->user()->can_delete_reply( get_current_user_id(), $reply ) ) {
+			if ( ! FMWP()->user()->can_restore_reply( get_current_user_id(), $reply ) ) {
 				wp_send_json_error( __( 'You do not have the ability to restore this reply', 'forumwp' ) );
 			}
 
@@ -661,7 +661,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$reply = get_post( $reply_id );
 
 			wp_send_json_success( [
-				'dropdown_actions'  => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
+				'dropdown_actions'  => FMWP()->common()->reply()->actions_list( $reply ),
 				'status'            => $reply->post_status,
 			] );
 		}
@@ -807,7 +807,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$reply = get_post( $reply_id );
 
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply ),
 			] );
 		}
 
@@ -840,7 +840,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$reply = get_post( $reply_id );
 
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply ),
 			] );
 		}
 
@@ -867,7 +867,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			$reply = get_post( $reply_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply ),
 			] );
 		}
 
@@ -893,7 +893,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			$reply = get_post( $reply_id );
 			wp_send_json_success( [
-				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
+				'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply ),
 			] );
 		}
 
@@ -917,7 +917,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			if ( $removed ) {
 				$reply = get_post( $reply_id );
 				wp_send_json_success( [
-					'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply, get_current_user_id() ),
+					'dropdown_actions' => FMWP()->common()->reply()->actions_list( $reply ),
 				] );
 			} else {
 				wp_send_json_error( __( 'Security Issue', 'forumwp' ) );
