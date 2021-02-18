@@ -380,7 +380,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_trash = false;
 
 			if ( $reply->post_status != 'trash' ) {
-				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) || $reply->post_author == $user_id ) {
 					$can_trash = true;
 				}
 
@@ -416,25 +416,27 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_restore_reply( $user_id, $reply ) {
 			$can_restore = false;
 
-			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) && $reply->post_status == 'trash' ) {
-				$can_restore = true;
-			}
-
-			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
-			$topic = get_post( $topic_id );
-
-			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
-					$can_restore = false;
+			if ( $reply->post_status == 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) || $reply->post_author == $user_id ) {
+					$can_restore = true;
 				}
-			}
 
-			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
-			$forum = get_post( $forum_id );
+				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+				$topic = get_post( $topic_id );
 
-			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
-				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
-					$can_restore = false;
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_restore = false;
+					}
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_restore = false;
+					}
 				}
 			}
 
@@ -451,25 +453,27 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_delete_reply( $user_id, $reply ) {
 			$can_delete = false;
 
-			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) && $reply->post_status == 'trash' ) {
-				$can_delete = true;
-			}
-
-			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
-			$topic = get_post( $topic_id );
-
-			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
-					$can_delete = false;
+			if ( $reply->post_status == 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) || $reply->post_author == $user_id ) {
+					$can_delete = true;
 				}
-			}
 
-			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
-			$forum = get_post( $forum_id );
+				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+				$topic = get_post( $topic_id );
 
-			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
-				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
-					$can_delete = false;
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_delete = false;
+					}
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_delete = false;
+					}
 				}
 			}
 
@@ -753,7 +757,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_trash = false;
 
 			if ( $topic->post_status != 'trash' ) {
-				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) || $topic->post_author == $user_id ) {
 					$can_trash = true;
 				}
 
@@ -818,7 +822,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_delete = false;
 
 			if ( $topic->post_status == 'trash' ) {
-				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) || $topic->post_author == $user_id ) {
 					$can_delete = true;
 				}
 
@@ -846,7 +850,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_restore = false;
 
 			if ( $topic->post_status == 'trash' ) {
-				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) || $topic->post_author == $user_id ) {
 					$can_restore = true;
 				}
 
