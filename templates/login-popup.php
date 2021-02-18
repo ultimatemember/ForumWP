@@ -9,7 +9,11 @@
 		</span>
 	</div>
 
-	<?php echo do_shortcode( '[fmwp_login_form is_popup="1" /]' ); ?>
+	<?php if ( version_compare( get_bloginfo( 'version' ),'5.4', '<' ) ) {
+		echo do_shortcode( '[fmwp_login_form is_popup="1" /]' );
+	} else {
+		echo apply_shortcodes( '[fmwp_login_form is_popup="1" /]' );
+	} ?>
 
 	<span>
 		<?php _e( 'Don\'t have an account?', 'forumwp' ) ?>
