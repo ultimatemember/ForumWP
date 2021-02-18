@@ -37,8 +37,26 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			add_action( 'save_post_fmwp_reply', [ &$this, 'save_post' ], 10, 3 );
 			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
 
-			add_filter( 'posts_where' , [ &$this, 'filter_pending_for_author' ], 10, 2 );
+			add_filter( 'posts_where', [ &$this, 'filter_pending_for_author' ], 10, 2 );
+			add_filter( 'post_link', [ &$this, 'change_link' ], 10, 3 );
+		}
 
+
+		/**
+		 * @param string $permalink
+		 * @param \WP_Post $post
+		 * @param bool $leavename
+		 *
+		 * @return mixed
+		 */
+		function change_link( $permalink, $post, $leavename ) {
+			if ( $post->post_type != 'fmwp_reply' ) {
+				return $permalink;
+			}
+
+			$permalink = $this->get_link( $post->ID );
+
+			return $permalink;
 		}
 
 
