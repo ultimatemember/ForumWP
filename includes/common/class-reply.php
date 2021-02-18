@@ -54,6 +54,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					global $wpdb;
 					if ( ! current_user_can( 'manage_fmwp_replies_all' ) ) {
 						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . get_current_user_id() . "' )", $where );
+						$where = str_replace( "{$wpdb->posts}.post_status = 'trash'", "( {$wpdb->posts}.post_status = 'trash' AND {$wpdb->posts}.post_author = '" . get_current_user_id() . "' )", $where );
 					}
 				}
 			}
@@ -176,8 +177,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$this->post_status = [ 'publish' ];
 			if ( is_user_logged_in() ) {
 				$this->post_status[] = 'pending';
+				$this->post_status[] = 'trash';
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$this->post_status[] = 'trash';
 					$this->post_status[] = 'fmwp_spam';
 				}
 			}
@@ -694,14 +695,17 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$tags['pending'] = [
 					'title' => __( 'Pending', 'forumwp' ),
 				];
+
+				$tags['trashed'] = [
+					'title' => __( 'Trashed', 'forumwp' ),
+				];
+
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$tags['trashed'] = [
-						'title' => __( 'Trashed', 'forumwp' ),
-					];
 					$tags['spam'] = [
 						'title' => __( 'Spam', 'forumwp' ),
 					];
 				}
+
 				$tags['reported'] = [
 					'title' => __( 'Reported', 'forumwp' ),
 				];
