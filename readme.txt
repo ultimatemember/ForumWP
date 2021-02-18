@@ -1,12 +1,12 @@
 ﻿=== ForumWP - Powerful Forum Plugin ===
 Author URI: https://forumwpplugin.com/
-Plugin URI: https://forumwpplugin.com/
-Contributors: nsinelnikov
+Plugin URI: https://wordpress.org/plugins/forumwp/
+Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 5.6
 Requires at least: 5.0
-Tested up to: 5.5
-Stable tag: 1.0.8
+Tested up to: 5.6
+Stable tag: 2.0
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -44,7 +44,28 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 2. That's it. Go to ForumWP > Settings to customize plugin options
 3. For more details, please visit the official [Documentation](http://docs.forumwpplugin.com/) page.
 
+== Screenshots ==
+
+1. Screenshot 1
+2. Screenshot 2
+3. Screenshot 3
+4. Screenshot 4
+5. Screenshot 5
+6. Screenshot 6
+7. Screenshot 7
+8. Screenshot 8
+9. Screenshot 9
+10. Screenshot 10
+11. Screenshot 11
+12. Screenshot 12
+13. Screenshot 13
+14. Screenshot 14
+
 == Changelog ==
+
+= 2.0: February 18, 2020 =
+
+* Tweak: wp.org release
 
 = 1.0.8: February 2, 2021 =
 

@@ -70,7 +70,54 @@
         ##{$topic}popup-editor-preview
           display: none
 
-  &.#{$prefix}ui-xs, &.#{$prefix}ui-s
+  &.#{$prefix}ui-xs
+    form
+      ##{$topic}popup-head
+        +flex( row, flex-start, center, nowrap )
+        .#{$popup}header-section
+          min-width: auto
+          label.#{$topic}title-label
+            width: 54%
+            input##{$topic}title
+              width: 100%
+          label.#{$topic}tags-label
+            width: 45%
+            input##{$topic}tags
+              width: 100%
+      //##{$topic}popup-avatar
+      //  width: 35px
+      //  height: 35px
+      //  img
+      //    width: 35px
+      //    height: 35px
+      //##{$topic}popup-quote
+      //  margin-left: 10px
+      //  width: calc( 68% - 45px )
+      //  font-size: 0.9em
+
+      ##{$topic}popup-editors
+        +flex( column, flex-start, top, nowrap )
+        height: calc( 100% - 100px )
+        ##{$topic}popup-preview-action
+          top: 12px
+        ##{$topic}popup-editor
+          width: 100%
+          padding: 0
+          height: 70%
+          #wp-fmwptopiccontent-wrap
+            width: 100%
+            #wp-fmwptopiccontent-editor-container textarea
+              height: calc( 100% - 120px )
+        ##{$topic}popup-editor-preview
+          width: 100%
+          padding: 10px 0 10px 0
+          height: 30%
+          #fmwptopiccontent-preview
+            padding: 5px
+        &.#{$topic}popup-preview-hidden ##{$topic}popup-editor
+          height: 100%
+          padding: 0 0 10px 0
+  &.#{$prefix}ui-s
     form
       ##{$topic}popup-head
         +flex( row, flex-start, center, nowrap )
@@ -122,8 +169,6 @@
       ##{$topic}popup-head
         .#{$popup}header-section
           min-width: auto
-          .#{$topic}subscribe-label
-            font-size: 14px
   &.#{$prefix}ui-l
     form
       ##{$topic}popup-head

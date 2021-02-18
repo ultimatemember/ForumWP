@@ -19,19 +19,19 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		/**
 		 * @var array
 		 */
-		var $options = array();
+		var $options = [];
 
 
 		/**
 		 * @var array
 		 */
-		var $pages = array();
+		var $pages = [];
 
 
 		/**
 		 * @var array
 		 */
-		var $variables = array();
+		var $variables = [];
 
 
 		/**
@@ -47,7 +47,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * Set variables
 		 */
 		function init() {
-			$this->options = get_option( 'fmwp_options', array() );
+			$this->options = get_option( 'fmwp_options', [] );
 		}
 
 
@@ -72,27 +72,6 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function get( $option_id ) {
 			if ( isset( $this->options[ $option_id ] ) ) {
-				/**
-				 * FMWP hook
-				 *
-				 * @hooktype filter
-				 * @title fmwp_get_option_filter__{$option_id}
-				 * @description Change FMWP option on get by $option_id
-				 * @input_vars
-				 * [{"var":"$option","type":"array","desc":"Option Value"}]
-				 * @change_log
-				 * ["Since: 1.0"]
-				 * @usage
-				 * <?php add_filter( 'fmwp_get_option_filter__{$option_id}', 'function_name', 10, 1 ); ?>
-				 * @example
-				 * <?php
-				 * add_filter( 'fmwp_get_option_filter__{$option_id}', 'my_get_option_filter', 10, 1 );
-				 * function my_get_option_filter( $option ) {
-				 *     // your code here
-				 *     return $option;
-				 * }
-				 * ?>
-				 */
 				return apply_filters( "fmwp_get_option_filter__{$option_id}", $this->options[ $option_id ] );
 			}
 
@@ -108,6 +87,20 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 
 
 		/**
+		 * Returns options key
+		 *
+		 * @param string $option
+		 *
+		 * @return string
+		 *
+		 * @since 1.0
+		 */
+		function get_key( $option ) {
+			return apply_filters( 'fmwp_options_key', "fmwp_{$option}", $option );
+		}
+
+
+		/**
 		 * Update FMWP option value
 		 *
 		 * @param string $option_id
@@ -116,6 +109,59 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		function update( $option_id, $value ) {
 			$this->options[ $option_id ] = $value;
 			update_option( 'fmwp_options', $this->options );
+		}
+
+
+		/**
+		 * Sanitize option value before insert to DB
+		 *
+		 * @param array $settings
+		 * @return array
+		 */
+		function sanitize( $settings ) {
+			foreach ( $settings as $key => &$value ) {
+				switch ( $key ) {
+					default:
+						$value = apply_filters( 'fmwp_sanitize_option_value', sanitize_text_field( $value ), $value, $key );
+						break;
+					case 'default_role':
+					case 'default_forums_order':
+					case 'default_topics_order':
+					case 'reply_delete':
+						$value = sanitize_key( $value );
+						break;
+					case 'login_redirect':
+					case 'register_redirect':
+						$value = esc_url_raw( $value );
+						break;
+					case 'forum_categories':
+					case 'topic_tags':
+					case 'raw_html_enabled':
+					case 'show_forum':
+					case 'ajax_increment_views':
+					case 'reply_user_role':
+					case 'disable-fa-styles':
+					case 'uninstall-delete-settings':
+						$value = (bool) $value;
+						break;
+					case 'default_forum':
+					case 'topic_throttle':
+					case 'reply_throttle':
+						$value = absint( $value );
+						break;
+					case 'default_forums_template':
+					case 'default_topics_template':
+					case 'mail_from':
+						$value = sanitize_text_field( $value );
+						break;
+					case 'admin_email':
+					case 'mail_from_addr':
+						$value = sanitize_email( $value );
+						break;
+				}
+			}
+
+			return $settings;
 		}
 
 
@@ -169,7 +215,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function set_defaults( $defaults ) {
 			$need_update = false;
-			$options = get_option( 'fmwp_options', array() );
+			$options = get_option( 'fmwp_options', [] );
 
 			if ( ! empty( $defaults ) ) {
 				foreach ( $defaults as $key => $value ) {
@@ -184,6 +230,34 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 			if ( $need_update ) {
 				update_option( 'fmwp_options', $options );
 			}
+		}
+
+
+
+		/**
+		 * Are FMWP pages installed
+		 *
+		 * @since 2.0
+		 *
+		 * @return bool
+		 */
+		function are_pages_installed() {
+			$installed = true;
+
+			if ( empty( $this->pages ) ) {
+				$installed = false;
+			} else {
+				foreach ( $this->pages as $page_id ) {
+					$page = get_post( $page_id );
+
+					if ( ! isset( $page->ID ) ) {
+						$installed = false;
+						break;
+					}
+				}
+			}
+
+			return $installed;
 		}
 
 	}

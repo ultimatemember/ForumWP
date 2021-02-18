@@ -28,7 +28,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			$exsist_meta = $wpdb->get_col( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink'" );
 			if ( empty( $exsist_meta ) ) {
-				$exsist_meta = array();
+				$exsist_meta = [];
 			}
 
 
@@ -51,6 +51,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 					}
 
 					$exsist_meta[] = $permalink;
+
+					$permalink = urldecode( $permalink );
+
 					update_user_meta( $user->ID, 'fmwp_permalink', $permalink );
 				}
 			}
@@ -65,7 +68,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function get_unique_permalink( $user ) {
 			global $wpdb;
 
-			$meta = $wpdb->get_col( $wpdb->prepare( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink' AND user_id != %d", $user->ID ) );
+			$meta = $wpdb->get_col( $wpdb->prepare(
+				"SELECT meta_value 
+				FROM {$wpdb->usermeta} 
+				WHERE meta_key = 'fmwp_permalink' AND 
+				user_id != %d",
+				$user->ID
+			) );
 
 			$i = 1;
 			$permalink = sanitize_title( $user->display_name );
@@ -75,6 +84,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 					$i++;
 				}
 			}
+
+			$permalink = urldecode( $permalink );
 
 			return $permalink;
 		}
@@ -88,56 +99,19 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function get_user_by_permalink( $permalink ) {
 			global $wpdb;
 
-			$user_id = $wpdb->get_var( $wpdb->prepare( "SELECT user_id FROM {$wpdb->usermeta} WHERE meta_key='fmwp_permalink' AND meta_value = %s", $permalink ) );
+			$user_id = $wpdb->get_var( $wpdb->prepare(
+				"SELECT user_id 
+				FROM {$wpdb->usermeta} 
+				WHERE meta_key='fmwp_permalink' AND 
+				      meta_value = %s",
+				urldecode( $permalink )
+			) );
 
 			if ( empty( $user_id ) ) {
 				$user_id = false;
 			}
 
 			return $user_id;
-		}
-
-
-		function ajax_get_suggestions() {
-			FMWP()->check_ajax_nonce();
-
-			$data = array();
-			$term = str_replace( '@', '', $_GET['term'] );
-			$term = urldecode( $term );
-
-			if ( empty( $term ) ) {
-				wp_send_json( $data );
-			}
-
-			global $wpdb;
-			$users = $wpdb->get_results( $wpdb->prepare(
-				"SELECT u.*, um.meta_value AS permalink
-				FROM {$wpdb->users} u LEFT JOIN {$wpdb->usermeta} um ON ( um.user_id = u.ID AND um.meta_key = 'fmwp_permalink' )
-				WHERE ( u.display_name LIKE %s OR 
-				      um.meta_value LIKE %s ) AND ( u.display_name NOT LIKE %s AND 
-				      um.meta_value NOT LIKE %s )",
-				$term . '%',
-				$term . '%',
-				$term,
-				$term
-			), ARRAY_A );
-
-			if ( $users ) {
-				foreach ( $users as $k => $user ) {
-					if ( ! stristr( $user['display_name'], $term ) && ! stristr( $user['permalink'], $term ) ) {
-						continue;
-					}
-
-
-					$data[ $user['ID'] ]['list_item'] = FMWP()->user()->get_avatar( $user['ID'], 'inline', '24' ) . '<strong>' . $user['display_name'] . '</strong> (@' . $user['permalink'] . ')';
-					$data[ $user['ID'] ]['replace_item'] = '@' . $user['permalink'];
-					//$data[ $user['ID'] ]['replace_item'] = '<a href="' . FMWP()->user()->get_profile_link( $user['ID'] ) . '" data-mention="' . $user['ID'] . '">' . $user['display_name'] . '</a>';
-				}
-			}
-
-			$data = array_unique( $data, SORT_REGULAR );
-
-			wp_send_json( $data );
 		}
 
 
@@ -151,15 +125,12 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function get_profile_link( $user_id, $tab = false, $subtab = false ) {
 			$profile_page_link = FMWP()->common()->get_preset_page_link( 'profile' );
 
-
-
 			$username = get_user_meta( $user_id, 'fmwp_permalink', true );
 			if ( empty( $username ) ) {
 				$user = get_userdata( $user_id );
 				$username = $this->get_unique_permalink( $user );
 				update_user_meta( $user_id, 'fmwp_permalink', $username );
 			}
-
 
 			if ( FMWP()->is_permalinks ) {
 				$link = user_trailingslashit( $profile_page_link ) . $username;
@@ -171,9 +142,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 					}
 				}
 			} else {
-				$args = array(
-					'fmwp_user' => $username
-				);
+				$args = [
+					'fmwp_user' => $username,
+				];
 
 				if ( ! empty( $tab ) ) {
 					$args['fmwp_profiletab'] = $tab;
@@ -189,164 +160,6 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$link = apply_filters( 'fmwp_user_profile_link', $link, $user_id );
 
 			return $link;
-		}
-
-
-		/**
-		 * @param $user_id
-		 * @param $forum_id
-		 *
-		 * @return bool
-		 */
-		function subscribe_forum( $user_id, $forum_id ) {
-			if ( empty( $user_id ) || empty( $forum_id ) ) {
-				return false;
-			}
-
-			$forum = FMWP()->forum()->exists( $forum_id );
-			if ( ! $forum ) {
-				return false;
-			}
-
-			$subscriptions = $this->subscription_forums( $user_id );
-			if ( ! in_array( $forum_id, $subscriptions ) ) {
-				$subscriptions[] = (string) $forum_id;
-				$subscriptions = array_filter( $subscriptions );
-				update_user_meta( $user_id, 'fmwp_forum_subscriptions', $subscriptions );
-			}
-
-			do_action( 'fmwp_add_user_forum_subscription', $user_id, $forum_id );
-			return true;
-		}
-
-
-		/**
-		 * @param $user_id
-		 * @param $topic_id
-		 *
-		 * @return bool
-		 */
-		function subscribe_topic( $user_id, $topic_id ) {
-			if ( empty( $user_id ) || empty( $topic_id ) ) {
-				return false;
-			}
-
-			$topic = FMWP()->topic()->exists( $topic_id );
-			if ( ! $topic ) {
-				return false;
-			}
-
-			$subscriptions = $this->subscription_topics( $user_id );
-			if ( ! in_array( $topic_id, $subscriptions ) ) {
-				$subscriptions[] = (string) $topic_id;
-				$subscriptions = array_filter( $subscriptions );
-				update_user_meta( $user_id, 'fmwp_topic_subscriptions', $subscriptions );
-			}
-
-			do_action( 'fmwp_add_user_topic_subscription', $user_id, $topic_id );
-			return true;
-		}
-
-
-		/**
-		 * @param $user_id
-		 * @param $forum_id
-		 *
-		 * @return bool
-		 */
-		function unsubscribe_forum( $user_id, $forum_id ) {
-			if ( empty( $user_id ) || empty( $forum_id ) ) {
-				return false;
-			}
-
-			$forum = FMWP()->forum()->exists( $forum_id );
-			if ( ! $forum ) {
-				return false;
-			}
-
-			$subscriptions = $this->subscription_forums( $user_id );
-			if ( ! in_array( $forum_id, $subscriptions ) ) {
-				return false;
-			}
-
-			unset( $subscriptions[ array_search( $forum_id, $subscriptions ) ] );
-			update_user_meta( $user_id, 'fmwp_forum_subscriptions', $subscriptions );
-
-			do_action( 'fmwp_remove_user_forum_subscription', $user_id, $forum_id );
-			return true;
-		}
-
-
-		/**
-		 * @param $user_id
-		 * @param $topic_id
-		 *
-		 * @return bool
-		 */
-		function unsubscribe_topic( $user_id, $topic_id ) {
-			if ( empty( $user_id ) || empty( $topic_id ) ) {
-				return false;
-			}
-
-			$topic = FMWP()->topic()->exists( $topic_id );
-			if ( ! $topic ) {
-				return false;
-			}
-
-			$subscriptions = $this->subscription_topics( $user_id );
-			if ( ! in_array( $topic_id, $subscriptions ) ) {
-				return false;
-			}
-
-			unset( $subscriptions[ array_search( $topic_id, $subscriptions ) ] );
-			update_user_meta( $user_id, 'fmwp_topic_subscriptions', $subscriptions );
-
-			do_action( 'fmwp_remove_user_topic_subscription', $user_id, $topic_id );
-			return true;
-		}
-
-
-		/**
-		 * Get a user's subscribed forum ids
-		 *
-		 * @param $user_id
-		 *
-		 * @return array
-		 */
-		function subscription_forums( $user_id ) {
-			if ( empty( $user_id ) ) {
-				return array();
-			}
-
-			$subscriptions = get_user_meta( $user_id, 'fmwp_forum_subscriptions', true );
-			if ( empty( $subscriptions ) ) {
-				$subscriptions = array();
-			}
-			$subscriptions = array_filter( $subscriptions );
-
-			return (array) apply_filters( 'fmwp_user_subscribed_forum_ids', $subscriptions, $user_id );
-		}
-
-
-		/**
-		 * Get a user's subscribed topics' ids
-		 *
-		 * @param $user_id
-		 *
-		 * @return array
-		 */
-		function subscription_topics( $user_id ) {
-			if ( empty( $user_id ) ) {
-				return array();
-			}
-
-			$subscriptions = get_user_meta( $user_id, 'fmwp_topic_subscriptions', true );
-			if ( empty( $subscriptions ) ) {
-				$subscriptions = array();
-			}
-			$subscriptions = array_filter( $subscriptions );
-
-			return (array) apply_filters( 'fmwp_user_subscribed_topic_ids', $subscriptions, $user_id );
 		}
 
 
@@ -379,7 +192,11 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$user_id = get_current_user_id();
 			}
 
-			if ( get_post_status( $forum_id ) == 'fmwp_locked' ) {
+			if ( post_password_required( $forum_id ) ) {
+				return false;
+			}
+
+			if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) {
 				return false;
 			}
 
@@ -403,7 +220,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$user_id = get_current_user_id();
 			}
 
-			if ( get_post_status( $topic_id ) == 'fmwp_locked' ) {
+			if ( FMWP()->common()->topic()->is_locked( $topic_id ) ) {
 				return false;
 			}
 
@@ -424,10 +241,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 *
 		 * @return bool|mixed
 		 */
-		function get_avatar( $user_id, $displaying = 'inline', $size = 50, $attrs = array() ) {
+		function get_avatar( $user_id, $displaying = 'inline', $size = 50, $attrs = [] ) {
 			$classes = ! empty( $attrs['class'] ) ? $attrs['class'] : '';
 			$title = ! empty( $attrs['title'] ) ? $attrs['title'] : '';
-			return get_avatar( $user_id, $size, '', '', array( 'class' => "fmwp-user-avatar fmwp-$displaying $classes", 'extra_attr' => 'title="' . $title . '"' ) );
+			return get_avatar( $user_id, $size, '', '', [
+				'class'         => "fmwp-user-avatar fmwp-$displaying $classes",
+				'extra_attr'    => 'title="' . $title . '"'
+			] );
 		}
 
 
@@ -451,7 +271,60 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return bool
 		 */
 		function can_view_reply( $user_id, $reply_id ) {
-			return apply_filters( 'fmwp_user_can_view_reply', true, $user_id, $reply_id );
+			$can_view = true;
+
+			$reply = get_post( $reply_id );
+
+			$topic_id = FMWP()->common()->reply()->get_topic_id( $reply_id );
+			$topic = get_post( $topic_id );
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+			$forum = get_post( $forum_id );
+
+			if ( $forum->post_status !== 'publish' ) {
+				$can_view = false;
+				if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( $forum->post_status == 'pending' || $forum->post_status == 'private' ) {
+						$can_view = true;
+					}
+				} else {
+					if ( $forum->post_status == 'pending' && $forum->post_author == $user_id ) {
+						$can_view = true;
+					}
+				}
+			}
+
+			if ( $can_view ) {
+				if ( $topic->post_status !== 'publish' ) {
+					$can_view = false;
+					if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+						if ( $topic->post_status == 'pending' || $topic->post_status == 'private' ) {
+							$can_view = true;
+						}
+					} else {
+						if ( $topic->post_status == 'pending' && $topic->post_author == $user_id ) {
+							$can_view = true;
+						}
+					}
+				}
+			}
+
+			if ( $can_view ) {
+				if ( $reply->post_status !== 'publish' ) {
+					$can_view = false;
+					if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+						if ( $reply->post_status == 'pending' || $reply->post_status == 'trash' || $reply->post_status == 'fmwp_spam' ) {
+							$can_view = true;
+						}
+					} else {
+						if ( $reply->post_status == 'pending' && $reply->post_author == $user_id ) {
+							$can_view = true;
+						}
+					}
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_view_reply', $can_view, $user_id, $reply_id );
 		}
 
 
@@ -464,15 +337,108 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_edit_reply( $user_id, $reply ) {
 			$can_edit = false;
 
-			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-				$can_edit = true;
-			} else {
-				if ( user_can( $user_id, 'fmwp_edit_own_reply' ) && $user_id == $reply->post_author ) {
+			if ( $reply->post_status != 'trash' ) {
+
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
 					$can_edit = true;
+				} else {
+					if ( user_can( $user_id, 'fmwp_edit_own_reply' ) && $user_id == $reply->post_author ) {
+						$can_edit = true;
+					}
+				}
+
+				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+				$topic = get_post( $topic_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_edit = false;
+					}
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_edit = false;
+					}
 				}
 			}
 
-			return $can_edit;
+			return apply_filters( 'fmwp_user_can_edit_reply', $can_edit, $user_id, $reply );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
+		function can_trash_reply( $user_id, $reply ) {
+			$can_trash = false;
+
+			if ( $reply->post_status != 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+					$can_trash = true;
+				}
+
+				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+				$topic = get_post( $topic_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_trash = false;
+					}
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_trash = false;
+					}
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_trash_reply', $can_trash, $user_id, $reply );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $reply
+		 *
+		 * @return bool
+		 */
+		function can_restore_reply( $user_id, $reply ) {
+			$can_restore = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) && $reply->post_status == 'trash' ) {
+				$can_restore = true;
+			}
+
+			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+			$topic = get_post( $topic_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+					$can_restore = false;
+				}
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_restore = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_restore_reply', $can_restore, $user_id, $reply );
 		}
 
 
@@ -484,11 +450,30 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_delete_reply( $user_id, $reply ) {
 			$can_delete = false;
-			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+
+			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) && $reply->post_status == 'trash' ) {
 				$can_delete = true;
 			}
 
-			return $can_delete;
+			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+			$topic = get_post( $topic_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+					$can_delete = false;
+				}
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_delete = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_delete_reply', $can_delete, $user_id, $reply );
 		}
 
 
@@ -500,11 +485,34 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_spam_reply( $user_id, $reply ) {
 			$can_spam = false;
-			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-				$can_spam = true;
+
+			if ( $reply->post_status != 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+					if ( $user_id != $reply->post_author && $reply->post_status != 'fmwp_spam' ) {
+						$can_spam = true;
+					}
+				}
+
+				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+				$topic = get_post( $topic_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_spam = false;
+					}
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_spam = false;
+					}
+				}
 			}
 
-			return $can_spam;
+			return apply_filters( 'fmwp_user_can_spam_reply', $can_spam, $user_id, $reply );
 		}
 
 
@@ -516,11 +524,32 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_restore_spam_reply( $user_id, $reply ) {
 			$can_restore_spam = false;
+
 			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-				$can_restore_spam = true;
+				if ( $user_id != $reply->post_author && $reply->post_status == 'fmwp_spam' ) {
+					$can_restore_spam = true;
+				}
 			}
 
-			return $can_restore_spam;
+			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
+			$topic = get_post( $topic_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( FMWP()->common()->topic()->is_locked( $topic ) ) {
+					$can_restore_spam = false;
+				}
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_restore_spam = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_restore_spam_reply', $can_restore_spam, $user_id, $reply );
 		}
 
 
@@ -533,10 +562,21 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_spam_topic( $user_id, $topic ) {
 			$can_spam = false;
 			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				$can_spam = true;
+				if ( $user_id != $topic->post_author && $topic->post_status != 'fmwp_spam' ) {
+					$can_spam = true;
+				}
 			}
 
-			return $can_spam;
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_spam = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_spam_topic', $can_spam, $user_id, $topic );
 		}
 
 
@@ -549,10 +589,21 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_restore_spam_topic( $user_id, $topic ) {
 			$can_restore_spam = false;
 			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				$can_restore_spam = true;
+				if ( $user_id != $topic->post_author && $topic->post_status == 'fmwp_spam' ) {
+					$can_restore_spam = true;
+				}
 			}
 
-			return $can_restore_spam;
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_restore_spam = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_restore_spam_topic', $can_restore_spam, $user_id, $topic );
 		}
 
 
@@ -569,11 +620,154 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$can_edit = true;
 			} else {
 				if ( user_can( $user_id, 'fmwp_edit_own_topic' ) && $user_id == $topic->post_author ) {
-					$can_edit = true;
+					if ( ! FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_edit = true;
+					}
 				}
 			}
 
-			return $can_edit;
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_edit = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_edit_topic', $can_edit, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_pin_topic( $user_id, $topic ) {
+			$can_pin = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && ! FMWP()->common()->topic()->is_pinned( $topic ) ) {
+				$can_pin = true;
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_pin = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_pin_topic', $can_pin, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_unpin_topic( $user_id, $topic ) {
+			$can_unpin = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_pinned( $topic ) ) {
+				$can_unpin = true;
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_unpin = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_unpin_topic', $can_unpin, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_lock_topic( $user_id, $topic ) {
+			$can_lock = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && ! FMWP()->common()->topic()->is_locked( $topic ) ) {
+				$can_lock = true;
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_lock = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_lock_topic', $can_lock, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_unlock_topic( $user_id, $topic ) {
+			$can_unlock = false;
+
+			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+				$can_unlock = true;
+			}
+
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+			$forum = get_post( $forum_id );
+
+			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+				if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+					$can_unlock = false;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_unlock_topic', $can_unlock, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_trash_topic( $user_id, $topic ) {
+			$can_trash = false;
+
+			if ( $topic->post_status != 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					$can_trash = true;
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_trash = false;
+					}
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_trash_topic', $can_trash, $user_id, $topic );
 		}
 
 
@@ -594,7 +788,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				}
 			}
 
-			return $can_edit;
+			return apply_filters( 'fmwp_user_can_edit_forum', $can_edit, $user_id, $forum );
 		}
 
 
@@ -610,7 +804,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$can_delete = true;
 			}
 
-			return $can_delete;
+			return apply_filters( 'fmwp_user_can_delete_forum', $can_delete, $user_id, $forum );
 		}
 
 
@@ -622,11 +816,51 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		function can_delete_topic( $user_id, $topic ) {
 			$can_delete = false;
-			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				$can_delete = true;
+
+			if ( $topic->post_status == 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					$can_delete = true;
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_delete = false;
+					}
+				}
 			}
 
-			return $can_delete;
+			return apply_filters( 'fmwp_user_can_delete_topic', $can_delete, $user_id, $topic );
+		}
+
+
+		/**
+		 * @param int $user_id
+		 * @param \WP_Post $topic
+		 *
+		 * @return bool
+		 */
+		function can_restore_topic( $user_id, $topic ) {
+			$can_restore = false;
+
+			if ( $topic->post_status == 'trash' ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+					$can_restore = true;
+				}
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum = get_post( $forum_id );
+
+				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					if ( FMWP()->common()->forum()->is_locked( $forum ) ) {
+						$can_restore = false;
+					}
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_restore_topic', $can_restore, $user_id, $topic );
 		}
 
 
@@ -636,7 +870,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return integer
 		 */
 		function get_topics_count( $user_id ) {
-			return count_user_posts( $user_id , 'fmwp_topic' );
+			$topics = FMWP()->common()->topic()->get_topics_by_author( $user_id, [ 'fields' => 'ids' ] );
+
+			return ( ! empty( $topics ) && ! is_wp_error( $topics ) ) ? count( $topics ) : 0;
 		}
 
 
@@ -646,7 +882,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return integer
 		 */
 		function get_replies_count( $user_id ) {
-			return count_user_posts( $user_id , 'fmwp_reply' );
+			$replies = FMWP()->common()->reply()->get_replies_by_author( $user_id, [ 'fields' => 'ids' ] );
+
+			return ( ! empty( $replies ) && ! is_wp_error( $replies ) ) ? count( $replies ) : 0;
 		}
 
 
@@ -678,13 +916,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function generate_card( $user_id ) {
 			$user = get_userdata( $user_id );
 
-			global $wp_query;
-
-			$wp_query->fmwp_user_card = $user;
-
 			ob_start();
 
-			FMWP()->get_template_part( 'user_card' );
+			FMWP()->get_template_part( 'user_card', $user );
 
 			$content = ob_get_clean();
 			return $content;
@@ -698,95 +932,21 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return bool
 		 */
 		function can_unreport( $user_id, $post_id ) {
-			if ( user_can( $user_id, 'fmwp_remove_reports' ) ) {
-				$can_unreport = true;
-			} else {
-				$can_unreport = FMWP()->reports()->is_reported_by_user( $post_id, $user_id );
-			}
-
-			return $can_unreport;
+			return FMWP()->reports()->is_reported_by_user( $post_id, $user_id );
 		}
 
 
 		/**
-		 * Function for getting SQL string for getting posts count by author
+		 * @param bool|int $user_id
 		 *
-		 * @see get_posts_by_author_sql WP native function as base
-		 * added only custom post statuses 'fmwp_locked'
-		 *
-		 * @param $post_type
-		 * @param bool $full
-		 * @param null $post_author
-		 * @param bool $public_only
-		 *
-		 * @return string
+		 * @return bool
 		 */
-		function get_sql_for_author( $post_type, $full = true, $post_author = null, $public_only = false ) {
-			global $wpdb;
-
-			if ( is_array( $post_type ) ) {
-				$post_types = $post_type;
-			} else {
-				$post_types = array( $post_type );
+		function can_clear_reports( $user_id = false ) {
+			if ( ! $user_id ) {
+				$user_id = get_current_user_id();
 			}
-
-			$post_type_clauses = array();
-			foreach ( $post_types as $post_type ) {
-				$post_type_obj = get_post_type_object( $post_type );
-				if ( ! $post_type_obj ) {
-					continue;
-				}
-
-				/**
-				 * Filters the capability to read private posts for a custom post type
-				 * when generating SQL for getting posts by author.
-				 *
-				 * @since 2.2.0
-				 * @deprecated 3.2.0 The hook transitioned from "somewhat useless" to "totally useless".
-				 *
-				 * @param string $cap Capability.
-				 */
-				if ( ! $cap = apply_filters( 'pub_priv_sql_capability', '' ) ) {
-					$cap = current_user_can( $post_type_obj->cap->read_private_posts );
-				}
-
-				// Only need to check the cap if $public_only is false.
-				$post_status_sql = "post_status = 'publish' OR post_status = 'fmwp_locked' ";
-				$post_status_sql = apply_filters( 'fmwp_sql_query_statuses', $post_status_sql );
-
-				if ( false === $public_only ) {
-					if ( $cap ) {
-						// Does the user have the capability to view private posts? Guess so.
-						$post_status_sql .= " OR post_status = 'private'";
-					} elseif ( is_user_logged_in() ) {
-						// Users can view their own private posts.
-						$id = get_current_user_id();
-						if ( null === $post_author || ! $full ) {
-							$post_status_sql .= " OR post_status = 'private' AND post_author = $id";
-						} elseif ( $id == (int) $post_author ) {
-							$post_status_sql .= " OR post_status = 'private'";
-						} // else none
-					} // else none
-				}
-
-				$post_type_clauses[] = "( post_type = '" . $post_type . "' AND ( $post_status_sql ) )";
-			}
-
-			if ( empty( $post_type_clauses ) ) {
-				return $full ? 'WHERE 1 = 0' : '1 = 0';
-			}
-
-			$sql = '( ' . implode( ' OR ', $post_type_clauses ) . ' )';
-
-			if ( null !== $post_author ) {
-				$sql .= $wpdb->prepare( ' AND post_author = %d', $post_author );
-			}
-
-			if ( $full ) {
-				$sql = 'WHERE ' . $sql;
-			}
-
-			return $sql;
+			$can_clear = user_can( $user_id, 'fmwp_remove_reports' );
+			return $can_clear;
 		}
 	}
 }

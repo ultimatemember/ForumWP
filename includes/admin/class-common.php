@@ -31,51 +31,21 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 
 
 		/**
-		 * Check backend nonce
+		 * Create classes' instances where __construct isn't empty for hooks init
 		 *
-		 * @param bool $action
+		 * @used-by \FMWP::includes()
 		 */
-		function check_ajax_nonce( $action = false ) {
-			$nonce = isset( $_REQUEST['nonce'] ) ? $_REQUEST['nonce'] : '';
-			$action = empty( $action ) ? 'fmwp-backend-nonce' : $action;
+		function includes() {
+			$this->upgrade();
 
-			if ( ! wp_verify_nonce( $nonce, $action ) ) {
-				wp_send_json_error( __( 'Wrong Backend Nonce', 'forumwp' ) );
-			}
-		}
+			$this->settings();
 
-
-		/**
-		 * JS redirect for some pages after headers loading
-		 *
-		 * @since 1.0
-		 *
-		 * @param $url
-		 */
-		function js_redirect( $url ) {
-			if ( headers_sent() || empty( $url ) ) {
-				//for blank redirects
-				if ( '' == $url ) {
-					$url = set_url_scheme( '//' . $_SERVER["HTTP_HOST"] . $_SERVER["REQUEST_URI"] );
-				}
-
-				register_shutdown_function( function( $url ) {
-					echo '<script data-cfasync="false" type="text/javascript">window.location = "' . $url . '"</script>';
-				}, $url );
-
-				if ( 1 < ob_get_level() ) {
-					while ( ob_get_level() > 1 ) {
-						ob_end_clean();
-					}
-				} ?>
-				<script data-cfasync="false" type="text/javascript">
-					window.location = '<?php echo $url; ?>';
-				</script>
-				<?php exit;
-			} else {
-				wp_redirect( $url );
-			}
-			exit;
+			$this->menu();
+			$this->metabox();
+			$this->enqueue();
+			$this->actions_listener();
+			$this->notices();
+			$this->columns();
 		}
 
 
@@ -138,28 +108,15 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 
 
 		/**
-		 * @since 1.0
+		 * @since 2.0
 		 *
-		 * @return Licenses
+		 * @return Actions_Listener
 		 */
-		function licenses() {
-			if ( empty( FMWP()->classes['fmwp\admin\licenses'] ) ) {
-				FMWP()->classes['fmwp\admin\licenses'] = new Licenses();
+		function actions_listener() {
+			if ( empty( FMWP()->classes['fmwp\admin\actions_listener'] ) ) {
+				FMWP()->classes['fmwp\admin\actions_listener'] = new Actions_Listener();
 			}
-			return FMWP()->classes['fmwp\admin\licenses'];
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @return Actions
-		 */
-		function actions() {
-			if ( empty( FMWP()->classes['fmwp\admin\actions'] ) ) {
-				FMWP()->classes['fmwp\admin\actions'] = new Actions();
-			}
-			return FMWP()->classes['fmwp\admin\actions'];
+			return FMWP()->classes['fmwp\admin\actions_listener'];
 		}
 
 
@@ -206,15 +163,19 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 		/**
 		 * @since 1.0
 		 *
-		 * @param array|bool $data
+		 * @param array $data
 		 *
-		 * @return Forms
+		 * @return bool|Forms
 		 */
-		function forms( $data = false ) {
-			if ( empty( FMWP()->classes[ 'admin_forms_' . $data['class'] ] ) ) {
-				FMWP()->classes[ 'admin_forms_' . $data['class'] ] = new Forms( $data );
+		function forms( $data ) {
+			if ( ! array_key_exists( 'class', $data ) ) {
+				return false;
 			}
-			return FMWP()->classes[ 'admin_forms_' . $data['class'] ];
+
+			if ( empty( FMWP()->classes[ 'fmwp\admin\forms' . $data['class'] ] ) ) {
+				FMWP()->classes[ 'fmwp\admin\forms' . $data['class'] ] = new Forms( $data );
+			}
+			return FMWP()->classes[ 'fmwp\admin\forms' . $data['class'] ];
 		}
 
 
@@ -233,17 +194,6 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 
 		/**
 		 * @since 1.0
-		 */
-		function ajax_hooks() {
-			if ( empty( FMWP()->classes['fmwp\admin\ajax_hooks'] ) ) {
-				FMWP()->classes['fmwp\admin\ajax_hooks'] = new Ajax_Hooks();
-			}
-			return FMWP()->classes['fmwp\admin\ajax_hooks'];
-		}
-
-
-		/**
-		 * @since 1.0
 		 *
 		 * @return Columns()
 		 */
@@ -253,6 +203,20 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 			}
 
 			return FMWP()->classes['fmwp\admin\columns'];
+		}
+
+
+		/**
+		 * @since 2.0
+		 *
+		 * @return Upgrade()
+		 */
+		function upgrade() {
+			if ( empty( FMWP()->classes['fmwp\admin\upgrade'] ) ) {
+				FMWP()->classes['fmwp\admin\upgrade'] = new Upgrade();
+			}
+
+			return FMWP()->classes['fmwp\admin\upgrade'];
 		}
 	}
 }

@@ -184,6 +184,22 @@
     justify-content: flex-end;
     align-items: baseline;
     flex-wrap: nowrap; }
+  .fmwp-forums-list-head .fmwp-forums-search {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    flex-wrap: nowrap; }
+    .fmwp-forums-list-head .fmwp-forums-search label {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      margin: 0 5px 0 0;
+      padding: 0; }
+      .fmwp-forums-list-head .fmwp-forums-search label input {
+        margin: 0; }
 
 .fmwp-archive-forums-wrapper {
   display: flex;
@@ -261,7 +277,8 @@
           .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-primary-data {
             width: calc( 100% - 169px); }
           .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link {
-            margin-right: 20px; }
+            margin-right: 20px;
+            text-decoration: none; }
             .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-avatar-link .fmwp-forum-avatar {
               display: flex;
               flex-direction: row;
@@ -345,8 +362,8 @@
                   line-height: 1;
                   cursor: default; }
                   .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-first-line .fmwp-forum-categories-wrapper .fmwp-forum-category.fmwp-forum-category-trashed {
-                    border-color: #ff787b;
-                    color: #ff787b;
+                    border-color: #ff474c;
+                    color: #ff474c;
                     display: none; }
             .fmwp-archive-forums-wrapper .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line .fmwp-forum-data .fmwp-forum-latest-topic {
               font-size: 0.9em;

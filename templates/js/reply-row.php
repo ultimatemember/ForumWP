@@ -1,16 +1,15 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-$topic_id = isset( $fmwp_reply_row_js['topic_id'] ) ? $fmwp_reply_row_js['topic_id'] : false;
-$item = isset( $fmwp_reply_row_js['item'] ) ? $fmwp_reply_row_js['item'] : 'reply';
-$actions = isset( $fmwp_reply_row_js['actions'] ) ? $fmwp_reply_row_js['actions'] : '';
-$show_footer = isset( $fmwp_reply_row_js['show_footer'] ) ? $fmwp_reply_row_js['show_footer'] : true;
-$show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['show_title'] : false; ?>
+$topic_id = isset( $fmwp_js_reply_row['topic_id'] ) ? $fmwp_js_reply_row['topic_id'] : false;
+$item = isset( $fmwp_js_reply_row['item'] ) ? $fmwp_js_reply_row['item'] : 'reply';
+$actions = isset( $fmwp_js_reply_row['actions'] ) ? $fmwp_js_reply_row['actions'] : '';
+$show_footer = isset( $fmwp_js_reply_row['show_footer'] ) ? $fmwp_js_reply_row['show_footer'] : true;
+$show_title = isset( $fmwp_js_reply_row['show_title'] ) ? $fmwp_js_reply_row['show_title'] : false; ?>
 
 <div id="fmwp-reply-{{{<?php echo $item; ?>.reply_id}}}" class="fmwp-reply-row<# if ( data.sub_template ) { #> fmwp-child-reply<# } #><# if ( <?php echo $item; ?>.is_spam ) { #> fmwp-reply-spam<# } #><# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-reply-trashed<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-reply-reported<# } #><# if ( <?php echo $item; ?>.is_pending ) { #> fmwp-reply-pending<# } #><?php do_action( 'fmwp_js_template_reply_row_classes', $item ) ?>"
 	 data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 	 data-editable="<# if ( <?php echo $item; ?>.can_edit ) { #>1<# } #>"
 	 data-is_author="<# if ( <?php echo $item; ?>.is_author ) { #>1<# } #>"
-	 data-reported="<# if ( <?php echo $item; ?>.is_reported_ms ) { #>1<# } #>"
 	 data-trashed="<# if ( <?php echo $item; ?>.is_trashed ) { #>1<# } #>">
 
 	<# if ( data.sub_template ) { #>
@@ -88,7 +87,7 @@ $show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['sh
 			<?php if ( $show_footer ) { ?>
 				<div class="fmwp-reply-bottom">
 					<div class="fmwp-reply-left-panel">
-						<?php FMWP()->get_template_part( 'js/reply-row-answers' ); ?>
+						<?php FMWP()->get_template_part( 'js/reply-row-answers', $fmwp_js_reply_row ); ?>
 					</div>
 					<div class="fmwp-reply-right-panel">
 
@@ -109,7 +108,7 @@ $show_title = isset( $fmwp_reply_row_js['show_title'] ) ? $fmwp_reply_row_js['sh
 						} else { ?>
 							<# if ( ! data.sub_template || ! <?php echo $item; ?>.is_subsub ) { #>
 								<# if ( ! <?php echo $item; ?>.is_locked ) { #>
-									<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo FMWP()->shortcodes()->unlogged_class(); ?>"
+									<span class="fmwp-write-reply fmwp-reply-action-link fmwp-tip-n <?php echo FMWP()->frontend()->shortcodes()->unlogged_class(); ?>"
 										  title="<?php esc_attr_e( 'Reply', 'forumwp' ) ?>"
 										  data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
 										  data-mention="{{<?php echo $item; ?>.mention}}"

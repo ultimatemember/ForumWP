@@ -135,7 +135,7 @@ exports.fonts = fonts;
 
 function moduleTask( done ) {
     var destinations = [
-        'photos',
+        // 'photos',
     ];
 
     for ( var i = 0; i < destinations.length; i++ ) {

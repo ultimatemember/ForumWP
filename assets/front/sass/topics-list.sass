@@ -6,7 +6,6 @@
 @import "notice"
 @import "tooltip"
 @import "topics-wrapper"
-@import "topics-wrapper-mobile"
 
 .#{$topics}list-head
   +flex( row, space-between, baseline, nowrap )
@@ -28,16 +27,17 @@
     .#{$topics}search
       +flex( row, flex-start, baseline, nowrap )
       label
+        +flex( row, flex-start, baseline, nowrap )
         margin: 0 5px 0 0
         padding: 0
+        input
+          margin: 0
   &.#{$prefix}align-right
-    .#{$topics}search
-      +flex( row, flex-end, baseline, nowrap )
+    .#{$topics}list-head-line
       width: 100%
-      label
-        +flex( row, flex-start, baseline, nowrap )
-        margin: 0
-        padding: 0
+      justify-content: flex-end
+    .#{$topics}search
+      justify-content: flex-end
 
 .#{$topics}list-head-mobile
   +flex( column, flex-start, stretch, nowrap )
@@ -87,12 +87,13 @@
           min-width: 70%
   & > :not(:last-child)
     margin: 0 0 5px 0
+  &.#{$prefix}align-right
+    .#{$topics}list-head-line-mobile
+      justify-content: flex-end
 
 .#{$prefix}archive-topics-wrapper
   font-size: 14px
-  +topics-wrapper( 'edit' )
-  &.#{$prefix}unlogged-data
-    +topics-wrapper('')
+  +topics-wrapper
   &.#{$prefix}ui-xs
     .#{$topics}list-head
       .#{$prefix}create-topic
@@ -114,6 +115,30 @@
         .#{$topics}search
           +flex( row, flex-end, center, nowrap )
     +topics-wrapper-mobile
+  &.#{$prefix}unlogged-data
+    .#{$topics}wrapper-heading
+      padding: 0 0 5px 0
+      .#{$topic}col-topic
+        width: calc( 100% - 232px )
+      .#{$topic}col-updated
+        padding: 0
+        width: 65px
+    .#{$topics}wrapper
+      .#{$topic}row
+        .#{$topic}row-lines
+          width: 100%
+          .#{$topic}primary-data
+            width: calc( 100% - 232px )
+          .#{$topic}statistics-data
+            .#{$topic}last-upgrade
+              margin: 0
+        .#{$topic}actions
+          display: none
+    &.#{$prefix}ui-xs
+      .#{$topics}wrapper
+        .#{$topic}row
+          .#{$topic}row-lines
+            width: calc( 100% - 50px )
 
 .#{$topics}list-footer
   +flex( row, flex-start, stretch, nowrap )

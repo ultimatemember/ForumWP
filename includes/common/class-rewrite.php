@@ -21,14 +21,14 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 */
 		function __construct() {
 			if ( ! defined( 'DOING_AJAX' ) ) {
-				add_filter( 'wp_loaded', array( $this, 'maybe_flush_rewrite_rules' ) );
+				add_filter( 'wp_loaded', [ $this, 'maybe_flush_rewrite_rules' ] );
 			}
 
-			add_filter( 'query_vars', array(&$this, 'query_vars'), 10, 1 );
-			add_filter( 'rewrite_rules_array', array( &$this, 'rewrite_rules' ), 10, 1 );
+			add_filter( 'query_vars', [ &$this, 'query_vars' ], 10, 1 );
+			add_filter( 'rewrite_rules_array', [ &$this, 'rewrite_rules' ], 10, 1 );
 
 			//empty profile redirect to current user
-			add_action( 'template_redirect', array( &$this, 'locate_user_profile' ), 9999 );
+			add_action( 'template_redirect', [ &$this, 'locate_user_profile' ], 9999 );
 		}
 
 
@@ -61,11 +61,11 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 * @return array
 		 */
 		function query_vars( $query_vars ) {
-			$query_vars = array_merge( $query_vars, array(
+			$query_vars = array_merge( $query_vars, [
 				'fmwp_user',
 				'fmwp_profiletab',
 				'fmwp_profilesubtab',
-			) );
+			] );
 
 			return $query_vars;
 		}
@@ -79,7 +79,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 * @return array
 		 */
 		function rewrite_rules( $rules ) {
-			$newrules = array();
+			$newrules = [];
 
 			$profile_page_id = FMWP()->common()->get_preset_page_id( 'profile' );
 			if ( ! empty( $profile_page_id ) ) {
@@ -119,7 +119,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 				$active_tab = get_query_var( 'fmwp_profiletab' );
 				$active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
-				$menu_items = FMWP()->profile()->get_profile_tabs( $user );
+				$menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user );
 				if ( ! in_array( $active_tab, array_keys( $menu_items ) ) ) {
 					//set 404 is user isn't logged in and user query var is empty
 					global $wp_query;
@@ -133,7 +133,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			if ( ! is_user_logged_in() ) {
 				$login_link = FMWP()->common()->get_preset_page_link( 'login' );
-				$login_link = add_query_arg( array( 'redirect_to' => urldecode( $this->get_current_url() ) ), $login_link );
+				$login_link = add_query_arg( [ 'redirect_to' => urldecode( FMWP()->get_current_url() ) ], $login_link );
 
 				wp_redirect( $login_link );
 				exit;
@@ -143,48 +143,6 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			wp_redirect( $profile_link );
 			exit;
-		}
-
-
-		/**
-		 * Get current URL anywhere
-		 *
-		 * @param bool $no_query_params
-		 *
-		 * @return mixed|void
-		 */
-		function get_current_url( $no_query_params = false ) {
-			//use WP native function for fill $_SERVER variables by correct values
-			wp_fix_server_vars();
-
-			$page_url = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-
-			if ( $no_query_params == true ) {
-				$page_url = strtok( $page_url, '?' );
-			}
-
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype filter
-			 * @title fmwp_get_current_page_url
-			 * @description Change current page URL
-			 * @input_vars
-			 * [{"var":"$page_url","type":"string","desc":"Page URL"}]
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage
-			 * <?php add_filter( 'fmwp_get_current_page_url', 'function_name', 10, 1 ); ?>
-			 * @example
-			 * <?php
-			 * add_filter( 'fmwp_get_current_page_url', 'my_get_current_page_url', 10, 1 );
-			 * function my_get_current_page_url( $page_url ) {
-			 *     // your code here
-			 *     return $page_url;
-			 * }
-			 * ?>
-			 */
-			return apply_filters( 'fmwp_get_current_page_url', $page_url );
 		}
 
 

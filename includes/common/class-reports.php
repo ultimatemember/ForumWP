@@ -61,7 +61,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				) );
 			}
 
-			$post_ids = ! empty( $post_ids ) ? $post_ids : array();
+			$post_ids = ! empty( $post_ids ) ? $post_ids : [];
 			return $post_ids;
 		}
 
@@ -104,7 +104,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				$post_id
 			), ARRAY_A );
 
-			$reports = ! empty( $reports ) ? $reports : array();
+			$reports = ! empty( $reports ) ? $reports : [];
 			return $reports;
 		}
 
@@ -124,7 +124,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				$user_id
 			), ARRAY_A );
 
-			$reports = ! empty( $reports ) ? $reports : array();
+			$reports = ! empty( $reports ) ? $reports : [];
 			return $reports;
 		}
 
@@ -176,16 +176,16 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 
 			$wpdb->insert(
 				"{$wpdb->prefix}fmwp_reports",
-				array(
+				[
 					'post_id'       => $post_id,
 					'user_id'       => $user_id,
 					'creation_date' => time(),
-				),
-				array(
+				],
+				[
 					'%d',
 					'%d',
 					'%d',
-				)
+				]
 			);
 
 			return $wpdb->insert_id;
@@ -200,36 +200,48 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		 *
 		 * @return bool
 		 */
-		function remove( $post_id, $user_id = false ) {
+		function remove( $post_id, $user_id ) {
 			global $wpdb;
 
-			if ( empty( $user_id ) ) {
-				if ( current_user_can( 'fmwp_remove_reports' ) ) {
-					$deleted = $wpdb->delete(
-						"{$wpdb->prefix}fmwp_reports",
-						array(
-							'post_id'       => $post_id,
-						),
-						array(
-							'%d',
-						)
-					);
-				}
-			} else {
-				if ( ! FMWP()->user()->can_unreport( $user_id, $post_id ) ) {
-					return false;
-				}
+			if ( ! FMWP()->user()->can_unreport( $user_id, $post_id ) ) {
+				return false;
+			}
 
+			$deleted = $wpdb->delete(
+				"{$wpdb->prefix}fmwp_reports",
+				[
+					'post_id'   => $post_id,
+					'user_id'   => $user_id,
+				],
+				[
+					'%d',
+					'%d',
+				]
+			);
+
+			return ! empty( $deleted );
+		}
+
+
+		/**
+		 * Remove post report
+		 *
+		 * @param int $post_id
+		 *
+		 * @return bool
+		 */
+		function clear( $post_id ) {
+			global $wpdb;
+
+			if ( FMWP()->user()->can_clear_reports() ) {
 				$deleted = $wpdb->delete(
 					"{$wpdb->prefix}fmwp_reports",
-					array(
-						'post_id'       => $post_id,
-						'user_id'       => $user_id,
-					),
-					array(
+					[
+						'post_id'   => $post_id,
+					],
+					[
 						'%d',
-						'%d',
-					)
+					]
 				);
 			}
 

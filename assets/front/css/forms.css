@@ -114,16 +114,167 @@
       .fmwp-user-card-wrapper .fmwp-user-card-content .fmwp-user-card-stats > :last-child {
         margin: 0; }
 
-p.fmwp-form-error-row input {
-  border: 1px solid #c72f38; }
+.fmwp-ac-results {
+  display: none;
+  margin: -1px 0 0;
+  padding: 0;
+  list-style: none;
+  position: absolute;
+  z-index: 10000;
+  border: 1px solid #588efa;
+  background-color: #fff; }
+  .fmwp-ac-results li {
+    margin: 0;
+    padding: 5px 10px;
+    white-space: nowrap;
+    text-align: left; }
+  .fmwp-ac-results .fmwp-ac-over, .fmwp-ac-results .fmwp-ac-match {
+    background-color: #266cf9;
+    color: #fff;
+    cursor: pointer; }
 
-p.fmwp-form-error-row .fmwp-form-field-error {
-  color: #c72f38;
-  font-size: 0.9em; }
+.fmwp-ac-match {
+  text-decoration: underline; }
 
-div.fmwp-form-error-row input, div.fmwp-form-error-row textarea, div.fmwp-form-error-row .wp-editor-wrap {
-  border: 1px solid #c72f38; }
+.fmwp .fmwp-frontend-form-notice {
+  display: inline-block;
+  font-size: 14px;
+  width: 100%;
+  margin: 0 0 15px 0;
+  padding: 10px 15px;
+  background: #fff;
+  color: #000;
+  border-left: 5px solid #3f7cc7;
+  box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+  -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }
 
-div.fmwp-form-error-row .fmwp-form-field-error {
-  color: #c72f38;
-  font-size: 0.9em; }
+.fmwp .fmwp-frontend-form-error {
+  display: inline-block;
+  font-size: 14px;
+  width: 100%;
+  margin: 0 0 15px 0;
+  padding: 10px 15px;
+  background: #fff;
+  color: #000;
+  border-left: 5px solid #c72f38;
+  box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+  -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }
+
+.fmwp .fmwp-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  width: 100%;
+  margin: 0;
+  padding: 0; }
+  .fmwp .fmwp-form .fmwp-form-section-title {
+    width: 100%;
+    margin: 15px 0;
+    padding: 0; }
+    .fmwp .fmwp-form .fmwp-form-section-title:first-child {
+      margin-top: 0; }
+  .fmwp .fmwp-form .fmwp-form-row {
+    margin: 0 0 15px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    flex-wrap: wrap; }
+    .fmwp .fmwp-form .fmwp-form-row .fmwp-form-row-label {
+      width: 30%;
+      margin: 0 10px 0 0;
+      padding: 0; }
+      .fmwp .fmwp-form .fmwp-form-row .fmwp-form-row-label .fmwp-req {
+        color: #a00;
+        margin: 0 0 0 3px; }
+    .fmwp .fmwp-form .fmwp-form-row .fmwp-form-field-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      flex-wrap: nowrap;
+      width: calc( 70% - 10px);
+      margin: 0;
+      padding: 0; }
+      .fmwp .fmwp-form .fmwp-form-row .fmwp-form-field-content .select2-container {
+        width: 100% !important; }
+        .fmwp .fmwp-form .fmwp-form-row .fmwp-form-field-content .select2-container .select2-selection {
+          display: flex;
+          flex-direction: row;
+          justify-content: flex-start;
+          align-items: center;
+          flex-wrap: nowrap; }
+          .fmwp .fmwp-form .fmwp-form-row .fmwp-form-field-content .select2-container .select2-selection ul {
+            width: 100%;
+            padding: 5px 5px 0 5px; }
+            .fmwp .fmwp-form .fmwp-form-row .fmwp-form-field-content .select2-container .select2-selection ul .select2-selection__clear {
+              margin: 0 0 5px 0; }
+            .fmwp .fmwp-form .fmwp-form-row .fmwp-form-field-content .select2-container .select2-selection ul li {
+              margin: 0 5px 5px 0; }
+              .fmwp .fmwp-form .fmwp-form-row .fmwp-form-field-content .select2-container .select2-selection ul li.select2-search input {
+                margin-top: 0; }
+    .fmwp .fmwp-form .fmwp-form-row.fmwp-form-error-row input, .fmwp .fmwp-form .fmwp-form-row.fmwp-form-error-row textarea, .fmwp .fmwp-form .fmwp-form-row.fmwp-form-error-row .wp-editor-wrap {
+      border: 1px solid #c72f38; }
+    .fmwp .fmwp-form .fmwp-form-row.fmwp-form-error-row .fmwp-form-field-error {
+      color: #c72f38;
+      font-size: 0.9em; }
+    .fmwp .fmwp-form .fmwp-form-row.fmwp-field-conditional_radio-type .fmwp-form-field-content label {
+      margin: 0 0 5px 0; }
+    .fmwp .fmwp-form .fmwp-form-row.fmwp-field-conditional_radio-type .fmwp-form-field-content span[data-visible-if] {
+      margin: 0 0 5px 0; }
+    .fmwp .fmwp-form .fmwp-form-row.fmwp-field-media-type {
+      align-items: flex-start; }
+  .fmwp .fmwp-form .fmwp-form-buttons-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin: 0 0 0 calc( 30% + 10px); }
+    .fmwp .fmwp-form .fmwp-form-buttons-section input, .fmwp .fmwp-form .fmwp-form-buttons-section button {
+      margin: 0 10px 0 0; }
+
+.fmwp.fmwp-ui-xs .fmwp-form .fmwp-form-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-wrap: nowrap; }
+  .fmwp.fmwp-ui-xs .fmwp-form .fmwp-form-row .fmwp-form-row-label {
+    width: 100%;
+    margin: 0 0 10px 0;
+    padding: 0; }
+    .fmwp.fmwp-ui-xs .fmwp-form .fmwp-form-row .fmwp-form-row-label:after {
+      content: ':'; }
+  .fmwp.fmwp-ui-xs .fmwp-form .fmwp-form-row .fmwp-form-field-content {
+    width: 100%;
+    margin: 0;
+    padding: 0; }
+
+.fmwp.fmwp-ui-xs .fmwp-form .fmwp-form-buttons-section {
+  margin: 0;
+  width: 100%; }
+
+.fmwp.fmwp-ui-s .fmwp-form .fmwp-form-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-wrap: nowrap; }
+  .fmwp.fmwp-ui-s .fmwp-form .fmwp-form-row .fmwp-form-row-label {
+    width: 100%;
+    margin: 0 0 10px 0;
+    padding: 0; }
+    .fmwp.fmwp-ui-s .fmwp-form .fmwp-form-row .fmwp-form-row-label:after {
+      content: ':'; }
+  .fmwp.fmwp-ui-s .fmwp-form .fmwp-form-row .fmwp-form-field-content {
+    width: 100%;
+    margin: 0;
+    padding: 0; }
+
+.fmwp.fmwp-ui-s .fmwp-form .fmwp-form-buttons-section {
+  margin: 0;
+  width: 100%; }

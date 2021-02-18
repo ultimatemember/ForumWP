@@ -2,17 +2,6 @@
 
 global $wpdb;
 
-if ( isset( $_REQUEST['_wp_http_referer'] ) ) {
-	$redirect = remove_query_arg( array( '_wp_http_referer' ), wp_unslash( $_REQUEST['_wp_http_referer'] ) );
-} else {
-	$redirect = get_admin_url(). 'admin.php?page=forumwp';
-}
-
-//remove extra query arg
-if ( ! empty( $_GET['_wp_http_referer'] ) ) {
-	FMWP()->admin()->js_redirect( remove_query_arg( array( '_wp_http_referer', '_wpnonce' ), wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
-}
-
 if ( ! class_exists( 'WP_List_Table' ) ) {
 	require_once( ABSPATH . 'wp-admin/includes/class-wp-list-table.php' );
 }
@@ -33,7 +22,7 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	/**
 	 * @var array
 	 */
-	var $sortable_columns = array();
+	var $sortable_columns = [];
 
 
 	/**
@@ -45,19 +34,19 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	/**
 	 * @var array
 	 */
-	var $actions = array();
+	var $actions = [];
 
 
 	/**
 	 * @var array
 	 */
-	var $bulk_actions = array();
+	var $bulk_actions = [];
 
 
 	/**
 	 * @var array
 	 */
-	var $columns = array();
+	var $columns = [];
 
 
 	/**
@@ -65,12 +54,12 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	 *
 	 * @param array $args
 	 */
-	function __construct( $args = array() ){
-		$args = wp_parse_args( $args, array(
+	function __construct( $args = [] ) {
+		$args = wp_parse_args( $args, [
 			'singular'  => __( 'item', 'forumwp' ),
 			'plural'    => __( 'items', 'forumwp' ),
 			'ajax'      => false
-		) );
+		] );
 
 		$this->no_items_message = $args['plural'] . ' ' . __( 'not found.', 'forumwp' );
 
@@ -85,7 +74,7 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	 * @return mixed
 	 */
 	function __call( $name, $arguments ) {
-		return call_user_func_array( array( $this, $name ), $arguments );
+		return call_user_func_array( [ $this, $name ], $arguments );
 	}
 
 
@@ -94,9 +83,9 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	 */
 	function prepare_items() {
 		$columns  = $this->get_columns();
-		$hidden   = array();
+		$hidden   = [];
 		$sortable = $this->get_sortable_columns();
-		$this->_column_headers = array( $columns, $hidden, $sortable );
+		$this->_column_headers = [ $columns, $hidden, $sortable ];
 	}
 
 
@@ -128,13 +117,13 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	 *
 	 * @return $this
 	 */
-	function set_sortable_columns( $args = array() ) {
-		$return_args = array();
-		foreach( $args as $k=>$val ) {
-			if( is_numeric( $k ) ) {
-				$return_args[ $val ] = array( $val, $val == $this->default_sorting_field );
-			} else if( is_string( $k ) ) {
-				$return_args[ $k ] = array( $val, $k == $this->default_sorting_field );
+	function set_sortable_columns( $args = [] ) {
+		$return_args = [];
+		foreach ( $args as $k => $val ) {
+			if ( is_numeric( $k ) ) {
+				$return_args[ $val ] = [ $val, $val == $this->default_sorting_field ];
+			} elseif ( is_string( $k ) ) {
+				$return_args[ $k ] = [ $val, $k == $this->default_sorting_field ];
 			} else {
 				continue;
 			}
@@ -157,9 +146,9 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	 *
 	 * @return $this
 	 */
-	function set_columns( $args = array() ) {
+	function set_columns( $args = [] ) {
 		if ( count( $this->bulk_actions ) ) {
-			$args = array_merge( array( 'cb' => '<input type="checkbox" />' ), $args );
+			$args = array_merge( [ 'cb' => '<input type="checkbox" />' ], $args );
 		}
 		$this->columns = $args;
 
@@ -180,7 +169,7 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	 *
 	 * @return $this
 	 */
-	function set_actions( $args = array() ) {
+	function set_actions( $args = [] ) {
 		$this->actions = $args;
 		return $this;
 	}
@@ -199,7 +188,7 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	 *
 	 * @return $this
 	 */
-	function set_bulk_actions( $args = array() ) {
+	function set_bulk_actions( $args = [] ) {
 		$this->bulk_actions = $args;
 		return $this;
 	}
@@ -221,7 +210,7 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	function column_email( $item ) {
 		$active = FMWP()->options()->get( $item['key'] . '_on' );
 
-		return '<span class="dashicons fmwp-notification-status ' . ( ! empty( $active ) ? 'fmwp-notification-is-active dashicons-yes' : 'dashicons-no-alt' ) . '"></span><a href="' . add_query_arg( array( 'email' => $item['key'] ) ) . '"><strong>'. $item['title'] . '</strong></a>';
+		return '<span class="dashicons fmwp-notification-status ' . ( ! empty( $active ) ? 'fmwp-notification-is-active dashicons-yes' : 'dashicons-no-alt' ) . '"></span><a href="' . add_query_arg( [ 'email' => $item['key'] ] ) . '"><strong>'. $item['title'] . '</strong></a>';
 	}
 
 
@@ -245,64 +234,33 @@ class FMWP_Emails_List_Table extends WP_List_Table {
 	 * @return string
 	 */
 	function column_configure( $item ) {
-		return '<a class="button fmwp-email-configure" href="' . add_query_arg( array( 'email' => $item['key'] ) ) . '"><span class="dashicons dashicons-admin-generic"></span></a>';
-	}
-
-
-	/**
-	 * @param $item
-	 *
-	 * @return string
-	 */
-	function column_icl_translations( $item ) {
-		return FMWP()->external_integrations()->wpml_column_content( $item );
+		return '<a class="button fmwp-email-configure" href="' . add_query_arg( [ 'email' => $item['key'] ] ) . '"><span class="dashicons dashicons-admin-generic"></span></a>';
 	}
 
 
 	/**
 	 * @param array $attr
 	 */
-	function fmwp_set_pagination_args( $attr = array() ) {
+	function fmwp_set_pagination_args( $attr = [] ) {
 		$this->set_pagination_args( $attr );
 	}
 }
 
 
-$ListTable = new FMWP_Emails_List_Table( array(
+$ListTable = new FMWP_Emails_List_Table( [
 	'singular'  => __( 'Email Notification', 'forumwp' ),
 	'plural'    => __( 'Email Notifications', 'forumwp' ),
 	'ajax'      => false
-));
+] );
 
 $per_page   = 20;
 $paged      = $ListTable->get_pagenum();
 
-/**
- * FMWP hook
- *
- * @hooktype filter
- * @title fmwp_email_templates_columns
- * @description Email Notifications List Table columns
- * @input_vars
- * [{"var":"$columns","type":"array","desc":"Columns"}]
- * @change_log
- * ["Since: 1.0"]
- * @usage add_filter( 'fmwp_email_templates_columns', 'function_name', 10, 1 );
- * @example
- * <?php
- * add_filter( 'fmwp_email_templates_columns', 'my_email_templates_columns', 10, 1 );
- * function my_email_templates_columns( $columns ) {
- *     // your code here
- *     $columns['my-custom-column'] = 'My Custom Column';
- *     return $columns;
- * }
- * ?>
- */
-$columns = apply_filters( 'fmwp_email_templates_columns', array(
+$columns = apply_filters( 'fmwp_email_templates_columns', [
 	'email'         => __( 'Email', 'forumwp' ),
 	'recipients'    => __( 'Recipient(s)', 'forumwp' ),
 	'configure'     => '',
-) );
+] );
 
 $ListTable->set_columns( $columns );
 
@@ -310,7 +268,7 @@ $emails = FMWP()->config()->get( 'email_notifications' );
 
 $ListTable->prepare_items();
 $ListTable->items = $emails;
-$ListTable->fmwp_set_pagination_args( array( 'total_items' => count( $emails ), 'per_page' => $per_page ) ); ?>
+$ListTable->fmwp_set_pagination_args( [ 'total_items' => count( $emails ), 'per_page' => $per_page ] ); ?>
 
 <form action="" method="get" name="fmwp-settings-emails" id="fmwp-settings-emails">
 	<input type="hidden" name="page" value="forumwp-settings" />

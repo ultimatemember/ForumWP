@@ -12,7 +12,7 @@ $user = get_user_by( 'ID', $user_id );
 $active_tab = get_query_var( 'fmwp_profiletab' );
 $active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
 
-$menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
+$menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user ); ?>
 
 <div class="fmwp-profile-mobile fmwp-responsive fmwp-ui-xs">
 
@@ -50,10 +50,9 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 			</div>
 		<?php } ?>
 
-		<?php $user_description = get_user_meta( $user->ID, 'description', true );
-		if ( ! empty( $user_description ) ) { ?>
+		<?php if ( ! empty( $user->description ) ) { ?>
 			<div class="fmwp-profile-info-line fmwp-profile-user-top-info">
-				<?php echo nl2br( $user_description ) ?>
+				<?php echo nl2br( $user->description ) ?>
 			</div>
 		<?php } ?>
 	</div>
@@ -76,8 +75,10 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 	<div class="fmwp-profile-scroll-content">
 		<?php foreach ( $menu_items as $tab => $item ) {
 
+			$module = isset( $item['module'] ) ? $item['module'] : '';
+
 			$active_subtab = false;
-			$submenu_items = FMWP()->profile()->get_profile_subtabs( $user, $tab );
+			$submenu_items = FMWP()->frontend()->profile()->get_profile_subtabs( $user, $tab );
 			if ( ! empty( $submenu_items ) ) {
 				if ( $tab == $active_tab ) {
 					$slug_array = array_keys( $submenu_items );
@@ -104,7 +105,7 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 
 						<div class="fmwp-profile-subtab-content fmwp-profile-<?php echo esc_attr( $subtab ) ?>-<?php echo esc_attr( $tab ) ?>-wrapper">
 
-							<?php FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab );
+							<?php FMWP()->get_template_part( 'profile/' . $tab . '/' . $subtab, [], $module );
 
 							FMWP()->ajax_loader( 50 ); ?>
 
@@ -112,7 +113,7 @@ $menu_items = FMWP()->profile()->get_profile_tabs( $user ); ?>
 
 					<?php }
 				} else {
-					FMWP()->get_template_part( 'profile/' . $tab );
+					FMWP()->get_template_part( 'profile/' . $tab, [], $module );
 				}
 
 				if ( empty( $submenu_items ) ) {

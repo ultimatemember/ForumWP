@@ -5,7 +5,6 @@
 @import "tooltip"
 @import "dropdown"
 @import "forums-wrapper"
-@import "forums-wrapper-mobile"
 
 .#{$forums}list-head
   +flex( row, space-between, stretch, nowrap )
@@ -15,13 +14,41 @@
   padding: 0 0 7px 0
   &.#{$prefix}align-right
     +flex( row, flex-end, baseline, nowrap )
+  .#{$forums}search
+    +flex( row, flex-start, baseline, nowrap )
+    label
+      +flex( row, flex-start, baseline, nowrap )
+      margin: 0 5px 0 0
+      padding: 0
+      input
+        margin: 0
+
 
 .#{$prefix}archive-forums-wrapper
   +flex( column, flex-start, stretch, nowrap )
   font-size: 14px
-  +forums-wrapper('edit')
+  +forums-wrapper
   &.#{$prefix}unlogged-data
-    +forums-wrapper('')
+    .#{$forums}wrapper-heading
+      padding: 0 0 5px 0
+      .#{$forum}col-forum
+        width: calc( 100% - 164px )
+      .#{$forum}col-updated
+        padding: 0
+        width: 65px
+
+
+    .#{$forums}wrapper
+      .#{$forum}row
+        .#{$forum}row-lines
+          width: 100%
+          .#{$forum}primary-data
+            width: calc( 100% - 164px )
+          .#{$forum}statistics-data
+            .#{$forum}last-upgrade
+              margin: 0
+        .#{$forum}actions
+          display: none
   &.#{$prefix}ui-xs
     +forums-wrapper-mobile
     .#{$forums}list-head

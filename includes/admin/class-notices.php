@@ -21,83 +21,53 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 *
 		 * @var array
 		 */
-		var $list = array();
+		var $list = [];
 
 
 		/**
 		 * Notices constructor.
 		 */
 		function __construct() {
-			add_action( 'admin_init', array( &$this, 'create_list' ), 10 );
-			add_action( 'admin_notices', array( &$this, 'render_notices' ), 1 );
+			add_action( 'admin_init', [ &$this, 'create_list' ], 10 );
+			add_action( 'admin_notices', [ &$this, 'render' ], 1 );
 		}
 
 
 		/**
 		 *
+		 * @since 1.0
 		 */
 		function create_list() {
 			$this->install_core_page_notice();
-			$this->future_upgrade();
+			$this->old_customers();
+			$this->need_upgrade();
 
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype action
-			 * @title fmwp_admin_create_notices
-			 * @description Add notices to wp-admin
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage add_action( 'fmwp_admin_create_notices', 'function_name', 10 );
-			 * @example
-			 * <?php
-			 * add_action( 'fmwp_admin_create_notices', 'my_admin_create_notices', 10 );
-			 * function my_admin_create_notices() {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
 			do_action( 'fmwp_admin_create_notices' );
 		}
 
 
 		/**
 		 * Render all admin notices
+		 *
+		 * @since 2.0
 		 */
-		function render_notices() {
+		function render() {
 			if ( ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
 
 			$admin_notices = $this->get_admin_notices();
 
-			$hidden = get_option( 'fmwp_hidden_admin_notices', array() );
+			$hidden = get_option( 'fmwp_hidden_admin_notices', [] );
 
-			uasort( $admin_notices, array( &$this, 'notice_priority_sort' ) );
+			uasort( $admin_notices, [ &$this, 'priority_sort' ] );
 
 			foreach ( $admin_notices as $key => $admin_notice ) {
 				if ( empty( $hidden ) || ! in_array( $key, $hidden ) ) {
-					$this->display_notice( $key );
+					$this->display( $key );
 				}
 			}
 
-			/**
-			 * FMWP hook
-			 *
-			 * @hooktype action
-			 * @title fmwp_admin_after_main_notices
-			 * @description Insert some content after main admin notices
-			 * @change_log
-			 * ["Since: 2.0"]
-			 * @usage add_action( 'fmwp_admin_after_main_notices', 'function_name', 10 );
-			 * @example
-			 * <?php
-			 * add_action( 'fmwp_admin_after_main_notices', 'my_admin_after_main_notices', 10 );
-			 * function my_admin_after_main_notices() {
-			 *     // your code here
-			 * }
-			 * ?>
-			 */
 			do_action( 'fmwp_admin_after_main_notices' );
 		}
 
@@ -124,7 +94,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 *
 		 * @return mixed
 		 */
-		function notice_priority_sort( $a, $b ) {
+		function priority_sort( $a, $b ) {
 			if ( $a['priority'] == $b['priority'] ) {
 				return 0;
 			}
@@ -138,12 +108,17 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 * @param string $key
 		 * @param array $data
 		 * @param int $priority
+		 *
+		 * @uses Notices::get_admin_notices()
+		 * @uses Notices::set_admin_notices()
+		 *
+		 * @since 2.0
 		 */
-		function add_notice( $key, $data, $priority = 10 ) {
+		function add( $key, $data, $priority = 10 ) {
 			$admin_notices = $this->get_admin_notices();
 
 			if ( empty( $admin_notices[ $key ] ) ) {
-				$admin_notices[ $key ] = array_merge( $data, array( 'priority' => $priority ) );
+				$admin_notices[ $key ] = array_merge( $data, [ 'priority' => $priority ] );
 				$this->set_admin_notices( $admin_notices );
 			}
 		}
@@ -153,8 +128,13 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 * Remove notice from FMWP notices array
 		 *
 		 * @param string $key
+		 *
+		 * @uses Notices::get_admin_notices()
+		 * @uses Notices::set_admin_notices()
+		 *
+		 * @since 2.0
 		 */
-		function remove_notice( $key ) {
+		function remove( $key ) {
 			$admin_notices = $this->get_admin_notices();
 
 			if ( ! empty( $admin_notices[ $key ] ) ) {
@@ -165,14 +145,30 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 
 		/**
+		 * Dismiss notices by key
+		 *
+		 * @param string $key
+		 */
+		function dismiss( $key ) {
+			$hidden_notices = get_option( 'fmwp_hidden_admin_notices', [] );
+			$hidden_notices[] = $key;
+			update_option( 'fmwp_hidden_admin_notices', $hidden_notices );
+		}
+
+
+		/**
 		 * Display single admin notice
 		 *
 		 * @param string $key
 		 * @param bool $echo
 		 *
+		 * @uses Notices::get_admin_notices()
+		 *
+		 * @since 2.0
+		 *
 		 * @return string
 		 */
-		function display_notice( $key, $echo = true ) {
+		function display( $key, $echo = true ) {
 			$admin_notices = $this->get_admin_notices();
 
 			if ( empty( $admin_notices[ $key ] ) ) {
@@ -209,9 +205,13 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 		/**
 		 * Regarding page setup
+		 *
+		 * @uses Notices::add()
+		 *
+		 * @since 1.0
 		 */
 		function install_core_page_notice() {
-			if ( FMWP()->install()->are_pages_installed() || ! current_user_can( 'manage_options' ) ) {
+			if ( FMWP()->options()->are_pages_installed() || ! current_user_can( 'manage_options' ) ) {
 				return;
 			}
 
@@ -232,64 +232,81 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 			<?php $message = ob_get_clean();
 
-			$this->add_notice( 'wrong_pages', array(
+			$this->add( 'wrong_pages', [
 				'class'         => 'updated',
 				'message'       => $message,
 				'dismissible'   => true
-			), 20 );
+			], 20 );
 		}
 
 
-		function future_upgrade() {
+		/**
+		 * Regarding old customers upgrade
+		 *
+		 * @uses Notices::add()
+		 *
+		 * @since 1.0
+		 */
+		function old_customers() {
 			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
+
+			$first_activation = get_option( 'fmwp_first_activation_date', false );
+
+			// {first activation date}
+			if ( ! $first_activation || $first_activation <= 1612137600 ) {
 				return;
 			}
 
 			ob_start(); ?>
 
 			<p>
-				<?php _e( 'ForumWP: Upcoming changes -  We will be making some changes to ForumWP shortly and releasing a free version of the plugin onto the official WordPress plugin directory. Please see this <a href="https://forumwpplugin.com/topic/changes-to-forumwp/" target="_blank">topic</a> for more information on what will happen and what you need to do when you update to version 2.0 of ForumWP.', 'forumwp' ); ?>
-			</p>
-			<p>
-				<a href="javascript:void(0);" class="button-secondary fmwp_secondary_dimiss">
-					<?php _e( 'Dismiss', 'forumwp' ) ?>
-				</a>
+				<?php _e( 'ForumWP - We have made some changes to ForumWP and launched a free version of the plugin. If you are were using ForumWP prior to this update you will need to install <a href="https://forumwpplugin.com/addons/forumwp-pro/">ForumWP - Pro</a> as the basic modules are not available in the free version. In order to continue using the modules that extend the functionality of the free plugin, please install ForumWP - Pro. <a href="https://forumwpplugin.com/topic/changes-to-forumwp/">details</a>.', 'forumwp' ); ?>
 			</p>
 
 			<?php $message = ob_get_clean();
 
-			$this->add_notice( 'future_upgrade', [
-				'class'         => 'notice-info',
+			$this->add( 'replace_plus', [
+				'class'         => 'notice-warning',
 				'message'       => $message,
 				'dismissible'   => true,
 			], 20 );
 		}
 
 
-		/**
-		 * AJAX dismiss notices
-		 */
-		function ajax_dismiss_notice() {
-			FMWP()->admin()->check_ajax_nonce();
+		function need_upgrade() {
+			if ( ! empty( FMWP()->admin()->upgrade()->necessary_packages ) ) {
 
-			if ( empty( $_POST['key'] ) ) {
-				wp_send_json_error( __( 'Wrong Data', 'forumwp' ) );
+				$url = add_query_arg( [ 'page' => 'fmwp_upgrade' ], admin_url( 'admin.php' ) );
+
+				ob_start(); ?>
+
+                <p>
+					<?php printf( __( '<strong>%s version %s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%s %s</strong>.<br />Please visit "<a href="%s">Upgrade</a>" page and run the upgrade process.', 'forumwp' ), fmwp_plugin_name, fmwp_version, fmwp_plugin_name, fmwp_version, $url ); ?>
+                </p>
+
+                <p>
+                    <a href="<?php echo esc_url( $url ) ?>" class="button button-primary"><?php _e( 'Upgrade Now', 'forumwp' ) ?></a>
+                    &nbsp;
+                </p>
+
+				<?php $message = ob_get_clean();
+
+				$this->add( 'upgrade', [
+					'class'     => 'error',
+					'message'   => $message,
+				], 4 );
+			} else {
+				if ( isset( $_GET['msg'] ) && 'updated' == sanitize_key( $_GET['msg'] ) ) {
+					if ( isset( $_GET['page'] ) && 'forumwp-settings' == sanitize_key( $_GET['page'] ) ) {
+						$this->add( 'settings_upgrade', [
+							'class'     => 'updated',
+							'message'   => '<p>' . sprintf( __( '<strong>%s %s</strong> Successfully Upgraded', 'forumwp' ), fmwp_plugin_name, fmwp_version ) . '</p>',
+						], 4 );
+					}
+				}
 			}
-
-			$this->dismiss_notice( $_POST['key'] );
-			wp_send_json_success();
-		}
-
-
-		/**
-		 * Dismiss notices by key
-		 *
-		 * @param string $key
-		 */
-		function dismiss_notice( $key ) {
-			$hidden_notices = get_option( 'fmwp_hidden_admin_notices', array() );
-			$hidden_notices[] = $key;
-			update_option( 'fmwp_hidden_admin_notices', $hidden_notices );
 		}
 	}
 }

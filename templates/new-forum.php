@@ -1,77 +1,57 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
+<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 
-$request = array();
-if ( ! empty( $_POST['fmwp-forum'] ) ) {
-	$request = $_POST['fmwp-forum'];
-}
+<div id="fmwp-new-forum-wrapper" class="fmwp">
+	<?php $new_forum = FMWP()->frontend()->forms( [
+		'id'    => 'fmwp-create-forum',
+	] );
 
-$content = ! empty( $request['content'] ) ? $request['content'] : '';
-$visibility = ! empty( $request['fmwp_visibility'] ) ? $request['fmwp_visibility'] : ''; ?>
+	$fields = [
+		[
+			'type'      => 'text',
+			'label'     =>  __( 'Name', 'forumwp' ),
+			'id'        => 'title',
+			'required'  => true,
+		],
+		[
+			'type'      => 'textarea',
+			'label'     =>  __( 'Description', 'forumwp' ),
+			'id'        => 'content',
+			'required'  => true,
+		],
+		[
+			'type'      => 'select',
+			'label'     =>  __( 'Visibility', 'forumwp' ),
+			'id'        => 'visibility',
+			'options'   => FMWP()->common()->forum()->visibilities,
+		],
+	];
 
-<div class="fmwp-new-forum-wrapper">
-	<?php if ( ! empty( $_GET['fmwp-forum-created'] ) ) { ?>
-		<span class="fmwp-new-forum-form-success"><?php _e( 'Forum created successfully', 'forumwp' ) ?></span>
-	<?php } ?>
+	if ( FMWP()->options()->get( 'forum_categories' ) ) {
+		$fields[] = [
+			'type'  => 'text',
+			'label' => __( 'Categories', 'forumwp' ),
+			'id'    => 'categories',
+		];
+	}
 
-	<?php if ( FMWP()->forms()->has_error( 'global' ) ) { ?>
-		<?php foreach ( FMWP()->forms()->get_errors( 'global' ) as $error ) { ?>
-			<span class="fmwp-new-forum-form-notice"><?php echo $error ?></span>
-		<?php } ?>
-	<?php } ?>
+	$fields = apply_filters( 'fmwp_new_forum_fields', $fields, $new_forum );
 
-	<form action="" method="post" name="fmwp-create-forum">
-		<input type="hidden" name="fmwp-action" value="create-forum" />
-		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-forum' ) ) ?>" />
+	$new_forum->set_data( [
+		'id'        => 'fmwp-create-forum',
+		'class'     => '',
+		'prefix_id' => 'fmwp-forum',
+		'fields'    => $fields,
+		'hiddens'   => [
+			'fmwp-action'   => 'create-forum',
+			'nonce'         => wp_create_nonce( 'fmwp-create-forum' ),
+		],
+		'buttons'   => [
+			'create'    => [
+				'type'  => 'submit',
+				'label' => __( 'Create', 'forumwp' ),
+			],
+		],
+	] );
 
-		<?php $title_error = FMWP()->forms()->has_error( 'fmwp-forum[title]' ) ? 'fmwp-form-error-row' : ''; ?>
-		<div class="fmwp-form-line <?php echo $title_error ?>">
-			<label for="fmwp-forum-title"><?php _e( 'Name', 'forumwp' ) ?></label>
-			<div class="fmwp-form-field-content">
-				<input type="text" id="fmwp-forum-title" name="fmwp-forum[title]" value="<?php echo ! empty( $request['title'] ) ? esc_attr( $request['title'] ) : '' ?>" />
-
-				<?php if ( ! empty( $title_error ) ) { ?>
-					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'fmwp-forum[title]' ) ?></span>
-				<?php } ?>
-			</div>
-		</div>
-
-		<?php $content_error = FMWP()->forms()->has_error( 'fmwp-forum[content]' ) ? 'fmwp-form-error-row' : ''; ?>
-		<div class="fmwp-form-line <?php echo $content_error ?>">
-			<label for="fmwpforumcontent"><?php _e( 'Description', 'forumwp' ) ?></label>
-			<div class="fmwp-form-field-content">
-				<textarea name="fmwp-forum[content]" id="fmwpforumcontent"><?php echo ! empty( $request['content'] ) ? esc_textarea( $request['content'] ) : '' ?></textarea>
-
-				<?php if ( ! empty( $content_error ) ) { ?>
-					<span class="fmwp-form-field-error"><?php echo FMWP()->forms()->get_errors( 'fmwp-forum[content]' ) ?></span>
-				<?php } ?>
-			</div>
-		</div>
-
-		<div class="fmwp-form-line">
-			<label for="fmwp-forum-privacy"><?php _e( 'Visibility', 'forumwp' ) ?></label>
-			<div class="fmwp-form-field-content">
-				<select type="text" id="fmwp-forum-privacy" name="fmwp-forum[fmwp_visibility]">
-					<option value="public" <?php selected( $visibility, 'public' ) ?>><?php _e( 'Public', 'forumwp' ) ?></option>
-					<option value="private" <?php selected( $visibility, 'private' ) ?>><?php _e( 'Private', 'forumwp' ) ?></option>
-					<option value="hidden" <?php selected( $visibility, 'hidden' ) ?>><?php _e( 'Hidden', 'forumwp' ) ?></option>
-				</select>
-			</div>
-		</div>
-
-		<?php if ( FMWP()->options()->get( 'forum_categories' ) ) { ?>
-			<div class="fmwp-form-line">
-				<label for="fmwp-forum-categories"><?php _e( 'Categories', 'forumwp' ) ?></label>
-				<div class="fmwp-form-field-content">
-					<input type="text" id="fmwp-forum-categories" name="fmwp-forum[categories]" value="<?php echo ! empty( $request['categories'] ) ? esc_attr( $request['categories'] ) : '' ?>" />
-				</div>
-			</div>
-		<?php } ?>
-
-		<div class="fmwp-form-line fmwp-submit-row">
-
-			<?php do_action( 'fmwp_new_forum_before_submit_button', $request ); ?>
-
-			<input type="submit" id="fmwp-forum-popup-submit" title="<?php esc_attr_e( 'Create', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Create', 'forumwp' ) ?>" />
-		</div>
-	</form>
+	$new_forum->display(); ?>
 </div>

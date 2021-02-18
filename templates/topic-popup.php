@@ -1,17 +1,16 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit;
 
-global $wp_query;
+ob_start();
 
-$show_forum = true;
-if ( FMWP()->is_forum_page() ) {
-	$show_forum = false;
-}
+do_action( 'fmwp_topic_popup_actions' ); ?>
 
-$wp_query->query_vars['fmwp_single_topic_js'] = array(
-	'show_forum'    => $show_forum,
-);
+<input type="button" class="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
+<span style="position: relative;">
+	<input type="button" class="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
+	<?php FMWP()->ajax_loader( 25 ); ?>
+</span>
 
-FMWP()->get_template_part( 'js/single-topic' ); ?>
+<?php $buttons = ob_get_clean(); ?>
 
 <div id="fmwp-topic-popup-wrapper" class="fmwp fmwp-post-popup-wrapper">
 	<span class="fmwp-post-popup-toolbar">
@@ -35,15 +34,7 @@ FMWP()->get_template_part( 'js/single-topic' ); ?>
 			</span>
 
 			<span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-				<label class="fmwp-topic-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
-					<input type="checkbox" class="fmwp-topic-subscribe-checkbox" name="fmwp-topic[subscribe]" value="1" />
-					&nbsp;<?php _e( 'Notify me', 'forumwp' ) ?>
-				</label>
-				<input type="button" id="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
-				<span style="position: relative;">
-					<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
-					<?php FMWP()->ajax_loader( 25 ); ?>
-				</span>
+				<?php echo $buttons; ?>
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -53,7 +44,7 @@ FMWP()->get_template_part( 'js/single-topic' ); ?>
 		<?php if ( FMWP()->is_forum_page() ) {
 			$forum_id = get_the_ID();
 		} elseif ( FMWP()->is_topic_page() ) {
-			$forum_id = FMWP()->topic()->get_forum_id( get_the_ID() );
+			$forum_id = FMWP()->common()->topic()->get_forum_id( get_the_ID() );
 		} else {
 			$forum_id = FMWP()->options()->get( 'default_forum' );
 		} ?>
@@ -77,15 +68,7 @@ FMWP()->get_template_part( 'js/single-topic' ); ?>
 		</div>
 
 		<span class="fmwp-post-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
-			<label class="fmwp-topic-subscribe-label fmwp-tip-n" title="<?php esc_attr_e( 'Notify me of follow-up replies via email', 'forumwp' ) ?>">
-				<input type="checkbox" class="fmwp-topic-subscribe-checkbox" name="fmwp-topic[subscribe]" value="1" />
-				&nbsp;<?php _e( 'Notify me', 'forumwp' ) ?>
-			</label>
-			<input type="button" id="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ) ?>" />
-			<span style="position: relative;">
-				<input type="button" id="fmwp-topic-popup-submit" title="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" value="<?php esc_attr_e( 'Submit topic', 'forumwp' ) ?>" />
-				<?php FMWP()->ajax_loader( 25 ); ?>
-			</span>
+			<?php echo $buttons; ?>
 		</span>
 	</form>
 	<div class="clear"></div>

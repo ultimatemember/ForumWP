@@ -7,6 +7,9 @@ jQuery( document ).ready( function($) {
 		} else {
 			popup.addClass( 'fmwp-fullsize' );
 		}
+
+		fmwp_resize_popup();
+		fmwp_responsive();
 	});
 
 
@@ -19,8 +22,7 @@ jQuery( document ).ready( function($) {
 function fmwp_resize_popup() {
 	var obj = [
 		'reply',
-		'topic',
-		'forum'
+		'topic'
 	];
 
 	jQuery.each( obj, function( item ) {

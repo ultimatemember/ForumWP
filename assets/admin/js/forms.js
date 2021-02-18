@@ -1,4 +1,23 @@
 jQuery( document ).ready( function() {
+	jQuery( document.body ).on( 'click', '.editor-post-trash', function(e) {
+        jQuery('#fmwp_metadata_status_changed').val('');
+	});
+
+    jQuery( document.body ).on( 'click', '.editor-post-visibility__dialog-radio[value="private"]', function(e) {
+        jQuery('#fmwp_metadata_status_changed').val('');
+    });
+
+	jQuery( document.body ).on( 'change', '#fmwp_metadata_post_status', function(e) {
+		if ( jQuery('#fmwp_metadata_status_changed').data('post-status') != jQuery(this).val() ) {
+			jQuery('#fmwp_metadata_status_changed').val('1');
+		} else {
+			jQuery('#fmwp_metadata_status_changed').val('');
+		}
+	});
+
+	jQuery('#fmwp_metadata_post_status').trigger('change');
+
+
 	fmwp_init_helptips();
 
 	/**
@@ -219,7 +238,7 @@ jQuery( document ).ready( function() {
 						allowHtml: true,
 						templateSelection: iformat,
 						templateResult: iformat,
-                        dropdownCssClass: 'fmwp',
+						dropdownCssClass: 'fmwp',
 					});
 				});
 			},

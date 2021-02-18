@@ -1,17 +1,15 @@
-.fmwp.fmwp-ui-xs .fmwp-responsive:not(.fmwp-ui-xs) {
-  display: none !important; }
-
-.fmwp.fmwp-ui-s .fmwp-responsive:not(.fmwp-ui-s) {
-  display: none !important; }
-
-.fmwp.fmwp-ui-m .fmwp-responsive:not(.fmwp-ui-m) {
-  display: none !important; }
-
-.fmwp.fmwp-ui-l .fmwp-responsive:not(.fmwp-ui-l) {
-  display: none !important; }
-
-.fmwp.fmwp-ui-xl .fmwp-responsive:not(.fmwp-ui-xl) {
-  display: none !important; }
+.fmwp {
+  visibility: hidden; }
+  .fmwp.fmwp-ui-xs .fmwp-responsive:not(.fmwp-ui-xs) {
+    display: none !important; }
+  .fmwp.fmwp-ui-s .fmwp-responsive:not(.fmwp-ui-s) {
+    display: none !important; }
+  .fmwp.fmwp-ui-m .fmwp-responsive:not(.fmwp-ui-m) {
+    display: none !important; }
+  .fmwp.fmwp-ui-l .fmwp-responsive:not(.fmwp-ui-l) {
+    display: none !important; }
+  .fmwp.fmwp-ui-xl .fmwp-responsive:not(.fmwp-ui-xl) {
+    display: none !important; }
 
 #wp-admin-bar-fmwp_edit_topic > .ab-item .ab-icon:before {
   content: "\f464";
@@ -128,3 +126,15 @@ a.fmwp-button {
   outline: 0;
   padding: 0;
   vertical-align: baseline; }
+
+.fmwp .fmwp-frontend-notice {
+  display: inline-block;
+  font-size: 14px;
+  width: 100%;
+  margin: 0 0 15px 0;
+  padding: 10px 15px;
+  background: #fff;
+  color: #000;
+  border-left: 5px solid #3f7cc7;
+  box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07);
+  -webkit-box-shadow: 0 7px 14px 0 rgba(50, 50, 93, 0.1), 0 3px 6px 0 rgba(0, 0, 0, 0.07); }

@@ -119,9 +119,7 @@ body.fmwp-page-register #fmwp-register-form-wrapper {
   flex-direction: column;
   justify-content: flex-start;
   align-items: stretch;
-  flex-wrap: nowrap;
-  margin: 0;
-  padding: 0; }
+  flex-wrap: nowrap; }
   body.fmwp-page-register #fmwp-register-form-wrapper .fmwp-register-form-notice {
     font-size: 16px;
     border-left: 3px solid red;
