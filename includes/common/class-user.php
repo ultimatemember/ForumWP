@@ -704,7 +704,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_lock_topic( $user_id, $topic ) {
 			$can_lock = false;
 
-			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && ! FMWP()->common()->topic()->is_locked( $topic ) ) {
+			if ( ( user_can( $user_id, 'manage_fmwp_topics_all' ) || $topic->post_author == $user_id ) &&
+			     ! FMWP()->common()->topic()->is_locked( $topic ) ) {
 				$can_lock = true;
 			}
 
@@ -730,7 +731,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_unlock_topic( $user_id, $topic ) {
 			$can_unlock = false;
 
-			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+			if ( ( user_can( $user_id, 'manage_fmwp_topics_all' ) || $topic->post_author == $user_id ) &&
+			     FMWP()->common()->topic()->is_locked( $topic ) ) {
 				$can_unlock = true;
 			}
 
