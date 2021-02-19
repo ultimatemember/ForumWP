@@ -642,10 +642,17 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					$topic_id = FMWP()->common()->reply()->get_topic_id( $post_ID );
 					$topic = get_post( $topic_id );
 
+					$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+					$forum = get_post( $forum_id );
+
 					$send = FMWP()->user()->can_view_reply( $user_id, $post_ID );
 
 					$email_args['topic_url'] = get_permalink( $topic_id );
 					$email_args['topic_title'] = $topic->post_title;
+
+					if ( ! empty( $topic->post_password ) || ! empty( $forum->post_password ) ) {
+						$email_args['post_content'] = '';
+					}
 
 				} elseif ( $post->post_type == 'fmwp_topic' ) {
 					$topic_id = $post_ID;
@@ -676,6 +683,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 					$email_args['topic_url'] = get_permalink( $topic_id );
 					$email_args['topic_title'] = $topic->post_title;
+
+					if ( ! empty( $forum->post_password ) ) {
+						$email_args['post_content'] = '';
+					}
 
 				} elseif ( $post->post_type == 'fmwp_forum' ) {
 					if ( $post->post_status !== 'publish' ) {
