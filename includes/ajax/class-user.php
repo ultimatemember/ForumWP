@@ -57,7 +57,6 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 						continue;
 					}
 
-
 					$data[ $user['ID'] ]['list_item'] = FMWP()->user()->get_avatar( $user['ID'], 'inline', '24' ) . '<strong>' . $user['display_name'] . '</strong> (@' . $user['permalink'] . ')';
 					$data[ $user['ID'] ]['replace_item'] = '@' . $user['permalink'];
 				}

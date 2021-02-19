@@ -51,9 +51,6 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				}
 			}
 
-			$topic_id = FMWP()->common()->reply()->get_topic_id( $reply->ID );
-			$topic = get_post( $topic_id );
-
 			$total_child = FMWP()->common()->reply()->get_child_replies_count( $reply->ID );
 
 			$child = FMWP()->common()->reply()->build_replies_avatars( $reply );
@@ -72,11 +69,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			$author_url = FMWP()->user()->get_profile_link( $author->ID );
 
-			$username = get_user_meta( $author->ID, 'fmwp_permalink', true );
-			if ( empty( $username ) ) {
-				$username = FMWP()->user()->get_unique_permalink( $author );
-				update_user_meta( $author->ID, 'fmwp_permalink', $username );
-			}
+			$slug = FMWP()->user()->maybe_get_slug( $author->ID );
 
 			$reply_args = [
 				'reply_id'          => $reply->ID,
@@ -94,7 +87,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'answers'           => $child,
 				'more_answers'      => count( $child ) > 2 ? true : false,
 				'total_replies'     => $total_child,
-				'mention'           => '@' . $username,
+				'mention'           => '@' . $slug,
 				'is_trashed'        => FMWP()->common()->reply()->is_trashed( $reply->ID ),
 				'can_edit'          => $can_edit,
 				'author_tags'       => FMWP()->common()->reply()->get_author_tags( $reply ),

@@ -439,6 +439,13 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @return mixed
 		 */
 		function update_user_permalink( $meta, $user, $update ) {
+			if ( $update ) {
+				$slug = get_user_meta( $user->ID, 'fmwp_permalink', true );
+				if ( ! empty( $slug ) ) {
+					return $meta;
+				}
+			}
+
 			$meta['fmwp_permalink'] = FMWP()->user()->get_unique_permalink( $user );
 			return $meta;
 		}

@@ -27,8 +27,6 @@ if ( ! empty( $delete_options ) ) {
 	$wpdb->query(
 		"DELETE *
 		FROM {$wpdb->usermeta} 
-		WHERE meta_key = 'fmwp_latest_reply_date' OR
-			  meta_key = 'fmwp_permalink' OR 
-			  meta_key = 'fmwp_latest_topic_date'"
+		WHERE meta_key LIKE 'fmwp_%'"
 	);
 }

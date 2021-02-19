@@ -37,8 +37,26 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			add_action( 'save_post_fmwp_reply', [ &$this, 'save_post' ], 10, 3 );
 			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
 
-			add_filter( 'posts_where' , [ &$this, 'filter_pending_for_author' ], 10, 2 );
+			add_filter( 'posts_where', [ &$this, 'filter_pending_for_author' ], 10, 2 );
+			add_filter( 'post_link', [ &$this, 'change_link' ], 10, 3 );
+		}
 
+
+		/**
+		 * @param string $permalink
+		 * @param \WP_Post $post
+		 * @param bool $leavename
+		 *
+		 * @return mixed
+		 */
+		function change_link( $permalink, $post, $leavename ) {
+			if ( $post->post_type != 'fmwp_reply' ) {
+				return $permalink;
+			}
+
+			$permalink = $this->get_link( $post->ID );
+
+			return $permalink;
 		}
 
 
@@ -54,6 +72,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					global $wpdb;
 					if ( ! current_user_can( 'manage_fmwp_replies_all' ) ) {
 						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . get_current_user_id() . "' )", $where );
+						$where = str_replace( "{$wpdb->posts}.post_status = 'trash'", "( {$wpdb->posts}.post_status = 'trash' AND {$wpdb->posts}.post_author = '" . get_current_user_id() . "' )", $where );
 					}
 				}
 			}
@@ -176,8 +195,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$this->post_status = [ 'publish' ];
 			if ( is_user_logged_in() ) {
 				$this->post_status[] = 'pending';
+				$this->post_status[] = 'trash';
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$this->post_status[] = 'trash';
 					$this->post_status[] = 'fmwp_spam';
 				}
 			}
@@ -694,14 +713,17 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$tags['pending'] = [
 					'title' => __( 'Pending', 'forumwp' ),
 				];
+
+				$tags['trashed'] = [
+					'title' => __( 'Trashed', 'forumwp' ),
+				];
+
 				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$tags['trashed'] = [
-						'title' => __( 'Trashed', 'forumwp' ),
-					];
 					$tags['spam'] = [
 						'title' => __( 'Spam', 'forumwp' ),
 					];
 				}
+
 				$tags['reported'] = [
 					'title' => __( 'Reported', 'forumwp' ),
 				];
