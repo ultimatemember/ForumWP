@@ -404,6 +404,8 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'offset'            => $this->posts_per_page * ( $current_page - 1 ),
 			] );
 
+			add_filter( 'fmwp_forum_upgrade_last_update', '__return_false' );
+
 			foreach ( $forums as $forum ) {
 				$this->migrate_forum( $forum );
 			}
@@ -446,6 +448,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					'post_type'         => 'fmwp_forum',
 					'post_parent'       => 0,
 					'post_title'        => $forum->post_title,
+					'post_author'       => $forum->post_author,
 					'post_content'      => $forum->post_content,
 					'post_excerpt'      => $forum->post_excerpt,
 					'post_status'       => $forum_status,
@@ -568,6 +571,8 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'offset'            => $this->posts_per_page * ( $current_page - 1 ),
 			] );
 
+			add_filter( 'fmwp_topic_upgrade_last_update', '__return_false' );
+
 			foreach ( $topics as $topic ) {
 				$this->migrate_topic( $topic );
 			}
@@ -618,7 +623,8 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			$type_order = FMWP()->common()->get_type_order( $topic_type );
 
-			$parent_forum = ! empty( $topic->post_parent ) ? $topic->post_parent : FMWP()->options()->get( 'default_forum' );
+			$parent_forum = ! empty( $topic->post_parent ) ? get_post_meta( $topic->post_parent, 'fmwp_migration_forum_id', true ) :  FMWP()->options()->get( 'default_forum' );
+			$parent_forum = ! empty( $parent_forum ) ? $parent_forum : FMWP()->options()->get( 'default_forum' );
 			$parent_forum = ! empty( $parent_forum ) ? $parent_forum : 0;
 
 			$new_data = [
@@ -626,6 +632,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'post_parent'       => 0,
 				'post_title'        => $topic->post_title,
 				'post_content'      => $topic->post_content,
+				'post_author'       => $topic->post_author,
 				'post_excerpt'      => $topic->post_excerpt,
 				'post_status'       => $post_status,
 				'post_date'         => $topic->post_date,
@@ -769,6 +776,8 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'offset'            => $this->posts_per_page * ( $current_page - 1 ),
 			] );
 
+			add_filter( 'fmwp_reply_upgrade_last_update', '__return_false' );
+
 			foreach ( $replies as $reply ) {
 				$this->migrate_reply( $reply );
 			}
@@ -873,6 +882,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'post_parent'       => $post_parent,
 				'post_title'        => $title,
 				'post_content'      => $reply->post_content,
+				'post_author'       => $reply->post_author,
 				'post_excerpt'      => $reply->post_excerpt,
 				'post_status'       => $post_status,
 				'post_date'         => $reply->post_date,
