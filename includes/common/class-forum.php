@@ -101,6 +101,10 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 * @param bool $update
 		 */
 		function save_post( $post_ID, $post, $update ) {
+			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+				return;
+			}
+
 			$upgrade_last_update = apply_filters( 'fmwp_forum_upgrade_last_update', true, $post_ID );
 
 			if ( $upgrade_last_update ) {
@@ -336,7 +340,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				}
 			}
 
-			if ( $post->post_type == 'fmwp_forum' ) {
+			if ( isset( $post->post_type ) && $post->post_type == 'fmwp_forum' ) {
 				$is_locked = get_post_meta( $post->ID, 'fmwp_locked', true );
 				$locked = ! empty( $is_locked );
 			}

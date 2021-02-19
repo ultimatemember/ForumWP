@@ -144,6 +144,10 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 * @param $post
 		 */
 		function save_metabox_forum( $post_id, $post ) {
+			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+				return;
+			}
+
 			// validate nonce
 			if ( ! isset( $_POST['fmwp_forum_save_metabox_nonce'] ) || ! wp_verify_nonce( $_POST['fmwp_forum_save_metabox_nonce'], basename( __FILE__ ) ) ) {
 				return;
@@ -192,6 +196,10 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 * @param $post
 		 */
 		function save_metabox_topic( $post_id, $post ) {
+			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+				return;
+			}
+
 			// validate nonce
 			if ( ! isset( $_POST['fmwp_topic_save_metabox_nonce'] ) || ! wp_verify_nonce( $_POST['fmwp_topic_save_metabox_nonce'], basename( __FILE__ ) ) ) {
 				return;

@@ -63,7 +63,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.0: February 18, 2020 =
+= 2.0: February 22, 2020 =
 
 * Tweak: wp.org release
 

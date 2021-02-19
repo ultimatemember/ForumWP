@@ -178,6 +178,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @param bool $update
 		 */
 		function update_origin_content( $post_ID, $post, $update ) {
+			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+				return;
+			}
+
 			if ( ! in_array( $post->post_type, [ 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ] ) ) {
 				return;
 			}
@@ -508,6 +512,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @param bool $update
 		 */
 		function mention_notification( $post_ID, $post, $update ) {
+			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+				return;
+			}
+
 			if ( ! in_array( $post->post_type, [ 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ] ) ) {
 				return;
 			}

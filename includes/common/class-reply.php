@@ -209,6 +209,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @param bool $update
 		 */
 		function save_post( $post_ID, $post, $update ) {
+			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+				return;
+			}
+
 			$upgrade_last_update = apply_filters( 'fmwp_reply_upgrade_last_update', true, $post_ID );
 
 			if ( $upgrade_last_update ) {
