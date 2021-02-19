@@ -267,6 +267,11 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 				return;
 			}
 
+			$disable = apply_filters( 'fmwp_disable_email_notification_by_hook', false, $email, $template, $args );
+			if ( $disable ) {
+				return;
+			}
+
 			$attachments = null;
 			$content_type = apply_filters( 'fmwp_email_template_content_type', 'text/html', $template, $args, $email );
 

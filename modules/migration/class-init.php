@@ -405,6 +405,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			] );
 
 			add_filter( 'fmwp_forum_upgrade_last_update', '__return_false' );
+			add_filter( 'fmwp_disable_email_notification_by_hook', '__return_true' );
 
 			foreach ( $forums as $forum ) {
 				$this->migrate_forum( $forum );
@@ -572,6 +573,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			] );
 
 			add_filter( 'fmwp_topic_upgrade_last_update', '__return_false' );
+			add_filter( 'fmwp_disable_email_notification_by_hook', '__return_true' );
 
 			foreach ( $topics as $topic ) {
 				$this->migrate_topic( $topic );
@@ -777,6 +779,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			] );
 
 			add_filter( 'fmwp_reply_upgrade_last_update', '__return_false' );
+			add_filter( 'fmwp_disable_email_notification_by_hook', '__return_true' );
 
 			foreach ( $replies as $reply ) {
 				$this->migrate_reply( $reply );
