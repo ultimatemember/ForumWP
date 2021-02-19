@@ -66,7 +66,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 
 			$this->create_roles();
 
-			FMWP()->user()->generate_permalinks();
+			$this->generate_permalinks();
 
 			$this->db_create();
 
@@ -139,6 +139,45 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 
 				foreach ( $caps as $cap ) {
 					$wp_roles->add_cap( $role_id, $cap );
+				}
+			}
+		}
+
+
+		/**
+		 * Generate user profile slugs for ForumWP Profile page
+		 *
+		 * @since 2.0
+		 */
+		function generate_permalinks() {
+			global $wpdb;
+
+			$exist_meta = $wpdb->get_col( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink'" );
+			$exist_meta = ! empty( $exist_meta ) ? $exist_meta : [];
+
+			$display_names = $wpdb->get_results(
+				"SELECT u.ID, u.display_name 
+				FROM {$wpdb->users} u 
+				LEFT JOIN {$wpdb->usermeta} um ON um.user_id = u.ID AND um.meta_key = 'fmwp_permalink'
+				WHERE um.meta_value IS NULL"
+			);
+
+			if ( ! empty( $display_names ) ) {
+				foreach ( $display_names as $user ) {
+					$i = 1;
+					$permalink = urldecode( sanitize_title( $user->display_name ) );
+					if ( ! empty( $exist_meta ) ) {
+						while ( in_array( $permalink, $exist_meta ) ) {
+							$permalink = urldecode( sanitize_title( $user->display_name . ' ' . $i ) );
+							$i++;
+						}
+					}
+
+					if ( ! in_array( $permalink, $exist_meta ) ) {
+						$exist_meta[] = $permalink;
+					}
+
+					update_user_meta( $user->ID, 'fmwp_permalink', $permalink );
 				}
 			}
 		}
