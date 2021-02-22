@@ -3,7 +3,7 @@ Author URI: https://forumwpplugin.com/
 Plugin URI: https://wordpress.org/plugins/forumwp/
 Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
-Requires PHP: 5.6
+Requires PHP: 7.0
 Requires at least: 5.0
 Tested up to: 5.6
 Stable tag: 2.0
@@ -15,8 +15,6 @@ Powerful Forum plugin for WordPress.
 == Description ==
 
 ForumWP is a forum plugin which adds an online forum to your website. With ForumWP you can easily create forums and allow users to create topics and write replies.
-
-Forums are a great way to build and grow an online community and whilst a few forum plugins already exist for WordPress, we felt that we could offer a more modern solution with a beautiful design.
 
 = Features of the plugin include: =
 
@@ -65,7 +63,22 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 = 2.0: February 22, 2020 =
 
+* Added: bbPress migration module
+* Added: Sanitize, escape functions
+* Added: PHP and JS hooks for better 3rd-party integration
+* Fixed: Security and CPT privacy based on privacy settings (WP native and CPT meta)
+* Fixed: Email notifications sending
+* Fixed: User permalinks generate process
+* Fixed: Dropdown.js scripts
+* Fixed: Tipsy.js initialization
+* Fixed: Conflicts when change ForumWP CPT statuses
+* Fixed: Hide topics from the trashed forums
+* Fixed: Post deletion dependencies. Delete permanently sub posts (forum>topic>reply) on post deletion
+* Fixed: Shortcode blocks responsibility
+* Fixed: Small changes in CSS and layout classes
+* Fixed: Uninstall scripts
 * Tweak: wp.org release
+* Tweak: There is only Migration module in ForumWP plugin
 
 = 1.0.8: February 2, 2021 =
 

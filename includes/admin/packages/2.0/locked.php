@@ -17,6 +17,7 @@ $locked_forums = get_posts( [
 ] );
 
 add_filter( 'fmwp_forum_upgrade_last_update', 'fmwp_forum_stop_update_last_date', 10, 2 );
+add_filter( 'fmwp_disable_email_notification_by_hook', '__return_true' );
 
 if ( ! empty( $locked_forums ) && ! is_wp_error( $locked_forums ) ) {
 	foreach ( $locked_forums as $forum_id ) {

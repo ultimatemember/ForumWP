@@ -286,6 +286,8 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			// Send mail
 			wp_mail( $email, $subject, $message, $headers, $attachments );
+
+			do_action( 'fmwp_after_email_sending', $email, $template, $args );
 		}
 
 

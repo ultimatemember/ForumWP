@@ -17,6 +17,7 @@ $solved_topics = get_posts( [
 ] );
 
 add_filter( 'fmwp_topic_upgrade_last_update', 'fmwp_topic_stop_update_last_date', 10, 2 );
+add_filter( 'fmwp_disable_email_notification_by_hook', '__return_true' );
 
 if ( ! empty( $solved_topics ) && ! is_wp_error( $solved_topics ) ) {
 	foreach ( $solved_topics as $topic_id ) {
