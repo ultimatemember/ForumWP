@@ -45,7 +45,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_filter( 'wp_insert_post_data', [ &$this, 'insert_post_data' ], 10, 3 );
 			add_action( 'save_post', [ &$this, 'update_origin_content' ], 10, 3 );
 
-			add_action( 'save_post', [ &$this, 'mention_notification' ], 999, 3 );
+			add_action( 'save_post', [ &$this, 'mention_notification' ], 999998, 3 );
 
 			add_filter( 'fmwp_sanitize_option_value', [ &$this, 'sanitize_option_value' ], 10, 3 );
 		}
@@ -197,6 +197,11 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				update_post_meta( $post_ID, 'fmwp_original_content', $this->origin_content );
 
 				$this->origin_content = '';
+			}
+
+			if ( ! empty( $this->users_mentioned ) ) {
+				update_post_meta( $post_ID, 'fmwp_original_mentions', $this->users_mentioned );
+				$this->users_mentioned = [];
 			}
 		}
 
@@ -520,9 +525,22 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				return;
 			}
 
+			if ( $post->post_status == 'auto-draft' ) {
+				return;
+			}
+
+			if ( $post->post_type == 'fmwp_topic' ) {
+				$f_id = $this->topic()->get_forum_id( $post_ID );
+				if ( empty( $f_id ) ) {
+					return;
+				}
+			}
+
 			$author = get_userdata( $post->post_author );
 
-			$users = apply_filters( 'fmwp_notify_mentioned_users_list', $this->users_mentioned, $post );
+			$users = get_post_meta( $post_ID, 'fmwp_original_mentions', true );
+			$users = ! empty( $users ) ? $users : [];
+			$users = apply_filters( 'fmwp_notify_mentioned_users_list', $users, $post );
 
 			if ( ! $update ) {
 				if ( $post->post_status !== 'publish' ) {
@@ -700,6 +718,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				}
 
 				$send = apply_filters( 'fmwp_send_mention_email', $send, $post_ID, $post, $update );
+
 				if ( $send ) {
 					FMWP()->common()->mail()->send( $userdata->user_email, 'mention', $email_args );
 				}
