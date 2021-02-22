@@ -107,7 +107,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$forum = get_post( $forum_id );
 
 			$last_upgrade = get_post_meta( $topic->ID, 'fmwp_last_update', true );
-			$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : human_time_diff( strtotime( $topic->post_date ) );
+			$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : human_time_diff( strtotime( $topic->post_date_gmt ) );
 
 			$topic_args = [
 				'topic_id'          => $topic->ID,
