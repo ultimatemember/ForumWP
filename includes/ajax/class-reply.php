@@ -80,7 +80,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'author_url'        => $author_url,
 				'author_avatar'     => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
 				'date'              => date_i18n( FMWP()->datetime_format(), strtotime( $reply->post_date ) ),
-				'beauty_date'       => human_time_diff( strtotime( $reply->post_date ) ),
+				'beauty_date'       => human_time_diff( strtotime( $reply->post_date_gmt ) ),
 				'has_children'      => ( $total_child > 0 ),
 				'is_pending'        => FMWP()->common()->reply()->is_pending( $reply->ID ),
 				'is_reported'       => false,
