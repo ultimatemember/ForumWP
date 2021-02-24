@@ -38,7 +38,45 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
 
 			add_filter( 'posts_where', [ &$this, 'filter_pending_for_author' ], 10, 2 );
-			add_filter( 'post_link', [ &$this, 'change_link' ], 10, 3 );
+			add_filter( 'post_type_link', [ &$this, 'change_link' ], 10, 4 );
+
+			add_filter( 'the_posts', [ &$this, 'filter_visible_replies' ], 99, 2 );
+		}
+
+
+		/**
+		 * Make invisible replies from trashed forums
+		 *
+		 * @param $posts
+		 * @param $query
+		 *
+		 * @return array
+		 */
+		function filter_visible_replies( $posts, $query ) {
+			if ( FMWP()->is_request( 'admin' ) && ! FMWP()->is_request( 'ajax' ) ) {
+				return $posts;
+			}
+
+			$filtered_posts = [];
+
+			//if empty
+			if ( empty( $posts ) ) {
+				return $posts;
+			}
+
+			foreach ( $posts as $post ) {
+				if ( $post->post_type != 'fmwp_reply' ) {
+					$filtered_posts[] = $post;
+					continue;
+				}
+
+				if ( FMWP()->user()->can_view_reply( get_current_user_id(), $post->ID ) ) {
+					$filtered_posts[] = $post;
+					continue;
+				}
+			}
+			$posts = $filtered_posts;
+			return $posts;
 		}
 
 
@@ -46,10 +84,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @param string $permalink
 		 * @param \WP_Post $post
 		 * @param bool $leavename
+		 * @param bool $sample
 		 *
 		 * @return mixed
 		 */
-		function change_link( $permalink, $post, $leavename ) {
+		function change_link( $permalink,  $post, $leavename, $sample ) {
 			if ( $post->post_type != 'fmwp_reply' ) {
 				return $permalink;
 			}

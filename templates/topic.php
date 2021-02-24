@@ -192,7 +192,7 @@ if ( post_password_required( $topic ) ) {
 									</span>
 
 									<span class="fmwp-topic-subdata">
-										<?php echo human_time_diff( strtotime( $topic->post_date_gmt ) ) ?>
+										<?php echo ! empty( $topic->post_date_gmt ) ? human_time_diff( strtotime( $topic->post_date_gmt ) ) : '' ?>
 									</span>
 								</span>
 

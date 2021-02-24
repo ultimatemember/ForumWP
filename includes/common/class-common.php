@@ -646,6 +646,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				$userdata = get_userdata( $user_id );
 
 				$email_args = [
+					'post_id'       => $post_ID,
 					'post_content'  => ! empty( $post->post_password ) ? '' : $post->post_content,
 					'login_url'     => $this->get_preset_page_link( 'login' ),
 					'site_name'     => get_bloginfo( 'name' ),
@@ -720,6 +721,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				$send = apply_filters( 'fmwp_send_mention_email', $send, $post_ID, $post, $update );
 
 				if ( $send ) {
+					$email_args = apply_filters( 'fmwp_mentions_email_args', $email_args, $post_ID, $post, $update );
 					FMWP()->common()->mail()->send( $userdata->user_email, 'mention', $email_args );
 				}
 			}
