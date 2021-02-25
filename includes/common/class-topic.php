@@ -54,7 +54,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			add_action( 'forumwp_init', [ &$this, 'init_variables' ], 9 );
 
-			add_action( 'save_post_fmwp_topic', [ &$this, 'save_post' ], 10, 3 );
+			add_action( 'save_post_fmwp_topic', [ &$this, 'save_post' ], 999997, 3 );
 
 			add_action( 'wp_head', [ &$this, 'views_increment' ] );
 			add_action( 'template_redirect', [ &$this, 'cookies_for_views' ] );
@@ -347,6 +347,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 */
 		function save_post( $post_ID, $post, $update ) {
 			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+				return;
+			}
+
+			if ( $post->post_status == 'auto-draft' ) {
 				return;
 			}
 

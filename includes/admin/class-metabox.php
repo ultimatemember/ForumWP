@@ -241,6 +241,19 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 					if ( $k == 'fmwp_type' ) {
 						update_post_meta( $post_id, 'fmwp_type_order', FMWP()->common()->topic()->types[ $v ]['order'] );
 					}
+
+
+					if ( $k == 'fmwp_forum' ) {
+						$upgrade_last_update = apply_filters( 'fmwp_topic_upgrade_last_update', true, $post_id );
+
+						if ( $upgrade_last_update ) {
+							$forum_id = FMWP()->common()->topic()->get_forum_id( $post_id );
+							if ( ! empty( $forum_id ) ) {
+								update_post_meta( $forum_id, 'fmwp_last_update', time() );
+							}
+						}
+					}
+
 				} elseif ( $k === 'post_status' && ! empty( $_POST['fmwp_metadata']['status_changed'] ) ) {
 					global $wpdb;
 					//direct post status upgrade because wp_update_post makes a loop

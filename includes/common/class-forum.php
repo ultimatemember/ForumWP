@@ -48,7 +48,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
 
-			add_action( 'save_post_fmwp_forum', [ &$this, 'save_post' ], 10, 3 );
+			add_action( 'save_post_fmwp_forum', [ &$this, 'save_post' ], 999997, 3 );
 
 			add_filter( 'the_posts', [ &$this, 'filter_private_forums' ], 99, 2 );
 		}

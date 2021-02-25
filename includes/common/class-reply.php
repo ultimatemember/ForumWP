@@ -34,7 +34,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 			add_action( 'forumwp_init', [ &$this, 'init_variables' ], 9 );
 
-			add_action( 'save_post_fmwp_reply', [ &$this, 'save_post' ], 10, 3 );
+			add_action( 'save_post_fmwp_reply', [ &$this, 'save_post' ], 999997, 3 );
 			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
 
 			add_filter( 'posts_where', [ &$this, 'filter_pending_for_author' ], 10, 2 );
