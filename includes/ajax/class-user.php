@@ -38,28 +38,23 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 				wp_send_json( $data );
 			}
 
-			global $wpdb;
-			$users = $wpdb->get_results( $wpdb->prepare(
-				"SELECT u.*, um.meta_value AS permalink
-				FROM {$wpdb->users} u LEFT JOIN {$wpdb->usermeta} um ON ( um.user_id = u.ID AND um.meta_key = 'fmwp_permalink' )
-				WHERE ( u.display_name LIKE %s OR 
-				      um.meta_value LIKE %s ) AND ( u.display_name NOT LIKE %s AND 
-				      um.meta_value NOT LIKE %s )",
-				$term . '%',
-				$term . '%',
-				$term,
-				$term
-			), ARRAY_A );
+			$response = wp_remote_get( add_query_arg( [
+				'_locale'   => 'user',
+				'search'    => $term
+			], get_site_url( get_current_blog_id(), '/wp-json/wp/v2/users' ) ) );
 
-			if ( ! empty( $users ) ) {
-				foreach ( $users as $k => $user ) {
-					if ( ! stristr( $user['display_name'], $term ) && ! stristr( $user['permalink'], $term ) ) {
-						continue;
-					}
+			if ( ! is_wp_error( $response ) ) {
+				$response = json_decode( wp_remote_retrieve_body( $response ) );
+			}
 
-					$data[ $user['ID'] ]['list_item'] = FMWP()->user()->get_avatar( $user['ID'], 'inline', '24' ) . '<strong>' . $user['display_name'] . '</strong> (@' . $user['permalink'] . ')';
-					$data[ $user['ID'] ]['replace_item'] = '@' . $user['permalink'];
-				}
+			if ( empty( $response ) ) {
+				wp_send_json( $data );
+			}
+
+			foreach ( $response as $user ) {
+				$user_slug = get_user_meta( $user->id, 'fmwp_permalink', true );
+				$data[ $user->id ]['list_item'] = FMWP()->user()->get_avatar( $user->id, 'inline', '24' ) . '<strong>' . $user->name . '</strong> (@' . $user_slug . ')';
+				$data[ $user->id ]['replace_item'] = '@' . $user_slug;
 			}
 
 			$data = array_unique( $data, SORT_REGULAR );
