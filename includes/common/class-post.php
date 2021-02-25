@@ -161,23 +161,28 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 			if ( is_dir( $dir ) ) {
 				$handle = opendir( $dir );
 				while ( false !== ( $filename = readdir( $handle ) ) ) {
-					if ( $filename != '.' && $filename != '..' ) {
+					if ( $filename === '.' || $filename === '..' ) {
+						continue;
+					}
 
-						$clean_filename = $this->get_template_name( $filename );
+					$file_path = wp_normalize_path( trailingslashit( $dir ) . $filename );
+					if( ! is_file( $file_path ) || ! ( $source = file_get_contents( $file_path ) ) ){
+						continue;
+					}
 
-						$source = file_get_contents( $dir . DIRECTORY_SEPARATOR . $filename );
-						$tokens = @\token_get_all( $source );
-						$comment = [
-							T_COMMENT, // All comments since PHP5
-							T_DOC_COMMENT, // PHPDoc comments
-						];
-						foreach ( $tokens as $token ) {
-							if ( in_array( $token[0], $comment ) && strstr( $token[1], '/* ' . $prefix . ' Template:' ) ) {
-								$txt = $token[1];
-								$txt = str_replace('/* ' . $prefix . ' Template: ', '', $txt );
-								$txt = str_replace(' */', '', $txt );
-								$templates[ $clean_filename ] = $txt;
-							}
+					$clean_filename = $this->get_template_name( $filename );
+
+					$tokens = @\token_get_all( $source );
+					$comment = [
+						T_COMMENT, // All comments since PHP5
+						T_DOC_COMMENT, // PHPDoc comments
+					];
+					foreach ( $tokens as $token ) {
+						if ( in_array( $token[0], $comment ) && strstr( $token[1], '/* ' . $prefix . ' Template:' ) ) {
+							$txt = $token[1];
+							$txt = str_replace('/* ' . $prefix . ' Template: ', '', $txt );
+							$txt = str_replace(' */', '', $txt );
+							$templates[ $clean_filename ] = $txt;
 						}
 					}
 				}
