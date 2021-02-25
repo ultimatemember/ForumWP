@@ -282,7 +282,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 						FMWP()->common()->forum()->create( $data );
 
-						wp_redirect( add_query_arg( [ 'msg' => 'forum-created' ], FMWP()->get_current_url() ) );
+						wp_redirect( add_query_arg( [ 'fmwp-msg' => 'forum-created' ], FMWP()->get_current_url() ) );
 						exit;
 					}
 

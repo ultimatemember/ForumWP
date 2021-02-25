@@ -73,7 +73,7 @@ function fmwp_autocomplete_mentions() {
 				var last_word = fmwp_extractLast( request.term ).replace( '<p>', '' ).replace( '</p>', '' );
 				if ( last_word.charAt(0) === '@' ) {
 
-					jQuery.getJSON( wp.ajax.settings.url + '?action=fmwp_get_user_suggestions&term=' + last_word  + '&nonce=' + fmwp_front_data.nonce, function( data ) {
+					jQuery.getJSON( wp.ajax.settings.url + '?action=fmwp_get_user_suggestions&term=' + last_word  + '&nonce=' + fmwp_front_data.nonce + '&_wpnonce=' + wpApiSettings.nonce, function( data ) {
 						response( data );
 					});
 

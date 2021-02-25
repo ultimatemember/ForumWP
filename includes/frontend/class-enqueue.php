@@ -61,7 +61,7 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			] );
 			wp_localize_script( 'fmwp-front-global', 'fmwp_front_data', $localize_data );
 
-			wp_register_script( 'fmwp-popup-general', $this->js_url['frontend'] . 'popup' . $this->scripts_prefix . '.js', [ 'fmwp-front-global' ], fmwp_version, true );
+			wp_register_script( 'fmwp-popup-general', $this->js_url['frontend'] . 'popup' . $this->scripts_prefix . '.js', [ 'fmwp-front-global', 'wp-api' ], fmwp_version, true );
 
 			if ( defined( 'WP_CACHE' ) && WP_CACHE ) {
 				global $post;

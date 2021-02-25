@@ -96,9 +96,9 @@ if ( post_password_required( $topic ) ) {
 
 		} else {
 
-			if ( ! empty( $_GET['msg'] ) ) {
+			if ( ! empty( $_GET['fmwp-msg'] ) ) {
 
-				$msg = sanitize_key( $_GET['msg'] );
+				$msg = sanitize_key( $_GET['fmwp-msg'] );
 
 				switch ( $msg ) {
 					default:

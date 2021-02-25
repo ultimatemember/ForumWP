@@ -298,7 +298,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 							});
 						}, fmwp_request_throttle );
 					} else {
-						window.location = '<?php echo add_query_arg( [ 'page' => 'forumwp-settings', 'msg' => 'updated' ], admin_url( 'admin.php' ) ) ?>'
+						window.location = '<?php echo add_query_arg( [ 'page' => 'forumwp-settings', 'fmwp-msg' => 'updated' ], admin_url( 'admin.php' ) ) ?>'
 					}
 
 					return false;

@@ -298,7 +298,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 					'message'   => $message,
 				], 4 );
 			} else {
-				if ( isset( $_GET['msg'] ) && 'updated' == sanitize_key( $_GET['msg'] ) ) {
+				if ( isset( $_GET['fmwp-msg'] ) && 'updated' == sanitize_key( $_GET['fmwp-msg'] ) ) {
 					if ( isset( $_GET['page'] ) && 'forumwp-settings' == sanitize_key( $_GET['page'] ) ) {
 						$this->add( 'settings_upgrade', [
 							'class'     => 'updated',

@@ -860,8 +860,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			// handle $_GET['msg'] via Form's notices
 			$new_forum = FMWP()->frontend()->forms( [ 'id' => 'fmwp-create-forum', ] );
-			if ( ! empty( $_GET['msg'] ) ) {
-				switch ( sanitize_key( $_GET['msg'] ) ) {
+			if ( ! empty( $_GET['fmwp-msg'] ) ) {
+				switch ( sanitize_key( $_GET['fmwp-msg'] ) ) {
 					case 'forum-created':
 
 						if ( ! $new_forum->has_errors() ) {

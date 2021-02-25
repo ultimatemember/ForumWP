@@ -39,9 +39,9 @@ if ( post_password_required( $forum ) ) {
 			printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class );
 		} else {
 
-			if ( ! empty( $_GET['msg'] ) ) {
+			if ( ! empty( $_GET['fmwp-msg'] ) ) {
 
-				$msg = sanitize_key( $_GET['msg'] );
+				$msg = sanitize_key( $_GET['fmwp-msg'] );
 
 				switch ( $msg ) {
 					default:

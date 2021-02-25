@@ -386,6 +386,46 @@ if ( ! class_exists( 'FMWP' ) ) {
 
 			return $this->classes['fmwp\common\user'];
 		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @deprecated 2.0
+		 */
+		function shortcodes() {
+			return $this->frontend()->shortcodes();
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @deprecated 2.0
+		 */
+		function forum() {
+			return $this->common()->forum();
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @deprecated 2.0
+		 */
+		function topic() {
+			return $this->common()->topic();
+		}
+
+
+		/**
+		 * @since 1.0
+		 *
+		 * @deprecated 2.0
+		 */
+		function reply() {
+			return $this->common()->reply();
+		}
 	}
 }
 
