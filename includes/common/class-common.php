@@ -542,9 +542,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$users = ! empty( $users ) ? $users : [];
 			$users = apply_filters( 'fmwp_notify_mentioned_users_list', $users, $post );
 
+			$need_mention = [];
+
 			if ( ! $update ) {
 				if ( $post->post_status !== 'publish' ) {
-					$need_mention = [];
 
 					if ( empty( $users ) ) {
 						return;
@@ -591,7 +592,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						$need_mention = [];
 					}
 				} else {
-					$need_mention = [];
 
 					if ( empty( $users ) ) {
 						return;
