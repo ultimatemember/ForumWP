@@ -87,6 +87,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				$visibility = get_post_meta( $post->ID, 'fmwp_visibility', true );
 				if ( $visibility == 'public' ) {
 					$filtered_posts[] = $post;
+					continue;
 				}
 			}
 

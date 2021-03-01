@@ -132,13 +132,16 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 				if ( in_array( $forum->post_status, [ 'private', 'pending' ] ) && current_user_can( 'manage_fmwp_forums_all' ) ) {
 					$filtered_posts[] = $post;
+					continue;
 				} elseif ( $forum->post_status == 'publish' ) {
 					if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
 						$filtered_posts[] = $post;
+						continue;
 					} else {
 						$visibility = get_post_meta( $forum_id, 'fmwp_visibility', true );
 						if ( $visibility == 'public' ) {
 							$filtered_posts[] = $post;
+							continue;
 						}
 					}
 				}
