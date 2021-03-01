@@ -71,7 +71,8 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			}
 
 			$last_upgrade = get_post_meta( $forum->ID, 'fmwp_last_update', true );
-			$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : human_time_diff( strtotime( $forum->post_date_gmt ) );
+			$default_last_upgrade = ( ! empty( $forum->post_date_gmt ) && $forum->post_date_gmt !== '0000-00-00 00:00:00' ) ? human_time_diff( strtotime( $forum->post_date_gmt ) ) : '';
+			$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : $default_last_upgrade;
 
 			$strip_content = '';
 			if ( ! post_password_required( $forum ) ) {
