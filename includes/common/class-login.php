@@ -40,6 +40,8 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 				$redirect_url = $logout_redirect;
 			}
 
+			$redirect_url = apply_filters( 'fmwp_logout_redirect', $redirect_url );
+
 			$logout_link = add_query_arg( [ 'logout' => 'success' ], $redirect_url );
 			wp_redirect( $logout_link );
 			exit();
