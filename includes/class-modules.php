@@ -110,6 +110,13 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 		 */
 		function is_active( $slug ) {
 			$slug = FMWP()->undash( $slug );
+
+			$modules = $this->get_raw_list();
+
+			if ( ! array_key_exists( $slug, $modules ) ) {
+				return false;
+			}
+
 			$is_active = FMWP()->options()->get( "module_{$slug}_on" );
 
 			return ! empty( $is_active );
