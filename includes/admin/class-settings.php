@@ -393,6 +393,13 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'label'     => __( 'Registration Redirect', 'forumwp' ),
 									'helptip'   => __( 'If empty user will be redirected to the Profile page. This option can be rewritten via register shortcode "redirect" attribute', 'forumwp' ),
 								],
+								[
+									'id'        => 'logout_redirect',
+									'type'      => 'text',
+									'size'      => 'small',
+									'label'     => __( 'Logout Redirect', 'forumwp' ),
+									'helptip'   => __( 'If empty user will be redirected to the Login page.', 'forumwp' ),
+								],
 							],
 						],
 						'forums'            => [

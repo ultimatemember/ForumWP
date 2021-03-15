@@ -35,7 +35,14 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 * Change logout URL
 		 */
 		public function logout() {
-			$logout_link = add_query_arg( [ 'logout' => 'success' ], FMWP()->common()->get_preset_page_link( 'login' ) );
+			$redirect_url = FMWP()->common()->get_preset_page_link( 'login' );
+			if( $logout_redirect = FMWP()->options()->get( 'logout_redirect' ) ){
+				$redirect_url = $logout_redirect;
+			}
+
+			$redirect_url = apply_filters( 'fmwp_logout_redirect', $redirect_url );
+
+			$logout_link = add_query_arg( [ 'logout' => 'success' ], $redirect_url );
 			wp_redirect( $logout_link );
 			exit();
 		}
