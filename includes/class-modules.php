@@ -109,14 +109,13 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 		 * @return bool
 		 */
 		function is_active( $slug ) {
-			$slug = FMWP()->undash( $slug );
-
 			$modules = $this->get_raw_list();
 
 			if ( ! array_key_exists( $slug, $modules ) ) {
 				return false;
 			}
 
+			$slug = FMWP()->undash( $slug );
 			$is_active = FMWP()->options()->get( "module_{$slug}_on" );
 
 			return ! empty( $is_active );
