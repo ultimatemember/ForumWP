@@ -84,6 +84,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'default_role'                  => 'fmwp_participant',
 				'login_redirect'                => '',
 				'register_redirect'             => '',
+				'logout_redirect'               => '',
 				'forum_categories'              => true,
 				'default_forum'                 => '',
 				'default_forums_order'          => 'date_desc',

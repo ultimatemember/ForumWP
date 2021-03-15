@@ -32,19 +32,20 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 
 
 		/**
-		 * Change logout URL
+		 * On logout action
 		 */
 		public function logout() {
-			$redirect_url = FMWP()->common()->get_preset_page_link( 'login' );
-			if( $logout_redirect = FMWP()->options()->get( 'logout_redirect' ) ){
-				$redirect_url = $logout_redirect;
-			}
+			$login_url = FMWP()->common()->get_preset_page_link( 'login' );
+			$logout_redirect = FMWP()->options()->get( 'logout_redirect' );
 
-			$redirect_url = apply_filters( 'fmwp_logout_redirect', $redirect_url );
+			// if empty 'logout_redirect' option then redirect to login page
+			$baseurl = ! empty( $logout_redirect ) ? $logout_redirect : $login_url;
 
-			$logout_link = add_query_arg( [ 'logout' => 'success' ], $redirect_url );
-			wp_redirect( $logout_link );
-			exit();
+			$redirect_url = add_query_arg( [ 'logout' => 'success' ], $baseurl );
+
+			$redirect_url = apply_filters( 'fmwp_logout_redirect_url', $redirect_url, $baseurl );
+
+			exit( wp_redirect( $redirect_url ) );
 		}
 
 

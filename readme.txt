@@ -61,6 +61,11 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
+= 2.0.1: March xx, 2020 =
+
+* Added: Option `Logout redirect`
+* Fixed: Modules class `is_active()` function to avoid PHP fatal errors
+
 = 2.0: March 2, 2020 =
 
 * Added: bbPress migration module
