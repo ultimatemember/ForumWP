@@ -351,6 +351,30 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 
 		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool
+		 */
+		function is_spam( $post ) {
+			$spam = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return $spam;
+				}
+			}
+
+			if ( isset( $post->post_type ) && $post->post_type == 'fmwp_forum' ) {
+				$is_spam = get_post_meta( $post->ID, 'fmwp_spam', true );
+				$spam = ! empty( $is_spam );
+			}
+
+			return $spam;
+		}
+
+
+		/**
 		 * Unlock Forum handler
 		 *
 		 * @param int $forum_id

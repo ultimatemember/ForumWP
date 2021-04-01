@@ -592,8 +592,11 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		function migrate_topic( $topic ) {
 
 			$post_status = $topic->post_status;
+
 			if ( $topic->post_status == 'spam' ) {
-				$post_status = 'fmwp_spam';
+				$is_spam = true;
+			} else {
+				$is_spam = false;
 			}
 
 			if ( $topic->post_status == 'closed' ) {
@@ -643,6 +646,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'post_modified_gmt' => $topic->post_modified_gmt,
 				'meta_input'        => [
 					'fmwp_locked'           => $is_locked,
+					'fmwp_spam'     => 		=> $is_spam,
 					'fmwp_last_update'      => $last_update,
 					'fmwp_views'            => 0,
 					'fmwp_forum'            => $parent_forum,
@@ -864,7 +868,9 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			$post_status = $reply->post_status;
 			if ( $reply->post_status == 'spam' ) {
-				$post_status = 'fmwp_spam';
+				$is_spam = true;
+			}else{
+				$is_spam = false;
 			}
 
 			$post_parent = 0;
@@ -895,6 +901,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				'meta_input'        => [
 					'fmwp_forum'            => $forum_id,
 					'fmwp_topic'            => $topic_id,
+					'fmwp_spam'				=> $is_spam,
 					'fmwp_original_content' => $reply->post_content,
 					'fmwp_last_update'      => strtotime( $reply->post_modified ),
 				],

@@ -201,9 +201,9 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		 * @return bool
 		 */
 		function is_spam( $post_id ) {
-			$post = get_post( $post_id );
+			$fmwp_spam = get_post_meta( $post_id,'fmwp_spam',true );
 
-			if ( isset( $post->post_status ) && 'fmwp_spam' === $post->post_status ) {
+			if ( $fmwp_spam && $fmwp_spam == 1 ) {
 				return true;
 			}
 			return false;

@@ -97,7 +97,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'dropdown_actions'  => $dropdown_actions,
 				'can_actions'       => count( $dropdown_actions ),
 				'is_subsub'         => FMWP()->common()->reply()->is_subsub( $reply ),
-				'is_spam'           => $reply->post_status == 'fmwp_spam',
+				'is_spam'           => FMWP()->common()->reply()->is_spam( $reply ),
 				'title'             => $reply->post_title,
 			];
 

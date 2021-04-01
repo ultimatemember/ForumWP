@@ -235,9 +235,9 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( is_user_logged_in() ) {
 				$this->post_status[] = 'pending';
 				$this->post_status[] = 'trash';
-				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
+				/*if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
 					$this->post_status[] = 'fmwp_spam';
-				}
+				}*/
 			}
 		}
 
@@ -807,6 +807,38 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			return $locked;
+		}
+
+
+		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool
+		 */
+		function is_spam( $post ) {
+			$spam = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return $spam;
+				}
+			}
+
+			if ( $post->post_type == 'fmwp_reply' ) {
+				$topic_id = $this->get_topic_id( $post->ID );
+
+				if ( FMWP()->common()->topic()->is_spam( $topic_id ) ) {
+					$spam = true;
+				} else {
+					$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+					if ( FMWP()->common()->forum()->is_spam( $forum_id ) ) {
+						$spam = true;
+					}
+				}
+			}
+
+			return $spam;
 		}
 
 

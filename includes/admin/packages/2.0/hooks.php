@@ -4,4 +4,5 @@ return [
 	'solved20'          => 'solved20',
 	'locked20'          => 'locked20',
 	'subscriptions20'   => 'subscriptions20',
+	'spam20'   			=> 'spam20',
 ];

@@ -193,6 +193,49 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			}
 		}
 
+		/**
+		 * @param $query
+		 */
+		function spam_posts( $query ) {
+			global $pagenow;
+
+			if ( ! $query->is_admin ) {
+				return;
+			}
+
+			if ( $pagenow !== 'edit.php' ) {
+				return;
+			}
+
+			if ( $query->query['post_type'] !== 'fmwp_forum' && $query->query['post_type'] !== 'fmwp_topic' ) {
+				return;
+			}
+
+			if ( isset( $_GET['post_status'] ) && 'fmwp_locked' == $_GET['post_status'] ) {
+				if ( ! isset( $query->query_vars['meta_query'] ) ) {
+					$query->query_vars['meta_query'] = [];
+					$query->query_vars['meta_query']['relation'] = 'AND';
+				}
+
+				if ( ! isset( $query->query['meta_query'] ) ) {
+					$query->query['meta_query'] = [];
+					$query->query['meta_query']['relation'] = 'AND';
+				}
+
+				$query->query_vars['meta_query'][] = [
+					'key'       => 'fmwp_spam',
+					'value'     => true,
+					'compare'   => '=',
+				];
+
+				$query->query['meta_query'][] = [
+					'key'       => 'fmwp_spam',
+					'value'     => true,
+					'compare'   => '=',
+				];
+			}
+		}
+
 
 		/**
 		 * @param array $actions
@@ -286,7 +329,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					$post_states['fmwp_locked'] = __( 'Locked', 'forumwp' );
 				}
 
-				if ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
+				if ( FMWP()->common()->topic()->is_spam( $post ) && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
 					$post_states['fmwp_status'] = __( 'Spam', 'forumwp' );
 				}
 
@@ -296,7 +339,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					}
 				}
 			} elseif ( $post->post_type == 'fmwp_reply' ) {
-				if ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
+				if ( FMWP()->common()->reply()->is_spam( $post ) && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
 					$post_states['fmwp_status'] = __( 'Spam', 'forumwp' );
 				}
 

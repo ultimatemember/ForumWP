@@ -176,6 +176,30 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 
 		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool
+		 */
+		function is_spam( $post ) {
+			$spam = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return $spam;
+				}
+			}
+
+			if ( $post->post_type == 'fmwp_topic' ) {
+				$is_spam = get_post_meta( $post->ID, 'fmwp_spam', true );
+				$spam = ! empty( $is_spam );
+			}
+
+			return $spam;
+		}
+
+
+		/**
 		 *
 		 */
 		function init_variables() {
