@@ -53,6 +53,8 @@ if ( FMWP()->options()->get( 'topic_tags' ) ) {
 	}
 } ?>
 
+<?php do_action( 'fmwp_breadcrumbs' ); ?>
+
 <div class="fmwp fmwp-archive-topics-wrapper<?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
 	<div class="fmwp-topics-list-head fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl<?php echo esc_attr( $align ) ?>">
 

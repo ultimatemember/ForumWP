@@ -640,5 +640,131 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			}
 
 		}
+
+
+
+		/**
+			* @return array
+		*/
+
+
+		function get_breadcrumbs_data(){
+
+			global $wp_query;
+			$arr = [];
+
+			$arr[] = [
+				'url' => get_home_url(),
+				'title' => __( 'Home', 'forumwp' )
+			];
+
+			$forums_page_id = FMWP()->common()->get_preset_page_id( 'forums' );
+			$topics_page_id = FMWP()->common()->get_preset_page_id( 'topics' );
+			$forums_page_url = '#';
+			$topics_page_url = '#';
+			if($forums_page_id){
+		        	$forums_page_url = get_the_permalink( $forums_page_id );
+		        }
+
+			if($topics_page_id){
+		        	$topics_page_url = get_the_permalink( $topics_page_id );
+		     }
+
+		 
+			if( $forums_page_id && is_page( $forums_page_id ) ) {
+
+				$query = get_query_var( 'fmwp_archive_forum' );
+
+				if($query && isset($query['category']) && trim($query['category']) != ''){
+
+					$cat_id = $query['category'];
+					$cat = get_term_by( "term_id", $cat_id ,'fmwp_forum_category');
+
+					
+
+					$arr[] = [
+						'url' => $forums_page_url,
+						'title' => __( "Forums", 'forumwp' )
+					];
+
+					$arr[] = [
+						'url' => $forums_page_url.$cat->slug,
+						'title' => $cat->name
+					];
+
+
+
+				}else{
+
+					
+
+					$arr[] = [
+						'url' => $forums_page_url,
+						'title' => __( "Forums", 'forumwp' )
+					];
+
+				}
+
+			}
+
+			if( $topics_page_id && is_page( $topics_page_id ) ) { 
+				
+
+				$arr[] = [
+						'url' => $topics_page_url,
+						'title' => __( "Topics", 'forumwp' )
+					];
+			}
+
+		    if ( is_singular( 'fmwp_forum') ) {
+
+		        
+
+		        $arr[] = [
+						'url' => $forums_page_url,
+						'title' => __( "Forums", 'forumwp' )
+					];
+
+				$arr[] = [
+						'url' => get_permalink( get_the_id() ),
+						'title' => get_the_title()
+					];
+
+		    }
+
+		    if ( is_singular( 'fmwp_topic') ) {
+
+		    	
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( get_the_id() );
+				$forum = get_post( $forum_id );
+				$forum_link = get_permalink( $forum_id );
+
+		        
+
+		         $arr[] = [
+						'url' => $forums_page_url,
+						'title' => __( "Forums", 'forumwp' )
+					];
+						
+
+		         $arr[] = [
+						'url' => $forum_link,
+						'title' => $forum->post_title
+					];
+
+		         $arr[] = [
+						'url' => get_permalink( get_the_id() ),
+						'title' => get_the_title()
+					];
+
+		    }
+
+		    return $arr;
+
+		}
+		/* get_breadcrumbs_data */
+
+
 	}
 }
