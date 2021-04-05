@@ -380,6 +380,12 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'helptip'   => __( 'If enabled can be less secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags', 'forumwp' ),
 								],
 								[
+									'id'        => 'breadcrumb_enabled',
+									'type'      => 'checkbox',
+									'label'     => __( 'Enable Breadcrumbs', 'forumwp' ),
+									'helptip'   => __( 'If enabled, breadcrumbs will be displayed on ForumWP templates', 'forumwp' ),
+								],
+								[
 									'id'        => 'login_redirect',
 									'type'      => 'text',
 									'size'      => 'small',

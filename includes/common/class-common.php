@@ -58,22 +58,28 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 		function breadcrumbs_ui() {
 
-			$arr = FMWP()->get_breadcrumbs_data();
-			echo '<div class="fmwp-breadcrumbs">'; 
-			echo '<ul>';
-			for( $i=0; $i < count($arr); $i++){
+			$breadcrumb_enabled = FMWP()->options()->get( 'breadcrumb_enabled' );
 
-				$url = $arr[$i]['url'];
-				$css_class = 'fmwp-breadcrumb-link';
-				if( $i == count($arr) -1 ){
-					$url = '#';
-					$css_class = 'fmwp-breadcrumb-link last-item';
+			if( $breadcrumb_enabled ){
+
+				$arr = FMWP()->get_breadcrumbs_data();
+				echo '<div class="fmwp-breadcrumbs">'; 
+				echo '<ul>';
+				for( $i=0; $i < count($arr); $i++){
+
+					$url = $arr[$i]['url'];
+					$css_class = 'fmwp-breadcrumb-link';
+					if( $i == count($arr) -1 ){
+						$url = '#';
+						$css_class = 'fmwp-breadcrumb-link last-item';
+					}
+					echo '<li class="fmwp-breadcrumb-item fmwp-breadcrumbs-'.$i.'"><a class="'.$css_class.'" href="'.$url.'">'.$arr[$i]['title'].'</a></li>';
 				}
-				echo '<li class="fmwp-breadcrumb-item fmwp-breadcrumbs-'.$i.'"><a class="'.$css_class.'" href="'.$url.'">'.$arr[$i]['title'].'</a></li>';
+				echo '</ul>';
+				echo '<div class="clear"></div>';
+				echo '</div>';
+
 			}
-			echo '</ul>';
-			echo '<div class="clear"></div>';
-			echo '</div>';
 
 		}
 
