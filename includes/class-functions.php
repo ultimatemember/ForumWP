@@ -688,6 +688,11 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 					];
 
 					$arr[] = [
+						'url' => '#',
+						'title' => __( "Categories", 'forumwp' )
+					];
+
+					$arr[] = [
 						'url' => $forums_page_url.$cat->slug,
 						'title' => $cat->name
 					];
@@ -708,12 +713,45 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			}
 
 			if( $topics_page_id && is_page( $topics_page_id ) ) { 
-				
 
-				$arr[] = [
+				$query = get_query_var( 'fmwp_archive_topic' );
+
+				if($query && isset($query['tag']) && trim($query['tag']) != ''){
+
+					$tag_id = $query['tag'];
+					$tag = get_term_by( "term_id", $tag_id ,'fmwp_topic_tag');
+
+					
+
+					$arr[] = [
 						'url' => $topics_page_url,
 						'title' => __( "Topics", 'forumwp' )
 					];
+
+					$arr[] = [
+						'url' => '#',
+						'title' => __( "Tags", 'forumwp' )
+					];
+
+					$arr[] = [
+						'url' => $topics_page_url.$tag->slug,
+						'title' => $tag->name
+					];
+
+
+
+				}else{
+
+						$arr[] = [
+							'url' => $topics_page_url,
+							'title' => __( "Topics", 'forumwp' )
+						];
+
+				}
+
+				
+
+				
 			}
 
 		    if ( is_singular( 'fmwp_forum') ) {
