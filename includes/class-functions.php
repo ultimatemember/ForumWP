@@ -798,7 +798,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 
 		    }
 
-		    return $arr;
+		    return apply_filters( "fmwp_breadcrumbs_data" ,$arr );
 
 		}
 		/* get_breadcrumbs_data */
