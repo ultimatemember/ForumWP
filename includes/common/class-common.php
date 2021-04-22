@@ -122,6 +122,11 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
 				foreach ( $matches[1] as $match ) {
 					$match = strip_tags( $match );
+					
+					if( strtolower($match) == 'all' || strtolower($match) == 'everyone' ){
+						$this->users_mentioned[] = 0;	
+					}
+					
 					$user_id = FMWP()->user()->get_user_by_permalink( $match );
 					if ( empty( $user_id ) ) {
 						continue;
@@ -141,6 +146,18 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						$content = str_replace( '@' . $match, $link, $content );
 					}
 				}
+			}
+			
+			if( current_user_can( 'administrator')){
+						
+				$all_link = '<a data-mention="all" href="javascript:void(0)" class="fmwp-link fmwp-mention-link fmwp-mention-all">'.__( 'All','forumwp' ).'</a>';
+
+				$content = str_replace( '@all', $all_link, $content );
+
+				$everyone_link = '<a data-mention="all" href="javascript:void(0)" class="fmwp-link fmwp-mention-link fmwp-mention-all">'.__( 'Everyone','forumwp' ).'</a>';
+
+				$content = str_replace( '@everyone', $everyone_link, $content );
+						
 			}
 
 			return $content;
@@ -541,6 +558,31 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$users = get_post_meta( $post_ID, 'fmwp_original_mentions', true );
 			$users = ! empty( $users ) ? $users : [];
 			$users = apply_filters( 'fmwp_notify_mentioned_users_list', $users, $post );
+			
+			/* Include users for @everyone and @all mention by admin */
+			if( in_array(0,$users)  && $post->post_type == 'fmwp_reply' ){
+				$reply_author_id = get_post_field( 'post_author', $post_ID );
+				if(user_can( $reply_author_id, 'manage_options' )){
+
+					$topic_author_id = get_post_field( 'post_author', $post_ID );
+					if( $reply_author_id != $topic_author_id ){
+						$users[] = $topic_author_id;
+					}
+
+					$replies = FMWP()->common()->topic()->get_statistics( $post_ID,'replies' );
+					foreach ( $replies as $reply_id ) {
+						$users[] = get_post_field( 'post_author', $reply_id );
+					}
+
+					foreach ($users as $key => $value){
+						if ($value == 0 || $value == $reply_author_id ) {
+							unset($users[$key]);
+						}
+					}
+
+				}
+
+			} // end mention all
 
 			$need_mention = [];
 
@@ -550,7 +592,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					if ( empty( $users ) ) {
 						return;
 					}
-
+					
+					$users = array_unique( $users );
 					foreach ( $users as $user_id ) {
 						if ( $user_id == $post->post_author ) {
 							continue;

@@ -33,6 +33,22 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 
 			$term = urldecode( sanitize_text_field( $_GET['term'] ) );
 			$term = str_replace( '@', '', $term );
+			
+			if(current_user_can('administrator') && $term != ''){
+
+				if( strtolower($term) == 'everyone' || similar_text(strtolower($term), 'everyone') == strlen($term)){
+					$data[0]['list_item'] = '<strong>'.__( 'Everyone','forumwp' ).'</strong> (@everyone)';
+					$data[0]['replace_item'] = '@everyone';
+				}
+
+				if( strtolower($term) == 'all' || similar_text(strtolower($term), 'all') == strlen($term) ){
+
+					$data[0]['list_item'] = '<strong>'.__( 'All','forumwp' ).'</strong> (@all)';
+					$data[0]['replace_item'] = '@all';
+
+				}
+
+			}
 
 			if ( empty( $term ) ) {
 				wp_send_json( $data );
@@ -56,6 +72,7 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 				$data[ $user->id ]['list_item'] = FMWP()->user()->get_avatar( $user->id, 'inline', '24' ) . '<strong>' . $user->name . '</strong> (@' . $user_slug . ')';
 				$data[ $user->id ]['replace_item'] = '@' . $user_slug;
 			}
+
 
 			$data = array_unique( $data, SORT_REGULAR );
 
