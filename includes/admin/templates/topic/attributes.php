@@ -52,13 +52,6 @@ $fields = [
 		'value'     => get_post_meta( $post->ID, 'fmwp_type', true ),
 	],
 	[
-		'id'        => 'post_status',
-		'type'      => 'select',
-		'label'     => __( 'Status', 'forumwp' ),
-		'options'   => FMWP()->common()->topic()->statuses,
-		'value'     => $post->post_status,
-	],
-	[
 		'id'        => 'fmwp_locked',
 		'type'      => 'select',
 		'label'     => __( 'Is Locked?', 'forumwp' ),
@@ -67,6 +60,16 @@ $fields = [
 			'1' => __( 'Yes', 'forumwp' ),
 		],
 		'value'     => get_post_meta( $post->ID, 'fmwp_locked', true ),
+	],
+    [
+		'id'        => 'fmwp_spam',
+		'type'      => 'select',
+		'label'     => __( 'Is Spam?', 'forumwp' ),
+		'options'   => [
+			'0' => __( 'No', 'forumwp' ),
+			'1' => __( 'Yes', 'forumwp' ),
+		],
+		'value'     => get_post_meta( $post->ID, 'fmwp_spam', true ),
 	],
 	[
 		'id'        => 'fmwp_forum',

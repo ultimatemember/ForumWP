@@ -87,7 +87,9 @@ if ( post_password_required( $topic ) ) {
 		foreach ( $topic_dropdown_items as $key => &$value ) {
 			$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
 		}
-	} ?>
+	}
+
+	do_action( 'fmwp_before_individual_topic' ); ?>
 
 	<div class="fmwp fmwp-topic-main-wrapper <?php echo esc_attr( $status_classes ) ?><?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
 		<?php if ( ! is_user_logged_in() && $visibility != 'public' ) {

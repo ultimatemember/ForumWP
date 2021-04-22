@@ -51,7 +51,10 @@ if ( FMWP()->options()->get( 'topic_tags' ) ) {
 	if ( ! empty( $fmwp_archive_topic['tag'] ) ) {
 		$props[] = 'data-topic_tag_id="' . esc_attr( $fmwp_archive_topic['tag'] ) . '"';
 	}
-} ?>
+}
+
+
+do_action( 'fmwp_before_topics_list' ); ?>
 
 <div class="fmwp fmwp-archive-topics-wrapper<?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
 	<div class="fmwp-topics-list-head fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl<?php echo esc_attr( $align ) ?>">

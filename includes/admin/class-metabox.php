@@ -254,10 +254,6 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 						}
 					}
 
-				} elseif ( $k === 'post_status' && ! empty( $_POST['fmwp_metadata']['status_changed'] ) ) {
-					global $wpdb;
-					//direct post status upgrade because wp_update_post makes a loop
-					$wpdb->update("{$wpdb->posts}", [ 'post_status' => sanitize_key( $v ) ], [ 'ID' => $post_id ] );
 				}
 			}
 		}

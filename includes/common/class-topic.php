@@ -176,13 +176,36 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 
 		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool
+		 */
+		function is_spam( $post ) {
+			$spam = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return $spam;
+				}
+			}
+
+			if ( $post->post_type == 'fmwp_topic' ) {
+				$is_spam = get_post_meta( $post->ID, 'fmwp_spam', true );
+				$spam = ! empty( $is_spam );
+			}
+
+			return $spam;
+		}
+
+
+		/**
 		 *
 		 */
 		function init_variables() {
 			$this->statuses = apply_filters( 'fmwp_topic_statuses', [
 				'publish'   => __( 'Open', 'forumwp' ),
 				'pending'   => __( 'Pending', 'forumwp' ),
-				'fmwp_spam' => __( 'Spam', 'forumwp' ),
 				'trash'     => __( 'Trash', 'forumwp' ),
 			] );
 
@@ -783,17 +806,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				return;
 			}
 
-			if ( $post->post_status === 'fmwp_spam' ) {
+			if ( $this->is_spam( $post ) ) {
 				return;
 			}
 
-			wp_update_post( [
-				'ID'            => $post->ID,
-				'post_status'   => 'fmwp_spam',
-				'meta_input'    => [
-					'fmwp_prev_status' => $post->post_status,
-				],
-			] );
+			update_post_meta( $post->ID, 'fmwp_spam', true );
 
 			do_action( 'fmwp_after_spam_topic', $topic_id );
 		}
@@ -811,21 +828,11 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				return;
 			}
 
-			if ( $post->post_status !== 'fmwp_spam' ) {
+			if ( ! $this->is_spam( $post ) ) {
 				return;
 			}
 
-			$prev_status = get_post_meta( $post->ID, 'fmwp_prev_status', true );
-			if ( empty( $prev_status ) ) {
-				$prev_status = 'publish';
-			}
-
-			wp_update_post( [
-				'ID'            => $post->ID,
-				'post_status'   => $prev_status,
-			] );
-
-			delete_post_meta( $post->ID, 'fmwp_prev_status' );
+			update_post_meta( $post->ID, 'fmwp_spam', false );
 
 			do_action( 'fmwp_after_restore_spam_topic', $topic_id );
 		}

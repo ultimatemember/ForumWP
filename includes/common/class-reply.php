@@ -228,6 +228,30 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 
 		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool
+		 */
+		function is_spam( $post ) {
+			$spam = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return $spam;
+				}
+			}
+
+			if ( $post->post_type == 'fmwp_reply' ) {
+				$is_spam = get_post_meta( $post->ID, 'fmwp_spam', true );
+				$spam = ! empty( $is_spam );
+			}
+
+			return $spam;
+		}
+
+
+		/**
 		 * Set statuses
 		 */
 		function init_statuses() {
@@ -235,9 +259,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			if ( is_user_logged_in() ) {
 				$this->post_status[] = 'pending';
 				$this->post_status[] = 'trash';
-				if ( current_user_can( 'manage_fmwp_replies_all' ) ) {
-					$this->post_status[] = 'fmwp_spam';
-				}
 			}
 		}
 
@@ -466,17 +487,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				return;
 			}
 
-			if ( $post->post_status === 'fmwp_spam' ) {
+			if ( $this->is_spam( $post ) ) {
 				return;
 			}
 
-			wp_update_post( [
-				'ID'            => $post->ID,
-				'post_status'   => 'fmwp_spam',
-				'meta_input'    => [
-					'fmwp_prev_status' => $post->post_status,
-				],
-			] );
+			update_post_meta( $post->ID, 'fmwp_spam', true );
 
 			do_action( 'fmwp_after_spam_reply', $reply_id );
 		}
@@ -494,21 +509,11 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				return;
 			}
 
-			if ( $post->post_status !== 'fmwp_spam' ) {
+			if ( ! $this->is_spam( $post ) ) {
 				return;
 			}
 
-			$prev_status = get_post_meta( $post->ID, 'fmwp_prev_status', true );
-			if ( empty( $prev_status ) ) {
-				$prev_status = 'publish';
-			}
-
-			wp_update_post( [
-				'ID'            => $post->ID,
-				'post_status'   => $prev_status,
-			] );
-
-			delete_post_meta( $post->ID, 'fmwp_prev_status' );
+			update_post_meta( $post->ID, 'fmwp_spam', false );
 
 			do_action( 'fmwp_after_restore_spam_reply', $post->ID );
 		}

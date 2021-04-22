@@ -137,7 +137,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				'is_author'         => ( is_user_logged_in() && $author->ID === get_current_user_id() ),
 				'forum_title'       => $forum->post_title,
 				'forum_url'         => get_permalink( $forum->ID ),
-				'is_spam'           => $topic->post_status == 'fmwp_spam',
+				'is_spam'           => FMWP()->common()->topic()->is_spam( $topic ),
 			];
 
 			//Reports data
@@ -254,7 +254,6 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 					'open'      => 'publish',
 					'pending'   => 'pending',
 					'trash'     => 'trash',
-					'spam'      => 'fmwp_spam',
 				];
 
 				$status = sanitize_key( $_REQUEST['status'] );

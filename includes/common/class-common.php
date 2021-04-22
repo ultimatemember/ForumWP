@@ -111,10 +111,11 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 		/**
 		 * @param $content
+		 * @param array $postarr
 		 *
 		 * @return mixed
 		 */
-		function mention_links( $content ) {
+		function mention_links( $content, $postarr ) {
 			$this->users_mentioned = [];
 
 			preg_match_all( '/\@([\S]+)/', $content, $matches );
@@ -122,11 +123,13 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
 				foreach ( $matches[1] as $match ) {
 					$match = strip_tags( $match );
-					
-					if( strtolower($match) == 'all' || strtolower($match) == 'everyone' ){
-						$this->users_mentioned[] = 0;	
+
+					if ( current_user_can( 'administrator' ) && isset( $postarr['post_type'] ) && $postarr['post_type'] == 'fmwp_reply' ) {
+						if ( strtolower( $match ) == 'all' || strtolower( $match ) == 'everyone' ) {
+							$this->users_mentioned[] = 0;
+						}
 					}
-					
+
 					$user_id = FMWP()->user()->get_user_by_permalink( $match );
 					if ( empty( $user_id ) ) {
 						continue;
@@ -147,17 +150,15 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					}
 				}
 			}
-			
-			if( current_user_can( 'administrator')){
-						
-				$all_link = '<a data-mention="all" href="javascript:void(0)" class="fmwp-link fmwp-mention-link fmwp-mention-all">'.__( 'All','forumwp' ).'</a>';
 
+			if ( in_array( 0, $this->users_mentioned ) ) {
+
+				$all_link = '<a data-mention="all" href="javascript:void(0)" class="fmwp-link fmwp-mention-link fmwp-mention-all">' . __( 'All', 'forumwp' ) . '</a>';
 				$content = str_replace( '@all', $all_link, $content );
 
-				$everyone_link = '<a data-mention="all" href="javascript:void(0)" class="fmwp-link fmwp-mention-link fmwp-mention-all">'.__( 'Everyone','forumwp' ).'</a>';
-
+				$everyone_link = '<a data-mention="all" href="javascript:void(0)" class="fmwp-link fmwp-mention-link fmwp-mention-all">' . __( 'Everyone', 'forumwp' ) . '</a>';
 				$content = str_replace( '@everyone', $everyone_link, $content );
-						
+
 			}
 
 			return $content;
@@ -183,7 +184,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			$this->origin_content = $data['post_content'];
 
-			$data['post_content'] = $this->mention_links( $data['post_content'] );
+			$data['post_content'] = $this->mention_links( $data['post_content'], $postarr );
 
 			return $data;
 		}
@@ -217,6 +218,39 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			}
 
 			if ( ! empty( $this->users_mentioned ) ) {
+
+				/* Include users for @everyone and @all mention by admin */
+
+				if ( in_array( 0, $this->users_mentioned ) && $post->post_type == 'fmwp_reply' ) {
+
+					if ( user_can( $post->post_author, 'administrator' ) ) {
+						$t_id = $this->reply()->get_topic_id( $post_ID );
+						$topic = get_post( $t_id );
+
+						if ( ! empty( $topic ) ) {
+							if ( $post->post_author != $topic->post_author ) {
+								$this->users_mentioned[] = $topic->post_author;
+							}
+
+							$replies = $this->topic()->get_statistics( $t_id, 'replies' );
+							foreach ( $replies as $reply_id ) {
+								$reply = get_post( $reply_id );
+								if ( empty( $reply ) ) {
+									continue;
+								}
+
+								if ( $post->post_author != $reply->post_author ) {
+									$this->users_mentioned[] = $reply->post_author;
+								}
+							}
+						}
+					}
+
+				} // end mention all
+
+				unset( $this->users_mentioned[ array_search( 0, $this->users_mentioned ) ] );
+				$this->users_mentioned = array_unique( $this->users_mentioned );
+
 				update_post_meta( $post_ID, 'fmwp_original_mentions', $this->users_mentioned );
 				$this->users_mentioned = [];
 			}
@@ -558,31 +592,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$users = get_post_meta( $post_ID, 'fmwp_original_mentions', true );
 			$users = ! empty( $users ) ? $users : [];
 			$users = apply_filters( 'fmwp_notify_mentioned_users_list', $users, $post );
-			
-			/* Include users for @everyone and @all mention by admin */
-			if( in_array(0,$users)  && $post->post_type == 'fmwp_reply' ){
-				$reply_author_id = get_post_field( 'post_author', $post_ID );
-				if(user_can( $reply_author_id, 'manage_options' )){
-
-					$topic_author_id = get_post_field( 'post_author', $post_ID );
-					if( $reply_author_id != $topic_author_id ){
-						$users[] = $topic_author_id;
-					}
-
-					$replies = FMWP()->common()->topic()->get_statistics( $post_ID,'replies' );
-					foreach ( $replies as $reply_id ) {
-						$users[] = get_post_field( 'post_author', $reply_id );
-					}
-
-					foreach ($users as $key => $value){
-						if ($value == 0 || $value == $reply_author_id ) {
-							unset($users[$key]);
-						}
-					}
-
-				}
-
-			} // end mention all
+			$users = array_unique( $users );
 
 			$need_mention = [];
 
@@ -592,8 +602,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					if ( empty( $users ) ) {
 						return;
 					}
-					
-					$users = array_unique( $users );
+
 					foreach ( $users as $user_id ) {
 						if ( $user_id == $post->post_author ) {
 							continue;

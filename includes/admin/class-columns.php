@@ -38,8 +38,6 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 			add_action( 'pre_get_posts', [ &$this, 'reported_posts' ], 10, 1 );
 
-			add_action( 'manage_posts_extra_tablenav', [ &$this, 'flush_spam' ], 10, 1 );
-
 			add_filter( 'views_edit-fmwp_reply', [ &$this, 'add_reported_reply_folder' ], 10, 1 );
 			add_filter( 'views_edit-fmwp_topic', [ &$this, 'add_reported_topic_folder' ], 10, 1 );
 			add_filter( 'post_row_actions', [ &$this, 'row_actions' ], 10, 2 );
@@ -47,22 +45,10 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 			add_filter( 'views_edit-fmwp_forum', [ $this, 'add_locked_forum_folder' ], 10, 1 );
 			add_filter( 'views_edit-fmwp_topic', [ $this, 'add_locked_topic_folder' ], 10, 1 );
 			add_action( 'pre_get_posts', [ &$this, 'locked_posts' ], 10, 1 );
-		}
 
-
-		function flush_spam( $which ) {
-			global $wp_list_table;
-
-			if ( 'top' == $which && ! is_singular() ) {
-				$is_spam = isset( $_REQUEST['post_status'] ) && $_REQUEST['post_status'] === 'fmwp_spam';
-				if ( $is_spam && current_user_can( get_post_type_object( $wp_list_table->screen->post_type )->cap->edit_others_posts ) && $wp_list_table->has_items() ) { ?>
-
-					<div class="alignleft" style="padding: 2px 0 0 0">
-						<?php submit_button( __( 'Empty Spam' ), 'apply', 'delete_all', false ); ?>
-					</div>
-
-				<?php }
-			}
+			add_filter( 'views_edit-fmwp_reply', [ $this, 'add_spam_reply_folder' ], 10, 1 );
+			add_filter( 'views_edit-fmwp_topic', [ $this, 'add_spam_topic_folder' ], 10, 1 );
+			add_action( 'pre_get_posts', [ &$this, 'spam_posts' ], 10, 1 );
 		}
 
 
@@ -151,6 +137,70 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 
 		/**
+		 * @param array $views
+		 *
+		 * @return array
+		 */
+		function add_spam_reply_folder( $views ) {
+			$spam_replies = get_posts( [
+				'post_type'         => 'fmwp_reply',
+				'posts_per_page'    => -1,
+				'meta_query'        => [
+					[
+						'key'       => 'fmwp_spam',
+						'value'     => true,
+						'compare'   => '=',
+					]
+				],
+				'fields'            => 'ids',
+			] );
+
+			if ( ! empty( $spam_replies ) && ! is_wp_error( $spam_replies ) ) {
+				$spam_replies = count( $spam_replies );
+			} else {
+				return $views;
+			}
+
+			$current = isset( $_GET['post_status'] ) && 'fmwp_spam' == $_GET['post_status'];
+			$views['fmwp_spam'] = '<a href="edit.php?post_type=fmwp_reply&post_status=fmwp_spam" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Spam', 'forumwp' ) . ' <span class="count">(' . $spam_replies . ')</span></a>';
+
+			return $views;
+		}
+
+
+		/**
+		 * @param array $views
+		 *
+		 * @return array
+		 */
+		function add_spam_topic_folder( $views ) {
+			$spam_topics = get_posts( [
+				'post_type'         => 'fmwp_topic',
+				'posts_per_page'    => -1,
+				'meta_query'        => [
+					[
+						'key'       => 'fmwp_spam',
+						'value'     => true,
+						'compare'   => '=',
+					]
+				],
+				'fields'            => 'ids',
+			] );
+
+			if ( ! empty( $spam_topics ) && ! is_wp_error( $spam_topics ) ) {
+				$spam_topics = count( $spam_topics );
+			} else {
+				return $views;
+			}
+
+			$current = isset( $_GET['post_status'] ) && 'fmwp_spam' == $_GET['post_status'];
+			$views['fmwp_spam'] = '<a href="edit.php?post_type=fmwp_topic&post_status=fmwp_spam" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Spam', 'forumwp' ) . ' <span class="count">(' . $spam_topics . ')</span></a>';
+
+			return $views;
+		}
+
+
+		/**
 		 * @param $query
 		 */
 		function locked_posts( $query ) {
@@ -187,6 +237,50 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 				$query->query['meta_query'][] = [
 					'key'       => 'fmwp_locked',
+					'value'     => true,
+					'compare'   => '=',
+				];
+			}
+		}
+
+
+		/**
+		 * @param $query
+		 */
+		function spam_posts( $query ) {
+			global $pagenow;
+
+			if ( ! $query->is_admin ) {
+				return;
+			}
+
+			if ( $pagenow !== 'edit.php' ) {
+				return;
+			}
+
+			if ( $query->query['post_type'] !== 'fmwp_reply' && $query->query['post_type'] !== 'fmwp_topic' ) {
+				return;
+			}
+
+			if ( isset( $_GET['post_status'] ) && 'fmwp_spam' == $_GET['post_status'] ) {
+				if ( ! isset( $query->query_vars['meta_query'] ) ) {
+					$query->query_vars['meta_query'] = [];
+					$query->query_vars['meta_query']['relation'] = 'AND';
+				}
+
+				if ( ! isset( $query->query['meta_query'] ) ) {
+					$query->query['meta_query'] = [];
+					$query->query['meta_query']['relation'] = 'AND';
+				}
+
+				$query->query_vars['meta_query'][] = [
+					'key'       => 'fmwp_spam',
+					'value'     => true,
+					'compare'   => '=',
+				];
+
+				$query->query['meta_query'][] = [
+					'key'       => 'fmwp_spam',
 					'value'     => true,
 					'compare'   => '=',
 				];
@@ -286,7 +380,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					$post_states['fmwp_locked'] = __( 'Locked', 'forumwp' );
 				}
 
-				if ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
+				if ( FMWP()->common()->topic()->is_spam( $post ) && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
 					$post_states['fmwp_status'] = __( 'Spam', 'forumwp' );
 				}
 
@@ -296,7 +390,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					}
 				}
 			} elseif ( $post->post_type == 'fmwp_reply' ) {
-				if ( $post->post_status == 'fmwp_spam' && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
+				if ( FMWP()->common()->reply()->is_spam( $post ) && ( ! isset( $_GET['post_status'] ) || 'fmwp_spam' != $_GET['post_status'] ) ) {
 					$post_states['fmwp_status'] = __( 'Spam', 'forumwp' );
 				}
 

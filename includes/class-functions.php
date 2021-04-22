@@ -401,16 +401,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 * @return array
 		 */
 		function get_post_statuses() {
-			$order_statuses = apply_filters( 'fmwp_custom_post_statuses', [
-				'fmwp_spam'     => [
-					'label'                     => _x( 'Spam', 'Spam status', 'forumwp' ),
-					'public'                    => false,
-					'exclude_from_search'       => false,
-					'show_in_admin_all_list'    => true,
-					'show_in_admin_status_list' => true,
-					'label_count'               => _n_noop( 'Spam <span class="count">(%s)</span>', 'Spam <span class="count">(%s)</span>', 'forumwp' ),
-				],
-			] );
+			$order_statuses = apply_filters( 'fmwp_custom_post_statuses', [] );
 
 			return $order_statuses;
 		}
@@ -639,6 +630,138 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 				return ob_get_clean();
 			}
 
+		}
+
+
+		/**
+		 * @return array
+		 */
+		function get_breadcrumbs_data() {
+			$arr = [
+				[
+					'url'   => get_home_url(),
+					'title' => __( 'Home', 'forumwp' ),
+				],
+			];
+
+			$forums_page_url = '#';
+			$forums_page_id = FMWP()->common()->get_preset_page_id( 'forums' );
+			if ( $forums_page_id ) {
+				$forums_page_url = get_the_permalink( $forums_page_id );
+			}
+
+			$topics_page_url = '#';
+			$topics_page_id = FMWP()->common()->get_preset_page_id( 'topics' );
+			if ( $topics_page_id ) {
+				$topics_page_url = get_the_permalink( $topics_page_id );
+			}
+
+
+			if ( $forums_page_id && is_page( $forums_page_id ) ) {
+
+				$query = get_query_var( 'fmwp_archive_forum' );
+
+				if ( $query && isset( $query['category'] ) && trim( $query['category'] ) != '' ) {
+					// individual category page
+					$cat_id = $query['category'];
+					$cat = get_term_by( 'term_id', $cat_id, 'fmwp_forum_category' );
+
+					$arr = array_merge( $arr, [
+						[
+							'url'   => $forums_page_url,
+							'title' => __( 'Forums', 'forumwp' ),
+						],
+						[
+							'url'   => '#',
+							'title' => __( 'Categories', 'forumwp' ),
+						],
+						[
+							'url'   => $forums_page_url . $cat->slug,
+							'title' => $cat->name,
+						],
+                    ] );
+
+				} else {
+					// forums page
+					$arr = array_merge( $arr, [
+                        [
+                            'url'   => $forums_page_url,
+                            'title' => __( 'Forums', 'forumwp' ),
+                        ],
+                    ] );
+				}
+
+			} elseif ( $topics_page_id && is_page( $topics_page_id ) ) {
+
+				$query = get_query_var( 'fmwp_archive_topic' );
+
+				if ( $query && isset( $query['tag'] ) && trim( $query['tag'] ) != '' ) {
+					// individual topic tag page
+					$tag_id = $query['tag'];
+					$tag = get_term_by( 'term_id', $tag_id , 'fmwp_topic_tag' );
+
+					$arr = array_merge( $arr, [
+						[
+							'url'   => $topics_page_url,
+							'title' => __( 'Topics', 'forumwp' ),
+						],
+						[
+							'url'   => '#',
+							'title' => __( 'Tags', 'forumwp' ),
+						],
+						[
+							'url'   => $topics_page_url . $tag->slug,
+							'title' => $tag->name,
+						],
+					] );
+
+				} else {
+
+					$arr = array_merge( $arr, [
+						[
+							'url'   => $topics_page_url,
+							'title' => __( 'Topics', 'forumwp' ),
+						],
+					] );
+
+				}
+
+			} elseif ( is_singular( 'fmwp_forum' ) ) {
+
+				$arr = array_merge( $arr, [
+					[
+						'url'   => $forums_page_url,
+						'title' => __( 'Forums', 'forumwp' ),
+					],
+					[
+						'url'   => get_permalink( get_the_id() ),
+						'title' => get_the_title(),
+					],
+				] );
+
+			} elseif ( is_singular( 'fmwp_topic' ) ) {
+
+				$forum_id = FMWP()->common()->topic()->get_forum_id( get_the_id() );
+				$forum = get_post( $forum_id );
+
+				$arr = array_merge( $arr, [
+					[
+						'url'   => $forums_page_url,
+						'title' => __( 'Forums', 'forumwp' ),
+					],
+					[
+						'url'   => get_permalink( $forum_id ),
+						'title' => $forum->post_title,
+					],
+					[
+						'url'   => get_permalink( get_the_id() ),
+						'title' => get_the_title(),
+					],
+				] );
+
+			}
+
+			return apply_filters( 'fmwp_breadcrumbs_data', $arr );
 		}
 	}
 }

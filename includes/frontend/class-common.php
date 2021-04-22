@@ -19,7 +19,10 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 		 * Common constructor.
 		 */
 		function __construct() {
-
+			add_action( 'fmwp_before_forums_list', [ &$this, 'breadcrumbs_ui' ] );
+			add_action( 'fmwp_before_topics_list', [ &$this, 'breadcrumbs_ui' ] );
+			add_action( 'fmwp_before_individual_forum', [ &$this, 'breadcrumbs_ui' ] );
+			add_action( 'fmwp_before_individual_topic', [ &$this, 'breadcrumbs_ui' ] );
 		}
 
 
@@ -109,5 +112,32 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 			return FMWP()->classes['fmwp\frontend\actions_listener'];
 		}
 
+
+		/**
+		 *
+		 */
+		function breadcrumbs_ui() {
+			if ( ! FMWP()->options()->get( 'breadcrumb_enabled' ) ) {
+				return;
+			}
+
+			$arr = FMWP()->get_breadcrumbs_data();
+			echo '<div class="fmwp-breadcrumbs">';
+			echo '<ul>';
+			for ( $i = 0; $i < count( $arr ); $i++ ) {
+
+				$url = $arr[ $i ]['url'];
+				$css_class = 'fmwp-breadcrumb-link';
+				if ( $i == count( $arr ) - 1 ) {
+					$url = '#';
+					$css_class = 'fmwp-breadcrumb-link last-item';
+				}
+				echo '<li class="fmwp-breadcrumb-item fmwp-breadcrumbs-'.$i.'"><a class="'.$css_class.'" href="'.$url.'">'.$arr[$i]['title'].'</a></li>';
+			}
+			echo '</ul>';
+			echo '<div class="clear"></div>';
+			echo '</div>';
+
+		}
 	}
 }

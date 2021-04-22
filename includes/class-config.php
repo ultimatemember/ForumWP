@@ -91,6 +91,7 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 				'default_forums_template'       => '',
 				'topic_tags'                    => true,
 				'raw_html_enabled'              => false,
+				'breadcrumb_enabled'            => false,
 				'topic_throttle'                => 30,
 				'show_forum'                    => true,
 				'default_topics_order'          => 'date_desc',

@@ -14,7 +14,10 @@ if ( FMWP()->options()->get( 'forum_categories' ) ) {
 		$props[] = 'data-category_id="' . esc_attr( $fmwp_archive_forum['category'] ) . '"';
 		$props[] = 'data-with_subcategories="' . ( isset( $fmwp_archive_forum['with_sub'] ) ? esc_attr( $fmwp_archive_forum['with_sub'] ) : 0 ) . '"';
 	}
-} ?>
+}
+
+
+do_action( 'fmwp_before_forums_list' ); ?>
 
 <div class="fmwp fmwp-archive-forums-wrapper<?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>"
 	 data-order="<?php echo esc_attr( $order ) ?>">

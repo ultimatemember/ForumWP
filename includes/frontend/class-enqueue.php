@@ -136,17 +136,31 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			wp_register_style( 'fmwp-common', $this->css_url['frontend'] . 'common' . $this->scripts_prefix . '.css', $common_frontend_deps, fmwp_version );
 			wp_register_style( 'fmwp-forms', $this->css_url['frontend'] . 'forms' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 
-			wp_register_style( 'fmwp-forums-list', $this->css_url['frontend'] . 'forums-list' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
-			wp_register_style( 'fmwp-forum-categories-list', $this->css_url['frontend'] . 'forum-categories-list' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
-			wp_register_style( 'fmwp-topics-list', $this->css_url['frontend'] . 'topics-list' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
+			wp_register_style( 'fmwp-breadcrumbs', $this->css_url['frontend'] . 'breadcrumbs' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 
-			wp_register_style( 'fmwp-topic', $this->css_url['frontend'] . 'topic' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
+			$breadcrumb_enabled = FMWP()->options()->get( 'breadcrumb_enabled' );
+			$forums_css_deps = [ 'fmwp-common' ];
+			$topics_css_deps = [ 'fmwp-common' ];
+			$forum_css_deps = [ 'fmwp-common' ];
+			$topic_css_deps = [ 'fmwp-common' ];
+			if ( $breadcrumb_enabled ) {
+				$forums_css_deps[] = 'fmwp-breadcrumbs';
+				$topics_css_deps[] = 'fmwp-breadcrumbs';
+				$forum_css_deps[] = 'fmwp-breadcrumbs';
+				$topic_css_deps[] = 'fmwp-breadcrumbs';
+			}
+
+			wp_register_style( 'fmwp-forum-categories-list', $this->css_url['frontend'] . 'forum-categories-list' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
+
+			wp_register_style( 'fmwp-forums-list', $this->css_url['frontend'] . 'forums-list' . $this->scripts_prefix . '.css', $forums_css_deps, fmwp_version );
+			wp_register_style( 'fmwp-topics-list', $this->css_url['frontend'] . 'topics-list' . $this->scripts_prefix . '.css', $topics_css_deps, fmwp_version );
+
+			wp_register_style( 'fmwp-forum', $this->css_url['frontend'] . 'forum' . $this->scripts_prefix . '.css', $forum_css_deps, fmwp_version );
+			wp_register_style( 'fmwp-topic', $this->css_url['frontend'] . 'topic' . $this->scripts_prefix . '.css', $topic_css_deps, fmwp_version );
 
 			wp_register_style( 'fmwp-popup-general', $this->css_url['frontend'] . 'popup' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 			wp_register_style( 'fmwp-reply-popup', $this->css_url['frontend'] . 'reply-popup' . $this->scripts_prefix . '.css', [ 'fmwp-popup-general' ], fmwp_version );
 			wp_register_style( 'fmwp-topic-popup', $this->css_url['frontend'] . 'topic-popup' . $this->scripts_prefix . '.css', [ 'fmwp-popup-general' ], fmwp_version );
-
-			wp_register_style( 'fmwp-forum', $this->css_url['frontend'] . 'forum' . $this->scripts_prefix . '.css', [ 'fmwp-common' ], fmwp_version );
 
 			wp_register_style( 'fmwp-profile', $this->css_url['frontend'] . 'profile' . $this->scripts_prefix . '.css', [ 'fmwp-common', 'fmwp-forms' ], fmwp_version );
 

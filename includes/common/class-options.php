@@ -137,6 +137,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 					case 'forum_categories':
 					case 'topic_tags':
 					case 'raw_html_enabled':
+					case 'breadcrumb_enabled':
 					case 'show_forum':
 					case 'ajax_increment_views':
 					case 'reply_user_role':

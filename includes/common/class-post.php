@@ -98,6 +98,31 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 
 		/**
+		 * @param int|\WP_Post $post
+		 *
+		 * @return bool|null
+		 */
+		function is_spam( $post ) {
+			$spam = false;
+			if ( is_numeric( $post ) ) {
+				$post = get_post( $post );
+
+				if ( empty( $post ) || is_wp_error( $post ) ) {
+					return $spam;
+				}
+			}
+
+			if ( $post->post_type == 'fmwp_reply' ) {
+				$spam = FMWP()->common()->reply()->is_spam( $post );
+			} elseif ( $post->post_type == 'fmwp_topic' ) {
+				$spam = FMWP()->common()->topic()->is_spam( $post );
+			}
+
+			return $spam;
+		}
+
+
+		/**
 		 * Sanitize post content
 		 *
 		 * @param $content
@@ -192,21 +217,6 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 			}
 
 			return $templates;
-		}
-
-
-		/**
-		 * @param int $post_id
-		 *
-		 * @return bool
-		 */
-		function is_spam( $post_id ) {
-			$post = get_post( $post_id );
-
-			if ( isset( $post->post_status ) && 'fmwp_spam' === $post->post_status ) {
-				return true;
-			}
-			return false;
 		}
 
 

@@ -31,6 +31,8 @@ if ( post_password_required( $forum ) ) {
 	}
 
 	$new_topic_button = ob_get_clean();
+
+	do_action( 'fmwp_before_individual_forum' );
 	?>
 
 	<div class="fmwp fmwp-forum-wrapper<?php if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) { ?> fmwp-forum-locked<?php } ?><?php if ( $forum->post_status == 'pending' ) { ?> fmwp-forum-pending<?php } ?><?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">

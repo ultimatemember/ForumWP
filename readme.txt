@@ -10,7 +10,7 @@ Stable tag: 2.0
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
-Powerful Forum plugin for WordPress.
+Add a forum to your website with ForumWP.
 
 == Description ==
 
@@ -61,9 +61,10 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.0.1: March xx, 2020 =
+= 2.0.1: April xx, 2020 =
 
 * Added: Option `Logout redirect`
+* Added: @all and @everyone mention users from Administrator role when reply is created. For submitting email notification to the topic author and all replies' authors in the topic thread
 * Fixed: Modules class `is_active()` function to avoid PHP fatal errors
 
 = 2.0: March 2, 2020 =

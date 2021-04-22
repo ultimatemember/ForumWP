@@ -290,7 +290,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				if ( $reply->post_status !== 'publish' ) {
 					$can_view = false;
 					if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-						if ( $reply->post_status == 'pending' || $reply->post_status == 'trash' || $reply->post_status == 'fmwp_spam' ) {
+						if ( $reply->post_status == 'pending' || $reply->post_status == 'trash' || FMWP()->common()->reply()->is_spam( $reply ) ) {
 							$can_view = true;
 						}
 					} else {
@@ -469,7 +469,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			if ( $reply->post_status != 'trash' ) {
 				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-					if ( $user_id != $reply->post_author && $reply->post_status != 'fmwp_spam' ) {
+					if ( $user_id != $reply->post_author && ! FMWP()->common()->reply()->is_spam( $reply ) ) {
 						$can_spam = true;
 					}
 				}
@@ -507,7 +507,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_restore_spam = false;
 
 			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-				if ( $user_id != $reply->post_author && $reply->post_status == 'fmwp_spam' ) {
+				if ( $user_id != $reply->post_author && FMWP()->common()->reply()->is_spam( $reply ) ) {
 					$can_restore_spam = true;
 				}
 			}
@@ -543,7 +543,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_spam_topic( $user_id, $topic ) {
 			$can_spam = false;
 			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				if ( $user_id != $topic->post_author && $topic->post_status != 'fmwp_spam' ) {
+				if ( $user_id != $topic->post_author && ! FMWP()->common()->topic()->is_spam( $topic ) ) {
 					$can_spam = true;
 				}
 			}
@@ -570,7 +570,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		function can_restore_spam_topic( $user_id, $topic ) {
 			$can_restore_spam = false;
 			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				if ( $user_id != $topic->post_author && $topic->post_status == 'fmwp_spam' ) {
+				if ( $user_id != $topic->post_author && FMWP()->common()->topic()->is_spam( $topic ) ) {
 					$can_restore_spam = true;
 				}
 			}
