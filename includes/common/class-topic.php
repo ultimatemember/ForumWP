@@ -122,9 +122,16 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			foreach ( $posts as $post ) {
+
 				if ( $post->post_type != 'fmwp_topic' ) {
 					$filtered_posts[] = $post;
 					continue;
+				}
+
+				if ( ! current_user_can( 'manage_fmwp_topics_all' ) ) {
+					if ( $this->is_spam( $post ) ) {
+						continue;
+					}
 				}
 
 				$forum_id = $this->get_forum_id( $post->ID );

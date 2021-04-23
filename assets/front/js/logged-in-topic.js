@@ -694,6 +694,15 @@ jQuery( document ).ready( function($) {
 				fmwp_rebuild_dropdown( data, obj );
 				topic_row.data('spam', true);
 				topic_row.parents('.fmwp-topic-main-wrapper').addClass('fmwp-topic-spam');
+
+				if ( topic_row.parents('.fmwp-topic-main-wrapper').find('.fmwp-topic-no-replies').length ) {
+					if ( topic_row.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-locked') || topic_row.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-pending') || topic_row.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-spam') ) {
+						topic_row.parents('.fmwp-topic-main-wrapper').find('.fmwp-topic-wrapper').html( fmwp_no_replies_locked_template );
+					} else {
+						topic_row.parents('.fmwp-topic-main-wrapper').find('.fmwp-topic-wrapper').html( fmwp_no_replies_template );
+					}
+				}
+
 				fmwp_set_busy( 'individual_topic', false );
 			},
 			error: function( data ) {
@@ -702,6 +711,51 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
+				fmwp_set_busy( 'individual_topic', false );
+			}
+		});
+	});
+
+
+	$( document.body ).on( 'click', '.fmwp-restore-spam-topic', function(e) {
+		e.preventDefault();
+
+		if ( fmwp_is_busy( 'individual_topic' ) ) {
+			return;
+		}
+
+		var obj = $(this);
+		var topic_row = $(this).closest('.fmwp-topic-base');
+		var topic_id = topic_row.data('topic_id');
+
+		fmwp_set_busy( 'individual_topic', true );
+		wp.ajax.send( 'fmwp_restore_spam_topic', {
+			data: {
+				topic_id: topic_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				fmwp_rebuild_dropdown( data, obj );
+				topic_row.data('spam', false);
+				topic_row.parents('.fmwp-topic-main-wrapper').removeClass('fmwp-topic-spam');
+
+				if ( topic_row.parents('.fmwp-topic-main-wrapper').find('.fmwp-topic-no-replies').length ) {
+					if ( topic_row.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-locked') || topic_row.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-pending') || topic_row.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-spam') ) {
+						topic_row.parents('.fmwp-topic-main-wrapper').find('.fmwp-topic-wrapper').html( fmwp_no_replies_locked_template );
+					} else {
+						topic_row.parents('.fmwp-topic-main-wrapper').find('.fmwp-topic-wrapper').html( fmwp_no_replies_template );
+					}
+				}
+
+				fmwp_set_busy( 'individual_topic', false );
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+
 				fmwp_set_busy( 'individual_topic', false );
 			}
 		});
