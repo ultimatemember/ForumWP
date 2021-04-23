@@ -204,7 +204,7 @@ function fmwp_get_replies( obj, args ) {
 			if ( ! fmwp_selected_reply && ! data.length ) {
 				obj.find( '.fmwp-load-more' ).remove();
 				if ( args.page === 1 && ! fmwp_selected_reply_next_offset ) {
-					if ( obj.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-locked') || obj.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-pending') ) {
+					if ( obj.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-locked') || obj.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-pending') || obj.parents('.fmwp-topic-main-wrapper').hasClass('fmwp-topic-spam') ) {
 						obj.html( fmwp_no_replies_locked_template );
 					} else {
 						obj.html( fmwp_no_replies_template );

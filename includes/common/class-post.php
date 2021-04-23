@@ -36,7 +36,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 			if ( $post_content ) {
 				$safe_content = $this->sanitize_content( $post_content );
 
-				$safe_content = FMWP()->common()->mention_links( $safe_content );
+				$safe_content = FMWP()->common()->mention_links( $safe_content, [ 'post_type' => $post_type ] );
 
 				// shared a link
 				$post_content = FMWP()->parse_embed( $safe_content );
