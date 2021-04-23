@@ -63,9 +63,11 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 = 2.0.1: April xx, 2020 =
 
+* Added: Breadcrumbs to the topics and forums pages
 * Added: Option `Logout redirect`
 * Added: @all and @everyone mention users from Administrator role when reply is created. For submitting email notification to the topic author and all replies' authors in the topic thread
 * Fixed: Modules class `is_active()` function to avoid PHP fatal errors
+* Tweak: Spam status has been moved from post status to the postmeta
 
 = 2.0: March 2, 2020 =
 
