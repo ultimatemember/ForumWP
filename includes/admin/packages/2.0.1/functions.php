@@ -22,5 +22,7 @@ function fmwp_upgrade_spam201() {
 
 	include 'spam.php';
 
+	update_option( 'fmwp_last_version_upgrade', '2.0.1' );
+
 	wp_send_json_success( [ 'message' => __( 'Spam posts were upgraded successfully', 'forumwp' ) ] );
 }
