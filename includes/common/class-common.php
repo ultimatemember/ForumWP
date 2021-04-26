@@ -232,15 +232,25 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 								$this->users_mentioned[] = $topic->post_author;
 							}
 
-							$replies = $this->topic()->get_statistics( $t_id, 'replies' );
-							foreach ( $replies as $reply_id ) {
-								$reply = get_post( $reply_id );
-								if ( empty( $reply ) ) {
-									continue;
-								}
+							$replies = get_posts( [
+								'post_type'         => 'fmwp_reply',
+								'posts_per_page'    => -1,
+								'post_status'       => 'publish',
+								'suppress_filters'  => false,
+								'meta_query'        => [
+									[
+										'key'       => 'fmwp_topic',
+										'value'     => $t_id,
+										'compare'   => '=',
+									]
+								],
+							] );
 
-								if ( $post->post_author != $reply->post_author ) {
-									$this->users_mentioned[] = $reply->post_author;
+							if ( ! empty( $replies ) ) {
+								foreach ( $replies as $reply ) {
+									if ( $post->post_author != $reply->post_author ) {
+										$this->users_mentioned[] = $reply->post_author;
+									}
 								}
 							}
 						}
@@ -248,8 +258,11 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 				} // end mention all
 
-				unset( $this->users_mentioned[ array_search( 0, $this->users_mentioned ) ] );
-				$this->users_mentioned = array_unique( $this->users_mentioned );
+				if ( false !== $zero_user = array_search( 0, $this->users_mentioned ) ) {
+					unset( $this->users_mentioned[ $zero_user ] );
+				}
+
+				$this->users_mentioned = array_values( array_unique( $this->users_mentioned ) );
 
 				update_post_meta( $post_ID, 'fmwp_original_mentions', $this->users_mentioned );
 				$this->users_mentioned = [];
