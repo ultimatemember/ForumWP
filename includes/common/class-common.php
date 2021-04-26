@@ -122,8 +122,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			if ( isset( $matches[1] ) && is_array( $matches[1] ) ) {
 				foreach ( $matches[1] as $match ) {
-					$match = strip_tags( $match );
-
+					//https://www.php.net/manual/ru/function.trim.php#98812 fixed UTF encodes symbols
+					$match = trim( trim( strip_tags( $match ) ), chr(0xC2).chr(0xA0) );
 					if ( current_user_can( 'administrator' ) && isset( $postarr['post_type'] ) && $postarr['post_type'] == 'fmwp_reply' ) {
 						if ( strtolower( $match ) == 'all' || strtolower( $match ) == 'everyone' ) {
 							$this->users_mentioned[] = 0;
@@ -248,6 +248,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 							if ( ! empty( $replies ) ) {
 								foreach ( $replies as $reply ) {
+									if ( $this->reply()->is_spam( $reply ) ) {
+										continue;
+									}
+
 									if ( $post->post_author != $reply->post_author ) {
 										$this->users_mentioned[] = $reply->post_author;
 									}
