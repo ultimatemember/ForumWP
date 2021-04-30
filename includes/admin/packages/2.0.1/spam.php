@@ -9,8 +9,8 @@ register_post_status( 'fmwp_spam', [
 	'label_count'               => _n_noop( 'Spam <span class="count">(%s)</span>', 'Spam <span class="count">(%s)</span>', 'forumwp' ),
 ] );
 
-add_filter( 'fmwp_topic_upgrade_last_update', 'fmwp_topic_stop_update_last_date', 10, 2 );
-add_filter( 'fmwp_forum_upgrade_last_update', 'fmwp_forum_stop_update_last_date', 10, 2 );
+add_filter( 'fmwp_topic_upgrade_last_update', 'fmwp_topic_stop_update_last_date201', 10, 2 );
+add_filter( 'fmwp_forum_upgrade_last_update', 'fmwp_forum_stop_update_last_date201', 10, 2 );
 
 $spam_topics = get_posts( [
 	'post_type'         => 'fmwp_topic',
@@ -58,5 +58,5 @@ if ( ! empty( $spam_replies ) && ! is_wp_error( $spam_replies ) ) {
 	}
 }
 
-remove_filter( 'fmwp_topic_upgrade_last_update', 'fmwp_topic_stop_update_last_date', 10 );
-remove_filter( 'fmwp_forum_upgrade_last_update', 'fmwp_forum_stop_update_last_date', 10 );
+remove_filter( 'fmwp_topic_upgrade_last_update', 'fmwp_topic_stop_update_last_date201', 10 );
+remove_filter( 'fmwp_forum_upgrade_last_update', 'fmwp_forum_stop_update_last_date201', 10 );

@@ -7,7 +7,7 @@
  *
  * @return bool
  */
-function fmwp_topic_stop_update_last_date( $marker, $post_id ) {
+function fmwp_topic_stop_update_last_date201( $marker, $post_id ) {
 	return false;
 }
 
@@ -18,7 +18,7 @@ function fmwp_topic_stop_update_last_date( $marker, $post_id ) {
  *
  * @return bool
  */
-function fmwp_forum_stop_update_last_date( $marker, $post_id ) {
+function fmwp_forum_stop_update_last_date201( $marker, $post_id ) {
 	return false;
 }
 
