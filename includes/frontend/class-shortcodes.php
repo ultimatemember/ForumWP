@@ -624,6 +624,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				'show_forum'    => false,
 			] );
 
+			$topic_order = FMWP()->options()->get( 'default_topics_order' );
+			
+			if( $topic_order ){
+				$args['order'] = $topic_order;
+			}
+
 			FMWP()->get_template_part( 'forum', $args );
 
 			return ob_get_clean();
