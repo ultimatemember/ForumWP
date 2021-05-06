@@ -587,7 +587,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function forum( $args ) {
 			$default_args = apply_filters( 'fmwp_forum_shortcode_default_args', [
 				'id'            => '',
-				'order'         => 'date_desc',
+				'order'         => FMWP()->options()->get( 'default_topics_order' ),
 				'show_header'   => 'no',
 			] );
 

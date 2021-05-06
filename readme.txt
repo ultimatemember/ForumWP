@@ -61,6 +61,10 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
+= 2.0.2: June xx, 2020 =
+
+* Fixed: Default topics order on the individual forum page (fixed issue #24)
+
 = 2.0.1: April 28, 2020 =
 
 * Added: Breadcrumbs to the topics and forums pages
