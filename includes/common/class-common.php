@@ -48,6 +48,61 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'save_post', [ &$this, 'mention_notification' ], 999998, 3 );
 
 			add_filter( 'fmwp_sanitize_option_value', [ &$this, 'sanitize_option_value' ], 10, 3 );
+
+			add_filter( 'pre_get_posts', [ &$this, 'exclude_private_topics_replies' ]);
+		}
+
+
+
+
+		/**
+		 * Exclude private topic's replies on search.
+		 * @param WP_Query $query
+		 * @return WP_Query $query
+		 */
+		function exclude_private_topics_replies( $query ){
+
+			if( $query->is_search ){
+
+		    		$private_topics = [];
+
+		    		$q_args = [
+		    			'post_type' => 'fmwp_topic',
+		    			'post_status' => 'private',
+		    			'posts_per_page' => -1, 
+		    		];
+
+		    		
+
+		    		if( is_user_logged_in() ){
+		    			$q_args['author'] = '-'.get_current_user_id();
+		    		}
+
+		    		$q = get_posts( $q_args );
+
+		    		for( $i = 0; $i < count( $q); $i++ ){
+
+		    			$private_topics[] = $q[$i]->ID;
+
+		    		}
+
+		    		if( ! empty( $private_topics ) ){
+
+		    			$query->set( 'meta_query', array(
+					        array(
+					            'key'   => 'fmwp_topic',
+					            'value' => $private_topics,
+					            'compare' => 'NOT IN'
+					        )
+					    ) );
+
+		    		}
+
+		    	} 
+		    	
+
+		    	return $query;
+
 		}
 
 
