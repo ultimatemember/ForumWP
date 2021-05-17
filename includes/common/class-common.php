@@ -56,53 +56,32 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 
 		/**
-		 * Exclude private topic's replies on search.
-		 * @param WP_Query $query
-		 * @return WP_Query $query
+		 * Exclude ForumWP CPT from global search to avoid the conflicts with private posts data
+		 *
+		 * @todo exclude only private posts for the current user
+		 *
+		 * @param \WP_Query $query
+		 * @return \WP_Query $query
 		 */
-		function exclude_private_topics_replies( $query ){
+		function exclude_private_topics_replies( $query ) {
+			if ( $query->is_search ) {
 
-			if( $query->is_search ){
+				// exclude from search results
+				global $wp_post_types;
 
-		    		$private_topics = [];
+				if ( post_type_exists( 'fmwp_forum' ) ) {
+					$wp_post_types['fmwp_forum']->exclude_from_search = true;
+				}
+				if ( post_type_exists( 'fmwp_topic' ) ) {
+					$wp_post_types['fmwp_topic']->exclude_from_search = true;
+				}
+				if ( post_type_exists( 'fmwp_reply' ) ) {
+					$wp_post_types['fmwp_reply']->exclude_from_search = true;
+				}
 
-		    		$q_args = [
-		    			'post_type' => 'fmwp_topic',
-		    			'post_status' => 'private',
-		    			'posts_per_page' => -1, 
-		    		];
+			}
 
-		    		
-
-		    		if( is_user_logged_in() ){
-		    			$q_args['author'] = '-'.get_current_user_id();
-		    		}
-
-		    		$q = get_posts( $q_args );
-
-		    		for( $i = 0; $i < count( $q); $i++ ){
-
-		    			$private_topics[] = $q[$i]->ID;
-
-		    		}
-
-		    		if( ! empty( $private_topics ) ){
-
-		    			$query->set( 'meta_query', array(
-					        array(
-					            'key'   => 'fmwp_topic',
-					            'value' => $private_topics,
-					            'compare' => 'NOT IN'
-					        )
-					    ) );
-
-		    		}
-
-		    	} 
-		    	
-
-		    	return $query;
-
+			return $query;
 		}
 
 
@@ -229,7 +208,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 */
 		function insert_post_data( $data, $postarr, $unsanitized_postarr ) {
 			if ( ! isset( $postarr['post_type'] ) ||
-			     ! in_array( $postarr['post_type'], [ 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ] ) ) {
+				 ! in_array( $postarr['post_type'], [ 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ] ) ) {
 				return $data;
 			}
 
