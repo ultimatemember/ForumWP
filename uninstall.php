@@ -7,6 +7,10 @@
 // Exit if accessed directly.
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
 
+if ( ! defined( 'fmwp_path') ){
+	define( 'fmwp_path', plugin_dir_path( __FILE__ ) ); 
+}
+
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-functions.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-init.php';
 
