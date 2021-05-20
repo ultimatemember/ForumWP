@@ -189,6 +189,21 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					'order'             => 'desc',
 				];
 
+				/* Exclude spam topic from latest topic query */
+
+				$args['meta_query'] = array(
+					'relation' => 'OR',
+					array(
+						'key' => 'fmwp_spam',
+			            'compare' => 'NOT EXISTS'
+					),
+					array(
+						'key' => 'fmwp_spam',
+						'value' => 1,
+			            'compare' => '!='
+					)
+				);
+
 				$args['suppress_filters'] = false;
 
 				$args = apply_filters( 'fmwp_get_topics_arguments', $args );
