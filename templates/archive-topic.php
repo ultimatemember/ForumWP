@@ -123,9 +123,7 @@ do_action( 'fmwp_before_topics_list' ); ?>
 		<?php } ?>
 	</div>
 
-	<?php FMWP()->get_template_part( 'archive-topic-header' );
-
-	$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
+	<?php $classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
 
 	<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>"
 		 data-order="<?php echo ( ! empty( $fmwp_archive_topic['order'] ) ) ? esc_attr( $fmwp_archive_topic['order'] ) : '' ?>"

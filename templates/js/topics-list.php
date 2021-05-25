@@ -2,6 +2,9 @@
 
 <script type="text/html" id="tmpl-fmwp-topics-<?php echo ! empty( $fmwp_js_topics_list['type'] ) ? esc_attr( $fmwp_js_topics_list['type'] ) . '-' : ''; ?>list">
 	<# if ( data.topics.length > 0 ) { #>
+	
+		<?php  FMWP()->get_template_part( 'archive-topic-header'); ?>
+
 		<# _.each( data.topics, function( topic, key, list ) { #>
 			<?php FMWP()->get_template_part( 'js/topic-row', [
 				'item'          => 'topic',

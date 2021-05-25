@@ -5,6 +5,9 @@ $actions = isset( $fmwp_js_forums_list['actions'] ) ? $fmwp_js_forums_list['acti
 
 <script type="text/html" id="tmpl-fmwp-forums-<?php echo ! empty( $type ) ? esc_attr( $type ) . '-' : ''; ?>list">
 	<# if ( data.forums.length > 0 ) { #>
+
+		<?php FMWP()->get_template_part( 'archive-forum-header' ); ?>
+		
 		<# _.each( data.forums, function( forum, key, list ) { #>
 			<?php FMWP()->get_template_part( 'js/forum-row', [
 				'item'      => 'forum',

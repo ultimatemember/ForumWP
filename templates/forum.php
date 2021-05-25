@@ -125,9 +125,7 @@ if ( post_password_required( $forum ) ) {
 			</div>
 
 			<div class="fmwp-forum-content">
-				<?php FMWP()->get_template_part( 'archive-topic-header' );
-
-				$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
+				<?php $classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
 
 				<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ) ?>"
 					 data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ) ?>"

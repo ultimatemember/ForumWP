@@ -33,8 +33,6 @@ do_action( 'fmwp_before_forums_list' ); ?>
 		<?php } ?>
 	</div>
 
-	<?php FMWP()->get_template_part( 'archive-forum-header', [] ); ?>
-
 	<div class="fmwp-forums-wrapper" data-no-forums-text="<?php esc_attr_e( 'No forums have been created.', 'forumwp' ) ?>"
 		<?php echo ' ' . implode( ' ', $props ) ?>></div>
 
