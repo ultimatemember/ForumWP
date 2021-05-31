@@ -7,12 +7,22 @@
 // Exit if accessed directly.
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
 
-if ( ! defined( 'fmwp_path') ){
+if ( ! defined( 'fmwp_path' ) ) {
 	define( 'fmwp_path', plugin_dir_path( __FILE__ ) ); 
 }
 
-require_once plugin_dir_path( __FILE__ ) . 'includes/class-functions.php';
-require_once plugin_dir_path( __FILE__ ) . 'includes/class-init.php';
+if ( ! defined( 'fmwp_url' ) ) {
+	define( 'fmwp_url', plugin_dir_url( __FILE__ ) );
+}
+
+if ( ! defined( 'fmwp_plugin' ) ) {
+	define( 'fmwp_plugin', plugin_basename( __FILE__ ) );
+}
+
+/** @noinspection PhpIncludeInspection */
+require_once fmwp_path . 'includes/class-functions.php';
+/** @noinspection PhpIncludeInspection */
+require_once fmwp_path . 'includes/class-init.php';
 
 $delete_options = FMWP()->options()->get( 'uninstall-delete-settings' );
 
