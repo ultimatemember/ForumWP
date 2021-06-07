@@ -182,11 +182,29 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					'post_type'         => 'fmwp_topic',
 					'posts_per_page'    => 1,
 					'post_status'       => FMWP()->common()->topic()->post_status,
-					'meta_key'          => 'fmwp_forum',
-					'meta_value'        => $forum_id,
 					'fields'            => 'ids',
 					'orderby'           => 'date',
 					'order'             => 'desc',
+					'meta_query'        => [
+						'relation' => 'AND',
+						[
+							'key'   => 'fmwp_forum',
+							'value' => $forum_id,
+						],
+						[
+							/* Exclude spam topic from latest topic query */
+							'relation' => 'OR',
+							[
+								'key'       => 'fmwp_spam',
+								'compare'   => 'NOT EXISTS',
+							],
+							[
+								'key'       => 'fmwp_spam',
+								'value'     => 1,
+								'compare'   => '!='
+							]
+						]
+					],
 				];
 
 				$args['suppress_filters'] = false;
