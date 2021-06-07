@@ -49,9 +49,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			add_filter( 'fmwp_sanitize_option_value', [ &$this, 'sanitize_option_value' ], 10, 3 );
 
-			add_filter( 'pre_get_posts', [ &$this, 'exclude_private_topics_replies' ]);
+			add_filter( 'pre_get_posts', [ &$this, 'exclude_private_topics_replies' ] );
 		}
-
 
 
 
@@ -66,17 +65,141 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		function exclude_private_topics_replies( $query ) {
 			if ( $query->is_search ) {
 
-				// exclude from search results
-				global $wp_post_types;
+				if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_forums_all' ) ) {
 
-				if ( post_type_exists( 'fmwp_forum' ) ) {
-					$wp_post_types['fmwp_forum']->exclude_from_search = true;
+					$not_visible = get_posts( [
+						'post_type'     => 'fmwp_forum',
+						'post_status'   => [ 'publish' ],
+						'numberposts'   => -1,
+						'meta_query'    => [
+							[
+								'key'       => 'fmwp_visibility',
+								'value'     => 'public',
+								'compare'   => '!=',
+							],
+						],
+						'fields'        => 'ids',
+					] );
+
+					$not_visible = ( empty( $not_visible ) || is_wp_error( $not_visible ) ) ? [] : $not_visible;
+
+					$private_hidden = get_posts( [
+						'post_type'     => 'fmwp_forum',
+						'post_status'   => [ 'private', 'pending' ],
+						'numberposts'   => -1,
+						'fields'        => 'ids',
+					] );
+
+					$private_hidden = ( empty( $private_hidden ) || is_wp_error( $private_hidden ) ) ? [] : $private_hidden;
+
+					$exclude_forums = array_merge( $private_hidden, $not_visible );
+
+					if ( ! empty( $exclude_forums ) ) {
+						$post__not_in = $query->get( 'post__not_in' );
+						$query->set( 'post__not_in', array_merge( $post__not_in, $exclude_forums )  );
+					}
+
 				}
-				if ( post_type_exists( 'fmwp_topic' ) ) {
-					$wp_post_types['fmwp_topic']->exclude_from_search = true;
+
+
+				$exclude_topics = [];
+				if ( ! empty( $exclude_forums ) ) {
+					$from_hidden_forums = get_posts( [
+						'post_type'     => 'fmwp_topic',
+						'post_status'   => $this->topic()->post_status,
+						'numberposts'   => -1,
+						'meta_query'    => [
+							[
+								'key'       => 'fmwp_forum',
+								'value'     => $exclude_forums,
+								'compare'   => 'IN',
+							],
+						],
+						'fields'        => 'ids',
+					] );
+
+					$from_hidden_forums = ( empty( $from_hidden_forums ) || is_wp_error( $from_hidden_forums ) ) ? [] : $from_hidden_forums;
+
+					if ( ! empty( $from_hidden_forums ) ) {
+						$exclude_topics = array_merge( $exclude_topics, $from_hidden_forums );
+
+						$post__not_in = $query->get( 'post__not_in' );
+						$query->set( 'post__not_in', array_merge( $post__not_in, $from_hidden_forums ) );
+					}
 				}
-				if ( post_type_exists( 'fmwp_reply' ) ) {
-					$wp_post_types['fmwp_reply']->exclude_from_search = true;
+
+				if ( ! current_user_can( 'manage_fmwp_topics_all' ) ) {
+					$not_visible_topics = get_posts( [
+						'post_type'     => 'fmwp_topic',
+						'post_status'   => $this->topic()->post_status,
+						'numberposts'   => -1,
+						'meta_query'    => [
+							[
+								'key'       => 'fmwp_spam',
+								'value'     => '1',
+								'compare'   => '=',
+							],
+						],
+						'fields'        => 'ids',
+					] );
+
+					$not_visible_topics = ( empty( $not_visible_topics ) || is_wp_error( $not_visible_topics ) ) ? [] : $not_visible_topics;
+
+					if ( ! empty( $not_visible_topics ) ) {
+						$exclude_topics = array_merge( $exclude_topics, $not_visible_topics );
+						$post__not_in = $query->get( 'post__not_in' );
+						$query->set( 'post__not_in', array_merge( $post__not_in, $not_visible_topics ) );
+					}
+				}
+
+
+				$exclude_replies = [];
+				if ( ! empty( $exclude_topics ) ) {
+					$from_hidden_topics = get_posts( [
+						'post_type'     => 'fmwp_reply',
+						'post_status'   => $this->reply()->post_status,
+						'numberposts'   => -1,
+						'meta_query'    => [
+							[
+								'key'       => 'fmwp_topic',
+								'value'     => $exclude_topics,
+								'compare'   => 'IN',
+							],
+						],
+						'fields'        => 'ids',
+					] );
+
+					$from_hidden_topics = ( empty( $from_hidden_topics ) || is_wp_error( $from_hidden_topics ) ) ? [] : $from_hidden_topics;
+
+					if ( ! empty( $from_hidden_topics ) ) {
+						$exclude_replies = array_merge( $exclude_replies, $from_hidden_topics );
+
+						$post__not_in = $query->get( 'post__not_in' );
+						$query->set( 'post__not_in', array_merge( $post__not_in, $from_hidden_topics ) );
+					}
+				}
+
+				$all_replies = get_posts( [
+					'post_type'         => 'fmwp_reply',
+					'post_status'       => $this->reply()->post_status,
+					'posts_per_page'    => -1,
+					'fields'            => 'ids',
+				] );
+
+				if ( ! empty( $all_replies ) ) {
+					$other_replies = [];
+					foreach ( $all_replies as $r_id ) {
+						if ( ! FMWP()->user()->can_view_reply( get_current_user_id(), $r_id ) ) {
+							$other_replies[] = $r_id;
+						}
+					}
+
+					if ( ! empty( $other_replies ) ) {
+						$exclude_replies = array_merge( $exclude_replies, $other_replies );
+
+						$post__not_in = $query->get( 'post__not_in' );
+						$query->set( 'post__not_in', array_merge( $post__not_in, $other_replies ) );
+					}
 				}
 
 			}
