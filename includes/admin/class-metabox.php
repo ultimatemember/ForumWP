@@ -236,6 +236,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 							break;
 					}
 
+					$old_forum_id = FMWP()->common()->topic()->get_forum_id( $post_id );
 
 					update_post_meta( $post_id, sanitize_key( $k ), $v );
 					if ( $k == 'fmwp_type' ) {
@@ -250,6 +251,10 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 							$forum_id = FMWP()->common()->topic()->get_forum_id( $post_id );
 							if ( ! empty( $forum_id ) ) {
 								update_post_meta( $forum_id, 'fmwp_last_update', time() );
+							}
+
+							if ( ! empty( $old_forum_id ) ) {
+								update_post_meta( $old_forum_id, 'fmwp_last_update', time() );
 							}
 						}
 					}
