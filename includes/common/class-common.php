@@ -302,7 +302,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 							$tag_args[] = "{$arg}=\"{$value}\"";
 						}
 
-						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link fmwp-mention-link" ' . implode( ' ', $tag_args ) . '>' . $user->display_name . '</a>';
+						$link = '<a href="' . esc_attr( FMWP()->user()->get_profile_link( $user->ID ) ) . '" class="fmwp-link fmwp-mention-link" ' . implode( ' ', $tag_args ) . '>' . FMWP()->user()->display_name( $user ) . '</a>';
 						$content = str_replace( '@' . $match, $link, $content );
 					}
 				}

@@ -235,7 +235,8 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return string
 		 */
 		function display_name( $user ) {
-			return ! empty( $user->display_name ) ? $user->display_name : $user->user_login;
+			$display_name = ! empty( $user->display_name ) ? $user->display_name : $user->user_login;
+			return apply_filters( 'fmwp_user_display_name', $display_name, $user );
 		}
 
 
