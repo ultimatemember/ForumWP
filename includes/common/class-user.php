@@ -228,7 +228,6 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		}
 
 
-
 		/**
 		 * @param \WP_User $user
 		 *

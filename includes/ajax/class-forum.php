@@ -124,7 +124,10 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		function get_forums() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
-			$response = [];
+			$response = [
+				'actions'   => false,
+				'forums'    => [],
+			];
 
 			$query_args = [
 				'post_type'         => 'fmwp_forum',
@@ -194,7 +197,12 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			$forums = get_posts( $query_args );
 			if ( ! empty( $forums ) ) {
 				foreach ( $forums as $forum ) {
-					$response[] = $this->response_data( $forum );
+					$response_data = $this->response_data( $forum );
+					$response['forums'][] = $response_data;
+
+					if ( count( $response_data['dropdown_actions'] ) ) {
+						$response['actions'] = true;
+					}
 				}
 			}
 

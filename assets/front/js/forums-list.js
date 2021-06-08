@@ -100,7 +100,7 @@ function fmwp_get_forums( obj, args ) {
 	wp.ajax.send( 'fmwp_get_forums', {
 		data: ajax_data,
 		success: function( data ) {
-			if ( ! data.length ) {
+			if ( ! data.forums.length ) {
 				obj.find( '.fmwp-load-more' ).remove();
 				if ( args.page === 1 ) {
 					if ( args.search ) {
@@ -112,11 +112,17 @@ function fmwp_get_forums( obj, args ) {
                     obj.siblings('.fmwp-forums-wrapper-heading').addClass('fmwp-no-actions-heading');
 				}
 			} else {
-                obj.siblings('.fmwp-forums-wrapper-heading').removeClass('fmwp-no-actions-heading');
+				if ( data.actions ) {
+                	obj.siblings('.fmwp-forums-wrapper-heading').removeClass('fmwp-no-actions-heading');
+				} else {
+                    if ( args.page === 1 ) {
+                    	obj.siblings('.fmwp-forums-wrapper-heading').addClass('fmwp-no-actions-heading');
+                    }
+				}
 
 				var template = wp.template( 'fmwp-forums-list' );
 				var template_content = template({
-					forums: data
+					forums: data.forums
 				});
 
 				obj.find( '.fmwp-load-more' ).remove();

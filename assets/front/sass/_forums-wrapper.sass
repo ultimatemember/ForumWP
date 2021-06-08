@@ -162,6 +162,15 @@
                 .#{$forum}title-line a
                   .#{$forum}locked-marker
                     display: inline
+      &.#{$forum}no-actions
+        .#{$forum}actions
+          display: none
+        .#{$forum}row-lines
+          width: 100%
+          .#{$forum}row-line
+            .#{$forum}last-upgrade
+              margin-right: 0
+              width: 70px
     & > :first-child
       padding: 6px 0 9px 0
 
