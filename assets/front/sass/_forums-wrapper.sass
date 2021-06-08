@@ -25,7 +25,14 @@
         box-sizing: border-box
       &.#{$forum}col-forum
         width: calc( 100% - 169px )
-
+    &.#{$prefix}no-actions-heading
+      padding: 0 0 5px 0
+      .#{$forum}head-line
+        .#{$forum}col-updated
+          width: 65px
+          padding: 0
+        &.#{$forum}col-forum
+          width: calc( 100% - 164px )
 
   .#{$forums}wrapper
     +flex( column, flex-start, stretch, nowrap )

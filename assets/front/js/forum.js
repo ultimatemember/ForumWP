@@ -151,8 +151,12 @@ function fmwp_get_topics( obj, args ) {
 							obj.html( fmwp_no_topics_template );
 						}
 					}
+
+                    obj.siblings('.fmwp-topics-wrapper-heading').addClass('fmwp-no-actions-heading');
 				}
 			} else {
+                obj.siblings('.fmwp-topics-wrapper-heading').removeClass('fmwp-no-actions-heading');
+
 				var template = wp.template( 'fmwp-topics-list' );
 				var template_content = template({
 					topics: data

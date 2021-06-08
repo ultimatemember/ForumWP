@@ -30,6 +30,14 @@
         box-sizing: border-box
       &.#{$topic}col-topic
         width: calc( 100% - 237px )
+    &.#{$prefix}no-actions-heading
+      padding: 0 0 5px 0
+      .#{$topic}head-line
+        .#{$topic}col-updated
+          width: 65px
+          padding: 0
+        &.#{$topic}col-topic
+          width: calc( 100% - 232px )
 
   .#{$topics}wrapper
     +flex( column, flex-start, stretch, nowrap )

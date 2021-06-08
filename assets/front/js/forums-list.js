@@ -108,8 +108,12 @@ function fmwp_get_forums( obj, args ) {
 					} else {
 						obj.html( '<span class="fmwp-no-forums">' + obj.data( 'no-forums-text' ) + '</span>' );
 					}
+
+                    obj.siblings('.fmwp-forums-wrapper-heading').addClass('fmwp-no-actions-heading');
 				}
 			} else {
+                obj.siblings('.fmwp-forums-wrapper-heading').removeClass('fmwp-no-actions-heading');
+
 				var template = wp.template( 'fmwp-forums-list' );
 				var template_content = template({
 					forums: data

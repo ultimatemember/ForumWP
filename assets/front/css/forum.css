@@ -624,6 +624,13 @@ article.fmwp_forum.fmwp-ui-xs .fmwp-forum-info .fmwp-forum-data {
         box-sizing: border-box; }
       .fmwp-forum-content .fmwp-topics-wrapper-heading .fmwp-topic-head-line.fmwp-topic-col-topic {
         width: calc( 100% - 237px); }
+    .fmwp-forum-content .fmwp-topics-wrapper-heading.fmwp-no-actions-heading {
+      padding: 0 0 5px 0; }
+      .fmwp-forum-content .fmwp-topics-wrapper-heading.fmwp-no-actions-heading .fmwp-topic-head-line .fmwp-topic-col-updated {
+        width: 65px;
+        padding: 0; }
+      .fmwp-forum-content .fmwp-topics-wrapper-heading.fmwp-no-actions-heading .fmwp-topic-head-line.fmwp-topic-col-topic {
+        width: calc( 100% - 232px); }
   .fmwp-forum-content .fmwp-topics-wrapper {
     display: flex;
     flex-direction: column;

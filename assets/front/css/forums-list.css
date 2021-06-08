@@ -242,6 +242,13 @@
         box-sizing: border-box; }
       .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading .fmwp-forum-head-line.fmwp-forum-col-forum {
         width: calc( 100% - 169px); }
+    .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading.fmwp-no-actions-heading {
+      padding: 0 0 5px 0; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading.fmwp-no-actions-heading .fmwp-forum-head-line .fmwp-forum-col-updated {
+        width: 65px;
+        padding: 0; }
+      .fmwp-archive-forums-wrapper .fmwp-forums-wrapper-heading.fmwp-no-actions-heading .fmwp-forum-head-line.fmwp-forum-col-forum {
+        width: calc( 100% - 164px); }
   .fmwp-archive-forums-wrapper .fmwp-forums-wrapper {
     display: flex;
     flex-direction: column;

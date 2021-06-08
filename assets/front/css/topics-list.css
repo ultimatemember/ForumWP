@@ -351,6 +351,13 @@
         box-sizing: border-box; }
       .fmwp-archive-topics-wrapper .fmwp-topics-wrapper-heading .fmwp-topic-head-line.fmwp-topic-col-topic {
         width: calc( 100% - 237px); }
+    .fmwp-archive-topics-wrapper .fmwp-topics-wrapper-heading.fmwp-no-actions-heading {
+      padding: 0 0 5px 0; }
+      .fmwp-archive-topics-wrapper .fmwp-topics-wrapper-heading.fmwp-no-actions-heading .fmwp-topic-head-line .fmwp-topic-col-updated {
+        width: 65px;
+        padding: 0; }
+      .fmwp-archive-topics-wrapper .fmwp-topics-wrapper-heading.fmwp-no-actions-heading .fmwp-topic-head-line.fmwp-topic-col-topic {
+        width: calc( 100% - 232px); }
   .fmwp-archive-topics-wrapper .fmwp-topics-wrapper {
     display: flex;
     flex-direction: column;
