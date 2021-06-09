@@ -194,7 +194,11 @@ if ( post_password_required( $topic ) ) {
 									</span>
 
 									<span class="fmwp-topic-subdata">
-										<?php echo ( ! empty( $topic->post_date_gmt ) && $topic->post_date_gmt !== '0000-00-00 00:00:00' ) ? human_time_diff( strtotime( $topic->post_date_gmt ) ) : '' ?>
+										<?php
+										$last_upgrade = get_post_meta( $topic->ID, 'fmwp_last_update', true );
+										$default_last_upgrade = ( ! empty( $topic->post_modified_gmt ) && $topic->post_modified_gmt !== '0000-00-00 00:00:00' ) ? human_time_diff( strtotime( $topic->post_modified_gmt ) ) : '';
+										echo ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : $default_last_upgrade;
+										?>
 									</span>
 								</span>
 
