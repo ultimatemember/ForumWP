@@ -6,7 +6,7 @@ Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.0
 Tested up to: 5.7
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GNU Version 2 or Any Later Version
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -61,9 +61,17 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.0.2: June xx, 2020 =
+= 2.0.2: June 14, 2020 =
 
+* Added: `fmwp_user_display_name` filter for user display name and 3rd-party integrations
 * Fixed: Default topics order on the individual forum page (fixed issue #24)
+* Fixed: Uninstall process
+* Fixed: Excluding spam topics from the latest topic label (forums list)
+* Fixed: Posts privacy in the query posts counter
+* Fixed: CSS issues with lists' header padding
+* Fixed: Changed last update date for old and new forum when change topic's forum
+* Fixed: Modified date for the forum, topic, reply
+* Fixed: Displaying topics and replies profile tab for the spectator user role
 
 = 2.0.1: April 28, 2020 =
 
