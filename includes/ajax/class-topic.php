@@ -106,9 +106,12 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
 			$forum = get_post( $forum_id );
 
-			$last_upgrade = get_post_meta( $topic->ID, 'fmwp_last_update', true );
-			$default_last_upgrade = ( ! empty( $topic->post_modified_gmt ) && $topic->post_modified_gmt !== '0000-00-00 00:00:00' ) ? human_time_diff( strtotime( $topic->post_modified_gmt ) ) : '';
-			$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : $default_last_upgrade;
+			$last_upgrade = '';
+			if ( ! FMWP()->common()->topic()->is_pending( $topic->ID ) ) {
+				$last_upgrade = get_post_meta( $topic->ID, 'fmwp_last_update', true );
+				$default_last_upgrade = ( ! empty( $topic->post_modified_gmt ) && $topic->post_modified_gmt !== '0000-00-00 00:00:00' ) ? human_time_diff( strtotime( $topic->post_modified_gmt ) ) : '';
+				$last_upgrade = ! empty( $last_upgrade ) ? human_time_diff( $last_upgrade ) : $default_last_upgrade;
+			}
 
 			$topic_args = [
 				'topic_id'          => $topic->ID,
