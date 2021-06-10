@@ -106,7 +106,6 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 			}
 
 			if ( ! empty( $user_login = get_query_var( 'fmwp_user' ) ) ) {
-
 				$user_id = FMWP()->user()->get_user_by_permalink( $user_login );
 				$user = get_user_by( 'ID', $user_id );
 				if ( empty( $user ) || is_wp_error( $user ) ) {
@@ -117,10 +116,20 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 					return;
 				}
 
-				$active_tab = get_query_var( 'fmwp_profiletab' );
-				$active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
 				$menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user );
-				if ( ! in_array( $active_tab, array_keys( $menu_items ) ) ) {
+				if ( empty( $menu_items ) ) {
+					//set 404 is user isn't logged in and user query var is empty
+					global $wp_query;
+					$wp_query->set_404();
+					status_header( 404 );
+					return;
+				}
+
+				$menus_keys = array_keys( $menu_items );
+
+				$active_tab = get_query_var( 'fmwp_profiletab' );
+				$active_tab = empty( $active_tab ) ? $menus_keys[0] : $active_tab;
+				if ( ! in_array( $active_tab, $menus_keys ) ) {
 					//set 404 is user isn't logged in and user query var is empty
 					global $wp_query;
 					$wp_query->set_404();

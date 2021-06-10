@@ -96,6 +96,14 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 				if ( ! is_user_logged_in() || $user->ID != get_current_user_id() ) {
 					$visible = false;
 				}
+			} elseif ( $slug == 'replies' ) {
+				if ( ! user_can( $user->ID, 'fmwp_post_reply' ) ) {
+					$visible = false;
+				}
+			} elseif ( $slug == 'topics' ) {
+				if ( ! user_can( $user->ID, 'fmwp_post_topic' ) ) {
+					$visible = false;
+				}
 			}
 
 			$visible = apply_filters( 'fmwp_profile_tab_visible', $visible, $slug, $user );
