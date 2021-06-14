@@ -64,6 +64,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 = 2.0.2: June 14, 2020 =
 
 * Added: `fmwp_user_display_name` filter for user display name and 3rd-party integrations
+* Added: `fmwp_before_restore_reply` action hook for 3rd-party integrations
 * Fixed: Default topics order on the individual forum page (fixed issue #24)
 * Fixed: Uninstall process
 * Fixed: Excluding spam topics from the latest topic label (forums list)
