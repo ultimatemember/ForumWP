@@ -400,6 +400,10 @@ jQuery( document ).ready( function($) {
 			return;
 		}
 
+		if ( ! confirm( wp.i18n.__( 'Are you sure to trash this reply?', 'forumwp' ) ) ) {
+			return;
+		}
+
 		var obj = $(this);
 		var reply_row = $(this).closest('.fmwp-reply-row');
 		var reply_id = reply_row.data('reply_id');
@@ -431,6 +435,10 @@ jQuery( document ).ready( function($) {
 		e.preventDefault();
 
 		if ( fmwp_is_busy( 'individual_topic' ) ) {
+			return;
+		}
+
+		if ( ! confirm( wp.i18n.__( 'Are you sure to restore this reply?', 'forumwp' ) ) ) {
 			return;
 		}
 

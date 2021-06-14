@@ -11,7 +11,7 @@ jQuery( document ).ready( function($) {
 			editors.addClass( 'fmwp-topic-popup-preview-hidden' );
 			$(this).html( $(this).data( 'show_label' ) );
 		}
-        fmwp_resize_popup();
+		fmwp_resize_popup();
 	});
 
 
@@ -131,6 +131,12 @@ jQuery( document ).ready( function($) {
 			wrapper.find('.fmwp-forum-no-topics').remove();
 		}
 
+		if ( wrapper.find('.fmwp-topic-actions-dropdown').length ) {
+			wrapper.siblings('.fmwp-topics-wrapper-heading').removeClass('fmwp-no-actions-heading');
+		} else {
+			wrapper.siblings('.fmwp-topics-wrapper-heading').addClass('fmwp-no-actions-heading');
+		}
+
 		fmwp_set_busy( 'topic_popup', false );
 
 		//close popup
@@ -155,7 +161,7 @@ jQuery( document ).ready( function($) {
 				$('.fmwp-topic-stats.fmwp-tags-stats').html( tags_line_content );
 			}
 
-            wp.hooks.doAction( 'fmwp_after_edit_topic', data );
+			wp.hooks.doAction( 'fmwp_after_edit_topic', data );
 		}
 
 		fmwp_set_busy( 'topic_popup', false );

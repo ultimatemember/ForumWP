@@ -568,6 +568,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$prev_status = 'publish';
 			}
 
+			do_action( 'fmwp_before_restore_reply', $post->ID );
+
 			wp_update_post( [
 				'ID'            => $post->ID,
 				'post_status'   => $prev_status,
