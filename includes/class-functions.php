@@ -32,6 +32,22 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 * FMWP_Functions constructor.
 		 */
 		function __construct() {
+
+			add_action( 'rest_api_init', function(){
+				register_rest_route(
+						'fmwp/v2',
+						'/users',
+						array(
+							array(
+								'methods'             => WP_REST_Server::READABLE,
+								'callback'            => array( FMWP()->ajax()->endpoint(), 'get_items' ),
+								'permission_callback' => array( FMWP()->ajax()->endpoint(), 'get_items_permissions_check' ),
+								'args'                => FMWP()->ajax()->endpoint()->get_collection_params(),
+							)
+						)
+					);
+			});
+			
 		}
 
 

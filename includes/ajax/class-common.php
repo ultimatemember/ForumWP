@@ -225,6 +225,19 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 
 
 		/**
+		 * @return Endpoint()
+		 *
+		 * @since 1.0
+		 */
+		function endpoint() {
+			if ( empty( FMWP()->classes['fmwp\ajax\endpoint'] ) ) {
+				FMWP()->classes['fmwp\ajax\endpoint'] = new Endpoint();
+			}
+			return FMWP()->classes['fmwp\ajax\endpoint'];
+		}
+
+
+		/**
 		 * @return Forum_Category()
 		 *
 		 * @since 1.0
