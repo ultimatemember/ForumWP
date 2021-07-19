@@ -257,15 +257,28 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			$charset_collate = $wpdb->get_charset_collate();
 
 			// specific tables.
-			$tables = "CREATE TABLE {$wpdb->prefix}fmwp_reports (
-id int(11) NOT NULL auto_increment,
-post_id int(11) NOT NULL,
-user_id int(11) NOT NULL,
-creation_date varchar(25) NULL,
-PRIMARY KEY  (id)
-) $charset_collate;";
+				$tables[] = "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}fmwp_reports (
+							id int(11) NOT NULL auto_increment,
+							post_id int(11) NOT NULL,
+							user_id int(11) NOT NULL,
+							creation_date varchar(25) NULL,
+							PRIMARY KEY  (id)
+							) $charset_collate;";
 
-			dbDelta( $tables );
+				$tables[] = "CREATE TABLE IF NOT EXISTS {$wpdb->prefix}fmwp_notifications (
+							id int(11) unsigned NOT NULL auto_increment,
+							time datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
+							email tinytext NOT NULL,
+							subject tinytext NOT NULL,
+							headers text  NULL,
+							content text NOT NULL,
+							status tinytext DEFAULT 'new' NOT NULL,
+							PRIMARY KEY  (id)
+							) $charset_collate;";
+
+				foreach ($tables as $key => $sql) {
+					dbDelta( $sql );
+				}
 		}
 	}
 }
