@@ -12,7 +12,7 @@ if ( empty( $user_login ) && current_user_can( 'manage_options' ) ) {
 $user = get_user_by( 'ID', $user_id );
 
 $active_tab = get_query_var( 'fmwp_profiletab' );
-$active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
+$active_tab = empty( $active_tab ) ? 'dashboard' : $active_tab;
 
 $menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user );
 foreach ( $menu_items as $tab => $item ) {
