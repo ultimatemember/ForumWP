@@ -30,7 +30,6 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		function __construct() {
 			add_action( 'admin_init', [ &$this, 'create_list' ], 10 );
 			add_action( 'admin_notices', [ &$this, 'render' ], 1 );
-			add_action( 'admin_notices', [ &$this, 'permalink_conflict' ], 1 );
 		}
 
 
@@ -42,6 +41,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			$this->install_core_page_notice();
 			$this->old_customers();
 			$this->need_upgrade();
+			$this->permalink_conflict();
 
 			do_action( 'fmwp_admin_create_notices' );
 		}
@@ -52,24 +52,62 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			* @since 2.0
 		*/
 
-			function permalink_conflict(){
-				$predefined = array('forum','topic');
-				for($i=0;$i<count($predefined);$i++){
+		function permalink_conflict() {
+			$permalinks = array(
+				FMWP()->options()->get( 'forum_slug' ),
+				FMWP()->options()->get( 'topic_slug' ),
+			);
 
-					$page = get_page_by_path( $predefined[$i] );
-
-					if( $page ){
-
-						$class = 'notice notice-error';
-			    		$message = __( 'Permalink Conflict!, Please change permalink for "'.$page->post_title.'" page,"'.$page->post_name.'" slug is reserved.', 'forumwp' );
-			    		$edit_url = admin_url('post.php?post='.$page->ID.'&action=edit');
-			    		$edit_text = __( 'Edit page','forumwp');
-			   		 	printf( '<div class="%1$s"><p>%2$s <a href="%3$s">%4$s</a></p></div>', esc_attr( $class ), esc_html( $message ) ,esc_html( $edit_url ), esc_html( $edit_text )  ); 
-
-					}
-
-				}
+			if ( FMWP()->options()->get( 'forum_categories' ) ) {
+				$permalinks[] = FMWP()->options()->get( 'forum_category_slug' );
 			}
+
+			if ( FMWP()->options()->get( 'topic_tags' ) ) {
+				$permalinks[] = FMWP()->options()->get( 'topic_tag_slug' );
+			}
+
+			$post_types = get_post_types(
+				array(
+					'public'             => true,
+					'publicly_queryable' => true,
+				)
+			);
+			$post_types[] = 'page';
+
+			foreach ( $permalinks as $permalink ) {
+				if ( empty( $permalink ) ) {
+					continue;
+				}
+
+				$page = get_page_by_path( $permalink, OBJECT, $post_types );
+				if ( ! $page ) {
+					continue;
+				}
+
+				ob_start(); ?>
+
+				<p>
+					<?php printf( __( 'Permalink Conflict! Please change permalink for the <strong>"%s"</strong> post, the <strong>"%s"</strong> slug is reserved.', 'forumwp' ), $page->post_title, $page->post_name ); ?>
+				</p>
+				<p>
+					<a href="<?php echo esc_attr( get_edit_post_link( $page->ID ) ); ?>" class="button button-primary">
+						<?php _e( 'Edit page', 'forumwp' ) ?>
+					</a>
+				</p>
+
+				<?php $message = ob_get_clean();
+
+				$this->add(
+					'permalink_conflict' . $permalink,
+					array(
+						'class'       => 'notice-error',
+						'message'     => $message,
+						'dismissible' => false,
+					),
+					20
+				);
+			}
+		}
 
 
 		/**
@@ -308,14 +346,14 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 				ob_start(); ?>
 
-                <p>
+				<p>
 					<?php printf( __( '<strong>%s version %s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%s %s</strong>.<br />Please visit "<a href="%s">Upgrade</a>" page and run the upgrade process.', 'forumwp' ), fmwp_plugin_name, fmwp_version, fmwp_plugin_name, fmwp_version, $url ); ?>
-                </p>
+				</p>
 
-                <p>
-                    <a href="<?php echo esc_url( $url ) ?>" class="button button-primary"><?php _e( 'Upgrade Now', 'forumwp' ) ?></a>
-                    &nbsp;
-                </p>
+				<p>
+					<a href="<?php echo esc_url( $url ) ?>" class="button button-primary"><?php _e( 'Upgrade Now', 'forumwp' ) ?></a>
+					&nbsp;
+				</p>
 
 				<?php $message = ob_get_clean();
 
