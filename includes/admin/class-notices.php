@@ -30,6 +30,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		function __construct() {
 			add_action( 'admin_init', [ &$this, 'create_list' ], 10 );
 			add_action( 'admin_notices', [ &$this, 'render' ], 1 );
+			add_action( 'admin_notices', [ &$this, 'permalink_conflict' ], 1 );
 		}
 
 
@@ -44,6 +45,31 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 			do_action( 'fmwp_admin_create_notices' );
 		}
+
+
+		/**
+			* Render message for page slug conflict with post type slug
+			* @since 2.0
+		*/
+
+			function permalink_conflict(){
+				$predefined = array('forum','topic');
+				for($i=0;$i<count($predefined);$i++){
+
+					$page = get_page_by_path( $predefined[$i] );
+
+					if( $page ){
+
+						$class = 'notice notice-error';
+			    		$message = __( 'Permalink Conflict!, Please change permalink for "'.$page->post_title.'" page,"'.$page->post_name.'" slug is reserved.', 'forumwp' );
+			    		$edit_url = admin_url('post.php?post='.$page->ID.'&action=edit');
+			    		$edit_text = __( 'Edit page','forumwp');
+			   		 	printf( '<div class="%1$s"><p>%2$s <a href="%3$s">%4$s</a></p></div>', esc_attr( $class ), esc_html( $message ) ,esc_html( $edit_url ), esc_html( $edit_text )  ); 
+
+					}
+
+				}
+			}
 
 
 		/**
