@@ -79,6 +79,7 @@ jQuery( document ).ready( function($) {
 
 				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden');
 				obj.css('visibility','visible');
+				$('body').find('.fmwp-forum-sort').trigger('change');
 			},
 			error: function( data ) {
 
@@ -97,6 +98,7 @@ jQuery( document ).ready( function($) {
 
 				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden');
 				obj.css('visibility','visible');
+
 			}
 		});
 	});
