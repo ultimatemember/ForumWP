@@ -79,7 +79,13 @@ jQuery( document ).ready( function($) {
 
 				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden');
 				obj.css('visibility','visible');
-				$('body').find('.fmwp-forum-sort').trigger('change');
+
+				var wrapper = $('.fmwp-forum-head[data-fmwp_forum_id="' + forum_id + '"]');
+				if ( ! wrapper.length ) {
+					$('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').trigger('change');
+				} else {
+					wrapper.find('.fmwp-forum-sort').trigger('change');
+				}
 			},
 			error: function( data ) {
 
