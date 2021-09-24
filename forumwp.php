@@ -96,3 +96,5 @@ if ( ! function_exists( 'fmwp_maybe_network_activation' ) ) {
 if ( is_multisite() && ! defined( 'DOING_AJAX' ) ) {
 	add_action( 'wp_loaded', 'fmwp_maybe_network_activation' );
 }
+
+

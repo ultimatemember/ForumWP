@@ -50,6 +50,29 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_filter( 'fmwp_sanitize_option_value', [ &$this, 'sanitize_option_value' ], 10, 3 );
 
 			add_filter( 'pre_get_posts', [ &$this, 'exclude_private_topics_replies' ] );
+
+			add_filter( 'fmwp_disable_email_notification_by_hook', [ &$this, 'check_mention_notification_setting' ], 20, 4 );
+		}
+
+
+
+		/**
+		 * @param bool $data
+		 * @param string $email
+		 * @param string $template
+		 * @param array $args
+		 *
+		 * @return bool
+		 */
+		function check_mention_notification_setting( $data, $email, $template, $args ){
+
+			$user = get_user_by( 'email', $email );
+			if( $user  && 'mention' == $template ){
+				return FMWP()->user()->get_setting( $user->ID, 'disable_mention_notification' );
+			}
+
+			return $data;
+
 		}
 
 
