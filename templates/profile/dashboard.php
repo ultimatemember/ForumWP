@@ -22,7 +22,7 @@ $dashboad_data = [
 		'value' => FMWP()->user()->get_replies_count( $user->ID )
 	]
 ];
-$dashboard_data = apply_filters( 'forumwp_profile_dashboard_table_data',$dashboad_data );
+$dashboard_data = apply_filters( 'forumwp_profile_dashboard_table_data',$dashboad_data, $user_id );
 do_action( 'forumwp_before_profile_dashboard_table', $user_id );
 if( is_array( $dashboad_data) && ! empty( $dashboad_data ) ):
 ?>
