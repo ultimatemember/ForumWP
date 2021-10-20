@@ -421,6 +421,8 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( sprintf( __( 'You cannot create topics faster than %s seconds', 'forumwp' ), $topic_delay ) );
 			}
 
+			do_action( 'fmwp_create_topic_validation', $request );
+
 			$args = [
 				'forum_id'  => $forum_id,
 				'title'     => sanitize_text_field( $request['title'] ),
@@ -488,6 +490,8 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( count( $errors ) ) {
 				wp_send_json_error( [ 'errors' => $errors ] );
 			}
+
+			do_action( 'fmwp_edit_topic_validation', $topic_data );
 
 			$args = [
 				'topic_id'  => $topic_id,
