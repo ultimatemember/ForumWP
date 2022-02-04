@@ -42,6 +42,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			$this->old_customers();
 			$this->need_upgrade();
 			$this->permalink_conflict();
+			$this->show_update_messages();
 
 			do_action( 'fmwp_admin_create_notices' );
 		}
@@ -106,6 +107,39 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 					),
 					20
 				);
+			}
+		}
+
+
+		/**
+		 * Update notices
+		 *
+		 * @since 2.0.3
+		 */
+		public function show_update_messages() {
+			if ( ! isset( $_REQUEST['update'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+				return;
+			}
+
+			$update = sanitize_key( $_REQUEST['update'] ); // phpcs:ignore WordPress.Security.NonceVerification
+			switch ( $update ) {
+				case 'settings_updated':
+					$messages[0]['content'] = __( 'Settings updated successfully.', 'jobboardwp' );
+
+					break;
+			}
+
+			if ( ! empty( $messages ) ) {
+				foreach ( $messages as $message ) {
+					$this->add(
+						'actions',
+						array(
+							'class'   => 'updated',
+							'message' => '<p>' . $message['content'] . '</p>',
+						),
+						20
+					);
+				}
 			}
 		}
 
