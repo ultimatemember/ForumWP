@@ -124,7 +124,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			$update = sanitize_key( $_REQUEST['update'] ); // phpcs:ignore WordPress.Security.NonceVerification
 			switch ( $update ) {
 				case 'settings_updated':
-					$messages[0]['content'] = __( 'Settings updated successfully.', 'jobboardwp' );
+					$messages[0]['content'] = __( 'Settings updated successfully.', 'forumwp' );
 
 					break;
 			}
