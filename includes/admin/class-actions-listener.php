@@ -69,7 +69,8 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 
 			//redirect after save settings
 			$arg = [
-				'page' => 'forumwp-settings',
+				'page'   => 'forumwp-settings',
+				'update' => 'settings_updated',
 			];
 			if ( ! empty( $_GET['tab'] ) ) {
 				$arg['tab'] = sanitize_key( $_GET['tab'] );
