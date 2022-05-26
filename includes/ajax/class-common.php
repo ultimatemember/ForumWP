@@ -1,7 +1,7 @@
 <?php namespace fmwp\ajax;
 
 
-use fmwp\common\Forum_Category;
+use fmwp\ajax\Forum_Category;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 

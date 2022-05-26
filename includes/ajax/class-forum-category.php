@@ -93,6 +93,10 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 					}
 
 					if ( ! $skip_parent ) {
+						$cat_disabled = 0;
+						if ( ! $parent_enabled ) {
+							$cat_disabled = 1;
+						}
 						$term_args = [
 							'id'                => $term->term_id,
 							'title'             => $term->name,
@@ -105,6 +109,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 							'topics'            => FMWP()->common()->forum_category()->get_topics_count( $term->term_id ),
 							'replies'           => FMWP()->common()->forum_category()->get_replies_count( $term->term_id ),
 							'enabled'           => $parent_enabled,
+							'cat_disabled'      => $cat_disabled
 						];
 
 						$response[ $term->term_id ] = $term_args;
