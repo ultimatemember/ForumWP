@@ -79,6 +79,11 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				$strip_content = wp_strip_all_tags( apply_filters( 'the_content', $forum->post_content, $forum->ID ) );
 			}
 
+			$no_img = 0;
+			if ( ! $thumbnail && ! $icon ) {
+				$no_img = 1;
+			}
+
 			$forum_args = [
 				'forum_id'          => $forum->ID,
 				'title'             => $forum->post_title,
@@ -90,6 +95,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				'strip_content'     => $strip_content,
 				'topics'            => $topics_count,
 				'replies'           => $replies_count,
+				'no_img'            => $no_img,
 				'thumbnail'         => $thumbnail,
 				'icon'              => $icon,
 				'icon_color'        => $icon_color,
