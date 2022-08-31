@@ -468,7 +468,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
 
 			if ( empty( $forum_id ) ) {
-				wp_send_json_error( __( 'Empty Forum ID', 'forumwp' ) );
+				wp_send_json_error( __( 'Empty or Invalid Topic ID.', 'forumwp' ) );
 			}
 
 			$errors = [];

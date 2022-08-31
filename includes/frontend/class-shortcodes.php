@@ -664,7 +664,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				if ( FMWP()->user()->can_reply( $topic->ID ) ) {
 					// pre-init ajax loader styles
 					FMWP()->ajax_loader_styles( 25 );
-					add_action( 'wp_footer', [ &$this, 'reply_popup' ], -1 );
+
+					add_action( 'wp_footer', function() use ( $topic ){
+						$this->reply_popup( $topic );
+					}, -1 );
+					
 				}
 
 				if ( FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ) ) {
@@ -687,9 +691,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		/**
 		 *
 		 */
-		function reply_popup() {
+
+		function reply_popup( $topic = null ) {
 			if ( $this->reply_popup_loaded ) {
 				return;
+			}
+
+			if( ! $topic ){
+				$topic_id = get_the_ID();
+			}else{
+				$topic_id = $topic->ID;
 			}
 
 			do_action( 'fmwp_on_reply_popup_loading' );
@@ -701,7 +712,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			ob_start();
 
-			FMWP()->get_template_part( 'reply-popup', [ 'topic_id' => get_the_ID() ] );
+			FMWP()->get_template_part( 'reply-popup', [ 'topic_id' => $topic_id ] );
 
 			ob_get_flush();
 		}

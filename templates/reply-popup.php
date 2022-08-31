@@ -33,7 +33,7 @@ do_action( 'fmwp_reply_popup_actions' ); ?>
 
 				<span id="fmwp-reply-popup-quote">
 					<i class="fas fa-reply"></i>
-					<span><?php _e( 'Replying to:', 'forumwp' )?> "<?php the_title() ?>"</span>
+					<span><?php _e( 'Replying to:', 'forumwp' )?> "<?php echo get_the_title( absint($topic_id) ); ?>"</span>
 				</span>
 			</span>
 			<span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
@@ -44,7 +44,7 @@ do_action( 'fmwp_reply_popup_actions' ); ?>
 
 		<input type="hidden" name="fmwp-action" value="create-reply" />
 		<input type="hidden" name="fmwp-reply[reply_id]" value="" />
-		<input type="hidden" name="fmwp-reply[topic_id]" value="<?php echo esc_attr( get_the_ID() ) ?>" />
+		<input type="hidden" name="fmwp-reply[topic_id]" value="<?php echo esc_attr( $topic_id ); ?>" />
 		<input type="hidden" name="fmwp-reply[parent_id]" value="" />
 		<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( 'fmwp-create-reply' ) ) ?>" />
 
