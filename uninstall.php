@@ -43,4 +43,10 @@ if ( ! empty( $delete_options ) ) {
 		FROM {$wpdb->usermeta} 
 		WHERE meta_key LIKE 'fmwp_%'"
 	);
+
+	$wpdb->query(
+		"DELETE *
+		FROM {$wpdb->options} 
+		WHERE option_name LIKE 'fmwp_%'"
+	);
 }
