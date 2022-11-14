@@ -1,4 +1,5 @@
 jQuery( document ).ready( function() {
+
 	jQuery(document.body).on( 'click', '.fmwp-admin-notice.is-dismissible .notice-dismiss', function() {
 		var notice_key = jQuery(this).parents('.fmwp-admin-notice').data('key');
 
@@ -15,4 +16,10 @@ jQuery( document ).ready( function() {
 			}
 		});
 	});
+
+	jQuery(document).on('click','.fmwp-admin-notice.is-dismissible .button-secondary.fmwp_secondary_dimiss',function(){
+		var parent = jQuery(this).parents('.is-dismissible');
+		parent.find('button.notice-dismiss').trigger('click');
+	});
+
 });
