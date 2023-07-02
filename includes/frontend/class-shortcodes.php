@@ -626,7 +626,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			FMWP()->get_template_part( 'forum', $args );
 
-			return ob_get_clean();
+			$content = ob_get_clean();
+
+			remove_filter( 'the_content', array( $this, 'cpt_content' ) );
+
+			return $content;
 		}
 
 
@@ -680,7 +684,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			FMWP()->get_template_part( 'topic', $args );
 
-			return ob_get_clean();
+			$content = ob_get_clean();
+
+			remove_filter( 'the_content', array( $this, 'cpt_content' ) );
+
+			return $content;
 		}
 
 
