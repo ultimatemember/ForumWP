@@ -59,7 +59,7 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 			$response = wp_remote_get( add_query_arg( [
 				'_locale'   => 'user',
 				'search'    => $term,
-			], get_site_url( get_current_blog_id(), '/wp-json/wp/v2/users' ) ) );
+			], get_site_url( get_current_blog_id(), '/wp-json/fmwp/v2/users' ) ) );
 
 			if ( ! is_wp_error( $response ) ) {
 				$response = json_decode( wp_remote_retrieve_body( $response ) );
