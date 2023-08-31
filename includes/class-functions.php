@@ -32,6 +32,11 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 * FMWP_Functions constructor.
 		 */
 		function __construct() {
+
+			add_action('wp',array( 'fmwp\common\Notifications','fmwp_cron_notification'));
+			add_action('fmwp_notification',array( 'fmwp\common\Notifications','send_notification'));
+			add_action('cron_schedules',array( 'fmwp\common\Notifications','cron_schedules'));
+
 		}
 
 

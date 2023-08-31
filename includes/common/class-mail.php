@@ -264,8 +264,21 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			$message = $this->prepare_template( $template, $args );
 
-			// Send mail
-			wp_mail( $email, $subject, $message, $headers, $attachments );
+			if( defined( 'DISABLE_WP_CRON' ) ){
+
+				// Send mail
+				wp_mail( $email, $subject, $message, $headers, $attachments );
+
+			}else{
+
+				FMWP()->notifications()->push([
+					'email' => $email,
+					'content' => $message,
+					'subject' => $subject,
+					'headers' => $headers
+				]);
+
+			}
 
 			do_action( 'fmwp_after_email_sending', $email, $template, $args );
 		}
