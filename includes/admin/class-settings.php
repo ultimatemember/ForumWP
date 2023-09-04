@@ -411,7 +411,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'type'      => 'textarea',
 									'size'      => 'fmwp-medium-field',
 									'label'     => __( 'Prevent Words', 'forumwp' ),
-									'helptip'   => __( 'Prevent adding unwanted words on topics and replies. Example: word1|word2|word3', 'forumwp' ),
+									'helptip'   => __( 'Prevent adding unwanted words on topics and replies. One word by line', 'forumwp' ),
 								],
 							],
 						],

@@ -52,34 +52,20 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			add_filter( 'pre_get_posts', array( &$this, 'exclude_private_topics_replies' ) );
 
-			add_action( 'fmwp_create_topic_validation', function( $request ) {
-				$this->fmwp_check_banned_words( $request['content'],$request['title'],'topic' );
-			});
-
-			add_action( 'fmwp_edit_topic_validation', function( $request ) {
-				$this->fmwp_check_banned_words( $request['content'],$request['title'],'topic' );
-			});
-
-			add_action( 'fmwp_create_reply_validation', function( $request ) {
-				$this->fmwp_check_banned_words( $request['content'],'reply' );
-			});
-
-			add_action( 'fmwp_edit_reply_validation', function( $request ){
-				$this->fmwp_check_banned_words( $request['content'],'reply' );
-			});
+			add_action( 'fmwp_create_topic_validation', array( &$this, 'fmwp_check_banned_words' ), 10, 2 );
+			add_action( 'fmwp_edit_topic_validation', array( &$this, 'fmwp_check_banned_words' ), 10, 2 );
+			add_action( 'fmwp_create_reply_validation', array( &$this, 'fmwp_check_banned_words' ), 10, 2 );
+			add_action( 'fmwp_edit_reply_validation', array( &$this, 'fmwp_check_banned_words' ), 10, 2 );
 		}
 
-
-
-
 		/**
-		 * @param string $content
-		 * @param string $title
+		 * @param array  $request
 		 * @param string $type
-		 *
-		 * @return string
 		 */
-		public function fmwp_check_banned_words( $content = null, $title = null, $type = 'topic' ) {
+		public function fmwp_check_banned_words( $request, $type = 'topic' ) {
+			$content = array_key_exists( 'content', $request ) ? $request['content'] : '';
+			$title   = array_key_exists( 'title', $request ) ? $request['title'] : '';
+
 			$words = FMWP()->options()->get( 'words_filter' );
 
 			if ( $words ) {

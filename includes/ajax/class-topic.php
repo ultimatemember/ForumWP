@@ -373,14 +373,16 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 		 * AJAX handler for Create Topic Form
 		 *
 		 */
-		function create() {
+		public function create() {
 			FMWP()->ajax()->check_nonce( 'fmwp-create-topic' );
 
+			// phpcs:disable WordPress.Security.NonceVerification
 			if ( empty( $_POST['fmwp-topic'] ) ) {
 				wp_send_json_error( __( 'Invalid Data', 'forumwp' ) );
 			}
 
 			$request = $_POST['fmwp-topic'];
+			// phpcs:enable WordPress.Security.NonceVerification
 
 			if ( empty( $request['forum_id'] ) ) {
 				wp_send_json_error( __( 'Empty Forum ID', 'forumwp' ) );
@@ -396,43 +398,44 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Sorry, but this forum is locked', 'forumwp' ) );
 			}
 
-			$errors = [];
+			$errors = array();
 			if ( empty( $request['title'] ) ) {
-				$errors[] = [
-					'field' => 'fmwp-topic-title',
+				$errors[] = array(
+					'field'   => 'fmwp-topic-title',
 					'message' => __( 'Title is required', 'forumwp' ),
-				];
+				);
 			}
 
 			if ( empty( $request['content'] ) ) {
-				$errors[] = [
-					'field' => 'wp-fmwptopiccontent-wrap',
+				$errors[] = array(
+					'field'   => 'wp-fmwptopiccontent-wrap',
 					'message' => __( 'Content is required', 'forumwp' ),
-				];
+				);
 			}
 
 			if ( count( $errors ) ) {
-				wp_send_json_error( [ 'errors' => $errors ] );
+				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
 			$last_topic_time = get_user_meta( get_current_user_id(), 'fmwp_latest_topic_date', true );
-			$topic_delay = FMWP()->options()->get( 'topic_throttle' );
+			$topic_delay     = FMWP()->options()->get( 'topic_throttle' );
 			if ( ! empty( $last_topic_time ) && $last_topic_time + $topic_delay > time() ) {
+				// translators: %s: topic delay
 				wp_send_json_error( sprintf( __( 'You cannot create topics faster than %s seconds', 'forumwp' ), $topic_delay ) );
 			}
 
-			do_action( 'fmwp_create_topic_validation', $request );
+			do_action( 'fmwp_create_topic_validation', $request, 'topic' );
 
-			$args = [
-				'forum_id'  => $forum_id,
-				'title'     => sanitize_text_field( $request['title'] ),
-				'content'   => wp_kses_post( $request['content'] ),
-				'type'      => 'normal',
-				'status'    => 'open',
-			];
+			$args = array(
+				'forum_id' => $forum_id,
+				'title'    => sanitize_text_field( $request['title'] ),
+				'content'  => wp_kses_post( $request['content'] ),
+				'type'     => 'normal',
+				'status'   => 'open',
+			);
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$args['tags'] = ! empty( $request['tags'] ) ? sanitize_text_field( $request['tags'] ) : [];
+				$args['tags'] = ! empty( $request['tags'] ) ? sanitize_text_field( $request['tags'] ) : array();
 			}
 
 			$args = apply_filters( 'fmwp_ajax_create_topic_args', $args, $request );
@@ -452,14 +455,16 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 		 *
 		 * @version 2.0
 		 */
-		function edit() {
+		public function edit() {
 			FMWP()->ajax()->check_nonce( 'fmwp-create-topic' );
 
+			// phpcs:disable WordPress.Security.NonceVerification
 			if ( empty( $_POST['fmwp-topic'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
 			}
 
 			$topic_data = $_POST['fmwp-topic'];
+			// phpcs:enable WordPress.Security.NonceVerification
 
 			if ( empty( $topic_data['topic_id'] ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
@@ -472,35 +477,35 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to edit this topic', 'forumwp' ) );
 			}
 
-			$errors = [];
+			$errors = array();
 			if ( empty( $topic_data['title'] ) ) {
-				$errors[] = [
-					'field'     => 'fmwp-topic-title',
-					'message'   => __( 'Title is required', 'forumwp' ),
-				];
+				$errors[] = array(
+					'field'   => 'fmwp-topic-title',
+					'message' => __( 'Title is required', 'forumwp' ),
+				);
 			}
 
 			if ( empty( $topic_data['content'] ) ) {
-				$errors[] = [
-					'field'     => 'wp-fmwptopiccontent-wrap',
-					'message'   => __( 'Content is required', 'forumwp' )
-				];
+				$errors[] = array(
+					'field'   => 'wp-fmwptopiccontent-wrap',
+					'message' => __( 'Content is required', 'forumwp' ),
+				);
 			}
 
 			if ( count( $errors ) ) {
-				wp_send_json_error( [ 'errors' => $errors ] );
+				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
-			do_action( 'fmwp_edit_topic_validation', $topic_data );
+			do_action( 'fmwp_edit_topic_validation', $topic_data, 'topic' );
 
-			$args = [
-				'topic_id'  => $topic_id,
-				'title'     => sanitize_text_field( $topic_data['title'] ),
-				'content'   => wp_kses_post( $topic_data['content'] ),
-			];
+			$args = array(
+				'topic_id' => $topic_id,
+				'title'    => sanitize_text_field( $topic_data['title'] ),
+				'content'  => wp_kses_post( $topic_data['content'] ),
+			);
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$args['tags'] = ! empty( $topic_data['tags'] ) ? sanitize_text_field( $topic_data['tags'] ) : [];
+				$args['tags'] = ! empty( $topic_data['tags'] ) ? sanitize_text_field( $topic_data['tags'] ) : array();
 			}
 
 			$args = apply_filters( 'fmwp_ajax_edit_topic_args', $args, $topic_data );

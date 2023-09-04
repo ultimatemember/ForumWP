@@ -445,14 +445,16 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 		 *
 		 * @version 2.0
 		 */
-		function create() {
+		public function create() {
 			FMWP()->ajax()->check_nonce( 'fmwp-create-reply' );
 
+			// phpcs:disable WordPress.Security.NonceVerification
 			if ( empty( $_POST['fmwp-reply'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
 			}
 
 			$reply_data = $_POST['fmwp-reply'];
+			// phpcs:enable WordPress.Security.NonceVerification
 
 			if ( empty( $reply_data['topic_id'] ) ) {
 				wp_send_json_error( __( 'Empty Topic ID', 'forumwp' ) );
@@ -471,34 +473,35 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( __( 'Empty Forum ID', 'forumwp' ) );
 			}
 
-			$errors = [];
+			$errors = array();
 			if ( empty( $reply_data['content'] ) ) {
-				$errors[] = [
-					'field'     => 'wp-fmwpreplycontent-wrap',
-					'message'   => __( 'Content is required', 'forumwp' ),
-				];
+				$errors[] = array(
+					'field'   => 'wp-fmwpreplycontent-wrap',
+					'message' => __( 'Content is required', 'forumwp' ),
+				);
 			}
 
 			if ( count( $errors ) ) {
-				wp_send_json_error( [ 'errors' => $errors ] );
+				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
 			$last_reply_time = get_user_meta( get_current_user_id(), 'fmwp_latest_reply_date', true );
-			$reply_delay = FMWP()->options()->get( 'reply_throttle' );
+			$reply_delay     = FMWP()->options()->get( 'reply_throttle' );
 			if ( ! empty( $last_reply_time ) && $last_reply_time + $reply_delay > time() ) {
+				// translators: %s: delay time
 				wp_send_json_error( sprintf( __( 'You cannot leave replies faster than %s seconds', 'forumwp' ), $reply_delay ) );
 			}
 
-			do_action( 'fmwp_create_reply_validation', $reply_data );
+			do_action( 'fmwp_create_reply_validation', $reply_data, 'reply' );
 
-			$args = [
-				'forum_id'  => $forum_id,
-				'topic_id'  => $topic_id,
-				'content'   => wp_kses_post( $reply_data['content'] ),
-			];
+			$args = array(
+				'forum_id' => $forum_id,
+				'topic_id' => $topic_id,
+				'content'  => wp_kses_post( $reply_data['content'] ),
+			);
 
 			if ( ! empty( $reply_data['parent_id'] ) ) {
-				$parent_id = absint( $reply_data['parent_id'] );
+				$parent_id    = absint( $reply_data['parent_id'] );
 				$parent_reply = FMWP()->common()->reply()->exists( $parent_id );
 				if ( ! empty( $parent_reply ) ) {
 					$args['post_parent'] = $parent_id;
@@ -508,7 +511,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$args = apply_filters( 'fmwp_ajax_create_reply_args', $args, $reply_data );
 
 			$reply_id = FMWP()->common()->reply()->create( $args );
-			$reply = get_post( $reply_id );
+			$reply    = get_post( $reply_id );
 
 			wp_send_json_success( $this->response_data( $reply, true ) );
 		}
@@ -557,43 +560,45 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 		 *
 		 * @version 2.0
 		 */
-		function edit() {
+		public function edit() {
 			FMWP()->ajax()->check_nonce( 'fmwp-create-reply' );
 
+			// phpcs:disable WordPress.Security.NonceVerification
 			if ( empty( $_POST['fmwp-reply'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
 			}
 
 			$reply_data = $_POST['fmwp-reply'];
+			// phpcs:enable WordPress.Security.NonceVerification
 
 			if ( empty( $reply_data['reply_id'] ) ) {
 				wp_send_json_error( __( 'Reply ID is invalid', 'forumwp' ) );
 			}
 
 			$reply_id = absint( $reply_data['reply_id'] );
-			$reply = get_post( $reply_id );
+			$reply    = get_post( $reply_id );
 			if ( ! FMWP()->user()->can_edit_reply( get_current_user_id(), $reply ) ) {
 				wp_send_json_error( __( 'You do not have the ability to edit this reply', 'forumwp' ) );
 			}
 
-			$errors = [];
+			$errors = array();
 			if ( empty( $reply_data['content'] ) ) {
-				$errors[] = [
-					'field'     => 'wp-fmwpreplycontent-wrap',
-					'message'   => __( 'Content is required', 'forumwp' ),
-				];
+				$errors[] = array(
+					'field'   => 'wp-fmwpreplycontent-wrap',
+					'message' => __( 'Content is required', 'forumwp' ),
+				);
 			}
 
 			if ( count( $errors ) ) {
-				wp_send_json_error( [ 'errors' => $errors ] );
+				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
-			do_action( 'fmwp_edit_reply_validation', $reply_data );
+			do_action( 'fmwp_edit_reply_validation', $reply_data, 'reply' );
 
-			$args = [
-				'reply_id'  => $reply_id,
-				'content'   => wp_kses_post( $reply_data['content'] ),
-			];
+			$args = array(
+				'reply_id' => $reply_id,
+				'content'  => wp_kses_post( $reply_data['content'] ),
+			);
 
 			if ( ! FMWP()->common()->reply()->edit( $args ) ) {
 				wp_send_json_error( __( 'Something is wrong with the data', 'forumwp' ) );
