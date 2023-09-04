@@ -3,8 +3,9 @@ namespace fmwp\common;
 
 
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
@@ -16,55 +17,55 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 	class Common {
 
 
-		var $origin_content = '';
+		public $origin_content = '';
 
 
-		var $users_mentioned;
+		public $users_mentioned;
 
 
 		/**
 		 * Common constructor.
 		 */
-		function __construct() {
+		public function __construct() {
 
 			//run hook for extensions init
-			add_action( 'plugins_loaded', [ &$this, 'on_plugins_loaded' ], -19 );
+			add_action( 'plugins_loaded', array( &$this, 'on_plugins_loaded' ), -19 );
 
 			// loading modules when forumwp is loaded
-			add_action( 'forumwp_loaded', [ FMWP()->modules(), 'load_modules' ], 1 );
+			add_action( 'forumwp_loaded', array( FMWP()->modules(), 'load_modules' ), 1 );
 
-			add_action( 'init', [ $this, 'init' ], 0 );
+			add_action( 'init', array( $this, 'init' ), 0 );
 
-			add_action( 'admin_bar_menu', [ &$this, 'toolbar_links' ], 999, 1 );
-			add_action( 'admin_bar_menu', [ &$this, 'new_cpt_links' ], 999, 1 );
+			add_action( 'admin_bar_menu', array( &$this, 'toolbar_links' ), 999, 1 );
+			add_action( 'admin_bar_menu', array( &$this, 'new_cpt_links' ), 999, 1 );
 
-			add_filter( 'insert_user_meta', [ &$this, 'update_user_permalink' ], 10, 3 );
+			add_filter( 'insert_user_meta', array( &$this, 'update_user_permalink' ), 10, 3 );
 
-			add_action( 'delete_post', [ &$this, 'delete_sub_posts' ], 10, 2 );
+			add_action( 'delete_post', array( &$this, 'delete_sub_posts' ), 10, 2 );
 
-			add_filter( 'wp_insert_post_data', [ &$this, 'insert_post_data' ], 10, 3 );
-			add_action( 'save_post', [ &$this, 'update_origin_content' ], 10, 3 );
+			add_filter( 'wp_insert_post_data', array( &$this, 'insert_post_data' ), 10, 3 );
+			add_action( 'save_post', array( &$this, 'update_origin_content' ), 10, 3 );
 
-			add_action( 'save_post', [ &$this, 'mention_notification' ], 999998, 3 );
+			add_action( 'save_post', array( &$this, 'mention_notification' ), 999998, 3 );
 
-			add_filter( 'fmwp_sanitize_option_value', [ &$this, 'sanitize_option_value' ], 10, 3 );
+			add_filter( 'fmwp_sanitize_option_value', array( &$this, 'sanitize_option_value' ), 10, 3 );
 
-			add_filter( 'pre_get_posts', [ &$this, 'exclude_private_topics_replies' ] );
+			add_filter( 'pre_get_posts', array( &$this, 'exclude_private_topics_replies' ) );
 
-			add_action( 'fmwp_create_topic_validation', function( $request ){
-				$this->fmwp_check_banned_words( $request['content'],$request['title'],'topic');
+			add_action( 'fmwp_create_topic_validation', function( $request ) {
+				$this->fmwp_check_banned_words( $request['content'],$request['title'],'topic' );
 			});
-			
-			add_action( 'fmwp_edit_topic_validation', function( $request ){
-				$this->fmwp_check_banned_words( $request['content'],$request['title'],'topic');
+
+			add_action( 'fmwp_edit_topic_validation', function( $request ) {
+				$this->fmwp_check_banned_words( $request['content'],$request['title'],'topic' );
 			});
-			
-			add_action( 'fmwp_create_reply_validation', function( $request ){
-				$this->fmwp_check_banned_words( $request['content'],'reply');
+
+			add_action( 'fmwp_create_reply_validation', function( $request ) {
+				$this->fmwp_check_banned_words( $request['content'],'reply' );
 			});
-			
+
 			add_action( 'fmwp_edit_reply_validation', function( $request ){
-				$this->fmwp_check_banned_words( $request['content'],'reply');
+				$this->fmwp_check_banned_words( $request['content'],'reply' );
 			});
 		}
 
@@ -78,40 +79,35 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 *
 		 * @return string
 		 */
-		function fmwp_check_banned_words( $content = null, $title = null, $type = 'topic'){
+		public function fmwp_check_banned_words( $content = null, $title = null, $type = 'topic' ) {
+			$words = FMWP()->options()->get( 'words_filter' );
 
-			$words = FMWP()->options()->get('words_filter');
-		
-			if( $words ){
-				$words = explode( '|', $words );
+			if ( $words ) {
+				$words = explode( PHP_EOL, $words );
 			}
-		
-			if( $type == 'reply' ){
-				$updated = str_ireplace( $words,'**banned**', $content );
-				$pos = strpos( $updated, '**banned**' );
-				if ($pos !== false ) {
+			$words = array_map( 'trim', $words );
+
+			if ( 'reply' === $type ) {
+				$updated = str_ireplace( $words, '**banned**', $content );
+				$pos     = strpos( $updated, '**banned**' );
+				if ( false !== $pos ) {
 					wp_send_json_error( __( 'You are using banned word in your reply', 'forumwp' ) );
 				}
-			}else{
-		
-				$updated_content = str_ireplace( $words,'**banned**', $content );
-				$updated_title = str_ireplace( $words,'**banned**', $title );
-				$pos_content = strpos( $updated_content, '**banned**' );
-				$pos_title = strpos( $updated_title, '**banned**' );
-		
-				if ($pos_title !== false ) {
+			} else {
+				$updated_content = str_ireplace( $words, '**banned**', $content );
+				$updated_title   = str_ireplace( $words, '**banned**', $title );
+				$pos_content     = strpos( $updated_content, '**banned**' );
+				$pos_title       = strpos( $updated_title, '**banned**' );
+
+				if ( false !== $pos_title ) {
 					wp_send_json_error( __( 'You are using banned word in your title', 'forumwp' ) );
 				}
-		
-				if ($pos_content !== false ) {
+
+				if ( false !== $pos_content ) {
 					wp_send_json_error( __( 'You are using banned word in your content', 'forumwp' ) );
 				}
-		
-		
 			}
-		
 		}
-
 
 
 		/**

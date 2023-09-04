@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Options' ) ) {
@@ -19,25 +20,25 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		/**
 		 * @var array
 		 */
-		var $options = [];
+		public $options = array();
 
 
 		/**
 		 * @var array
 		 */
-		var $pages = [];
+		public $pages = array();
 
 
 		/**
 		 * @var array
 		 */
-		var $variables = [];
+		public $variables = array();
 
 
 		/**
 		 * Options constructor.
 		 */
-		function __construct() {
+		public function __construct() {
 			$this->init();
 			$this->init_pages();
 		}
@@ -46,15 +47,15 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		/**
 		 * Set variables
 		 */
-		function init() {
-			$this->options = get_option( 'fmwp_options', [] );
+		public function init() {
+			$this->options = get_option( 'fmwp_options', array() );
 		}
 
 
 		/**
 		 * Set variables
 		 */
-		function init_pages() {
+		public function init_pages() {
 			$core_pages = array_keys( FMWP()->config()->get( 'core_pages' ) );
 			if ( ! empty( $core_pages ) ) {
 				foreach ( $core_pages as $page_key ) {
@@ -70,7 +71,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * @param string $option_id
 		 * @return mixed
 		 */
-		function get( $option_id ) {
+		public function get( $option_id ) {
 			if ( isset( $this->options[ $option_id ] ) ) {
 				return apply_filters( "fmwp_get_option_filter__{$option_id}", $this->options[ $option_id ] );
 			}
@@ -95,7 +96,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function get_key( $option ) {
+		public function get_key( $option ) {
 			return apply_filters( 'fmwp_options_key', "fmwp_{$option}", $option );
 		}
 
@@ -106,7 +107,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * @param string $option_id
 		 * @param mixed $value
 		 */
-		function update( $option_id, $value ) {
+		public function update( $option_id, $value ) {
 			$this->options[ $option_id ] = $value;
 			update_option( 'fmwp_options', $this->options );
 		}
@@ -118,7 +119,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * @param array $settings
 		 * @return array
 		 */
-		function sanitize( $settings ) {
+		public function sanitize( $settings ) {
 			foreach ( $settings as $key => &$value ) {
 				switch ( $key ) {
 					default:
@@ -159,6 +160,9 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 					case 'mail_from_addr':
 						$value = sanitize_email( $value );
 						break;
+					case 'words_filter':
+						$value = sanitize_textarea_field( $value );
+						break;
 				}
 			}
 
@@ -171,7 +175,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 *
 		 * @param $option_id
 		 */
-		function remove( $option_id ) {
+		public function remove( $option_id ) {
 			if ( ! empty( $this->options[ $option_id ] ) ) {
 				unset( $this->options[ $option_id ] );
 			}
@@ -186,7 +190,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * @param $option_id
 		 * @return bool
 		 */
-		function get_default( $option_id ) {
+		public function get_default( $option_id ) {
 			$settings_defaults = FMWP()->config()->get( 'defaults' );
 			if ( ! isset( $settings_defaults[ $option_id ] ) ) {
 				return false;
@@ -201,9 +205,9 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 *
 		 * @return mixed
 		 */
-		function get_variable( $key ) {
+		public function get_variable( $key ) {
 			$variables = FMWP()->config()->get( 'variables' );
-			$value = isset( $variables[ $key ] ) ? $variables[ $key ] : null;
+			$value     = isset( $variables[ $key ] ) ? $variables[ $key ] : null;
 
 			return apply_filters( 'fmwp_get_variable', $value, $key );
 		}
@@ -214,16 +218,16 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 *
 		 * @param array $defaults
 		 */
-		function set_defaults( $defaults ) {
+		public function set_defaults( $defaults ) {
 			$need_update = false;
-			$options = get_option( 'fmwp_options', [] );
+			$options     = get_option( 'fmwp_options', array() );
 
 			if ( ! empty( $defaults ) ) {
 				foreach ( $defaults as $key => $value ) {
 					//set new options to default
 					if ( ! isset( $options[ $key ] ) ) {
 						$options[ $key ] = $value;
-						$need_update = true;
+						$need_update     = true;
 					}
 				}
 			}
@@ -242,7 +246,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 *
 		 * @return bool
 		 */
-		function are_pages_installed() {
+		public function are_pages_installed() {
 			$installed = true;
 
 			if ( empty( $this->pages ) ) {
