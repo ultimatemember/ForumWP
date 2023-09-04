@@ -406,6 +406,13 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'label'     => __( 'Logout Redirect', 'forumwp' ),
 									'helptip'   => __( 'If empty user will be redirected to the Login page.', 'forumwp' ),
 								],
+								[
+									'id'        => 'words_filter',
+									'type'      => 'textarea',
+									'size'      => 'fmwp-medium-field',
+									'label'     => __( 'Prevent Words', 'forumwp' ),
+									'helptip'   => __( 'Prevent adding unwanted words on topics and replies. Example: word1|word2|word3', 'forumwp' ),
+								],
 							],
 						],
 						'forums'            => [

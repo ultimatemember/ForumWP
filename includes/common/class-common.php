@@ -50,6 +50,66 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_filter( 'fmwp_sanitize_option_value', [ &$this, 'sanitize_option_value' ], 10, 3 );
 
 			add_filter( 'pre_get_posts', [ &$this, 'exclude_private_topics_replies' ] );
+
+			add_action( 'fmwp_create_topic_validation', function( $request ){
+				$this->fmwp_check_banned_words( $request['content'],$request['title'],'topic');
+			});
+			
+			add_action( 'fmwp_edit_topic_validation', function( $request ){
+				$this->fmwp_check_banned_words( $request['content'],$request['title'],'topic');
+			});
+			
+			add_action( 'fmwp_create_reply_validation', function( $request ){
+				$this->fmwp_check_banned_words( $request['content'],'reply');
+			});
+			
+			add_action( 'fmwp_edit_reply_validation', function( $request ){
+				$this->fmwp_check_banned_words( $request['content'],'reply');
+			});
+		}
+
+
+
+
+		/**
+		 * @param string $content
+		 * @param string $title
+		 * @param string $type
+		 *
+		 * @return string
+		 */
+		function fmwp_check_banned_words( $content = null, $title = null, $type = 'topic'){
+
+			$words = FMWP()->options()->get('words_filter');
+		
+			if( $words ){
+				$words = explode( '|', $words );
+			}
+		
+			if( $type == 'reply' ){
+				$updated = str_ireplace( $words,'**banned**', $content );
+				$pos = strpos( $updated, '**banned**' );
+				if ($pos !== false ) {
+					wp_send_json_error( __( 'You are using banned word in your reply', 'forumwp' ) );
+				}
+			}else{
+		
+				$updated_content = str_ireplace( $words,'**banned**', $content );
+				$updated_title = str_ireplace( $words,'**banned**', $title );
+				$pos_content = strpos( $updated_content, '**banned**' );
+				$pos_title = strpos( $updated_title, '**banned**' );
+		
+				if ($pos_title !== false ) {
+					wp_send_json_error( __( 'You are using banned word in your title', 'forumwp' ) );
+				}
+		
+				if ($pos_content !== false ) {
+					wp_send_json_error( __( 'You are using banned word in your content', 'forumwp' ) );
+				}
+		
+		
+			}
+		
 		}
 
 

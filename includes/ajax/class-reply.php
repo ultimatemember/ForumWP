@@ -489,6 +489,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( sprintf( __( 'You cannot leave replies faster than %s seconds', 'forumwp' ), $reply_delay ) );
 			}
 
+			do_action( 'fmwp_create_reply_validation', $reply_data );
+
 			$args = [
 				'forum_id'  => $forum_id,
 				'topic_id'  => $topic_id,
@@ -585,6 +587,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			if ( count( $errors ) ) {
 				wp_send_json_error( [ 'errors' => $errors ] );
 			}
+
+			do_action( 'fmwp_edit_reply_validation', $reply_data );
 
 			$args = [
 				'reply_id'  => $reply_id,
