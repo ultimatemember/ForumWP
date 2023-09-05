@@ -178,32 +178,32 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 *
 		 * @return string
 		 */
-		function cpt_template_include( $template ) {
+		public function cpt_template_include( $template ) {
 			if ( FMWP()->is_forum_page() || FMWP()->is_topic_page() ) {
 				if ( ! wp_is_block_theme() ) {
 					$template       = get_template_directory() . DIRECTORY_SEPARATOR . 'page.php';
 					$child_template = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'page.php';
-					if ( file_exists($child_template) ) {
+					if ( file_exists( $child_template ) ) {
 						$template = $child_template;
 					}
 
 					// load index.php if page isn't found
-					if ( !file_exists($template) ) {
+					if ( ! file_exists( $template ) ) {
 						$template       = get_template_directory() . DIRECTORY_SEPARATOR . 'index.php';
 						$child_template = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'index.php';
-						if ( file_exists($child_template) ) {
+						if ( file_exists( $child_template ) ) {
 							$template = $child_template;
 						}
 					}
 
-					if ( !file_exists($template) ) {
+					if ( ! file_exists( $template ) ) {
 						return $template;
 					}
 				}
 
-				add_action( 'wp_head', [ &$this, 'on_wp_head_finish' ], 99999999 );
-				add_filter( 'the_content', [ &$this, 'cpt_content' ], 10, 1 );
-				add_filter( 'post_class', [ &$this, 'hidden_title_class' ], 10, 3 );
+				add_action( 'wp_head', array( &$this, 'on_wp_head_finish' ), 99999999 );
+				add_filter( 'the_content', array( &$this, 'cpt_content' ), 10, 1 );
+				add_filter( 'post_class', array( &$this, 'hidden_title_class' ), 10, 3 );
 			}
 
 			return apply_filters( 'fmwp_template_include', $template );
