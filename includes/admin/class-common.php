@@ -46,6 +46,7 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 			$this->actions_listener();
 			$this->notices();
 			$this->columns();
+			$this->site_health();
 		}
 
 
@@ -217,6 +218,20 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 			}
 
 			return FMWP()->classes['fmwp\admin\upgrade'];
+		}
+
+
+		/**
+		 * @since 2.0.3
+		 *
+		 * @return Site_Health()
+		 */
+		public function site_health() {
+			if ( empty( FMWP()->classes['fmwp\admin\site_health'] ) ) {
+				FMWP()->classes['fmwp\admin\site_health'] = new Site_Health();
+			}
+
+			return FMWP()->classes['fmwp\admin\site_health'];
 		}
 	}
 }
