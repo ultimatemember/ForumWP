@@ -152,7 +152,7 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 			);
 
 			foreach ( FMWP()->config()->get( 'email_notifications' ) as $key => $email ) {
-				if ( 1 === (int) FMWP()->options()->get( $key . '_on' ) ) {
+				if ( 1 === absint( FMWP()->options()->get( $key . '_on' ) ) ) {
 					$info['forumwp']['fields'] = array_merge(
 						$info['forumwp']['fields'],
 						array(
@@ -169,6 +169,24 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 				}
 			}
 
+			$modules      = array();
+			$module_plans = FMWP()->modules()->get_list();
+
+			foreach ( $module_plans['basic']['modules'] as $key => $module ) {
+				$key = str_replace( '-', '_', $key );
+				if ( 1 === absint( FMWP()->options()->get( 'module_' . $key . '_on' ) ) ) {
+					$modules[ $key ] = $module['title'];
+				}
+			}
+			foreach ( $module_plans['pro']['modules'] as $key => $module ) {
+				$key = str_replace( '-', '_', $key );
+				if ( 1 === absint( FMWP()->options()->get( 'module_' . $key . '_on' ) ) ) {
+					$modules[ $key ] = $module['title'];
+				}
+			}
+
+			$modules = implode( ', ', $modules );
+
 			$info['forumwp']['fields'] = array_merge(
 				$info['forumwp']['fields'],
 				array(
@@ -183,6 +201,10 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 					'uninstall-delete-settings' => array(
 						'label' => __( 'Delete settings on uninstall', 'forumwp' ),
 						'value' => FMWP()->options()->get( 'uninstall-delete-settings' ) ? $labels['yes'] : $labels['no'],
+					),
+					'modules'                   => array(
+						'label' => __( 'Active modules', 'forumwp' ),
+						'value' => $modules,
 					),
 				)
 			);
