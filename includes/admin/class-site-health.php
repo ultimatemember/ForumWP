@@ -136,7 +136,55 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 						'label' => __( 'Show user role tag on replies', 'forumwp' ),
 						'value' => FMWP()->options()->get( 'reply_user_role' ) ? $labels['yes'] : $labels['no'],
 					),
+					'admin_email'          => array(
+						'label' => __( 'Admin E-mail Address', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'admin_email' ),
+					),
+					'mail_from'            => array(
+						'label' => __( 'Mail appears from', 'forumwp' ),
+						'value' => stripslashes( JB()->options()->get( 'mail_from' ) ),
+					),
+					'mail_from_addr'       => array(
+						'label' => __( 'Mail appears from address', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'mail_from_addr' ),
+					),
 				),
+			);
+
+			foreach ( FMWP()->config()->get( 'email_notifications' ) as $key => $email ) {
+				if ( 1 === (int) FMWP()->options()->get( $key . '_on' ) ) {
+					$info['forumwp']['fields'] = array_merge(
+						$info['forumwp']['fields'],
+						array(
+							'email_' . $key       => array(
+								'label' => $email['title'] . __( ' Subject', 'forumwp' ),
+								'value' => FMWP()->options()->get( $key . '_sub' ),
+							),
+							'email_theme_' . $key => array(
+								'label' => __( 'Template ', 'forumwp' ) . $email['title'] . __( ' in theme?', 'forumwp' ),
+								'value' => '' !== locate_template( array( 'forumwp/emails/' . $key . '.php' ) ) ? $labels['yes'] : $labels['no'],
+							),
+						)
+					);
+				}
+			}
+
+			$info['forumwp']['fields'] = array_merge(
+				$info['forumwp']['fields'],
+				array(
+					'pro_license'               => array(
+						'label' => __( 'Pro License Key', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'pro_license' ) ? $labels['yes'] : $labels['no'],
+					),
+					'disable-fa-styles'         => array(
+						'label' => __( 'Disable FontAwesome styles', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'disable-fa-styles' ) ? $labels['yes'] : $labels['no'],
+					),
+					'uninstall-delete-settings' => array(
+						'label' => __( 'Delete settings on uninstall', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'uninstall-delete-settings' ) ? $labels['yes'] : $labels['no'],
+					),
+				)
 			);
 
 			return $info;
