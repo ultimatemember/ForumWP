@@ -27,11 +27,13 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 
 		public function debug_information( $info ) {
 			$labels = array(
-				'yes'     => __( 'Yes', 'jobboardwp' ),
-				'no'      => __( 'No', 'jobboardwp' ),
-				'all'     => __( 'All', 'jobboardwp' ),
-				'default' => __( 'Default', 'jobboardwp' ),
-				'nopages' => __( 'No predefined page', 'jobboardwp' ),
+				'yes'     => __( 'Yes', 'forumwp' ),
+				'no'      => __( 'No', 'forumwp' ),
+				'all'     => __( 'All', 'forumwp' ),
+				'default' => __( 'Default', 'forumwp' ),
+				'nolimit' => __( 'No limit', 'forumwp' ),
+				'none'    => __( 'None', 'forumwp' ),
+				'nopages' => __( 'No predefined page', 'forumwp' ),
 			);
 
 			$pages_array = array();
@@ -43,22 +45,96 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 			/**
 			 * Filters Page settings array on Site Health screen.
 			 *
-			 * @since 1.2.1
-			 * @hook jb_debug_information_pages
+			 * @since 2.0.3
+			 * @hook fmwp_debug_information_pages
 			 *
-			 * @param {array} $pages JobBoardWP Pages list in the format: {Predefined page title} => "{Assigned WordPress Page title} (ID# {Page ID}) | {Page permalink}"
+			 * @param {array} $pages ForumWP Pages list in the format: {Predefined page title} => "{Assigned WordPress Page title} (ID# {Page ID}) | {Page permalink}"
 			 *
-			 * @return {array} JobBoardWP Pages list.
+			 * @return {array} ForumWP Pages list.
 			 */
 			$pages = apply_filters( 'fmwp_debug_information_pages', $pages_array );
+
+			$roles = FMWP()->config()->get( 'custom_roles' );
+
+			$order_options = array(
+				'date_desc'  => __( 'Newest to Oldest', 'forumwp' ),
+				'date_asc'   => __( 'Oldest to Newest', 'forumwp' ),
+				'order_desc' => __( 'Most Priority', 'forumwp' ),
+				'order_asc'  => __( 'Lower Priority', 'forumwp' ),
+			);
+
+			$delete_options = array(
+				'sub_delete'   => __( 'Delete all sub replies', 'forumwp' ),
+				'change_level' => __( 'Change sub replies\' level', 'forumwp' ),
+			);
 
 			$info['forumwp'] = array(
 				'label'       => __( 'ForumWP', 'forumwp' ),
 				'description' => __( 'This debug information about ForumWP plugin.', 'forumwp' ),
 				'fields'      => array(
-					'predefined-pages' => array(
+					'predefined_pages'     => array(
 						'label' => __( 'Pages', 'forumwp' ),
 						'value' => $pages,
+					),
+					'default_role'         => array(
+						'label' => __( 'Default Role', 'forumwp' ),
+						'value' => $roles[ FMWP()->options()->get( 'default_role' ) ],
+					),
+					'raw_html_enabled'     => array(
+						'label' => __( 'Enable raw HTML in topic/reply content', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'raw_html_enabled' ) ? $labels['yes'] : $labels['no'],
+					),
+					'login_redirect'       => array(
+						'label' => __( 'Login Redirect', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'login_redirect' ),
+					),
+					'register_redirect'    => array(
+						'label' => __( 'Registration Redirect', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'register_redirect' ),
+					),
+					'logout_redirect'      => array(
+						'label' => __( 'Logout Redirect', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'logout_redirect' ),
+					),
+					'forum_categories'     => array(
+						'label' => __( 'Forum categories', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'forum_categories' ) ? $labels['yes'] : $labels['no'],
+					),
+					'default_forum'        => array(
+						'label' => __( 'Default forum', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'default_forum' ) ? FMWP()->options()->get( 'default_forum' ) : $labels['none'],
+					),
+					'default_forums_order' => array(
+						'label' => __( 'Default forums order', 'forumwp' ),
+						'value' => $order_options[ FMWP()->options()->get( 'default_forums_order' ) ],
+					),
+					'topic_tags'           => array(
+						'label' => __( 'Topic Tags', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'topic_tags' ) ? $labels['yes'] : $labels['no'],
+					),
+					'topic_throttle'       => array(
+						'label' => __( 'Time between new topics (seconds)', 'forumwp' ),
+						'value' => ! empty( FMWP()->options()->get( 'topic_throttle' ) ) ? FMWP()->options()->get( 'topic_throttle' ) : $labels['nolimit'],
+					),
+					'show_forum'           => array(
+						'label' => __( 'Show forum title', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'show_forum' ) ? $labels['yes'] : $labels['no'],
+					),
+					'default_topics_order' => array(
+						'label' => __( 'Default topics order', 'forumwp' ),
+						'value' => $order_options[ FMWP()->options()->get( 'default_topics_order' ) ],
+					),
+					'reply_throttle'       => array(
+						'label' => __( 'Time between new replies', 'forumwp' ),
+						'value' => ! empty( FMWP()->options()->get( 'reply_throttle' ) ) ? FMWP()->options()->get( 'reply_throttle' ) : $labels['nolimit'],
+					),
+					'reply_delete'         => array(
+						'label' => __( 'Reply deletion: sub-reply action to take', 'forumwp' ),
+						'value' => $delete_options[ FMWP()->options()->get( 'reply_delete' ) ],
+					),
+					'reply_user_role'      => array(
+						'label' => __( 'Show user role tag on replies', 'forumwp' ),
+						'value' => FMWP()->options()->get( 'reply_user_role' ) ? $labels['yes'] : $labels['no'],
 					),
 				),
 			);
