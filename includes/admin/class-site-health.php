@@ -29,8 +29,6 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 			$labels = array(
 				'yes'     => __( 'Yes', 'forumwp' ),
 				'no'      => __( 'No', 'forumwp' ),
-				'all'     => __( 'All', 'forumwp' ),
-				'default' => __( 'Default', 'forumwp' ),
 				'nolimit' => __( 'No limit', 'forumwp' ),
 				'none'    => __( 'None', 'forumwp' ),
 				'nopages' => __( 'No predefined page', 'forumwp' ),
