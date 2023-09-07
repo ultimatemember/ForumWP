@@ -78,7 +78,7 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 					),
 					'default_role'         => array(
 						'label' => __( 'Default Role', 'forumwp' ),
-						'value' => $roles[ FMWP()->options()->get( 'default_role' ) ],
+						'value' => ! empty( FMWP()->options()->get( 'default_role' ) ) ? $roles[ FMWP()->options()->get( 'default_role' ) ] : '',
 					),
 					'raw_html_enabled'     => array(
 						'label' => __( 'Enable raw HTML in topic/reply content', 'forumwp' ),
@@ -106,7 +106,7 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 					),
 					'default_forums_order' => array(
 						'label' => __( 'Default forums order', 'forumwp' ),
-						'value' => $order_options[ FMWP()->options()->get( 'default_forums_order' ) ],
+						'value' => ! empty( FMWP()->options()->get( 'default_forums_order' ) ) ? $order_options[ FMWP()->options()->get( 'default_forums_order' ) ] : $order_options['date_desc'],
 					),
 					'topic_tags'           => array(
 						'label' => __( 'Topic Tags', 'forumwp' ),
@@ -122,7 +122,7 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 					),
 					'default_topics_order' => array(
 						'label' => __( 'Default topics order', 'forumwp' ),
-						'value' => $order_options[ FMWP()->options()->get( 'default_topics_order' ) ],
+						'value' => ! empty( FMWP()->options()->get( 'default_topics_order' ) ) ? $order_options[ FMWP()->options()->get( 'default_topics_order' ) ] : $order_options['date_desc'],
 					),
 					'reply_throttle'       => array(
 						'label' => __( 'Time between new replies', 'forumwp' ),
@@ -130,7 +130,7 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 					),
 					'reply_delete'         => array(
 						'label' => __( 'Reply deletion: sub-reply action to take', 'forumwp' ),
-						'value' => $delete_options[ FMWP()->options()->get( 'reply_delete' ) ],
+						'value' => ! empty( FMWP()->options()->get( 'reply_throttle' ) ) ? $delete_options[ FMWP()->options()->get( 'reply_delete' ) ] : $delete_options['sub_delete'],
 					),
 					'reply_user_role'      => array(
 						'label' => __( 'Show user role tag on replies', 'forumwp' ),
@@ -178,10 +178,13 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 					$modules[ $key ] = $module['title'];
 				}
 			}
-			foreach ( $module_plans['pro']['modules'] as $key => $module ) {
-				$key = str_replace( '-', '_', $key );
-				if ( 1 === absint( FMWP()->options()->get( 'module_' . $key . '_on' ) ) ) {
-					$modules[ $key ] = $module['title'];
+
+			if ( ! empty( $module_plans['pro']['modules'] ) ) {
+				foreach ( $module_plans['pro']['modules'] as $key => $module ) {
+					$key = str_replace( '-', '_', $key );
+					if ( 1 === absint( FMWP()->options()->get( 'module_' . $key . '_on' ) ) ) {
+						$modules[ $key ] = $module['title'];
+					}
 				}
 			}
 
