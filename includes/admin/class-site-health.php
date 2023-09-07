@@ -190,10 +190,6 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 			$info['forumwp']['fields'] = array_merge(
 				$info['forumwp']['fields'],
 				array(
-					'pro_license'               => array(
-						'label' => __( 'Pro License Key', 'forumwp' ),
-						'value' => FMWP()->options()->get( 'pro_license' ) ? $labels['yes'] : $labels['no'],
-					),
 					'disable-fa-styles'         => array(
 						'label' => __( 'Disable FontAwesome styles', 'forumwp' ),
 						'value' => FMWP()->options()->get( 'disable-fa-styles' ) ? $labels['yes'] : $labels['no'],
