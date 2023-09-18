@@ -1,7 +1,22 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
+<?php
+/**
+ * Template for the forum page
+ *
+ * This template can be overridden by copying it to yourtheme/forumdwp/forum.php
+ *
+ * Page: "Forum"
+ *
+ * @version 2.0.3
+ *
+ * @var array $fmwp_forum
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 $forum_id = $fmwp_forum['id'];
-$forum = get_post( $forum_id );
+$forum    = get_post( $forum_id );
 
 if ( post_password_required( $forum ) ) {
 
