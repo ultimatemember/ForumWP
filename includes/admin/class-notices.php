@@ -43,6 +43,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			$this->need_upgrade();
 			$this->permalink_conflict();
 			$this->show_update_messages();
+			$this->template_version();
 
 			do_action( 'fmwp_admin_create_notices' );
 		}
@@ -140,6 +141,37 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 						20
 					);
 				}
+			}
+		}
+
+
+		/**
+		 * Check Templates Versions notice
+		 */
+		public function template_version() {
+			if ( true === (bool) get_option( 'fmwp_override_templates_outdated' ) ) {
+				$link = admin_url( 'admin.php?page=forumwp-settings&tab=override_templates' );
+				ob_start();
+				?>
+
+				<p>
+					<?php
+					// translators: %s override templates page link.
+					echo wp_kses_post( sprintf( __( 'Your templates are out of date. Please visit <a href="%s">override templates status page</a> and update templates.', 'forumwp' ), $link ) );
+					?>
+				</p>
+
+				<?php
+				$message = ob_get_clean();
+				$this->add(
+					'fmwp_override_templates_notice',
+					array(
+						'class'       => 'error',
+						'message'     => $message,
+						'dismissible' => false,
+					),
+					10
+				);
 			}
 		}
 
