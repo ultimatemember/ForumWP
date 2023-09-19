@@ -1,10 +1,28 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php
+/**
+ * Template for the single reply JS template
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/js/single-reply.php
+ *
+ * @version 2.0.3
+ *
+ * @var array $fmwp_js_forum_row
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 
 <script type="text/html" id="tmpl-fmwp-parent-reply">
-	<?php FMWP()->get_template_part( 'js/reply-row', [
-		'item'          => 'data',
-		'actions'       => 'edit',
-		'show_footer'   => true,
-		'topic_id'      => ! empty( $fmwp_js_single_reply['topic_id'] ) ? $fmwp_js_single_reply['topic_id'] : false,
-	] ); ?>
+	<?php
+	FMWP()->get_template_part(
+		'js/reply-row',
+		array(
+			'item'        => 'data',
+			'actions'     => 'edit',
+			'show_footer' => true,
+			'topic_id'    => ! empty( $fmwp_js_single_reply['topic_id'] ) ? $fmwp_js_single_reply['topic_id'] : false,
+		)
+	);
+	?>
 </script>

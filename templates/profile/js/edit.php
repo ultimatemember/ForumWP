@@ -1,4 +1,15 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php
+/**
+ * Template for the topics list JS template
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/profile/js/edit.php
+ *
+ * @version 2.0.3
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 
 <script type="text/html" id="tmpl-fmwp-profile-edit">
 	<?php FMWP()->get_template_part( 'profile/edit-form' ); ?>

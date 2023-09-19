@@ -1,16 +1,30 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
+<?php
+/**
+ * Template for the login
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/login.php
+ *
+ * @version 2.0.3
+ *
+ * @var array $fmwp_login
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 $redirect = ! empty( $fmwp_login['redirect'] ) ? $fmwp_login['redirect'] : ''; ?>
 
 <div id="fmwp-login-form-wrapper" class="fmwp">
 
-	<?php if ( isset( $_GET['login'] ) && 'failed' === $_GET['login'] ) { ?>
+	<?php if ( isset( $_GET['login'] ) && 'failed' === $_GET['login'] ) { // phpcs:ignore WordPress.Security.NonceVerification ?>
 		<span id="fmwp-login-form-notice">
-			<?php _e( 'Invalid username, email address or incorrect password.', 'forumwp' ) ?>
+			<?php esc_html_e( 'Invalid username, email address or incorrect password.', 'forumwp' ); ?>
 		</span>
-	<?php }
+		<?php
+	}
 
-	$login_args = [
+	$login_args = array(
 		'echo'           => false,
 		'remember'       => true,
 		'redirect'       => $redirect,
@@ -25,13 +39,14 @@ $redirect = ! empty( $fmwp_login['redirect'] ) ? $fmwp_login['redirect'] : ''; ?
 		'label_log_in'   => __( 'Log In', 'forumwp' ),
 		'value_username' => '',
 		'value_remember' => false,
-	];
+	);
 
-	echo wp_login_form( $login_args ); ?>
+	echo wp_login_form( $login_args );
+	?>
 
 	<span id="fmwp-rp-link">
-		<a href="<?php echo wp_lostpassword_url( get_permalink() ) ?>" title="<?php esc_attr_e( 'Forgot Password?', 'forumwp' ) ?>">
-			<?php _e( 'Forgot Password?', 'forumwp' ) ?>
+		<a href="<?php echo wp_lostpassword_url( get_permalink() ); ?>" title="<?php esc_attr_e( 'Forgot Password?', 'forumwp' ); ?>">
+			<?php esc_html_e( 'Forgot Password?', 'forumwp' ); ?>
 		</a>
 	</span>
 	<div class="clear"></div>
