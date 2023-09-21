@@ -190,19 +190,19 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 		 *
 		 * @since 2.0
 		 */
-		function wrong_settings() {
+		public function wrong_settings() {
 			global $pagenow;
 
-			if ( 'admin.php' == $pagenow && isset( $_GET['page'] ) && 'forumwp-settings' == $_GET['page'] ) {
+			if ( 'admin.php' === $pagenow && isset( $_GET['page'] ) && 'forumwp-settings' === $_GET['page'] ) {
 				$current_tab = empty( $_GET['tab'] ) ? '' : sanitize_key( urldecode( $_GET['tab'] ) );
 				$current_subtab = empty( $_GET['section'] ) ? '' : sanitize_key( urldecode( $_GET['section'] ) );
 
 				$settings_struct = FMWP()->admin()->settings()->get_settings( $current_tab, $current_subtab );
-				$custom_section = FMWP()->admin()->settings()->section_is_custom( $current_tab, $current_subtab );
+				$custom_section  = FMWP()->admin()->settings()->section_is_custom( $current_tab, $current_subtab );
 
 				if ( ! $custom_section && empty( $settings_struct ) ) {
-					wp_redirect( add_query_arg( [ 'page' => 'forumwp-settings' ], admin_url( 'admin.php' ) ) );
-					exit;
+					wp_safe_redirect( add_query_arg( array( 'page' => 'forumwp-settings' ), admin_url( 'admin.php' ) ) );
+					exit();
 				} else {
 					//remove extra query arg for Email list table
 					$email_key = empty( $_GET['email'] ) ? '' : sanitize_key( urldecode( $_GET['email'] ) );
@@ -210,8 +210,8 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 
 					if ( empty( $email_key ) || empty( $email_notifications[ $email_key ] ) ) {
 						if ( ! empty( $_GET['_wp_http_referer'] ) ) {
-							wp_redirect( remove_query_arg( [ '_wp_http_referer', '_wpnonce' ], wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
-							exit;
+							wp_safe_redirect( remove_query_arg( array( '_wp_http_referer', '_wpnonce' ), wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
+							exit();
 						}
 					}
 				}
