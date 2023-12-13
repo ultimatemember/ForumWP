@@ -20,7 +20,7 @@ $actions = isset( $fmwp_js_forum_row['actions'] ) ? $fmwp_js_forum_row['actions'
 				</a>
 			<# } #>
 
-			<div class="fmwp-forum-data<# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #>">
+			<div class="fmwp-forum-data<# if ( ! <?php echo $item; ?>.thumbnail ) { #><# if ( ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #><# } #>">
 
 				<span class="fmwp-forum-first-line">
 					<span class="fmwp-forum-title-line">
@@ -54,7 +54,7 @@ $actions = isset( $fmwp_js_forum_row['actions'] ) ? $fmwp_js_forum_row['actions'
 			</div>
 		</div>
 
-		<div class="fmwp-forum-row-line fmwp-forum-statistics-data<# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #>">
+		<div class="fmwp-forum-row-line fmwp-forum-statistics-data<# if ( ! <?php echo $item; ?>.thumbnail ) { #><# if ( ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #><# } #>">
 			<div class="fmwp-forum-topics" title="{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?>">
 				<span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?></span>
 				<span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.topics}}}</span>
