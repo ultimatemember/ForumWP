@@ -1,9 +1,9 @@
 <?php
 namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
@@ -26,6 +26,29 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * Mail constructor.
 		 */
 		function __construct() {
+		}
+
+		public function get_public_emails() {
+			$globally_enabled_emails = array();
+			$email_notifications     = FMWP()->config()->get( 'email_notifications' );
+			if ( ! empty( $email_notifications ) && is_array( $email_notifications ) ) {
+				foreach ( $email_notifications as $email_key => $email_notification ) {
+					if ( ! array_key_exists( 'recipient', $email_notification ) || 'user' !== $email_notification['recipient'] ) {
+						continue;
+					}
+					$email_enabled_globally = FMWP()->options()->get( $email_key . '_on' );
+					if ( ! $email_enabled_globally ) {
+						continue;
+					}
+
+					$globally_enabled_emails[ $email_key ] = array(
+						'title'       => $email_notification['title'],
+						'description' => $email_notification['description'],
+					);
+				}
+			}
+
+			return $globally_enabled_emails;
 		}
 
 
@@ -238,8 +261,13 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @param null $template
 		 * @param array $args
 		 */
-		function send( $email, $template, $args = [] ) {
+		public function send( $email, $template, $args = () ) {
 			if ( ! is_email( $email ) ) {
+				return;
+			}
+
+			$email_notifications = FMWP()->config()->get( 'email_notifications' );
+			if ( ! array_key_exists( $template, $email_notifications ) ) {
 				return;
 			}
 
@@ -250,6 +278,17 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			$disable = apply_filters( 'fmwp_disable_email_notification_by_hook', false, $email, $template, $args );
 			if ( $disable ) {
 				return;
+			}
+
+			if ( array_key_exists( 'recipient', $email_notifications[ $template ] ) && 'user' === $email_notifications[ $template ]['recipient'] ) {
+				if ( empty( $args['recipient_id'] ) ) {
+					return;
+				}
+
+				$usermeta = get_user_meta( $args['recipient_id'], 'fmwp_enabled_' . $template . '_notification', true );
+				if ( empty( $usermeta ) ) {
+					return;
+				}
 			}
 
 			$attachments = null;

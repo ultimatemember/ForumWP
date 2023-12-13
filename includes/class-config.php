@@ -1,9 +1,9 @@
 <?php
 namespace fmwp;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\Config' ) ) {
 

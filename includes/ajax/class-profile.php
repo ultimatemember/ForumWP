@@ -22,11 +22,10 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 		function __construct() {
 		}
 
-
 		/**
 		 *
 		 */
-		function get_tab_content() {
+		public function get_tab_content() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			if ( empty( $_POST['tab'] ) ) {

@@ -8,7 +8,7 @@
 @import "topics-wrapper"
 @import "replies-wrapper"
 
-$tabs: ( 'topics', 'replies', 'edit' )
+$tabs: ( 'topics', 'replies', 'edit', 'notifications' )
 $subtabs_arr: ()
 
 =tabs-css
@@ -319,3 +319,14 @@ body.#{$prefix}page-profile
       .#{$profile}mobile
         +topics-wrapper-mobile
         +forums-wrapper-mobile
+
+.fmwp ##{$prefix}profile-notifications
+  .#{$prefix}form-row
+    &.#{$prefix}field-checkbox-type
+      flex-direction: row
+      .#{$prefix}form-row-label
+        width: 70%
+        &:after
+          content: ''
+      .#{$prefix}form-field-content
+        width: calc( 30% - 10px)

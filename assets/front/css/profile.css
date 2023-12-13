@@ -200,6 +200,8 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
       display: flex; }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content[data-active_tab="edit"] .fmwp-profile-edit-content {
       display: flex; }
+    body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content[data-active_tab="notifications"] .fmwp-profile-notifications-content {
+      display: flex; }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-ajax-loading {
       display: none; }
   body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-submenu {
@@ -1038,6 +1040,8 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
         display: flex; }
       body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content[data-active_tab="edit"] .fmwp-profile-edit-content {
         display: flex; }
+      body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content[data-active_tab="notifications"] .fmwp-profile-notifications-content {
+        display: flex; }
       body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content .fmwp-reply-row .fmwp-reply-base .fmwp-reply-avatar {
         width: 40px;
         margin-right: 10px; }
@@ -1195,3 +1199,12 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
           body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-profile-mobile .fmwp-forums-wrapper .fmwp-forum-row .fmwp-forum-row-lines .fmwp-forum-row-line.fmwp-forum-statistics-data .fmwp-forum-last-upgrade {
             margin: 0;
             width: auto; }
+
+.fmwp #fmwp-profile-notifications .fmwp-form-row.fmwp-field-checkbox-type {
+  flex-direction: row; }
+  .fmwp #fmwp-profile-notifications .fmwp-form-row.fmwp-field-checkbox-type .fmwp-form-row-label {
+    width: 70%; }
+    .fmwp #fmwp-profile-notifications .fmwp-form-row.fmwp-field-checkbox-type .fmwp-form-row-label:after {
+      content: ''; }
+  .fmwp #fmwp-profile-notifications .fmwp-form-row.fmwp-field-checkbox-type .fmwp-form-field-content {
+    width: calc( 30% - 10px); }
