@@ -1,5 +1,7 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
-
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'FMWP' ) ) {
 
@@ -21,13 +23,13 @@ if ( ! class_exists( 'FMWP' ) ) {
 		/**
 		 * @var FMWP the single instance of the class
 		 */
-		protected static $instance = null;
+		protected static $instance;
 
 
 		/**
 		 * @var array all plugin's classes
 		 */
-		public $classes = [];
+		public $classes = array();
 
 
 		/**
@@ -40,7 +42,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 * @see FMWP()
 		 * @return FMWP - Main instance
 		 */
-		static public function instance() {
+		public static function instance() {
 			if ( is_null( self::$instance ) ) {
 				self::$instance = new self();
 				self::$instance->_fmwp_construct();
