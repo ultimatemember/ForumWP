@@ -163,13 +163,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 						$single_template = $custom_template;
 					}
 				} else {
-					add_filter( 'template_include', [ &$this, 'cpt_template_include' ], 10, 1 );
+					add_filter( 'template_include', array( &$this, 'cpt_template_include' ) );
 				}
 			}
 
 			return $single_template;
 		}
-
 
 		/**
 		 * If it's forum or topic individual page loading by default Page template from theme
@@ -178,35 +177,36 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 *
 		 * @return string
 		 */
-		function cpt_template_include( $template ) {
+		public function cpt_template_include( $template ) {
 			if ( FMWP()->is_forum_page() || FMWP()->is_topic_page() ) {
-				$template = get_template_directory() . DIRECTORY_SEPARATOR . 'page.php';
-				$child_template = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'page.php';
-				if ( file_exists( $child_template ) ) {
-					$template = $child_template;
-				}
-
-				// load index.php if page isn't found
-				if ( ! file_exists( $template ) ) {
-					$template = get_template_directory() . DIRECTORY_SEPARATOR . 'index.php';
-					$child_template = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'index.php';
+				if ( ! wp_is_block_theme() ) {
+					$t              = get_template_directory() . DIRECTORY_SEPARATOR . 'page.php';
+					$child_template = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'page.php';
 					if ( file_exists( $child_template ) ) {
-						$template = $child_template;
+						$t = $child_template;
+					}
+
+					// load index.php if page isn't found
+					if ( ! file_exists( $t ) ) {
+						$t              = get_template_directory() . DIRECTORY_SEPARATOR . 'index.php';
+						$child_template = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'index.php';
+						if ( file_exists( $child_template ) ) {
+							$template = $t;
+						}
+					}
+
+					if ( ! file_exists( $t ) ) {
+						return $template;
 					}
 				}
 
-				if ( ! file_exists( $template ) ) {
-					return $template;
-				}
-
-				add_action( 'wp_head', [ &$this, 'on_wp_head_finish' ], 99999999 );
-				add_filter( 'the_content', [ &$this, 'cpt_content' ], 10, 1 );
-				add_filter( 'post_class', [ &$this, 'hidden_title_class' ], 10, 3 );
+				add_action( 'wp_head', array( &$this, 'on_wp_head_finish' ), 99999999 );
+				add_filter( 'the_content', array( &$this, 'cpt_content' ) );
+				add_filter( 'post_class', array( &$this, 'hidden_title_class' ), 10, 3 );
 			}
 
 			return apply_filters( 'fmwp_template_include', $template );
 		}
-
 
 		/**
 		 * Add hidden class if users need to add some custom CSS on page template to hide a header when title is hidden
@@ -230,7 +230,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			add_filter( 'the_title', [ $this, 'clear_title' ], 10, 2 );
 		}
 
-
 		/**
 		 * Return empty title
 		 * @param $title
@@ -238,16 +237,15 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 *
 		 * @return string
 		 */
-		function clear_title( $title, $post_id ) {
+		public function clear_title( $title, $post_id ) {
 			$post = get_post( $post_id );
 
-			if ( $post->post_type == 'fmwp_forum' || $post->post_type == 'fmwp_topic' ) {
+			if ( in_array( $post->post_type, array( 'fmwp_forum', 'fmwp_topic' ), true ) ) {
 				$title = '';
 			}
 
 			return $title;
 		}
-
 
 		/**
 		 * Set default content of the forum and topic page
@@ -256,7 +254,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 *
 		 * @return string
 		 */
-		function cpt_content( $content ) {
+		public function cpt_content( $content ) {
 			global $post;
 
 			remove_filter( 'the_title', [ $this, 'clear_title' ] );
@@ -275,7 +273,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			return $content;
 		}
-
 
 		/**
 		 * Replace query if load permalink of Topic Tag or Forum Category
@@ -306,7 +303,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				add_filter( 'the_content', [ &$this, 'tax_content' ], 10, 1 );
 				add_filter( 'post_class', [ &$this, 'tax_class' ], 10, 3 );
 			}
-
 
 			if ( ! empty( $query_request['fmwp_topic_tag'] ) ) {
 				$topics_page_id = FMWP()->common()->get_preset_page_id( 'topics' );
