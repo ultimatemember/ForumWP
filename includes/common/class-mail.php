@@ -261,7 +261,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @param null $template
 		 * @param array $args
 		 */
-		public function send( $email, $template, $args = () ) {
+		public function send( $email, $template, $args = array() ) {
 			if ( ! is_email( $email ) ) {
 				return;
 			}
