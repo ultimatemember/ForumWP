@@ -35,17 +35,18 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 * On logout action
 		 */
 		public function logout() {
-			$login_url = FMWP()->common()->get_preset_page_link( 'login' );
+			$login_url       = FMWP()->common()->get_preset_page_link( 'login' );
 			$logout_redirect = FMWP()->options()->get( 'logout_redirect' );
 
 			// if empty 'logout_redirect' option then redirect to login page
 			$baseurl = ! empty( $logout_redirect ) ? $logout_redirect : $login_url;
 
-			$redirect_url = add_query_arg( [ 'logout' => 'success' ], $baseurl );
+			$redirect_url = add_query_arg( array( 'logout' => 'success' ), $baseurl );
 
 			$redirect_url = apply_filters( 'fmwp_logout_redirect_url', $redirect_url, $baseurl );
 
-			exit( wp_redirect( $redirect_url ) );
+			wp_safe_redirect( $redirect_url );
+			exit();
 		}
 
 
@@ -81,9 +82,10 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 			if ( isset( $_SERVER['HTTP_REFERER'] ) ) {
 				$postid = url_to_postid( $_SERVER['HTTP_REFERER'] );
 
-				if ( ! empty( $postid ) && $postid == FMWP()->common()->get_preset_page_id( 'login' ) ) {
-					$logout_link = add_query_arg( [ 'login' => 'failed' ], FMWP()->common()->get_preset_page_link( 'login' ) );
-					exit( wp_redirect( $logout_link ) );
+				if ( ! empty( $postid ) && FMWP()->common()->get_preset_page_id( 'login' ) === absint( $postid ) ) {
+					$logout_link = add_query_arg( array( 'login' => 'failed' ), FMWP()->common()->get_preset_page_link( 'login' ) );
+					wp_safe_redirect( $logout_link );
+					exit();
 				}
 			}
 		}
