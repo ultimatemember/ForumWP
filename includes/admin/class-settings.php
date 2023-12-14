@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\admin;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
@@ -19,20 +20,30 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		/**
 		 * @var array
 		 */
-		var $config;
+		public $config;
 
 
 		/**
 		 * Settings constructor.
 		 */
-		function __construct() {
-			add_action( 'forumwp_init', [ &$this, 'init' ] );
+		public function __construct() {
+			add_action( 'forumwp_init', array( &$this, 'init' ) );
 
-			add_action( 'current_screen', [ $this, 'conditional_includes' ] );
-			add_action( 'admin_init', [ $this, 'permalinks_save' ] );
+			add_action( 'current_screen', array( $this, 'conditional_includes' ) );
+			add_action( 'admin_init', array( $this, 'permalinks_save' ) );
 
-			add_action( 'fmwp_before_settings_email__content', [ $this, 'email_templates_list_table' ], 10 );
-			add_filter( 'fmwp_section_fields', [ $this, 'email_template_fields' ], 10, 3 );
+			add_action( 'fmwp_before_settings_email__content', array( $this, 'email_templates_list_table' ), 10 );
+			add_filter( 'fmwp_section_fields', array( $this, 'email_template_fields' ), 10, 3 );
+
+			add_action( 'plugins_loaded', array( $this, 'fmwp_check_template_version' ), 10 );
+			add_filter( 'fmwp_settings_custom_tabs', array( $this, 'add_custom_content_tab' ), 10 );
+			add_filter( 'fmwp_settings_section_override_templates__content', array( $this, 'override_templates_list_table' ), 10, 1 );
+		}
+
+
+		public function add_custom_content_tab( $custom_array ) {
+			$custom_array[] = 'override_templates';
+			return $custom_array;
 		}
 
 
@@ -530,6 +541,15 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					],
 				],
 			];
+
+			$this->config['override_templates'] = array(
+				'title'  => __( 'Override templates', 'forumwp' ),
+				'fields' => array(
+					array(
+						'type' => 'override_templates',
+					),
+				),
+			);
 		}
 
 
@@ -810,6 +830,212 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			], $email_key );
 
 			return $fields;
+		}
+
+
+		public function override_templates_list_table( $section_content ) {
+			$fmwp_check_version = get_transient( 'fmwp_check_template_versions' );
+			ob_start();
+			?>
+
+			<p class="description" style="margin: 20px 0 0 0;">
+				<a href="<?php echo esc_url( add_query_arg( 'fmwp_adm_action', 'check_templates_version' ) ); ?>" class="button" style="margin-right: 10px;">
+					<?php esc_html_e( 'Re-check templates', 'forumwp' ); ?>
+				</a>
+				<?php
+				if ( false !== $fmwp_check_version ) {
+					// translators: %s: Last checking templates time.
+					echo esc_html( sprintf( __( 'Last update: %s. You could re-check changes manually.', 'forumwp' ), wp_date( get_option( 'date_format', 'Y-m-d' ) . ' ' . get_option( 'time_format', 'H:i:s' ), $fmwp_check_version ) ) );
+				} else {
+					esc_html_e( 'Templates haven\'t check yet. You could check changes manually.', 'forumwp' );
+				}
+				?>
+			</p>
+			<p class="description" style="margin: 20px 0 0 0;">
+				<?php
+				/** @noinspection HtmlUnknownTarget */
+				// translators: %s: Link to the docs article.
+				echo wp_kses_post( sprintf( __( 'You may get more details about overriding templates <a href="%s" target="_blank">here</a>.', 'forumwp' ), 'https://#' ) );
+				?>
+			</p>
+			<?php
+			include_once fmwp_path . 'includes/admin/templates/settings/version-template-list-table.php';
+
+			$section_content = ob_get_clean();
+			return $section_content;
+		}
+
+		/**
+		 * Periodically checking the versions of templates.
+		 *
+		 * @since 2.0.3
+		 *
+		 * @return void
+		 */
+		public function fmwp_check_template_version() {
+			$fmwp_check_version = get_transient( 'fmwp_check_template_versions' );
+			if ( false === $fmwp_check_version ) {
+				$this->get_override_templates();
+			}
+		}
+
+		/**
+		 * @param $get_list boolean
+		 *
+		 * @return array|void
+		 */
+		public function get_override_templates( $get_list = false ) {
+			$outdated_files     = array();
+			$scan_files['fmwp'] = $this->scan_template_files( fmwp_path . '/templates/' );
+
+			/**
+			 * Filters ForumWP templates files for scan versions and overriding.
+			 *
+			 * @since 2.0.3
+			 * @hook fmwp_override_templates_scan_files
+			 *
+			 * @param {array} $scan_files The list of template files for scanning.
+			 *
+			 * @return {array} The list of template files for scanning.
+			 */
+			$scan_files = apply_filters( 'fmwp_override_templates_scan_files', $scan_files );
+			$out_date   = false;
+
+			set_transient( 'fmwp_check_template_versions', time(), 12 * HOUR_IN_SECONDS );
+
+			foreach ( $scan_files as $key => $files ) {
+				foreach ( $files as $file ) {
+					if ( ! str_contains( $file, 'emails/' ) ) {
+						$located = array();
+						/**
+						 * Filters ForumWP templates locations for override templates table.
+						 *
+						 * @since 2.0.3
+						 * @hook fmwp_override_templates_get_template_path__{$key}
+						 *
+						 * @param {array} $located Locations for override templates table.
+						 * @param {array} $file    Template filename.
+						 *
+						 * @return {array} The list of template locations.
+						 */
+						$located = apply_filters( "fmwp_override_templates_get_template_path__{$key}", $located, $file );
+
+						if ( ! empty( $located ) ) {
+							$theme_file = $located['theme'];
+						} elseif ( file_exists( get_stylesheet_directory() . '/forumwp/' . $file ) ) {
+							$theme_file = get_stylesheet_directory() . '/forumwp/' . $file;
+						} else {
+							$theme_file = false;
+						}
+
+						if ( ! empty( $theme_file ) ) {
+							$core_file = $file;
+
+							if ( ! empty( $located ) ) {
+								$core_path      = $located['core'];
+								$core_file_path = stristr( $core_path, 'wp-content' );
+							} else {
+								$core_path      = fmwp_path . '/templates/' . $core_file;
+								$core_file_path = stristr( fmwp_path . 'templates/' . $core_file, 'wp-content' );
+							}
+							$core_version  = $this->get_file_version( $core_path );
+							$theme_version = $this->get_file_version( $theme_file );
+
+							$status      = esc_html__( 'Theme version up to date', 'forumwp' );
+							$status_code = 1;
+							if ( version_compare( $theme_version, $core_version, '<' ) ) {
+								$status      = esc_html__( 'Theme version is out of date', 'forumwp' );
+								$status_code = 0;
+							}
+							if ( '' === $theme_version ) {
+								$status      = esc_html__( 'Theme version is empty', 'forumwp' );
+								$status_code = 0;
+							}
+							if ( 0 === $status_code ) {
+								$out_date = true;
+								update_option( 'fmwp_override_templates_outdated', true );
+							}
+							$outdated_files[] = array(
+								'core_version'  => $core_version,
+								'theme_version' => $theme_version,
+								'core_file'     => $core_file_path,
+								'theme_file'    => stristr( $theme_file, 'wp-content' ),
+								'status'        => $status,
+								'status_code'   => $status_code,
+							);
+						}
+					}
+				}
+			}
+
+			if ( false === $out_date ) {
+				delete_option( 'fmwp_override_templates_outdated' );
+			}
+			update_option( 'fmwp_template_statuses', $outdated_files );
+			if ( true === $get_list ) {
+				return $outdated_files;
+			}
+		}
+
+		/**
+		 * @param $file string
+		 *
+		 * @return string
+		 */
+		public static function get_file_version( $file ) {
+			// Avoid notices if file does not exist.
+			if ( ! file_exists( $file ) ) {
+				return '';
+			}
+
+			// We don't need to write to the file, so just open for reading.
+			$fp = fopen( $file, 'r' ); // @codingStandardsIgnoreLine.
+
+			// Pull only the first 8kiB of the file in.
+			$file_data = fread( $fp, 8192 ); // @codingStandardsIgnoreLine.
+
+			// PHP will close a file handle, but we are good citizens.
+			fclose( $fp ); // @codingStandardsIgnoreLine.
+
+			// Make sure we catch CR-only line endings.
+			$file_data = str_replace( "\r", "\n", $file_data );
+			$version   = '';
+
+			if ( preg_match( '/^[ \t\/*#@]*' . preg_quote( '@version', '/' ) . '(.*)$/mi', $file_data, $match ) && $match[1] ) {
+				$version = _cleanup_header_comment( $match[1] );
+			}
+
+			return $version;
+		}
+
+		/**
+		 * Scan the template files.
+		 *
+		 * @param  string $template_path Path to the template directory.
+		 * @return array
+		 */
+		public static function scan_template_files( $template_path ) {
+			$files  = @scandir( $template_path ); // @codingStandardsIgnoreLine.
+			$result = array();
+
+			if ( ! empty( $files ) ) {
+
+				foreach ( $files as $value ) {
+
+					if ( ! in_array( $value, array( '.', '..' ), true ) ) {
+
+						if ( is_dir( $template_path . DIRECTORY_SEPARATOR . $value ) ) {
+							$sub_files = self::scan_template_files( $template_path . DIRECTORY_SEPARATOR . $value );
+							foreach ( $sub_files as $sub_file ) {
+								$result[] = $value . DIRECTORY_SEPARATOR . $sub_file;
+							}
+						} else {
+							$result[] = $value;
+						}
+					}
+				}
+			}
+			return $result;
 		}
 	}
 }

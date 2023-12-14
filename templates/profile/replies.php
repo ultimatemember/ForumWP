@@ -1,8 +1,22 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
+<?php
+/**
+ * Template for the replies
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/profile/replies.php
+ *
+ * @version 2.0.3
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-FMWP()->get_template_part( 'js/replies-list', [
-	'show_footer'       => false,
-	'show_reply_title'  => true,
-] ); ?>
+FMWP()->get_template_part(
+	'js/replies-list',
+	array(
+		'show_footer'      => false,
+		'show_reply_title' => true,
+	)
+);
+?>
 
 <div class="fmwp-replies-wrapper"></div>

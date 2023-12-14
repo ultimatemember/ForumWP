@@ -1,4 +1,11 @@
 <?php
+/**
+ * Template for the forum category list JS template
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/js/forum-category-list.php
+ *
+ * @version 2.0.3
+ */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

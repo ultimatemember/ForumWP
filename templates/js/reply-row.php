@@ -1,10 +1,22 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
+<?php
+/**
+ * Template for the reply row JS template
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/js/reply-row.php
+ *
+ * @version 2.0.3
+ *
+ * @var array $fmwp_js_forum_row
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-$topic_id = isset( $fmwp_js_reply_row['topic_id'] ) ? $fmwp_js_reply_row['topic_id'] : false;
-$item = isset( $fmwp_js_reply_row['item'] ) ? $fmwp_js_reply_row['item'] : 'reply';
-$actions = isset( $fmwp_js_reply_row['actions'] ) ? $fmwp_js_reply_row['actions'] : '';
+$topic_id    = isset( $fmwp_js_reply_row['topic_id'] ) ? $fmwp_js_reply_row['topic_id'] : false;
+$item        = isset( $fmwp_js_reply_row['item'] ) ? $fmwp_js_reply_row['item'] : 'reply';
+$actions     = isset( $fmwp_js_reply_row['actions'] ) ? $fmwp_js_reply_row['actions'] : '';
 $show_footer = isset( $fmwp_js_reply_row['show_footer'] ) ? $fmwp_js_reply_row['show_footer'] : true;
-$show_title = isset( $fmwp_js_reply_row['show_title'] ) ? $fmwp_js_reply_row['show_title'] : false; ?>
+$show_title  = isset( $fmwp_js_reply_row['show_title'] ) ? $fmwp_js_reply_row['show_title'] : false; ?>
 
 <div id="fmwp-reply-{{{<?php echo $item; ?>.reply_id}}}" class="fmwp-reply-row<# if ( data.sub_template ) { #> fmwp-child-reply<# } #><# if ( <?php echo $item; ?>.is_spam ) { #> fmwp-reply-spam<# } #><# if ( <?php echo $item; ?>.is_trashed ) { #> fmwp-reply-trashed<# } #><# if ( <?php echo $item; ?>.is_reported ) { #> fmwp-reply-reported<# } #><# if ( <?php echo $item; ?>.is_pending ) { #> fmwp-reply-pending<# } #><?php do_action( 'fmwp_js_template_reply_row_classes', $item ) ?>"
 	 data-reply_id="{{{<?php echo $item; ?>.reply_id}}}"
@@ -43,7 +55,7 @@ $show_title = isset( $fmwp_js_reply_row['show_title'] ) ? $fmwp_js_reply_row['sh
 								</span>
 							<# } #>
 						<?php } else { ?>
-							<a href="{{{<?php echo $item; ?>.permalink}}}" title="<?php esc_attr_e( 'Show in topic', 'forumwp' ) ?>" class="fmwp-reply-title">
+							<a href="{{{<?php echo $item; ?>.permalink}}}" title="<?php esc_attr_e( 'Show in topic', 'forumwp' ); ?>" class="fmwp-reply-title">
 								{{{<?php echo $item; ?>.title}}}
 							</a>
 						<?php } ?>
@@ -52,7 +64,7 @@ $show_title = isset( $fmwp_js_reply_row['show_title'] ) ? $fmwp_js_reply_row['sh
 					</span>
 					<span class="fmwp-reply-subdata fmwp-reply-date">
 						<?php if ( ! $show_title ) { ?>
-							<a href="{{{<?php echo $item; ?>.permalink}}}" title="<?php esc_attr_e( 'Reply link', 'forumwp' ) ?>">
+							<a href="{{{<?php echo $item; ?>.permalink}}}" title="<?php esc_attr_e( 'Reply link', 'forumwp' ); ?>">
 								{{{<?php echo $item; ?>.beauty_date}}}
 							</a>
 						<?php } else { ?>

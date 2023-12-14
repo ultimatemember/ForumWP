@@ -1,15 +1,30 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php
+/**
+ * Template for the reply status tags
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/reply-status-tags.php
+ *
+ * @version 2.0.3
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 
 
 <span class="fmwp-reply-tags-wrapper">
 
-	<?php foreach ( FMWP()->common()->reply()->status_tags() as $class => $data ) { ?>
+	<?php
+	foreach ( FMWP()->common()->reply()->status_tags() as $class => $data ) {
+		$attr_title = '';
+		if ( ! empty( $data['label'] ) ) {
+			$attr_title = 'title="' . $data['label'] . '"';
+		}
+		?>
 
-		<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ) ?> fmwp-tip-n"
-			  <?php if ( ! empty( $data['label'] ) ) { ?>title="<?php echo esc_attr( $data['label'] ) ?>"<?php } ?>>
-
-			<?php echo $data['title'] ?>
-
+		<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ); ?> fmwp-tip-n" <?php echo esc_attr( $attr_title ); ?>>
+			<?php echo $data['title']; ?>
 		</span>
 
 	<?php } ?>

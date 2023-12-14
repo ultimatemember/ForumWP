@@ -1,4 +1,13 @@
 <?php
+/**
+ * Template for the forum row JS template
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/js/forum-row.php
+ *
+ * @version 2.0.3
+ *
+ * @var array $fmwp_js_forum_row
+ */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

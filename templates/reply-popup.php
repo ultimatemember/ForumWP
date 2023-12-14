@@ -1,4 +1,13 @@
 <?php
+/**
+ * Template for the reply popup
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/reply-popup.php
+ *
+ * @version 2.0.3
+ *
+ * @var array $fmwp_reply_popup
+ */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
