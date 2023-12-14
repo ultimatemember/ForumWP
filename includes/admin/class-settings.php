@@ -606,8 +606,12 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 
 			$fields = apply_filters( 'fmwp_section_fields', $fields, $tab, $section );
 
-			$assoc_fields = [];
+			$assoc_fields = array();
 			foreach ( $fields as &$data ) {
+				if ( empty( $data['id'] ) ) {
+					continue;
+				}
+
 				if ( ! isset( $data['value'] ) ) {
 					$data['value'] = FMWP()->options()->get( $data['id'] );
 				}
@@ -855,7 +859,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				<?php
 				/** @noinspection HtmlUnknownTarget */
 				// translators: %s: Link to the docs article.
-				echo wp_kses_post( sprintf( __( 'You may get more details about overriding templates <a href="%s" target="_blank">here</a>.', 'forumwp' ), 'https://#' ) );
+				echo wp_kses_post( sprintf( __( 'You may get more details about overriding templates <a href="%s" target="_blank">here</a>.', 'forumwp' ), 'https://docs.forumwpplugin.com/article/1502-template-structure' ) );
 				?>
 			</p>
 			<?php
