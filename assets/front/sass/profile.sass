@@ -23,7 +23,7 @@ body.#{$prefix}page-profile
     font-size: 14px
     .#{$profile}nav
       +flex( column, flex-start, stretch, nowrap )
-      width: 130px
+      width: 150px
       text-align: left
       .#{$profile}avatar
         padding-bottom: 10px
@@ -323,10 +323,13 @@ body.#{$prefix}page-profile
 .fmwp ##{$prefix}profile-notifications
   .#{$prefix}form-row
     &.#{$prefix}field-checkbox-type
-      flex-direction: row
+      flex-direction: row-reverse
+      min-height: 20px
+      justify-content: flex-end
+      column-gap: 5px
       .#{$prefix}form-row-label
-        width: 70%
+        width: auto
         &:after
           content: ''
       .#{$prefix}form-field-content
-        width: calc( 30% - 10px)
+        width: auto

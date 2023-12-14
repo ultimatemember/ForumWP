@@ -527,7 +527,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 				return '';
 			}
 
-			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
+			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'].'_' : '' ). $field_data['id'];
 			$id_attr = ' id="' . $id . '" ';
 			$id_attr_hidden = ' id="' . $id . '_hidden" ';
 

@@ -114,7 +114,7 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
     justify-content: flex-start;
     align-items: stretch;
     flex-wrap: nowrap;
-    width: 130px;
+    width: 150px;
     text-align: left; }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-nav .fmwp-profile-avatar {
       padding-bottom: 10px; }
@@ -1201,10 +1201,13 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
             width: auto; }
 
 .fmwp #fmwp-profile-notifications .fmwp-form-row.fmwp-field-checkbox-type {
-  flex-direction: row; }
+  flex-direction: row-reverse;
+  min-height: 20px;
+  justify-content: flex-end;
+  column-gap: 5px; }
   .fmwp #fmwp-profile-notifications .fmwp-form-row.fmwp-field-checkbox-type .fmwp-form-row-label {
-    width: 70%; }
+    width: auto; }
     .fmwp #fmwp-profile-notifications .fmwp-form-row.fmwp-field-checkbox-type .fmwp-form-row-label:after {
       content: ''; }
   .fmwp #fmwp-profile-notifications .fmwp-form-row.fmwp-field-checkbox-type .fmwp-form-field-content {
-    width: calc( 30% - 10px); }
+    width: auto; }
