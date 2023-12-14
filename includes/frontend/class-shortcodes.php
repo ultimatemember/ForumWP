@@ -226,8 +226,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		/**
 		 * Clear the post title
 		 */
-		function on_wp_head_finish() {
-			add_filter( 'the_title', [ $this, 'clear_title' ], 10, 2 );
+		public function on_wp_head_finish() {
+			if ( ! wp_is_block_theme() ) {
+				add_filter( 'the_title', array( $this, 'clear_title' ), 10, 2 );
+			}
 		}
 
 		/**
@@ -257,18 +259,24 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		public function cpt_content( $content ) {
 			global $post;
 
-			remove_filter( 'the_title', [ $this, 'clear_title' ] );
+			if ( ! wp_is_block_theme() ) {
+				remove_filter( 'the_title', array( $this, 'clear_title' ) );
+			}
 
 			if ( FMWP()->is_forum_page() ) {
-				$content = $this->forum( [
-					'id'            => $post->ID,
-					'show_header'   => 'yes',
-				] );
+				$content = $this->forum(
+					array(
+						'id'          => $post->ID,
+						'show_header' => 'yes',
+					)
+				);
 			} elseif ( FMWP()->is_topic_page() ) {
-				$content = $this->topic( [
-					'id'            => $post->ID,
-					'show_header'   => 'yes',
-				] );
+				$content = $this->topic(
+					array(
+						'id'          => $post->ID,
+						'show_header' => 'yes',
+					)
+				);
 			}
 
 			return $content;
@@ -665,10 +673,13 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					// pre-init ajax loader styles
 					FMWP()->ajax_loader_styles( 25 );
 
-					add_action( 'wp_footer', function() use ( $topic ){
-						$this->reply_popup( $topic );
-					}, -1 );
-					
+					add_action(
+						'wp_footer',
+						function() use ( $topic ) {
+							$this->reply_popup( $topic );
+						},
+						-1
+					);
 				}
 
 				if ( FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ) ) {
@@ -696,14 +707,14 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 *
 		 */
 
-		function reply_popup( $topic = null ) {
+		public function reply_popup( $topic = null ) {
 			if ( $this->reply_popup_loaded ) {
 				return;
 			}
 
-			if( ! $topic ){
+			if ( ! $topic ) {
 				$topic_id = get_the_ID();
-			}else{
+			} else {
 				$topic_id = $topic->ID;
 			}
 
@@ -716,7 +727,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			ob_start();
 
-			FMWP()->get_template_part( 'reply-popup', [ 'topic_id' => $topic_id ] );
+			FMWP()->get_template_part( 'reply-popup', array( 'topic_id' => $topic_id ) );
 
 			ob_get_flush();
 		}
