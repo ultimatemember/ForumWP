@@ -80,7 +80,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 				$arg['section'] = sanitize_key( $_GET['section'] );
 			}
 
-			wp_redirect( add_query_arg( $arg, admin_url( 'admin.php' ) ) );
+			wp_safe_redirect( add_query_arg( $arg, admin_url( 'admin.php' ) ) );
 			exit;
 		}
 
@@ -157,35 +157,34 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 		public function core_pages() {
 			if ( ! empty( $_REQUEST['fmwp_adm_action'] ) && current_user_can( 'manage_options' ) ) {
 				switch ( $_REQUEST['fmwp_adm_action'] ) {
-					case 'install_core_pages': {
+					case 'install_core_pages':
 						FMWP()->install()->core_pages();
 
 						if ( FMWP()->options()->are_pages_installed() ) {
 							FMWP()->admin()->notices()->dismiss( 'wrong_pages' );
 						}
 
-						$url = add_query_arg( [ 'page' => 'forumwp-settings' ], admin_url( 'admin.php' ) );
-						exit( wp_redirect( $url ) );
+						$url = add_query_arg( array( 'page' => 'forumwp-settings' ), admin_url( 'admin.php' ) );
+						wp_safe_redirect( $url );
+						exit();
 
 						break;
-					}
 				}
 			}
 
 			if ( ! empty( $_REQUEST['fmwp_adm_action'] ) ) {
 				switch ( $_REQUEST['fmwp_adm_action'] ) {
-					case 'clear_reports': {
+					case 'clear_reports':
 						if ( ! empty( $_GET['post_id'] ) ) {
 							$post_id = absint( $_GET['post_id'] );
 							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $post_id ) ) {
 								FMWP()->reports()->clear( $post_id );
-								wp_redirect( remove_query_arg( [ '_wpnonce', 'post_id', 'fmwp_adm_action' ] ) );
-								exit;
+								wp_safe_redirect( remove_query_arg( array( '_wpnonce', 'post_id', 'fmwp_adm_action' ) ) );
+								exit();
 							}
 						}
 
 						break;
-					}
 				}
 			}
 		}

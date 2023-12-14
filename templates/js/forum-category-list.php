@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <script type="text/html" id="tmpl-fmwp-forum-categories-list">
 	<# if ( data.categories.length > 0 ) { #>
 		<# _.each( data.categories, function( category, key, list ) { #>
-			<div class="fmwp-forum-category-row <# if ( ! category.child && ! category.enabled ) { #>fmwp-forum-category-disabled<# } #>" data-category_id="{{{category.id}}}">
+			<div class="fmwp-forum-category-row <# if ( category.disabled ) { #>fmwp-forum-category-disabled<# } #>" data-category_id="{{{category.id}}}">
 				<div class="fmwp-forum-category-row-lines">
 
 					<div class="fmwp-forum-category-row-line fmwp-forum-category-primary-data">
