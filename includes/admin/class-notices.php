@@ -323,8 +323,8 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 					<?php _e( 'Create Pages', 'forumwp' ) ?>
 				</a>
 				&nbsp;
-				<a href="javascript:void(0);" class="button-secondary fmwp_secondary_dimiss">
-					<?php _e( 'No thanks', 'forumwp' ) ?>
+				<a href="javascript:void(0);" class="button-secondary fmwp_secondary_dismiss">
+					<?php _e( 'No thanks', 'forumwp' ); ?>
 				</a>
 			</p>
 
