@@ -945,5 +945,45 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_clear = user_can( $user_id, 'fmwp_remove_reports' );
 			return $can_clear;
 		}
+
+
+		/**
+		 * Get ForumWP user's settings
+		 *
+		 *
+		 * @param int  $user_id
+		 *
+		 * @return bool|string
+		 * FMWP()->user()->get_setting( $user_id, 'disable_mention_notification' );
+		 */
+		function get_setting( $user_id, $setting_key ) {
+
+			$data = false;
+			$settings_data = get_user_meta( $user_id, 'forumwp_profile_settings',true );
+			if( ! $settings_data ){
+				$settings_data = [];
+			}
+
+			if( isset( $settings_data[$setting_key ])){
+				$data =  esc_html( $settings_data[ $setting_key ] );
+			}
+
+			return apply_filters( 'forumwp_user_setting_value', $data, $setting_key, $user_id );
+		}
+
+
 	}
 }
+
+
+//apply_filters( 'fmwp_disable_email_notification_by_hook', false, $email, $template, $args );
+add_filter( 'fmwp_disable_email_notification_by_hook', function( $data, $email,$template,$args ){
+
+	$user = get_user_by( 'email', $email );
+	if( $user  && 'mention' == $template ){
+		return FMWP()->user()->get_setting( $user->ID, 'disable_mention_notification' );
+	}
+
+	return $data;
+
+},20,4);

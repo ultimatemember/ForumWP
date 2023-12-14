@@ -194,11 +194,15 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
         align-items: stretch;
         flex-wrap: nowrap;
         display: none; }
+    body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content[data-active_tab="dashboard"] .fmwp-profile-dashboard-content {
+      display: flex; }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content[data-active_tab="topics"] .fmwp-profile-topics-content {
       display: flex; }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content[data-active_tab="replies"] .fmwp-profile-replies-content {
       display: flex; }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content[data-active_tab="edit"] .fmwp-profile-edit-content {
+      display: flex; }
+    body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content[data-active_tab="settings"] .fmwp-profile-settings-content {
       display: flex; }
     body.fmwp-page-profile .fmwp-profile-wrapper .fmwp-profile-content .fmwp-ajax-loading {
       display: none; }
@@ -1032,11 +1036,15 @@ body.fmwp-page-profile .fmwp-profile-wrapper {
           align-items: stretch;
           flex-wrap: nowrap;
           display: none; }
+      body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content[data-active_tab="dashboard"] .fmwp-profile-dashboard-content {
+        display: flex; }
       body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content[data-active_tab="topics"] .fmwp-profile-topics-content {
         display: flex; }
       body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content[data-active_tab="replies"] .fmwp-profile-replies-content {
         display: flex; }
       body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content[data-active_tab="edit"] .fmwp-profile-edit-content {
+        display: flex; }
+      body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content[data-active_tab="settings"] .fmwp-profile-settings-content {
         display: flex; }
       body.fmwp-page-profile .fmwp-profile-wrapper.fmwp-ui-xs .fmwp-responsive .fmwp-profile-scroll-content .fmwp-reply-row .fmwp-reply-base .fmwp-reply-avatar {
         width: 40px;

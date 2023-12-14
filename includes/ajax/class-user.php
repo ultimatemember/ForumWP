@@ -70,6 +70,13 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 			}
 
 			foreach ( $response as $user ) {
+
+				$disabled_mention = FMWP()->user()->get_setting( $user->id, 'disable_being_mentioned' );
+				
+				if( $disabled_mention ){
+					continue;
+				}
+
 				$user_slug = get_user_meta( $user->id, 'fmwp_permalink', true );
 				$data[ $user->id ]['list_item'] = FMWP()->user()->get_avatar( $user->id, 'inline', '24' ) . '<strong>' . $user->name . '</strong> (@' . $user_slug . ')';
 				$data[ $user->id ]['replace_item'] = '@' . $user_slug;

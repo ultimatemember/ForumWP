@@ -12,7 +12,7 @@ if ( empty( $user_login ) && current_user_can( 'manage_options' ) ) {
 $user = get_user_by( 'ID', $user_id );
 
 $active_tab = get_query_var( 'fmwp_profiletab' );
-$active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
+$active_tab = empty( $active_tab ) ? 'dashboard' : $active_tab;
 
 $menu_items = FMWP()->frontend()->profile()->get_profile_tabs( $user );
 foreach ( $menu_items as $tab => $item ) {
@@ -49,7 +49,7 @@ foreach ( $menu_items as $tab => $item ) {
 	<div class="fmwp-profile-content fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl" data-active_tab="<?php echo esc_attr( $active_tab ) ?>">
 		<span class="fmwp-profile-top-content">
 			<span class="fmwp-profile-username"><?php echo FMWP()->user()->display_name( $user ) ?></span>
-			<span class="fmwp-profile-user-stats fmwp-profile-user-top-info">
+			<!--<span class="fmwp-profile-user-stats fmwp-profile-user-top-info">
 				<span>
 					<?php $topics = FMWP()->user()->get_topics_count( $user->ID );
 					printf( _n( '%s topic', '%s topics', $topics, 'forumwp' ), $topics ); ?>
@@ -58,11 +58,11 @@ foreach ( $menu_items as $tab => $item ) {
 					<?php $replies = FMWP()->user()->get_replies_count( $user->ID );
 					printf( _n( '%s reply', '%s replies', $replies, 'forumwp' ), $replies ); ?>
 				</span>
-			</span>
+			</span>-->
 
-			<span class="fmwp-profile-user-top-info">
+			<!--<span class="fmwp-profile-user-top-info">
 				<?php printf( __( 'Joined: %s', 'forumwp' ), date_i18n( FMWP()->datetime_format( 'date' ), strtotime( $user->user_registered ) ) ) ?>
-			</span>
+			</span>-->
 
 			<?php if ( ! empty( $user->user_url ) ) { ?>
 				<span class="fmwp-profile-user-top-info">

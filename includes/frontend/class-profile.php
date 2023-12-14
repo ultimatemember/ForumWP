@@ -51,12 +51,20 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 */
 		function tabs_list() {
 			$tabs = [
+				'dashboard'    => [
+					'title' => __( 'Dashboard', 'forumwp' ),
+					'ajax'  => false,
+				],
 				'topics'    => [
 					'title' => __( 'Topics', 'forumwp' ),
 					'ajax'  => false,
 				],
 				'replies'   => [
 					'title' => __( 'Replies', 'forumwp' ),
+					'ajax'  => false,
+				],
+				'settings'   => [
+					'title' => __( 'Settings', 'forumwp' ),
 					'ajax'  => false,
 				],
 				'edit'      => [
