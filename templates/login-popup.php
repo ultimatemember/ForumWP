@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	if ( version_compare( get_bloginfo( 'version' ), '5.4', '<' ) ) {
 		echo do_shortcode( '[fmwp_login_form is_popup="1" /]' );
 	} else {
-		echo apply_shortcodes( '[fmwp_login_form is_popup="1" /]' );
+		echo wp_kses( apply_shortcodes( '[fmwp_login_form is_popup="1" /]' ), FMWP()->get_allowed_html( 'templates' ) );
 	}
 	?>
 

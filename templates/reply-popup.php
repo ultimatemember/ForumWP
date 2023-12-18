@@ -13,6 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $topic_id = ! empty( $fmwp_reply_popup['topic_id'] ) ? $fmwp_reply_popup['topic_id'] : false;
+$topic_id = absint( $topic_id );
 
 FMWP()->get_template_part( 'js/single-reply', array( 'topic_id' => $topic_id ) );
 
@@ -41,16 +42,16 @@ do_action( 'fmwp_reply_popup_actions' );
 		<span id="fmwp-reply-popup-head" class="fmwp-post-popup-header">
 			<span class="fmwp-post-popup-header-section">
 				<span id="fmwp-reply-popup-avatar">
-					<?php echo FMWP()->user()->get_avatar( get_current_user_id() ); ?>
+					<?php echo wp_kses( FMWP()->user()->get_avatar( get_current_user_id() ), FMWP()->get_allowed_html( 'templates' ) ); ?>
 				</span>
 
 				<span id="fmwp-reply-popup-quote">
 					<i class="fas fa-reply"></i>
-					<span><?php esc_html_e( 'Replying to:', 'forumwp' ); ?> "<?php echo get_the_title( absint( $topic_id ) ); ?>"</span>
+					<span><?php esc_html_e( 'Replying to:', 'forumwp' ); ?> "<?php echo esc_html( get_the_title( $topic_id ) ); ?>"</span>
 				</span>
 			</span>
 			<span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-				<?php echo $buttons; ?>
+				<?php echo wp_kses( $buttons, FMWP()->get_allowed_html( 'templates' ) ); ?>
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -76,7 +77,7 @@ do_action( 'fmwp_reply_popup_actions' );
 		</div>
 
 		<span class="fmwp-post-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
-			<?php echo $buttons; ?>
+			<?php echo wp_kses( $buttons, FMWP()->get_allowed_html( 'templates' ) ); ?>
 		</span>
 	</form>
 	<div class="clear"></div>

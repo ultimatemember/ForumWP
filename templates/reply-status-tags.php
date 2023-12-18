@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		?>
 
 		<span class="fmwp-reply-tag fmwp-reply-tag-<?php echo esc_attr( $class ); ?> fmwp-tip-n" <?php echo esc_attr( $attr_title ); ?>>
-			<?php echo $data['title']; ?>
+			<?php echo esc_html( $data['title'] ); ?>
 		</span>
 
 	<?php } ?>

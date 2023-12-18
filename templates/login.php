@@ -45,7 +45,7 @@ $redirect = ! empty( $fmwp_login['redirect'] ) ? $fmwp_login['redirect'] : ''; ?
 	?>
 
 	<span id="fmwp-rp-link">
-		<a href="<?php echo wp_lostpassword_url( get_permalink() ); ?>" title="<?php esc_attr_e( 'Forgot Password?', 'forumwp' ); ?>">
+		<a href="<?php echo esc_url( wp_lostpassword_url( get_permalink() ) ); ?>" title="<?php esc_attr_e( 'Forgot Password?', 'forumwp' ); ?>">
 			<?php esc_html_e( 'Forgot Password?', 'forumwp' ); ?>
 		</a>
 	</span>

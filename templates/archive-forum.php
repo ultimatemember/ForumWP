@@ -52,7 +52,7 @@ if ( ! empty( $unlogged_class ) ) {
 	<?php FMWP()->get_template_part( 'archive-forum-header', array() ); ?>
 
 	<div class="fmwp-forums-wrapper" data-no-forums-text="<?php esc_attr_e( 'No forums have been created.', 'forumwp' ); ?>"
-		<?php echo ' ' . implode( ' ', $props ); ?>></div>
+		<?php echo ' ' . wp_kses( implode( ' ', $props ), FMWP()->get_allowed_html( 'templates' ) ); ?>></div>
 
 	<div class="fmwp-forums-list-footer"></div>
 </div>

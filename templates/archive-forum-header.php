@@ -28,7 +28,7 @@ $header_forum_column_name = apply_filters( 'fmwp_forums_header_forum_column_name
 	</span>
 	<span class="fmwp-forum-head-line">
 		<?php foreach ( $stats_cols as $key => $stats_title ) { ?>
-			<span class="fmwp-forum-col-<?php echo esc_attr( $key ); ?>"><?php echo $stats_title; ?></span>
+			<span class="fmwp-forum-col-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $stats_title ); ?></span>
 		<?php } ?>
 	</span>
 </div>

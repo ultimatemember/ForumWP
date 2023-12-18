@@ -46,7 +46,7 @@ do_action( 'fmwp_topic_popup_actions' ); ?>
 			</span>
 
 			<span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-				<?php echo $buttons; ?>
+				<?php echo wp_kses( $buttons, FMWP()->get_allowed_html( 'templates' ) ); ?>
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -82,7 +82,7 @@ do_action( 'fmwp_topic_popup_actions' ); ?>
 		</div>
 
 		<span class="fmwp-post-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
-			<?php echo $buttons; ?>
+			<?php echo wp_kses( $buttons, FMWP()->get_allowed_html( 'templates' ) ); ?>
 		</span>
 	</form>
 	<div class="clear"></div>

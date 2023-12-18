@@ -48,7 +48,7 @@ $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class(); ?>
 		?>
 
 		<span class="fmwp-forum-avatar">
-			<?php echo $featured; ?>
+			<?php echo wp_kses( $featured, FMWP()->get_allowed_html( 'templates' ) ); ?>
 		</span>
 
 	<?php } elseif ( ! empty( $icon ) ) { ?>
@@ -83,7 +83,7 @@ $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class(); ?>
 						<?php
 					}
 
-					echo $forum->post_title;
+					echo esc_html( $forum->post_title );
 					?>
 				</h3>
 				<?php
@@ -98,7 +98,7 @@ $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class(); ?>
 						<?php foreach ( $forum_categories as $category ) { ?>
 							<span class="fmwp-forum-category">
 								<a href="<?php echo esc_attr( get_term_link( $category->term_id, 'fmwp_forum_category' ) ); ?>">
-									<?php echo $category->name; ?>
+									<?php echo esc_html( $category->name ); ?>
 								</a>
 							</span>
 						<?php } ?>
@@ -115,7 +115,7 @@ $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class(); ?>
 		if ( FMWP()->is_forum_page() ) {
 			the_content();
 		} else {
-			echo $forum->post_content;
+			echo wp_kses( $forum->post_content, FMWP()->get_allowed_html( 'templates' ) );
 		}
 		?>
 		</span>

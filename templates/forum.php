@@ -18,12 +18,12 @@ $forum    = get_post( $forum_id );
 
 if ( post_password_required( $forum ) ) {
 
-	echo get_the_password_form( $forum );
+	echo wp_kses( get_the_password_form( $forum ), FMWP()->get_allowed_html( 'templates' ) );
 
 } else {
 	$unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 
-	$show_header = ( isset( $fmwp_forum['show_header'] ) && $fmwp_forum['show_header'] == 'yes' ) ? true : false;
+	$show_header = ( isset( $fmwp_forum['show_header'] ) && 'yes' === $fmwp_forum['show_header'] ) ? true : false;
 
 	$visibility = get_post_meta( $forum_id, 'fmwp_visibility', true );
 
@@ -37,12 +37,12 @@ if ( post_password_required( $forum ) ) {
 				<input type="button" class="fmwp-create-topic" title="<?php esc_attr_e( 'New topic', 'forumwp' ); ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ); ?>" data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ); ?>" />
 				<?php
 			} else {
-				echo apply_filters( 'fmwp_create_topic_disabled_text', "&nbsp;", $forum_id );
+				echo wp_kses( apply_filters( 'fmwp_create_topic_disabled_text', '&nbsp;', $forum_id ), FMWP()->get_allowed_html( 'templates' ) );
 			}
 		} else {
 			?>
-			<input type="button" class="<?php echo $unlogged_class; ?>" title="<?php esc_attr_e( 'New topic', 'forumwp' ); ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ); ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ); ?>" />
-		<?php
+			<input type="button" class="<?php echo esc_attr( $unlogged_class ); ?>" title="<?php esc_attr_e( 'New topic', 'forumwp' ); ?>" value="<?php esc_attr_e( 'New topic', 'forumwp' ); ?>" data-fmwp_popup_title="<?php esc_attr_e( 'Login to create a topic', 'forumwp' ); ?>" />
+			<?php
 		}
 	}
 
@@ -51,10 +51,12 @@ if ( post_password_required( $forum ) ) {
 	do_action( 'fmwp_before_individual_forum' );
 	?>
 
-	<div class="fmwp fmwp-forum-wrapper<?php if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) { ?> fmwp-forum-locked<?php } ?><?php if ( $forum->post_status == 'pending' ) { ?> fmwp-forum-pending<?php } ?><?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
+
+	<div class="fmwp fmwp-forum-wrapper<?php if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) { ?> fmwp-forum-locked<?php } ?><?php if ( 'pending' === $forum->post_status ) { ?> fmwp-forum-pending<?php } ?><?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
 
 		<?php
 		if ( ! is_user_logged_in() && 'public' !== $visibility ) {
+			// translators: %s unlogged class
 			printf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class );
 		} else {
 			// phpcs:disable WordPress.Security.NonceVerification
@@ -86,7 +88,7 @@ if ( post_password_required( $forum ) ) {
 
 				<div class="fmwp-forum-nav-bar fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
 
-					<?php echo $new_topic_button; ?>
+					<?php echo wp_kses( $new_topic_button, FMWP()->get_allowed_html( 'templates' ) ); ?>
 
 					<div class="fmwp-forum-nav-bar-line">
 					<span class="fmwp-forum-sort-wrapper">
@@ -94,7 +96,7 @@ if ( post_password_required( $forum ) ) {
 							<span><?php esc_html_e( 'Sort:', 'forumwp' ); ?>&nbsp;</span>
 							<select class="fmwp-forum-sort">
 								<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $sort_title ) { ?>
-									<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_forum['order'], $key ); ?>><?php echo $sort_title; ?></option>
+									<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_forum['order'], $key ); ?>><?php echo esc_html( $sort_title ); ?></option>
 								<?php } ?>
 							</select>
 						</label>
@@ -114,7 +116,7 @@ if ( post_password_required( $forum ) ) {
 				<div class="fmwp-forum-nav-bar-mobile fmwp-responsive fmwp-ui-s fmwp-ui-xs">
 					<div class="fmwp-forum-nav-bar-line-mobile">
 
-						<?php echo $new_topic_button; ?>
+						<?php echo wp_kses( $new_topic_button, FMWP()->get_allowed_html( 'templates' ) ); ?>
 
 						<div class="fmwp-forum-nav-bar-subline-mobile">
 						<span class="fmwp-forum-sort-wrapper">
@@ -122,7 +124,7 @@ if ( post_password_required( $forum ) ) {
 								<span><?php esc_html_e( 'Sort:', 'forumwp' ); ?>&nbsp;</span>
 								<select class="fmwp-forum-sort">
 									<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $sort_title ) { ?>
-										<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_forum['order'], $key ); ?>><?php echo $sort_title; ?></option>
+										<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_forum['order'], $key ); ?>><?php echo esc_html( $sort_title ); ?></option>
 									<?php } ?>
 								</select>
 							</label>
@@ -150,8 +152,8 @@ if ( post_password_required( $forum ) ) {
 			<div class="fmwp-forum-content">
 				<?php
 				FMWP()->get_template_part( 'archive-topic-header' );
-
-				$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' ); ?>
+				$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' );
+				?>
 
 				<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ); ?>"
 					data-fmwp_forum_id="<?php echo esc_attr( $fmwp_forum['id'] ); ?>"
@@ -160,7 +162,7 @@ if ( post_password_required( $forum ) ) {
 			</div>
 
 			<div class="fmwp-forum-footer">
-				<?php echo $new_topic_button; ?>
+				<?php echo wp_kses( $new_topic_button, FMWP()->get_allowed_html( 'templates' ) ); ?>
 			</div>
 
 		<?php } ?>
@@ -168,7 +170,8 @@ if ( post_password_required( $forum ) ) {
 
 	<div class="clear"></div>
 
-	<?php do_action( 'fmwp_after_individual_forum_wrapper', $forum_id );
+	<?php
+	do_action( 'fmwp_after_individual_forum_wrapper', $forum_id );
 
 	//Topics' dropdown actions
 	FMWP()->frontend()->shortcodes()->dropdown_menu( '.fmwp-topic-actions-dropdown', 'click' );

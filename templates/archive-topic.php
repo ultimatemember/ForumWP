@@ -26,8 +26,9 @@ if ( isset( $fmwp_archive_topic['new_topic'] ) && 'yes' === $fmwp_archive_topic[
 				<input type="button" class="fmwp-create-topic"
 					title="<?php esc_attr_e( 'New topic', 'forumwp' ); ?>"
 					value="<?php esc_attr_e( 'New topic', 'forumwp' ); ?>" />
-			<?php } else {
-				echo apply_filters( 'fmwp_create_topic_disabled_text', "&nbsp;", $fmwp_archive_topic['default_forum'] );
+				<?php
+			} else {
+				echo wp_kses( apply_filters( 'fmwp_create_topic_disabled_text', '&nbsp;', $fmwp_archive_topic['default_forum'] ), FMWP()->get_allowed_html( 'templates' ) );
 			}
 		} else {
 			?>
@@ -74,7 +75,7 @@ do_action( 'fmwp_before_topics_list' );
 <div class="fmwp fmwp-archive-topics-wrapper<?php if ( ! empty( $unlogged_class ) ) { ?> fmwp-unlogged-data<?php } ?>">
 	<div class="fmwp-topics-list-head fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl<?php echo esc_attr( $align ); ?>">
 
-		<?php echo $new_topic_btn; ?>
+		<?php echo wp_kses( $new_topic_btn, FMWP()->get_allowed_html( 'templates' ) ); ?>
 
 		<div class="fmwp-topics-list-head-line">
 			<span class="fmwp-sort-wrapper">
@@ -82,7 +83,7 @@ do_action( 'fmwp_before_topics_list' );
 					<span><?php esc_html_e( 'Sort:', 'forumwp' ); ?>&nbsp;</span>
 					<select class="fmwp-topics-sort">
 						<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $sort_title ) { ?>
-							<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_archive_topic['order'], $key ); ?>><?php echo $sort_title; ?></option>
+							<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_archive_topic['order'], $key ); ?>><?php echo esc_html( $sort_title ); ?></option>
 						<?php } ?>
 					</select>
 				</label>
@@ -100,18 +101,18 @@ do_action( 'fmwp_before_topics_list' );
 	<div class="fmwp-topics-list-head-mobile fmwp-responsive fmwp-ui-xs fmwp-ui-s<?php echo esc_attr( $align ); ?>">
 		<div class="fmwp-topics-list-head-line-mobile">
 
-			<?php echo $new_topic_btn; ?>
+			<?php echo wp_kses( $new_topic_btn, FMWP()->get_allowed_html( 'templates' ) ); ?>
 
 			<div class="fmwp-topics-list-head-subline-mobile">
 				<span class="fmwp-sort-wrapper">
 					<label>
-						<span><?php _e( 'Sort:', 'forumwp' ) ?>&nbsp;</span>
+						<span><?php esc_html_e( 'Sort:', 'forumwp' ); ?>&nbsp;</span>
 						<select class="fmwp-topics-sort">
-							 <?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
-								 <option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_archive_topic['order'], $key ); ?>>
-									 <?php echo $title; ?>
-								 </option>
-							 <?php } ?>
+							<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $title ) { ?>
+								<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_archive_topic['order'], $key ); ?>>
+									<?php echo esc_html( $title ); ?>
+								</option>
+							<?php } ?>
 						</select>
 					</label>
 				</span>
@@ -144,11 +145,11 @@ do_action( 'fmwp_before_topics_list' );
 
 	<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ); ?>"
 		data-order="<?php echo ( ! empty( $fmwp_archive_topic['order'] ) ) ? esc_attr( $fmwp_archive_topic['order'] ) : ''; ?>"
-		<?php echo ' ' . implode( ' ', $props ); ?>>
+		<?php echo ' ' . wp_kses( implode( ' ', $props ), FMWP()->get_allowed_html( 'templates' ) ); ?>>
 	</div>
 
 	<div class="fmwp-topics-list-footer">
-		<?php echo $new_topic_btn; ?>
+		<?php echo wp_kses( $new_topic_btn, FMWP()->get_allowed_html( 'templates' ) ); ?>
 	</div>
 </div>
 <div class="clear"></div>

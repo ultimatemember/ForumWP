@@ -13,11 +13,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $user_id     = isset( $fmwp_profile_edit_form['user_id'] ) ? $fmwp_profile_edit_form['user_id'] : '{{{data.id}}}';
-$user_login  = isset( $fmwp_profile_edit_form['user_login'] ) ? $fmwp_profile_edit_form['user_login'] : '{{{data.login}}}';
-$user_email  = isset( $fmwp_profile_edit_form['user_email'] ) ? $fmwp_profile_edit_form['user_email'] : '{{{data.email}}}';
+$login       = isset( $fmwp_profile_edit_form['user_login'] ) ? $fmwp_profile_edit_form['user_login'] : '{{{data.login}}}';
+$email       = isset( $fmwp_profile_edit_form['user_email'] ) ? $fmwp_profile_edit_form['user_email'] : '{{{data.email}}}';
 $first_name  = isset( $fmwp_profile_edit_form['first_name'] ) ? $fmwp_profile_edit_form['first_name'] : '{{{data.first_name}}}';
 $last_name   = isset( $fmwp_profile_edit_form['last_name'] ) ? $fmwp_profile_edit_form['last_name'] : '{{{data.last_name}}}';
-$user_url    = isset( $fmwp_profile_edit_form['user_url'] ) ? $fmwp_profile_edit_form['user_url'] : '{{{data.url}}}';
+$url         = isset( $fmwp_profile_edit_form['user_url'] ) ? $fmwp_profile_edit_form['user_url'] : '{{{data.url}}}';
 $description = isset( $fmwp_profile_edit_form['description'] ) ? $fmwp_profile_edit_form['description'] : '{{{data.description}}}'; ?>
 
 
@@ -35,7 +35,7 @@ $description = isset( $fmwp_profile_edit_form['description'] ) ? $fmwp_profile_e
 			'type'     => 'text',
 			'label'    => __( 'Username', 'forumwp' ),
 			'id'       => 'user_login',
-			'value'    => $user_login,
+			'value'    => $login,
 			'disabled' => true,
 			'readonly' => true,
 		),
@@ -44,7 +44,7 @@ $description = isset( $fmwp_profile_edit_form['description'] ) ? $fmwp_profile_e
 			'label'    => __( 'Email', 'forumwp' ),
 			'id'       => 'user_email',
 			'required' => true,
-			'value'    => $user_email,
+			'value'    => $email,
 		),
 		array(
 			'type'  => 'text',
@@ -62,7 +62,7 @@ $description = isset( $fmwp_profile_edit_form['description'] ) ? $fmwp_profile_e
 			'type'  => 'url',
 			'label' => __( 'Website', 'forumwp' ),
 			'id'    => 'user_url',
-			'value' => $user_url,
+			'value' => $url,
 		),
 		array(
 			'type'  => 'textarea',

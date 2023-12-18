@@ -28,7 +28,7 @@ $classes = apply_filters( 'fmwp_topics_header_classes', '' ); ?>
 	</span>
 	<span class="fmwp-topic-head-line">
 		<?php foreach ( $stats_cols as $key => $stats_title ) { ?>
-			<span class="fmwp-topic-col-<?php echo esc_attr( $key ); ?>"><?php echo $stats_title; ?></span>
+			<span class="fmwp-topic-col-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $stats_title ); ?></span>
 		<?php } ?>
 	</span>
 </div>
