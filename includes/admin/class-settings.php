@@ -463,7 +463,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 						[
 							'id'        => 'admin_email',
 							'type'      => 'text',
-							'label'     => __( 'Admin E-mail Address', 'forumwp' ),
+							'label'     => __( 'Admin Email Address', 'forumwp' ),
 							'helptip'   => __( 'e.g. admin@companyname.com','forumwp' ),
 						],
 						[
@@ -820,14 +820,14 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'id'            => $email_key . '_sub',
 					'type'          => 'text',
 					'label'         => __( 'Subject Line', 'forumwp' ),
-					'helptip'       => __( 'This is the subject line of the e-mail', 'forumwp' ),
+					'helptip'       => __( 'This is the subject line of the email', 'forumwp' ),
 					'conditional'   => [ $email_key . '_on', '=', 1 ],
 				],
 				[
 					'id'            => $email_key,
 					'type'          => 'email_template',
 					'label'         => __( 'Message Body', 'forumwp' ),
-					'helptip'       => __( 'This is the content of the e-mail', 'forumwp' ),
+					'helptip'       => __( 'This is the content of the email', 'forumwp' ),
 					'value'         => FMWP()->common()->mail()->get_template( $email_key ),
 					'conditional'   => [ $email_key . '_on', '=', 1 ],
 				],
