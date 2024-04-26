@@ -1,9 +1,9 @@
 <?php
 namespace fmwp;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\Config' ) ) {
 
@@ -577,8 +577,8 @@ if ( ! class_exists( 'fmwp\Config' ) ) {
 			$this->email_notifications = apply_filters( 'fmwp_email_notifications', [
 				'mention'   => [
 					'key'               => 'mention',
-					'title'             => __( 'Mention', 'forumwp' ),
-					'description'       => __( 'Whether to send the user an email when his was mentioned', 'forumwp' ),
+					'title'             => __( 'Enable notification for mentions', 'forumwp' ),
+					'description'       => __( 'Whether to send the user an email when he/she was mentioned', 'forumwp' ),
 					'recipient'         => 'user',
 					'default_active'    => false,
 				],

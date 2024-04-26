@@ -228,6 +228,48 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 					break;
 				}
+				case 'profile-notifications': {
+					global $notifications_profile;
+
+					$notifications_profile = FMWP()->frontend()->forms( array( 'id' => 'fmwp-notifications-profile' ) );
+
+					$notifications_profile->flush_errors();
+					$notifications_profile->flush_notices();
+
+					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-profile-notifications' ) ) {
+						$notifications_profile->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
+					}
+
+					if ( empty( $_POST['user_id'] ) ) {
+						$notifications_profile->add_error( 'global', __( 'Empty User', 'forumwp' ) );
+					}
+
+					$user_id = absint( $_POST['user_id'] );
+					if ( get_current_user_id() !== $user_id ) {
+						$notifications_profile->add_error( 'global', __( 'Invalid User. Security issue.', 'forumwp' ) );
+					}
+
+					if ( ! $notifications_profile->has_errors() ) {
+						$globally_enabled_emails = FMWP()->common()->mail()->get_public_emails();
+
+						foreach ( $globally_enabled_emails as $email_key => $email_data ) {
+							$field_key = 'enabled_' . $email_key . '_notification';
+
+							if ( ! empty( $_POST[ $field_key ] ) ) {
+								update_user_meta( $user_id, 'fmwp_' . $field_key, true );
+							} else {
+								update_user_meta( $user_id, 'fmwp_' . $field_key, false );
+							}
+						}
+
+						//redirect to profile page
+						$profile_link = FMWP()->user()->get_profile_link( get_current_user_id(), 'notifications' );
+
+						wp_safe_redirect( $profile_link );
+						exit;
+					}
+					break;
+				}
 				case 'create-forum': {
 
 					global $new_forum;

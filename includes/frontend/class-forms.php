@@ -527,7 +527,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 				return '';
 			}
 
-			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] : '' ) . '_' . $field_data['id'];
+			$id = ( ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'].'_' : '' ). $field_data['id'];
 			$id_attr = ' id="' . $id . '" ';
 			$id_attr_hidden = ' id="' . $id . '_hidden" ';
 
@@ -551,7 +551,15 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . ( isset( $field_data['value'] ) ? $field_data['value'] : '1' ) . '"';
 
-			$checked = checked( $value, true, false );
+			if ( isset( $field_data['checked'] ) ) {
+				if ( is_bool( $field_data['checked'] ) ) {
+					$checked = checked( $field_data['checked'], true, false );
+				} else {
+					$checked = esc_html( $field_data['checked'] );
+				}
+			} else {
+				$checked = checked( $value, true, false );
+			}
 
 			$html = "<input type=\"hidden\" $id_attr_hidden $name_attr value=\"0\" />
 			<input type=\"checkbox\" $id_attr $class_attr $name_attr $data_attr $value_attr $checked />";
@@ -828,7 +836,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 					'init_instance_callback' => "function (editor) {
 													editor.on( 'keyup paste mouseover', function (e) {
 													var content = editor.getContent( { format: 'html' } ).trim();
-													var textarea = jQuery( '#' + editor.id ); 
+													var textarea = jQuery( '#' + editor.id );
 													textarea.val( content ).trigger( 'keyup' ).trigger( 'keypress' ).trigger( 'keydown' ).trigger( 'change' ).trigger( 'paste' ).trigger( 'mouseover' );
 												});}"
 				],

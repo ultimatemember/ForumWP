@@ -27,6 +27,7 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 			// default user profile actions
 			add_action( 'wp_ajax_fmwp_profile_get_content', array( $this->profile(), 'get_tab_content' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_profile_get_content', array( $this->profile(), 'get_tab_content' ) );
+
 			add_action( 'wp_ajax_fmwp_profile_topics', array( $this->profile(), 'get_profile_topics' ) );
 			add_action( 'wp_ajax_nopriv_fmwp_profile_topics', array( $this->profile(), 'get_profile_topics' ) );
 			add_action( 'wp_ajax_fmwp_profile_replies', array( $this->profile(), 'get_profile_replies' ) );

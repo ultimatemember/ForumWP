@@ -724,7 +724,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					'init_instance_callback' => "function (editor) {
 													editor.on( 'keyup paste mouseover', function (e) {
 													var content = editor.getContent( { format: 'html' } ).trim();
-													var textarea = jQuery( '#' + editor.id ); 
+													var textarea = jQuery( '#' + editor.id );
 													textarea.val( content ).trigger( 'keyup' ).trigger( 'keypress' ).trigger( 'keydown' ).trigger( 'change' ).trigger( 'paste' ).trigger( 'mouseover' );
 												});}"
 				],
@@ -879,6 +879,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					'site_url'      => get_bloginfo( 'url' ),
 					'author_name'   => FMWP()->user()->display_name( $author ),
 					'author_url'    => FMWP()->user()->get_profile_link( $author->ID ),
+					'recipient_id'  => $user_id,
 				];
 
 				$send = true;
