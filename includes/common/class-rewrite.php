@@ -100,14 +100,14 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		/**
 		 * Redirect to current user if empty query args
 		 */
-		function locate_user_profile() {
+		public function locate_user_profile() {
 			if ( ! $this->is_core_page( 'profile' ) || isset( $_GET['fl_builder'] ) ) {
 				return;
 			}
 
 			if ( ! empty( $user_login = get_query_var( 'fmwp_user' ) ) ) {
 				$user_id = FMWP()->user()->get_user_by_permalink( $user_login );
-				$user = get_user_by( 'ID', $user_id );
+				$user    = get_user_by( 'ID', $user_id );
 				if ( empty( $user ) || is_wp_error( $user ) ) {
 					//set 404 is user isn't logged in and user query var is empty
 					global $wp_query;
@@ -142,16 +142,16 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			if ( ! is_user_logged_in() ) {
 				$login_link = FMWP()->common()->get_preset_page_link( 'login' );
-				$login_link = add_query_arg( [ 'redirect_to' => urldecode( FMWP()->get_current_url() ) ], $login_link );
+				$login_link = add_query_arg( array( 'redirect_to' => urldecode( FMWP()->get_current_url() ) ), $login_link );
 
-				wp_redirect( $login_link );
-				exit;
+				wp_safe_redirect( $login_link );
+				exit();
 			}
 
 			$profile_link = FMWP()->user()->get_profile_link( get_current_user_id() );
 
-			wp_redirect( $profile_link );
-			exit;
+			wp_safe_redirect( $profile_link );
+			exit();
 		}
 
 

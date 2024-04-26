@@ -1,57 +1,75 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
+<?php
+/**
+ * Template for the new forum
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/new-forum.php
+ *
+ * @version 2.0.3
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 
 <div id="fmwp-new-forum-wrapper" class="fmwp">
-	<?php $new_forum = FMWP()->frontend()->forms( [
-		'id'    => 'fmwp-create-forum',
-	] );
+	<?php
+	$new_forum = FMWP()->frontend()->forms(
+		array(
+			'id' => 'fmwp-create-forum',
+		)
+	);
 
-	$fields = [
-		[
-			'type'      => 'text',
-			'label'     =>  __( 'Name', 'forumwp' ),
-			'id'        => 'title',
-			'required'  => true,
-		],
-		[
-			'type'      => 'textarea',
-			'label'     =>  __( 'Description', 'forumwp' ),
-			'id'        => 'content',
-			'required'  => true,
-		],
-		[
-			'type'      => 'select',
-			'label'     =>  __( 'Visibility', 'forumwp' ),
-			'id'        => 'visibility',
-			'options'   => FMWP()->common()->forum()->visibilities,
-		],
-	];
+	$fields = array(
+		array(
+			'type'     => 'text',
+			'label'    => __( 'Name', 'forumwp' ),
+			'id'       => 'title',
+			'required' => true,
+		),
+		array(
+			'type'     => 'textarea',
+			'label'    => __( 'Description', 'forumwp' ),
+			'id'       => 'content',
+			'required' => true,
+		),
+		array(
+			'type'    => 'select',
+			'label'   => __( 'Visibility', 'forumwp' ),
+			'id'      => 'visibility',
+			'options' => FMWP()->common()->forum()->visibilities,
+		),
+	);
 
 	if ( FMWP()->options()->get( 'forum_categories' ) ) {
-		$fields[] = [
+		$fields[] = array(
 			'type'  => 'text',
 			'label' => __( 'Categories', 'forumwp' ),
 			'id'    => 'categories',
-		];
+		);
 	}
 
 	$fields = apply_filters( 'fmwp_new_forum_fields', $fields, $new_forum );
 
-	$new_forum->set_data( [
-		'id'        => 'fmwp-create-forum',
-		'class'     => '',
-		'prefix_id' => 'fmwp-forum',
-		'fields'    => $fields,
-		'hiddens'   => [
-			'fmwp-action'   => 'create-forum',
-			'nonce'         => wp_create_nonce( 'fmwp-create-forum' ),
-		],
-		'buttons'   => [
-			'create'    => [
-				'type'  => 'submit',
-				'label' => __( 'Create', 'forumwp' ),
-			],
-		],
-	] );
+	$new_forum->set_data(
+		array(
+			'id'        => 'fmwp-create-forum',
+			'class'     => '',
+			'prefix_id' => 'fmwp-forum',
+			'fields'    => $fields,
+			'hiddens'   => array(
+				'fmwp-action' => 'create-forum',
+				'nonce'       => wp_create_nonce( 'fmwp-create-forum' ),
+			),
+			'buttons'   => array(
+				'create' => array(
+					'type'  => 'submit',
+					'label' => __( 'Create', 'forumwp' ),
+				),
+			),
+		)
+	);
 
-	$new_forum->display(); ?>
+	$new_forum->display();
+	?>
 </div>

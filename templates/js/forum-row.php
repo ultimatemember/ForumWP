@@ -1,7 +1,20 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
+<?php
+/**
+ * Template for the forum row JS template
+ *
+ * This template can be overridden by copying it to yourtheme/forumwp/js/forum-row.php
+ *
+ * @version 2.0.3
+ *
+ * @var array $fmwp_js_forum_row
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-$item = isset( $fmwp_js_forum_row['item'] ) ? $fmwp_js_forum_row['item'] : 'forum';
-$actions = isset( $fmwp_js_forum_row['actions'] ) ? $fmwp_js_forum_row['actions'] : ''; ?>
+$item    = isset( $fmwp_js_forum_row['item'] ) ? $fmwp_js_forum_row['item'] : 'forum';
+$actions = isset( $fmwp_js_forum_row['actions'] ) ? $fmwp_js_forum_row['actions'] : '';
+?>
 
 <div class="fmwp-forum-row<# if ( <?php echo $item; ?>.is_locked ) { #> fmwp-forum-locked<# } #><# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length === 0 ) { #> fmwp-forum-no-actions<# } #>" data-forum_id="{{{<?php echo $item; ?>.forum_id}}}">
 	<div class="fmwp-forum-row-lines">
@@ -20,12 +33,12 @@ $actions = isset( $fmwp_js_forum_row['actions'] ) ? $fmwp_js_forum_row['actions'
 				</a>
 			<# } #>
 
-			<div class="fmwp-forum-data<# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #>">
+			<div class="fmwp-forum-data<# if ( ! <?php echo $item; ?>.thumbnail ) { #><# if ( ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #><# } #>">
 
 				<span class="fmwp-forum-first-line">
 					<span class="fmwp-forum-title-line">
 						<a href="{{{<?php echo $item; ?>.permalink}}}">
-							<span class="fmwp-forum-status-marker fmwp-forum-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ) ?>">
+							<span class="fmwp-forum-status-marker fmwp-forum-locked-marker fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ); ?>">
 								<i class="fas fa-lock"></i>
 							</span>
 							<span class="fmwp-forum-title">
@@ -48,33 +61,35 @@ $actions = isset( $fmwp_js_forum_row['actions'] ) ? $fmwp_js_forum_row['actions'
 
 				<# if ( <?php echo $item; ?>.latest_topic ) { #>
 					<div class="fmwp-forum-latest-topic">
-						<strong><?php _e('Latest topic:', 'forumwp' ) ?></strong> <a href="{{{<?php echo $item; ?>.latest_topic_url}}}">{{{<?php echo $item; ?>.latest_topic}}}</a>
+						<strong><?php esc_html_e('Latest topic:', 'forumwp' ); ?></strong> <a href="{{{<?php echo $item; ?>.latest_topic_url}}}">{{{<?php echo $item; ?>.latest_topic}}}</a>
 					</div>
 				<# } #>
 			</div>
 		</div>
 
-		<div class="fmwp-forum-row-line fmwp-forum-statistics-data<# if ( ! <?php echo $item; ?>.thumbnail && ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #>">
-			<div class="fmwp-forum-topics" title="{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?>">
-				<span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ) ?></span>
+		<div class="fmwp-forum-row-line fmwp-forum-statistics-data<# if ( ! <?php echo $item; ?>.thumbnail ) { #><# if ( ! <?php echo $item; ?>.icon ) { #> fmwp-forum-fullwidth-data<# } #><# } #>">
+			<div class="fmwp-forum-topics" title="{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ); ?>">
+				<span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.topics}}} <?php esc_attr_e( 'topics', 'forumwp' ); ?></span>
 				<span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.topics}}}</span>
 			</div>
-			<div class="fmwp-forum-replies-count" title="{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'people have replied', 'forumwp' ) ?>">
-				<span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'replies', 'forumwp' ) ?></span>
+			<div class="fmwp-forum-replies-count" title="{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'people have replied', 'forumwp' ); ?>">
+				<span class="fmwp-responsive fmwp-ui-xs">{{{<?php echo $item; ?>.replies}}} <?php esc_attr_e( 'replies', 'forumwp' ); ?></span>
 				<span class="fmwp-responsive fmwp-ui-s fmwp-ui-m fmwp-ui-l fmwp-ui-xl">{{{<?php echo $item; ?>.replies}}}</span>
 			</div>
 
-			<div class="fmwp-forum-last-upgrade" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ) ?>">
+			<div class="fmwp-forum-last-upgrade" title="<?php esc_attr_e( 'Last Updated', 'forumwp' ); ?>">
 				{{{<?php echo $item; ?>.last_upgrade}}}
 			</div>
 		</div>
 	</div>
 
 	<div class="fmwp-forum-actions">
-		<?php if ( is_user_logged_in() ) {
-			if ( $actions === 'edit' ) { ?>
+		<?php
+		if ( is_user_logged_in() ) {
+			if ( 'edit' === $actions ) {
+				?>
 				<# if ( Object.keys( <?php echo $item; ?>.dropdown_actions ).length > 0 ) { #>
-					<span class="fmwp-forum-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ) ?>">
+					<div class="fmwp-forum-actions-dropdown" title="<?php esc_attr_e( 'More Actions', 'forumwp' ); ?>">
 						<i class="fas fa-angle-down"></i>
 						<div class="fmwp-dropdown" data-element=".fmwp-forum-actions-dropdown" data-trigger="click">
 							<ul>
@@ -83,11 +98,13 @@ $actions = isset( $fmwp_js_forum_row['actions'] ) ? $fmwp_js_forum_row['actions'
 								<# }); #>
 							</ul>
 						</div>
-					</span>
+					</div>
 				<# } #>
-			<?php }
+				<?php
+			}
 
 			do_action( 'fmwp_forum_row_actions', $item, $actions );
-		} ?>
+		}
+		?>
 	</div>
 </div>

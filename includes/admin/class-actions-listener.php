@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\admin;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
@@ -19,17 +20,17 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 		/**
 		 * Actions_Listener constructor.
 		 */
-		function __construct() {
-			add_action( 'admin_init', [ $this, 'save_settings' ], 10 );
+		public function __construct() {
+			add_action( 'admin_init', array( $this, 'save_settings' ), 10 );
 
 			//save handlers
-			add_filter( 'fmwp_change_settings_before_save', [ $this, 'save_email_templates' ] );
-			add_filter( 'fmwp_change_settings_before_save', [ $this, 'multi_checkbox_formatting' ] );
+			add_filter( 'fmwp_change_settings_before_save', array( $this, 'save_email_templates' ) );
+			add_filter( 'fmwp_change_settings_before_save', array( $this, 'multi_checkbox_formatting' ) );
 
-			add_action( 'fmwp_settings_save', [ FMWP()->modules(), 'install_modules' ], 10 );
+			add_action( 'fmwp_settings_save', array( FMWP()->modules(), 'install_modules' ), 10 );
 
-
-			add_action( 'admin_init', [ $this, 'core_pages' ], 10 );
+			add_action( 'admin_init', array( $this, 'core_pages' ), 10 );
+			add_action( 'admin_init', array( $this, 'check_templates_version' ), 10 );
 		}
 
 
@@ -38,7 +39,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 		 * when "Save Settings" button click
 		 *
 		 */
-		function save_settings() {
+		public function save_settings() {
 			if ( ! isset( $_POST['fmwp-settings-action'] ) || 'save' !== $_POST['fmwp-settings-action'] ) {
 				return;
 			}
@@ -79,7 +80,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 				$arg['section'] = sanitize_key( $_GET['section'] );
 			}
 
-			wp_redirect( add_query_arg( $arg, admin_url( 'admin.php' ) ) );
+			wp_safe_redirect( add_query_arg( $arg, admin_url( 'admin.php' ) ) );
 			exit;
 		}
 
@@ -89,7 +90,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 		 *
 		 * @return mixed
 		 */
-		function save_email_templates( $settings ) {
+		public function save_email_templates( $settings ) {
 			if ( empty( $settings['fmwp_email_template'] ) ) {
 				return $settings;
 			}
@@ -123,7 +124,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 		 *
 		 * @return mixed
 		 */
-		function multi_checkbox_formatting( $settings ) {
+		public function multi_checkbox_formatting( $settings ) {
 			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( sanitize_key( $_GET['tab'] ) );
 			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( sanitize_key( $_GET['section'] ) );
 
@@ -153,38 +154,76 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 		/**
 		 * Core pages installation process
 		 */
-		function core_pages() {
+		public function core_pages() {
 			if ( ! empty( $_REQUEST['fmwp_adm_action'] ) && current_user_can( 'manage_options' ) ) {
 				switch ( $_REQUEST['fmwp_adm_action'] ) {
-					case 'install_core_pages': {
+					case 'install_core_pages':
 						FMWP()->install()->core_pages();
 
 						if ( FMWP()->options()->are_pages_installed() ) {
 							FMWP()->admin()->notices()->dismiss( 'wrong_pages' );
 						}
 
-						$url = add_query_arg( [ 'page' => 'forumwp-settings' ], admin_url( 'admin.php' ) );
-						exit( wp_redirect( $url ) );
+						$url = add_query_arg( array( 'page' => 'forumwp-settings' ), admin_url( 'admin.php' ) );
+						wp_safe_redirect( $url );
+						exit();
 
 						break;
-					}
 				}
 			}
 
 			if ( ! empty( $_REQUEST['fmwp_adm_action'] ) ) {
 				switch ( $_REQUEST['fmwp_adm_action'] ) {
-					case 'clear_reports': {
+					case 'clear_reports':
 						if ( ! empty( $_GET['post_id'] ) ) {
 							$post_id = absint( $_GET['post_id'] );
 							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $post_id ) ) {
 								FMWP()->reports()->clear( $post_id );
-								wp_redirect( remove_query_arg( [ '_wpnonce', 'post_id', 'fmwp_adm_action' ] ) );
-								exit;
+								wp_safe_redirect( remove_query_arg( array( '_wpnonce', 'post_id', 'fmwp_adm_action' ) ) );
+								exit();
 							}
 						}
 
 						break;
-					}
+				}
+			}
+		}
+
+
+		/**
+		 * Check template version
+		 */
+		public function check_templates_version() {
+			if ( ! empty( $_REQUEST['fmwp_adm_action'] ) && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+//				echo '<pre>';
+//				print_r($_REQUEST);
+//				echo '</pre>';
+//				exit();
+				switch ( $_REQUEST['fmwp_adm_action'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+					case 'check_templates_version':
+						$templates = FMWP()->admin()->settings()->get_override_templates( true );
+						$out_date  = false;
+						foreach ( $templates as $template ) {
+							if ( 0 === $template['status_code'] ) {
+								$out_date = true;
+								break;
+							}
+						}
+
+						if ( false === $out_date ) {
+							delete_option( 'fmwp_override_templates_outdated' );
+						}
+
+						$url = add_query_arg(
+							array(
+								'page' => 'forumwp-settings',
+								'tab'  => 'override_templates',
+							),
+							admin_url( 'admin.php' )
+						);
+						wp_safe_redirect( $url );
+
+						break;
 				}
 			}
 		}
