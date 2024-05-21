@@ -5,9 +5,9 @@ Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.0
-Tested up to: 5.7
-Stable tag: 2.0.2
-License: GNU Version 2 or Any Later Version
+Tested up to: 6.5
+Stable tag: 2.0.3
+License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
 Add a forum to your website with ForumWP.
@@ -61,6 +61,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
+= 2.0.3: May 22, 2024 =
 = 2.0.2: June 14, 2020 =
 
 * Added: `fmwp_user_display_name` filter for user display name and 3rd-party integrations

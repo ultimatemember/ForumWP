@@ -1,0 +1,37 @@
+{
+  "name": "forumwp",
+  "version": "2.0.3",
+  "description": "Add a forum to your website with ForumWP",
+  "homepage": "https://github.com/10up/distributor#readme",
+  "license": "GPL-2.0",
+  "author": {
+    "name": "Ultimate Member",
+    "email": "team@ultimatemember.com",
+    "url": "https://ultimatemember.com"
+  },
+  "devDependencies": {
+    "@wordpress/block-editor": "^11.5.0",
+    "@wordpress/blocks": "^12.5.0",
+    "@wordpress/components": "^23.5.0",
+    "@wordpress/i18n": "^4.28.0",
+    "@wordpress/scripts": "^25.5.1",
+    "@wordpress/server-side-render": "^4.5.0",
+    "gulp": "^4.0.2",
+    "node-sass": "^7.0.3",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-cli": "^2.3.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-uglify": "^3.0.2",
+    "jsdoc": "~4.0.2",
+    "npm-run-all": "^4.1.5",
+    "wp-hookdoc": "^0.2.0"
+  },
+  "scripts": {
+    "build:docs": "rm -rf docs/hooks/ && jsdoc -c hookdoc-conf.json",
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "taffydb": "^2.7.3"
+  }
+}
