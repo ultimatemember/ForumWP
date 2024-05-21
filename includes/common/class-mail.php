@@ -85,7 +85,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 
 			// if there isn't template at theme folder get template file from plugin dir
 			if ( ! $template ) {
-				$path = ! empty( $this->paths[ $template_name ] ) ? $this->paths[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'emails';
+				$path = ! empty( $this->paths[ $template_name ] ) ? $this->paths[ $template_name ] : FMWP_PATH . 'templates' . DIRECTORY_SEPARATOR . 'emails';
 				$template = trailingslashit( $path ) . $template_name . '.php';
 			}
 
@@ -144,7 +144,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 					$template_path = trailingslashit( get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR . 'emails' . $blog_id ). $template_name_file . '.php';
 					break;
 				case 'plugin':
-					$path = ! empty( $this->paths[ $template_name ] ) ? $this->paths[ $template_name ] : fmwp_path . 'templates' . DIRECTORY_SEPARATOR . 'emails';
+					$path = ! empty( $this->paths[ $template_name ] ) ? $this->paths[ $template_name ] : FMWP_PATH . 'templates' . DIRECTORY_SEPARATOR . 'emails';
 					$template_path = trailingslashit( $path ) . $template_name . '.php';
 					break;
 			}

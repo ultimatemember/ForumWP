@@ -7,22 +7,22 @@
 // Exit if accessed directly.
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
 
-if ( ! defined( 'fmwp_path' ) ) {
-	define( 'fmwp_path', plugin_dir_path( __FILE__ ) ); 
+if ( ! defined( 'FMWP_PATH' ) ) {
+	define( 'FMWP_PATH', plugin_dir_path( __FILE__ ) );
 }
 
-if ( ! defined( 'fmwp_url' ) ) {
-	define( 'fmwp_url', plugin_dir_url( __FILE__ ) );
+if ( ! defined( 'FMWP_URL' ) ) {
+	define( 'FMWP_URL', plugin_dir_url( __FILE__ ) );
 }
 
-if ( ! defined( 'fmwp_plugin' ) ) {
-	define( 'fmwp_plugin', plugin_basename( __FILE__ ) );
+if ( ! defined( 'FMWP_PLUGIN' ) ) {
+	define( 'FMWP_PLUGIN', plugin_basename( __FILE__ ) );
 }
 
 /** @noinspection PhpIncludeInspection */
-require_once fmwp_path . 'includes/class-functions.php';
+require_once FMWP_PATH . 'includes/class-functions.php';
 /** @noinspection PhpIncludeInspection */
-require_once fmwp_path . 'includes/class-init.php';
+require_once FMWP_PATH . 'includes/class-init.php';
 
 $delete_options = FMWP()->options()->get( 'uninstall-delete-settings' );
 
@@ -40,13 +40,13 @@ if ( ! empty( $delete_options ) ) {
 
 	$wpdb->query(
 		"DELETE *
-		FROM {$wpdb->usermeta} 
+		FROM {$wpdb->usermeta}
 		WHERE meta_key LIKE 'fmwp_%'"
 	);
 
 	$wpdb->query(
 		"DELETE *
-		FROM {$wpdb->options} 
+		FROM {$wpdb->options}
 		WHERE option_name LIKE 'fmwp_%'"
 	);
 }

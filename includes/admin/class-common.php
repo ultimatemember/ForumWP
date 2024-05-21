@@ -26,7 +26,7 @@ if ( ! class_exists( 'fmwp\admin\Common' ) ) {
 		 * Common constructor.
 		 */
 		function __construct() {
-			$this->templates_path = fmwp_path . 'includes' . DIRECTORY_SEPARATOR . 'admin' . DIRECTORY_SEPARATOR . 'templates' . DIRECTORY_SEPARATOR;
+			$this->templates_path = FMWP_PATH . 'includes' . DIRECTORY_SEPARATOR . 'admin' . DIRECTORY_SEPARATOR . 'templates' . DIRECTORY_SEPARATOR;
 		}
 
 

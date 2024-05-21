@@ -572,7 +572,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			$this->mail()->paths = apply_filters( 'fmwp_email_templates_extends', [] );
 
-			FMWP()->templates_path = fmwp_path . 'templates' . DIRECTORY_SEPARATOR;
+			FMWP()->templates_path = FMWP_PATH . 'templates' . DIRECTORY_SEPARATOR;
 			FMWP()->theme_templates = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR;
 		}
 

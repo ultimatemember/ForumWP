@@ -75,7 +75,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 				}
 			}
 
-			add_action( 'in_plugin_update_message-' . fmwp_plugin, [ $this, 'in_plugin_update_message' ] );
+			add_action( 'in_plugin_update_message-' . FMWP_PLUGIN, [ $this, 'in_plugin_update_message' ] );
 		}
 
 
@@ -87,7 +87,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 		function in_plugin_update_message( $args ) {
 			$show_additional_notice = false;
 			if ( isset( $args['new_version'] ) ) {
-				$old_version_array = explode( '.', fmwp_version );
+				$old_version_array = explode( '.', FMWP_VERSION );
 				$new_version_array = explode( '.', $args['new_version'] );
 
 				if ( $old_version_array[0] < $new_version_array[0] ) {
@@ -149,7 +149,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 
 			$all_packages = $this->get_packages();
 			foreach ( $all_packages as $package ) {
-				if ( version_compare( $fmwp_last_version_upgrade, $package, '<' ) && version_compare( $package, fmwp_version, '<=' ) ) {
+				if ( version_compare( $fmwp_last_version_upgrade, $package, '<' ) && version_compare( $package, FMWP_VERSION, '<=' ) ) {
 					$diff_packages[] = $package;
 				}
 			}
@@ -228,8 +228,8 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 			$fmwp_last_version_upgrade = get_option( 'fmwp_last_version_upgrade', __( 'empty', 'forumwp' ) ); ?>
 
 			<div class="wrap">
-				<h2><?php printf( __( '%s - Upgrade Process', 'forumwp' ), fmwp_plugin_name ) ?></h2>
-				<p><?php printf( __( 'You have installed <strong>%s</strong> version. Your latest DB version is <strong>%s</strong>. We recommend creating a backup of your site before running the update process. Do not exit the page before the update process has complete.', 'forumwp' ), fmwp_version, $fmwp_last_version_upgrade ) ?></p>
+				<h2><?php printf( __( '%s - Upgrade Process', 'forumwp' ), FMWP_PLUGIN_NAME ) ?></h2>
+				<p><?php printf( __( 'You have installed <strong>%s</strong> version. Your latest DB version is <strong>%s</strong>. We recommend creating a backup of your site before running the update process. Do not exit the page before the update process has complete.', 'forumwp' ), FMWP_VERSION, $fmwp_last_version_upgrade ) ?></p>
 				<p><?php _e( 'After clicking the <strong>"Run"</strong> button, the update process will start. All information will be displayed in the <strong>"Upgrade Log"</strong> field.', 'forumwp' ); ?></p>
 				<p><?php _e( 'If the update was successful, you will see a corresponding message. Otherwise, contact technical support if the update failed.', 'forumwp' ); ?></p>
 				<h4><?php _e( 'Upgrade Log', 'forumwp' ) ?></h4>

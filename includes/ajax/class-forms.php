@@ -29,7 +29,7 @@ if ( ! class_exists( 'fmwp\ajax\Forms' ) ) {
 		function get_icons() {
 			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
 
-			$icons = file_get_contents( fmwp_path . 'assets/common/libs/fontawesome/metadata/icons.json' );
+			$icons = file_get_contents( FMWP_PATH . 'assets/common/libs/fontawesome/metadata/icons.json' );
 
 			wp_send_json_success( json_decode( $icons ) );
 		}

@@ -44,8 +44,8 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 						'migration' => [
 							'title'         => __( 'Migration', 'forumwp' ),
 							'description'   => __( 'Ability to migration forums, topics and replies from bbPress', 'forumwp' ),
-							'path'          => fmwp_path . 'modules' . DIRECTORY_SEPARATOR . 'migration',
-							'url'           => fmwp_url . 'modules/migration/',
+							'path'          => FMWP_PATH . 'modules' . DIRECTORY_SEPARATOR . 'migration',
+							'url'           => FMWP_URL . 'modules/migration/',
 						],
 					],
 				],

@@ -62,7 +62,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 == Changelog ==
 
 = 2.0.3: May 22, 2024 =
-= 2.0.2: June 14, 2020 =
+= 2.0.2: June 14, 2021 =
 
 * Added: `fmwp_user_display_name` filter for user display name and 3rd-party integrations
 * Added: `fmwp_before_restore_reply` action hook for 3rd-party integrations
@@ -75,7 +75,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Fixed: Modified date for the forum, topic, reply
 * Fixed: Displaying topics and replies profile tab for the spectator user role
 
-= 2.0.1: April 28, 2020 =
+= 2.0.1: April 28, 2021 =
 
 * Added: Breadcrumbs to the topics and forums pages
 * Added: Option `Logout redirect`
@@ -83,7 +83,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Fixed: Modules class `is_active()` function to avoid PHP fatal errors
 * Tweak: Spam status has been moved from post status to the postmeta
 
-= 2.0: March 2, 2020 =
+= 2.0: March 2, 2021 =
 
 * Added: bbPress migration module
 * Added: Sanitize, escape functions

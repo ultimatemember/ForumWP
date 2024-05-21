@@ -863,7 +863,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				?>
 			</p>
 			<?php
-			include_once fmwp_path . 'includes/admin/templates/settings/version-template-list-table.php';
+			include_once FMWP_PATH . 'includes/admin/templates/settings/version-template-list-table.php';
 
 			$section_content = ob_get_clean();
 			return $section_content;
@@ -890,7 +890,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 		 */
 		public function get_override_templates( $get_list = false ) {
 			$outdated_files     = array();
-			$scan_files['fmwp'] = $this->scan_template_files( fmwp_path . '/templates/' );
+			$scan_files['fmwp'] = $this->scan_template_files( FMWP_PATH . '/templates/' );
 
 			/**
 			 * Filters ForumWP templates files for scan versions and overriding.
@@ -939,8 +939,8 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 								$core_path      = $located['core'];
 								$core_file_path = stristr( $core_path, 'wp-content' );
 							} else {
-								$core_path      = fmwp_path . '/templates/' . $core_file;
-								$core_file_path = stristr( fmwp_path . 'templates/' . $core_file, 'wp-content' );
+								$core_path      = FMWP_PATH . '/templates/' . $core_file;
+								$core_file_path = stristr( FMWP_PATH . 'templates/' . $core_file, 'wp-content' );
 							}
 							$core_version  = $this->get_file_version( $core_path );
 							$theme_version = $this->get_file_version( $theme_file );

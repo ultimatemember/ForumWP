@@ -74,7 +74,7 @@ if ( ! class_exists( 'fmwp\Dependencies' ) ) {
 			$active_plugins = self::get_active_plugins();
 
 			if ( ! in_array( $slug, $active_plugins ) && ! array_key_exists( $slug, $active_plugins ) ) {
-				return sprintf( __( 'Please check <strong>"%s"</strong> plugin\'s folder name. Correct folder name is <strong>"forumwp"</strong>', 'forumwp' ), fmwp_plugin_name );
+				return sprintf( __( 'Please check <strong>"%s"</strong> plugin\'s folder name. Correct folder name is <strong>"forumwp"</strong>', 'forumwp' ), FMWP_PLUGIN_NAME );
 			}
 
 			return true;

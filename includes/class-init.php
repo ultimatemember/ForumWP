@@ -165,7 +165,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 					// regular core namespace
 					$class = implode( '\\', $array );
 					$path = str_replace( [ 'fmwp\\', '_', '\\' ], [ DIRECTORY_SEPARATOR, '-', DIRECTORY_SEPARATOR ], $class );
-					$full_path =  fmwp_path . 'includes' . $path . '.php';
+					$full_path =  FMWP_PATH . 'includes' . $path . '.php';
 				}
 
 				if ( isset( $full_path ) && file_exists( $full_path ) ) {

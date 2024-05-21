@@ -53,12 +53,12 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			//first install
 			$version = get_option( 'fmwp_version' );
 			if ( ! $version ) {
-				update_option( 'fmwp_last_version_upgrade', fmwp_version );
+				update_option( 'fmwp_last_version_upgrade', FMWP_VERSION );
 				add_option( 'fmwp_first_activation_date', time() );
 			}
 
-			if ( $version != fmwp_version ) {
-				update_option( 'fmwp_version', fmwp_version );
+			if ( FMWP_VERSION !== $version ) {
+				update_option( 'fmwp_version', FMWP_VERSION );
 			}
 
 			//create custom roles + upgrade capabilities
@@ -86,7 +86,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 
 				delete_network_option( get_current_network_id(), 'fmwp_maybe_network_wide_activation' );
 
-				if ( is_plugin_active_for_network( fmwp_plugin ) ) {
+				if ( is_plugin_active_for_network( FMWP_PLUGIN ) ) {
 					// get all blogs
 					$blogs = get_sites();
 					if ( ! empty( $blogs ) ) {
@@ -156,8 +156,8 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			$exist_meta = ! empty( $exist_meta ) ? $exist_meta : [];
 
 			$display_names = $wpdb->get_results(
-				"SELECT u.ID, u.display_name 
-				FROM {$wpdb->users} u 
+				"SELECT u.ID, u.display_name
+				FROM {$wpdb->users} u
 				LEFT JOIN {$wpdb->usermeta} um ON um.user_id = u.ID AND um.meta_key = 'fmwp_permalink'
 				WHERE um.meta_value IS NULL"
 			);

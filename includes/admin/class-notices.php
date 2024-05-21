@@ -348,7 +348,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			ob_start(); ?>
 
 			<p>
-				<?php printf( __( 'To add forum functionality to your website %s needs to create several front-end pages (Forums, Topics, Profile, Registration & Login).', 'forumwp' ), fmwp_plugin_name ); ?>
+				<?php printf( __( 'To add forum functionality to your website %s needs to create several front-end pages (Forums, Topics, Profile, Registration & Login).', 'forumwp' ), FMWP_PLUGIN_NAME ); ?>
 			</p>
 			<p>
 				<a href="<?php echo esc_attr( add_query_arg( 'fmwp_adm_action', 'install_core_pages' ) ); ?>" class="button button-primary">
@@ -413,7 +413,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 				ob_start(); ?>
 
 				<p>
-					<?php printf( __( '<strong>%s version %s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%s %s</strong>.<br />Please visit "<a href="%s">Upgrade</a>" page and run the upgrade process.', 'forumwp' ), fmwp_plugin_name, fmwp_version, fmwp_plugin_name, fmwp_version, $url ); ?>
+					<?php printf( __( '<strong>%s version %s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%s %s</strong>.<br />Please visit "<a href="%s">Upgrade</a>" page and run the upgrade process.', 'forumwp' ), FMWP_PLUGIN_NAME, FMWP_VERSION, FMWP_PLUGIN_NAME, FMWP_VERSION, $url ); ?>
 				</p>
 
 				<p>
@@ -432,7 +432,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 					if ( isset( $_GET['page'] ) && 'forumwp-settings' == sanitize_key( $_GET['page'] ) ) {
 						$this->add( 'settings_upgrade', [
 							'class'     => 'updated',
-							'message'   => '<p>' . sprintf( __( '<strong>%s %s</strong> Successfully Upgraded', 'forumwp' ), fmwp_plugin_name, fmwp_version ) . '</p>',
+							'message'   => '<p>' . sprintf( __( '<strong>%s %s</strong> Successfully Upgraded', 'forumwp' ), FMWP_PLUGIN_NAME, FMWP_VERSION ) . '</p>',
 						], 4 );
 					}
 				}

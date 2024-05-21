@@ -79,9 +79,9 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		function init_variables() {
 			$this->scripts_prefix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 
-			$this->url['common'] = fmwp_url . 'assets/common/';
-			$this->js_url['common'] = fmwp_url . 'assets/common/js/';
-			$this->css_url['common'] = fmwp_url . 'assets/common/css/';
+			$this->url['common'] = FMWP_URL . 'assets/common/';
+			$this->js_url['common'] = FMWP_URL . 'assets/common/js/';
+			$this->css_url['common'] = FMWP_URL . 'assets/common/css/';
 		}
 
 
@@ -91,11 +91,11 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		 * @since 2.0
 		 */
 		function common_libs() {
-			wp_register_script( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', [ 'jquery', 'jquery-ui-tooltip' ], fmwp_version, true );
+			wp_register_script( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', [ 'jquery', 'jquery-ui-tooltip' ], FMWP_VERSION, true );
 
 			wp_register_style( 'fmwp-jquery-ui', $this->url['common'] . 'libs/jquery-ui/jquery-ui' . $this->scripts_prefix . '.css', [], '1.12.1' );
 
-			wp_register_style( 'fmwp-helptip', $this->css_url['common'] . 'helptip' . $this->scripts_prefix . '.css', [ 'dashicons', 'fmwp-jquery-ui' ], fmwp_version );
+			wp_register_style( 'fmwp-helptip', $this->css_url['common'] . 'helptip' . $this->scripts_prefix . '.css', [ 'dashicons', 'fmwp-jquery-ui' ], FMWP_VERSION );
 
 			if ( ! FMWP()->options()->get( 'disable-fa-styles' ) ) {
 				wp_register_style( 'fmwp-far', $this->url['common'] . 'libs/fontawesome/css/regular' . $this->scripts_prefix . '.css', [], $this->fa_version );
