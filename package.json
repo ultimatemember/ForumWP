@@ -28,7 +28,7 @@
     "wp-hookdoc": "^0.2.0"
   },
   "scripts": {
-    "build:docs": "rm -rf docs/hooks/ && jsdoc -c hookdoc-conf.json",
+    "build:docs": "rm -rf docs/hooks/ && jsdoc -c hookdoc-conf.json"
   },
   "dependencies": {
     "react": "^18.2.0",
