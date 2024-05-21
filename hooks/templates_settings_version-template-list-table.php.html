@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Source: templates/settings/version-template-list-table.php - ForumWP Hook Docs</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+
+	<link href="https://fonts.googleapis.com/css?family=IBM+Plex+Mono|IBM+Plex+Sans:300,400|Playfair+Display:900&display=swap" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="styles-um.css">
+</head>
+
+<body>
+
+<div id="main">
+
+	
+    <h1 class="page-title">Source: templates/settings/version-template-list-table.php</h1>
+	
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>&lt;?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$list_table = new fmwp\admin\Version_Template_List_Table(
+	array(
+		'singular' => __( 'Template', 'forumwp' ),
+		'plural'   => __( 'Templates', 'forumwp' ),
+		'ajax'     => false,
+	)
+);
+
+/**
+ * Filters the columns of the ListTable on the ForumWP > Settings > Override Templates screen.
+ *
+ * @since 2.0.3
+ * @hook fmwp_versions_templates_columns
+ *
+ * @param {array} $columns Version Templates ListTable columns.
+ *
+ * @return {array} Version Templates ListTable columns.
+ */
+$columns = apply_filters(
+	'fmwp_versions_templates_columns',
+	array(
+		'template'      => __( 'Template', 'forumwp' ),
+		'core_version'  => __( 'Core version', 'forumwp' ),
+		'theme_version' => __( 'Theme version', 'forumwp' ),
+		'status'        => __( 'Status', 'forumwp' ),
+	)
+);
+
+$list_table->set_columns( $columns );
+$list_table->prepare_items();
+?>
+
+&lt;form action="" method="get" name="fmwp-settings-template-versions" id="fmwp-settings-template-versions">
+	&lt;input type="hidden" name="page" value="fmwp_options" />
+	&lt;input type="hidden" name="tab" value="override_templates" />
+	&lt;?php $list_table->display(); ?>
+&lt;/form>
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+
+    <footer>
+		<a href="https://wordpress.org/plugins/forumwp/">ForumWP Plugin</a> &bull;
+		<a href="https://docs.forumwpplugin.com/">Official Docs</a>
+	</footer>
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Filters</h3><ul><li><a href="fmwp_override_templates_get_template_path__%257B$key%257D.html">fmwp_override_templates_get_template_path__{$key}</a></li><li><a href="fmwp_override_templates_scan_files.html">fmwp_override_templates_scan_files</a></li><li><a href="fmwp_versions_templates_columns.html">fmwp_versions_templates_columns</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
