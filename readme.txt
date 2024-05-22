@@ -6,7 +6,7 @@ Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.0
 Tested up to: 6.5
-Stable tag: 2.0.3
+Stable tag: 2.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -61,7 +61,18 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.0.3: May 22, 2024 =
+= 2.1.0: May 22, 2024 =
+
+* Added: Email notifications tab to the user Account page
+* Added: Template versioning
+* Added: `wp_safe_redirect()` function using
+* Fixed: Typo e-mail to email
+* Fixed: UI styling, fixed for attribute for label, Changed field label text
+* Fixed: Shortcode issues
+* Fixed: Compatibility with block themes
+* Fixed: Uninstall process
+* Fixed: Admin settings and notices
+
 = 2.0.2: June 14, 2021 =
 
 * Added: `fmwp_user_display_name` filter for user display name and 3rd-party integrations

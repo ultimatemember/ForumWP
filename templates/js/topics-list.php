@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to yourtheme/forumwp/js/topics-list.php
  *
- * @version 2.0.3
+ * @version 2.1.0
  *
  * @var array $fmwp_js_topics_list
  */

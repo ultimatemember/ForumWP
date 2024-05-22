@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to yourtheme/forumwp/single-forum-info.php
  *
- * @version 2.0.3
+ * @version 2.1.0
  *
  * @var array $fmwp_single_forum_info
  */
