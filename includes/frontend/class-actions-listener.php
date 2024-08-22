@@ -191,6 +191,11 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$edit_profile->add_error( 'user_email', __( 'Email already exists', 'forumwp' ) );
 					}
 
+					$filter_url = false;
+                    if(isset( $_POST['user_url'] ) && trim( $_POST['user_url'] ) != ''){
+                        $filter_url = filter_var( $_POST['user_url'], FILTER_VALIDATE_URL );
+                    }
+
 					if ( ! empty( $_POST['user_url'] ) && $filter_url = filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) === false ) {
 						$edit_profile->add_error( 'user_url', __( 'Invalid user URL', 'forumwp' ) );
 					}

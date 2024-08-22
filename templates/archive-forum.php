@@ -13,6 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if( ! isset( $class )){
+	    $class = '';
+	}
+
 $unlogged_class = FMWP()->frontend()->shortcodes()->unlogged_class();
 
 $align = '';

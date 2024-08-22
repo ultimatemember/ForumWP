@@ -233,7 +233,7 @@
     justify-content: flex-start;
     align-items: baseline;
     flex-wrap: wrap;
-    margin: 0 0 0 calc( 30% + 10px); }
+    margin: 0; }
     .fmwp .fmwp-form .fmwp-form-buttons-section input, .fmwp .fmwp-form .fmwp-form-buttons-section button {
       margin: 0 10px 0 0; }
 
