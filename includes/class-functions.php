@@ -32,7 +32,55 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 * FMWP_Functions constructor.
 		 */
 		function __construct() {
+
+			add_action( 'template_redirect', array( $this, 'turn_off_header_for_topic_forum' ) );
+
 		}
+
+		/**
+		 * Turn off heading of single forum and topic page based on setting
+		 * 
+		 */
+
+		function turn_off_header_for_topic_forum(){
+
+			if(FMWP()->is_forum_page()){
+		        $hide_header = FMWP()->options()->get( 'forum_hide_header' );
+		        if( $hide_header ){
+		            add_filter('the_content',function($content){
+		                global $post;
+		                $content = FMWP()->shortcodes()->forum(
+							array(
+								'id'          => $post->ID,
+								'show_header' => 'false',
+							)
+						);
+		                
+		                return $content;
+		                
+		            },999);
+		        }
+		    }
+		    
+		    if(FMWP()->is_topic_page()){
+		        $hide_header = FMWP()->options()->get( 'topic_hide_header' );
+		        if( $hide_header ){
+		            add_filter('the_content',function($content){
+		                global $post;
+		                $content = FMWP()->shortcodes()->topic(
+							array(
+								'id'          => $post->ID,
+								'show_header' => 'false',
+							)
+						);
+		                
+		                return $content;
+		                
+		            },999);
+		        }
+		    }
+		}
+		// end of turn_off_header_for_topic_forum()
 
 
 		/**

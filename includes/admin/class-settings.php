@@ -236,6 +236,12 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'label'     => __( 'Topic Tags', 'forumwp' ),
 					'helptip'   => __( 'Enable tags for topics', 'forumwp' ),
 				],
+                [
+					'id'        => 'topic_hide_header',
+					'type'      => 'checkbox',
+					'label'     => __( 'Hide header on single page.', 'forumwp' ),
+					'helptip'   => __( 'Turn it on if you see duplicate title on topic single page.', 'forumwp' ),
+				],
 				[
 					'id'    => 'topic_throttle',
 					'type'  => 'number',
@@ -321,6 +327,12 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 					'type'      => 'checkbox',
 					'label'     => __( 'Forum categories', 'forumwp' ),
 					'helptip'   => __( 'Enable categories for forums', 'forumwp' ),
+				],
+                [
+					'id'        => 'forum_hide_header',
+					'type'      => 'checkbox',
+					'label'     => __( 'Hide header on single page.', 'forumwp' ),
+					'helptip'   => __( 'Turn it on if you see duplicate forum title on forum single page.', 'forumwp' ),
 				],
 				[
 					'id'        => 'default_forum',
@@ -452,7 +464,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 									'type'      => 'checkbox',
 									'label'     => __( 'Show user role tag on replies', 'forumwp' ),
 									'helptip'   => __( 'If turned on the role of the user will appear to the right of their name on topic page', 'forumwp' ),
-								],
+								]
 							],
 						],
 					],
