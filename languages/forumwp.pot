@@ -9,9 +9,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-05-22T14:50:28+00:00\n"
+"POT-Creation-Date: 2024-09-05T23:04:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.10.0\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
 
 #. Plugin Name of the plugin
@@ -46,7 +46,8 @@ msgstr ""
 #: includes/admin/class-columns.php:465
 #: includes/common/class-topic.php:242
 #: templates/js/forum-row.php:41
-#: templates/single-forum-info.php:80
+#: templates/single-forum-info.php:92
+#: templates/single-forum-info.php:108
 msgid "Locked"
 msgstr ""
 
@@ -820,7 +821,7 @@ msgstr ""
 #: includes/ajax/class-topic.php:745
 #: includes/ajax/class-topic.php:780
 #: includes/ajax/class-topic.php:813
-#: includes/frontend/class-actions-listener.php:291
+#: includes/frontend/class-actions-listener.php:293
 msgid "Invalid data"
 msgstr ""
 
@@ -1119,7 +1120,7 @@ msgid "View Forum"
 msgstr ""
 
 #: includes/class-functions.php:168
-#: templates/archive-forum.php:46
+#: templates/archive-forum.php:49
 msgid "Search Forums"
 msgstr ""
 
@@ -1209,10 +1210,10 @@ msgstr ""
 #: includes/common/class-topic.php:1058
 #: templates/js/reply-row.php:111
 #: templates/js/reply-row.php:124
-#: templates/topic.php:269
-#: templates/topic.php:278
-#: templates/topic.php:324
-#: templates/topic.php:333
+#: templates/topic.php:273
+#: templates/topic.php:282
+#: templates/topic.php:328
+#: templates/topic.php:337
 msgid "Reply"
 msgstr ""
 
@@ -1532,100 +1533,100 @@ msgstr ""
 #: includes/common/class-topic.php:1058
 #: templates/js/reply-row.php:114
 #: templates/js/reply-row.php:127
-#: templates/topic.php:278
-#: templates/topic.php:333
+#: templates/topic.php:282
+#: templates/topic.php:337
 msgid "Login to reply to this topic"
 msgstr ""
 
 #: includes/common/class-topic.php:1063
-#: templates/topic.php:270
-#: templates/topic.php:273
-#: templates/topic.php:325
-#: templates/topic.php:328
+#: templates/topic.php:274
+#: templates/topic.php:277
+#: templates/topic.php:329
+#: templates/topic.php:332
 msgid "This topic is closed to new replies"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:82
-#: includes/frontend/class-actions-listener.php:172
-#: includes/frontend/class-actions-listener.php:240
-#: includes/frontend/class-actions-listener.php:283
+#: includes/frontend/class-actions-listener.php:79
+#: includes/frontend/class-actions-listener.php:169
+#: includes/frontend/class-actions-listener.php:242
+#: includes/frontend/class-actions-listener.php:285
 msgid "Security issue, Please try again"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:86
+#: includes/frontend/class-actions-listener.php:83
 msgid "Login is empty"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:90
+#: includes/frontend/class-actions-listener.php:87
 msgid "A user with this username already exists"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:94
+#: includes/frontend/class-actions-listener.php:91
 msgid "Email is empty"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:98
+#: includes/frontend/class-actions-listener.php:95
 msgid "Email is invalid"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:101
+#: includes/frontend/class-actions-listener.php:98
 msgid "A user with this email already exists"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:106
+#: includes/frontend/class-actions-listener.php:103
 msgid "Password cannot be an empty"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:109
+#: includes/frontend/class-actions-listener.php:106
 msgid "Please confirm the password"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:115
+#: includes/frontend/class-actions-listener.php:112
 msgid "Your password must contain at least one lowercase letter, one capital letter and one number and be at least 8 characters"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:119
+#: includes/frontend/class-actions-listener.php:116
 msgid "Sorry, passwords do not match!"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:176
-#: includes/frontend/class-actions-listener.php:244
+#: includes/frontend/class-actions-listener.php:173
+#: includes/frontend/class-actions-listener.php:246
 msgid "Empty User"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:184
+#: includes/frontend/class-actions-listener.php:181
 msgid "Empty Email"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:188
+#: includes/frontend/class-actions-listener.php:185
 msgid "Invalid email"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:191
+#: includes/frontend/class-actions-listener.php:188
 msgid "Email already exists"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:195
+#: includes/frontend/class-actions-listener.php:197
 msgid "Invalid user URL"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:249
+#: includes/frontend/class-actions-listener.php:251
 msgid "Invalid User. Security issue."
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:287
+#: includes/frontend/class-actions-listener.php:289
 msgid "You do not have capability to create forums"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:297
+#: includes/frontend/class-actions-listener.php:299
 msgid "Name is required"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:301
+#: includes/frontend/class-actions-listener.php:303
 msgid "Description is required"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:305
+#: includes/frontend/class-actions-listener.php:307
 msgid "Invalid visibility"
 msgstr ""
 
@@ -1711,7 +1712,7 @@ msgid "Search Categories"
 msgstr ""
 
 #: templates/archive-forum-category.php:22
-#: templates/archive-forum.php:47
+#: templates/archive-forum.php:50
 #: templates/archive-topic.php:94
 #: templates/archive-topic.php:120
 #: templates/archive-topic.php:133
@@ -1726,7 +1727,7 @@ msgstr ""
 msgid "Updated"
 msgstr ""
 
-#: templates/archive-forum.php:54
+#: templates/archive-forum.php:57
 msgid "No forums have been created."
 msgstr ""
 
@@ -1757,8 +1758,8 @@ msgstr ""
 #: templates/archive-topic.php:108
 #: templates/forum.php:94
 #: templates/forum.php:122
-#: templates/topic.php:286
-#: templates/topic.php:301
+#: templates/topic.php:290
+#: templates/topic.php:305
 msgid "Sort:"
 msgstr ""
 
@@ -1792,7 +1793,7 @@ msgstr ""
 #: templates/js/forum-row.php:92
 #: templates/js/reply-row.php:79
 #: templates/js/topic-row.php:100
-#: templates/topic.php:247
+#: templates/topic.php:251
 msgid "More Actions"
 msgstr ""
 
@@ -2016,13 +2017,13 @@ msgstr ""
 msgid "Please <a href=\"javascript:void(0);\" class=\"%s\" title=\"Login to view\" data-fmwp_popup_title=\"Login to view topic\">login</a> to view this topic"
 msgstr ""
 
-#: templates/topic.php:151
+#: templates/topic.php:155
 msgid "<span id=\"fmwp-replies-total\">%s</span> reply"
 msgid_plural "<span id=\"fmwp-replies-total\">%s</span> replies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/topic.php:159
+#: templates/topic.php:163
 msgid "<span id=\"fmwp-views-total\">%s</span> view"
 msgid_plural "<span id=\"fmwp-views-total\">%s</span> views"
 msgstr[0] ""
