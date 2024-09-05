@@ -15,7 +15,6 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 	 */
 	class Actions_Listener {
 
-
 		/**
 		 * Actions_Listener constructor.
 		 */
@@ -23,7 +22,6 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 			//filter edit/show profile handler
 			add_action( 'init', [ &$this, 'submit_form_handler' ] );
 		}
-
 
 		/**
 		 * Password strength test
@@ -51,7 +49,6 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 			}
 			return true;
 		}
-
 
 		/**
 		 * Handler $_POST forms to avoid headers already sent after wp_redirect function
@@ -115,7 +112,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$registration->add_error( 'user_pass', __( 'Your password must contain at least one lowercase letter, one capital letter and one number and be at least 8 characters', 'forumwp' ) );
 					}
 
-					if ( $user_pass != $user_pass2 ) {
+					if ( $user_pass !== $user_pass2 ) {
 						$registration->add_error( 'user_pass2', __( 'Sorry, passwords do not match!', 'forumwp' ) );
 					}
 
@@ -187,11 +184,16 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					if ( ! is_email( $user_email ) ) {
 						$edit_profile->add_error( 'user_email', __( 'Invalid email', 'forumwp' ) );
 					}
-					if ( $previous_data->user_email != $user_email && email_exists( $user_email ) ) {
+					if ( $previous_data->user_email !== $user_email && email_exists( $user_email ) ) {
 						$edit_profile->add_error( 'user_email', __( 'Email already exists', 'forumwp' ) );
 					}
 
-					if ( ! empty( $_POST['user_url'] ) && $filter_url = filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) === false ) {
+					$filter_url = false;
+					if ( ! empty( $_POST['user_url'] ) ) {
+						$filter_url = filter_var( $_POST['user_url'], FILTER_VALIDATE_URL );
+					}
+
+					if ( ! empty( $_POST['user_url'] ) && false === $filter_url ) {
 						$edit_profile->add_error( 'user_url', __( 'Invalid user URL', 'forumwp' ) );
 					}
 
@@ -301,7 +303,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$new_forum->add_error( 'content', __( 'Description is required', 'forumwp' ) );
 					}
 
-					if ( ! in_array( $request['visibility'], array_keys( FMWP()->common()->forum()->visibilities ) ) ) {
+					if ( ! array_key_exists( $request['visibility'], FMWP()->common()->forum()->visibilities ) ) {
 						$new_forum->add_error( 'visibility', __( 'Invalid visibility', 'forumwp' ) );
 					}
 

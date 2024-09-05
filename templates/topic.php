@@ -130,15 +130,19 @@ if ( post_password_required( $topic ) ) {
 			<div class="fmwp-topic-head">
 				<?php
 				if ( ! FMWP()->is_topic_page() || $show_header ) {
-					if ( FMWP()->is_topic_page() && $show_header ) {
-						?>
-						<h1><?php echo $topic->post_title; ?></h1>
-						<?php
-					} else {
-						?>
-						<h3><?php echo $topic->post_title; ?></h3>
-					<?php } ?>
-				<?php } ?>
+					if ( ! wp_is_block_theme() || ! FMWP()->is_topic_page() ) {
+						if ( FMWP()->is_topic_page() && $show_header ) {
+							?>
+							<h1><?php echo esc_html( $topic->post_title ); ?></h1>
+							<?php
+						} else {
+							?>
+							<h3><?php echo esc_html( $topic->post_title ); ?></h3>
+							<?php
+						}
+					}
+				}
+				?>
 				<span class="fmwp-topic-info">
 					<?php if ( ! empty( FMWP()->options()->get( 'show_forum' ) ) && ! empty( $forum ) ) { ?>
 						<a href="<?php echo esc_attr( $forum_link ); ?>" title="<?php echo esc_attr( $forum->post_title ); ?>" class="fmwp-topic-forum-link">

@@ -8,7 +8,6 @@
  *
  * @var array $fmwp_archive_forum
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -29,14 +28,18 @@ if ( FMWP()->options()->get( 'forum_categories' ) ) {
 	}
 }
 
+$wrapper_classes = array(
+	'fmwp',
+	'fmwp-archive-forums-wrapper',
+);
+if ( ! empty( $unlogged_class ) ) {
+	$wrapper_classes[] = ' fmwp-unlogged-data';
+}
 
 do_action( 'fmwp_before_forums_list' );
-if ( ! empty( $unlogged_class ) ) {
-	$class = ' fmwp-unlogged-data';
-}
 ?>
 
-<div class="fmwp fmwp-archive-forums-wrapper<?php echo esc_attr( $class ); ?>" data-order="<?php echo esc_attr( $fmwp_order ); ?>">
+<div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>" data-order="<?php echo esc_attr( $fmwp_order ); ?>">
 
 	<div class="fmwp-forums-list-head<?php echo esc_attr( $align ); ?>">
 		<?php if ( isset( $fmwp_archive_forum['search'] ) && 'yes' === $fmwp_archive_forum['search'] ) { ?>
