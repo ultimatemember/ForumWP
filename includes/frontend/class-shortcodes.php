@@ -917,11 +917,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function user_profile( $args ) {
-			wp_enqueue_script( 'fmwp-profile' );
-			wp_enqueue_style( 'fmwp-profile' );
-
-			do_action( 'fmwp_on_profile_shortcode_init' );
-
 			$default_args = apply_filters( 'fmwp_user_profile_shortcode_default_args', [] );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -932,6 +927,11 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					return $this->login( array( 'redirect' => FMWP()->get_current_url() ) );
 				}
 			}
+
+			wp_enqueue_script( 'fmwp-profile' );
+			wp_enqueue_style( 'fmwp-profile' );
+
+			do_action( 'fmwp_on_profile_shortcode_init' );
 
 			ob_start();
 

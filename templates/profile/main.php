@@ -21,6 +21,10 @@ if ( empty( $user_login ) ) {
 
 $user = get_user_by( 'ID', $user_id );
 
+if ( empty( $user ) ) {
+	return '';
+}
+
 $active_tab = get_query_var( 'fmwp_profiletab' );
 $active_tab = empty( $active_tab ) ? 'topics' : $active_tab;
 
