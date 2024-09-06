@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-06T10:07:45+00:00\n"
+"POT-Creation-Date: 2024-09-06T10:16:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -1934,29 +1934,29 @@ msgstr ""
 msgid "Wrong user in query"
 msgstr ""
 
-#: templates/profile/main-mobile.php:44
-#: templates/profile/main.php:66
+#: templates/profile/main-mobile.php:48
+#: templates/profile/main.php:70
 #: templates/user_card.php:66
 msgid "%s topic"
 msgid_plural "%s topics"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/profile/main-mobile.php:49
-#: templates/profile/main.php:71
+#: templates/profile/main-mobile.php:53
+#: templates/profile/main.php:75
 #: templates/user_card.php:75
 msgid "%s reply"
 msgid_plural "%s replies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/profile/main-mobile.php:54
-#: templates/profile/main.php:76
+#: templates/profile/main-mobile.php:58
+#: templates/profile/main.php:80
 msgid "Joined: %s"
 msgstr ""
 
-#: templates/profile/main-mobile.php:61
-#: templates/profile/main.php:81
+#: templates/profile/main-mobile.php:65
+#: templates/profile/main.php:85
 msgid "Website:"
 msgstr ""
 
