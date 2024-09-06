@@ -926,6 +926,13 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$args = shortcode_atts( $default_args, $args );
 
+			if ( ! is_user_logged_in() && ! FMWP()->is_core_page( 'profile' ) ) {
+				$user_login = get_query_var( 'fmwp_user' );
+				if ( empty( $user_login ) ) {
+					return $this->login( array( 'redirect' => FMWP()->get_current_url() ) );
+				}
+			}
+
 			ob_start();
 
 			FMWP()->get_template_part( 'profile/main', $args );

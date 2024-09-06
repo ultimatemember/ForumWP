@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $user_login = get_query_var( 'fmwp_user' );
-if ( empty( $user_login ) && current_user_can( 'manage_options' ) ) {
+if ( empty( $user_login ) ) {
 	$user_id = get_current_user_id();
 } else {
 	$user_id = FMWP()->user()->get_user_by_permalink( $user_login );
