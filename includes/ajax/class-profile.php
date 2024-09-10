@@ -47,7 +47,7 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 				wp_send_json_error( __( 'Invalid User', 'forumwp' ) );
 			}
 
-			$tab_data = [];
+			$tab_data = array();
 			if ( method_exists( FMWP()->frontend()->profile(),'get_' . $tab . '_tab_data' ) ) {
 				$tab_data = call_user_func( [ FMWP()->frontend()->profile(), 'get_' . $tab . '_tab_data' ], $user );
 			}
@@ -76,7 +76,7 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
 			] );
 
-			$data = [];
+			$data = array();
 			foreach ( $topics as $topic ) {
 				$data[] = FMWP()->ajax()->topic()->response_data( $topic );
 			}
@@ -105,7 +105,7 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
 			] );
 
-			$data = [];
+			$data = array();
 			foreach ( $replies as $reply ) {
 				$data[] = FMWP()->ajax()->reply()->response_data( $reply );
 			}

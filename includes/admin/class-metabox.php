@@ -19,7 +19,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		/**
 		 * @var array
 		 */
-		var $nonce = [];
+		var $nonce = array();
 
 
 		/**

@@ -19,7 +19,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		/**
 		 * @var array
 		 */
-		var $paths = [];
+		var $paths = array();
 
 
 		/**
@@ -100,7 +100,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 *
 		 * @return bool|string
 		 */
-		function get_template( $slug, $args = [] ) {
+		function get_template( $slug, $args = array() ) {
 			$located = wp_normalize_path( $this->locate_template( $slug ) );
 
 			$located = apply_filters( 'fmwp_email_template_path', $located, $slug, $args );
@@ -214,7 +214,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @param $args
 		 * @return bool|string
 		 */
-		function get_email_template( $slug, $args = [] ) {
+		function get_email_template( $slug, $args = array() ) {
 			$located = $this->locate_template( $slug );
 
 			if ( ! file_exists( $located ) ) {
@@ -237,7 +237,7 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @param $args
 		 * @return mixed|string
 		 */
-		function prepare_template( $slug, $args = [] ) {
+		function prepare_template( $slug, $args = array() ) {
 			$args['slug'] = $slug;
 
 			ob_start();

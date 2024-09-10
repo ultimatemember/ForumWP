@@ -130,7 +130,7 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			wp_register_script( 'fmwp-user-topics', $this->js_url['frontend'] . 'user-topics' . $this->scripts_prefix . '.js', [ 'fmwp-front-global' ], FMWP_VERSION, true );
 			wp_register_script( 'fmwp-user-replies', $this->js_url['frontend'] . 'user-replies' . $this->scripts_prefix . '.js', [ 'fmwp-front-global' ], FMWP_VERSION, true );
 
-			wp_register_style( 'fmwp-tipsy', $this->url['common'] . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', [], FMWP_VERSION );
+			wp_register_style( 'fmwp-tipsy', $this->url['common'] . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
 
 			$common_frontend_deps = apply_filters( 'fmwp_frontend_common_styles_deps', [ 'fmwp-tipsy', 'fmwp-helptip' ] );
 			wp_register_style( 'fmwp-common', $this->css_url['frontend'] . 'common' . $this->scripts_prefix . '.css', $common_frontend_deps, FMWP_VERSION );

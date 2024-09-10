@@ -34,7 +34,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				$topic = get_post( $topic );
 
 				if ( empty( $topic ) || is_wp_error( $topic ) ) {
-					return [];
+					return array();
 				}
 			}
 
@@ -55,7 +55,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$replies = get_posts( $args );
 
-			$respondents = [];
+			$respondents = array();
 
 			$first_response = null;
 			foreach ( $replies as $reply ) {
@@ -78,7 +78,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$dropdown_actions = FMWP()->common()->topic()->actions_list( $topic );
 
-			$people = [];
+			$people = array();
 			$people[] = [
 				'id'        => $topic->post_author,
 				'avatar'    => FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60, [
@@ -155,7 +155,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
 				$topic_tags = FMWP()->common()->topic()->get_tags( $topic->ID );
 
-				$tags_data = [];
+				$tags_data = array();
 				foreach ( $topic_tags as $tag ) {
 					$tags_data[] = [
 						'href' => get_term_link( $tag->term_id, 'fmwp_topic_tag' ),
@@ -186,7 +186,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 		function get_topics() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
-			$response = [];
+			$response = array();
 
 			$args = [
 				'post_type'         => 'fmwp_topic',
@@ -396,7 +396,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Sorry, but this forum is locked', 'forumwp' ) );
 			}
 
-			$errors = [];
+			$errors = array();
 			if ( empty( $request['title'] ) ) {
 				$errors[] = [
 					'field' => 'fmwp-topic-title',
@@ -430,7 +430,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			];
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$args['tags'] = ! empty( $request['tags'] ) ? sanitize_text_field( $request['tags'] ) : [];
+				$args['tags'] = ! empty( $request['tags'] ) ? sanitize_text_field( $request['tags'] ) : array();
 			}
 
 			$args = apply_filters( 'fmwp_ajax_create_topic_args', $args, $request );
@@ -470,7 +470,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to edit this topic', 'forumwp' ) );
 			}
 
-			$errors = [];
+			$errors = array();
 			if ( empty( $topic_data['title'] ) ) {
 				$errors[] = [
 					'field'     => 'fmwp-topic-title',
@@ -496,7 +496,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			];
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$args['tags'] = ! empty( $topic_data['tags'] ) ? sanitize_text_field( $topic_data['tags'] ) : [];
+				$args['tags'] = ! empty( $topic_data['tags'] ) ? sanitize_text_field( $topic_data['tags'] ) : array();
 			}
 
 			$args = apply_filters( 'fmwp_ajax_edit_topic_args', $args, $topic_data );
@@ -927,7 +927,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$post_id = absint( $_REQUEST['post_id'] );
 
-			$views = [];
+			$views = array();
 			if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
 				$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
 			}

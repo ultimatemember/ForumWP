@@ -25,7 +25,7 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 		function get_suggestions() {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
-			$data = [];
+			$data = array();
 
 			if ( empty( $_GET['term'] ) ) {
 				wp_send_json( $data );

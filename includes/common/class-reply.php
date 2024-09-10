@@ -57,7 +57,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				return $posts;
 			}
 
-			$filtered_posts = [];
+			$filtered_posts = array();
 
 			//if empty
 			if ( empty( $posts ) ) {
@@ -301,7 +301,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @return array
 		 */
 		function build_replies_avatars( $reply ) {
-			$child = [];
+			$child = array();
 
 			$args = [
 				'post_parent'       => $reply->ID,
@@ -589,10 +589,10 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 *
 		 * @return array
 		 */
-		function delete( $reply_id, $args = [] ) {
+		function delete( $reply_id, $args = array() ) {
 			$reply = get_post( $reply_id );
 
-			$child_replies = [];
+			$child_replies = array();
 
 			if ( ! empty( $reply ) && ! is_wp_error( $reply ) ) {
 				$sub_delete = FMWP()->options()->get( 'reply_delete' );
@@ -613,7 +613,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 					$child_replies = get_posts( $request );
 
 					if ( empty( $child_replies ) ) {
-						$child_replies = [];
+						$child_replies = array();
 					}
 				}
 
@@ -630,7 +630,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 *
 		 * @return array
 		 */
-		function get_replies_by_author( $user_id, $args = [] ) {
+		function get_replies_by_author( $user_id, $args = array() ) {
 			$query_args = [
 				'post_type'         => 'fmwp_forum',
 				'post_status'       => FMWP()->common()->forum()->post_status,
@@ -652,7 +652,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$forum_ids = get_posts( $query_args );
 
 			if ( empty( $forum_ids ) ) {
-				return [];
+				return array();
 			} else {
 				foreach ( $forum_ids as $k => $forum_id ) {
 					if ( post_password_required( $forum_id ) ) {
@@ -663,7 +663,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$forum_ids = array_values( $forum_ids );
 
 				if ( empty( $forum_ids ) ) {
-					return [];
+					return array();
 				}
 			}
 
@@ -687,7 +687,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$topics = get_posts( $topic_args );
 
 			if ( empty( $topics ) || is_wp_error( $topics ) ) {
-				return [];
+				return array();
 			} else {
 				foreach ( $topics as $k => $topic_id ) {
 					if ( post_password_required( $topic_id ) ) {
@@ -698,7 +698,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				$topics = array_values( $topics );
 
 				if ( empty( $topics ) ) {
-					return [];
+					return array();
 				}
 			}
 
@@ -723,7 +723,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			$replies = get_posts( $args );
 
 			if ( empty( $replies ) || is_wp_error( $replies ) ) {
-				$replies = [];
+				$replies = array();
 			}
 
 			return $replies;
@@ -736,7 +736,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 * @return array
 		 */
 		function get_author_tags( $reply ) {
-			$tags = [];
+			$tags = array();
 
 			if ( FMWP()->options()->get( 'reply_user_role' ) ) {
 				global $wp_roles;
@@ -758,7 +758,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 
 		function status_tags() {
-			$tags = [];
+			$tags = array();
 			if ( is_user_logged_in() ) {
 				$tags['pending'] = [
 					'title' => __( 'Pending', 'forumwp' ),
@@ -826,7 +826,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 		 */
 		function actions_list( $reply, $user_id = false ) {
 			//Topic dropdown actions
-			$items = [];
+			$items = array();
 
 			if ( ! $user_id ) {
 				if ( is_user_logged_in() ) {

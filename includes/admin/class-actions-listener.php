@@ -27,7 +27,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			add_filter( 'fmwp_change_settings_before_save', array( $this, 'save_email_templates' ) );
 			add_filter( 'fmwp_change_settings_before_save', array( $this, 'multi_checkbox_formatting' ) );
 
-			add_action( 'fmwp_settings_save', array( FMWP()->modules(), 'install_modules' ), 10 );
+			add_action( 'fmwp_settings_save', array( FMWP()->modules(), 'install_modules' ) );
 
 			add_action( 'admin_init', array( $this, 'core_pages' ), 10 );
 			add_action( 'admin_init', array( $this, 'check_templates_version' ), 10 );

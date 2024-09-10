@@ -38,7 +38,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		/**
 		 * @var array
 		 */
-		var $preloader_styles = [];
+		var $preloader_styles = array();
 
 
 		/**
@@ -774,7 +774,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			ob_start();
 
-			FMWP()->get_template_part( 'login-popup', [] );
+			FMWP()->get_template_part( 'login-popup' );
 
 			ob_get_flush();
 		}
@@ -880,7 +880,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			wp_enqueue_script( 'fmwp-new-forum' );
 			wp_enqueue_style( 'fmwp-forms' );
 
-			$default_args = apply_filters( 'fmwp_new_forum_shortcode_default_args', [] );
+			$default_args = apply_filters( 'fmwp_new_forum_shortcode_default_args', array() );
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -917,7 +917,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function user_profile( $args ) {
-			$default_args = apply_filters( 'fmwp_user_profile_shortcode_default_args', [] );
+			$default_args = apply_filters( 'fmwp_user_profile_shortcode_default_args', array() );
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -1011,7 +1011,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @param string $trigger
 		 * @param array $items
 		 */
-		function dropdown_menu( $element, $trigger, $items = [] ) {
+		function dropdown_menu( $element, $trigger, $items = array() ) {
 			?>
 
 			<div class="fmwp-dropdown" data-element="<?php echo $element; ?>" data-trigger="<?php echo $trigger; ?>">

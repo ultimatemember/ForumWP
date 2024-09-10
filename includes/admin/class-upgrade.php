@@ -145,7 +145,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 		function need_run_upgrades() {
 			$fmwp_last_version_upgrade = get_option( 'fmwp_last_version_upgrade', '1.0' );
 
-			$diff_packages = [];
+			$diff_packages = array();
 
 			$all_packages = $this->get_packages();
 			foreach ( $all_packages as $package ) {
@@ -164,7 +164,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 		 * @return array
 		 */
 		function get_packages() {
-			$update_versions = [];
+			$update_versions = array();
 			$handle = opendir( $this->packages_dir );
 			if ( $handle ) {
 				while ( false !== ( $filename = readdir( $handle ) ) ) {
@@ -365,7 +365,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 		 * Parse packages dir for packages files
 		 */
 		function set_update_versions() {
-			$update_versions = [];
+			$update_versions = array();
 			$handle = opendir( $this->packages_dir );
 			if ( $handle ) {
 				while ( false !== ( $filename = readdir( $handle ) ) ) {

@@ -32,7 +32,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			global $wpdb;
 
 			$count = $wpdb->get_var( $wpdb->prepare(
-				"SELECT COUNT( id ) 
+				"SELECT COUNT( id )
 				FROM {$wpdb->prefix}fmwp_reports
 				WHERE post_id = %d",
 				$post_id
@@ -53,7 +53,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				);
 			} else {
 				$post_ids = $wpdb->get_col( $wpdb->prepare(
-					"SELECT DISTINCT post_id 
+					"SELECT DISTINCT post_id
 					FROM {$wpdb->prefix}fmwp_reports r
 					LEFT JOIN {$wpdb->posts} p ON p.ID = r.post_id
 					WHERE p.post_type = %s",
@@ -61,7 +61,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				) );
 			}
 
-			$post_ids = ! empty( $post_ids ) ? $post_ids : [];
+			$post_ids = ! empty( $post_ids ) ? $post_ids : array();
 			return $post_ids;
 		}
 
@@ -71,12 +71,12 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 
 			if ( ! $post_type ) {
 				$count = $wpdb->get_var(
-					"SELECT COUNT( DISTINCT post_id ) 
+					"SELECT COUNT( DISTINCT post_id )
 					FROM {$wpdb->prefix}fmwp_reports"
 				);
 			} else {
 				$count = $wpdb->get_var( $wpdb->prepare(
-					"SELECT COUNT( DISTINCT post_id ) 
+					"SELECT COUNT( DISTINCT post_id )
 					FROM {$wpdb->prefix}fmwp_reports r
 					LEFT JOIN {$wpdb->posts} p ON p.ID = r.post_id
 					WHERE p.post_type = %s",
@@ -98,13 +98,13 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			global $wpdb;
 
 			$reports = $wpdb->get_results( $wpdb->prepare(
-				"SELECT * 
+				"SELECT *
 				FROM {$wpdb->prefix}fmwp_reports
 				WHERE post_id = %d",
 				$post_id
 			), ARRAY_A );
 
-			$reports = ! empty( $reports ) ? $reports : [];
+			$reports = ! empty( $reports ) ? $reports : array();
 			return $reports;
 		}
 
@@ -118,13 +118,13 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			global $wpdb;
 
 			$reports = $wpdb->get_results( $wpdb->prepare(
-				"SELECT * 
+				"SELECT *
 				FROM {$wpdb->prefix}fmwp_reports
 				WHERE user_id = %d",
 				$user_id
 			), ARRAY_A );
 
-			$reports = ! empty( $reports ) ? $reports : [];
+			$reports = ! empty( $reports ) ? $reports : array();
 			return $reports;
 		}
 
@@ -151,9 +151,9 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			global $wpdb;
 
 			$report = $wpdb->get_var( $wpdb->prepare(
-				"SELECT id 
+				"SELECT id
 				FROM {$wpdb->prefix}fmwp_reports
-				WHERE post_id = %d AND 
+				WHERE post_id = %d AND
 				      user_id = %d",
 				$post_id,
 				$user_id

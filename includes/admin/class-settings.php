@@ -215,7 +215,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 				}
 			}
 
-			$general_pages_fields = [];
+			$general_pages_fields = array();
 			foreach ( FMWP()->config()->get( 'core_pages' ) as $page_id => $page ) {
 				$page_title = ! empty( $page['title'] ) ? $page['title'] : '';
 
@@ -485,7 +485,7 @@ if ( ! class_exists( 'fmwp\admin\Settings' ) ) {
 			$module_plans = FMWP()->modules()->get_list();
 			if ( ! empty( $module_plans ) ) {
 
-				$modules_settings_fields = [];
+				$modules_settings_fields = array();
 				foreach ( $module_plans as $plan_key => $plan_data ) {
 					if ( empty( $plan_data['modules'] ) ) {
 						continue;

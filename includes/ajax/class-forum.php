@@ -34,7 +34,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				$forum = get_post( $forum );
 
 				if ( empty( $forum ) || is_wp_error( $forum ) ) {
-					return [];
+					return array();
 				}
 			}
 
@@ -103,7 +103,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			if ( FMWP()->options()->get( 'forum_categories' ) ) {
 				$forum_categories = FMWP()->common()->forum()->get_categories( $forum->ID );
 
-				$categories_data = [];
+				$categories_data = array();
 				foreach ( $forum_categories as $tag ) {
 					$categories_data[] = [
 						'href' => get_term_link( $tag->term_id, 'fmwp_forum_category' ),
@@ -125,8 +125,8 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
 
 			$response = [
-				'actions'   => false,
-				'forums'    => [],
+				'actions' => false,
+				'forums'  => array(),
 			];
 
 			$query_args = [

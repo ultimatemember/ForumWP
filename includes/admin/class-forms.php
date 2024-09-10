@@ -629,7 +629,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 					if ( ! empty( $field_data['multi'] ) ) {
 
 						if ( ! is_array( $value ) || empty( $value ) ) {
-							$value = [];
+							$value = array();
 						}
 
 						$options .= '<option value="' . $key . '" ' . selected( in_array( $key, $value ), true, false ) . '>' . esc_html( $option ) . '</option>';

@@ -19,13 +19,13 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		/**
 		 * @var array
 		 */
-		var $statuses = [];
+		var $statuses = array();
 
 
 		/**
 		 * @var array
 		 */
-		var $visibilities = [];
+		var $visibilities = array();
 
 
 		/**
@@ -76,7 +76,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				return $posts;
 			}
 
-			$filtered_posts = [];
+			$filtered_posts = array();
 
 			foreach ( $posts as $post ) {
 				if ( $post->post_type != 'fmwp_forum' ) {
@@ -137,7 +137,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 */
 		function actions_list( $forum, $user_id = false ) {
 			//Forum dropdown actions
-			$items = [];
+			$items = array();
 
 			if ( ! $user_id ) {
 				if ( is_user_logged_in() ) {
@@ -232,7 +232,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 * @return int|array
 		 */
 		function get_statistics( $forum_id, $key = 'all' ) {
-			$stats = [];
+			$stats = array();
 
 			switch ( $key ) {
 				case 'topics':
@@ -508,7 +508,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 							$data['categories'] = array_filter( $data['categories'] );
 						}
 
-						$ids = [];
+						$ids = array();
 						foreach ( $data['categories'] as $name ) {
 							$name = sanitize_text_field( $name );
 							$term = get_term_by( 'name', $name, 'fmwp_forum_category' );

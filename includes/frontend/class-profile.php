@@ -146,7 +146,7 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 * @return array
 		 */
 		function get_profile_tabs( $user ) {
-			$menu_items = [];
+			$menu_items = array();
 
 			$tabs = $this->tabs_list();
 			foreach ( $tabs as $slug => $data ) {
@@ -180,7 +180,7 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 * @return array
 		 */
 		function get_profile_subtabs( $user, $tab ) {
-			$menu_items = [];
+			$menu_items = array();
 
 			$subtabs = $this->subtabs_list();
 			if ( empty( $subtabs[ $tab ] ) ) {

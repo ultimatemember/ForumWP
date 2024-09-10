@@ -54,13 +54,13 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		/**
 		 * @var array
 		 */
-		var $errors = [];
+		var $errors = array();
 
 
 		/**
 		 * @var array
 		 */
-		var $notices = [];
+		var $notices = array();
 
 
 		/**
@@ -112,7 +112,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$class = 'form-table fmwp-form-table ' . ( ! empty( $this->form_data['class'] ) ? $this->form_data['class'] : '' );
 			$class_attr = ' class="' . $class . '" ';
 
-			$data_attrs = isset( $this->form_data['data'] ) ? $this->form_data['data'] : [];
+			$data_attrs = isset( $this->form_data['data'] ) ? $this->form_data['data'] : array();
 			$data_attr = '';
 			foreach ( $data_attrs as $key => $val ) {
 				$data_attr .= " data-{$key}=\"{$val}\" ";
@@ -760,7 +760,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 					if ( ! empty( $field_data['multi'] ) ) {
 
 						if ( ! is_array( $value ) || empty( $value ) ) {
-							$value = [];
+							$value = array();
 						}
 
 						$options .= '<option value="' . $key . '" ' . selected( in_array( $key, $value ), true, false ) . '>' . esc_html( $option ) . '</option>';
@@ -925,7 +925,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		function add_error( $field, $text ) {
 			if ( $field === 'global' ) {
 				if ( ! isset( $this->errors['global'] ) ) {
-					$this->errors['global'] = [];
+					$this->errors['global'] = array();
 				}
 				$this->errors['global'][] = apply_filters( 'fmwp_form_global_error', $text );
 			} else {
@@ -961,7 +961,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * Flush errors
 		 */
 		function flush_errors() {
-			$this->errors = [];
+			$this->errors = array();
 		}
 
 
@@ -971,7 +971,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @return array
 		 */
 		function get_errors( $field ) {
-			return ! empty( $this->errors[ $field ] ) ? $this->errors[ $field ] : [];
+			return ! empty( $this->errors[ $field ] ) ? $this->errors[ $field ] : array();
 		}
 
 

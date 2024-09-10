@@ -3,9 +3,9 @@
  * Uninstall ForumWP
  *
  */
-
-// Exit if accessed directly.
-if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) exit;
+if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
+	exit;
+}
 
 if ( ! defined( 'FMWP_PATH' ) ) {
 	define( 'FMWP_PATH', plugin_dir_path( __FILE__ ) );
@@ -19,9 +19,7 @@ if ( ! defined( 'FMWP_PLUGIN' ) ) {
 	define( 'FMWP_PLUGIN', plugin_basename( __FILE__ ) );
 }
 
-/** @noinspection PhpIncludeInspection */
 require_once FMWP_PATH . 'includes/class-functions.php';
-/** @noinspection PhpIncludeInspection */
 require_once FMWP_PATH . 'includes/class-init.php';
 
 $delete_options = FMWP()->options()->get( 'uninstall-delete-settings' );

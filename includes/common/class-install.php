@@ -126,7 +126,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 				$wp_roles->remove_role( $role_id );
 
 				if ( empty( $capabilities_map[ $role_id ] ) ) {
-					$capabilities_map[ $role_id ] = [];
+					$capabilities_map[ $role_id ] = array();
 				}
 
 				add_role( $role_id, $role_title, $capabilities_map[ $role_id ] );
@@ -153,7 +153,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			global $wpdb;
 
 			$exist_meta = $wpdb->get_col( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink'" );
-			$exist_meta = ! empty( $exist_meta ) ? $exist_meta : [];
+			$exist_meta = ! empty( $exist_meta ) ? $exist_meta : array();
 
 			$display_names = $wpdb->get_results(
 				"SELECT u.ID, u.display_name

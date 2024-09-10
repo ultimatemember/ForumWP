@@ -28,7 +28,7 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		 *
 		 * @since 2.0
 		 */
-		var $js_url = [];
+		var $js_url = array();
 
 
 		/**
@@ -36,7 +36,7 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		 *
 		 * @since 2.0
 		 */
-		var $css_url = [];
+		var $css_url = array();
 
 
 		/**
@@ -44,7 +44,7 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		 *
 		 * @since 2.0
 		 */
-		var $url = [];
+		var $url = array();
 
 
 		/**
@@ -93,15 +93,15 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		function common_libs() {
 			wp_register_script( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', [ 'jquery', 'jquery-ui-tooltip' ], FMWP_VERSION, true );
 
-			wp_register_style( 'fmwp-jquery-ui', $this->url['common'] . 'libs/jquery-ui/jquery-ui' . $this->scripts_prefix . '.css', [], '1.12.1' );
+			wp_register_style( 'fmwp-jquery-ui', $this->url['common'] . 'libs/jquery-ui/jquery-ui' . $this->scripts_prefix . '.css', array(), '1.12.1' );
 
 			wp_register_style( 'fmwp-helptip', $this->css_url['common'] . 'helptip' . $this->scripts_prefix . '.css', [ 'dashicons', 'fmwp-jquery-ui' ], FMWP_VERSION );
 
 			if ( ! FMWP()->options()->get( 'disable-fa-styles' ) ) {
-				wp_register_style( 'fmwp-far', $this->url['common'] . 'libs/fontawesome/css/regular' . $this->scripts_prefix . '.css', [], $this->fa_version );
-				wp_register_style( 'fmwp-fas', $this->url['common'] . 'libs/fontawesome/css/solid' . $this->scripts_prefix . '.css', [], $this->fa_version );
-				wp_register_style( 'fmwp-fab', $this->url['common'] . 'libs/fontawesome/css/brands' . $this->scripts_prefix . '.css', [], $this->fa_version );
-				wp_register_style( 'fmwp-fa', $this->url['common'] . 'libs/fontawesome/css/v4-shims' . $this->scripts_prefix . '.css', [], $this->fa_version );
+				wp_register_style( 'fmwp-far', $this->url['common'] . 'libs/fontawesome/css/regular' . $this->scripts_prefix . '.css', array(), $this->fa_version );
+				wp_register_style( 'fmwp-fas', $this->url['common'] . 'libs/fontawesome/css/solid' . $this->scripts_prefix . '.css', array(), $this->fa_version );
+				wp_register_style( 'fmwp-fab', $this->url['common'] . 'libs/fontawesome/css/brands' . $this->scripts_prefix . '.css', array(), $this->fa_version );
+				wp_register_style( 'fmwp-fa', $this->url['common'] . 'libs/fontawesome/css/v4-shims' . $this->scripts_prefix . '.css', array(), $this->fa_version );
 				wp_register_style( 'fmwp-font-awesome', $this->url['common'] . 'libs/fontawesome/css/fontawesome' . $this->scripts_prefix . '.css', [ 'fmwp-fa', 'fmwp-far', 'fmwp-fas', 'fmwp-fab' ], $this->fa_version );
 			}
 		}

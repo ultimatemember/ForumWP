@@ -1,10 +1,10 @@
 <?php
+// phpcs:disable Universal.Files.SeparateFunctionsFromOO
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 if ( ! class_exists( 'FMWP' ) ) {
-
 
 	/**
 	 * Main FMWP Class
@@ -19,18 +19,15 @@ if ( ! class_exists( 'FMWP' ) ) {
 	 */
 	final class FMWP extends FMWP_Functions {
 
-
 		/**
 		 * @var FMWP the single instance of the class
 		 */
 		protected static $instance;
 
-
 		/**
 		 * @var array all plugin's classes
 		 */
 		public $classes = array();
-
 
 		/**
 		 * Main FMWP Instance
@@ -51,7 +48,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 			return self::$instance;
 		}
 
-
 		/**
 		 * Create plugin classes - not sure if it needs!!!!!!!!!!!!!!!
 		 *
@@ -63,15 +59,12 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 * @return mixed
 		 */
 		public function __call( $name, array $params ) {
-
 			if ( empty( $this->classes[ $name ] ) ) {
 				$this->classes[ $name ] = apply_filters( 'fmwp_call_object_' . $name, false );
 			}
 
 			return $this->classes[ $name ];
-
 		}
-
 
 		/**
 		 * Cloning is forbidden.
@@ -79,44 +72,31 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 * @since 1.0
 		 */
 		public function __clone() {
-			_doing_it_wrong( __FUNCTION__, __( 'Cheatin&#8217; huh?', 'forumwp' ), '1.0' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'forumwp' ), '1.0' );
 		}
 
-
 		/**
-		 * Unserializing instances of this class is forbidden.
+		 * Un-serialize instances of this class is forbidden.
 		 *
 		 * @since 1.0
 		 */
 		public function __wakeup() {
-			_doing_it_wrong( __FUNCTION__, __( 'Cheatin&#8217; huh?', 'forumwp' ), '1.0' );
+			_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'forumwp' ), '1.0' );
 		}
-
-
-		/**
-		 * FMWP constructor.
-		 *
-		 * @since 1.0
-		 */
-		function __construct() {
-			parent::__construct();
-		}
-
 
 		/**
 		 * FMWP pseudo-constructor.
 		 *
 		 * @since 1.0
 		 */
-		function _fmwp_construct() {
+		private function _fmwp_construct() {
 			//register autoloader for include FMWP classes
-			spl_autoload_register( [ $this, 'fmwp__autoloader' ] );
+			spl_autoload_register( array( $this, 'fmwp__autoloader' ) );
 
 			if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 				$this->includes();
 			}
 		}
-
 
 		/**
 		 * Function for add classes to $this->classes
@@ -125,30 +105,32 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 * @since 1.0
 		 *
 		 * @param string $class_name
-		 * @param bool $instance
+		 * @param bool   $instance
+		 *
+		 * @return void
 		 */
 		public function set_class( $class_name, $instance = false ) {
 			if ( empty( $this->classes[ $class_name ] ) ) {
 				$class = 'FMWP_' . $class_name;
-				$this->classes[ $class_name ] = $instance ? $class::instance() : new $class;
+
+				$this->classes[ $class_name ] = $instance ? $class::instance() : new $class();
 			}
 		}
-
 
 		/**
 		 * Autoload FMWP classes handler
 		 *
 		 * @since 1.0
 		 *
-		 * @param $class
+		 * @param string $class_name
 		 */
-		function fmwp__autoloader( $class ) {
-			if ( strpos( $class, 'fmwp' ) === 0 ) {
+		public function fmwp__autoloader( $class_name ) {
+			if ( 0 === strpos( $class_name, 'fmwp' ) ) {
+				$array = explode( '\\', strtolower( $class_name ) );
 
-				$array = explode( '\\', strtolower( $class ) );
-				$array[ count( $array ) - 1 ] = 'class-'. end( $array );
+				$array[ count( $array ) - 1 ] = 'class-' . end( $array );
 
-				if ( strpos( $class, 'fmwpm' ) === 0 ) {
+				if ( strpos( $class_name, 'fmwpm' ) === 0 ) {
 					// module namespace
 					$module_slug = str_replace( '_', '-', $array[1] );
 					$module_data = $this->modules()->get_data( $module_slug );
@@ -157,15 +139,15 @@ if ( ! class_exists( 'FMWP' ) ) {
 						$full_path = $module_data['path'] . DIRECTORY_SEPARATOR;
 
 						unset( $array[0], $array[1] );
-						$path = implode( DIRECTORY_SEPARATOR, $array );
-						$path = str_replace( '_', '-', $path );
+						$path       = implode( DIRECTORY_SEPARATOR, $array );
+						$path       = str_replace( '_', '-', $path );
 						$full_path .= $path . '.php';
 					}
-				} elseif ( strpos( $class, 'fmwp\\' ) === 0 ) {
-					// regular core namespace
-					$class = implode( '\\', $array );
-					$path = str_replace( [ 'fmwp\\', '_', '\\' ], [ DIRECTORY_SEPARATOR, '-', DIRECTORY_SEPARATOR ], $class );
-					$full_path =  FMWP_PATH . 'includes' . $path . '.php';
+				} elseif ( strpos( $class_name, 'fmwp\\' ) === 0 ) {
+					// Regular core namespace
+					$class_name = implode( '\\', $array );
+					$path       = str_replace( array( 'fmwp\\', '_', '\\' ), array( DIRECTORY_SEPARATOR, '-', DIRECTORY_SEPARATOR ), $class_name );
+					$full_path  = FMWP_PATH . 'includes' . $path . '.php';
 				}
 
 				if ( isset( $full_path ) && file_exists( $full_path ) ) {
@@ -173,7 +155,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 				}
 			}
 		}
-
 
 		/**
 		 * Include required core files used in admin and on the frontend.
@@ -196,31 +177,29 @@ if ( ! class_exists( 'FMWP' ) ) {
 			}
 		}
 
-
 		/**
-		 * @param string $class
+		 * @param string $class_name
 		 *
 		 * @since 1.0
 		 *
 		 * @return mixed
 		 */
-		function call_class( $class ) {
-			$key = strtolower( $class );
+		public function call_class( $class_name ) {
+			$key = strtolower( $class_name );
 
 			if ( empty( $this->classes[ $key ] ) ) {
-				$this->classes[ $key ] = new $class;
+				$this->classes[ $key ] = new $class_name();
 			}
 
 			return $this->classes[ $key ];
 		}
-
 
 		/**
 		 * @since 1.0
 		 *
 		 * @return fmwp\Config
 		 */
-		function config() {
+		public function config() {
 			if ( empty( $this->classes['fmwp\config'] ) ) {
 				$this->classes['fmwp\config'] = new fmwp\Config();
 			}
@@ -228,13 +207,12 @@ if ( ! class_exists( 'FMWP' ) ) {
 			return $this->classes['fmwp\config'];
 		}
 
-
 		/**
 		 * @since 1.0
 		 *
 		 * @return fmwp\Modules
 		 */
-		function modules() {
+		public function modules() {
 			if ( empty( $this->classes['fmwp\modules'] ) ) {
 				$this->classes['fmwp\modules'] = new fmwp\Modules();
 			}
@@ -242,23 +220,21 @@ if ( ! class_exists( 'FMWP' ) ) {
 			return $this->classes['fmwp\modules'];
 		}
 
-
 		/**
 		 * Get addons API
 		 *
 		 * @since 1.0
 		 *
-		 * @param $slug
+		 * @param string $slug
 		 *
 		 * @return mixed
 		 */
-		function module( $slug ) {
-
+		public function module( $slug ) {
 			$data = $this->modules()->get_data( $slug );
 			if ( ! empty( $data['path'] ) ) {
 				$slug = $this->undash( $slug );
 
-				$class = "fmwpm\\{$slug}\\Init";
+				$class = "fmwpm\\$slug\\Init";
 
 				if ( empty( $this->classes[ strtolower( $class ) ] ) ) {
 					/**
@@ -269,26 +245,24 @@ if ( ! class_exists( 'FMWP' ) ) {
 				}
 
 				return $this->classes[ strtolower( $class ) ];
-			} else {
-				return false;
 			}
+
+			return false;
 		}
 
-
 		/**
-		 * Getting the Install class instance
+		 * Getting the "Install" class instance
 		 *
 		 * @since 1.0
 		 *
 		 * @return fmwp\common\Install()
 		 */
-		function install() {
+		public function install() {
 			if ( empty( $this->classes['fmwp\common\install'] ) ) {
 				$this->classes['fmwp\common\install'] = new fmwp\common\Install();
 			}
 			return $this->classes['fmwp\common\install'];
 		}
-
 
 		/**
 		 * Getting the Common class instance
@@ -297,13 +271,12 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @return fmwp\common\Common()
 		 */
-		function common() {
+		public function common() {
 			if ( empty( $this->classes['fmwp\common\common'] ) ) {
 				$this->classes['fmwp\common\common'] = new fmwp\common\Common();
 			}
 			return $this->classes['fmwp\common\common'];
 		}
-
 
 		/**
 		 * Getting the AJAX class instance
@@ -312,13 +285,12 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @return fmwp\ajax\Common()
 		 */
-		function ajax() {
+		public function ajax() {
 			if ( empty( $this->classes['fmwp\ajax\common'] ) ) {
 				$this->classes['fmwp\ajax\common'] = new fmwp\ajax\Common();
 			}
 			return $this->classes['fmwp\ajax\common'];
 		}
-
 
 		/**
 		 * Getting the Frontend class instance
@@ -327,13 +299,12 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @return fmwp\frontend\Common()
 		 */
-		function frontend() {
+		public function frontend() {
 			if ( empty( $this->classes['fmwp\frontend\common'] ) ) {
 				$this->classes['fmwp\frontend\common'] = new fmwp\frontend\Common();
 			}
 			return $this->classes['fmwp\frontend\common'];
 		}
-
 
 		/**
 		 * Getting the Admin class instance
@@ -342,13 +313,12 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @return fmwp\admin\Common()
 		 */
-		function admin() {
+		public function admin() {
 			if ( empty( $this->classes['fmwp\admin\common'] ) ) {
 				$this->classes['fmwp\admin\common'] = new fmwp\admin\Common();
 			}
 			return $this->classes['fmwp\admin\common'];
 		}
-
 
 		/**
 		 * Function duplicate to avoid long FMWP()->common()->options()->method
@@ -357,17 +327,16 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @return fmwp\common\Options()
 		 */
-		function options() {
+		public function options() {
 			return $this->common()->options();
 		}
-
 
 		/**
 		 * @since 1.0
 		 *
 		 * @return fmwp\common\Reports
 		 */
-		function reports() {
+		public function reports() {
 			if ( empty( $this->classes['fmwp\common\reports'] ) ) {
 				$this->classes['fmwp\common\reports'] = new fmwp\common\Reports();
 			}
@@ -375,70 +344,31 @@ if ( ! class_exists( 'FMWP' ) ) {
 			return $this->classes['fmwp\common\reports'];
 		}
 
-
 		/**
 		 * @since 1.0
 		 *
 		 * @return fmwp\common\User
 		 */
-		function user() {
+		public function user() {
 			if ( empty( $this->classes['fmwp\common\user'] ) ) {
 				$this->classes['fmwp\common\user'] = new fmwp\common\User();
 			}
 
 			return $this->classes['fmwp\common\user'];
 		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @deprecated 2.0
-		 */
-		function shortcodes() {
-			return $this->frontend()->shortcodes();
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @deprecated 2.0
-		 */
-		function forum() {
-			return $this->common()->forum();
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @deprecated 2.0
-		 */
-		function topic() {
-			return $this->common()->topic();
-		}
-
-
-		/**
-		 * @since 1.0
-		 *
-		 * @deprecated 2.0
-		 */
-		function reply() {
-			return $this->common()->reply();
-		}
 	}
 }
 
-
-/**
- * Function for calling FMWP methods and variables
- *
- * @since 1.0
- *
- * @return FMWP
- */
-function FMWP() {
-	return FMWP::instance();
+if ( ! function_exists( 'FMWP' ) ) {
+	/**
+	 * Function for calling FMWP methods and variables
+	 *
+	 * @since 1.0
+	 *
+	 * @return FMWP
+	 */
+	function FMWP() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.FunctionNameInvalid
+		return FMWP::instance();
+	}
 }
+// phpcs:enable Universal.Files.SeparateFunctionsFromOO

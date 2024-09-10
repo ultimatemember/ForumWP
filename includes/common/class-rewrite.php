@@ -79,7 +79,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 * @return array
 		 */
 		function rewrite_rules( $rules ) {
-			$newrules = [];
+			$newrules = array();
 
 			$profile_page_id = FMWP()->common()->get_preset_page_id( 'profile' );
 			if ( ! empty( $profile_page_id ) ) {

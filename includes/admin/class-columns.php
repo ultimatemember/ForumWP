@@ -220,12 +220,12 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 			if ( isset( $_GET['post_status'] ) && 'fmwp_locked' == $_GET['post_status'] ) {
 				if ( ! isset( $query->query_vars['meta_query'] ) ) {
-					$query->query_vars['meta_query'] = [];
+					$query->query_vars['meta_query'] = array();
 					$query->query_vars['meta_query']['relation'] = 'AND';
 				}
 
 				if ( ! isset( $query->query['meta_query'] ) ) {
-					$query->query['meta_query'] = [];
+					$query->query['meta_query'] = array();
 					$query->query['meta_query']['relation'] = 'AND';
 				}
 
@@ -264,12 +264,12 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 			if ( isset( $_GET['post_status'] ) && 'fmwp_spam' == $_GET['post_status'] ) {
 				if ( ! isset( $query->query_vars['meta_query'] ) ) {
-					$query->query_vars['meta_query'] = [];
+					$query->query_vars['meta_query'] = array();
 					$query->query_vars['meta_query']['relation'] = 'AND';
 				}
 
 				if ( ! isset( $query->query['meta_query'] ) ) {
-					$query->query['meta_query'] = [];
+					$query->query['meta_query'] = array();
 					$query->query['meta_query']['relation'] = 'AND';
 				}
 

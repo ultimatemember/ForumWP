@@ -19,19 +19,19 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		/**
 		 * @var array
 		 */
-		var $statuses = [];
+		var $statuses = array();
 
 
 		/**
 		 * @var array
 		 */
-		var $types = [];
+		var $types = array();
 
 
 		/**
 		 * @var array
 		 */
-		var $status_markers = [];
+		var $status_markers = array();
 
 
 		var $already_filtered = false;
@@ -40,10 +40,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		/**
 		 * @var array
 		 */
-		var $sort_by = [];
+		var $sort_by = array();
 
 
-		var $post_status = [];
+		var $post_status = array();
 
 
 		/**
@@ -114,7 +114,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				return $posts;
 			}
 
-			$filtered_posts = [];
+			$filtered_posts = array();
 
 			//if empty
 			if ( empty( $posts ) ) {
@@ -360,7 +360,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				if ( is_singular( 'fmwp_topic' ) ) {
 					$id = (int) $post->ID;
 
-					$views = [];
+					$views = array();
 					if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
 						$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
 					}
@@ -471,7 +471,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 
 		function status_tags() {
-			$tags = [];
+			$tags = array();
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
 					$tags['trashed'] = __( 'Trashed', 'forumwp' );
@@ -496,7 +496,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 */
 		function actions_list( $topic, $user_id = false ) {
 			//Topic dropdown actions
-			$items = [];
+			$items = array();
 
 			if ( ! $user_id ) {
 				if ( is_user_logged_in() ) {
@@ -608,7 +608,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 						$terms = $this->get_tags( $topic_id );
 
-						$terms_ids = [];
+						$terms_ids = array();
 						foreach ( $terms as $term ) {
 							$terms_ids[] = $term->term_id;
 						}
@@ -625,7 +625,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 							$data['tags'] = array_filter( $data['tags'] );
 						}
 
-						$ids = [];
+						$ids = array();
 						foreach ( $data['tags'] as $name ) {
 							$name = sanitize_text_field( $name );
 							$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
@@ -642,7 +642,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						wp_set_post_terms( $topic_id, $ids, 'fmwp_topic_tag' );
 					} else {
 						$terms = $this->get_tags( $topic_id );
-						$terms_ids = [];
+						$terms_ids = array();
 						foreach ( $terms as $term ) {
 							$terms_ids[] = $term->term_id;
 						}
@@ -700,7 +700,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 						$data['tags'] = array_filter( $data['tags'] );
 					}
 
-					$ids = [];
+					$ids = array();
 					foreach ( $data['tags'] as $name ) {
 						$name = sanitize_text_field( $name );
 						$term = get_term_by( 'name', $name, 'fmwp_topic_tag' );
@@ -723,18 +723,17 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			return $topic_id;
 		}
 
-
 		/**
-		 * @param $topic_id
+		 * @param int $topic_id
 		 *
-		 * @return bool|int
+		 * @return int|bool
 		 */
-		function get_forum_id( $topic_id ) {
+		public function get_forum_id( $topic_id ) {
 			$forum_id = get_post_meta( $topic_id, 'fmwp_forum', true );
 			if ( empty( $forum_id ) ) {
-				$forum_id = false;
+				return false;
 			}
-			return (int) $forum_id;
+			return absint( $forum_id );
 		}
 
 
@@ -745,7 +744,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return int|array
 		 */
 		function get_statistics( $topic_id, $key = 'all' ) {
-			$stats = [];
+			$stats = array();
 
 			switch ( $key ) {
 				default:
@@ -911,7 +910,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 *
 		 * @return array
 		 */
-		function get_topics_by_author( $user_id, $args = [] ) {
+		function get_topics_by_author( $user_id, $args = array() ) {
 			$query_args = [
 				'post_type'         => 'fmwp_forum',
 				'post_status'       => FMWP()->common()->forum()->post_status,
@@ -933,7 +932,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$forum_ids = get_posts( $query_args );
 
 			if ( empty( $forum_ids ) ) {
-				return [];
+				return array();
 			} else {
 				foreach ( $forum_ids as $k => $forum_id ) {
 					if ( post_password_required( $forum_id ) ) {
@@ -944,7 +943,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$forum_ids = array_values( $forum_ids );
 
 				if ( empty( $forum_ids ) ) {
-					return [];
+					return array();
 				}
 			}
 
@@ -969,7 +968,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$topics = get_posts( $args );
 
 			if ( empty( $topics ) || is_wp_error( $topics ) ) {
-				$topics = [];
+				$topics = array();
 			}
 
 			return $topics;
@@ -982,7 +981,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		 * @return array
 		 */
 		function get_author_tags( $topic ) {
-			$tags = [];
+			$tags = array();
 
 			if ( FMWP()->options()->get( 'reply_user_role' ) ) {
 				global $wp_roles;

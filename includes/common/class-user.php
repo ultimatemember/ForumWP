@@ -32,9 +32,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			global $wpdb;
 
 			$meta = $wpdb->get_col( $wpdb->prepare(
-				"SELECT meta_value 
-				FROM {$wpdb->usermeta} 
-				WHERE meta_key = 'fmwp_permalink' AND 
+				"SELECT meta_value
+				FROM {$wpdb->usermeta}
+				WHERE meta_key = 'fmwp_permalink' AND
 				user_id != %d",
 				$user->ID
 			) );
@@ -61,9 +61,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			global $wpdb;
 
 			$user_id = $wpdb->get_var( $wpdb->prepare(
-				"SELECT user_id 
-				FROM {$wpdb->usermeta} 
-				WHERE meta_key='fmwp_permalink' AND 
+				"SELECT user_id
+				FROM {$wpdb->usermeta}
+				WHERE meta_key='fmwp_permalink' AND
 				      meta_value = %s",
 				urldecode( $permalink )
 			) );
@@ -218,7 +218,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 *
 		 * @return bool|mixed
 		 */
-		function get_avatar( $user_id, $displaying = 'inline', $size = 50, $attrs = [] ) {
+		function get_avatar( $user_id, $displaying = 'inline', $size = 50, $attrs = array() ) {
 			$classes = ! empty( $attrs['class'] ) ? $attrs['class'] : '';
 			$title = ! empty( $attrs['title'] ) ? $attrs['title'] : '';
 			return get_avatar( $user_id, $size, '', '', [

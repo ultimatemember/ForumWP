@@ -47,7 +47,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				$reply = get_post( $reply );
 
 				if ( empty( $reply ) || is_wp_error( $reply ) ) {
-					return [];
+					return array();
 				}
 			}
 
@@ -242,8 +242,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 						if ( $order == 'desc' ) {
 							if ( $topic_id ) {
 								$above_count = $wpdb->get_var( $wpdb->prepare(
-									"SELECT COUNT(p.ID) 
-									FROM {$wpdb->posts} p 
+									"SELECT COUNT(p.ID)
+									FROM {$wpdb->posts} p
 									{$left_join}
 									WHERE p.post_parent = 0 AND
 										  p.post_date >= %s AND
@@ -255,8 +255,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 								) );
 							} else {
 								$above_count = $wpdb->get_var( $wpdb->prepare(
-									"SELECT COUNT(p.ID) 
-									FROM {$wpdb->posts} p 
+									"SELECT COUNT(p.ID)
+									FROM {$wpdb->posts} p
 									WHERE p.post_parent = 0 AND
 										  p.post_date >= %s AND
 										  p.ID <> %d",
@@ -267,8 +267,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 						} else {
 							if ( $topic_id ) {
 								$above_count = $wpdb->get_var( $wpdb->prepare(
-									"SELECT COUNT(p.ID) 
-									FROM {$wpdb->posts} p 
+									"SELECT COUNT(p.ID)
+									FROM {$wpdb->posts} p
 									{$left_join}
 									WHERE p.post_parent = 0 AND
 										  p.post_date <= %s AND
@@ -280,8 +280,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 								) );
 							} else {
 								$above_count = $wpdb->get_var( $wpdb->prepare(
-									"SELECT COUNT(p.ID) 
-									FROM {$wpdb->posts} p 
+									"SELECT COUNT(p.ID)
+									FROM {$wpdb->posts} p
 									WHERE p.post_parent = 0 AND
 										  p.post_date <= %s AND
 										  p.ID <> %d",
@@ -330,7 +330,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			$replies = get_posts( $args );
 
-			$response = [];
+			$response = array();
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
 					$response[ $reply->ID ] = $this->response_data( $reply );
@@ -412,7 +412,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			$replies = get_posts( $args );
 
-			$response = [];
+			$response = array();
 			if ( ! empty( $replies ) ) {
 				foreach ( $replies as $reply ) {
 					$response[ $reply->ID ] = $this->response_data( $reply );
@@ -471,7 +471,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( __( 'Empty or Invalid Topic ID.', 'forumwp' ) );
 			}
 
-			$errors = [];
+			$errors = array();
 			if ( empty( $reply_data['content'] ) ) {
 				$errors[] = [
 					'field'     => 'wp-fmwpreplycontent-wrap',
@@ -574,7 +574,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to edit this reply', 'forumwp' ) );
 			}
 
-			$errors = [];
+			$errors = array();
 			if ( empty( $reply_data['content'] ) ) {
 				$errors[] = [
 					'field'     => 'wp-fmwpreplycontent-wrap',
@@ -708,12 +708,12 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$sub_delete = FMWP()->options()->get( 'reply_delete' );
 			$sub_delete = empty( $sub_delete ) ? 'sub_delete' : $sub_delete;
 
-			$args = [];
+			$args = array();
 			$args['order'] = ! empty( $_POST['order'] ) ? sanitize_key( $_POST['order'] ) : 'date_asc';
 
 			$sub_replies = FMWP()->common()->reply()->delete( $reply_id, $args );
 
-			$child_replies = [];
+			$child_replies = array();
 			if ( $sub_delete == 'change_level' ) {
 				if ( ! empty( $sub_replies ) ) {
 					foreach ( $sub_replies as $subreply_id ) {

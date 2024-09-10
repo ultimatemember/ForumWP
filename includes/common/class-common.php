@@ -81,7 +81,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						'fields'        => 'ids',
 					] );
 
-					$not_visible = ( empty( $not_visible ) || is_wp_error( $not_visible ) ) ? [] : $not_visible;
+					$not_visible = ( empty( $not_visible ) || is_wp_error( $not_visible ) ) ? array() : $not_visible;
 
 					$private_hidden = get_posts( [
 						'post_type'     => 'fmwp_forum',
@@ -90,7 +90,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						'fields'        => 'ids',
 					] );
 
-					$private_hidden = ( empty( $private_hidden ) || is_wp_error( $private_hidden ) ) ? [] : $private_hidden;
+					$private_hidden = ( empty( $private_hidden ) || is_wp_error( $private_hidden ) ) ? array() : $private_hidden;
 
 					$exclude_forums = array_merge( $private_hidden, $not_visible );
 
@@ -98,11 +98,9 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						$post__not_in = $query->get( 'post__not_in' );
 						$query->set( 'post__not_in', array_merge( $post__not_in, $exclude_forums )  );
 					}
-
 				}
 
-
-				$exclude_topics = [];
+				$exclude_topics = array();
 				if ( ! empty( $exclude_forums ) ) {
 					$from_hidden_forums = get_posts( [
 						'post_type'     => 'fmwp_topic',
@@ -118,7 +116,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						'fields'        => 'ids',
 					] );
 
-					$from_hidden_forums = ( empty( $from_hidden_forums ) || is_wp_error( $from_hidden_forums ) ) ? [] : $from_hidden_forums;
+					$from_hidden_forums = ( empty( $from_hidden_forums ) || is_wp_error( $from_hidden_forums ) ) ? array() : $from_hidden_forums;
 
 					if ( ! empty( $from_hidden_forums ) ) {
 						$exclude_topics = array_merge( $exclude_topics, $from_hidden_forums );
@@ -143,7 +141,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						'fields'        => 'ids',
 					] );
 
-					$not_visible_topics = ( empty( $not_visible_topics ) || is_wp_error( $not_visible_topics ) ) ? [] : $not_visible_topics;
+					$not_visible_topics = ( empty( $not_visible_topics ) || is_wp_error( $not_visible_topics ) ) ? array() : $not_visible_topics;
 
 					if ( ! empty( $not_visible_topics ) ) {
 						$exclude_topics = array_merge( $exclude_topics, $not_visible_topics );
@@ -152,8 +150,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					}
 				}
 
-
-				$exclude_replies = [];
+				$exclude_replies = array();
 				if ( ! empty( $exclude_topics ) ) {
 					$from_hidden_topics = get_posts( [
 						'post_type'     => 'fmwp_reply',
@@ -169,7 +166,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						'fields'        => 'ids',
 					] );
 
-					$from_hidden_topics = ( empty( $from_hidden_topics ) || is_wp_error( $from_hidden_topics ) ) ? [] : $from_hidden_topics;
+					$from_hidden_topics = ( empty( $from_hidden_topics ) || is_wp_error( $from_hidden_topics ) ) ? array() : $from_hidden_topics;
 
 					if ( ! empty( $from_hidden_topics ) ) {
 						$exclude_replies = array_merge( $exclude_replies, $from_hidden_topics );
@@ -187,7 +184,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				] );
 
 				if ( ! empty( $all_replies ) ) {
-					$other_replies = [];
+					$other_replies = array();
 					foreach ( $all_replies as $r_id ) {
 						if ( ! FMWP()->user()->can_view_reply( get_current_user_id(), $r_id ) ) {
 							$other_replies[] = $r_id;
@@ -216,7 +213,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @return mixed
 		 */
 		function sanitize_option_value( $sanitized_value, $value, $key ) {
-			$pages_keys = [];
+			$pages_keys = array();
 			foreach ( FMWP()->config()->get( 'core_pages' ) as $page_key => $page_value ) {
 				$pages_keys[] = $page_key . '_page';
 			}
@@ -227,8 +224,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			$email_notifications = FMWP()->config()->get( 'email_notifications' );
 			if ( ! empty( $email_notifications ) ) {
-				$emails_on_keys = [];
-				$emails_sub_keys = [];
+				$emails_on_keys  = array();
+				$emails_sub_keys = array();
 				foreach ( array_keys( $email_notifications ) as $email_key ) {
 					$emails_on_keys[] = $email_key . '_on';
 					$emails_sub_keys[] = $email_key . '_sub';
@@ -245,7 +242,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 			$module_plans = FMWP()->modules()->get_list();
 			if ( ! empty( $module_plans ) ) {
-				$modules_keys = [];
+				$modules_keys = array();
 
 				foreach ( $module_plans as $plan_key => $plan_data ) {
 					if ( empty( $plan_data['modules'] ) ) {
@@ -273,7 +270,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		 * @return mixed
 		 */
 		function mention_links( $content, $postarr ) {
-			$this->users_mentioned = [];
+			$this->users_mentioned = array();
 
 			preg_match_all( '/\@([\S]+)/', $content, $matches );
 
@@ -295,8 +292,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					if ( ! empty( $user ) && ! is_wp_error( $user ) ) {
 						$this->users_mentioned[] = $user_id;
 
-						$args = apply_filters( 'fmwp_mention_link_args', [], $user );
-						$tag_args = [];
+						$args = apply_filters( 'fmwp_mention_link_args', array(), $user );
+						$tag_args = array();
 						foreach ( $args as $arg => $value ) {
 							$value = esc_attr( $value );
 							$tag_args[] = "{$arg}=\"{$value}\"";
@@ -1035,11 +1032,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$wp_admin_bar->add_node( $args );
 		}
 
-
 		/**
 		 * Create CPT & Taxonomies
 		 */
-		function create_post_types() {
+		public function create_post_types() {
 			$cpt = FMWP()->get_cpt();
 			foreach ( $cpt as $post_type => $args ) {
 				register_post_type( $post_type, $args );
@@ -1051,8 +1047,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			}
 		}
 
-
-		function register_post_statuses() {
+		public function register_post_statuses() {
 			$order_statuses = FMWP()->get_post_statuses();
 
 			foreach ( $order_statuses as $order_status => $values ) {
@@ -1060,29 +1055,26 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			}
 		}
 
-
 		/**
 		 * @param string $slug
 		 *
 		 * @return int
 		 */
-		function get_preset_page_id( $slug ) {
+		public function get_preset_page_id( $slug ) {
 			$page_id = FMWP()->options()->get( $slug . '_page' );
 
 			return (int) $page_id;
 		}
 
-
 		/**
-		 * @param $slug
+		 * @param string $slug
 		 *
 		 * @return false|string
 		 */
-		function get_preset_page_link( $slug ) {
+		public function get_preset_page_link( $slug ) {
 			$page_id = $this->get_preset_page_id( $slug );
 			return get_permalink( $page_id );
 		}
-
 
 		/**
 		 * @param $type

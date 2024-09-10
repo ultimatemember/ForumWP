@@ -21,7 +21,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 *
 		 * @var array
 		 */
-		var $list = [];
+		var $list = array();
 
 
 		/**
@@ -188,7 +188,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 
 			$admin_notices = $this->get_admin_notices();
 
-			$hidden = get_option( 'fmwp_hidden_admin_notices', [] );
+			$hidden = get_option( 'fmwp_hidden_admin_notices', array() );
 
 			uasort( $admin_notices, [ &$this, 'priority_sort' ] );
 
@@ -280,7 +280,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 		 * @param string $key
 		 */
 		function dismiss( $key ) {
-			$hidden_notices = get_option( 'fmwp_hidden_admin_notices', [] );
+			$hidden_notices = get_option( 'fmwp_hidden_admin_notices', array() );
 			$hidden_notices[] = $key;
 			update_option( 'fmwp_hidden_admin_notices', $hidden_notices );
 		}

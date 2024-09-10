@@ -10,7 +10,6 @@
  *
  * @package FMWP
  */
-
 defined( 'ABSPATH' ) || exit;
 
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -33,72 +32,88 @@ define( 'FMWP_VERSION', $plugin_data['Version'] );
 define( 'FMWP_PLUGIN_NAME', $plugin_data['Name'] );
 
 if ( ! function_exists( 'fmwp_check_dependencies' ) ) {
-
 	/**
-	 *
+	 * @return void
 	 */
 	function fmwp_check_dependencies() {
-		/** @noinspection PhpIncludeInspection */
 		require_once FMWP_PATH . 'includes/class-dependencies.php';
 
-		if ( true !== $message = fmwp\fmwp_check_folder() ) {
-
-			add_action( 'admin_notices', function() use ( $message ) {
-				ob_start(); ?>
-
-				<div class="error">
-					<p><?php echo $message; ?></p>
-				</div>
-
-				<?php ob_get_flush();
-			} );
-
-		} elseif ( false !== $message = fmwp\is_fmwp_plus_active() ) {
-
-			add_action( 'admin_notices', function() use ( $message ) {
-				ob_start(); ?>
-
-				<div class="error">
-					<p><?php echo $message; ?></p>
-				</div>
-
-				<?php ob_get_flush();
-			} );
+		$check_folder_result = fmwp\Dependencies::check_folder();
+		if ( true !== $check_folder_result ) {
+			add_action(
+				'admin_notices',
+				static function () use ( $check_folder_result ) {
+					$allowed_html = array(
+						'a'      => array(
+							'href' => array(),
+						),
+						'strong' => array(),
+					);
+					ob_start();
+					?>
+					<div class="error">
+						<p><?php echo wp_kses( $check_folder_result, $allowed_html ); ?></p>
+					</div>
+					<?php
+					ob_get_flush();
+				}
+			);
 
 		} else {
+			$check_plus_result = fmwp\Dependencies::forumwp_plus_active_check();
+			if ( false !== $check_plus_result ) {
+				add_action(
+					'admin_notices',
+					static function () use ( $check_plus_result ) {
+						$allowed_html = array(
+							'a'      => array(
+								'href' => array(),
+							),
+							'strong' => array(),
+						);
+						ob_start();
+						?>
+						<div class="error">
+							<p><?php echo wp_kses( $check_plus_result, $allowed_html ); ?></p>
+						</div>
+						<?php
+						ob_get_flush();
+					}
+				);
 
-			require_once 'includes/class-functions.php';
-			require_once 'includes/class-init.php';
+			} else {
+				require_once 'includes/class-functions.php';
+				require_once 'includes/class-init.php';
 
-			//run
-			FMWP();
-
+				FMWP();
+			}
 		}
 	}
 }
-
 add_action( 'plugins_loaded', 'fmwp_check_dependencies', -21 );
 
 
 if ( ! function_exists( 'fmwp_activation' ) ) {
+	/**
+	 * @return void
+	 */
 	function fmwp_activation() {
 		require_once 'includes/class-functions.php';
 		require_once 'includes/class-init.php';
 
-		//run
 		FMWP()->install()->activation();
 	}
 }
-
 register_activation_hook( FMWP_PLUGIN, 'fmwp_activation' );
 
-
 if ( ! function_exists( 'fmwp_maybe_network_activation' ) ) {
+	/**
+	 * @return void
+	 */
 	function fmwp_maybe_network_activation() {
 		require_once 'includes/class-functions.php';
 		require_once 'includes/class-init.php';
 
-		// Run.
 		FMWP()->install()->maybe_network_activation();
 	}
 }

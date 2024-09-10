@@ -31,7 +31,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		/**
 		 * @var array
 		 */
-		private $reply_nesting_flow = [];
+		private $reply_nesting_flow = array();
 
 
 		/**
@@ -114,8 +114,8 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 			$data = FMWP()->modules()->get_data( $this->slug );
 
 			$sections[ $this->slug ] = [
-				'title'     => $data['title'],
-				'fields'    => [],
+				'title'  => $data['title'],
+				'fields' => array(),
 			];
 
 			return $sections;
@@ -820,7 +820,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * @return int
 		 */
 		function get_parent_reply( $reply_id ) {
-			$this->reply_nesting_flow = [];
+			$this->reply_nesting_flow = array();
 
 			$this->fill_parent_flow( $reply_id );
 

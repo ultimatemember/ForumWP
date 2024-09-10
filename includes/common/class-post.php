@@ -177,12 +177,12 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 			}
 
 			if ( ! isset( $prefix ) ) {
-				return [];
+				return array();
 			}
 
 			$dir = FMWP()->theme_templates;
 
-			$templates = [];
+			$templates = array();
 			if ( is_dir( $dir ) ) {
 				$handle = opendir( $dir );
 				while ( false !== ( $filename = readdir( $handle ) ) ) {

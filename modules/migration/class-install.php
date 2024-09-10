@@ -27,7 +27,7 @@ if ( ! class_exists( 'fmwpm\migration\Install' ) ) {
 		 */
 		function __construct() {
 			//settings defaults
-			$this->settings_defaults = [];
+			$this->settings_defaults = array();
 		}
 
 
