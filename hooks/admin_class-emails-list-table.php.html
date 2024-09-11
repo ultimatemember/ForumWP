@@ -40,14 +40,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'WP_List_Table' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 }
 
-
 if ( ! class_exists( 'fmwp\admin\Emails_List_Table' ) ) {
-
 
 	/**
 	 * Class Emails_List_Table
@@ -57,7 +54,7 @@ if ( ! class_exists( 'fmwp\admin\Emails_List_Table' ) ) {
 		/**
 		 * @var string
 		 */
-		private $no_items_message = '';
+		private $no_items_message;
 
 		/**
 		 * @var array
@@ -138,23 +135,22 @@ if ( ! class_exists( 'fmwp\admin\Emails_List_Table' ) ) {
 		protected function column_default( $item, $column_name ) {
 			if ( isset( $item[ $column_name ] ) ) {
 				return $item[ $column_name ];
-			} else {
-				/**
-				 * Filters the Email Templates ListTable custom column content.
-				 *
-				 * Note: It's used internally for adding multilingual plugins support to Email Templates ListTable.
-				 *
-				 * @since 1.1.0
-				 * @hook fmwp_emails_list_table_custom_column_content
-				 *
-				 * @param {string} $column_content Email Templates ListTable custom column content. It's '' by default.
-				 * @param {array}  $item           ListTable row item.
-				 * @param {string} $column_name    Column name.
-				 *
-				 * @return {string} Email Templates ListTable custom column content.
-				 */
-				return apply_filters( 'fmwp_emails_list_table_custom_column_content', '', $item, $column_name );
 			}
+			/**
+			 * Filters the Email Templates ListTable custom column content.
+			 *
+			 * Note: It's used internally for adding multilingual plugins support to Email Templates ListTable.
+			 *
+			 * @since 1.1.0
+			 * @hook fmwp_emails_list_table_custom_column_content
+			 *
+			 * @param {string} $column_content Email Templates ListTable custom column content. It's '' by default.
+			 * @param {array}  $item           ListTable row item.
+			 * @param {string} $column_name    Column name.
+			 *
+			 * @return {string} Email Templates ListTable custom column content.
+			 */
+			return apply_filters( 'fmwp_emails_list_table_custom_column_content', '', $item, $column_name );
 		}
 
 		/**
@@ -190,9 +186,8 @@ if ( ! class_exists( 'fmwp\admin\Emails_List_Table' ) ) {
 		protected function column_email( $item ) {
 			$active = FMWP()->options()->get( $item['key'] . '_on' );
 
-			return '&lt;span class="dashicons fmwp-notification-status ' . ( ! empty( $active ) ? 'fmwp-notification-is-active dashicons-yes' : 'dashicons-no-alt' ) . '">&lt;/span>&lt;a href="' . add_query_arg( array( 'email' => $item['key'] ) ) . '">&lt;strong>' . $item['title'] . '&lt;/strong>&lt;/a>';
+			return '&lt;span class="dashicons fmwp-notification-status ' . ( ! empty( $active ) ? 'fmwp-notification-is-active dashicons-yes' : 'dashicons-no-alt' ) . '">&lt;/span>&lt;a href="' . add_query_arg( array( 'email' => $item['key'] ) ) . '">&lt;strong>' . esc_html( $item['title'] ) . '&lt;/strong>&lt;/a>';
 		}
-
 
 		/**
 		 * @param $item
@@ -206,7 +201,6 @@ if ( ! class_exists( 'fmwp\admin\Emails_List_Table' ) ) {
 
 			return esc_html__( 'Member', 'forumwp' );
 		}
-
 
 		/**
 		 * @param $item
