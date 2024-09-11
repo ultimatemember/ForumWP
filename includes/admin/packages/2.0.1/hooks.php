@@ -1,5 +1,11 @@
-<?php if ( ! defined( 'ABSPATH' ) ) exit;
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-return [
-	'spam201'   => 'spam201',
-];
+/**
+ * @uses fmwp_upgrade_spam201
+ */
+return array(
+	'spam201' => 'spam201',
+);

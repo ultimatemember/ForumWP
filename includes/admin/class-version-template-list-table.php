@@ -1,12 +1,13 @@
 <?php
 namespace fmwp\admin;
 
+use WP_List_Table;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( '\WP_List_Table' ) ) {
-	/** @noinspection PhpIncludeInspection */
+if ( ! class_exists( 'WP_List_Table' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 }
 
@@ -15,7 +16,7 @@ if ( ! class_exists( 'fmwp\admin\Version_Template_List_Table' ) ) {
 	/**
 	 * Class Version_Template_List_Table
 	 */
-	class Version_Template_List_Table extends \WP_List_Table {
+	class Version_Template_List_Table extends WP_List_Table {
 
 		/**
 		 * @var string
@@ -103,9 +104,9 @@ if ( ! class_exists( 'fmwp\admin\Version_Template_List_Table' ) ) {
 		public function column_default( $item, $column_name ) {
 			if ( isset( $item[ $column_name ] ) ) {
 				return $item[ $column_name ];
-			} else {
-				return '';
 			}
+
+			return '';
 		}
 
 		/**
