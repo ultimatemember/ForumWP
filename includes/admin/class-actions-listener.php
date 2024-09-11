@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
-
 
 	/**
 	 * Class Actions_Listener
@@ -16,12 +14,11 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 	 */
 	class Actions_Listener {
 
-
 		/**
 		 * Actions_Listener constructor.
 		 */
 		public function __construct() {
-			add_action( 'admin_init', array( $this, 'save_settings' ), 10 );
+			add_action( 'admin_init', array( $this, 'save_settings' ) );
 
 			//save handlers
 			add_filter( 'fmwp_change_settings_before_save', array( $this, 'save_email_templates' ) );
@@ -29,10 +26,9 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 
 			add_action( 'fmwp_settings_save', array( FMWP()->modules(), 'install_modules' ) );
 
-			add_action( 'admin_init', array( $this, 'core_pages' ), 10 );
-			add_action( 'admin_init', array( $this, 'check_templates_version' ), 10 );
+			add_action( 'admin_init', array( $this, 'core_pages' ) );
+			add_action( 'admin_init', array( $this, 'check_templates_version' ) );
 		}
-
 
 		/**
 		 * Handler for settings forms
@@ -69,10 +65,10 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			do_action( 'fmwp_settings_save' );
 
 			//redirect after save settings
-			$arg = [
+			$arg = array(
 				'page'   => 'forumwp-settings',
 				'update' => 'fmwp_settings_updated',
-			];
+			);
 			if ( ! empty( $_GET['tab'] ) ) {
 				$arg['tab'] = sanitize_key( $_GET['tab'] );
 			}
@@ -84,11 +80,10 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			exit;
 		}
 
-
 		/**
-		 * @param $settings
+		 * @param array $settings
 		 *
-		 * @return mixed
+		 * @return array
 		 */
 		public function save_email_templates( $settings ) {
 			if ( empty( $settings['fmwp_email_template'] ) ) {
@@ -105,24 +100,22 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			}
 
 			if ( file_exists( $theme_template_path ) ) {
-				$fp = fopen( $theme_template_path, "w" );
+				$fp = fopen( $theme_template_path, 'w' );
 				$result = fputs( $fp, $content );
 				fclose( $fp );
 
 				if ( $result !== false ) {
-					unset( $settings['fmwp_email_template'] );
-					unset( $settings[ $template ] );
+					unset( $settings['fmwp_email_template'], $settings[ $template ] );
 				}
 			}
 
 			return $settings;
 		}
 
-
 		/**
-		 * @param $settings
+		 * @param array $settings
 		 *
-		 * @return mixed
+		 * @return array
 		 */
 		public function multi_checkbox_formatting( $settings ) {
 			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( sanitize_key( $_GET['tab'] ) );
@@ -150,7 +143,6 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			return $settings;
 		}
 
-
 		/**
 		 * Core pages installation process
 		 */
@@ -167,8 +159,6 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 						$url = add_query_arg( array( 'page' => 'forumwp-settings' ), admin_url( 'admin.php' ) );
 						wp_safe_redirect( $url );
 						exit();
-
-						break;
 				}
 			}
 
@@ -189,16 +179,11 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			}
 		}
 
-
 		/**
 		 * Check template version
 		 */
 		public function check_templates_version() {
 			if ( ! empty( $_REQUEST['fmwp_adm_action'] ) && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-//				echo '<pre>';
-//				print_r($_REQUEST);
-//				echo '</pre>';
-//				exit();
 				switch ( $_REQUEST['fmwp_adm_action'] ) { // phpcs:ignore WordPress.Security.NonceVerification
 					case 'check_templates_version':
 						$templates = FMWP()->admin()->settings()->get_override_templates( true );

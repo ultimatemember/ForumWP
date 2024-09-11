@@ -6,11 +6,9 @@
  *
  * @version 2.1.0
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-
 
 $stats_cols = array(
 	'people'  => __( 'People', 'forumwp' ),
@@ -20,7 +18,8 @@ $stats_cols = array(
 );
 $stats_cols = apply_filters( 'fmwp_topics_header_columns', $stats_cols );
 
-$classes = apply_filters( 'fmwp_topics_header_classes', '' ); ?>
+$classes = apply_filters( 'fmwp_topics_header_classes', '' );
+?>
 
 <div class="fmwp-topics-wrapper-heading<?php echo esc_attr( $classes ); ?>">
 	<span class="fmwp-topic-head-line fmwp-topic-col-topic">
@@ -28,7 +27,7 @@ $classes = apply_filters( 'fmwp_topics_header_classes', '' ); ?>
 	</span>
 	<span class="fmwp-topic-head-line">
 		<?php foreach ( $stats_cols as $key => $stats_title ) { ?>
-			<span class="fmwp-topic-col-<?php echo esc_attr( $key ); ?>"><?php echo $stats_title; ?></span>
+			<span class="fmwp-topic-col-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $stats_title ); ?></span>
 		<?php } ?>
 	</span>
 </div>
