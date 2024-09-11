@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Filter: fmwp_late_escaping_allowed_tags - ForumWP Hook Docs</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+
+	<link href="https://fonts.googleapis.com/css?family=IBM+Plex+Mono|IBM+Plex+Sans:300,400|Playfair+Display:900&display=swap" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="styles-um.css">
+</head>
+
+<body>
+
+<div id="main">
+
+	
+    <h1 class="page-title">Filter: fmwp_late_escaping_allowed_tags</h1>
+	
+
+    
+
+
+
+
+<section>
+
+<header>
+    <h2></h2>
+    
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+
+    
+
+    <h4 class="name" id="fmwp_late_escaping_allowed_tags">apply_filters( 'fmwp_late_escaping_allowed_tags', <span class="signature">$allowed_html, $context )</span><span class="type-signature"> &rarr; {array}</span></h4>
+
+    
+
+
+
+<div class="description">
+    <p>Filters the allowed HTML tags and their attributes in the late escaping before echo.</p>
+<p>Note: Please use the <code>wp_kses()</code> allowed tags structure.</p>
+</div>
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>$allowed_html</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">array</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>Allowed HTML tags with attributes.</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>$context</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>Function context 'wp-admin' for Admin Dashboard echo, 'templates' for the frontend.</p></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+    <dt class="tag-since">Since:</dt>
+    <dd class="tag-since"><ul class="dummy"><li>2.1.0</li></ul></dd>
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="class-functions.php.html">class-functions.php</a>, <a href="class-functions.php.html#line1098">line 1098</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    <p>Allowed HTML tags with attributes.</p>
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">array</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+    <h5>Example</h5>
+    
+        <p class="code-caption">It adds iframe HTML tag and 'onclick' attribute for strong tag.</p>
+    
+    <pre class="prettyprint"><code>function add_extra_kses_allowed_tags( $allowed_html, $context ) {
+    if ( 'templates' === $context ) {
+        $allowed_html['iframe'] = array(
+            'src' => true,
+        );
+        $allowed_html['strong']['onclick'] = true;
+    }
+    return $allowed_html;
+}
+add_filter( 'fmwp_late_escaping_allowed_tags', 'add_extra_kses_allowed_tags', 10, 2 );</code></pre>
+
+
+
+    
+    </div>
+
+    
+</article>
+
+</section>
+
+
+
+
+
+    <footer>
+		<a href="https://wordpress.org/plugins/forumwp/">ForumWP Plugin</a> &bull;
+		<a href="https://docs.forumwpplugin.com/">Official Docs</a>
+	</footer>
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Filters</h3><ul><li><a href="fmwp_config_get.html">fmwp_config_get</a></li><li><a href="fmwp_email_templates_columns.html">fmwp_email_templates_columns</a></li><li><a href="fmwp_emails_list_table_custom_column_content.html">fmwp_emails_list_table_custom_column_content</a></li><li><a href="fmwp_late_escaping_allowed_tags.html">fmwp_late_escaping_allowed_tags</a></li><li><a href="fmwp_override_templates_get_template_path__%257B$key%257D.html">fmwp_override_templates_get_template_path__{$key}</a></li><li><a href="fmwp_override_templates_scan_files.html">fmwp_override_templates_scan_files</a></li><li><a href="fmwp_versions_templates_columns.html">fmwp_versions_templates_columns</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
