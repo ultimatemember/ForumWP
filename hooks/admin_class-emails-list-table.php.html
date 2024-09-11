@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Source: admin/class-emails-list-table.php - ForumWP Hook Docs</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+
+	<link href="https://fonts.googleapis.com/css?family=IBM+Plex+Mono|IBM+Plex+Sans:300,400|Playfair+Display:900&display=swap" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="styles-um.css">
+</head>
+
+<body>
+
+<div id="main">
+
+	
+    <h1 class="page-title">Source: admin/class-emails-list-table.php</h1>
+	
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>&lt;?php
+namespace fmwp\admin;
+
+use WP_List_Table;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+
+if ( ! class_exists( 'WP_List_Table' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+}
+
+
+if ( ! class_exists( 'fmwp\admin\Emails_List_Table' ) ) {
+
+
+	/**
+	 * Class Emails_List_Table
+	 */
+	class Emails_List_Table extends WP_List_Table {
+
+		/**
+		 * @var string
+		 */
+		private $no_items_message = '';
+
+		/**
+		 * @var array
+		 */
+		private $columns = array();
+
+		/**
+		 * Emails_List_Table constructor.
+		 *
+		 * @param array $args
+		 */
+		public function __construct( $args = array() ) {
+			$args = wp_parse_args(
+				$args,
+				array(
+					'singular' => __( 'item', 'forumwp' ),
+					'plural'   => __( 'items', 'forumwp' ),
+					'ajax'     => false,
+				)
+			);
+
+			$this->no_items_message = $args['plural'] . ' ' . __( 'not found.', 'forumwp' );
+
+			parent::__construct( $args );
+		}
+
+		/**
+		 * @param callable $name
+		 * @param array $arguments
+		 *
+		 * @return mixed
+		 */
+		public function __call( $name, $arguments ) {
+			return call_user_func_array( array( $this, $name ), $arguments );
+		}
+
+		/**
+		 *
+		 */
+		public function prepare_items() {
+			$screen = $this->screen;
+
+			$columns = $this->get_columns();
+
+			$this->_column_headers = array( $columns, array(), array() );
+
+			$emails = FMWP()->config()->get( 'email_notifications' );
+
+			uasort(
+				$emails,
+				function ( $a, $b ) {
+					if ( strtolower( $a['title'] ) === strtolower( $b['title'] ) ) {
+						return 0;
+					}
+					return ( strtolower( $a['title'] ) &lt; strtolower( $b['title'] ) ) ? -1 : 1;
+				}
+			);
+
+			$per_page = $this->get_items_per_page( str_replace( '-', '_', $screen->id . '_per_page' ), 999 );
+			$paged    = $this->get_pagenum();
+
+			$this->items = array_slice( $emails, ( $paged - 1 ) * $per_page, $per_page );
+
+			$this->set_pagination_args(
+				array(
+					'total_items' => count( $emails ),
+					'per_page'    => $per_page,
+				)
+			);
+		}
+
+		/**
+		 * @param object $item
+		 * @param string $column_name
+		 *
+		 * @return string
+		 */
+		protected function column_default( $item, $column_name ) {
+			if ( isset( $item[ $column_name ] ) ) {
+				return $item[ $column_name ];
+			} else {
+				/**
+				 * Filters the Email Templates ListTable custom column content.
+				 *
+				 * Note: It's used internally for adding multilingual plugins support to Email Templates ListTable.
+				 *
+				 * @since 1.1.0
+				 * @hook fmwp_emails_list_table_custom_column_content
+				 *
+				 * @param {string} $column_content Email Templates ListTable custom column content. It's '' by default.
+				 * @param {array}  $item           ListTable row item.
+				 * @param {string} $column_name    Column name.
+				 *
+				 * @return {string} Email Templates ListTable custom column content.
+				 */
+				return apply_filters( 'fmwp_emails_list_table_custom_column_content', '', $item, $column_name );
+			}
+		}
+
+		/**
+		 *
+		 */
+		public function no_items() {
+			echo esc_html( $this->no_items_message );
+		}
+
+		/**
+		 * @param array $args
+		 *
+		 * @return self
+		 */
+		public function set_columns( $args = array() ) {
+			$this->columns = $args;
+
+			return $this;
+		}
+
+		/**
+		 * @return array
+		 */
+		public function get_columns() {
+			return $this->columns;
+		}
+
+		/**
+		 * @param $item
+		 *
+		 * @return string
+		 */
+		protected function column_email( $item ) {
+			$active = FMWP()->options()->get( $item['key'] . '_on' );
+
+			return '&lt;span class="dashicons fmwp-notification-status ' . ( ! empty( $active ) ? 'fmwp-notification-is-active dashicons-yes' : 'dashicons-no-alt' ) . '">&lt;/span>&lt;a href="' . add_query_arg( array( 'email' => $item['key'] ) ) . '">&lt;strong>' . $item['title'] . '&lt;/strong>&lt;/a>';
+		}
+
+
+		/**
+		 * @param $item
+		 *
+		 * @return string
+		 */
+		protected function column_recipients( $item ) {
+			if ( 'admin' === $item['recipient'] ) {
+				return FMWP()->options()->get( 'admin_email' );
+			}
+
+			return esc_html__( 'Member', 'forumwp' );
+		}
+
+
+		/**
+		 * @param $item
+		 *
+		 * @return string
+		 */
+		protected function column_configure( $item ) {
+			return '&lt;a class="button fmwp-email-configure" href="' . add_query_arg( array( 'email' => $item['key'] ) ) . '">&lt;span class="dashicons dashicons-admin-generic">&lt;/span>&lt;/a>';
+		}
+	}
+}
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+
+    <footer>
+		<a href="https://wordpress.org/plugins/forumwp/">ForumWP Plugin</a> &bull;
+		<a href="https://docs.forumwpplugin.com/">Official Docs</a>
+	</footer>
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Filters</h3><ul><li><a href="fmwp_config_get.html">fmwp_config_get</a></li><li><a href="fmwp_email_templates_columns.html">fmwp_email_templates_columns</a></li><li><a href="fmwp_emails_list_table_custom_column_content.html">fmwp_emails_list_table_custom_column_content</a></li><li><a href="fmwp_override_templates_get_template_path__%257B$key%257D.html">fmwp_override_templates_get_template_path__{$key}</a></li><li><a href="fmwp_override_templates_scan_files.html">fmwp_override_templates_scan_files</a></li><li><a href="fmwp_versions_templates_columns.html">fmwp_versions_templates_columns</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Source: admin/templates/settings/emails-list-table.php - ForumWP Hook Docs</title>
+
+    <script src="scripts/prettify/prettify.js"> </script>
+    <script src="scripts/prettify/lang-css.js"> </script>
+    <!--[if lt IE 9]>
+      <script src="//html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+    <link type="text/css" rel="stylesheet" href="styles/prettify-tomorrow.css">
+    <link type="text/css" rel="stylesheet" href="styles/jsdoc-default.css">
+
+	<link href="https://fonts.googleapis.com/css?family=IBM+Plex+Mono|IBM+Plex+Sans:300,400|Playfair+Display:900&display=swap" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="styles-um.css">
+</head>
+
+<body>
+
+<div id="main">
+
+	
+    <h1 class="page-title">Source: admin/templates/settings/emails-list-table.php</h1>
+	
+
+    
+
+
+
+    
+    <section>
+        <article>
+            <pre class="prettyprint source linenums"><code>&lt;?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$list_table = new fmwp\admin\Emails_List_Table(
+	array(
+		'singular' => __( 'Email Notification', 'forumwp' ),
+		'plural'   => __( 'Email Notifications', 'forumwp' ),
+		'ajax'     => false,
+	)
+);
+
+/**
+ * Filters the columns of the ListTable on the ForumWP > Settings > Email screen.
+ *
+ * @since 1.1.0
+ * @hook fmwp_email_templates_columns
+ *
+ * @param {array} $columns Email ListTable columns.
+ *
+ * @return {array} Email ListTable columns.
+ */
+$columns = apply_filters(
+	'fmwp_email_templates_columns',
+	array(
+		'email'      => __( 'Email', 'forumwp' ),
+		'recipients' => __( 'Recipient(s)', 'forumwp' ),
+		'configure'  => '',
+	)
+);
+
+$list_table->set_columns( $columns );
+$list_table->prepare_items();
+?>
+
+&lt;form action="" method="get" name="fmwp-settings-emails" id="fmwp-settings-emails">
+	&lt;input type="hidden" name="page" value="forumwp-settings" />
+	&lt;input type="hidden" name="tab" value="email" />
+	&lt;?php $list_table->display(); ?>
+&lt;/form>
+</code></pre>
+        </article>
+    </section>
+
+
+
+
+
+    <footer>
+		<a href="https://wordpress.org/plugins/forumwp/">ForumWP Plugin</a> &bull;
+		<a href="https://docs.forumwpplugin.com/">Official Docs</a>
+	</footer>
+
+
+</div>
+
+<nav>
+    <h2><a href="index.html">Home</a></h2><h3>Filters</h3><ul><li><a href="fmwp_config_get.html">fmwp_config_get</a></li><li><a href="fmwp_email_templates_columns.html">fmwp_email_templates_columns</a></li><li><a href="fmwp_emails_list_table_custom_column_content.html">fmwp_emails_list_table_custom_column_content</a></li><li><a href="fmwp_override_templates_get_template_path__%257B$key%257D.html">fmwp_override_templates_get_template_path__{$key}</a></li><li><a href="fmwp_override_templates_scan_files.html">fmwp_override_templates_scan_files</a></li><li><a href="fmwp_versions_templates_columns.html">fmwp_versions_templates_columns</a></li></ul>
+</nav>
+
+<br class="clear">
+
+<script> prettyPrint(); </script>
+<script src="scripts/linenumber.js"> </script>
+</body>
+</html>
