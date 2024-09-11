@@ -225,7 +225,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$profile_link = FMWP()->user()->get_profile_link( get_current_user_id(), 'edit' );
 
 						wp_safe_redirect( $profile_link );
-						exit();
+						exit;
 					}
 
 					break;
@@ -327,7 +327,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						FMWP()->common()->forum()->create( $data );
 
 						wp_safe_redirect( add_query_arg( array( 'fmwp-msg' => 'forum-created' ), FMWP()->get_current_url() ) );
-						exit();
+						exit;
 					}
 
 					break;

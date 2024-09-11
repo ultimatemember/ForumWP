@@ -46,7 +46,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 			$redirect_url = apply_filters( 'fmwp_logout_redirect_url', $redirect_url, $baseurl );
 
 			wp_safe_redirect( $redirect_url );
-			exit();
+			exit;
 		}
 
 
@@ -85,7 +85,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 				if ( ! empty( $postid ) && FMWP()->common()->get_preset_page_id( 'login' ) === absint( $postid ) ) {
 					$logout_link = add_query_arg( array( 'login' => 'failed' ), FMWP()->common()->get_preset_page_link( 'login' ) );
 					wp_safe_redirect( $logout_link );
-					exit();
+					exit;
 				}
 			}
 		}
@@ -147,10 +147,10 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 					 */
 					$redirect_to = apply_filters( 'logout_redirect', $redirect_to, $requested_redirect_to, $user );
 					wp_safe_redirect( $redirect_to );
-					exit();
+					exit;
 				} elseif ( ! is_user_logged_in() && isset( $_GET['action'] ) && 'logout' == $_GET['action'] ) {
 					wp_safe_redirect( FMWP()->common()->get_preset_page_link( 'login' ) );
-					exit();
+					exit;
 				}
 			}
 		}

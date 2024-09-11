@@ -1,12 +1,11 @@
 <?php
 namespace fmwp\admin;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
-
 
 	/**
 	 * Class Metabox
@@ -15,54 +14,50 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 	 */
 	class Metabox {
 
-
 		/**
 		 * @var array
 		 */
-		var $nonce = array();
-
+		private $nonce = array();
 
 		/**
 		 * Metabox constructor.
 		 */
-		function __construct() {
-			add_action( 'load-post.php', [ &$this, 'add_metabox' ], 9 );
-			add_action( 'load-post-new.php', [ &$this, 'add_metabox' ], 9 );
+		public function __construct() {
+			add_action( 'load-post.php', array( &$this, 'add_metabox' ), 9 );
+			add_action( 'load-post-new.php', array( &$this, 'add_metabox' ), 9 );
 		}
-
 
 		/**
 		 *
 		 */
-		function add_metabox() {
+		public function add_metabox() {
 			global $current_screen;
 
-			if ( $current_screen->id == 'fmwp_forum' && current_user_can( 'manage_fmwp_forums' ) ) {
+			if ( 'fmwp_forum' === $current_screen->id && current_user_can( 'manage_fmwp_forums' ) ) {
 
-				add_action( 'add_meta_boxes', [ &$this, 'add_metabox_forum' ] );
-				add_action( 'save_post', [ &$this, 'save_metabox_forum' ], 10, 2 );
+				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_forum' ) );
+				add_action( 'save_post', array( &$this, 'save_metabox_forum' ), 10, 2 );
 
-			} elseif ( $current_screen->id == 'fmwp_topic' && current_user_can( 'manage_fmwp_topics' ) ) {
+			} elseif ( 'fmwp_topic' === $current_screen->id && current_user_can( 'manage_fmwp_topics' ) ) {
 
-				add_action( 'add_meta_boxes', [ &$this, 'add_metabox_topic' ] );
-				add_action( 'save_post', [ &$this, 'save_metabox_topic' ], 10, 2 );
+				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_topic' ) );
+				add_action( 'save_post', array( &$this, 'save_metabox_topic' ), 10, 2 );
 
-			} elseif ( $current_screen->id == 'fmwp_reply' && current_user_can( 'manage_fmwp_replies' ) ) {
+			} elseif ( 'fmwp_reply' === $current_screen->id && current_user_can( 'manage_fmwp_replies' ) ) {
 
-				add_action( 'add_meta_boxes', [ &$this, 'add_metabox_reply' ] );
+				add_action( 'add_meta_boxes', array( &$this, 'add_metabox_reply' ) );
 
 			}
 		}
 
-
 		/**
 		 * Load a form metabox
 		 *
-		 * @param $object
+		 * @param $forum
 		 * @param $box
 		 */
-		function load_metabox_forum( $object, $box ) {
-			$metabox = str_replace( 'fmwp-forum-','', $box['id'] );
+		public function load_metabox_forum( $forum, $box ) {
+			$metabox = str_replace( 'fmwp-forum-', '', $box['id'] );
 
 			include_once FMWP()->admin()->templates_path . 'forum' . DIRECTORY_SEPARATOR . $metabox . '.php';
 
@@ -72,15 +67,14 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			}
 		}
 
-
 		/**
 		 * Load a form metabox
 		 *
-		 * @param $object
+		 * @param $topic
 		 * @param $box
 		 */
-		function load_metabox_topic( $object, $box ) {
-			$metabox = str_replace( 'fmwp-topic-','', $box['id'] );
+		public function load_metabox_topic( $topic, $box ) {
+			$metabox = str_replace( 'fmwp-topic-', '', $box['id'] );
 
 			include_once FMWP()->admin()->templates_path . 'topic' . DIRECTORY_SEPARATOR . $metabox . '.php';
 
@@ -90,15 +84,14 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			}
 		}
 
-
 		/**
 		 * Load a form metabox
 		 *
-		 * @param $object
+		 * @param $reply
 		 * @param $box
 		 */
-		function load_metabox_reply( $object, $box ) {
-			$metabox = str_replace( 'fmwp-reply-','', $box['id'] );
+		public function load_metabox_reply( $reply, $box ) {
+			$metabox = str_replace( 'fmwp-reply-', '', $box['id'] );
 
 			include_once FMWP()->admin()->templates_path . 'reply' . DIRECTORY_SEPARATOR . $metabox . '.php';
 
@@ -108,34 +101,29 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			}
 		}
 
-
+		/**
+		 * Add form metabox
+		 */
+		public function add_metabox_forum() {
+			add_meta_box( 'fmwp-forum-attributes', __( 'Forum Settings', 'forumwp' ), array( &$this, 'load_metabox_forum' ), 'fmwp_forum', 'side', 'core' );
+			add_meta_box( 'fmwp-forum-styling', __( 'Forum Styling', 'forumwp' ), array( &$this, 'load_metabox_forum' ), 'fmwp_forum', 'side', 'core' );
+		}
 
 		/**
 		 * Add form metabox
 		 */
-		function add_metabox_forum() {
-			add_meta_box( 'fmwp-forum-attributes', __( 'Forum Settings', 'forumwp' ), [ &$this, 'load_metabox_forum' ], 'fmwp_forum', 'side', 'core' );
-			add_meta_box( 'fmwp-forum-styling', __( 'Forum Styling', 'forumwp' ), [ &$this, 'load_metabox_forum' ], 'fmwp_forum', 'side', 'core' );
+		public function add_metabox_topic() {
+			add_meta_box( 'fmwp-topic-attributes', __( 'Topic Settings', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
+			add_meta_box( 'fmwp-topic-styling', __( 'Topic Styling', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
+			add_meta_box( 'fmwp-topic-creator', __( 'Topic Creator', 'forumwp' ), array( &$this, 'load_metabox_topic' ), 'fmwp_topic', 'side', 'core' );
 		}
-
 
 		/**
 		 * Add form metabox
 		 */
-		function add_metabox_topic() {
-			add_meta_box( 'fmwp-topic-attributes', __( 'Topic Settings', 'forumwp' ), [ &$this, 'load_metabox_topic' ], 'fmwp_topic', 'side', 'core' );
-			add_meta_box( 'fmwp-topic-styling', __( 'Topic Styling', 'forumwp' ), [ &$this, 'load_metabox_topic' ], 'fmwp_topic', 'side', 'core' );
-			add_meta_box( 'fmwp-topic-creator', __( 'Topic Creator', 'forumwp' ), [ &$this, 'load_metabox_topic' ], 'fmwp_topic', 'side', 'core' );
+		public function add_metabox_reply() {
+			add_meta_box( 'fmwp-reply-creator', __( 'Reply Creator', 'forumwp' ), array( &$this, 'load_metabox_reply' ), 'fmwp_reply', 'side', 'core' );
 		}
-
-
-		/**
-		 * Add form metabox
-		 */
-		function add_metabox_reply() {
-			add_meta_box( 'fmwp-reply-creator', __( 'Reply Creator', 'forumwp' ), [ &$this, 'load_metabox_reply' ], 'fmwp_reply', 'side', 'core' );
-		}
-
 
 		/**
 		 * Save forum metabox
@@ -143,7 +131,7 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 		 * @param $post_id
 		 * @param $post
 		 */
-		function save_metabox_forum( $post_id, $post ) {
+		public function save_metabox_forum( $post_id, $post ) {
 			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 				return;
 			}
@@ -154,19 +142,24 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			}
 
 			// validate post type
-			if ( $post->post_type != 'fmwp_forum' ) {
+			if ( 'fmwp_forum' !== $post->post_type ) {
+				return;
+			}
+
+			// validate post type object
+			$post_type = get_post_type_object( $post->post_type );
+			if ( null === $post_type ) {
 				return;
 			}
 
 			// validate user
-			$post_type = get_post_type_object( $post->post_type );
 			if ( ! current_user_can( $post_type->cap->edit_post, $post_id ) ) {
 				return;
 			}
 
 			//save metadata
 			foreach ( $_POST['fmwp_metadata'] as $k => $v ) {
-				if ( strstr( $k, 'fmwp_' ) ) {
+				if ( false !== strpos( $k, 'fmwp_' ) ) {
 					switch ( $k ) {
 						default:
 							// sanitize as text field by default but can use filter for 3rd-party integration
@@ -188,14 +181,13 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			}
 		}
 
-
 		/**
 		 * Save topic metabox
 		 *
 		 * @param $post_id
 		 * @param $post
 		 */
-		function save_metabox_topic( $post_id, $post ) {
+		public function save_metabox_topic( $post_id, $post ) {
 			if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 				return;
 			}
@@ -206,19 +198,24 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 			}
 
 			// validate post type
-			if ( $post->post_type != 'fmwp_topic' ) {
+			if ( 'fmwp_topic' !== $post->post_type ) {
+				return;
+			}
+
+			// validate post type object
+			$post_type = get_post_type_object( $post->post_type );
+			if ( null === $post_type ) {
 				return;
 			}
 
 			// validate user
-			$post_type = get_post_type_object( $post->post_type );
 			if ( ! current_user_can( $post_type->cap->edit_post, $post_id ) ) {
 				return;
 			}
 
 			//save metadata
 			foreach ( $_POST['fmwp_metadata'] as $k => $v ) {
-				if ( strstr( $k, 'fmwp_' ) ) {
+				if ( false !== strpos( $k, 'fmwp_' ) ) {
 
 					switch ( $k ) {
 						default:
@@ -239,12 +236,11 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 					$old_forum_id = FMWP()->common()->topic()->get_forum_id( $post_id );
 
 					update_post_meta( $post_id, sanitize_key( $k ), $v );
-					if ( $k == 'fmwp_type' ) {
+					if ( 'fmwp_type' === $k ) {
 						update_post_meta( $post_id, 'fmwp_type_order', FMWP()->common()->topic()->types[ $v ]['order'] );
 					}
 
-
-					if ( $k == 'fmwp_forum' ) {
+					if ( 'fmwp_forum' === $k ) {
 						$upgrade_last_update = apply_filters( 'fmwp_topic_upgrade_last_update', true, $post_id );
 
 						if ( $upgrade_last_update ) {
@@ -258,7 +254,6 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 							}
 						}
 					}
-
 				}
 			}
 		}

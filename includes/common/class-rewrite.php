@@ -145,13 +145,13 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 				$login_link = add_query_arg( array( 'redirect_to' => urldecode( FMWP()->get_current_url() ) ), $login_link );
 
 				wp_safe_redirect( $login_link );
-				exit();
+				exit;
 			}
 
 			$profile_link = FMWP()->user()->get_profile_link( get_current_user_id() );
 
 			wp_safe_redirect( $profile_link );
-			exit();
+			exit;
 		}
 
 

@@ -54,7 +54,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 		public function add_reported_topic_folder( $views ) {
 			$reported_topics = FMWP()->reports()->get_all_reports_count( 'fmwp_topic' );
-			$current         = isset( $_GET['post_status'] ) && 'fmwp_reported' === $_GET['post_status'];
+			$current         = isset( $_GET['post_status'] ) && 'fmwp_reported' === $_GET['post_status']; // phpcs:ignore WordPress.Security.NonceVerification
 			if ( ! empty( $reported_topics ) ) {
 				$views['fmwp_reported'] = '<a href="edit.php?post_type=fmwp_topic&post_status=fmwp_reported" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Reported', 'forumwp' ) . ' <span class="count">(' . $reported_topics . ')</span></a>';
 			}
@@ -63,7 +63,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 
 		public function add_reported_reply_folder( $views ) {
 			$reported_replies = FMWP()->reports()->get_all_reports_count( 'fmwp_reply' );
-			$current          = isset( $_GET['post_status'] ) && 'fmwp_reported' === $_GET['post_status'];
+			$current          = isset( $_GET['post_status'] ) && 'fmwp_reported' === $_GET['post_status']; // phpcs:ignore WordPress.Security.NonceVerification
 			if ( ! empty( $reported_replies ) ) {
 				$views['fmwp_reported'] = '<a href="edit.php?post_type=fmwp_reply&post_status=fmwp_reported" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Reported', 'forumwp' ) . ' <span class="count">(' . $reported_replies . ')</span></a>';
 			}
@@ -97,7 +97,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				return $views;
 			}
 
-			$current              = isset( $_GET['post_status'] ) && 'fmwp_locked' === $_GET['post_status'];
+			$current              = isset( $_GET['post_status'] ) && 'fmwp_locked' === $_GET['post_status']; // phpcs:ignore WordPress.Security.NonceVerification
 			$views['fmwp_locked'] = '<a href="edit.php?post_type=fmwp_forum&post_status=fmwp_locked" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Locked', 'forumwp' ) . ' <span class="count">(' . $locked_forums . ')</span></a>';
 
 			return $views;
@@ -130,7 +130,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				return $views;
 			}
 
-			$current              = isset( $_GET['post_status'] ) && 'fmwp_locked' === $_GET['post_status'];
+			$current              = isset( $_GET['post_status'] ) && 'fmwp_locked' === $_GET['post_status']; // phpcs:ignore WordPress.Security.NonceVerification
 			$views['fmwp_locked'] = '<a href="edit.php?post_type=fmwp_topic&post_status=fmwp_locked" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Locked', 'forumwp' ) . ' <span class="count">(' . $locked_topics . ')</span></a>';
 
 			return $views;
@@ -163,7 +163,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				return $views;
 			}
 
-			$current            = isset( $_GET['post_status'] ) && 'fmwp_spam' === $_GET['post_status'];
+			$current            = isset( $_GET['post_status'] ) && 'fmwp_spam' === $_GET['post_status']; // phpcs:ignore WordPress.Security.NonceVerification
 			$views['fmwp_spam'] = '<a href="edit.php?post_type=fmwp_reply&post_status=fmwp_spam" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Spam', 'forumwp' ) . ' <span class="count">(' . $spam_replies . ')</span></a>';
 
 			return $views;
@@ -196,7 +196,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				return $views;
 			}
 
-			$current            = isset( $_GET['post_status'] ) && 'fmwp_spam' === $_GET['post_status'];
+			$current            = isset( $_GET['post_status'] ) && 'fmwp_spam' === $_GET['post_status']; // phpcs:ignore WordPress.Security.NonceVerification
 			$views['fmwp_spam'] = '<a href="edit.php?post_type=fmwp_topic&post_status=fmwp_spam" ' . ( $current ? 'class="current"' : '' ) . '>' . __( 'Spam', 'forumwp' ) . ' <span class="count">(' . $spam_topics . ')</span></a>';
 
 			return $views;
@@ -214,14 +214,15 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				return;
 			}
 
-			if ( $pagenow !== 'edit.php' ) {
+			if ( 'edit.php' !== $pagenow ) {
 				return;
 			}
 
-			if ( $query->query['post_type'] !== 'fmwp_forum' && $query->query['post_type'] !== 'fmwp_topic' ) {
+			if ( 'fmwp_forum' !== $query->query['post_type'] && 'fmwp_topic' !== $query->query['post_type'] ) {
 				return;
 			}
 
+			// phpcs:ignore WordPress.Security.NonceVerification
 			if ( isset( $_GET['post_status'] ) && 'fmwp_locked' === sanitize_key( $_GET['post_status'] ) ) {
 				if ( ! isset( $query->query_vars['meta_query'] ) ) {
 					$query->query_vars['meta_query']             = array();
@@ -257,14 +258,15 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				return;
 			}
 
-			if ( $pagenow !== 'edit.php' ) {
+			if ( 'edit.php' !== $pagenow ) {
 				return;
 			}
 
-			if ( $query->query['post_type'] !== 'fmwp_reply' && $query->query['post_type'] !== 'fmwp_topic' ) {
+			if ( 'fmwp_reply' !== $query->query['post_type'] && 'fmwp_topic' !== $query->query['post_type'] ) {
 				return;
 			}
 
+			// phpcs:ignore WordPress.Security.NonceVerification
 			if ( isset( $_GET['post_status'] ) && 'fmwp_spam' === $_GET['post_status'] ) {
 				if ( ! isset( $query->query_vars['meta_query'] ) ) {
 					$query->query_vars['meta_query']             = array();
@@ -331,7 +333,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				return;
 			}
 
-			if ( $query->query['post_type'] !== 'fmwp_reply' && $query->query['post_type'] !== 'fmwp_topic' ) {
+			if ( 'fmwp_reply' !== $query->query['post_type'] && 'fmwp_topic' !== $query->query['post_type'] ) {
 				return;
 			}
 
@@ -353,14 +355,15 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 				return;
 			}
 
-			if ( $pagenow !== 'edit.php' ) {
+			if ( 'edit.php' !== $pagenow ) {
 				return;
 			}
 
-			if ( $query->query['post_type'] !== 'fmwp_reply' && $query->query['post_type'] !== 'fmwp_topic' ) {
+			if ( 'fmwp_reply' !== $query->query['post_type'] && 'fmwp_topic' !== $query->query['post_type'] ) {
 				return;
 			}
 
+			// phpcs:ignore WordPress.Security.NonceVerification
 			if ( isset( $_GET['post_status'] ) && 'fmwp_reported' === $_GET['post_status'] ) {
 				$query->query_vars['post_status'] = array( 'any', 'trash' );
 				$query->query['post_status']      = array( 'any', 'trash' );

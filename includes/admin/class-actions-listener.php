@@ -44,12 +44,14 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 				return;
 			}
 
-			$nonce = ! empty( $_POST['__fmwpnonce'] ) ? $_POST['__fmwpnonce'] : '';
-			if ( ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'fmwp-settings-nonce' ) ) ||
-			     ! current_user_can( 'manage_options' ) ) {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				// No capabilities to operate with the settings.
+				wp_die( esc_html__( 'Security Check', 'forumwp' ), 'forumwp' );
+			}
 
+			if ( empty( $_POST['__fmwpnonce'] ) || ! wp_verify_nonce( $_POST['__fmwpnonce'], 'fmwp-settings-nonce' ) ) {
 				// This nonce is not valid.
-				wp_die( 'Security Check', 'forumwp' );
+				wp_die( esc_html__( 'Security Check', 'forumwp' ), 'forumwp' );
 			}
 
 			do_action( 'fmwp_settings_before_save' );
@@ -91,7 +93,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			}
 
 			$template = $settings['fmwp_email_template'];
-			$content = stripslashes( $settings[ $template ] );
+			$content  = stripslashes( $settings[ $template ] );
 
 			$theme_template_path = FMWP()->common()->mail()->get_template_file( 'theme', $template );
 
@@ -99,15 +101,18 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 				FMWP()->common()->mail()->copy_template( $template );
 			}
 
+			// phpcs:disable WordPress.WP.AlternativeFunctions -- for directly fopen, fwrite, fread, fclose functions using
+			// @todo make this place with WP_Filesystem
 			if ( file_exists( $theme_template_path ) ) {
-				$fp = fopen( $theme_template_path, 'w' );
+				$fp     = fopen( $theme_template_path, 'wb' );
 				$result = fputs( $fp, $content );
 				fclose( $fp );
 
-				if ( $result !== false ) {
+				if ( false !== $result ) {
 					unset( $settings['fmwp_email_template'], $settings[ $template ] );
 				}
 			}
+			// phpcs:enable WordPress.WP.AlternativeFunctions -- for directly fopen, fwrite, fread, fclose functions using
 
 			return $settings;
 		}
@@ -118,8 +123,8 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 		 * @return array
 		 */
 		public function multi_checkbox_formatting( $settings ) {
-			$current_tab = empty( $_GET['tab'] ) ? '' : urldecode( sanitize_key( $_GET['tab'] ) );
-			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( sanitize_key( $_GET['section'] ) );
+			$current_tab    = empty( $_GET['tab'] ) ? '' : urldecode( sanitize_key( $_GET['tab'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			$current_subtab = empty( $_GET['section'] ) ? '' : urldecode( sanitize_key( $_GET['section'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
 
 			$fields = FMWP()->admin()->settings()->get_settings( $current_tab, $current_subtab, true );
 
@@ -128,8 +133,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			}
 
 			foreach ( $settings as $key => &$value ) {
-
-				if ( ! isset( $fields[ $key ]['type'] ) || $fields[ $key ]['type'] !== 'multi_checkbox' ) {
+				if ( ! isset( $fields[ $key ]['type'] ) || 'multi_checkbox' !== $fields[ $key ]['type'] ) {
 					continue;
 				}
 
@@ -158,7 +162,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 
 						$url = add_query_arg( array( 'page' => 'forumwp-settings' ), admin_url( 'admin.php' ) );
 						wp_safe_redirect( $url );
-						exit();
+						exit;
 				}
 			}
 
@@ -170,7 +174,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $post_id ) ) {
 								FMWP()->reports()->clear( $post_id );
 								wp_safe_redirect( remove_query_arg( array( '_wpnonce', 'post_id', 'fmwp_adm_action' ) ) );
-								exit();
+								exit;
 							}
 						}
 
@@ -207,8 +211,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 							admin_url( 'admin.php' )
 						);
 						wp_safe_redirect( $url );
-
-						break;
+						exit;
 				}
 			}
 		}
