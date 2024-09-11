@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-11T09:31:53+00:00\n"
+"POT-Creation-Date: 2024-09-11T10:23:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -31,19 +31,19 @@ msgid "A full-featured, powerful forum plugin for WordPress"
 msgstr ""
 
 #: includes/admin/class-columns.php:59
-#: includes/admin/class-columns.php:69
-#: includes/admin/class-columns.php:389
-#: includes/admin/class-columns.php:399
+#: includes/admin/class-columns.php:68
+#: includes/admin/class-columns.php:405
+#: includes/admin/class-columns.php:415
 #: includes/common/class-reply.php:778
 #: includes/common/class-topic.php:480
 msgid "Reported"
 msgstr ""
 
 #: includes/admin/class-columns.php:101
-#: includes/admin/class-columns.php:133
-#: includes/admin/class-columns.php:376
-#: includes/admin/class-columns.php:380
-#: includes/admin/class-columns.php:465
+#: includes/admin/class-columns.php:134
+#: includes/admin/class-columns.php:392
+#: includes/admin/class-columns.php:396
+#: includes/admin/class-columns.php:480
 #: includes/common/class-topic.php:242
 #: templates/js/forum-row.php:41
 #: templates/single-forum-info.php:92
@@ -51,24 +51,24 @@ msgstr ""
 msgid "Locked"
 msgstr ""
 
-#: includes/admin/class-columns.php:165
-#: includes/admin/class-columns.php:197
-#: includes/admin/class-columns.php:384
-#: includes/admin/class-columns.php:394
+#: includes/admin/class-columns.php:167
+#: includes/admin/class-columns.php:200
+#: includes/admin/class-columns.php:400
+#: includes/admin/class-columns.php:410
 #: includes/common/class-reply.php:773
 #: includes/common/class-topic.php:478
 msgid "Spam"
 msgstr ""
 
-#: includes/admin/class-columns.php:301
+#: includes/admin/class-columns.php:310
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/admin/class-columns.php:302
+#: includes/admin/class-columns.php:311
 msgid "Clear Reports"
 msgstr ""
 
-#: includes/admin/class-columns.php:417
+#: includes/admin/class-columns.php:432
 #: includes/admin/class-menu.php:57
 #: includes/admin/class-settings.php:427
 #: includes/admin/templates/reply/creator.php:27
@@ -84,7 +84,7 @@ msgstr ""
 msgid "Topics"
 msgstr ""
 
-#: includes/admin/class-columns.php:418
+#: includes/admin/class-columns.php:433
 #: includes/admin/class-menu.php:62
 #: includes/admin/class-settings.php:431
 #: includes/admin/templates/reply/creator.php:33
@@ -94,35 +94,39 @@ msgstr ""
 #: includes/class-functions.php:220
 #: includes/frontend/class-profile.php:74
 #: templates/archive-forum-header.php:17
-#: templates/archive-topic-header.php:17
+#: templates/archive-topic-header.php:15
 msgid "Replies"
 msgstr ""
 
-#: includes/admin/class-columns.php:419
+#: includes/admin/class-columns.php:434
 msgid "Category"
 msgstr ""
 
-#: includes/admin/class-columns.php:420
-#: includes/admin/class-columns.php:566
+#: includes/admin/class-columns.php:435
+#: includes/admin/class-columns.php:574
 #: includes/admin/templates/settings/version-template-list-table.php:30
 msgid "Status"
 msgstr ""
 
-#: includes/admin/class-columns.php:421
+#: includes/admin/class-columns.php:436
 #: includes/admin/templates/forum/attributes.php:25
 #: templates/new-forum.php:38
 msgid "Visibility"
 msgstr ""
 
-#: includes/admin/class-columns.php:491
+#: includes/admin/class-columns.php:478
+msgid "Unknown"
+msgstr ""
+
+#: includes/admin/class-columns.php:507
 msgid "Category ID"
 msgstr ""
 
-#: includes/admin/class-columns.php:527
+#: includes/admin/class-columns.php:539
 msgid "Tag ID"
 msgstr ""
 
-#: includes/admin/class-columns.php:563
+#: includes/admin/class-columns.php:571
 #: includes/admin/templates/topic/attributes.php:81
 #: includes/class-functions.php:136
 #: includes/common/class-common.php:971
@@ -130,12 +134,12 @@ msgstr ""
 msgid "Forum"
 msgstr ""
 
-#: includes/admin/class-columns.php:564
+#: includes/admin/class-columns.php:572
 #: includes/admin/templates/topic/attributes.php:54
 msgid "Type"
 msgstr ""
 
-#: includes/admin/class-columns.php:565
+#: includes/admin/class-columns.php:573
 #: includes/class-functions.php:678
 msgid "Tags"
 msgstr ""
@@ -1162,7 +1166,7 @@ msgstr ""
 
 #: includes/class-functions.php:182
 #: includes/common/class-common.php:980
-#: templates/archive-topic-header.php:27
+#: templates/archive-topic-header.php:26
 msgid "Topic"
 msgstr ""
 
@@ -1194,10 +1198,10 @@ msgid "View Topic"
 msgstr ""
 
 #: includes/class-functions.php:191
-#: templates/archive-topic.php:93
-#: templates/archive-topic.php:94
-#: templates/archive-topic.php:131
-#: templates/archive-topic.php:133
+#: templates/archive-topic.php:99
+#: templates/archive-topic.php:100
+#: templates/archive-topic.php:137
+#: templates/archive-topic.php:139
 msgid "Search Topics"
 msgstr ""
 
@@ -1717,9 +1721,9 @@ msgstr ""
 
 #: templates/archive-forum-category.php:22
 #: templates/archive-forum.php:50
-#: templates/archive-topic.php:94
-#: templates/archive-topic.php:120
-#: templates/archive-topic.php:133
+#: templates/archive-topic.php:100
+#: templates/archive-topic.php:126
+#: templates/archive-topic.php:139
 #: templates/forum.php:109
 #: templates/forum.php:133
 #: templates/forum.php:143
@@ -1727,7 +1731,7 @@ msgid "Search"
 msgstr ""
 
 #: templates/archive-forum-header.php:18
-#: templates/archive-topic-header.php:19
+#: templates/archive-topic-header.php:17
 msgid "Updated"
 msgstr ""
 
@@ -1735,31 +1739,31 @@ msgstr ""
 msgid "No forums have been created."
 msgstr ""
 
-#: templates/archive-topic-header.php:16
+#: templates/archive-topic-header.php:14
 msgid "People"
 msgstr ""
 
-#: templates/archive-topic-header.php:18
+#: templates/archive-topic-header.php:16
 #: templates/js/topic-row.php:81
 msgid "Views"
 msgstr ""
 
+#: templates/archive-topic.php:26
 #: templates/archive-topic.php:27
-#: templates/archive-topic.php:28
+#: templates/archive-topic.php:34
 #: templates/archive-topic.php:35
-#: templates/archive-topic.php:36
 #: templates/forum.php:37
 #: templates/forum.php:44
 msgid "New topic"
 msgstr ""
 
-#: templates/archive-topic.php:37
+#: templates/archive-topic.php:36
 #: templates/forum.php:44
 msgid "Login to create a topic"
 msgstr ""
 
-#: templates/archive-topic.php:82
-#: templates/archive-topic.php:108
+#: templates/archive-topic.php:88
+#: templates/archive-topic.php:114
 #: templates/forum.php:94
 #: templates/forum.php:122
 #: templates/topic.php:290
