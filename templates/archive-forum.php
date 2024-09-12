@@ -2,7 +2,7 @@
 /**
  * Template for the forum archive page
  *
- * This template can be overridden by copying it to yourtheme/forumwp/archive-forum.php
+ * This template can be overridden by copying it to your-theme/forumwp/archive-forum.php
  *
  * @version 2.1.0
  *
@@ -38,7 +38,6 @@ if ( ! empty( $unlogged_class ) ) {
 
 do_action( 'fmwp_before_forums_list' );
 ?>
-
 <div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>" data-order="<?php echo esc_attr( $fmwp_order ); ?>">
 
 	<div class="fmwp-forums-list-head<?php echo esc_attr( $align ); ?>">
@@ -55,6 +54,7 @@ do_action( 'fmwp_before_forums_list' );
 	<?php FMWP()->get_template_part( 'archive-forum-header', array() ); ?>
 
 	<div class="fmwp-forums-wrapper" data-no-forums-text="<?php esc_attr_e( 'No forums have been created.', 'forumwp' ); ?>"
+		<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped  -- already escaped above per data attribute ?>
 		<?php echo ' ' . implode( ' ', $props ); ?>></div>
 
 	<div class="fmwp-forums-list-footer"></div>

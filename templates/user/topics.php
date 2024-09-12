@@ -2,7 +2,7 @@
 /**
  * Template for the user topics
  *
- * This template can be overridden by copying it to yourtheme/forumwp/user/topics.php
+ * This template can be overridden by copying it to your-theme/forumwp/user/topics.php
  *
  * @version 2.1.0
  *

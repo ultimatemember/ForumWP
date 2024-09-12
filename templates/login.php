@@ -2,7 +2,7 @@
 /**
  * Template for the login
  *
- * This template can be overridden by copying it to yourtheme/forumwp/login.php
+ * This template can be overridden by copying it to your-theme/forumwp/login.php
  *
  * @version 2.1.0
  *
@@ -13,7 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$redirect = ! empty( $fmwp_login['redirect'] ) ? $fmwp_login['redirect'] : ''; ?>
+$redirect = ! empty( $fmwp_login['redirect'] ) ? $fmwp_login['redirect'] : '';
+?>
 
 <div id="fmwp-login-form-wrapper" class="fmwp">
 
@@ -45,7 +46,7 @@ $redirect = ! empty( $fmwp_login['redirect'] ) ? $fmwp_login['redirect'] : ''; ?
 	?>
 
 	<span id="fmwp-rp-link">
-		<a href="<?php echo wp_lostpassword_url( get_permalink() ); ?>" title="<?php esc_attr_e( 'Forgot Password?', 'forumwp' ); ?>">
+		<a href="<?php echo esc_url( wp_lostpassword_url( get_permalink() ) ); ?>" title="<?php esc_attr_e( 'Forgot Password?', 'forumwp' ); ?>">
 			<?php esc_html_e( 'Forgot Password?', 'forumwp' ); ?>
 		</a>
 	</span>

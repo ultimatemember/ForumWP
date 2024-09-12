@@ -2,7 +2,7 @@
 /**
  * Template for the topic popup
  *
- * This template can be overridden by copying it to yourtheme/forumwp/topic-popup.php
+ * This template can be overridden by copying it to your-theme/forumwp/topic-popup.php
  *
  * @version 2.1.0
  *
@@ -14,7 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 ob_start();
 
-do_action( 'fmwp_topic_popup_actions' ); ?>
+do_action( 'fmwp_topic_popup_actions' );
+?>
 
 <input type="button" class="fmwp-topic-popup-discard" title="<?php esc_attr_e( 'Back to forum', 'forumwp' ); ?>" value="<?php esc_attr_e( 'Discard', 'forumwp' ); ?>" />
 <span style="position: relative;">
@@ -46,7 +47,7 @@ do_action( 'fmwp_topic_popup_actions' ); ?>
 			</span>
 
 			<span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-				<?php echo $buttons; ?>
+				<?php echo wp_kses( $buttons, FMWP()->get_allowed_html( 'templates' ) ); ?>
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -82,7 +83,7 @@ do_action( 'fmwp_topic_popup_actions' ); ?>
 		</div>
 
 		<span class="fmwp-post-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
-			<?php echo $buttons; ?>
+			<?php echo wp_kses( $buttons, FMWP()->get_allowed_html( 'templates' ) ); ?>
 		</span>
 	</form>
 	<div class="clear"></div>

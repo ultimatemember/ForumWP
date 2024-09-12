@@ -2,7 +2,7 @@
 /**
  * Template for the replies
  *
- * This template can be overridden by copying it to yourtheme/forumwp/profile/replies.php
+ * This template can be overridden by copying it to your-theme/forumwp/profile/replies.php
  *
  * @version 2.1.0
  */

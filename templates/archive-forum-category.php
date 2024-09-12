@@ -2,7 +2,7 @@
 /**
  * Template for the forum archive category
  *
- * This template can be overridden by copying it to yourtheme/forumwp/archive-forum-category.php
+ * This template can be overridden by copying it to your-theme/forumwp/archive-forum-category.php
  *
  * @version 2.1.0
  *

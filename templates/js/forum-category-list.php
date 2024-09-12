@@ -2,7 +2,7 @@
 /**
  * Template for the forum category list JS template
  *
- * This template can be overridden by copying it to yourtheme/forumwp/js/forum-category-list.php
+ * This template can be overridden by copying it to your-theme/forumwp/js/forum-category-list.php
  *
  * @version 2.1.0
  */
@@ -10,7 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-
 <script type="text/html" id="tmpl-fmwp-forum-categories-list">
 	<# if ( data.categories.length > 0 ) { #>
 		<# _.each( data.categories, function( category, key, list ) { #>

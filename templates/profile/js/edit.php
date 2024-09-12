@@ -2,7 +2,7 @@
 /**
  * Template for the topics list JS template
  *
- * This template can be overridden by copying it to yourtheme/forumwp/profile/js/edit.php
+ * This template can be overridden by copying it to your-theme/forumwp/profile/js/edit.php
  *
  * @version 2.1.0
  */

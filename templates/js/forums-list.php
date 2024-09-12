@@ -2,7 +2,7 @@
 /**
  * Template for the forum list JS template
  *
- * This template can be overridden by copying it to yourtheme/forumwp/js/forum-list.php
+ * This template can be overridden by copying it to your-theme/forumwp/js/forum-list.php
  *
  * @version 2.1.0
  *

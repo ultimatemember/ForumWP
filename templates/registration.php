@@ -2,7 +2,7 @@
 /**
  * Template for the registration
  *
- * This template can be overridden by copying it to yourtheme/forumwp/registration.php
+ * This template can be overridden by copying it to your-theme/forumwp/registration.php
  *
  * @version 2.1.0
  *
@@ -14,8 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // phpcs:disable WordPress.Security.NonceVerification
-$user_login = ! empty( $_POST['user_login'] ) ? sanitize_user( $_POST['user_login'] ) : '';
-$user_email = ! empty( $_POST['user_email'] ) ? sanitize_email( $_POST['user_email'] ) : '';
+$login      = ! empty( $_POST['user_login'] ) ? sanitize_user( $_POST['user_login'] ) : '';
+$email      = ! empty( $_POST['user_email'] ) ? sanitize_email( $_POST['user_email'] ) : '';
 $first_name = ! empty( $_POST['first_name'] ) ? sanitize_text_field( $_POST['first_name'] ) : '';
 $last_name  = ! empty( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last_name'] ) : '';
 // phpcs:enable WordPress.Security.NonceVerification
@@ -36,14 +36,14 @@ $last_name  = ! empty( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last
 			'label'    => __( 'Username', 'forumwp' ),
 			'id'       => 'user_login',
 			'required' => true,
-			'value'    => $user_login,
+			'value'    => $login,
 		),
 		array(
 			'type'     => 'email',
 			'label'    => __( 'Email', 'forumwp' ),
 			'id'       => 'user_email',
 			'required' => true,
-			'value'    => $user_email,
+			'value'    => $email,
 		),
 	);
 

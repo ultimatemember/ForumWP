@@ -2,7 +2,7 @@
 /**
  * Template for the topics
  *
- * This template can be overridden by copying it to yourtheme/forumwp/profile/topics.php
+ * This template can be overridden by copying it to your-theme/forumwp/profile/topics.php
  *
  * @version 2.1.0
  */

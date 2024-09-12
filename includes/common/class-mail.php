@@ -237,12 +237,12 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 		 * @param $args
 		 * @return mixed|string
 		 */
-		function prepare_template( $slug, $args = array() ) {
+		public function prepare_template( $slug, $args = array() ) {
 			$args['slug'] = $slug;
 
 			ob_start();
 
-			FMWP()->get_template_part( 'emails/base_wrapper', $args );
+			FMWP()->get_template_part( 'emails/base-wrapper', $args );
 
 			$message = ob_get_clean();
 

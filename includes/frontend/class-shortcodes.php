@@ -910,13 +910,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			return ob_get_clean();
 		}
 
-
 		/**
 		 * @param $args
 		 *
 		 * @return string
 		 */
-		function user_profile( $args ) {
+		public function user_profile( $args ) {
 			$default_args = apply_filters( 'fmwp_user_profile_shortcode_default_args', array() );
 
 			$args = shortcode_atts( $default_args, $args );
@@ -940,13 +939,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			return ob_get_clean();
 		}
 
-
 		/**
 		 * @param $args
 		 *
 		 * @return string
 		 */
-		function user_topics( $args ) {
+		public function user_topics( $args ) {
 			wp_enqueue_script( 'fmwp-user-topics' );
 			wp_enqueue_style( 'fmwp-user-topics' );
 

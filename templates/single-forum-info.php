@@ -2,7 +2,7 @@
 /**
  * Template for the single forum info
  *
- * This template can be overridden by copying it to yourtheme/forumwp/single-forum-info.php
+ * This template can be overridden by copying it to your-theme/forumwp/single-forum-info.php
  *
  * @version 2.1.0
  *
@@ -31,7 +31,7 @@ if ( FMWP()->options()->get( 'forum_categories' ) ) {
 }
 
 $show_title_row = true;
-if ( FMWP()->is_forum_page() && wp_is_block_theme() && ! count( $forum_categories ) ) {
+if ( ! count( $forum_categories ) && wp_is_block_theme() && FMWP()->is_forum_page() ) {
 	$show_title_row = false;
 }
 ?>
@@ -57,22 +57,18 @@ if ( FMWP()->is_forum_page() && wp_is_block_theme() && ! count( $forum_categorie
 
 	if ( ! empty( $featured ) ) {
 		?>
-
 		<span class="fmwp-forum-avatar">
-			<?php echo $featured; ?>
+			<?php echo wp_kses( $featured, FMWP()->get_allowed_html( 'templates' ) ); ?>
 		</span>
-
-	<?php } elseif ( ! empty( $icon ) ) { ?>
-
+		<?php
+	} elseif ( ! empty( $icon ) ) {
+		?>
 		<span class="fmwp-forum-avatar fmwp-forum-icon" style="color: <?php echo esc_attr( $icon_color ); ?>; background-color: <?php echo esc_attr( $icon_bgcolor ); ?>;">
 			<i class="<?php echo esc_attr( $icon ); ?>"></i>
 		</span>
-
 		<?php
 	} else {
-
 		$no_avatar_class = ' fmwp-forum-no-avatar';
-
 	}
 	?>
 
@@ -81,9 +77,9 @@ if ( FMWP()->is_forum_page() && wp_is_block_theme() && ! count( $forum_categorie
 			<span class="fmwp-forum-data-line">
 				<?php
 				if ( ! wp_is_block_theme() ) {
-					if ( FMWP()->is_forum_page() && ! $show_header ) {
+					if ( ! $show_header && FMWP()->is_forum_page() ) {
 						the_title( '<h1 class="entry-title">', '</h1>' );
-					} elseif ( FMWP()->is_forum_page() && $show_header ) {
+					} elseif ( $show_header && FMWP()->is_forum_page() ) {
 						the_title( '<h1 class="entry-title">', '</h1>' );
 					} else {
 						?>
@@ -95,7 +91,7 @@ if ( FMWP()->is_forum_page() && wp_is_block_theme() && ! count( $forum_categorie
 								<?php
 							}
 
-							echo $forum->post_title;
+							echo esc_html( $forum->post_title );
 							?>
 						</h3>
 						<?php
@@ -104,7 +100,8 @@ if ( FMWP()->is_forum_page() && wp_is_block_theme() && ! count( $forum_categorie
 					?>
 					<h3>
 						<?php
-						if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) { ?>
+						if ( FMWP()->common()->forum()->is_locked( $forum_id ) ) {
+							?>
 							<span class="fmwp-tip-n" title="<?php esc_attr_e( 'Locked', 'forumwp' ); ?>">
 								<i class="fas fa-lock"></i>
 							</span>
@@ -112,7 +109,7 @@ if ( FMWP()->is_forum_page() && wp_is_block_theme() && ! count( $forum_categorie
 						}
 
 						if ( ! FMWP()->is_forum_page() ) {
-							echo get_the_title( $forum_id );
+							echo esc_html( get_the_title( $forum_id ) );
 						}
 						?>
 					</h3>
@@ -128,7 +125,7 @@ if ( FMWP()->is_forum_page() && wp_is_block_theme() && ! count( $forum_categorie
 							<?php foreach ( $forum_categories as $category ) { ?>
 								<span class="fmwp-forum-category">
 									<a href="<?php echo esc_attr( get_term_link( $category->term_id, 'fmwp_forum_category' ) ); ?>">
-										<?php echo $category->name; ?>
+										<?php echo esc_html( $category->name ); ?>
 									</a>
 								</span>
 							<?php } ?>
@@ -145,7 +142,7 @@ if ( FMWP()->is_forum_page() && wp_is_block_theme() && ! count( $forum_categorie
 			if ( FMWP()->is_forum_page() ) {
 				the_content();
 			} else {
-				echo $forum->post_content;
+				echo wp_kses( $forum->post_content, FMWP()->get_allowed_html( 'templates' ) );
 			}
 			?>
 		</span>

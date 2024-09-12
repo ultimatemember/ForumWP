@@ -2,7 +2,7 @@
 /**
  * Template for the login popup
  *
- * This template can be overridden by copying it to yourtheme/forumwp/login-popup.php
+ * This template can be overridden by copying it to your-theme/forumwp/login-popup.php
  *
  * @version 2.1.0
  */
@@ -11,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-
 <div id="fmwp-popup-overlay"></div>
 <div id="fmwp-login-popup-wrapper" class="fmwp-popup fmwp">
 	<div class="fmwp-popup-topbar">
@@ -21,13 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</span>
 	</div>
 
-	<?php
-	if ( version_compare( get_bloginfo( 'version' ), '5.4', '<' ) ) {
-		echo do_shortcode( '[fmwp_login_form is_popup="1" /]' );
-	} else {
-		echo apply_shortcodes( '[fmwp_login_form is_popup="1" /]' );
-	}
-	?>
+	<?php echo wp_kses( apply_shortcodes( '[fmwp_login_form is_popup="1" /]' ), FMWP()->get_allowed_html( 'templates' ) ); ?>
 
 	<span>
 		<?php esc_html_e( 'Don\'t have an account?', 'forumwp' ); ?>

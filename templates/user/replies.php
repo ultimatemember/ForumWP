@@ -2,7 +2,7 @@
 /**
  * Template for the user replies
  *
- * This template can be overridden by copying it to yourtheme/forumwp/user/replies.php
+ * This template can be overridden by copying it to your-theme/forumwp/user/replies.php
  *
  * @version 2.1.0
  *

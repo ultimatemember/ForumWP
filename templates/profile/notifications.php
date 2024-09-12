@@ -27,7 +27,7 @@ if ( empty( $user_id ) ) {
 
 		foreach ( $globally_enabled_emails as $email_key => $enabled_email ) {
 			$field_key = 'enabled_' . $email_key . '_notification';
-
+			// phpcs:ignore WordPress.Security.NonceVerification -- early verifying nonce in AJAX handler
 			$template_args[ $field_key ] = isset( $_POST[ $field_key ] ) ? (bool) $_POST[ $field_key ] : (bool) get_user_meta( $user->ID, 'fmwp_' . $field_key, true );
 		}
 

@@ -2,7 +2,7 @@
 /**
  * Template for the new forum
  *
- * This template can be overridden by copying it to yourtheme/forumwp/new-forum.php
+ * This template can be overridden by copying it to your-theme/forumwp/new-forum.php
  *
  * @version 2.1.0
  */

@@ -2,7 +2,7 @@
 /**
  * Template for the reply popup
  *
- * This template can be overridden by copying it to yourtheme/forumwp/reply-popup.php
+ * This template can be overridden by copying it to your-theme/forumwp/reply-popup.php
  *
  * @version 2.1.0
  *
@@ -41,16 +41,21 @@ do_action( 'fmwp_reply_popup_actions' );
 		<span id="fmwp-reply-popup-head" class="fmwp-post-popup-header">
 			<span class="fmwp-post-popup-header-section">
 				<span id="fmwp-reply-popup-avatar">
-					<?php echo FMWP()->user()->get_avatar( get_current_user_id() ); ?>
+					<?php echo wp_kses( FMWP()->user()->get_avatar( get_current_user_id() ), FMWP()->get_allowed_html( 'templates' ) ); ?>
 				</span>
 
 				<span id="fmwp-reply-popup-quote">
 					<i class="fas fa-reply"></i>
-					<span><?php esc_html_e( 'Replying to:', 'forumwp' ); ?> "<?php echo get_the_title( absint( $topic_id ) ); ?>"</span>
+					<span>
+						<?php
+						// translators: %s is a topic title
+						echo esc_html( sprintf( __( 'Replying to: "%s"', 'forumwp' ), get_the_title( absint( $topic_id ) ) ) );
+						?>
+					</span>
 				</span>
 			</span>
 			<span class="fmwp-post-popup-header-section fmwp-post-popup-actions fmwp-responsive fmwp-ui-m fmwp-ui-l fmwp-ui-xl">
-				<?php echo $buttons; ?>
+				<?php echo wp_kses( $buttons, FMWP()->get_allowed_html( 'templates' ) ); ?>
 			</span>
 		</span>
 		<div class="clear"></div>
@@ -76,7 +81,7 @@ do_action( 'fmwp_reply_popup_actions' );
 		</div>
 
 		<span class="fmwp-post-popup-actions-bottom fmwp-responsive fmwp-ui-xs fmwp-ui-s">
-			<?php echo $buttons; ?>
+			<?php echo wp_kses( $buttons, FMWP()->get_allowed_html( 'templates' ) ); ?>
 		</span>
 	</form>
 	<div class="clear"></div>

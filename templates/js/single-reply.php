@@ -2,7 +2,7 @@
 /**
  * Template for the single reply JS template
  *
- * This template can be overridden by copying it to yourtheme/forumwp/js/single-reply.php
+ * This template can be overridden by copying it to your-theme/forumwp/js/single-reply.php
  *
  * @version 2.1.0
  *
@@ -12,7 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-
 <script type="text/html" id="tmpl-fmwp-parent-reply">
 	<?php
 	FMWP()->get_template_part(

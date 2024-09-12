@@ -906,19 +906,18 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 
 		/**
-		 * @param $user_id
+		 * @param int $user_id
 		 *
-		 * @return false|string
+		 * @return string
 		 */
-		function generate_card( $user_id ) {
+		public function generate_card( $user_id ) {
 			$user = get_userdata( $user_id );
 
 			ob_start();
 
-			FMWP()->get_template_part( 'user_card', $user );
+			FMWP()->get_template_part( 'user-card', $user );
 
-			$content = ob_get_clean();
-			return $content;
+			return ob_get_clean();
 		}
 
 

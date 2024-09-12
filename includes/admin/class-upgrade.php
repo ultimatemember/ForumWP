@@ -53,7 +53,7 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 		 * Upgrade constructor.
 		 */
 		public function __construct() {
-			$this->packages_dir       = plugin_dir_path( __FILE__ ) . 'packages' . DIRECTORY_SEPARATOR;
+			$this->packages_dir       = wp_normalize_path( plugin_dir_path( __FILE__ ) . 'packages' . DIRECTORY_SEPARATOR );
 			$this->necessary_packages = $this->need_run_upgrades();
 
 			if ( ! empty( $this->necessary_packages ) ) {
@@ -157,8 +157,8 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 			$update_versions = array();
 			$handle          = opendir( $this->packages_dir );
 			if ( $handle ) {
-				$filename = readdir( $handle );
-				while ( false !== $filename ) {
+				// phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition -- needed for parse files
+				while ( false !== $filename = readdir( $handle ) ) {
 					if ( '.' !== $filename && '..' !== $filename && is_dir( $this->packages_dir . $filename ) ) {
 						$update_versions[] = $filename;
 					}

@@ -1,12 +1,11 @@
 <?php
 namespace fmwpm\migration;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwpm\migration\Install' ) ) {
-
 
 	/**
 	 * Class Install
@@ -15,26 +14,23 @@ if ( ! class_exists( 'fmwpm\migration\Install' ) ) {
 	 */
 	class Install {
 
-
 		/**
+		 * Settings defaults
+		 *
 		 * @var array
 		 */
-		var $settings_defaults;
-
+		private $settings_defaults = array();
 
 		/**
-		 * Setup constructor.
+		 * Install constructor.
 		 */
-		function __construct() {
-			//settings defaults
-			$this->settings_defaults = array();
+		public function __construct() {
 		}
-
 
 		/**
 		 *
 		 */
-		function start() {
+		public function start() {
 			FMWP()->options()->set_defaults( $this->settings_defaults );
 		}
 	}
