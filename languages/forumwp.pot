@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-11T10:23:19+00:00\n"
+"POT-Creation-Date: 2024-09-11T15:59:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -30,10 +30,15 @@ msgstr ""
 msgid "A full-featured, powerful forum plugin for WordPress"
 msgstr ""
 
+#: includes/admin/class-actions-listener.php:49
+#: includes/admin/class-actions-listener.php:54
+msgid "Security Check"
+msgstr ""
+
 #: includes/admin/class-columns.php:59
 #: includes/admin/class-columns.php:68
-#: includes/admin/class-columns.php:405
-#: includes/admin/class-columns.php:415
+#: includes/admin/class-columns.php:408
+#: includes/admin/class-columns.php:418
 #: includes/common/class-reply.php:778
 #: includes/common/class-topic.php:480
 msgid "Reported"
@@ -41,9 +46,9 @@ msgstr ""
 
 #: includes/admin/class-columns.php:101
 #: includes/admin/class-columns.php:134
-#: includes/admin/class-columns.php:392
-#: includes/admin/class-columns.php:396
-#: includes/admin/class-columns.php:480
+#: includes/admin/class-columns.php:395
+#: includes/admin/class-columns.php:399
+#: includes/admin/class-columns.php:483
 #: includes/common/class-topic.php:242
 #: templates/js/forum-row.php:41
 #: templates/single-forum-info.php:92
@@ -53,24 +58,24 @@ msgstr ""
 
 #: includes/admin/class-columns.php:167
 #: includes/admin/class-columns.php:200
-#: includes/admin/class-columns.php:400
-#: includes/admin/class-columns.php:410
+#: includes/admin/class-columns.php:403
+#: includes/admin/class-columns.php:413
 #: includes/common/class-reply.php:773
 #: includes/common/class-topic.php:478
 msgid "Spam"
 msgstr ""
 
-#: includes/admin/class-columns.php:310
+#: includes/admin/class-columns.php:312
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/admin/class-columns.php:311
+#: includes/admin/class-columns.php:313
 msgid "Clear Reports"
 msgstr ""
 
-#: includes/admin/class-columns.php:432
-#: includes/admin/class-menu.php:57
-#: includes/admin/class-settings.php:427
+#: includes/admin/class-columns.php:435
+#: includes/admin/class-menu.php:52
+#: includes/admin/class-settings.php:428
 #: includes/admin/templates/reply/creator.php:27
 #: includes/admin/templates/reply/creator.php:28
 #: includes/admin/templates/topic/creator.php:27
@@ -84,9 +89,9 @@ msgstr ""
 msgid "Topics"
 msgstr ""
 
-#: includes/admin/class-columns.php:433
-#: includes/admin/class-menu.php:62
-#: includes/admin/class-settings.php:431
+#: includes/admin/class-columns.php:436
+#: includes/admin/class-menu.php:57
+#: includes/admin/class-settings.php:432
 #: includes/admin/templates/reply/creator.php:33
 #: includes/admin/templates/reply/creator.php:34
 #: includes/admin/templates/topic/creator.php:33
@@ -98,35 +103,35 @@ msgstr ""
 msgid "Replies"
 msgstr ""
 
-#: includes/admin/class-columns.php:434
+#: includes/admin/class-columns.php:437
 msgid "Category"
 msgstr ""
 
-#: includes/admin/class-columns.php:435
-#: includes/admin/class-columns.php:574
+#: includes/admin/class-columns.php:438
+#: includes/admin/class-columns.php:577
 #: includes/admin/templates/settings/version-template-list-table.php:30
 msgid "Status"
 msgstr ""
 
-#: includes/admin/class-columns.php:436
+#: includes/admin/class-columns.php:439
 #: includes/admin/templates/forum/attributes.php:25
 #: templates/new-forum.php:38
 msgid "Visibility"
 msgstr ""
 
-#: includes/admin/class-columns.php:478
+#: includes/admin/class-columns.php:481
 msgid "Unknown"
 msgstr ""
 
-#: includes/admin/class-columns.php:507
+#: includes/admin/class-columns.php:510
 msgid "Category ID"
 msgstr ""
 
-#: includes/admin/class-columns.php:539
+#: includes/admin/class-columns.php:542
 msgid "Tag ID"
 msgstr ""
 
-#: includes/admin/class-columns.php:571
+#: includes/admin/class-columns.php:574
 #: includes/admin/templates/topic/attributes.php:81
 #: includes/class-functions.php:136
 #: includes/common/class-common.php:971
@@ -134,32 +139,32 @@ msgstr ""
 msgid "Forum"
 msgstr ""
 
-#: includes/admin/class-columns.php:572
+#: includes/admin/class-columns.php:575
 #: includes/admin/templates/topic/attributes.php:54
 msgid "Type"
 msgstr ""
 
-#: includes/admin/class-columns.php:573
+#: includes/admin/class-columns.php:576
 #: includes/class-functions.php:678
 msgid "Tags"
 msgstr ""
 
-#: includes/admin/class-emails-list-table.php:43
+#: includes/admin/class-emails-list-table.php:40
 #: includes/admin/class-version-template-list-table.php:40
 msgid "item"
 msgstr ""
 
-#: includes/admin/class-emails-list-table.php:44
+#: includes/admin/class-emails-list-table.php:41
 #: includes/admin/class-version-template-list-table.php:41
 msgid "items"
 msgstr ""
 
-#: includes/admin/class-emails-list-table.php:49
+#: includes/admin/class-emails-list-table.php:46
 #: includes/admin/class-version-template-list-table.php:46
 msgid "not found."
 msgstr ""
 
-#: includes/admin/class-emails-list-table.php:174
+#: includes/admin/class-emails-list-table.php:169
 msgid "Member"
 msgstr ""
 
@@ -175,9 +180,9 @@ msgstr ""
 msgid "Clear"
 msgstr ""
 
-#: includes/admin/class-menu.php:40
-#: includes/admin/class-menu.php:51
-#: includes/admin/class-settings.php:423
+#: includes/admin/class-menu.php:36
+#: includes/admin/class-menu.php:47
+#: includes/admin/class-settings.php:424
 #: includes/class-config.php:563
 #: includes/class-functions.php:135
 #: includes/class-functions.php:637
@@ -187,457 +192,471 @@ msgstr ""
 msgid "Forums"
 msgstr ""
 
-#: includes/admin/class-menu.php:49
+#: includes/admin/class-menu.php:45
 msgid "Dashboard"
 msgstr ""
 
-#: includes/admin/class-menu.php:53
+#: includes/admin/class-menu.php:49
 #: includes/class-functions.php:295
 #: includes/class-functions.php:311
 msgid "Forum Categories"
 msgstr ""
 
-#: includes/admin/class-menu.php:59
-#: includes/admin/class-settings.php:236
+#: includes/admin/class-menu.php:54
+#: includes/admin/class-settings.php:227
 #: includes/class-functions.php:332
 #: includes/class-functions.php:348
 msgid "Topic Tags"
 msgstr ""
 
-#: includes/admin/class-menu.php:64
+#: includes/admin/class-menu.php:59
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-metabox.php:117
+#: includes/admin/class-metabox.php:108
 msgid "Forum Settings"
 msgstr ""
 
-#: includes/admin/class-metabox.php:118
+#: includes/admin/class-metabox.php:109
 msgid "Forum Styling"
 msgstr ""
 
-#: includes/admin/class-metabox.php:126
+#: includes/admin/class-metabox.php:116
 msgid "Topic Settings"
 msgstr ""
 
-#: includes/admin/class-metabox.php:127
+#: includes/admin/class-metabox.php:117
 msgid "Topic Styling"
 msgstr ""
 
-#: includes/admin/class-metabox.php:128
+#: includes/admin/class-metabox.php:118
 msgid "Topic Creator"
 msgstr ""
 
-#: includes/admin/class-metabox.php:136
+#: includes/admin/class-metabox.php:125
 msgid "Reply Creator"
 msgstr ""
 
-#: includes/admin/class-notices.php:92
-msgid "Permalink Conflict! Please change permalink for the <strong>\"%s\"</strong> post, the <strong>\"%s\"</strong> slug is reserved."
+#. translators: %s is a plugin name.
+#: includes/admin/class-notices.php:204
+msgid "To add forum functionality to your website %s needs to create several front-end pages (Forums, Topics, Profile, Registration & Login)."
 msgstr ""
 
-#: includes/admin/class-notices.php:96
+#: includes/admin/class-notices.php:209
+msgid "Create Pages"
+msgstr ""
+
+#: includes/admin/class-notices.php:213
+msgid "No thanks"
+msgstr ""
+
+#: includes/admin/class-notices.php:252
+msgid "ForumWP - We have made some changes to ForumWP and launched a free version of the plugin. If you are were using ForumWP prior to this update you will need to install <a href=\"https://forumwpplugin.com/addons/forumwp-pro/\">ForumWP - Pro</a> as the basic modules are not available in the free version. In order to continue using the modules that extend the functionality of the free plugin, please install ForumWP - Pro. <a href=\"https://forumwpplugin.com/topic/changes-to-forumwp/\">details</a>."
+msgstr ""
+
+#. translators: %1$s,%3$s is a plugin name; %2$s,%4$s is a plugin version; %5$s is a upgrade page URL.
+#: includes/admin/class-notices.php:277
+msgid "<strong>%1$s version %2$s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%3$s %4$s</strong>.<br />Please visit \"<a href=\"%5$s\">Upgrade</a>\" page and run the upgrade process."
+msgstr ""
+
+#: includes/admin/class-notices.php:281
+msgid "Upgrade Now"
+msgstr ""
+
+#. translators: %1$s is a plugin name; %2$s is a plugin version.
+#: includes/admin/class-notices.php:302
+msgid "<strong>%1$s %2$s</strong> Successfully Upgraded"
+msgstr ""
+
+#. translators: %1$s is a post title; %2$s is a post name (slug).
+#: includes/admin/class-notices.php:352
+msgid "Permalink Conflict! Please change permalink for the <strong>\"%1$s\"</strong> post, the <strong>\"%2$s\"</strong> slug is reserved."
+msgstr ""
+
+#: includes/admin/class-notices.php:357
 msgid "Edit page"
 msgstr ""
 
-#: includes/admin/class-notices.php:128
+#: includes/admin/class-notices.php:388
 msgid "Settings updated successfully."
 msgstr ""
 
 #. translators: %s override templates page link.
-#: includes/admin/class-notices.php:160
+#: includes/admin/class-notices.php:417
 msgid "Your templates are out of date. Please visit <a href=\"%s\">override templates status page</a> and update templates."
 msgstr ""
 
-#: includes/admin/class-notices.php:351
-msgid "To add forum functionality to your website %s needs to create several front-end pages (Forums, Topics, Profile, Registration & Login)."
-msgstr ""
-
-#: includes/admin/class-notices.php:355
-msgid "Create Pages"
-msgstr ""
-
-#: includes/admin/class-notices.php:359
-msgid "No thanks"
-msgstr ""
-
-#: includes/admin/class-notices.php:395
-msgid "ForumWP - We have made some changes to ForumWP and launched a free version of the plugin. If you are were using ForumWP prior to this update you will need to install <a href=\"https://forumwpplugin.com/addons/forumwp-pro/\">ForumWP - Pro</a> as the basic modules are not available in the free version. In order to continue using the modules that extend the functionality of the free plugin, please install ForumWP - Pro. <a href=\"https://forumwpplugin.com/topic/changes-to-forumwp/\">details</a>."
-msgstr ""
-
-#: includes/admin/class-notices.php:416
-msgid "<strong>%s version %s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%s %s</strong>.<br />Please visit \"<a href=\"%s\">Upgrade</a>\" page and run the upgrade process."
-msgstr ""
-
-#: includes/admin/class-notices.php:420
-msgid "Upgrade Now"
-msgstr ""
-
-#: includes/admin/class-notices.php:435
-msgid "<strong>%s %s</strong> Successfully Upgraded"
-msgstr ""
-
-#: includes/admin/class-settings.php:64
+#: includes/admin/class-settings.php:57
 msgid "Forum base"
 msgstr ""
 
-#: includes/admin/class-settings.php:71
+#: includes/admin/class-settings.php:64
 msgid "Topic base"
 msgstr ""
 
-#: includes/admin/class-settings.php:80
+#: includes/admin/class-settings.php:73
 msgid "Forum Category base"
 msgstr ""
 
-#: includes/admin/class-settings.php:90
+#: includes/admin/class-settings.php:83
 msgid "Topic Tag base"
 msgstr ""
 
-#: includes/admin/class-settings.php:211
+#: includes/admin/class-settings.php:201
 msgid "(None)"
 msgstr ""
 
-#: includes/admin/class-settings.php:225
+#. translators: %s is a page title.
+#: includes/admin/class-settings.php:216
 msgid "%s page"
 msgstr ""
 
-#: includes/admin/class-settings.php:227
+#: includes/admin/class-settings.php:218
 msgid "Choose a page..."
 msgstr ""
 
-#: includes/admin/class-settings.php:237
+#: includes/admin/class-settings.php:228
 msgid "Enable tags for topics"
 msgstr ""
 
-#: includes/admin/class-settings.php:243
+#: includes/admin/class-settings.php:234
 msgid "Time between new topics (seconds)"
 msgstr ""
 
-#: includes/admin/class-settings.php:249
+#: includes/admin/class-settings.php:240
 msgid "Show forum title"
 msgstr ""
 
-#: includes/admin/class-settings.php:250
+#: includes/admin/class-settings.php:241
 msgid "Show forum title at individual topic page and at topics lists"
 msgstr ""
 
-#: includes/admin/class-settings.php:257
+#: includes/admin/class-settings.php:248
 msgid "Default topics order"
 msgstr ""
 
-#: includes/admin/class-settings.php:258
+#: includes/admin/class-settings.php:249
 msgid "Default topics order on latest topics list"
 msgstr ""
 
-#: includes/admin/class-settings.php:267
+#: includes/admin/class-settings.php:258
 msgid "Default topics template"
 msgstr ""
 
-#: includes/admin/class-settings.php:269
-#: includes/admin/class-settings.php:355
+#: includes/admin/class-settings.php:261
+#: includes/admin/class-settings.php:352
 msgid "Default Template"
 msgstr ""
 
-#: includes/admin/class-settings.php:271
+#: includes/admin/class-settings.php:265
 msgid "Default template for all topics at your site. You may set different for each topic in the topic's styling section"
 msgstr ""
 
-#: includes/admin/class-settings.php:286
+#: includes/admin/class-settings.php:280
 msgid "Use AJAX To Update Views"
 msgstr ""
 
-#: includes/admin/class-settings.php:287
+#: includes/admin/class-settings.php:281
 msgid "There is an ability to count views via AJAX in some cases when WP cache is active"
 msgstr ""
 
-#: includes/admin/class-settings.php:311
+#: includes/admin/class-settings.php:307
 msgid "None"
 msgstr ""
 
-#: includes/admin/class-settings.php:322
+#: includes/admin/class-settings.php:318
 msgid "Forum categories"
 msgstr ""
 
-#: includes/admin/class-settings.php:323
+#: includes/admin/class-settings.php:319
 msgid "Enable categories for forums"
 msgstr ""
 
-#: includes/admin/class-settings.php:330
+#: includes/admin/class-settings.php:326
 msgid "Default forum"
 msgstr ""
 
-#: includes/admin/class-settings.php:331
+#: includes/admin/class-settings.php:327
 msgid "When you create a topic from topics list it will be added to the default forum"
 msgstr ""
 
-#: includes/admin/class-settings.php:338
+#: includes/admin/class-settings.php:334
 #: includes/common/class-reply.php:125
 #: includes/common/class-topic.php:261
 msgid "Newest to Oldest"
 msgstr ""
 
-#: includes/admin/class-settings.php:339
+#: includes/admin/class-settings.php:335
 #: includes/common/class-reply.php:124
 #: includes/common/class-topic.php:260
 msgid "Oldest to Newest"
 msgstr ""
 
-#: includes/admin/class-settings.php:340
+#: includes/admin/class-settings.php:336
 msgid "Most Priority"
 msgstr ""
 
-#: includes/admin/class-settings.php:341
+#: includes/admin/class-settings.php:337
 msgid "Lower Priority"
 msgstr ""
 
-#: includes/admin/class-settings.php:343
+#: includes/admin/class-settings.php:339
 msgid "Default forums order"
 msgstr ""
 
-#: includes/admin/class-settings.php:344
+#: includes/admin/class-settings.php:340
 msgid "Default forums order on latest forums list"
 msgstr ""
 
-#: includes/admin/class-settings.php:353
+#: includes/admin/class-settings.php:349
 msgid "Default forums template"
 msgstr ""
 
-#: includes/admin/class-settings.php:357
+#: includes/admin/class-settings.php:356
 msgid "Default template for all forums at your site. You may set different for each forum in the forum's styling section"
 msgstr ""
 
-#: includes/admin/class-settings.php:370
+#: includes/admin/class-settings.php:371
 msgid "General"
 msgstr ""
 
-#: includes/admin/class-settings.php:373
+#: includes/admin/class-settings.php:374
 msgid "Pages"
 msgstr ""
 
-#: includes/admin/class-settings.php:377
+#: includes/admin/class-settings.php:378
 msgid "General Options"
 msgstr ""
 
-#: includes/admin/class-settings.php:383
+#: includes/admin/class-settings.php:384
 msgid "Default Role"
 msgstr ""
 
-#: includes/admin/class-settings.php:384
+#: includes/admin/class-settings.php:385
 msgid "New members will get this forum role automatically"
 msgstr ""
 
-#: includes/admin/class-settings.php:390
+#: includes/admin/class-settings.php:391
 msgid "Enable raw HTML in topic/reply content"
 msgstr ""
 
-#: includes/admin/class-settings.php:391
+#: includes/admin/class-settings.php:392
 msgid "If enabled can be less secure. Please enable only if you plan to get an ability for users create topics and replies with HTML tags"
 msgstr ""
 
-#: includes/admin/class-settings.php:396
+#: includes/admin/class-settings.php:397
 msgid "Enable Breadcrumbs"
 msgstr ""
 
-#: includes/admin/class-settings.php:397
+#: includes/admin/class-settings.php:398
 msgid "If enabled, breadcrumbs will be displayed on ForumWP templates"
 msgstr ""
 
-#: includes/admin/class-settings.php:403
+#: includes/admin/class-settings.php:404
 msgid "Login Redirect"
 msgstr ""
 
-#: includes/admin/class-settings.php:404
+#: includes/admin/class-settings.php:405
 msgid "If empty user will be redirected to the same page. This option can be rewritten via login shortcode \"redirect\" attribute"
 msgstr ""
 
-#: includes/admin/class-settings.php:410
+#: includes/admin/class-settings.php:411
 msgid "Registration Redirect"
 msgstr ""
 
-#: includes/admin/class-settings.php:411
+#: includes/admin/class-settings.php:412
 msgid "If empty user will be redirected to the Profile page. This option can be rewritten via register shortcode \"redirect\" attribute"
 msgstr ""
 
-#: includes/admin/class-settings.php:417
+#: includes/admin/class-settings.php:418
 msgid "Logout Redirect"
 msgstr ""
 
-#: includes/admin/class-settings.php:418
+#: includes/admin/class-settings.php:419
 msgid "If empty user will be redirected to the Login page."
 msgstr ""
 
-#: includes/admin/class-settings.php:437
+#: includes/admin/class-settings.php:438
 msgid "Time between new replies"
 msgstr ""
 
-#: includes/admin/class-settings.php:443
+#: includes/admin/class-settings.php:444
 msgid "Reply deletion: sub-reply action to take"
 msgstr ""
 
-#: includes/admin/class-settings.php:445
+#: includes/admin/class-settings.php:446
 msgid "Delete all sub replies"
 msgstr ""
 
-#: includes/admin/class-settings.php:446
+#: includes/admin/class-settings.php:447
 msgid "Change sub replies' level"
 msgstr ""
 
-#: includes/admin/class-settings.php:448
+#: includes/admin/class-settings.php:449
 msgid "When a reply to a topic is removed/deleted, what would you like to happen to replies to that reply (sub replies)?"
 msgstr ""
 
-#: includes/admin/class-settings.php:453
+#: includes/admin/class-settings.php:454
 msgid "Show user role tag on replies"
 msgstr ""
 
-#: includes/admin/class-settings.php:454
+#: includes/admin/class-settings.php:455
 msgid "If turned on the role of the user will appear to the right of their name on topic page"
 msgstr ""
 
-#: includes/admin/class-settings.php:461
+#: includes/admin/class-settings.php:462
 #: includes/admin/templates/settings/emails-list-table.php:27
 #: templates/profile/edit-form.php:44
 #: templates/registration.php:43
 msgid "Email"
 msgstr ""
 
-#: includes/admin/class-settings.php:466
+#: includes/admin/class-settings.php:467
 msgid "Admin Email Address"
 msgstr ""
 
-#: includes/admin/class-settings.php:467
-#: includes/admin/class-settings.php:479
+#: includes/admin/class-settings.php:468
+#: includes/admin/class-settings.php:480
 msgid "e.g. admin@companyname.com"
 msgstr ""
 
-#: includes/admin/class-settings.php:472
+#: includes/admin/class-settings.php:473
 msgid "Mail appears from"
 msgstr ""
 
-#: includes/admin/class-settings.php:473
+#: includes/admin/class-settings.php:474
 msgid "e.g. Site Name"
 msgstr ""
 
-#: includes/admin/class-settings.php:478
+#: includes/admin/class-settings.php:479
 msgid "Mail appears from address"
 msgstr ""
 
-#: includes/admin/class-settings.php:497
+#. translators: %s is a plan data.
+#: includes/admin/class-settings.php:500
 msgid "%s modules"
 msgstr ""
 
-#: includes/admin/class-settings.php:515
+#: includes/admin/class-settings.php:518
 msgid "Enabled Modules"
 msgstr ""
 
-#: includes/admin/class-settings.php:522
+#: includes/admin/class-settings.php:525
 msgid "Modules"
 msgstr ""
 
-#: includes/admin/class-settings.php:528
+#: includes/admin/class-settings.php:531
 msgid "Advanced"
 msgstr ""
 
-#: includes/admin/class-settings.php:533
+#: includes/admin/class-settings.php:536
 msgid "Disable FontAwesome styles"
 msgstr ""
 
-#: includes/admin/class-settings.php:534
+#: includes/admin/class-settings.php:537
 msgid "To avoid duplicates if you have enqueued FontAwesome styles you could disable it."
 msgstr ""
 
-#: includes/admin/class-settings.php:539
+#: includes/admin/class-settings.php:542
 msgid "Delete settings on uninstall"
 msgstr ""
 
-#: includes/admin/class-settings.php:540
+#: includes/admin/class-settings.php:543
 msgid "Once removed, this data cannot be restored."
 msgstr ""
 
-#: includes/admin/class-settings.php:546
+#: includes/admin/class-settings.php:549
 msgid "Override templates"
 msgstr ""
 
-#: includes/admin/class-settings.php:822
+#: includes/admin/class-settings.php:816
 msgid "Subject Line"
 msgstr ""
 
-#: includes/admin/class-settings.php:823
+#: includes/admin/class-settings.php:817
 msgid "This is the subject line of the email"
 msgstr ""
 
-#: includes/admin/class-settings.php:829
+#: includes/admin/class-settings.php:823
 msgid "Message Body"
 msgstr ""
 
-#: includes/admin/class-settings.php:830
+#: includes/admin/class-settings.php:824
 msgid "This is the content of the email"
 msgstr ""
 
-#: includes/admin/class-settings.php:847
+#: includes/admin/class-settings.php:839
 msgid "Re-check templates"
 msgstr ""
 
 #. translators: %s: Last checking templates time.
-#: includes/admin/class-settings.php:852
+#: includes/admin/class-settings.php:844
 msgid "Last update: %s. You could re-check changes manually."
 msgstr ""
 
-#: includes/admin/class-settings.php:854
+#: includes/admin/class-settings.php:846
 msgid "Templates haven't check yet. You could check changes manually."
 msgstr ""
 
 #. translators: %s: Link to the docs article.
-#: includes/admin/class-settings.php:862
+#: includes/admin/class-settings.php:853
 msgid "You may get more details about overriding templates <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
 
-#: includes/admin/class-settings.php:948
+#: includes/admin/class-settings.php:938
 msgid "Theme version up to date"
 msgstr ""
 
-#: includes/admin/class-settings.php:951
+#: includes/admin/class-settings.php:941
 msgid "Theme version is out of date"
 msgstr ""
 
-#: includes/admin/class-settings.php:955
+#: includes/admin/class-settings.php:945
 msgid "Theme version is empty"
 msgstr ""
 
-#: includes/admin/class-upgrade.php:132
+#. translators: %s is a new plugins version
+#: includes/admin/class-upgrade.php:122
 msgid "%s is a major update, and we highly recommend creating a full backup of your site before updating."
 msgstr ""
 
-#: includes/admin/class-upgrade.php:220
+#: includes/admin/class-upgrade.php:206
 msgid "Upgrade"
 msgstr ""
 
-#: includes/admin/class-upgrade.php:228
+#: includes/admin/class-upgrade.php:213
 msgid "empty"
 msgstr ""
 
-#: includes/admin/class-upgrade.php:231
+#. translators: %s is the plugin name.
+#: includes/admin/class-upgrade.php:227
 msgid "%s - Upgrade Process"
 msgstr ""
 
-#: includes/admin/class-upgrade.php:232
-msgid "You have installed <strong>%s</strong> version. Your latest DB version is <strong>%s</strong>. We recommend creating a backup of your site before running the update process. Do not exit the page before the update process has complete."
+#. translators: %1$s is the installed version. %2$s is the DB version.
+#: includes/admin/class-upgrade.php:233
+msgid "You have installed <strong>%1$s</strong> version. Your latest DB version is <strong>%2$s</strong>. We recommend creating a backup of your site before running the update process. Do not exit the page before the update process has complete."
 msgstr ""
 
-#: includes/admin/class-upgrade.php:233
+#: includes/admin/class-upgrade.php:236
 msgid "After clicking the <strong>\"Run\"</strong> button, the update process will start. All information will be displayed in the <strong>\"Upgrade Log\"</strong> field."
 msgstr ""
 
-#: includes/admin/class-upgrade.php:234
+#: includes/admin/class-upgrade.php:237
 msgid "If the update was successful, you will see a corresponding message. Otherwise, contact technical support if the update failed."
 msgstr ""
 
-#: includes/admin/class-upgrade.php:235
+#: includes/admin/class-upgrade.php:238
 msgid "Upgrade Log"
 msgstr ""
 
-#: includes/admin/class-upgrade.php:238
+#: includes/admin/class-upgrade.php:241
 msgid "Run"
+msgstr ""
+
+#: includes/admin/class-upgrade.php:341
+#: includes/ajax/class-common.php:124
+msgid "Wrong AJAX Nonce"
 msgstr ""
 
 #: includes/admin/class-version-template-list-table.php:142
@@ -802,10 +821,6 @@ msgstr ""
 
 #: includes/admin/templates/topic/styling.php:33
 msgid "You could create custom templates to customize topics"
-msgstr ""
-
-#: includes/ajax/class-common.php:124
-msgid "Wrong AJAX Nonce"
 msgstr ""
 
 #: includes/ajax/class-forum.php:221
@@ -1198,10 +1213,10 @@ msgid "View Topic"
 msgstr ""
 
 #: includes/class-functions.php:191
-#: templates/archive-topic.php:99
-#: templates/archive-topic.php:100
-#: templates/archive-topic.php:137
-#: templates/archive-topic.php:139
+#: templates/archive-topic.php:94
+#: templates/archive-topic.php:95
+#: templates/archive-topic.php:132
+#: templates/archive-topic.php:134
 msgid "Search Topics"
 msgstr ""
 
@@ -1721,9 +1736,9 @@ msgstr ""
 
 #: templates/archive-forum-category.php:22
 #: templates/archive-forum.php:50
-#: templates/archive-topic.php:100
-#: templates/archive-topic.php:126
-#: templates/archive-topic.php:139
+#: templates/archive-topic.php:95
+#: templates/archive-topic.php:121
+#: templates/archive-topic.php:134
 #: templates/forum.php:109
 #: templates/forum.php:133
 #: templates/forum.php:143
@@ -1749,9 +1764,7 @@ msgid "Views"
 msgstr ""
 
 #: templates/archive-topic.php:26
-#: templates/archive-topic.php:27
-#: templates/archive-topic.php:34
-#: templates/archive-topic.php:35
+#: templates/archive-topic.php:36
 #: templates/forum.php:37
 #: templates/forum.php:44
 msgid "New topic"
@@ -1762,8 +1775,8 @@ msgstr ""
 msgid "Login to create a topic"
 msgstr ""
 
-#: templates/archive-topic.php:88
-#: templates/archive-topic.php:114
+#: templates/archive-topic.php:83
+#: templates/archive-topic.php:109
 #: templates/forum.php:94
 #: templates/forum.php:122
 #: templates/topic.php:290
