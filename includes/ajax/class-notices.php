@@ -1,11 +1,11 @@
-<?php namespace fmwp\ajax;
+<?php
+namespace fmwp\ajax;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\ajax\Notices' ) ) {
-
 
 	/**
 	 * Class Notices
@@ -14,19 +14,13 @@ if ( ! class_exists( 'fmwp\ajax\Notices' ) ) {
 	 */
 	class Notices {
 
-
-		/**
-		 * Notices constructor.
-		 */
-		function __construct() {
-		}
-
-
 		/**
 		 * AJAX dismiss notices
 		 */
-		function dismiss_notice() {
-			FMWP()->ajax()->check_nonce( 'fmwp-backend-nonce' );
+		public function dismiss_notice() {
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-backend-nonce' ) ) {
+				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
+			}
 
 			if ( empty( $_POST['key'] ) ) {
 				wp_send_json_error( __( 'Wrong Data', 'forumwp' ) );
@@ -35,6 +29,5 @@ if ( ! class_exists( 'fmwp\ajax\Notices' ) ) {
 			FMWP()->admin()->notices()->dismiss( sanitize_key( $_POST['key'] ) );
 			wp_send_json_success();
 		}
-
 	}
 }

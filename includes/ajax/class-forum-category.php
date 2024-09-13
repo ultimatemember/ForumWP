@@ -1,4 +1,5 @@
-<?php namespace fmwp\ajax;
+<?php
+namespace fmwp\ajax;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,15 +18,17 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 		 * Get categories list
 		 */
 		public function get_list() {
-			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
-			// phpcs:disable WordPress.Security.NonceVerification
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
+				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
+			}
+
 			$child_offset = ! empty( $_POST['child_offset'] ) ? (int) $_POST['child_offset'] : 0;
 			$offset       = ! empty( $_POST['offset'] ) ? (int) $_POST['offset'] : 0;
 			$search       = ! empty( $_POST['search'] ) ? sanitize_text_field( $_POST['search'] ) : '';
-			// phpcs:enable WordPress.Security.NonceVerification
+
 			$skip_parent = false;
 			if ( ! empty( $child_offset ) ) {
-				$offset--;
+				--$offset;
 				$skip_parent = true;
 			}
 
@@ -100,7 +103,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 						$child_offset = 0;
 					}
 
-					$offset++;
+					++$offset;
 
 					$data = array(
 						'taxonomy'   => 'fmwp_forum_category',
@@ -144,7 +147,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 							);
 
 							$response[ $child_term->term_id ] = $term_args;
-							$child_offset++;
+							++$child_offset;
 						}
 					}
 

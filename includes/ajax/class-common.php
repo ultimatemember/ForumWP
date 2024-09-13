@@ -1,4 +1,5 @@
-<?php namespace fmwp\ajax;
+<?php
+namespace fmwp\ajax;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

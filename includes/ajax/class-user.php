@@ -1,11 +1,11 @@
-<?php namespace fmwp\ajax;
+<?php
+namespace fmwp\ajax;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\ajax\User' ) ) {
-
 
 	/**
 	 * Class User
@@ -14,16 +14,11 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 	 */
 	class User {
 
-
 		/**
-		 * User constructor.
+		 * @return void
 		 */
-		function __construct() {
-		}
-
-
-		function get_suggestions() {
-			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
+		public function get_suggestions() {
+			check_ajax_referer( 'wp_rest' );
 
 			$data = array();
 
@@ -38,28 +33,30 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 				wp_send_json( $data );
 			}
 
-			if ( current_user_can( 'administrator' ) ) {
-
+			if ( current_user_can( 'manage_options' ) ) {
+				// Possible to mention all or everyone from Administrator.
 				$lower_term = strtolower( $term );
 
-				if ( $lower_term == 'everyone' || similar_text( $lower_term, 'everyone' ) == strlen( $term ) ) {
-					$data[0]['list_item'] = '<strong>' . __( 'Everyone', 'forumwp' ) . '</strong> (@everyone)';
+				if ( 'everyone' === $lower_term || similar_text( $lower_term, 'everyone' ) === strlen( $term ) ) {
+					$data[0]['list_item']    = '<strong>' . __( 'Everyone', 'forumwp' ) . '</strong> (@everyone)';
 					$data[0]['replace_item'] = '@everyone';
 				}
 
-				if ( $lower_term == 'all' || similar_text( $lower_term, 'all' ) == strlen( $term ) ) {
-
-					$data[0]['list_item'] = '<strong>' . __( 'All', 'forumwp' ) . '</strong> (@all)';
+				if ( 'all' === $lower_term || similar_text( $lower_term, 'all' ) === strlen( $term ) ) {
+					$data[0]['list_item']    = '<strong>' . __( 'All', 'forumwp' ) . '</strong> (@all)';
 					$data[0]['replace_item'] = '@all';
-
 				}
-
 			}
 
 			// Getting only users who have published posts. Related to the security.
-			$response = wp_remote_get( add_query_arg( [
-				'search' => $term,
-			], get_site_url( get_current_blog_id(), '/wp-json/wp/v2/users' ) ) );
+			$response = wp_remote_get(
+				add_query_arg(
+					array(
+						'search' => $term,
+					),
+					get_site_url( get_current_blog_id(), '/wp-json/wp/v2/users' )
+				)
+			);
 
 			if ( ! is_wp_error( $response ) ) {
 				$response = json_decode( wp_remote_retrieve_body( $response ) );
@@ -70,8 +67,8 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 			}
 
 			foreach ( $response as $user ) {
-				$user_slug = get_user_meta( $user->id, 'fmwp_permalink', true );
-				$data[ $user->id ]['list_item'] = FMWP()->user()->get_avatar( $user->id, 'inline', '24' ) . '<strong>' . $user->name . '</strong> (@' . $user_slug . ')';
+				$user_slug                         = get_user_meta( $user->id, 'fmwp_permalink', true );
+				$data[ $user->id ]['list_item']    = FMWP()->user()->get_avatar( $user->id, 'inline', '24' ) . '<strong>' . $user->name . '</strong> (@' . $user_slug . ')';
 				$data[ $user->id ]['replace_item'] = '@' . $user_slug;
 			}
 
@@ -79,6 +76,5 @@ if ( ! class_exists( 'fmwp\ajax\User' ) ) {
 
 			wp_send_json( $data );
 		}
-
 	}
 }

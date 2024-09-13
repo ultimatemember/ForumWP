@@ -56,6 +56,7 @@ if ( ! class_exists( 'fmwp\admin\Enqueue' ) ) {
 			wp_register_style( 'select2', $this->url['common'] . 'libs/select2/css/select2' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
 
 			$common_admin_deps = apply_filters( 'fmwp_admin_common_styles_deps', array( 'wp-color-picker', 'fmwp-helptip', 'select2' ) );
+
 			wp_register_style( 'fmwp-common', $this->css_url['admin'] . 'common' . $this->scripts_prefix . '.css', $common_admin_deps, FMWP_VERSION );
 			wp_register_style( 'fmwp-forms', $this->css_url['admin'] . 'forms' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
 

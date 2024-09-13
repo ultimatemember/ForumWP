@@ -44,13 +44,11 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 				return;
 			}
 
+			// Check if nonce is not valid.
+			check_admin_referer( 'fmwp-settings-nonce' );
+
 			if ( ! current_user_can( 'manage_options' ) ) {
 				// No capabilities to operate with the settings.
-				wp_die( esc_html__( 'Security Check', 'forumwp' ), 'forumwp' );
-			}
-
-			if ( empty( $_POST['__fmwpnonce'] ) || ! wp_verify_nonce( $_POST['__fmwpnonce'], 'fmwp-settings-nonce' ) ) {
-				// This nonce is not valid.
 				wp_die( esc_html__( 'Security Check', 'forumwp' ), 'forumwp' );
 			}
 

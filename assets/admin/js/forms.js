@@ -44,7 +44,7 @@ jQuery( document ).ready( function() {
 	if ( typeof wp !== 'undefined' && wp.media && wp.media.editor ) {
 		var frame;
 
-		jQuery( '.fmwp-set-image' ).click( function(e) {
+		jQuery( document.body ).on( 'click', '.fmwp-set-image', function(e) {
 			var button = jQuery(this);
 
 			e.preventDefault();
@@ -90,11 +90,11 @@ jQuery( document ).ready( function() {
 			frame.open();
 		});
 
-		jQuery('.icon_preview').click( function(e) {
+		jQuery( document.body ).on( 'click', '.icon_preview', function(e) {
 			jQuery(this).siblings('.fmwp-set-image').trigger('click');
 		});
 
-		jQuery('.fmwp-clear-image').click( function() {
+		jQuery( document.body ).on( 'click', '.fmwp-clear-image', function() {
 			var clear_button = jQuery(this);
 			var default_image_url = clear_button.siblings('.fmwp-forms-field').data('default');
 			clear_button.siblings('.fmwp-set-image').show();
@@ -199,7 +199,6 @@ jQuery( document ).ready( function() {
 
 		return ( own_condition && parent_condition );
 	}
-
 
 	if ( jQuery('.fmwp-icon-select-field').length ) {
 

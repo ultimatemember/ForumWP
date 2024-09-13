@@ -1,12 +1,11 @@
 <?php
 namespace fmwp\ajax;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\ajax\Post' ) ) {
-
 
 	/**
 	 * Class Post
@@ -15,19 +14,13 @@ if ( ! class_exists( 'fmwp\ajax\Post' ) ) {
 	 */
 	class Post {
 
-
-		/**
-		 * Post constructor.
-		 */
-		function __construct() {
-		}
-
-
 		/**
 		 * Build preview via AJAX request
 		 */
-		function build_preview() {
-			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
+		public function build_preview() {
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
+				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
+			}
 
 			if ( isset( $_REQUEST['action'] ) ) {
 				$content = '';

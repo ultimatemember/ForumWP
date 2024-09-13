@@ -1092,7 +1092,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 				),
 			);
 
-			$allowed_html = array_merge( $global_allowed, $allowed_html );
+			$allowed_html = array_merge_recursive( $global_allowed, $allowed_html );
 			$allowed_html = array_map( '_wp_add_global_attributes', $allowed_html );
 
 			/**
@@ -1120,9 +1120,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			 * }
 			 * add_filter( 'fmwp_late_escaping_allowed_tags', 'add_extra_kses_allowed_tags', 10, 2 );
 			 */
-			$allowed_html = apply_filters( 'fmwp_late_escaping_allowed_tags', $allowed_html, $context );
-
-			return $allowed_html;
+			return apply_filters( 'fmwp_late_escaping_allowed_tags', $allowed_html, $context );
 		}
 	}
 }

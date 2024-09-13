@@ -1,12 +1,11 @@
 <?php
 namespace fmwp\ajax;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
-
 
 	/**
 	 * Class Profile
@@ -15,18 +14,13 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 	 */
 	class Profile {
 
-
-		/**
-		 * Profile constructor.
-		 */
-		function __construct() {
-		}
-
 		/**
 		 *
 		 */
 		public function get_tab_content() {
-			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
+				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
+			}
 
 			if ( empty( $_POST['tab'] ) ) {
 				wp_send_json_error( __( 'Invalid Tab', 'forumwp' ) );
@@ -38,7 +32,7 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 			$tabs = array_keys( FMWP()->frontend()->profile()->tabs_list() );
 
 			$tab = sanitize_key( $_POST['tab'] );
-			if ( ! in_array( $tab, $tabs ) ) {
+			if ( ! in_array( $tab, $tabs, true ) ) {
 				wp_send_json_error( __( 'Invalid Tab', 'forumwp' ) );
 			}
 
@@ -48,19 +42,20 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 			}
 
 			$tab_data = array();
-			if ( method_exists( FMWP()->frontend()->profile(),'get_' . $tab . '_tab_data' ) ) {
-				$tab_data = call_user_func( [ FMWP()->frontend()->profile(), 'get_' . $tab . '_tab_data' ], $user );
+			if ( method_exists( FMWP()->frontend()->profile(), 'get_' . $tab . '_tab_data' ) ) {
+				$tab_data = call_user_func( array( FMWP()->frontend()->profile(), 'get_' . $tab . '_tab_data' ), $user );
 			}
 
 			wp_send_json_success( $tab_data );
 		}
 
-
 		/**
 		 *
 		 */
-		function get_profile_topics() {
-			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
+		public function get_profile_topics() {
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
+				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
+			}
 
 			if ( empty( $_POST['user_id'] ) ) {
 				wp_send_json_error( __( 'Invalid User', 'forumwp' ) );
@@ -71,10 +66,13 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 				wp_send_json_error( __( 'Invalid User', 'forumwp' ) );
 			}
 
-			$topics = FMWP()->common()->topic()->get_topics_by_author( $user->ID, [
-				'paged'             => ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : '1',
-				'posts_per_page'    => FMWP()->options()->get_variable( 'topics_per_page' ),
-			] );
+			$topics = FMWP()->common()->topic()->get_topics_by_author(
+				$user->ID,
+				array(
+					'paged'          => ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : '1',
+					'posts_per_page' => FMWP()->options()->get_variable( 'topics_per_page' ),
+				)
+			);
 
 			$data = array();
 			foreach ( $topics as $topic ) {
@@ -84,12 +82,13 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 			wp_send_json_success( $data );
 		}
 
-
 		/**
 		 *
 		 */
-		function get_profile_replies() {
-			FMWP()->ajax()->check_nonce( 'fmwp-frontend-nonce' );
+		public function get_profile_replies() {
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
+				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
+			}
 
 			if ( empty( $_POST['user_id'] ) ) {
 				wp_send_json_error( __( 'Invalid User', 'forumwp' ) );
@@ -100,10 +99,13 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 				wp_send_json_error( __( 'Invalid User', 'forumwp' ) );
 			}
 
-			$replies = FMWP()->common()->reply()->get_replies_by_author( $user->ID, [
-				'paged'             => ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : '1',
-				'posts_per_page'    => FMWP()->options()->get_variable( 'replies_per_page' ),
-			] );
+			$replies = FMWP()->common()->reply()->get_replies_by_author(
+				$user->ID,
+				array(
+					'paged'          => ! empty( $_POST['page'] ) ? absint( $_POST['page'] ) : '1',
+					'posts_per_page' => FMWP()->options()->get_variable( 'replies_per_page' ),
+				)
+			);
 
 			$data = array();
 			foreach ( $replies as $reply ) {
