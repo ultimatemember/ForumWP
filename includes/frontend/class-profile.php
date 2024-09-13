@@ -1,10 +1,11 @@
 <?php
 namespace fmwp\frontend;
 
-
 use WP_User;
 
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
@@ -156,11 +157,11 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 					continue;
 				}
 
-				$menu_items[ $slug ] = [
+				$menu_items[ $slug ] = array(
 					'title' => $data['title'],
 					'link'  => FMWP()->user()->get_profile_link( $user->ID, $slug ),
 					'ajax'  => $data['ajax'],
-				];
+				);
 
 				if ( ! empty( $data['module'] ) ) {
 					$menu_items[ $slug ]['module'] = $data['module'];
@@ -193,10 +194,10 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 					continue;
 				}
 
-				$menu_items[ $slug ] = [
+				$menu_items[ $slug ] = array(
 					'title' => $title,
 					'link'  => FMWP()->user()->get_profile_link( $user->ID, $tab, $slug ),
-				];
+				);
 			}
 
 			return $menu_items;

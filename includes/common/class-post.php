@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Post' ) ) {
@@ -30,19 +31,19 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		 * @return array
 		 */
 		function prepare_content( $content, $post_type ) {
-			$post_content = trim( $content );
+			$post_content   = trim( $content );
 			$origin_content = $post_content;
 
 			if ( $post_content ) {
 				$safe_content = $this->sanitize_content( $post_content );
 
-				$safe_content = FMWP()->common()->mention_links( $safe_content, [ 'post_type' => $post_type ] );
+				$safe_content = FMWP()->common()->mention_links( $safe_content, array( 'post_type' => $post_type ) );
 
 				// shared a link
 				$post_content = FMWP()->parse_embed( $safe_content );
 			}
 
-			return apply_filters( 'fmwp_prepare_content', [ $origin_content, $post_content ], $post_type );
+			return apply_filters( 'fmwp_prepare_content', array( $origin_content, $post_content ), $post_type );
 		}
 
 
@@ -162,7 +163,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		 */
 		function get_templates( $post ) {
 
-			if ( is_string( $post ) && in_array( $post, [ 'fmwp_topic', 'fmwp_forum' ] ) ) {
+			if ( is_string( $post ) && in_array( $post, array( 'fmwp_topic', 'fmwp_forum' ) ) ) {
 				if ( $post == 'fmwp_forum' ) {
 					$prefix = 'Forum';
 				} elseif ( $post == 'fmwp_topic' ) {
@@ -191,22 +192,22 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 					}
 
 					$file_path = wp_normalize_path( trailingslashit( $dir ) . $filename );
-					if( ! is_file( $file_path ) || ! ( $source = file_get_contents( $file_path ) ) ){
+					if ( ! is_file( $file_path ) || ! ( $source = file_get_contents( $file_path ) ) ) {
 						continue;
 					}
 
 					$clean_filename = $this->get_template_name( $filename );
 
-					$tokens = @\token_get_all( $source );
-					$comment = [
+					$tokens  = @\token_get_all( $source );
+					$comment = array(
 						T_COMMENT, // All comments since PHP5
 						T_DOC_COMMENT, // PHPDoc comments
-					];
+					);
 					foreach ( $tokens as $token ) {
 						if ( in_array( $token[0], $comment ) && strstr( $token[1], '/* ' . $prefix . ' Template:' ) ) {
-							$txt = $token[1];
-							$txt = str_replace('/* ' . $prefix . ' Template: ', '', $txt );
-							$txt = str_replace(' */', '', $txt );
+							$txt                          = $token[1];
+							$txt                          = str_replace( '/* ' . $prefix . ' Template: ', '', $txt );
+							$txt                          = str_replace( ' */', '', $txt );
 							$templates[ $clean_filename ] = $txt;
 						}
 					}

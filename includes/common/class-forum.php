@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Forum' ) ) {
@@ -40,17 +41,17 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		function __construct() {
 			parent::__construct();
 
-			$this->visibilities = [
-				'public'    => __( 'Public', 'forumwp' ),
-				'private'   => __( 'Private', 'forumwp' ),
-				'hidden'    => __( 'Hidden', 'forumwp' ),
-			];
+			$this->visibilities = array(
+				'public'  => __( 'Public', 'forumwp' ),
+				'private' => __( 'Private', 'forumwp' ),
+				'hidden'  => __( 'Hidden', 'forumwp' ),
+			);
 
-			add_action( 'init', [ &$this, 'init_statuses' ], 10 );
+			add_action( 'init', array( &$this, 'init_statuses' ), 10 );
 
-			add_action( 'save_post_fmwp_forum', [ &$this, 'save_post' ], 999997, 3 );
+			add_action( 'save_post_fmwp_forum', array( &$this, 'save_post' ), 999997, 3 );
 
-			add_filter( 'the_posts', [ &$this, 'filter_private_forums' ], 99, 2 );
+			add_filter( 'the_posts', array( &$this, 'filter_private_forums' ), 99, 2 );
 		}
 
 
@@ -118,7 +119,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 * Set statuses
 		 */
 		function init_statuses() {
-			$this->post_status = [ 'publish' ];
+			$this->post_status = array( 'publish' );
 
 			if ( is_user_logged_in() ) {
 				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
@@ -149,18 +150,27 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
 				if ( $this->is_locked( $forum ) ) {
-					$items = array_merge( $items, [
-						'fmwp-unlock-forum' => __( 'Unlock forum', 'forumwp' ),
-					] );
+					$items = array_merge(
+						$items,
+						array(
+							'fmwp-unlock-forum' => __( 'Unlock forum', 'forumwp' ),
+						)
+					);
 				} else {
-					$items = array_merge( $items, [
-						'fmwp-lock-forum'   => __( 'Lock forum', 'forumwp' ),
-					] );
+					$items = array_merge(
+						$items,
+						array(
+							'fmwp-lock-forum' => __( 'Lock forum', 'forumwp' ),
+						)
+					);
 				}
 
-				$items = array_merge( $items, [
-					'fmwp-trash-forum'  => __( 'Move to trash', 'forumwp' ),
-				] );
+				$items = array_merge(
+					$items,
+					array(
+						'fmwp-trash-forum' => __( 'Move to trash', 'forumwp' ),
+					)
+				);
 			}
 
 			$items = array_unique( $items );
@@ -178,36 +188,36 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			if ( post_password_required( $forum_id ) ) {
 				return;
 			} else {
-				$args = [
-					'post_type'         => 'fmwp_topic',
-					'posts_per_page'    => 1,
-					'post_status'       => FMWP()->common()->topic()->post_status,
-					'fields'            => 'ids',
-					'orderby'           => 'date',
-					'order'             => 'desc',
-					'meta_query'        => [
+				$args = array(
+					'post_type'      => 'fmwp_topic',
+					'posts_per_page' => 1,
+					'post_status'    => FMWP()->common()->topic()->post_status,
+					'fields'         => 'ids',
+					'orderby'        => 'date',
+					'order'          => 'desc',
+					'meta_query'     => array(
 						'relation' => 'AND',
-						[
+						array(
 							'key'   => 'fmwp_forum',
 							'value' => $forum_id,
-						],
-					],
-				];
+						),
+					),
+				);
 
 				if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_topics_all' ) ) {
-					$args['meta_query'][] = [
+					$args['meta_query'][] = array(
 						/* Exclude spam topic from latest topic query */
 						'relation' => 'OR',
-						[
-							'key'       => 'fmwp_spam',
-							'compare'   => 'NOT EXISTS',
-						],
-						[
-							'key'       => 'fmwp_spam',
-							'value'     => 1,
-							'compare'   => '!=',
-						],
-					];
+						array(
+							'key'     => 'fmwp_spam',
+							'compare' => 'NOT EXISTS',
+						),
+						array(
+							'key'     => 'fmwp_spam',
+							'value'   => 1,
+							'compare' => '!=',
+						),
+					);
 				}
 
 				$args['suppress_filters'] = false;
@@ -236,38 +246,37 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			switch ( $key ) {
 				case 'topics':
-
 					if ( post_password_required( $forum_id ) ) {
 						$stats = 0;
 					} else {
-						$args = [
-							'post_type'         => 'fmwp_topic',
-							'posts_per_page'    => -1,
-							'post_status'       => FMWP()->common()->topic()->post_status,
-							'fields'            => 'ids',
-							'meta_query'        => [
+						$args = array(
+							'post_type'      => 'fmwp_topic',
+							'posts_per_page' => -1,
+							'post_status'    => FMWP()->common()->topic()->post_status,
+							'fields'         => 'ids',
+							'meta_query'     => array(
 								'relation' => 'AND',
-								[
+								array(
 									'key'   => 'fmwp_forum',
 									'value' => $forum_id,
-								],
-							],
-						];
+								),
+							),
+						);
 
 						if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_topics_all' ) ) {
-							$args['meta_query'][] = [
+							$args['meta_query'][] = array(
 								/* Exclude spam topic from latest topic query */
 								'relation' => 'OR',
-								[
-									'key'       => 'fmwp_spam',
-									'compare'   => 'NOT EXISTS',
-								],
-								[
-									'key'       => 'fmwp_spam',
-									'value'     => 1,
-									'compare'   => '!=',
-								],
-							];
+								array(
+									'key'     => 'fmwp_spam',
+									'compare' => 'NOT EXISTS',
+								),
+								array(
+									'key'     => 'fmwp_spam',
+									'value'   => 1,
+									'compare' => '!=',
+								),
+							);
 						}
 
 						$args['suppress_filters'] = false;
@@ -284,34 +293,34 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					if ( post_password_required( $forum_id ) ) {
 						$stats = 0;
 					} else {
-						$args = [
-							'post_type'         => 'fmwp_topic',
-							'posts_per_page'    => -1,
-							'post_status'       => FMWP()->common()->topic()->post_status,
-							'fields'            => 'ids',
-							'meta_query'        => [
+						$args = array(
+							'post_type'      => 'fmwp_topic',
+							'posts_per_page' => -1,
+							'post_status'    => FMWP()->common()->topic()->post_status,
+							'fields'         => 'ids',
+							'meta_query'     => array(
 								'relation' => 'AND',
-								[
+								array(
 									'key'   => 'fmwp_forum',
 									'value' => $forum_id,
-								],
-							],
-						];
+								),
+							),
+						);
 
 						if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_topics_all' ) ) {
-							$args['meta_query'][] = [
+							$args['meta_query'][] = array(
 								/* Exclude spam topic from latest topic query */
 								'relation' => 'OR',
-								[
-									'key'       => 'fmwp_spam',
-									'compare'   => 'NOT EXISTS',
-								],
-								[
-									'key'       => 'fmwp_spam',
-									'value'     => 1,
-									'compare'   => '!=',
-								],
-							];
+								array(
+									'key'     => 'fmwp_spam',
+									'compare' => 'NOT EXISTS',
+								),
+								array(
+									'key'     => 'fmwp_spam',
+									'value'   => 1,
+									'compare' => '!=',
+								),
+							);
 						}
 
 						$args['suppress_filters'] = false;
@@ -327,10 +336,10 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 					}
 					break;
 				case 'all':
-					$keys = [
+					$keys = array(
 						'topics',
 						'all',
-					];
+					);
 					foreach ( $keys as $attr ) {
 						$stats[ $attr ] = $this->get_statistics( $forum_id, $attr );
 					}
@@ -349,10 +358,10 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 * @return array|\WP_Error
 		 */
 		function get_categories( $forum_id, $data = false ) {
-			$args = [
-				'orderby'   => 'name',
-				'order'     => 'ASC',
-			];
+			$args = array(
+				'orderby' => 'name',
+				'order'   => 'ASC',
+			);
 			if ( $data === 'names' ) {
 				$args['fields'] = 'names';
 			}
@@ -406,7 +415,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			if ( isset( $post->post_type ) && $post->post_type == 'fmwp_forum' ) {
 				$is_locked = get_post_meta( $post->ID, 'fmwp_locked', true );
-				$locked = ! empty( $is_locked );
+				$locked    = ! empty( $is_locked );
 			}
 
 			return $locked;
@@ -451,13 +460,15 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				return;
 			}
 
-			wp_update_post( [
-				'ID'            => $post->ID,
-				'post_status'   => 'trash',
-				'meta_input'    => [
-					'fmwp_prev_status' => $post->post_status,
-				],
-			] );
+			wp_update_post(
+				array(
+					'ID'          => $post->ID,
+					'post_status' => 'trash',
+					'meta_input'  => array(
+						'fmwp_prev_status' => $post->post_status,
+					),
+				)
+			);
 
 			do_action( 'fmwp_after_trash_forum', $forum_id );
 		}
@@ -479,17 +490,17 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			list( $orig_content, $post_content ) = $this->prepare_content( $data['content'], 'fmwp_forum' );
 
-			$args = [
-				'post_type'     => 'fmwp_forum',
-				'post_status'   => 'publish',
-				'post_title'    => $data['title'],
-				'post_content'  => $post_content,
-				'post_author'   => $author,
-				'meta_input'    => [
+			$args = array(
+				'post_type'    => 'fmwp_forum',
+				'post_status'  => 'publish',
+				'post_title'   => $data['title'],
+				'post_content' => $post_content,
+				'post_author'  => $author,
+				'meta_input'   => array(
 					'fmwp_visibility'       => $data['visibility'],
 					'fmwp_original_content' => $orig_content,
-				],
-			];
+				),
+			);
 
 			$args = apply_filters( 'fmwp_create_forum_args', $args, $data );
 

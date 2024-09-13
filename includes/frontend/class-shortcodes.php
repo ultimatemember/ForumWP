@@ -1,9 +1,9 @@
 <?php
 namespace fmwp\frontend;
 
-
-// Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
@@ -58,32 +58,32 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		function __construct() {
 			//page shortcodes
-			add_shortcode( 'fmwp_login_form', [ &$this, 'login' ] );
-			add_shortcode( 'fmwp_registration_form', [ &$this, 'registration' ] );
-			add_shortcode( 'fmwp_new_forum', [ &$this, 'forum_form' ] );
-			add_shortcode( 'fmwp_forums', [ &$this, 'forums_list' ] );
-			add_shortcode( 'fmwp_topics', [ &$this, 'topics_list' ] );
+			add_shortcode( 'fmwp_login_form', array( &$this, 'login' ) );
+			add_shortcode( 'fmwp_registration_form', array( &$this, 'registration' ) );
+			add_shortcode( 'fmwp_new_forum', array( &$this, 'forum_form' ) );
+			add_shortcode( 'fmwp_forums', array( &$this, 'forums_list' ) );
+			add_shortcode( 'fmwp_topics', array( &$this, 'topics_list' ) );
 
-			add_shortcode( 'fmwp_forum', [ &$this, 'forum' ] );
-			add_shortcode( 'fmwp_topic', [ &$this, 'topic' ] );
+			add_shortcode( 'fmwp_forum', array( &$this, 'forum' ) );
+			add_shortcode( 'fmwp_topic', array( &$this, 'topic' ) );
 
-			add_shortcode( 'fmwp_user_profile', [ &$this, 'user_profile' ] );
+			add_shortcode( 'fmwp_user_profile', array( &$this, 'user_profile' ) );
 
-			add_shortcode( 'fmwp_forum_categories', [ &$this, 'forum_categories_list' ] );
+			add_shortcode( 'fmwp_forum_categories', array( &$this, 'forum_categories_list' ) );
 
 			/**
 			 * Separate User Profile tabs shortcodes
 			 */
-			add_shortcode( 'fmwp_user_topics', [ &$this, 'user_topics' ] );
-			add_shortcode( 'fmwp_user_replies', [ &$this, 'user_replies' ] );
-			add_shortcode( 'fmwp_user_edit', [ &$this, 'user_edit' ] );
+			add_shortcode( 'fmwp_user_topics', array( &$this, 'user_topics' ) );
+			add_shortcode( 'fmwp_user_replies', array( &$this, 'user_replies' ) );
+			add_shortcode( 'fmwp_user_edit', array( &$this, 'user_edit' ) );
 
-			add_filter( 'body_class', [ &$this, 'body_class' ], 0, 1 );
+			add_filter( 'body_class', array( &$this, 'body_class' ), 0, 1 );
 			/**
 			 * Handlers for single topic/forum templates
 			 */
-			add_filter( 'single_template', [ &$this, 'cpt_template' ] );
-			add_filter( 'request', [ &$this, 'taxonomy_template' ], 10, 1 );
+			add_filter( 'single_template', array( &$this, 'cpt_template' ) );
+			add_filter( 'request', array( &$this, 'taxonomy_template' ), 10, 1 );
 		}
 
 
@@ -292,7 +292,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		function taxonomy_template( $query_request ) {
 			if ( ! empty( $query_request['fmwp_forum_category'] ) ) {
 				$forums_page_id = FMWP()->common()->get_preset_page_id( 'forums' );
-				$forums_slug = '';
+				$forums_slug    = '';
 				if ( $forums_page_id ) {
 					$forums_page = get_post( $forums_page_id );
 					if ( ! empty( $forums_page ) && ! is_wp_error( $forums_page ) ) {
@@ -302,19 +302,19 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 				$this->forum_category_request = $query_request['fmwp_forum_category'];
 
-				$query_request = [
-					'page'      => '',
-					'pagename'  => $forums_slug,
-				];
+				$query_request = array(
+					'page'     => '',
+					'pagename' => $forums_slug,
+				);
 
-				add_filter( 'the_title', [ &$this, 'tax_title' ], 10, 2 );
-				add_filter( 'the_content', [ &$this, 'tax_content' ], 10, 1 );
-				add_filter( 'post_class', [ &$this, 'tax_class' ], 10, 3 );
+				add_filter( 'the_title', array( &$this, 'tax_title' ), 10, 2 );
+				add_filter( 'the_content', array( &$this, 'tax_content' ), 10, 1 );
+				add_filter( 'post_class', array( &$this, 'tax_class' ), 10, 3 );
 			}
 
 			if ( ! empty( $query_request['fmwp_topic_tag'] ) ) {
 				$topics_page_id = FMWP()->common()->get_preset_page_id( 'topics' );
-				$topics_slug = '';
+				$topics_slug    = '';
 				if ( $topics_page_id ) {
 					$topics_page = get_post( $topics_page_id );
 					if ( ! empty( $topics_page ) && ! is_wp_error( $topics_page ) ) {
@@ -324,14 +324,14 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 				$this->topic_tag_request = $query_request['fmwp_topic_tag'];
 
-				$query_request = [
-					'page'      => '',
-					'pagename'  => $topics_slug,
-				];
+				$query_request = array(
+					'page'     => '',
+					'pagename' => $topics_slug,
+				);
 
-				add_filter( 'the_title', [ &$this, 'tax_title' ], 10, 2 );
-				add_filter( 'the_content', [ &$this, 'tax_content' ], 10, 1 );
-				add_filter( 'post_class', [ &$this, 'tax_class' ], 10, 3 );
+				add_filter( 'the_title', array( &$this, 'tax_title' ), 10, 2 );
+				add_filter( 'the_content', array( &$this, 'tax_content' ), 10, 1 );
+				add_filter( 'post_class', array( &$this, 'tax_class' ), 10, 3 );
 			}
 
 			return $query_request;
@@ -350,10 +350,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			if ( $post_id == FMWP()->common()->get_preset_page_id( 'forums' ) || $post_id == FMWP()->common()->get_preset_page_id( 'topics' ) ) {
 				if ( ! empty( $this->forum_category_request ) ) {
-					$term = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
+					$term  = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
 					$title = sprintf( __( 'Forum Category: %s', 'forumwp' ), $term->name );
 				} elseif ( ! empty( $this->topic_tag_request ) ) {
-					$term = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
+					$term  = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
 					$title = sprintf( __( 'Topic Tag: %s', 'forumwp' ), $term->name );
 				}
 			}
@@ -370,10 +370,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		function tax_content( $content ) {
 			if ( ! empty( $this->forum_category_request ) ) {
-				$term = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
+				$term    = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
 				$content = '[fmwp_forums category="' . $term->term_id . '" new_forum="no" /]';
 			} elseif ( ! empty( $this->topic_tag_request ) ) {
-				$term = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
+				$term    = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
 				$content = '[fmwp_topics tag="' . $term->term_id . '" new_topic="no" /]';
 			}
 			return $content;
@@ -429,12 +429,15 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @version 2.0
 		 */
 		function forums_list( $args ) {
-			$default_args = apply_filters( 'fmwp_forums_list_shortcode_default_args', [
-				'search'    => 'yes',
-				'category'  => '',
-				'with_sub'  => 1,
-				'order'     => FMWP()->options()->get( 'default_forums_order' ),
-			] );
+			$default_args = apply_filters(
+				'fmwp_forums_list_shortcode_default_args',
+				array(
+					'search'   => 'yes',
+					'category' => '',
+					'with_sub' => 1,
+					'order'    => FMWP()->options()->get( 'default_forums_order' ),
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -445,9 +448,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			ob_start();
 
-			FMWP()->get_template_part( 'js/forums-list', [
-				'actions'   => 'edit',
-			] );
+			FMWP()->get_template_part(
+				'js/forums-list',
+				array(
+					'actions' => 'edit',
+				)
+			);
 
 			FMWP()->get_template_part( 'archive-forum', $args );
 
@@ -476,16 +482,19 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function topics_list( $args ) {
-			$default_args = apply_filters( 'fmwp_topics_list_shortcode_default_args', [
-				'search'        => 'yes',
-				'new_topic'     => 'yes',
-				'show_forum'    => FMWP()->options()->get( 'show_forum' ) ? 'yes' : 'no',
-				'tag'           => '',
-				'status'        => '',
-				'type'          => '',
-				'order'         => FMWP()->options()->get( 'default_topics_order' ),
-				'default_forum' => FMWP()->options()->get( 'default_forum' ),
-			] );
+			$default_args = apply_filters(
+				'fmwp_topics_list_shortcode_default_args',
+				array(
+					'search'        => 'yes',
+					'new_topic'     => 'yes',
+					'show_forum'    => FMWP()->options()->get( 'show_forum' ) ? 'yes' : 'no',
+					'tag'           => '',
+					'status'        => '',
+					'type'          => '',
+					'order'         => FMWP()->options()->get( 'default_topics_order' ),
+					'default_forum' => FMWP()->options()->get( 'default_forum' ),
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -495,29 +504,28 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			do_action( 'fmwp_on_topics_shortcode_init' );
 
 			if ( ! is_user_logged_in() ) {
-				add_action( 'wp_footer', [ &$this, 'login_popup' ], -1 );
+				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
 			} else {
 
 				$add_new = $args['new_topic'] == 'yes' && ! empty( $args['default_forum'] ) &&
-						   FMWP()->user()->can_create_topic( $args['default_forum'] );
-
+							FMWP()->user()->can_create_topic( $args['default_forum'] );
 
 				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
 
-					$query_args = [
-						'post_type'         => 'fmwp_forum',
-						'post_status'       => FMWP()->common()->forum()->post_status,
-						'posts_per_page'    => -1,
-						'fields'            => 'ids',
-						'suppress_filters'  => false,
-					];
+					$query_args = array(
+						'post_type'        => 'fmwp_forum',
+						'post_status'      => FMWP()->common()->forum()->post_status,
+						'posts_per_page'   => -1,
+						'fields'           => 'ids',
+						'suppress_filters' => false,
+					);
 
 					if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_forums_all' ) ) {
-						$query_args['meta_query'][] = [
-							'key'       => 'fmwp_visibility',
-							'value'     => 'public',
-							'compare'   => '=',
-						];
+						$query_args['meta_query'][] = array(
+							'key'     => 'fmwp_visibility',
+							'value'   => 'public',
+							'compare' => '=',
+						);
 					}
 
 					$query_args = apply_filters( 'fmwp_get_forums_arguments', $query_args );
@@ -535,28 +543,32 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 						$forum_ids = array_values( $forum_ids );
 
 						if ( ! empty( $forum_ids ) ) {
-							$posts = get_posts( [
-								'post_type'         => 'fmwp_topic',
-								'post_status'       => FMWP()->common()->topic()->post_status,
-								'posts_per_page'    => 1,
-								'paged'             => 1,
-								'meta_query'        => [
-									[
-										'key'       => 'fmwp_forum',
-										'value'     => $forum_ids,
-										'compare'   => 'IN',
-									]
-								],
-							] );
+							$posts = get_posts(
+								array(
+									'post_type'      => 'fmwp_topic',
+									'post_status'    => FMWP()->common()->topic()->post_status,
+									'posts_per_page' => 1,
+									'paged'          => 1,
+									'meta_query'     => array(
+										array(
+											'key'     => 'fmwp_forum',
+											'value'   => $forum_ids,
+											'compare' => 'IN',
+										),
+									),
+								)
+							);
 						}
 					}
-
 				} elseif ( current_user_can( 'fmwp_edit_own_topic' ) ) {
 
-					$posts = FMWP()->common()->topic()->get_topics_by_author( get_current_user_id(), [
-						'paged'             => 1,
-						'posts_per_page'    => 1,
-					] );
+					$posts = FMWP()->common()->topic()->get_topics_by_author(
+						get_current_user_id(),
+						array(
+							'paged'          => 1,
+							'posts_per_page' => 1,
+						)
+					);
 
 				}
 
@@ -566,16 +578,19 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					// pre-init ajax loader styles
 					FMWP()->ajax_loader_styles( 25 );
 
-					add_action( 'wp_footer', [ &$this, 'topic_popup' ], -1 );
+					add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
 				}
 			}
 
 			ob_start();
 
-			FMWP()->get_template_part( 'js/topics-list', [
-				'actions'       => 'edit',
-				'show_forum'    => ( 'yes' === $args['show_forum'] ),
-			] );
+			FMWP()->get_template_part(
+				'js/topics-list',
+				array(
+					'actions'    => 'edit',
+					'show_forum' => ( 'yes' === $args['show_forum'] ),
+				)
+			);
 
 			FMWP()->get_template_part( 'archive-topic', $args );
 
@@ -589,11 +604,14 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function forum( $args ) {
-			$default_args = apply_filters( 'fmwp_forum_shortcode_default_args', [
-				'id'            => '',
-				'order'         => FMWP()->options()->get( 'default_topics_order' ),
-				'show_header'   => 'no',
-			] );
+			$default_args = apply_filters(
+				'fmwp_forum_shortcode_default_args',
+				array(
+					'id'          => '',
+					'order'       => FMWP()->options()->get( 'default_topics_order' ),
+					'show_header' => 'no',
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 			if ( empty( $args['id'] ) ) {
@@ -611,22 +629,23 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			do_action( 'fmwp_on_forum_shortcode_init' );
 
 			if ( ! is_user_logged_in() ) {
-				add_action( 'wp_footer', [ &$this, 'login_popup' ], -1 );
-			} else {
-				if ( FMWP()->user()->can_create_topic( $args['id'] ) ) {
+				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+			} elseif ( FMWP()->user()->can_create_topic( $args['id'] ) ) {
 					// pre-init ajax loader styles
 					FMWP()->ajax_loader_styles( 25 );
 
-					add_action( 'wp_footer', [ &$this, 'topic_popup' ], -1 );
-				}
+					add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
 			}
 
 			ob_start();
 
-			FMWP()->get_template_part( 'js/topics-list', [
-				'actions'       => 'edit',
-				'show_forum'    => false,
-			] );
+			FMWP()->get_template_part(
+				'js/topics-list',
+				array(
+					'actions'    => 'edit',
+					'show_forum' => false,
+				)
+			);
 
 			FMWP()->get_template_part( 'forum', $args );
 
@@ -644,12 +663,15 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function topic( $args ) {
-			$default_args = apply_filters( 'fmwp_topic_shortcode_default_args', [
-				'id'            => '',
-				'order'         => 'date_asc',
-				'show_forum'    => ( FMWP()->options()->get( 'show_forum' ) ) ? 'yes' : 'no',
-				'show_header'   => 'no',
-			] );
+			$default_args = apply_filters(
+				'fmwp_topic_shortcode_default_args',
+				array(
+					'id'          => '',
+					'order'       => 'date_asc',
+					'show_forum'  => ( FMWP()->options()->get( 'show_forum' ) ) ? 'yes' : 'no',
+					'show_header' => 'no',
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -675,7 +697,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 					add_action(
 						'wp_footer',
-						function() use ( $topic ) {
+						function () use ( $topic ) {
 							$this->reply_popup( $topic );
 						},
 						-1
@@ -685,10 +707,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				if ( FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ) ) {
 					// pre-init ajax loader styles
 					FMWP()->ajax_loader_styles( 25 );
-					add_action( 'wp_footer', [ &$this, 'topic_popup' ], -1 );
+					add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
 				}
 			} else {
-				add_action( 'wp_footer', [ &$this, 'login_popup' ], -1 );
+				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
 			}
 
 			ob_start();
@@ -750,9 +772,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			ob_start();
 
-			FMWP()->get_template_part( 'js/single-topic', [
-				'show_forum'    => ! FMWP()->is_forum_page(),
-			] );
+			FMWP()->get_template_part(
+				'js/single-topic',
+				array(
+					'show_forum' => ! FMWP()->is_forum_page(),
+				)
+			);
 
 			FMWP()->get_template_part( 'topic-popup' );
 
@@ -795,17 +820,20 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				return __( 'You are already logged in', 'forumwp' );
 			}
 
-			$self_redirect = FMWP()->get_current_url();
+			$self_redirect    = FMWP()->get_current_url();
 			$default_redirect = $self_redirect;
-			$login_redirect = FMWP()->options()->get( 'login_redirect' );
+			$login_redirect   = FMWP()->options()->get( 'login_redirect' );
 			if ( ! empty( $login_redirect ) ) {
 				$default_redirect = $login_redirect;
 			}
 
-			$default_args = apply_filters( 'fmwp_login_shortcode_default_args', [
-				'redirect'  => $default_redirect,
-				'is_popup'  => false,
-			] );
+			$default_args = apply_filters(
+				'fmwp_login_shortcode_default_args',
+				array(
+					'redirect' => $default_redirect,
+					'is_popup' => false,
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -839,17 +867,20 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				return __( 'You are already logged in', 'forumwp' );
 			}
 
-			$default_redirect = '';
+			$default_redirect  = '';
 			$register_redirect = FMWP()->options()->get( 'register_redirect' );
 			if ( ! empty( $register_redirect ) ) {
 				$default_redirect = $register_redirect;
 			}
 
-			$default_args = apply_filters( 'fmwp_registration_shortcode_default_args', [
-				'first_name'    => 'show',
-				'last_name'     => 'show',
-				'redirect'      => $default_redirect,
-			] );
+			$default_args = apply_filters(
+				'fmwp_registration_shortcode_default_args',
+				array(
+					'first_name' => 'show',
+					'last_name'  => 'show',
+					'redirect'   => $default_redirect,
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -885,11 +916,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			$args = shortcode_atts( $default_args, $args );
 
 			// handle $_GET['msg'] via Form's notices
-			$new_forum = FMWP()->frontend()->forms( [ 'id' => 'fmwp-create-forum', ] );
+			$new_forum = FMWP()->frontend()->forms( array( 'id' => 'fmwp-create-forum' ) );
 			if ( ! empty( $_GET['fmwp-msg'] ) ) {
 				switch ( sanitize_key( $_GET['fmwp-msg'] ) ) {
 					case 'forum-created':
-
 						if ( ! $new_forum->has_errors() ) {
 
 							$new_forum->add_notice(
@@ -948,9 +978,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			wp_enqueue_script( 'fmwp-user-topics' );
 			wp_enqueue_style( 'fmwp-user-topics' );
 
-			$default_args = apply_filters( 'fmwp_user_topics_default_args', [
-				'user_id'   => get_current_user_id(),
-			] );
+			$default_args = apply_filters(
+				'fmwp_user_topics_default_args',
+				array(
+					'user_id' => get_current_user_id(),
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -971,9 +1004,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			wp_enqueue_script( 'fmwp-user-replies' );
 			wp_enqueue_style( 'fmwp-user-replies' );
 
-			$default_args = apply_filters( 'fmwp_user_replies_default_args', [
-				'user_id'   => get_current_user_id(),
-			] );
+			$default_args = apply_filters(
+				'fmwp_user_replies_default_args',
+				array(
+					'user_id' => get_current_user_id(),
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 
@@ -1030,10 +1066,13 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 * @return string
 		 */
 		function forum_categories_list( $args ) {
-			$default_args = apply_filters( 'fmwp_forum_categories_list_shortcode_default_args', [
-				'search'    => 'yes',
-				'order'     => 'date_desc',
-			] );
+			$default_args = apply_filters(
+				'fmwp_forum_categories_list_shortcode_default_args',
+				array(
+					'search' => 'yes',
+					'order'  => 'date_desc',
+				)
+			);
 
 			$args = shortcode_atts( $default_args, $args );
 

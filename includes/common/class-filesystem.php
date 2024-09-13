@@ -1,20 +1,17 @@
 <?php
 namespace fmwp\common;
 
-
-// Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
-
 
 	/**
 	 * Class Filesystem
 	 * @package fmwp\common
 	 */
 	class Filesystem {
-
 
 		/**
 		 * @var string
@@ -23,34 +20,23 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 
 		var $upload_url = '';
 
-
 		/**
 		 * @var string
 		 */
 		var $temp_upload_dir = '';
-
 
 		/**
 		 * @var string
 		 */
 		var $temp_upload_url = '';
 
-
 		/**
 		 * Filesystem constructor.
 		 */
-		function __construct() {
-
-			$this->init_paths();
-
-		}
-
-
-		function init_paths() {
+		public function __construct() {
 			$this->temp_upload_dir = $this->get_upload_dir( 'forumwp/temp', 'allow' );
 			$this->temp_upload_url = $this->get_upload_url( 'forumwp/temp' );
 		}
-
 
 		/**
 		 * Function for recursively delete all files and folders in current folder
@@ -69,7 +55,7 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 				}
 				rmdir( $dir );
 				return true;
-			} elseif( file_exists( $dir ) ) {
+			} elseif ( file_exists( $dir ) ) {
 				unlink( $dir );
 				return true;
 			}
@@ -87,7 +73,7 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 				return;
 			}
 
-			while( ( $file = readdir( $dir ) ) !== false ) {
+			while ( ( $file = readdir( $dir ) ) !== false ) {
 
 				if ( $file == '.' || $file == '..' ) {
 					continue;
@@ -115,18 +101,18 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 		function get_upload_dir( $dir = '', $dir_access = '' ) {
 
 			if ( empty( $this->upload_dir ) ) {
-				$uploads            = wp_upload_dir();
-				$this->upload_dir   = str_replace( '/', DIRECTORY_SEPARATOR, $uploads['basedir'] . DIRECTORY_SEPARATOR );
+				$uploads          = wp_upload_dir();
+				$this->upload_dir = str_replace( '/', DIRECTORY_SEPARATOR, $uploads['basedir'] . DIRECTORY_SEPARATOR );
 			}
 
 			$dir = str_replace( '/', DIRECTORY_SEPARATOR, $dir );
 
 			//check and create folder
 			if ( ! empty( $dir ) ) {
-				$folders = explode( DIRECTORY_SEPARATOR, $dir );
+				$folders    = explode( DIRECTORY_SEPARATOR, $dir );
 				$cur_folder = '';
 				foreach ( $folders as $folder ) {
-					$prev_dir = $cur_folder;
+					$prev_dir    = $cur_folder;
 					$cur_folder .= $folder . DIRECTORY_SEPARATOR;
 					if ( ! is_dir( $this->upload_dir . $cur_folder ) && wp_is_writable( $this->upload_dir . $prev_dir ) ) {
 						mkdir( $this->upload_dir . $cur_folder, 0777 );
@@ -156,8 +142,8 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 		 */
 		function get_upload_url( $url = '' ) {
 			if ( empty( $this->upload_url ) ) {
-				$uploads            = wp_upload_dir();
-				$this->upload_url   = $uploads['baseurl'] . '/';
+				$uploads          = wp_upload_dir();
+				$this->upload_url = $uploads['baseurl'] . '/';
 			}
 
 			//return dir path
@@ -175,16 +161,15 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 		 */
 		function format_bytes( $size, $precision = 1 ) {
 			if ( is_numeric( $size ) ) {
-				$base = log( $size, 1024 );
-				$suffixes = [ '', 'kb', 'MB', 'GB', 'TB' ];
+				$base          = log( $size, 1024 );
+				$suffixes      = array( '', 'kb', 'MB', 'GB', 'TB' );
 				$computed_size = round( pow( 1024, $base - floor( $base ) ), $precision );
-				$unit = $suffixes[ absint( floor( $base ) ) ];
+				$unit          = $suffixes[ absint( floor( $base ) ) ];
 
 				return $computed_size . ' ' . $unit;
 			}
 
 			return '';
 		}
-
 	}
 }

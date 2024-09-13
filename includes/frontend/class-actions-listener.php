@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\frontend;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
@@ -20,7 +21,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 		 */
 		function __construct() {
 			//filter edit/show profile handler
-			add_action( 'init', [ &$this, 'submit_form_handler' ] );
+			add_action( 'init', array( &$this, 'submit_form_handler' ) );
 		}
 
 		/**
@@ -32,16 +33,16 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 		 */
 		function strong_pass( $candidate ) {
 
-			if ( strlen( $candidate ) < 8) {
+			if ( strlen( $candidate ) < 8 ) {
 				return false;
 			}
 
 			// are used Unicode Regular Expressions
-			$regexps = [
+			$regexps = array(
 				'/[\p{Lu}]/u', // any Letter Uppercase symbol
 				'/[\p{Ll}]/u', // any Letter Lowercase symbol
 				'/[\p{N}]/u', // any Number symbol
-			];
+			);
 			foreach ( $regexps as $regexp ) {
 				if ( preg_match_all( $regexp, $candidate, $o ) < 1 ) {
 					return false;
@@ -71,7 +72,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 					global $registration;
 
-					$registration = FMWP()->frontend()->forms( [ 'id'   => 'fmwp-register', ] );
+					$registration = FMWP()->frontend()->forms( array( 'id' => 'fmwp-register' ) );
 
 					$registration->flush_errors();
 
@@ -98,14 +99,13 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$registration->add_error( 'user_email', __( 'A user with this email already exists', 'forumwp' ) );
 					}
 
-
 					if ( empty( $_POST['user_pass'] ) ) {
 						$registration->add_error( 'user_pass', __( 'Password cannot be an empty', 'forumwp' ) );
 					}
 					if ( empty( $_POST['user_pass2'] ) ) {
 						$registration->add_error( 'user_pass2', __( 'Please confirm the password', 'forumwp' ) );
 					}
-					$user_pass = trim( $_POST['user_pass'] );
+					$user_pass  = trim( $_POST['user_pass'] );
 					$user_pass2 = trim( $_POST['user_pass2'] );
 
 					if ( ! $this->strong_pass( $user_pass ) ) {
@@ -119,14 +119,14 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					do_action( 'fmwp_before_submit_registration', $registration );
 
 					if ( ! $registration->has_errors() ) {
-						$userdata = [
-							'user_login'    => $user_login,
-							'user_pass'     => $user_pass,
-							'user_email'    => $user_email,
-							'first_name'    => ! empty( $_POST['first_name'] ) ? sanitize_text_field( $_POST['first_name'] ) : '',
-							'last_name'     => ! empty( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last_name'] ) : '',
-							'role'          => FMWP()->options()->get( 'default_role' ),
-						];
+						$userdata = array(
+							'user_login' => $user_login,
+							'user_pass'  => $user_pass,
+							'user_email' => $user_email,
+							'first_name' => ! empty( $_POST['first_name'] ) ? sanitize_text_field( $_POST['first_name'] ) : '',
+							'last_name'  => ! empty( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last_name'] ) : '',
+							'role'       => FMWP()->options()->get( 'default_role' ),
+						);
 						$userdata = apply_filters( 'fmwp_onsubmit_registration_args', $userdata, $registration );
 
 						$user_id = wp_insert_user( $userdata );
@@ -134,10 +134,12 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						do_action( 'fmwp_user_register', $user_id );
 
 						// auto-login after registration
-						$user = wp_signon( [
-							'user_login'    => $user_login,
-							'user_password' => $user_pass
-						] );
+						$user = wp_signon(
+							array(
+								'user_login'    => $user_login,
+								'user_password' => $user_pass,
+							)
+						);
 
 						if ( is_wp_error( $user ) ) {
 							$redirect = FMWP()->common()->get_preset_page_link( 'register' );
@@ -160,7 +162,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 					global $edit_profile;
 
-					$edit_profile = FMWP()->frontend()->forms( [ 'id'   => 'fmwp-edit-profile', ] );
+					$edit_profile = FMWP()->frontend()->forms( array( 'id' => 'fmwp-edit-profile' ) );
 
 					$edit_profile->flush_errors();
 					$edit_profile->flush_notices();
@@ -200,20 +202,20 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					do_action( 'fmwp_before_submit_profile', $edit_profile );
 
 					if ( ! $edit_profile->has_errors() ) {
-						$first_name = ! empty( $_POST['first_name'] ) ? sanitize_text_field( trim( $_POST['first_name'] ) ) : '';
-						$last_name = ! empty( $_POST['last_name'] ) ? sanitize_text_field( trim( $_POST['last_name'] ) ) : '';
+						$first_name   = ! empty( $_POST['first_name'] ) ? sanitize_text_field( trim( $_POST['first_name'] ) ) : '';
+						$last_name    = ! empty( $_POST['last_name'] ) ? sanitize_text_field( trim( $_POST['last_name'] ) ) : '';
 						$display_name = $first_name . ' ' . $last_name;
 						$display_name = empty( $display_name ) ? $previous_data->user_login : $display_name;
 
-						$userdata = [
-							'ID'            => $user_id,
-							'user_email'    => $user_email,
-							'first_name'    => $first_name,
-							'last_name'     => $last_name,
-							'user_url'      => $filter_url ? $filter_url : '',
-							'display_name'  => $display_name,
-							'description'   => sanitize_textarea_field( trim( $_POST['description'] ) ),
-						];
+						$userdata = array(
+							'ID'           => $user_id,
+							'user_email'   => $user_email,
+							'first_name'   => $first_name,
+							'last_name'    => $last_name,
+							'user_url'     => $filter_url ? $filter_url : '',
+							'display_name' => $display_name,
+							'description'  => sanitize_textarea_field( trim( $_POST['description'] ) ),
+						);
 
 						$userdata = apply_filters( 'fmwp_onsubmit_profile_args', $userdata, $edit_profile );
 
@@ -276,7 +278,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 					global $new_forum;
 
-					$new_forum = FMWP()->frontend()->forms( [ 'id' => 'fmwp-create-forum', ] );
+					$new_forum = FMWP()->frontend()->forms( array( 'id' => 'fmwp-create-forum' ) );
 
 					$new_forum->flush_errors();
 					$new_forum->flush_notices();
@@ -311,12 +313,12 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 					if ( ! $new_forum->has_errors() ) {
 
-						$data = [
-							'title'         => sanitize_text_field( $request['title'] ),
-							'content'       => wp_kses_post( $request['content'] ),
-							'categories'    => sanitize_text_field( $request['categories'] ),
-							'visibility'    => sanitize_key( $request['visibility'] ),
-						];
+						$data = array(
+							'title'      => sanitize_text_field( $request['title'] ),
+							'content'    => wp_kses_post( $request['content'] ),
+							'categories' => sanitize_text_field( $request['categories'] ),
+							'visibility' => sanitize_key( $request['visibility'] ),
+						);
 
 						$data = apply_filters( 'fmwp_onsubmit_create_forum_args', $data, $new_forum );
 
@@ -334,6 +336,5 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 				}
 			}
 		}
-
 	}
 }

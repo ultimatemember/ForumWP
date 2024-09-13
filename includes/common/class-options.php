@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Options' ) ) {
@@ -203,7 +204,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function get_variable( $key ) {
 			$variables = FMWP()->config()->get( 'variables' );
-			$value = isset( $variables[ $key ] ) ? $variables[ $key ] : null;
+			$value     = isset( $variables[ $key ] ) ? $variables[ $key ] : null;
 
 			return apply_filters( 'fmwp_get_variable', $value, $key );
 		}
@@ -216,14 +217,14 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 */
 		function set_defaults( $defaults ) {
 			$need_update = false;
-			$options = get_option( 'fmwp_options', array() );
+			$options     = get_option( 'fmwp_options', array() );
 
 			if ( ! empty( $defaults ) ) {
 				foreach ( $defaults as $key => $value ) {
 					//set new options to default
 					if ( ! isset( $options[ $key ] ) ) {
 						$options[ $key ] = $value;
-						$need_update = true;
+						$need_update     = true;
 					}
 				}
 			}
@@ -260,6 +261,5 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 
 			return $installed;
 		}
-
 	}
 }

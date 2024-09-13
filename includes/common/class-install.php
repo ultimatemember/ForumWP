@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Install' ) ) {
@@ -90,7 +91,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 					// get all blogs
 					$blogs = get_sites();
 					if ( ! empty( $blogs ) ) {
-						foreach( $blogs as $blog ) {
+						foreach ( $blogs as $blog ) {
 							switch_to_blog( $blog->blog_id );
 							//make activation script for each sites blog
 							$this->single_site_activation();
@@ -118,8 +119,8 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 				$wp_roles = new \WP_Roles();
 			}
 
-			$all_caps = FMWP()->config()->get( 'all_caps' );
-			$custom_roles = FMWP()->config()->get( 'custom_roles' );
+			$all_caps         = FMWP()->config()->get( 'all_caps' );
+			$custom_roles     = FMWP()->config()->get( 'custom_roles' );
 			$capabilities_map = FMWP()->config()->get( 'capabilities_map' );
 
 			foreach ( $custom_roles as $role_id => $role_title ) {
@@ -164,12 +165,12 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 
 			if ( ! empty( $display_names ) ) {
 				foreach ( $display_names as $user ) {
-					$i = 1;
+					$i         = 1;
 					$permalink = urldecode( sanitize_title( $user->display_name ) );
 					if ( ! empty( $exist_meta ) ) {
 						while ( in_array( $permalink, $exist_meta ) ) {
 							$permalink = urldecode( sanitize_title( $user->display_name . ' ' . $i ) );
-							$i++;
+							++$i;
 						}
 					}
 
@@ -192,14 +193,14 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 		function core_pages() {
 			$flush_rewrite = false;
 
-			$content_map = [
-				'login'             => '[fmwp_login_form /]',
-				'register'          => '[fmwp_registration_form /]',
-				'profile'           => '[fmwp_user_profile /]',
-				'forums'            => '[fmwp_forums /]',
-				'topics'            => '[fmwp_topics /]',
-				'forum_categories'  => '[fmwp_forum_categories /]',
-			];
+			$content_map = array(
+				'login'            => '[fmwp_login_form /]',
+				'register'         => '[fmwp_registration_form /]',
+				'profile'          => '[fmwp_user_profile /]',
+				'forums'           => '[fmwp_forums /]',
+				'topics'           => '[fmwp_topics /]',
+				'forum_categories' => '[fmwp_forum_categories /]',
+			);
 
 			$content_map = apply_filters( 'fmwp_core_pages_content_map', $content_map );
 
@@ -220,15 +221,15 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 					$content = $content_map[ $slug ];
 				}
 
-				$user_page = [
-					'post_title'        => $array['title'],
-					'post_content'      => $content,
-					'post_name'         => $slug,
-					'post_type'         => 'page',
-					'post_status'       => 'publish',
-					'post_author'       => get_current_user_id(),
-					'comment_status'    => 'closed',
-				];
+				$user_page = array(
+					'post_title'     => $array['title'],
+					'post_content'   => $content,
+					'post_name'      => $slug,
+					'post_type'      => 'page',
+					'post_status'    => 'publish',
+					'post_author'    => get_current_user_id(),
+					'comment_status' => 'closed',
+				);
 
 				$post_id = wp_insert_post( $user_page );
 				if ( empty( $post_id ) || is_wp_error( $post_id ) ) {
@@ -252,7 +253,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 		function db_create() {
 			global $wpdb;
 
-			require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
+			require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 			$charset_collate = $wpdb->get_charset_collate();
 

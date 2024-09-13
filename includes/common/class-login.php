@@ -1,7 +1,8 @@
 <?php namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Login' ) ) {
@@ -22,12 +23,12 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 */
 		function __construct() {
 			//filter login/logout URLs
-			add_action( 'wp_logout', [ &$this, 'logout' ] );
-			add_filter( 'logout_url', [ &$this, 'logout_url' ], 10, 2 );
-			add_action( 'wp_login_failed', [ &$this, 'login_failed' ] );
+			add_action( 'wp_logout', array( &$this, 'logout' ) );
+			add_filter( 'logout_url', array( &$this, 'logout_url' ), 10, 2 );
+			add_action( 'wp_login_failed', array( &$this, 'login_failed' ) );
 
-			add_filter( 'authenticate', [ &$this, 'verify_username_password' ], 1, 3 );
-			add_action( 'template_redirect', [ &$this, 'custom_logout_handler' ], 1 );
+			add_filter( 'authenticate', array( &$this, 'verify_username_password' ), 1, 3 );
+			add_action( 'template_redirect', array( &$this, 'custom_logout_handler' ), 1 );
 		}
 
 
@@ -60,7 +61,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 */
 		public function logout_url( $logout_url, $redirect ) {
 
-			$args = [ 'action' => 'logout' ];
+			$args = array( 'action' => 'logout' );
 			if ( ! empty( $redirect ) ) {
 				$args['redirect_to'] = urlencode( $redirect );
 			}
@@ -107,7 +108,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 				$postid = url_to_postid( $_SERVER['HTTP_REFERER'] );
 
 				if ( ! empty( $postid ) && $postid == FMWP()->common()->get_preset_page_id( 'login' ) ) {
-					if ( $user === null && ( $username == "" || $password == "" ) ) {
+					if ( $user === null && ( $username == '' || $password == '' ) ) {
 						return new \WP_Error( 'authentication_failed', __( '<strong>ERROR</strong>: Invalid username, email address or incorrect password.' ) );
 					}
 				}
@@ -154,6 +155,5 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 				}
 			}
 		}
-
 	}
 }

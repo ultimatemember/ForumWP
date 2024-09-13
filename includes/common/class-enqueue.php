@@ -14,46 +14,40 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 	 */
 	class Enqueue {
 
-
 		/**
 		 * @var string scripts' Standard or Minified versions
 		 *
 		 * @since 2.0
 		 */
-		var $scripts_prefix;
-
+		public $scripts_prefix;
 
 		/**
 		 * @var array JS URLs
 		 *
 		 * @since 2.0
 		 */
-		var $js_url = array();
-
+		public $js_url = array();
 
 		/**
 		 * @var array CSS URLs
 		 *
 		 * @since 2.0
 		 */
-		var $css_url = array();
-
+		public $css_url = array();
 
 		/**
 		 * @var array assets URLs
 		 *
 		 * @since 2.0
 		 */
-		var $url = array();
-
+		public $url = array();
 
 		/**
 		 * @var string FontAwesome version
 		 *
 		 * @since 2.0
 		 */
-		var $fa_version = '5.13.0';
-
+		public $fa_version = '5.13.0';
 
 		/**
 		 * Enqueue constructor.
@@ -70,7 +64,6 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			add_filter( 'fmwp_admin_common_styles_deps', array( &$this, 'extends_admin_styles' ) );
 		}
 
-
 		/**
 		 * Init variables for enqueue scripts
 		 *
@@ -83,7 +76,6 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			$this->js_url['common']  = FMWP_URL . 'assets/common/js/';
 			$this->css_url['common'] = FMWP_URL . 'assets/common/css/';
 		}
-
 
 		/**
 		 * Register common JS/CSS libraries
@@ -106,7 +98,6 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			}
 		}
 
-
 		/**
 		 * Add FontAwesome styles to dependencies if it's not disabled frontend
 		 *
@@ -124,7 +115,6 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			$styles[] = 'fmwp-font-awesome';
 			return $styles;
 		}
-
 
 		/**
 		 * Add FontAwesome styles to dependencies if it's not disabled wp-admin

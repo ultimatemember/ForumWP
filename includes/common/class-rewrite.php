@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
@@ -21,14 +22,14 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 */
 		function __construct() {
 			if ( ! defined( 'DOING_AJAX' ) ) {
-				add_filter( 'wp_loaded', [ $this, 'maybe_flush_rewrite_rules' ] );
+				add_filter( 'wp_loaded', array( $this, 'maybe_flush_rewrite_rules' ) );
 			}
 
-			add_filter( 'query_vars', [ &$this, 'query_vars' ], 10, 1 );
-			add_filter( 'rewrite_rules_array', [ &$this, 'rewrite_rules' ], 10, 1 );
+			add_filter( 'query_vars', array( &$this, 'query_vars' ), 10, 1 );
+			add_filter( 'rewrite_rules_array', array( &$this, 'rewrite_rules' ), 10, 1 );
 
 			//empty profile redirect to current user
-			add_action( 'template_redirect', [ &$this, 'locate_user_profile' ], 9999 );
+			add_action( 'template_redirect', array( &$this, 'locate_user_profile' ), 9999 );
 		}
 
 
@@ -61,11 +62,14 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 * @return array
 		 */
 		function query_vars( $query_vars ) {
-			$query_vars = array_merge( $query_vars, [
-				'fmwp_user',
-				'fmwp_profiletab',
-				'fmwp_profilesubtab',
-			] );
+			$query_vars = array_merge(
+				$query_vars,
+				array(
+					'fmwp_user',
+					'fmwp_profiletab',
+					'fmwp_profilesubtab',
+				)
+			);
 
 			return $query_vars;
 		}
@@ -87,8 +91,8 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 				if ( isset( $profile_page->post_name ) ) {
 					$user_slug = $profile_page->post_name;
 
-					$newrules[ $user_slug . '/([^/]+)/?$' ] = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]';
-					$newrules[ $user_slug . '/([^/]+)/([^/]+)/?$' ] = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]&fmwp_profiletab=$matches[2]';
+					$newrules[ $user_slug . '/([^/]+)/?$' ]                 = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]';
+					$newrules[ $user_slug . '/([^/]+)/([^/]+)/?$' ]         = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]&fmwp_profiletab=$matches[2]';
 					$newrules[ $user_slug . '/([^/]+)/([^/]+)/([^/]+)/?$' ] = 'index.php?page_id=' . $profile_page_id . '&fmwp_user=$matches[1]&fmwp_profiletab=$matches[2]&fmwp_profilesubtab=$matches[3]';
 				}
 			}

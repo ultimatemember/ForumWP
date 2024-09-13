@@ -1,9 +1,10 @@
 <?php
 namespace fmwp\common;
 
-
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Reports' ) ) {
@@ -31,12 +32,14 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		function get_count( $post_id ) {
 			global $wpdb;
 
-			$count = $wpdb->get_var( $wpdb->prepare(
-				"SELECT COUNT( id )
+			$count = $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT( id )
 				FROM {$wpdb->prefix}fmwp_reports
 				WHERE post_id = %d",
-				$post_id
-			) );
+					$post_id
+				)
+			);
 
 			$count = ! empty( $count ) ? (int) $count : 0;
 			return $count;
@@ -52,13 +55,15 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 					FROM {$wpdb->prefix}fmwp_reports"
 				);
 			} else {
-				$post_ids = $wpdb->get_col( $wpdb->prepare(
-					"SELECT DISTINCT post_id
+				$post_ids = $wpdb->get_col(
+					$wpdb->prepare(
+						"SELECT DISTINCT post_id
 					FROM {$wpdb->prefix}fmwp_reports r
 					LEFT JOIN {$wpdb->posts} p ON p.ID = r.post_id
 					WHERE p.post_type = %s",
-					$post_type
-				) );
+						$post_type
+					)
+				);
 			}
 
 			$post_ids = ! empty( $post_ids ) ? $post_ids : array();
@@ -75,13 +80,15 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 					FROM {$wpdb->prefix}fmwp_reports"
 				);
 			} else {
-				$count = $wpdb->get_var( $wpdb->prepare(
-					"SELECT COUNT( DISTINCT post_id )
+				$count = $wpdb->get_var(
+					$wpdb->prepare(
+						"SELECT COUNT( DISTINCT post_id )
 					FROM {$wpdb->prefix}fmwp_reports r
 					LEFT JOIN {$wpdb->posts} p ON p.ID = r.post_id
 					WHERE p.post_type = %s",
-					$post_type
-				) );
+						$post_type
+					)
+				);
 			}
 
 			$count = ! empty( $count ) ? (int) $count : 0;
@@ -97,12 +104,15 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		function get_list( $post_id ) {
 			global $wpdb;
 
-			$reports = $wpdb->get_results( $wpdb->prepare(
-				"SELECT *
+			$reports = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT *
 				FROM {$wpdb->prefix}fmwp_reports
 				WHERE post_id = %d",
-				$post_id
-			), ARRAY_A );
+					$post_id
+				),
+				ARRAY_A
+			);
 
 			$reports = ! empty( $reports ) ? $reports : array();
 			return $reports;
@@ -117,12 +127,15 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		function get_by_user( $user_id ) {
 			global $wpdb;
 
-			$reports = $wpdb->get_results( $wpdb->prepare(
-				"SELECT *
+			$reports = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT *
 				FROM {$wpdb->prefix}fmwp_reports
 				WHERE user_id = %d",
-				$user_id
-			), ARRAY_A );
+					$user_id
+				),
+				ARRAY_A
+			);
 
 			$reports = ! empty( $reports ) ? $reports : array();
 			return $reports;
@@ -150,14 +163,16 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		function is_reported_by_user( $post_id, $user_id ) {
 			global $wpdb;
 
-			$report = $wpdb->get_var( $wpdb->prepare(
-				"SELECT id
+			$report = $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT id
 				FROM {$wpdb->prefix}fmwp_reports
 				WHERE post_id = %d AND
 				      user_id = %d",
-				$post_id,
-				$user_id
-			) );
+					$post_id,
+					$user_id
+				)
+			);
 
 			return ! empty( $report );
 		}
@@ -176,16 +191,16 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 
 			$wpdb->insert(
 				"{$wpdb->prefix}fmwp_reports",
-				[
+				array(
 					'post_id'       => $post_id,
 					'user_id'       => $user_id,
 					'creation_date' => time(),
-				],
-				[
+				),
+				array(
 					'%d',
 					'%d',
 					'%d',
-				]
+				)
 			);
 
 			return $wpdb->insert_id;
@@ -209,14 +224,14 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 
 			$deleted = $wpdb->delete(
 				"{$wpdb->prefix}fmwp_reports",
-				[
-					'post_id'   => $post_id,
-					'user_id'   => $user_id,
-				],
-				[
+				array(
+					'post_id' => $post_id,
+					'user_id' => $user_id,
+				),
+				array(
 					'%d',
 					'%d',
-				]
+				)
 			);
 
 			return ! empty( $deleted );
@@ -236,12 +251,12 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			if ( FMWP()->user()->can_clear_reports() ) {
 				$deleted = $wpdb->delete(
 					"{$wpdb->prefix}fmwp_reports",
-					[
-						'post_id'   => $post_id,
-					],
-					[
+					array(
+						'post_id' => $post_id,
+					),
+					array(
 						'%d',
-					]
+					)
 				);
 			}
 

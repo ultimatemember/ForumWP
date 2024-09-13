@@ -1,7 +1,8 @@
 <?php namespace fmwp\frontend;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
@@ -19,10 +20,10 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 		 * Common constructor.
 		 */
 		function __construct() {
-			add_action( 'fmwp_before_forums_list', [ &$this, 'breadcrumbs_ui' ] );
-			add_action( 'fmwp_before_topics_list', [ &$this, 'breadcrumbs_ui' ] );
-			add_action( 'fmwp_before_individual_forum', [ &$this, 'breadcrumbs_ui' ] );
-			add_action( 'fmwp_before_individual_topic', [ &$this, 'breadcrumbs_ui' ] );
+			add_action( 'fmwp_before_forums_list', array( &$this, 'breadcrumbs_ui' ) );
+			add_action( 'fmwp_before_topics_list', array( &$this, 'breadcrumbs_ui' ) );
+			add_action( 'fmwp_before_individual_forum', array( &$this, 'breadcrumbs_ui' ) );
+			add_action( 'fmwp_before_individual_topic', array( &$this, 'breadcrumbs_ui' ) );
 		}
 
 
@@ -126,18 +127,17 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 			echo '<ul>';
 			for ( $i = 0; $i < count( $arr ); $i++ ) {
 
-				$url = $arr[ $i ]['url'];
+				$url       = $arr[ $i ]['url'];
 				$css_class = 'fmwp-breadcrumb-link';
 				if ( $i == count( $arr ) - 1 ) {
-					$url = '#';
+					$url       = '#';
 					$css_class = 'fmwp-breadcrumb-link last-item';
 				}
-				echo '<li class="fmwp-breadcrumb-item fmwp-breadcrumbs-'.$i.'"><a class="'.$css_class.'" href="'.$url.'">'.$arr[$i]['title'].'</a></li>';
+				echo '<li class="fmwp-breadcrumb-item fmwp-breadcrumbs-' . $i . '"><a class="' . $css_class . '" href="' . $url . '">' . $arr[ $i ]['title'] . '</a></li>';
 			}
 			echo '</ul>';
 			echo '<div class="clear"></div>';
 			echo '</div>';
-
 		}
 	}
 }

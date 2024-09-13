@@ -1,8 +1,9 @@
 <?php
 namespace fmwp\common;
 
-
-if ( ! defined( 'ABSPATH' ) ) exit;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 
 if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
@@ -66,27 +67,27 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 		 * @return int[]|\WP_Post[]
 		 */
 		function get_forums( $category_id, $fields = 'ids' ) {
-			$query_args = [
-				'posts_per_page'    => -1,
-				'post_type'         => 'fmwp_forum',
-				'tax_query'         => [
-					[
+			$query_args = array(
+				'posts_per_page'   => -1,
+				'post_type'        => 'fmwp_forum',
+				'tax_query'        => array(
+					array(
 						'taxonomy'          => 'fmwp_forum_category',
 						'field'             => 'term_id ',
-						'terms'             => [ $category_id ],
-						'include_children ' => false
-					],
-				],
-				'fields'            => $fields,
-				'suppress_filters'  => false,
-			];
+						'terms'             => array( $category_id ),
+						'include_children ' => false,
+					),
+				),
+				'fields'           => $fields,
+				'suppress_filters' => false,
+			);
 
 			if ( ! is_user_logged_in() || ! current_user_can( 'manage_fmwp_forums_all' ) ) {
-				$query_args['meta_query'][] = [
-					'key'       => 'fmwp_visibility',
-					'value'     => 'public',
-					'compare'   => '=',
-				];
+				$query_args['meta_query'][] = array(
+					'key'     => 'fmwp_visibility',
+					'value'   => 'public',
+					'compare' => '=',
+				);
 			}
 
 			$query_args = apply_filters( 'fmwp_get_forums_arguments', $query_args );
