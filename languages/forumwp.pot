@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-13T13:11:15+00:00\n"
+"POT-Creation-Date: 2024-09-16T21:53:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -36,18 +36,18 @@ msgstr ""
 
 #: includes/admin/class-columns.php:59
 #: includes/admin/class-columns.php:68
-#: includes/admin/class-columns.php:408
-#: includes/admin/class-columns.php:418
-#: includes/common/class-reply.php:789
+#: includes/admin/class-columns.php:409
+#: includes/admin/class-columns.php:419
+#: includes/common/class-reply.php:755
 #: includes/common/class-topic.php:488
 msgid "Reported"
 msgstr ""
 
 #: includes/admin/class-columns.php:101
 #: includes/admin/class-columns.php:134
-#: includes/admin/class-columns.php:395
-#: includes/admin/class-columns.php:399
-#: includes/admin/class-columns.php:483
+#: includes/admin/class-columns.php:396
+#: includes/admin/class-columns.php:400
+#: includes/admin/class-columns.php:484
 #: includes/common/class-topic.php:247
 #: templates/js/forum-row.php:41
 #: templates/single-forum-info.php:88
@@ -57,9 +57,9 @@ msgstr ""
 
 #: includes/admin/class-columns.php:167
 #: includes/admin/class-columns.php:200
-#: includes/admin/class-columns.php:403
-#: includes/admin/class-columns.php:413
-#: includes/common/class-reply.php:784
+#: includes/admin/class-columns.php:404
+#: includes/admin/class-columns.php:414
+#: includes/common/class-reply.php:750
 #: includes/common/class-topic.php:486
 msgid "Spam"
 msgstr ""
@@ -72,7 +72,7 @@ msgstr ""
 msgid "Clear Reports"
 msgstr ""
 
-#: includes/admin/class-columns.php:435
+#: includes/admin/class-columns.php:436
 #: includes/admin/class-menu.php:52
 #: includes/admin/class-settings.php:428
 #: includes/admin/templates/reply/creator.php:27
@@ -80,71 +80,71 @@ msgstr ""
 #: includes/admin/templates/topic/creator.php:27
 #: includes/admin/templates/topic/creator.php:28
 #: includes/class-config.php:566
-#: includes/class-functions.php:181
-#: includes/class-functions.php:674
-#: includes/class-functions.php:692
-#: includes/frontend/class-profile.php:71
+#: includes/class-fmwp-functions.php:181
+#: includes/class-fmwp-functions.php:674
+#: includes/class-fmwp-functions.php:692
+#: includes/frontend/class-profile.php:62
 #: templates/archive-forum-header.php:15
 msgid "Topics"
 msgstr ""
 
-#: includes/admin/class-columns.php:436
+#: includes/admin/class-columns.php:437
 #: includes/admin/class-menu.php:57
 #: includes/admin/class-settings.php:432
 #: includes/admin/templates/reply/creator.php:33
 #: includes/admin/templates/reply/creator.php:34
 #: includes/admin/templates/topic/creator.php:33
 #: includes/admin/templates/topic/creator.php:34
-#: includes/class-functions.php:220
-#: includes/frontend/class-profile.php:75
+#: includes/class-fmwp-functions.php:220
+#: includes/frontend/class-profile.php:66
 #: templates/archive-forum-header.php:16
 #: templates/archive-topic-header.php:15
 msgid "Replies"
 msgstr ""
 
-#: includes/admin/class-columns.php:437
+#: includes/admin/class-columns.php:438
 msgid "Category"
 msgstr ""
 
-#: includes/admin/class-columns.php:438
-#: includes/admin/class-columns.php:577
+#: includes/admin/class-columns.php:439
+#: includes/admin/class-columns.php:578
 #: includes/admin/templates/settings/version-template-list-table.php:30
 msgid "Status"
 msgstr ""
 
-#: includes/admin/class-columns.php:439
+#: includes/admin/class-columns.php:440
 #: includes/admin/templates/forum/attributes.php:25
 #: templates/new-forum.php:38
 msgid "Visibility"
 msgstr ""
 
-#: includes/admin/class-columns.php:481
+#: includes/admin/class-columns.php:482
 msgid "Unknown"
 msgstr ""
 
-#: includes/admin/class-columns.php:510
+#: includes/admin/class-columns.php:511
 msgid "Category ID"
 msgstr ""
 
-#: includes/admin/class-columns.php:542
+#: includes/admin/class-columns.php:543
 msgid "Tag ID"
 msgstr ""
 
-#: includes/admin/class-columns.php:574
+#: includes/admin/class-columns.php:575
 #: includes/admin/templates/topic/attributes.php:81
-#: includes/class-functions.php:136
+#: includes/class-fmwp-functions.php:136
 #: includes/common/class-common.php:979
 #: templates/archive-forum-header.php:21
 msgid "Forum"
 msgstr ""
 
-#: includes/admin/class-columns.php:575
+#: includes/admin/class-columns.php:576
 #: includes/admin/templates/topic/attributes.php:54
 msgid "Type"
 msgstr ""
 
-#: includes/admin/class-columns.php:576
-#: includes/class-functions.php:678
+#: includes/admin/class-columns.php:577
+#: includes/class-fmwp-functions.php:678
 msgid "Tags"
 msgstr ""
 
@@ -168,7 +168,7 @@ msgid "Member"
 msgstr ""
 
 #: includes/admin/class-forms.php:208
-#: includes/frontend/class-forms.php:465
+#: includes/frontend/class-forms.php:457
 msgid "Required"
 msgstr ""
 
@@ -188,11 +188,11 @@ msgstr ""
 #: includes/admin/class-menu.php:47
 #: includes/admin/class-settings.php:424
 #: includes/class-config.php:563
-#: includes/class-functions.php:135
-#: includes/class-functions.php:637
-#: includes/class-functions.php:656
-#: includes/class-functions.php:703
-#: includes/class-functions.php:720
+#: includes/class-fmwp-functions.php:135
+#: includes/class-fmwp-functions.php:637
+#: includes/class-fmwp-functions.php:656
+#: includes/class-fmwp-functions.php:703
+#: includes/class-fmwp-functions.php:720
 msgid "Forums"
 msgstr ""
 
@@ -201,15 +201,15 @@ msgid "Dashboard"
 msgstr ""
 
 #: includes/admin/class-menu.php:49
-#: includes/class-functions.php:295
-#: includes/class-functions.php:311
+#: includes/class-fmwp-functions.php:295
+#: includes/class-fmwp-functions.php:311
 msgid "Forum Categories"
 msgstr ""
 
 #: includes/admin/class-menu.php:54
 #: includes/admin/class-settings.php:227
-#: includes/class-functions.php:332
-#: includes/class-functions.php:348
+#: includes/class-fmwp-functions.php:332
+#: includes/class-fmwp-functions.php:348
 msgid "Topic Tags"
 msgstr ""
 
@@ -385,13 +385,13 @@ msgid "When you create a topic from topics list it will be added to the default 
 msgstr ""
 
 #: includes/admin/class-settings.php:334
-#: includes/common/class-reply.php:128
+#: includes/common/class-reply.php:112
 #: includes/common/class-topic.php:268
 msgid "Newest to Oldest"
 msgstr ""
 
 #: includes/admin/class-settings.php:335
-#: includes/common/class-reply.php:127
+#: includes/common/class-reply.php:111
 #: includes/common/class-topic.php:267
 msgid "Oldest to Newest"
 msgstr ""
@@ -701,6 +701,10 @@ msgstr ""
 #: includes/ajax/class-topic.php:904
 #: includes/ajax/class-topic.php:934
 #: includes/ajax/class-topic.php:962
+#: modules/migration/class-init.php:387
+#: modules/migration/class-init.php:551
+#: modules/migration/class-init.php:708
+#: modules/migration/class-init.php:773
 msgid "Wrong AJAX Nonce"
 msgstr ""
 
@@ -831,7 +835,7 @@ msgid "Email Notification"
 msgstr ""
 
 #: includes/admin/templates/settings/emails-list-table.php:9
-#: includes/frontend/class-profile.php:79
+#: includes/frontend/class-profile.php:70
 msgid "Email Notifications"
 msgstr ""
 
@@ -888,7 +892,7 @@ msgstr ""
 #: includes/ajax/class-topic.php:768
 #: includes/ajax/class-topic.php:806
 #: includes/ajax/class-topic.php:842
-#: includes/frontend/class-actions-listener.php:295
+#: includes/frontend/class-actions-listener.php:287
 msgid "Invalid data"
 msgstr ""
 
@@ -1161,107 +1165,107 @@ msgstr ""
 msgid "Please check <strong>\"%s\"</strong> plugin's folder name. Correct folder name is <strong>\"forumwp\"</strong>"
 msgstr ""
 
-#: includes/class-functions.php:137
+#: includes/class-fmwp-functions.php:137
 msgctxt "Admin menu name"
 msgid "Forums"
 msgstr ""
 
-#: includes/class-functions.php:138
-#: includes/class-functions.php:139
+#: includes/class-fmwp-functions.php:138
+#: includes/class-fmwp-functions.php:139
 msgid "Add New Forum"
 msgstr ""
 
-#: includes/class-functions.php:140
-#: includes/class-functions.php:186
-#: includes/class-functions.php:225
+#: includes/class-fmwp-functions.php:140
+#: includes/class-fmwp-functions.php:186
+#: includes/class-fmwp-functions.php:225
 msgid "Edit"
 msgstr ""
 
-#: includes/class-functions.php:141
+#: includes/class-fmwp-functions.php:141
 #: includes/common/class-common.php:1020
 msgid "Edit Forum"
 msgstr ""
 
-#: includes/class-functions.php:142
+#: includes/class-fmwp-functions.php:142
 msgid "New Forum"
 msgstr ""
 
-#: includes/class-functions.php:143
-#: includes/class-functions.php:144
+#: includes/class-fmwp-functions.php:143
+#: includes/class-fmwp-functions.php:144
 msgid "View Forum"
 msgstr ""
 
-#: includes/class-functions.php:145
+#: includes/class-fmwp-functions.php:145
 #: templates/archive-forum.php:48
 msgid "Search Forums"
 msgstr ""
 
-#: includes/class-functions.php:146
+#: includes/class-fmwp-functions.php:146
 msgid "No Forums found"
 msgstr ""
 
-#: includes/class-functions.php:147
+#: includes/class-fmwp-functions.php:147
 msgid "No Forums found in trash"
 msgstr ""
 
-#: includes/class-functions.php:148
+#: includes/class-fmwp-functions.php:148
 msgid "Parent Forum"
 msgstr ""
 
-#: includes/class-functions.php:149
+#: includes/class-fmwp-functions.php:149
 msgid "Forum Image"
 msgstr ""
 
-#: includes/class-functions.php:150
+#: includes/class-fmwp-functions.php:150
 msgid "Set forum image"
 msgstr ""
 
-#: includes/class-functions.php:151
+#: includes/class-fmwp-functions.php:151
 msgid "Remove forum image"
 msgstr ""
 
-#: includes/class-functions.php:152
+#: includes/class-fmwp-functions.php:152
 msgid "Use as forum image"
 msgstr ""
 
-#: includes/class-functions.php:154
+#: includes/class-fmwp-functions.php:154
 msgid "This is where you can add new forums."
 msgstr ""
 
-#: includes/class-functions.php:182
+#: includes/class-fmwp-functions.php:182
 #: includes/common/class-common.php:990
 #: templates/archive-topic-header.php:26
 msgid "Topic"
 msgstr ""
 
-#: includes/class-functions.php:183
+#: includes/class-fmwp-functions.php:183
 msgctxt "Admin menu name"
 msgid "Topics"
 msgstr ""
 
-#: includes/class-functions.php:184
+#: includes/class-fmwp-functions.php:184
 msgid "Add Topic"
 msgstr ""
 
-#: includes/class-functions.php:185
+#: includes/class-fmwp-functions.php:185
 msgid "Add New Topic"
 msgstr ""
 
-#: includes/class-functions.php:187
+#: includes/class-fmwp-functions.php:187
 #: includes/common/class-common.php:1032
 msgid "Edit Topic"
 msgstr ""
 
-#: includes/class-functions.php:188
+#: includes/class-fmwp-functions.php:188
 msgid "New Topic"
 msgstr ""
 
-#: includes/class-functions.php:189
-#: includes/class-functions.php:190
+#: includes/class-fmwp-functions.php:189
+#: includes/class-fmwp-functions.php:190
 msgid "View Topic"
 msgstr ""
 
-#: includes/class-functions.php:191
+#: includes/class-fmwp-functions.php:191
 #: templates/archive-topic.php:94
 #: templates/archive-topic.php:95
 #: templates/archive-topic.php:132
@@ -1269,15 +1273,15 @@ msgstr ""
 msgid "Search Topics"
 msgstr ""
 
-#: includes/class-functions.php:192
+#: includes/class-fmwp-functions.php:192
 msgid "No Topics found"
 msgstr ""
 
-#: includes/class-functions.php:193
+#: includes/class-fmwp-functions.php:193
 msgid "No Topics found in trash"
 msgstr ""
 
-#: includes/class-functions.php:221
+#: includes/class-fmwp-functions.php:221
 #: includes/common/class-topic.php:1103
 #: includes/common/class-topic.php:1110
 #: templates/js/reply-row.php:117
@@ -1289,161 +1293,161 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
-#: includes/class-functions.php:222
+#: includes/class-fmwp-functions.php:222
 msgctxt "Admin menu name"
 msgid "Replies"
 msgstr ""
 
-#: includes/class-functions.php:223
+#: includes/class-fmwp-functions.php:223
 msgid "Add Reply"
 msgstr ""
 
-#: includes/class-functions.php:224
+#: includes/class-fmwp-functions.php:224
 msgid "Add New Reply"
 msgstr ""
 
-#: includes/class-functions.php:226
+#: includes/class-fmwp-functions.php:226
 msgid "Edit Reply"
 msgstr ""
 
-#: includes/class-functions.php:227
+#: includes/class-fmwp-functions.php:227
 msgid "New Reply"
 msgstr ""
 
-#: includes/class-functions.php:228
-#: includes/class-functions.php:229
+#: includes/class-fmwp-functions.php:228
+#: includes/class-fmwp-functions.php:229
 msgid "View Reply"
 msgstr ""
 
-#: includes/class-functions.php:230
+#: includes/class-fmwp-functions.php:230
 msgid "Search Replies"
 msgstr ""
 
-#: includes/class-functions.php:231
+#: includes/class-fmwp-functions.php:231
 msgid "No Replies found"
 msgstr ""
 
-#: includes/class-functions.php:232
+#: includes/class-fmwp-functions.php:232
 msgid "No Replies found in trash"
 msgstr ""
 
-#: includes/class-functions.php:296
+#: includes/class-fmwp-functions.php:296
 msgid "Forum Category"
 msgstr ""
 
-#: includes/class-functions.php:297
+#: includes/class-fmwp-functions.php:297
 msgctxt "Admin menu name"
 msgid "Forum Categories"
 msgstr ""
 
-#: includes/class-functions.php:298
+#: includes/class-fmwp-functions.php:298
 msgid "Search Forum Categories"
 msgstr ""
 
-#: includes/class-functions.php:299
+#: includes/class-fmwp-functions.php:299
 msgid "All Forum Categories"
 msgstr ""
 
-#: includes/class-functions.php:300
+#: includes/class-fmwp-functions.php:300
 msgid "Edit Forum Category"
 msgstr ""
 
-#: includes/class-functions.php:301
+#: includes/class-fmwp-functions.php:301
 msgid "Update Forum Category"
 msgstr ""
 
-#: includes/class-functions.php:302
+#: includes/class-fmwp-functions.php:302
 msgid "Add New Forum Category"
 msgstr ""
 
-#: includes/class-functions.php:303
+#: includes/class-fmwp-functions.php:303
 msgid "New Forum Category Name"
 msgstr ""
 
-#: includes/class-functions.php:304
+#: includes/class-fmwp-functions.php:304
 msgid "Popular Forum Categories"
 msgstr ""
 
-#: includes/class-functions.php:305
+#: includes/class-fmwp-functions.php:305
 msgid "Separate Forum Categories with commas"
 msgstr ""
 
-#: includes/class-functions.php:306
+#: includes/class-fmwp-functions.php:306
 msgid "Add or remove Forum Categories"
 msgstr ""
 
-#: includes/class-functions.php:307
+#: includes/class-fmwp-functions.php:307
 msgid "Choose from the most used Forum Categories"
 msgstr ""
 
-#: includes/class-functions.php:308
+#: includes/class-fmwp-functions.php:308
 msgid "No Forum Categories found"
 msgstr ""
 
-#: includes/class-functions.php:333
+#: includes/class-fmwp-functions.php:333
 msgid "Topic Tag"
 msgstr ""
 
-#: includes/class-functions.php:334
+#: includes/class-fmwp-functions.php:334
 msgctxt "Admin menu name"
 msgid "Topic Tags"
 msgstr ""
 
-#: includes/class-functions.php:335
+#: includes/class-fmwp-functions.php:335
 msgid "Search Topic Tags"
 msgstr ""
 
-#: includes/class-functions.php:336
+#: includes/class-fmwp-functions.php:336
 msgid "All Topic Tags"
 msgstr ""
 
-#: includes/class-functions.php:337
+#: includes/class-fmwp-functions.php:337
 msgid "Edit Topic Tag"
 msgstr ""
 
-#: includes/class-functions.php:338
+#: includes/class-fmwp-functions.php:338
 msgid "Update Topic Tag"
 msgstr ""
 
-#: includes/class-functions.php:339
+#: includes/class-fmwp-functions.php:339
 msgid "Add New Topic Tag"
 msgstr ""
 
-#: includes/class-functions.php:340
+#: includes/class-fmwp-functions.php:340
 msgid "New Topic Tag Name"
 msgstr ""
 
-#: includes/class-functions.php:341
+#: includes/class-fmwp-functions.php:341
 msgid "Popular Topic Tags"
 msgstr ""
 
-#: includes/class-functions.php:342
+#: includes/class-fmwp-functions.php:342
 msgid "Separate Topic Tags with commas"
 msgstr ""
 
-#: includes/class-functions.php:343
+#: includes/class-fmwp-functions.php:343
 msgid "Add or remove Topic Tags"
 msgstr ""
 
-#: includes/class-functions.php:344
+#: includes/class-fmwp-functions.php:344
 msgid "Choose from the most used Topic tags"
 msgstr ""
 
-#: includes/class-functions.php:345
+#: includes/class-fmwp-functions.php:345
 msgid "No Topic Tags found"
 msgstr ""
 
-#: includes/class-functions.php:608
+#: includes/class-fmwp-functions.php:608
 msgid "Home"
 msgstr ""
 
-#: includes/class-functions.php:641
+#: includes/class-fmwp-functions.php:641
 #: templates/new-forum.php:47
 msgid "Categories"
 msgstr ""
 
-#: includes/class-init.php:75
-#: includes/class-init.php:84
+#: includes/class-fmwp.php:71
+#: includes/class-fmwp.php:80
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
@@ -1480,58 +1484,66 @@ msgid "Lock forum"
 msgstr ""
 
 #: includes/common/class-forum.php:171
-#: includes/common/class-reply.php:863
+#: includes/common/class-reply.php:827
 #: includes/common/class-topic.php:566
 msgid "Move to trash"
 msgstr ""
 
-#: includes/common/class-reply.php:431
+#. translators: %s template
+#: includes/common/class-mail.php:103
+#: includes/common/class-mail.php:221
+msgid "<code>%s</code> does not exist."
+msgstr ""
+
+#. translators: %s is a topic title
+#. translators: %s is a topic title.
+#: includes/common/class-reply.php:398
 #: modules/migration/class-init.php:889
 msgid "Reply To: %s"
 msgstr ""
 
-#: includes/common/class-reply.php:775
+#: includes/common/class-reply.php:741
 #: includes/common/class-topic.php:218
 #: includes/common/class-topic.php:489
 msgid "Pending"
 msgstr ""
 
-#: includes/common/class-reply.php:779
+#: includes/common/class-reply.php:745
 #: includes/common/class-topic.php:485
 msgid "Trashed"
 msgstr ""
 
-#: includes/common/class-reply.php:854
+#: includes/common/class-reply.php:818
 msgid "Edit reply"
 msgstr ""
 
-#: includes/common/class-reply.php:872
+#: includes/common/class-reply.php:836
 #: includes/common/class-topic.php:575
 msgid "Mark as spam"
 msgstr ""
 
-#: includes/common/class-reply.php:881
+#: includes/common/class-reply.php:845
 #: includes/common/class-topic.php:584
 msgid "Isn't spam"
 msgstr ""
 
-#: includes/common/class-reply.php:892
+#: includes/common/class-reply.php:856
 msgid "Report reply"
 msgstr ""
 
-#: includes/common/class-reply.php:899
+#: includes/common/class-reply.php:863
 msgid "Un-report reply"
 msgstr ""
 
-#: includes/common/class-reply.php:909
+#: includes/common/class-reply.php:873
 msgid "Clear reply's reports"
 msgstr ""
 
-#: includes/common/class-reply.php:919
+#: includes/common/class-reply.php:883
 msgid "Restore reply"
 msgstr ""
 
-#: includes/common/class-reply.php:928
+#: includes/common/class-reply.php:892
 msgid "Remove reply"
 msgstr ""
 
@@ -1618,160 +1630,166 @@ msgstr ""
 msgid "This topic is closed to new replies"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:80
-#: includes/frontend/class-actions-listener.php:171
-#: includes/frontend/class-actions-listener.php:244
-#: includes/frontend/class-actions-listener.php:287
+#: includes/frontend/class-actions-listener.php:75
+#: includes/frontend/class-actions-listener.php:164
+#: includes/frontend/class-actions-listener.php:237
+#: includes/frontend/class-actions-listener.php:279
 msgid "Security issue, Please try again"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:84
+#: includes/frontend/class-actions-listener.php:79
 msgid "Login is empty"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:88
+#: includes/frontend/class-actions-listener.php:83
 msgid "A user with this username already exists"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:92
+#: includes/frontend/class-actions-listener.php:87
 msgid "Email is empty"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:96
+#: includes/frontend/class-actions-listener.php:91
 msgid "Email is invalid"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:99
+#: includes/frontend/class-actions-listener.php:94
 msgid "A user with this email already exists"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:103
+#: includes/frontend/class-actions-listener.php:98
 msgid "Password cannot be an empty"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:106
+#: includes/frontend/class-actions-listener.php:101
 msgid "Please confirm the password"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:112
+#: includes/frontend/class-actions-listener.php:107
 msgid "Your password must contain at least one lowercase letter, one capital letter and one number and be at least 8 characters"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:116
+#: includes/frontend/class-actions-listener.php:111
 msgid "Sorry, passwords do not match!"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:175
-#: includes/frontend/class-actions-listener.php:248
+#: includes/frontend/class-actions-listener.php:168
+#: includes/frontend/class-actions-listener.php:241
 msgid "Empty User"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:183
+#: includes/frontend/class-actions-listener.php:176
 msgid "Empty Email"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:187
+#: includes/frontend/class-actions-listener.php:180
 msgid "Invalid email"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:190
+#: includes/frontend/class-actions-listener.php:183
 msgid "Email already exists"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:199
+#: includes/frontend/class-actions-listener.php:192
 msgid "Invalid user URL"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:253
+#: includes/frontend/class-actions-listener.php:246
 msgid "Invalid User. Security issue."
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:291
+#: includes/frontend/class-actions-listener.php:283
 msgid "You do not have capability to create forums"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:301
+#: includes/frontend/class-actions-listener.php:293
 msgid "Name is required"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:305
+#: includes/frontend/class-actions-listener.php:297
 msgid "Description is required"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:309
+#: includes/frontend/class-actions-listener.php:301
 msgid "Invalid visibility"
 msgstr ""
 
-#: includes/frontend/class-forms.php:381
+#: includes/frontend/class-forms.php:373
 msgid "Submit"
 msgstr ""
 
-#: includes/frontend/class-profile.php:83
+#: includes/frontend/class-profile.php:74
 msgid "Edit Profile"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:354
+#. translators: %s is a forum category name
+#: includes/frontend/class-shortcodes.php:338
 msgid "Forum Category: %s"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:357
+#. translators: %s is a topic tag name
+#: includes/frontend/class-shortcodes.php:342
 msgid "Topic Tag: %s"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:820
-#: includes/frontend/class-shortcodes.php:867
+#: includes/frontend/class-shortcodes.php:790
+#: includes/frontend/class-shortcodes.php:835
 msgid "You are already logged in"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:926
+#: includes/frontend/class-shortcodes.php:893
 msgid "Forum created successfully"
 msgstr ""
 
-#: modules/migration/class-init.php:136
+#: modules/migration/class-init.php:128
 msgid "Migration forums from bbPress"
 msgstr ""
 
-#: modules/migration/class-init.php:138
+#: modules/migration/class-init.php:130
 msgid "Create full site's backup."
 msgstr ""
 
-#: modules/migration/class-init.php:139
+#: modules/migration/class-init.php:131
 msgid "Set maintenance mode (if you need)"
 msgstr ""
 
-#: modules/migration/class-init.php:140
+#: modules/migration/class-init.php:132
 msgid "You have nice Internet connection"
 msgstr ""
 
-#: modules/migration/class-init.php:142
+#: modules/migration/class-init.php:134
 msgid "After the click to \"Run migration\" button, the migration process will be started. All information will be displayed in \"migration Log\" field."
 msgstr ""
 
-#: modules/migration/class-init.php:143
+#: modules/migration/class-init.php:135
 msgid "If the migration was successful, you will see a corresponding message. Otherwise, contact technical support if the migration failed."
 msgstr ""
 
-#: modules/migration/class-init.php:146
+#: modules/migration/class-init.php:138
 msgid "Run migration"
 msgstr ""
 
-#: modules/migration/class-init.php:417
-msgid "Forums from %d to %d are migrated"
+#. translators: %1$d and %2$d are from-to migrated forums numbers.
+#: modules/migration/class-init.php:411
+msgid "Forums from %1$d to %2$d are migrated"
 msgstr ""
 
-#: modules/migration/class-init.php:585
-msgid "Topics from %d to %d are migrated"
+#. translators: %1$d and %2$d are from-to migrated topics numbers.
+#: modules/migration/class-init.php:575
+msgid "Topics from %1$d to %2$d are migrated"
 msgstr ""
 
-#: modules/migration/class-init.php:733
-msgid "Topic tags from %d to %d are migrated"
+#. translators: %1$d and %2$d are from-to migrated topic tabs numbers.
+#: modules/migration/class-init.php:729
+msgid "Topic tags from %1$d to %2$d are migrated"
 msgstr ""
 
-#: modules/migration/class-init.php:796
-msgid "Replies from %d to %d are migrated"
+#. translators: %1$d and %2$d are from-to migrated replies numbers.
+#: modules/migration/class-init.php:797
+msgid "Replies from %1$d to %2$d are migrated"
 msgstr ""
 
-#: modules/migration/class-init.php:930
+#: modules/migration/class-init.php:929
 msgid "Migration finished"
 msgstr ""
 
