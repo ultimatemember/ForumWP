@@ -1,13 +1,14 @@
 <?php
 namespace fmwp\common;
 
+use WP_Post;
+use WP_Roles;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\common\Install' ) ) {
-
 
 	/**
 	 * Class Install
@@ -16,26 +17,17 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 	 */
 	class Install {
 
-
 		/**
 		 * @var bool
 		 */
-		var $install_process = false;
-
-
-		/**
-		 * Install constructor.
-		 */
-		function __construct() {
-		}
-
+		private $install_process = false;
 
 		/**
 		 * Plugin Activation
 		 *
 		 * @since 1.0
 		 */
-		function activation() {
+		public function activation() {
 			$this->install_process = true;
 
 			$this->single_site_activation();
@@ -46,11 +38,10 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			$this->install_process = false;
 		}
 
-
 		/**
 		 * Single site plugin activation handler
 		 */
-		function single_site_activation() {
+		public function single_site_activation() {
 			//first install
 			$version = get_option( 'fmwp_version' );
 			if ( ! $version ) {
@@ -74,13 +65,12 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			FMWP()->common()->rewrite()->reset_rules();
 		}
 
-
 		/**
 		 * Check if plugin is network activated make the first installation on all blogs
 		 *
 		 * @since 1.0
 		 */
-		function maybe_network_activation() {
+		public function maybe_network_activation() {
 			$maybe_activation = get_network_option( get_current_network_id(), 'fmwp_maybe_network_wide_activation' );
 
 			if ( $maybe_activation ) {
@@ -102,21 +92,20 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			}
 		}
 
-
 		/**
 		 * Create ForumWP roles and update capabilities
 		 *
 		 * @since 2.0
 		 */
-		function create_roles() {
+		public function create_roles() {
 			global $wp_roles;
 
-			if ( ! class_exists( '\WP_Roles' ) ) {
+			if ( ! class_exists( 'WP_Roles' ) ) {
 				return;
 			}
 
 			if ( ! isset( $wp_roles ) ) {
-				$wp_roles = new \WP_Roles();
+				$wp_roles = new WP_Roles(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- only if ! isset
 			}
 
 			$all_caps         = FMWP()->config()->get( 'all_caps' );
@@ -144,13 +133,12 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			}
 		}
 
-
 		/**
 		 * Generate user profile slugs for ForumWP Profile page
 		 *
 		 * @since 2.0
 		 */
-		function generate_permalinks() {
+		public function generate_permalinks() {
 			global $wpdb;
 
 			$exist_meta = $wpdb->get_col( "SELECT meta_value FROM {$wpdb->usermeta} WHERE meta_key = 'fmwp_permalink'" );
@@ -168,13 +156,13 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 					$i         = 1;
 					$permalink = urldecode( sanitize_title( $user->display_name ) );
 					if ( ! empty( $exist_meta ) ) {
-						while ( in_array( $permalink, $exist_meta ) ) {
+						while ( in_array( $permalink, $exist_meta, true ) ) {
 							$permalink = urldecode( sanitize_title( $user->display_name . ' ' . $i ) );
 							++$i;
 						}
 					}
 
-					if ( ! in_array( $permalink, $exist_meta ) ) {
+					if ( ! in_array( $permalink, $exist_meta, true ) ) {
 						$exist_meta[] = $permalink;
 					}
 
@@ -183,14 +171,13 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			}
 		}
 
-
 		/**
 		 * Install Core Pages
 		 *
 		 * @since 1.0
 		 * @version 2.0 Added $content_map, added flushing rewrite rules
 		 */
-		function core_pages() {
+		public function core_pages() {
 			$flush_rewrite = false;
 
 			$content_map = array(
@@ -210,7 +197,7 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 				if ( ! empty( $page_id ) ) {
 					$page = get_post( $page_id );
 
-					if ( is_a( $page, 'WP_Post' ) ) {
+					if ( $page instanceof WP_Post ) {
 						continue;
 					}
 				}
@@ -246,11 +233,10 @@ if ( ! class_exists( 'fmwp\common\Install' ) ) {
 			}
 		}
 
-
 		/**
 		 * @since 1.0
 		 */
-		function db_create() {
+		public function db_create() {
 			global $wpdb;
 
 			require_once ABSPATH . 'wp-admin/includes/upgrade.php';

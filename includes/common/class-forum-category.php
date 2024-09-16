@@ -1,13 +1,13 @@
 <?php
 namespace fmwp\common;
 
+use WP_Post;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
-
 
 	/**
 	 * Class Forum
@@ -16,20 +16,12 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 	 */
 	class Forum_Category {
 
-
-		/**
-		 * Rewrite constructor.
-		 */
-		function __construct() {
-		}
-
-
 		/**
 		 * @param $category_id
 		 *
 		 * @return int
 		 */
-		function get_replies_count( $category_id ) {
+		public function get_replies_count( $category_id ) {
 			$forums = $this->get_forums( $category_id );
 
 			$count = 0;
@@ -41,13 +33,12 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 			return $count;
 		}
 
-
 		/**
 		 * @param $category_id
 		 *
 		 * @return int
 		 */
-		function get_topics_count( $category_id ) {
+		public function get_topics_count( $category_id ) {
 			$forums = $this->get_forums( $category_id );
 
 			$count = 0;
@@ -59,14 +50,13 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 			return $count;
 		}
 
-
 		/**
 		 * @param int $category_id
 		 * @param string $fields
 		 *
-		 * @return int[]|\WP_Post[]
+		 * @return int[]|WP_Post[]
 		 */
-		function get_forums( $category_id, $fields = 'ids' ) {
+		public function get_forums( $category_id, $fields = 'ids' ) {
 			$query_args = array(
 				'posts_per_page'   => -1,
 				'post_type'        => 'fmwp_forum',
@@ -100,9 +90,7 @@ if ( ! class_exists( 'fmwp\common\Forum_Category' ) ) {
 				}
 			}
 
-			$forums = array_values( $forums );
-
-			return $forums;
+			return array_values( $forums );
 		}
 	}
 }

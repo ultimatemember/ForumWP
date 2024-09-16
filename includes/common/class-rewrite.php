@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
-
 
 	/**
 	 * Class Rewrite
@@ -16,43 +14,39 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 	 */
 	class Rewrite {
 
-
 		/**
 		 * Rewrite constructor.
 		 */
-		function __construct() {
+		public function __construct() {
 			if ( ! defined( 'DOING_AJAX' ) ) {
 				add_filter( 'wp_loaded', array( $this, 'maybe_flush_rewrite_rules' ) );
 			}
 
-			add_filter( 'query_vars', array( &$this, 'query_vars' ), 10, 1 );
-			add_filter( 'rewrite_rules_array', array( &$this, 'rewrite_rules' ), 10, 1 );
+			add_filter( 'query_vars', array( &$this, 'query_vars' ) );
+			add_filter( 'rewrite_rules_array', array( &$this, 'rewrite_rules' ) );
 
 			//empty profile redirect to current user
 			add_action( 'template_redirect', array( &$this, 'locate_user_profile' ), 9999 );
 		}
 
-
 		/**
 		 * Update "flush" option for reset rules on wp_loaded hook
 		 */
-		function reset_rules() {
+		public function reset_rules() {
 			update_option( 'fmwp_flush_rewrite_rules', 1 );
 		}
-
 
 		/**
 		 * Reset Rewrite rules if need it.
 		 *
 		 * @return void
 		 */
-		function maybe_flush_rewrite_rules() {
+		public function maybe_flush_rewrite_rules() {
 			if ( get_option( 'fmwp_flush_rewrite_rules' ) ) {
 				flush_rewrite_rules( false );
 				delete_option( 'fmwp_flush_rewrite_rules' );
 			}
 		}
-
 
 		/**
 		 * Modify global query vars
@@ -61,7 +55,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 *
 		 * @return array
 		 */
-		function query_vars( $query_vars ) {
+		public function query_vars( $query_vars ) {
 			$query_vars = array_merge(
 				$query_vars,
 				array(
@@ -74,7 +68,6 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 			return $query_vars;
 		}
 
-
 		/**
 		 * Add custom rewrite rules
 		 *
@@ -82,7 +75,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 *
 		 * @return array
 		 */
-		function rewrite_rules( $rules ) {
+		public function rewrite_rules( $rules ) {
 			$newrules = array();
 
 			$profile_page_id = FMWP()->common()->get_preset_page_id( 'profile' );
@@ -100,16 +93,18 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 			return $newrules + $rules;
 		}
 
-
 		/**
 		 * Redirect to current user if empty query args
 		 */
 		public function locate_user_profile() {
-			if ( ! $this->is_core_page( 'profile' ) || isset( $_GET['fl_builder'] ) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification -- checking Fusion builder here
+			if ( isset( $_GET['fl_builder'] ) || ! $this->is_core_page( 'profile' ) ) {
 				return;
 			}
 
-			if ( ! empty( $user_login = get_query_var( 'fmwp_user' ) ) ) {
+			$user_login = get_query_var( 'fmwp_user' );
+
+			if ( ! empty( $user_login ) ) {
 				$user_id = FMWP()->user()->get_user_by_permalink( $user_login );
 				$user    = get_user_by( 'ID', $user_id );
 				if ( empty( $user ) || is_wp_error( $user ) ) {
@@ -133,7 +128,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 				$active_tab = get_query_var( 'fmwp_profiletab' );
 				$active_tab = empty( $active_tab ) ? $menus_keys[0] : $active_tab;
-				if ( ! in_array( $active_tab, $menus_keys ) ) {
+				if ( ! in_array( $active_tab, $menus_keys, true ) ) {
 					//set 404 is user isn't logged in and user query var is empty
 					global $wp_query;
 					$wp_query->set_404();
@@ -158,7 +153,6 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 			exit;
 		}
 
-
 		/**
 		 * Check if we are on a FMWP Core Page or not
 		 *
@@ -168,7 +162,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 		 *
 		 * @return bool
 		 */
-		function is_core_page( $slug ) {
+		public function is_core_page( $slug ) {
 			global $post;
 
 			if ( empty( $post ) ) {
@@ -177,11 +171,7 @@ if ( ! class_exists( 'fmwp\common\Rewrite' ) ) {
 
 			$preset_page_id = FMWP()->common()->get_preset_page_id( $slug );
 
-			if ( isset( $post->ID ) && ! empty( $preset_page_id ) && $post->ID == $preset_page_id ) {
-				return true;
-			}
-
-			return false;
+			return isset( $post->ID ) && ! empty( $preset_page_id ) && $post->ID === $preset_page_id;
 		}
 	}
 }

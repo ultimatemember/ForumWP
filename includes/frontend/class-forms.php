@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
-
 
 	/**
 	 * Class Forms
@@ -16,7 +14,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 	 */
 	class Forms {
 
-
 		/**
 		 * @var bool
 		 *
@@ -24,14 +21,12 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 */
 		var $form_data;
 
-
 		/**
 		 * @var string
 		 *
 		 * @since 1.0
 		 */
 		var $error_class = 'fmwp-form-error-row';
-
 
 		/**
 		 * @var array
@@ -51,25 +46,22 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			'checkbox',
 		);
 
-
 		/**
 		 * @var array
 		 */
 		var $errors = array();
-
 
 		/**
 		 * @var array
 		 */
 		var $notices = array();
 
-
 		/**
 		 * Forms constructor.
 		 *
 		 * @param bool|array $form_data
 		 */
-		function __construct( $form_data = false ) {
+		public function __construct( $form_data = false ) {
 			if ( $form_data ) {
 				$this->form_data = $form_data;
 			}
@@ -85,7 +77,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function set_data( $data ) {
+		public function set_data( $data ) {
 			$this->form_data = $data;
 			return $this;
 		}
@@ -100,7 +92,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function display( $echo = true ) {
+		public function display( $echo = true ) {
 			if ( empty( $this->form_data['fields'] ) && empty( $this->form_data['sections'] ) && empty( $this->form_data['hiddens'] ) ) {
 				return '';
 			}
@@ -204,7 +196,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function validate_type( $data ) {
+		public function validate_type( $data ) {
 			return ( ! empty( $data['type'] ) && in_array( $data['type'], $this->types ) );
 		}
 
@@ -218,7 +210,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function get_field_value( $field_data, $i = '' ) {
+		public function get_field_value( $field_data, $i = '' ) {
 			$default = isset( $field_data[ 'default' . $i ] ) ? $field_data[ 'default' . $i ] : '';
 
 			if ( $field_data['type'] == 'checkbox' ) {
@@ -259,7 +251,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_form_row( $data ) {
+		public function render_form_row( $data ) {
 
 			if ( empty( $data['id'] ) ) {
 				return '';
@@ -319,7 +311,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_section( $data ) {
+		public function render_section( $data ) {
 			$html = '';
 
 			if ( ! empty( $data['title'] ) ) {
@@ -359,7 +351,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_label( $data ) {
+		public function render_label( $data ) {
 			return '<p>' . $data['label'] . '</p>';
 		}
 
@@ -374,7 +366,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_button( $id, $data ) {
+		public function render_button( $id, $data ) {
 
 			$type  = isset( $data['type'] ) ? $data['type'] : 'submit';
 			$name  = isset( $data['name'] ) ? $data['name'] : $id;
@@ -411,7 +403,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_hidden( $id, $value ) {
+		public function render_hidden( $id, $value ) {
 			if ( empty( $value ) ) {
 				return '';
 			}
@@ -447,7 +439,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_field_label( $data ) {
+		public function render_field_label( $data ) {
 			if ( empty( $data['label'] ) ) {
 				return '';
 			}
@@ -480,7 +472,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_text( $field_data ) {
+		public function render_text( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return '';
@@ -529,7 +521,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_checkbox( $field_data ) {
+		public function render_checkbox( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return '';
 			}
@@ -584,7 +576,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_email( $field_data ) {
+		public function render_email( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return '';
@@ -631,7 +623,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_url( $field_data ) {
+		public function render_url( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return '';
@@ -678,7 +670,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_password( $field_data ) {
+		public function render_password( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return '';
@@ -725,7 +717,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_select( $field_data ) {
+		public function render_select( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return '';
@@ -796,7 +788,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_wp_editor( $field_data ) {
+		public function render_wp_editor( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return '';
@@ -822,14 +814,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value = $this->get_field_value( $field_data );
 
 			add_filter( 'mce_buttons', array( $this, 'filter_mce_buttons' ), 10, 2 );
-
-			//          add_action( 'after_wp_tiny_mce', function( $settings ) {
-			//              if ( isset( $settings['fmwp_job_description']['plugins'] ) && false !== strpos( $settings['fmwp_job_description']['plugins'], 'wplink' ) ) {
-			//                  echo '<style>
-			//                      #link-selector > .howto, #link-selector > #search-panel { display:none; }
-			//                  </style>';
-			//              }
-			//          } );
 
 			$editor_settings = apply_filters(
 				'fmwp_content_editor_options',
@@ -872,7 +856,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function render_textarea( $field_data ) {
+		public function render_textarea( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return '';
@@ -919,7 +903,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function filter_mce_buttons( $mce_buttons, $editor_id ) {
+		public function filter_mce_buttons( $mce_buttons, $editor_id ) {
 			$mce_buttons = array_diff( $mce_buttons, array( 'alignright', 'alignleft', 'aligncenter', 'wp_adv', 'wp_more', 'fullscreen', 'formatselect', 'spellchecker' ) );
 			$mce_buttons = apply_filters( 'fmwp_rich_text_editor_buttons', $mce_buttons, $editor_id, $this );
 
@@ -931,7 +915,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @param string $field
 		 * @param string $text
 		 */
-		function add_error( $field, $text ) {
+		public function add_error( $field, $text ) {
 			if ( $field === 'global' ) {
 				if ( ! isset( $this->errors['global'] ) ) {
 					$this->errors['global'] = array();
@@ -949,7 +933,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @param  string  $field
 		 * @return boolean
 		 */
-		function has_error( $field ) {
+		public function has_error( $field ) {
 			return ! empty( $this->errors[ $field ] ) || ! empty( $this->errors[ $field ] );
 		}
 
@@ -959,7 +943,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @return boolean
 		 */
-		function has_errors() {
+		public function has_errors() {
 			return ! empty( $this->errors );
 		}
 
@@ -967,7 +951,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		/**
 		 * Flush errors
 		 */
-		function flush_errors() {
+		public function flush_errors() {
 			$this->errors = array();
 		}
 
@@ -977,7 +961,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @return array
 		 */
-		function get_errors( $field ) {
+		public function get_errors( $field ) {
 			return ! empty( $this->errors[ $field ] ) ? $this->errors[ $field ] : array();
 		}
 
@@ -991,7 +975,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function get_error( $field ) {
+		public function get_error( $field ) {
 			return ! empty( $this->errors[ $field ] ) ? $this->errors[ $field ] : array();
 		}
 
@@ -1003,7 +987,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function add_notice( $text, $key ) {
+		public function add_notice( $text, $key ) {
 			$this->notices[ $key ] = apply_filters( 'fmwp_form_notice', $text, $key );
 		}
 
@@ -1015,7 +999,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function has_notices() {
+		public function has_notices() {
 			return ! empty( $this->notices );
 		}
 
@@ -1025,7 +1009,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function flush_notices() {
+		public function flush_notices() {
 			$this->notices = array();
 		}
 
@@ -1037,7 +1021,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		function get_notices() {
+		public function get_notices() {
 			return ! empty( $this->notices ) ? $this->notices : array();
 		}
 	}

@@ -14,32 +14,29 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 	 */
 	final class Enqueue extends \fmwp\common\Enqueue {
 
-
 		/**
 		 * Enqueue constructor.
 		 */
-		function __construct() {
+		public function __construct() {
 			parent::__construct();
 
 			add_action( 'forumwp_init', array( $this, 'extends_variables' ) );
 			add_action( 'wp_enqueue_scripts', array( &$this, 'register_scripts' ) );
 		}
 
-
 		/**
 		 *
 		 */
-		function extends_variables() {
+		public function extends_variables() {
 			$this->url['frontend']     = FMWP_URL . 'assets/front/';
 			$this->js_url['frontend']  = FMWP_URL . 'assets/front/js/';
 			$this->css_url['frontend'] = FMWP_URL . 'assets/front/css/';
 		}
 
-
 		/**
 		 * ForumWP frontend assets registration
 		 */
-		function register_scripts() {
+		public function register_scripts() {
 
 			wp_register_script( 'fmwp-tipsy', $this->url['common'] . 'libs/tipsy/js/tipsy' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
 
@@ -71,7 +68,7 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 				if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
 					if ( ! wp_is_post_revision( $post ) && is_singular( 'fmwp_topic' ) && ! is_preview() ) {
 						wp_enqueue_script( 'fmwp-topic-views-cache', $this->js_url['frontend'] . 'topic-views-cache' . $this->scripts_prefix . '.js', array( 'fmwp-front-global' ), FMWP_VERSION, true );
-						wp_localize_script( 'fmwp-topic-views-cache', 'fmwp_topic_views', array( 'post_id' => (int) $post->ID ) );
+						wp_localize_script( 'fmwp-topic-views-cache', 'fmwp_topic_views', array( 'post_id' => $post->ID ) );
 					}
 				}
 			}
@@ -170,7 +167,6 @@ if ( ! class_exists( 'fmwp\frontend\Enqueue' ) ) {
 			}
 
 			wp_register_style( 'fmwp-login', $this->css_url['frontend'] . 'login' . $this->scripts_prefix . '.css', array( 'fmwp-forms' ), FMWP_VERSION );
-			//wp_register_style( 'fmwp-register', $this->css_url['frontend'] . 'register' . $this->scripts_prefix . '.css', [ 'fmwp-forms' ], FMWP_VERSION );
 
 			wp_register_style( 'fmwp-new-forum', $this->css_url['frontend'] . 'new-forum' . $this->scripts_prefix . '.css', array( 'fmwp-common', 'fmwp-forms' ), FMWP_VERSION );
 		}

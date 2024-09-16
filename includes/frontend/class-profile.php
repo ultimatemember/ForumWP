@@ -7,9 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
-
 
 	/**
 	 * Class Profile
@@ -17,13 +15,6 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 	 * @package fmwp\frontend
 	 */
 	class Profile {
-
-
-		/**
-		 * Profile constructor.
-		 */
-		function __construct() {
-		}
 
 		/**
 		 * @param WP_User $user
@@ -146,7 +137,7 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 *
 		 * @return array
 		 */
-		function get_profile_tabs( $user ) {
+		public function get_profile_tabs( $user ) {
 			$menu_items = array();
 
 			$tabs = $this->tabs_list();
@@ -171,7 +162,6 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 			return $menu_items;
 		}
 
-
 		/**
 		 * Get Profile Tabs for User
 		 *
@@ -180,7 +170,7 @@ if ( ! class_exists( 'fmwp\frontend\Profile' ) ) {
 		 *
 		 * @return array
 		 */
-		function get_profile_subtabs( $user, $tab ) {
+		public function get_profile_subtabs( $user, $tab ) {
 			$menu_items = array();
 
 			$subtabs = $this->subtabs_list();

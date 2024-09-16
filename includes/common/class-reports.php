@@ -1,14 +1,11 @@
 <?php
 namespace fmwp\common;
 
-// Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\common\Reports' ) ) {
-
 
 	/**
 	 * Class Reports
@@ -16,20 +13,12 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 	 */
 	class Reports {
 
-
-		/**
-		 * Reports constructor.
-		 */
-		function __construct() {
-		}
-
-
 		/**
 		 * @param int $post_id
 		 *
-		 * @return string|null
+		 * @return int
 		 */
-		function get_count( $post_id ) {
+		public function get_count( $post_id ) {
 			global $wpdb;
 
 			$count = $wpdb->get_var(
@@ -41,12 +30,10 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				)
 			);
 
-			$count = ! empty( $count ) ? (int) $count : 0;
-			return $count;
+			return ! empty( $count ) ? (int) $count : 0;
 		}
 
-
-		function get_post_id_reports( $post_type = false ) {
+		public function get_post_id_reports( $post_type = false ) {
 			global $wpdb;
 
 			if ( ! $post_type ) {
@@ -66,12 +53,10 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				);
 			}
 
-			$post_ids = ! empty( $post_ids ) ? $post_ids : array();
-			return $post_ids;
+			return ! empty( $post_ids ) ? $post_ids : array();
 		}
 
-
-		function get_all_reports_count( $post_type = false ) {
+		public function get_all_reports_count( $post_type = false ) {
 			global $wpdb;
 
 			if ( ! $post_type ) {
@@ -91,17 +76,15 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				);
 			}
 
-			$count = ! empty( $count ) ? (int) $count : 0;
-			return $count;
+			return ! empty( $count ) ? (int) $count : 0;
 		}
-
 
 		/**
 		 * @param int $post_id
 		 *
 		 * @return array
 		 */
-		function get_list( $post_id ) {
+		public function get_list( $post_id ) {
 			global $wpdb;
 
 			$reports = $wpdb->get_results(
@@ -114,17 +97,15 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				ARRAY_A
 			);
 
-			$reports = ! empty( $reports ) ? $reports : array();
-			return $reports;
+			return ! empty( $reports ) ? $reports : array();
 		}
-
 
 		/**
 		 * @param int $user_id
 		 *
 		 * @return array
 		 */
-		function get_by_user( $user_id ) {
+		public function get_by_user( $user_id ) {
 			global $wpdb;
 
 			$reports = $wpdb->get_results(
@@ -137,22 +118,19 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 				ARRAY_A
 			);
 
-			$reports = ! empty( $reports ) ? $reports : array();
-			return $reports;
+			return ! empty( $reports ) ? $reports : array();
 		}
-
 
 		/**
 		 * @param int $post_id
 		 *
 		 * @return bool
 		 */
-		function is_reported( $post_id ) {
+		public function is_reported( $post_id ) {
 			$reports_count = $this->get_count( $post_id );
 
 			return $reports_count > 0;
 		}
-
 
 		/**
 		 * @param int $post_id
@@ -160,7 +138,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		 *
 		 * @return bool
 		 */
-		function is_reported_by_user( $post_id, $user_id ) {
+		public function is_reported_by_user( $post_id, $user_id ) {
 			global $wpdb;
 
 			$report = $wpdb->get_var(
@@ -177,7 +155,6 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			return ! empty( $report );
 		}
 
-
 		/**
 		 * Add post report
 		 *
@@ -186,7 +163,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		 *
 		 * @return int
 		 */
-		function add( $post_id, $user_id ) {
+		public function add( $post_id, $user_id ) {
 			global $wpdb;
 
 			$wpdb->insert(
@@ -206,7 +183,6 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			return $wpdb->insert_id;
 		}
 
-
 		/**
 		 * Remove post report
 		 *
@@ -215,7 +191,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		 *
 		 * @return bool
 		 */
-		function remove( $post_id, $user_id ) {
+		public function remove( $post_id, $user_id ) {
 			global $wpdb;
 
 			if ( ! FMWP()->user()->can_unreport( $user_id, $post_id ) ) {
@@ -237,7 +213,6 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 			return ! empty( $deleted );
 		}
 
-
 		/**
 		 * Remove post report
 		 *
@@ -245,7 +220,7 @@ if ( ! class_exists( 'fmwp\common\Reports' ) ) {
 		 *
 		 * @return bool
 		 */
-		function clear( $post_id ) {
+		public function clear( $post_id ) {
 			global $wpdb;
 
 			if ( FMWP()->user()->can_clear_reports() ) {

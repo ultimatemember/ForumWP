@@ -1,6 +1,9 @@
 <?php
 namespace fmwp\common;
 
+use WP_Filesystem_Base;
+use function WP_Filesystem;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -14,142 +17,178 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 	class Filesystem {
 
 		/**
-		 * @var string
+		 * @var array
+		 *
+		 * @since 1.0
 		 */
-		var $upload_dir = '';
+		public $upload_dir = array();
 
-		var $upload_url = '';
+		/**
+		 * @var array
+		 *
+		 * @since 1.0
+		 */
+		public $upload_url = array();
 
 		/**
 		 * @var string
+		 *
+		 * @since 1.0
 		 */
-		var $temp_upload_dir = '';
+		public $temp_upload_dir = '';
 
 		/**
 		 * @var string
+		 *
+		 * @since 1.0
 		 */
-		var $temp_upload_url = '';
+		public $temp_upload_url = '';
 
 		/**
 		 * Filesystem constructor.
 		 */
 		public function __construct() {
-			$this->temp_upload_dir = $this->get_upload_dir( 'forumwp/temp', 'allow' );
+			$this->init_paths();
+		}
+
+		/**
+		 * Init uploading URL and directory
+		 *
+		 * @since 2.1.0
+		 */
+		public function init_paths() {
+			$this->temp_upload_dir = $this->get_upload_dir( 'forumwp/temp' );
 			$this->temp_upload_url = $this->get_upload_url( 'forumwp/temp' );
 		}
 
 		/**
-		 * Function for recursively delete all files and folders in current folder
+		 * Remove all files, which are older than 24 hours
 		 *
-		 * @param string $dir
-		 *
-		 * @return bool
+		 * @since 1.0
 		 */
-		function recursive_delete_files( $dir ) {
-			if ( is_dir( $dir ) ) {
-				$files = scandir( $dir );
-				foreach ( $files as $file ) {
-					if ( $file != '.' && $file != '..' ) {
-						$this->recursive_delete_files( $dir . DIRECTORY_SEPARATOR . $file );
-					}
-				}
-				rmdir( $dir );
-				return true;
-			} elseif ( file_exists( $dir ) ) {
-				unlink( $dir );
-				return true;
+		public function clear_temp_dir() {
+			global $wp_filesystem;
+
+			if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+
+				$credentials = request_filesystem_credentials( site_url() );
+				WP_Filesystem( $credentials );
 			}
-			return false;
-		}
 
+			/**
+			 * Filters the maximum file age in the temp folder. By default, it's 24 hours.
+			 *
+			 * @since 2.1.0
+			 * @hook fmwp_filesystem_max_file_age
+			 *
+			 * @param {int} $file_age Temp file age in seconds.
+			 *
+			 * @return {int} Temp file age in seconds.
+			 */
+			$file_age = apply_filters( 'fmwp_filesystem_max_file_age', 24 * 3600 ); // Temp file age in seconds
 
-		/**
-		 * Remove all files, which are older then 24 hours
-		 */
-		function clear_temp_dir() {
-			$maxFileAge = 24 * 3600; // Temp file age in seconds
-
-			if ( ! is_dir( $this->temp_upload_dir ) || ! $dir = opendir( $this->temp_upload_dir ) ) {
+			if ( ! $wp_filesystem->is_dir( $this->temp_upload_dir ) ) {
 				return;
 			}
 
-			while ( ( $file = readdir( $dir ) ) !== false ) {
+			// phpcs:disable WordPress.PHP.NoSilencedErrors.Discouraged
+			$dir = @opendir( $this->temp_upload_dir );
+			if ( ! $dir ) {
+				return;
+			}
 
-				if ( $file == '.' || $file == '..' ) {
+			// phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition -- reading folder's content here
+			while ( false !== ( $file = readdir( $dir ) ) ) {
+				if ( '.' === $file || '..' === $file ) {
 					continue;
 				}
 
-				$tmpfilePath = $this->temp_upload_dir . DIRECTORY_SEPARATOR . $file;
+				$filepath = wp_normalize_path( $this->temp_upload_dir . DIRECTORY_SEPARATOR . $file );
 
 				// Remove temp file if it is older than the max age and is not the current file
-				if ( filemtime( $tmpfilePath ) < time() - $maxFileAge ) {
-					@unlink( $tmpfilePath );
+				if ( $wp_filesystem->mtime( $filepath ) < time() - $file_age ) {
+					$wp_filesystem->delete( $filepath );
 				}
 			}
-			closedir( $dir );
-		}
 
+			@closedir( $dir );
+			// phpcs:enable WordPress.PHP.NoSilencedErrors.Discouraged
+		}
 
 		/**
 		 * Get upload dir of plugin
 		 *
 		 * @param string $dir
-		 * @param string $dir_access
+		 * @param int|null $blog_id
 		 *
 		 * @return string
 		 */
-		function get_upload_dir( $dir = '', $dir_access = '' ) {
+		public function get_upload_dir( $dir = '', $blog_id = null ) {
+			global $wp_filesystem;
+			// if you need to fix this issue on the localhost
+			// https://stackoverflow.com/questions/30688431/wordpress-needs-the-ftp-credentials-to-update-plugins
+			// Please add define('FS_METHOD', 'direct'); to avoid question about FTP.
+			if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
+				require_once ABSPATH . 'wp-admin/includes/file.php';
 
-			if ( empty( $this->upload_dir ) ) {
-				$uploads          = wp_upload_dir();
-				$this->upload_dir = str_replace( '/', DIRECTORY_SEPARATOR, $uploads['basedir'] . DIRECTORY_SEPARATOR );
+				$credentials = request_filesystem_credentials( site_url() );
+				WP_Filesystem( $credentials );
 			}
 
-			$dir = str_replace( '/', DIRECTORY_SEPARATOR, $dir );
+			if ( ! $blog_id ) {
+				$blog_id = get_current_blog_id();
+			} elseif ( is_multisite() ) {
+				switch_to_blog( $blog_id );
+			}
 
-			//check and create folder
-			if ( ! empty( $dir ) ) {
-				$folders    = explode( DIRECTORY_SEPARATOR, $dir );
-				$cur_folder = '';
-				foreach ( $folders as $folder ) {
-					$prev_dir    = $cur_folder;
-					$cur_folder .= $folder . DIRECTORY_SEPARATOR;
-					if ( ! is_dir( $this->upload_dir . $cur_folder ) && wp_is_writable( $this->upload_dir . $prev_dir ) ) {
-						mkdir( $this->upload_dir . $cur_folder, 0777 );
-						if ( $dir_access == 'deny' ) {
-							$htp = fopen( $this->upload_dir . $cur_folder . DIRECTORY_SEPARATOR . '.htaccess', 'w' );
-							fputs( $htp, 'deny from all' ); // $file being the .htpasswd file
-						} elseif ( $dir_access == 'allow' ) {
-							$htp = fopen( $this->upload_dir . $cur_folder . DIRECTORY_SEPARATOR . '.htaccess', 'w' );
-							fputs( $htp, 'allow from all' ); // $file being the .htpasswd file
-						}
-					}
-				}
+			$upload_dir = wp_normalize_path( trailingslashit( $this->upload_dir[ $blog_id ] ) . untrailingslashit( $dir ) );
+
+			if ( empty( $this->upload_dir[ $blog_id ] ) ) {
+				$uploads                      = wp_upload_dir();
+				$this->upload_dir[ $blog_id ] = $uploads['basedir'];
+			}
+			if ( ! $wp_filesystem->is_dir( $upload_dir ) ) {
+				wp_mkdir_p( $upload_dir );
+			}
+
+			if ( is_multisite() ) {
+				restore_current_blog();
 			}
 
 			//return dir path
-			return $this->upload_dir . $dir;
+			return $upload_dir;
 		}
-
-
 
 		/**
 		 * Get upload url of plugin
 		 *
-		 * @param string $url
+		 * @param string   $url
+		 * @param int|null $blog_id
 		 *
 		 * @return string
 		 */
-		function get_upload_url( $url = '' ) {
-			if ( empty( $this->upload_url ) ) {
-				$uploads          = wp_upload_dir();
-				$this->upload_url = $uploads['baseurl'] . '/';
+		public function get_upload_url( $url = '', $blog_id = null ) {
+			if ( ! $blog_id ) {
+				$blog_id = get_current_blog_id();
+			} elseif ( is_multisite() ) {
+				switch_to_blog( $blog_id );
+			}
+
+			if ( empty( $this->upload_url[ $blog_id ] ) ) {
+				$uploads                      = wp_upload_dir();
+				$this->upload_url[ $blog_id ] = $uploads['baseurl'];
+			}
+
+			$upload_url = trailingslashit( $this->upload_url[ $blog_id ] ) . untrailingslashit( $url );
+
+			if ( is_multisite() ) {
+				restore_current_blog();
 			}
 
 			//return dir path
-			return $this->upload_url . $url;
+			return $upload_url;
 		}
-
 
 		/**
 		 * Format Bytes
@@ -159,11 +198,11 @@ if ( ! class_exists( 'fmwp\common\Filesystem' ) ) {
 		 *
 		 * @return string
 		 */
-		function format_bytes( $size, $precision = 1 ) {
+		public function format_bytes( $size, $precision = 1 ) {
 			if ( is_numeric( $size ) ) {
 				$base          = log( $size, 1024 );
 				$suffixes      = array( '', 'kb', 'MB', 'GB', 'TB' );
-				$computed_size = round( pow( 1024, $base - floor( $base ) ), $precision );
+				$computed_size = round( 1024 ** ( $base - floor( $base ) ), $precision );
 				$unit          = $suffixes[ absint( floor( $base ) ) ];
 
 				return $computed_size . ' ' . $unit;

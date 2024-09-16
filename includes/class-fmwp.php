@@ -9,10 +9,6 @@ if ( ! class_exists( 'FMWP' ) ) {
 	/**
 	 * Main FMWP Class
 	 *
-	 *
-	 * @method FMWP_Pro Pro()
-	 *
-	 *
 	 * @class FMWP
 	 *
 	 * @version 2.0
@@ -42,7 +38,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 		public static function instance() {
 			if ( is_null( self::$instance ) ) {
 				self::$instance = new self();
-				self::$instance->_fmwp_construct();
+				self::$instance->fmwp_construct();
 			}
 
 			return self::$instance;
@@ -89,7 +85,7 @@ if ( ! class_exists( 'FMWP' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		private function _fmwp_construct() {
+		private function fmwp_construct() {
 			//register autoloader for include FMWP classes
 			spl_autoload_register( array( $this, 'fmwp__autoloader' ) );
 

@@ -1,12 +1,14 @@
-<?php namespace fmwp\common;
+<?php
+namespace fmwp\common;
+
+use WP_Error;
+use WP_User;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\common\Login' ) ) {
-
 
 	/**
 	 * Class Login
@@ -15,13 +17,12 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 	 */
 	class Login {
 
-
 		/**
 		 * Login constructor.
 		 *
 		 * @since 2.0
 		 */
-		function __construct() {
+		public function __construct() {
 			//filter login/logout URLs
 			add_action( 'wp_logout', array( &$this, 'logout' ) );
 			add_filter( 'logout_url', array( &$this, 'logout_url' ), 10, 2 );
@@ -30,7 +31,6 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 			add_filter( 'authenticate', array( &$this, 'verify_username_password' ), 1, 3 );
 			add_action( 'template_redirect', array( &$this, 'custom_logout_handler' ), 1 );
 		}
-
 
 		/**
 		 * On logout action
@@ -50,7 +50,6 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 			exit;
 		}
 
-
 		/**
 		 * Change logout URL
 		 *
@@ -63,7 +62,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 
 			$args = array( 'action' => 'logout' );
 			if ( ! empty( $redirect ) ) {
-				$args['redirect_to'] = urlencode( $redirect );
+				$args['redirect_to'] = rawurlencode( $redirect );
 			}
 
 			$logout_url = add_query_arg( $args, FMWP()->common()->get_preset_page_link( 'login' ) );
@@ -71,7 +70,6 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 
 			return $logout_url;
 		}
-
 
 		/**
 		 * Redirects visitor to the login page with login
@@ -91,7 +89,6 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 			}
 		}
 
-
 		/**
 		 * Verifies username and password. Redirects visitor
 		 * to the login page with login empty status if
@@ -101,15 +98,15 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 * @param string $username
 		 * @param string $password
 		 *
-		 * @return \WP_Error
+		 * @return WP_Error
 		 */
 		public function verify_username_password( $user, $username, $password ) {
 			if ( isset( $_SERVER['HTTP_REFERER'] ) ) {
 				$postid = url_to_postid( $_SERVER['HTTP_REFERER'] );
 
-				if ( ! empty( $postid ) && $postid == FMWP()->common()->get_preset_page_id( 'login' ) ) {
-					if ( $user === null && ( $username == '' || $password == '' ) ) {
-						return new \WP_Error( 'authentication_failed', __( '<strong>ERROR</strong>: Invalid username, email address or incorrect password.' ) );
+				if ( ! empty( $postid ) && FMWP()->common()->get_preset_page_id( 'login' ) === $postid ) {
+					if ( null === $user && ( '' === $username || '' === $password ) ) {
+						return new WP_Error( 'authentication_failed', __( '<strong>ERROR</strong>: Invalid username, email address or incorrect password.' ) );
 					}
 				}
 			}
@@ -117,13 +114,16 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 			return $user;
 		}
 
-
 		/**
 		 *
 		 */
-		function custom_logout_handler() {
-			if ( FMWP()->is_core_page( 'login' ) ) {
-				if ( is_user_logged_in() && isset( $_GET['action'] ) && 'logout' == $_GET['action'] ) {
+		public function custom_logout_handler() {
+			if ( ! FMWP()->is_core_page( 'login' ) ) {
+				return;
+			}
+
+			if ( isset( $_GET['action'] ) && 'logout' === sanitize_key( $_GET['action'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- checking if logout here
+				if ( is_user_logged_in() ) {
 					check_admin_referer( 'log-out' );
 
 					$user = wp_get_current_user();
@@ -131,28 +131,29 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 					wp_logout();
 
 					if ( ! empty( $_REQUEST['redirect_to'] ) ) {
-						$redirect_to = $requested_redirect_to = esc_url_raw( $_REQUEST['redirect_to'] );
+						$redirect_to           = esc_url_raw( $_REQUEST['redirect_to'] );
+						$requested_redirect_to = $redirect_to;
 					} else {
 						$redirect_to           = 'wp-login.php?loggedout=true';
 						$requested_redirect_to = '';
 					}
 
 					/**
-					 * Filters the log out redirect URL.
+					 * Filters the log-out redirect URL.
 					 *
 					 * @since 4.2.0
 					 *
 					 * @param string  $redirect_to           The redirect destination URL.
 					 * @param string  $requested_redirect_to The requested redirect destination URL passed as a parameter.
-					 * @param \WP_User $user                  The WP_User object for the user that's logging out.
+					 * @param WP_User $user                  The WP_User object for the user that's logging out.
 					 */
 					$redirect_to = apply_filters( 'logout_redirect', $redirect_to, $requested_redirect_to, $user );
 					wp_safe_redirect( $redirect_to );
 					exit;
-				} elseif ( ! is_user_logged_in() && isset( $_GET['action'] ) && 'logout' == $_GET['action'] ) {
-					wp_safe_redirect( FMWP()->common()->get_preset_page_link( 'login' ) );
-					exit;
 				}
+
+				wp_safe_redirect( FMWP()->common()->get_preset_page_link( 'login' ) );
+				exit;
 			}
 		}
 	}

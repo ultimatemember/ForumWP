@@ -19,8 +19,8 @@ if ( ! defined( 'FMWP_PLUGIN' ) ) {
 	define( 'FMWP_PLUGIN', plugin_basename( __FILE__ ) );
 }
 
-require_once FMWP_PATH . 'includes/class-functions.php';
-require_once FMWP_PATH . 'includes/class-init.php';
+require_once FMWP_PATH . 'includes/class-fmwp-functions.php';
+require_once FMWP_PATH . 'includes/class-fmwp.php';
 
 $delete_options = FMWP()->options()->get( 'uninstall-delete-settings' );
 

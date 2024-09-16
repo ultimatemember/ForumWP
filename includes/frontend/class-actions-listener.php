@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
-
 
 	/**
 	 * Class Actions_Listener
@@ -19,7 +17,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 		/**
 		 * Actions_Listener constructor.
 		 */
-		function __construct() {
+		public function __construct() {
 			//filter edit/show profile handler
 			add_action( 'init', array( &$this, 'submit_form_handler' ) );
 		}
@@ -31,8 +29,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 		 *
 		 * @return bool
 		 */
-		function strong_pass( $candidate ) {
-
+		public function strong_pass( $candidate ) {
 			if ( strlen( $candidate ) < 8 ) {
 				return false;
 			}
@@ -56,8 +53,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 		 *
 		 * @since 2.0
 		 */
-		function submit_form_handler() {
-
+		public function submit_form_handler() {
 			if ( empty( $_POST['fmwp-action'] ) ) {
 				return;
 			}
@@ -68,8 +64,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 			}
 
 			switch ( $action ) {
-				case 'registration': {
-
+				case 'registration':
 					global $registration;
 
 					$registration = FMWP()->frontend()->forms( array( 'id' => 'fmwp-register' ) );
@@ -155,11 +150,9 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						wp_safe_redirect( $redirect );
 						exit;
 					}
-
 					break;
-				}
-				case 'edit-profile': {
 
+				case 'edit-profile':
 					global $edit_profile;
 
 					$edit_profile = FMWP()->frontend()->forms( array( 'id' => 'fmwp-edit-profile' ) );
@@ -231,8 +224,8 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					}
 
 					break;
-				}
-				case 'profile-notifications': {
+
+				case 'profile-notifications':
 					global $notifications_profile;
 
 					$notifications_profile = FMWP()->frontend()->forms( array( 'id' => 'fmwp-notifications-profile' ) );
@@ -273,9 +266,8 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						exit;
 					}
 					break;
-				}
-				case 'create-forum': {
 
+				case 'create-forum':
 					global $new_forum;
 
 					$new_forum = FMWP()->frontend()->forms( array( 'id' => 'fmwp-create-forum' ) );
@@ -331,9 +323,8 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						wp_safe_redirect( add_query_arg( array( 'fmwp-msg' => 'forum-created' ), FMWP()->get_current_url() ) );
 						exit;
 					}
-
 					break;
-				}
+
 			}
 		}
 	}

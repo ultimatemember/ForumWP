@@ -82,8 +82,8 @@ if ( ! function_exists( 'fmwp_check_dependencies' ) ) {
 				);
 
 			} else {
-				require_once 'includes/class-functions.php';
-				require_once 'includes/class-init.php';
+				require_once 'includes/class-fmwp-functions.php';
+				require_once 'includes/class-fmwp.php';
 
 				FMWP();
 			}
@@ -98,8 +98,8 @@ if ( ! function_exists( 'fmwp_activation' ) ) {
 	 * @return void
 	 */
 	function fmwp_activation() {
-		require_once 'includes/class-functions.php';
-		require_once 'includes/class-init.php';
+		require_once 'includes/class-fmwp-functions.php';
+		require_once 'includes/class-fmwp.php';
 
 		FMWP()->install()->activation();
 	}
@@ -111,8 +111,8 @@ if ( ! function_exists( 'fmwp_maybe_network_activation' ) ) {
 	 * @return void
 	 */
 	function fmwp_maybe_network_activation() {
-		require_once 'includes/class-functions.php';
-		require_once 'includes/class-init.php';
+		require_once 'includes/class-fmwp-functions.php';
+		require_once 'includes/class-fmwp.php';
 
 		FMWP()->install()->maybe_network_activation();
 	}

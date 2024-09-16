@@ -384,6 +384,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		 * @return array
 		 */
 		public function add_display_post_states( $post_states, $post ) {
+			// phpcs:disable WordPress.Security.NonceVerification -- just for displaying
 			if ( 'page' === $post->post_type ) {
 				foreach ( FMWP()->config()->get( 'core_pages' ) as $page_key => $page_value ) {
 					if ( absint( FMWP()->options()->get( $page_key . '_page' ) ) === $post->ID ) {
@@ -419,7 +420,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					}
 				}
 			}
-
+			// phpcs:enable WordPress.Security.NonceVerification -- just for displaying
 			return $post_states;
 		}
 
@@ -455,10 +456,10 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 		public function forum_columns_content( $column_name, $id ) {
 			switch ( $column_name ) {
 				case 'topics':
-					echo FMWP()->common()->forum()->get_statistics( $id, 'topics' );
+					echo wp_kses( FMWP()->common()->forum()->get_statistics( $id, 'topics' ), FMWP()->get_allowed_html( 'templates' ) );
 					break;
 				case 'replies':
-					echo FMWP()->common()->forum()->get_statistics( $id, 'posts' );
+					echo wp_kses( FMWP()->common()->forum()->get_statistics( $id, 'posts' ), FMWP()->get_allowed_html( 'templates' ) );
 					break;
 				case 'category':
 					$terms = wp_get_post_terms(
@@ -472,7 +473,7 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					);
 
 					if ( ! empty( $terms ) ) {
-						echo implode( ',', $terms );
+						echo wp_kses_post( implode( ',', $terms ) );
 					}
 					break;
 				case 'status':
@@ -488,12 +489,12 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 						}
 					}
 
-					echo $status;
+					echo esc_html( $status );
 					break;
 				case 'visibility':
 					$visibility = get_post_meta( $id, 'fmwp_visibility', true );
 					$visibility = ! empty( FMWP()->common()->forum()->visibilities[ $visibility ] ) ? FMWP()->common()->forum()->visibilities[ $visibility ] : $visibility;
-					echo $visibility;
+					echo esc_html( $visibility );
 					break;
 			}
 		}
@@ -597,24 +598,24 @@ if ( ! class_exists( 'fmwp\admin\Columns' ) ) {
 					$forum    = get_post( $forum_id );
 
 					if ( ! empty( $forum ) && ! is_wp_error( $forum ) ) {
-						echo $forum->post_title;
+						echo wp_kses_post( $forum->post_title );
 					}
 					break;
 				case 'type':
 					$type = get_post_meta( $id, 'fmwp_type', true );
 					$type = ! empty( FMWP()->common()->topic()->types[ $type ]['title'] ) ? FMWP()->common()->topic()->types[ $type ]['title'] : $type;
-					echo $type;
+					echo esc_html( $type );
 					break;
 				case 'status':
 					$post   = get_post( $id );
 					$status = ! empty( FMWP()->common()->topic()->statuses[ $post->post_status ] ) ? FMWP()->common()->topic()->statuses[ $post->post_status ] : $post->post_status;
-					echo $status;
+					echo esc_html( $status );
 					break;
 				case 'topic_tags':
 					$terms = FMWP()->common()->topic()->get_tags( $id, 'names' );
 
 					if ( ! empty( $terms ) ) {
-						echo implode( ',', $terms );
+						echo wp_kses_post( implode( ',', $terms ) );
 					}
 					break;
 			}
