@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-16T21:53:34+00:00\n"
+"POT-Creation-Date: 2024-09-16T22:40:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -39,7 +39,7 @@ msgstr ""
 #: includes/admin/class-columns.php:409
 #: includes/admin/class-columns.php:419
 #: includes/common/class-reply.php:755
-#: includes/common/class-topic.php:488
+#: includes/common/class-topic.php:471
 msgid "Reported"
 msgstr ""
 
@@ -48,7 +48,7 @@ msgstr ""
 #: includes/admin/class-columns.php:396
 #: includes/admin/class-columns.php:400
 #: includes/admin/class-columns.php:484
-#: includes/common/class-topic.php:247
+#: includes/common/class-topic.php:235
 #: templates/js/forum-row.php:41
 #: templates/single-forum-info.php:88
 #: templates/single-forum-info.php:105
@@ -60,7 +60,7 @@ msgstr ""
 #: includes/admin/class-columns.php:404
 #: includes/admin/class-columns.php:414
 #: includes/common/class-reply.php:750
-#: includes/common/class-topic.php:486
+#: includes/common/class-topic.php:469
 msgid "Spam"
 msgstr ""
 
@@ -386,13 +386,13 @@ msgstr ""
 
 #: includes/admin/class-settings.php:334
 #: includes/common/class-reply.php:112
-#: includes/common/class-topic.php:268
+#: includes/common/class-topic.php:256
 msgid "Newest to Oldest"
 msgstr ""
 
 #: includes/admin/class-settings.php:335
 #: includes/common/class-reply.php:111
-#: includes/common/class-topic.php:267
+#: includes/common/class-topic.php:255
 msgid "Oldest to Newest"
 msgstr ""
 
@@ -1282,8 +1282,8 @@ msgid "No Topics found in trash"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:221
-#: includes/common/class-topic.php:1103
-#: includes/common/class-topic.php:1110
+#: includes/common/class-topic.php:1066
+#: includes/common/class-topic.php:1073
 #: templates/js/reply-row.php:117
 #: templates/js/reply-row.php:132
 #: templates/topic.php:286
@@ -1463,29 +1463,29 @@ msgstr ""
 msgid "Ability to migration forums, topics and replies from bbPress"
 msgstr ""
 
-#: includes/common/class-forum.php:45
+#: includes/common/class-forum.php:40
 msgid "Public"
 msgstr ""
 
-#: includes/common/class-forum.php:46
+#: includes/common/class-forum.php:41
 msgid "Private"
 msgstr ""
 
-#: includes/common/class-forum.php:47
+#: includes/common/class-forum.php:42
 msgid "Hidden"
 msgstr ""
 
-#: includes/common/class-forum.php:156
+#: includes/common/class-forum.php:142
 msgid "Unlock forum"
 msgstr ""
 
-#: includes/common/class-forum.php:163
+#: includes/common/class-forum.php:149
 msgid "Lock forum"
 msgstr ""
 
-#: includes/common/class-forum.php:171
+#: includes/common/class-forum.php:157
 #: includes/common/class-reply.php:827
-#: includes/common/class-topic.php:566
+#: includes/common/class-topic.php:546
 msgid "Move to trash"
 msgstr ""
 
@@ -1503,13 +1503,13 @@ msgid "Reply To: %s"
 msgstr ""
 
 #: includes/common/class-reply.php:741
-#: includes/common/class-topic.php:218
-#: includes/common/class-topic.php:489
+#: includes/common/class-topic.php:206
+#: includes/common/class-topic.php:472
 msgid "Pending"
 msgstr ""
 
 #: includes/common/class-reply.php:745
-#: includes/common/class-topic.php:485
+#: includes/common/class-topic.php:468
 msgid "Trashed"
 msgstr ""
 
@@ -1518,12 +1518,12 @@ msgid "Edit reply"
 msgstr ""
 
 #: includes/common/class-reply.php:836
-#: includes/common/class-topic.php:575
+#: includes/common/class-topic.php:555
 msgid "Mark as spam"
 msgstr ""
 
 #: includes/common/class-reply.php:845
-#: includes/common/class-topic.php:584
+#: includes/common/class-topic.php:564
 msgid "Isn't spam"
 msgstr ""
 
@@ -1547,74 +1547,74 @@ msgstr ""
 msgid "Remove reply"
 msgstr ""
 
-#: includes/common/class-topic.php:217
+#: includes/common/class-topic.php:205
 msgid "Open"
 msgstr ""
 
-#: includes/common/class-topic.php:219
+#: includes/common/class-topic.php:207
 msgid "Trash"
 msgstr ""
 
-#: includes/common/class-topic.php:225
+#: includes/common/class-topic.php:213
 msgid "Normal"
 msgstr ""
 
-#: includes/common/class-topic.php:229
-#: includes/common/class-topic.php:251
+#: includes/common/class-topic.php:217
+#: includes/common/class-topic.php:239
 msgid "Pinned"
 msgstr ""
 
-#: includes/common/class-topic.php:233
-#: includes/common/class-topic.php:255
+#: includes/common/class-topic.php:221
+#: includes/common/class-topic.php:243
 msgid "Announcement"
 msgstr ""
 
-#: includes/common/class-topic.php:237
-#: includes/common/class-topic.php:259
+#: includes/common/class-topic.php:225
+#: includes/common/class-topic.php:247
 msgid "Global"
 msgstr ""
 
-#: includes/common/class-topic.php:269
+#: includes/common/class-topic.php:257
 msgid "Recently updated"
 msgstr ""
 
-#: includes/common/class-topic.php:270
+#: includes/common/class-topic.php:258
 msgid "Most views"
 msgstr ""
 
-#: includes/common/class-topic.php:521
+#: includes/common/class-topic.php:501
 msgid "Edit topic"
 msgstr ""
 
-#: includes/common/class-topic.php:530
+#: includes/common/class-topic.php:510
 msgid "Pin topic"
 msgstr ""
 
-#: includes/common/class-topic.php:539
+#: includes/common/class-topic.php:519
 msgid "Unpin topic"
 msgstr ""
 
-#: includes/common/class-topic.php:548
+#: includes/common/class-topic.php:528
 msgid "Lock topic"
 msgstr ""
 
-#: includes/common/class-topic.php:557
+#: includes/common/class-topic.php:537
 msgid "Unlock topic"
 msgstr ""
 
-#: includes/common/class-topic.php:594
+#: includes/common/class-topic.php:574
 msgid "Report topic"
 msgstr ""
 
-#: includes/common/class-topic.php:601
+#: includes/common/class-topic.php:581
 msgid "Un-report topic"
 msgstr ""
 
-#: includes/common/class-topic.php:611
+#: includes/common/class-topic.php:591
 msgid "Clear topic's reports"
 msgstr ""
 
-#: includes/common/class-topic.php:1110
+#: includes/common/class-topic.php:1073
 #: templates/js/reply-row.php:120
 #: templates/js/reply-row.php:135
 #: templates/topic.php:294
@@ -1622,7 +1622,7 @@ msgstr ""
 msgid "Login to reply to this topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1115
+#: includes/common/class-topic.php:1077
 #: templates/topic.php:287
 #: templates/topic.php:290
 #: templates/topic.php:348
