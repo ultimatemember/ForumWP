@@ -103,7 +103,6 @@ if ( post_password_required( $topic ) ) {
 
 		$topic_dropdown_items = FMWP()->common()->topic()->actions_list( $topic );
 		foreach ( $topic_dropdown_items as $key => &$value ) {
-//			$value = '<span data-topic_id="' . esc_attr( $fmwp_topic['id'] ) . '" class="' . esc_attr( $key ) . '">' . $value . '</span>';
 			$value = '<a href="#" data-topic_id="' . esc_attr( $fmwp_topic['id'] ) . '" class="' . esc_attr( $key ) . '">' . $value . '</a>';
 		}
 		unset( $value );
