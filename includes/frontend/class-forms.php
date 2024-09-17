@@ -19,21 +19,21 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 *
 		 * @since 1.0
 		 */
-		var $form_data;
+		private $form_data;
 
 		/**
 		 * @var string
 		 *
 		 * @since 1.0
 		 */
-		var $error_class = 'fmwp-form-error-row';
+		private $error_class = 'fmwp-form-error-row';
 
 		/**
 		 * @var array
 		 *
 		 * @since 1.0
 		 */
-		var $types = array(
+		private $types = array(
 			'text',
 			'email',
 			'url',
@@ -49,12 +49,12 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		/**
 		 * @var array
 		 */
-		var $errors = array();
+		private $errors = array();
 
 		/**
 		 * @var array
 		 */
-		var $notices = array();
+		private $notices = array();
 
 		/**
 		 * Forms constructor.
@@ -66,7 +66,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 				$this->form_data = $form_data;
 			}
 		}
-
 
 		/**
 		 * Set Form Data
@@ -82,17 +81,15 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return $this;
 		}
 
-
 		/**
 		 * Render form
 		 *
-		 *
-		 * @param bool $echo
+		 * @param bool $display
 		 * @return string
 		 *
 		 * @since 1.0
 		 */
-		public function display( $echo = true ) {
+		public function display( $display = true ) {
 			if ( empty( $this->form_data['fields'] ) && empty( $this->form_data['sections'] ) && empty( $this->form_data['hiddens'] ) ) {
 				return '';
 			}
@@ -145,7 +142,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 			if ( $this->has_notices() ) {
 				foreach ( $this->get_notices() as $notice ) { ?>
-					<span class="fmwp-frontend-form-notice"><?php echo $notice; ?></span>
+					<span class="fmwp-frontend-form-notice"><?php echo wp_kses( $notice, FMWP()->get_allowed_html( 'templates' ) ); ?></span>
 					<?php
 				}
 			}
@@ -153,7 +150,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			if ( $this->has_error( 'global' ) ) {
 				foreach ( $this->get_error( 'global' ) as $error ) {
 					?>
-					<span class="fmwp-frontend-form-error"><?php echo $error; ?></span>
+					<span class="fmwp-frontend-form-error"><?php echo wp_kses( $error, FMWP()->get_allowed_html( 'templates' ) ); ?></span>
 					<?php
 				}
 			}
@@ -164,12 +161,13 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 				?>
 
 				<form action="<?php echo esc_attr( $action ); ?>" method="<?php echo esc_attr( $method ); ?>"
+				<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped  -- already escaped above per data attribute ?>
 				name="<?php echo esc_attr( $name ); ?>" id="<?php echo esc_attr( $id ); ?>" class="fmwp-form" <?php echo $data_attr; ?>>
 
 				<?php
 			}
 
-			echo $fields . $hidden . '<div class="fmwp-form-buttons-section">' . $buttons . '</div>';
+			echo wp_kses( $fields . $hidden . '<div class="fmwp-form-buttons-section">' . $buttons . '</div>', FMWP()->get_allowed_html( 'templates' ) );
 			?>
 
 			</form>
@@ -178,14 +176,13 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 			remove_all_filters( 'fmwp_forms_move_form_tag' );
 
-			if ( $echo ) {
+			if ( $display ) {
 				ob_get_flush();
 				return '';
-			} else {
-				return ob_get_clean();
 			}
-		}
 
+			return ob_get_clean();
+		}
 
 		/**
 		 * Validate type of the field
@@ -197,9 +194,8 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		public function validate_type( $data ) {
-			return ( ! empty( $data['type'] ) && in_array( $data['type'], $this->types ) );
+			return ( ! empty( $data['type'] ) && in_array( $data['type'], $this->types, true ) );
 		}
-
 
 		/**
 		 * Get field value
@@ -211,12 +207,15 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		public function get_field_value( $field_data, $i = '' ) {
-			$default = isset( $field_data[ 'default' . $i ] ) ? $field_data[ 'default' . $i ] : '';
+			// phpcs:disable WordPress.Security.NonceVerification -- there is already verified
+			$default_index = 'default' . $i;
+			$default       = isset( $field_data[ $default_index ] ) ? $field_data[ $default_index ] : '';
 
-			if ( $field_data['type'] == 'checkbox' ) {
-				$value = ( isset( $field_data[ 'value' . $i ] ) && '' !== $field_data[ 'value' . $i ] ) ? $field_data[ 'value' . $i ] : $default;
+			$value_index = 'value' . $i;
+			if ( 'checkbox' === $field_data['type'] ) {
+				$value = ( isset( $field_data[ $value_index ] ) && '' !== $field_data[ $value_index ] ) ? $field_data[ $value_index ] : $default;
 			} else {
-				$value = isset( $field_data[ 'value' . $i ] ) ? $field_data[ 'value' . $i ] : $default;
+				$value = isset( $field_data[ $value_index ] ) ? $field_data[ $value_index ] : $default;
 			}
 
 			$name = isset( $field_data['name'] ) ? $field_data['name'] : $field_data['id'];
@@ -231,16 +230,16 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			if ( ! empty( $value ) ) {
 				if ( ! empty( $this->form_data['prefix_id'] ) ) {
 					if ( isset( $field_data['encode'] ) && ! isset( $_POST[ $this->form_data['prefix_id'] ][ $name ] ) ) {
-						$value = json_encode( $value, JSON_UNESCAPED_UNICODE );
+						$value = wp_json_encode( $value, JSON_UNESCAPED_UNICODE );
 					}
 				} elseif ( isset( $field_data['encode'] ) && ! isset( $_POST[ $name ] ) ) {
-						$value = json_encode( $value, JSON_UNESCAPED_UNICODE );
+					$value = wp_json_encode( $value, JSON_UNESCAPED_UNICODE );
 				}
 			}
 
 			return $value;
+			// phpcs:enable WordPress.Security.NonceVerification -- there is already verified
 		}
-
 
 		/**
 		 * Render form row
@@ -252,7 +251,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		public function render_form_row( $data ) {
-
 			if ( empty( $data['id'] ) ) {
 				return '';
 			}
@@ -279,17 +277,17 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			?>
 
 			<div class="<?php echo esc_attr( implode( ' ', $row_classes ) ); ?>">
-				<?php echo $this->render_field_label( $data ); ?>
+				<?php echo wp_kses( $this->render_field_label( $data ), FMWP()->get_allowed_html( 'templates' ) ); ?>
 
 				<span class="fmwp-form-field-content">
 
 					<?php
-					echo $field_html;
+					echo wp_kses( $field_html, FMWP()->get_allowed_html( 'templates' ) );
 
 					if ( $this->has_error( $data['id'] ) ) {
 						?>
 						<span class="fmwp-form-field-error">
-							<?php echo $this->get_error( $data['id'] ); ?>
+							<?php echo wp_kses( $this->get_error( $data['id'] ), FMWP()->get_allowed_html( 'templates' ) ); ?>
 						</span>
 					<?php } ?>
 
@@ -297,10 +295,8 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			</div>
 
 			<?php
-			$html = ob_get_clean();
-			return $html;
+			return ob_get_clean();
 		}
-
 
 		/**
 		 * Render form section
@@ -341,7 +337,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return $html;
 		}
 
-
 		/**
 		 * Render field label
 		 *
@@ -354,7 +349,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		public function render_label( $data ) {
 			return '<p>' . $data['label'] . '</p>';
 		}
-
 
 		/**
 		 * Render button
@@ -384,14 +378,13 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 			ob_start();
 			?>
-
+			<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped  -- already escaped above per data attribute ?>
 			<input type="<?php echo esc_attr( $type ); ?>" value="<?php echo esc_attr( $label ); ?>" <?php echo $data_attr; ?>
 					class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>" name="<?php echo esc_attr( $name ); ?>" />
 
 			<?php
 			return ob_get_clean();
 		}
-
 
 		/**
 		 * Render hidden field
@@ -420,15 +413,12 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			}
 
 			$name      = $id;
-			$name_attr = ' name="' . $name . '" ';
+			$name_attr = ' name="' . esc_attr( $name ) . '" ';
 
-			$value_attr = ' value="' . $value . '" ';
+			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
-			$html = "<input type=\"hidden\" $id_attr $name_attr $data_attr $value_attr />";
-
-			return $html;
+			return "<input type=\"hidden\" $id_attr $name_attr $data_attr $value_attr />";
 		}
-
 
 		/**
 		 * Render field label
@@ -444,7 +434,7 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 				return '';
 			}
 
-			if ( $data['type'] == 'label' ) {
+			if ( 'label' === $data['type'] ) {
 				return '';
 			}
 
@@ -462,7 +452,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return "<label $for_attr class=\"fmwp-form-row-label\">{$label}{$helptip}</label>";
 		}
 
-
 		/**
 		 * Render text field
 		 *
@@ -473,7 +462,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		public function render_text( $field_data ) {
-
 			if ( empty( $field_data['id'] ) ) {
 				return '';
 			}
@@ -506,11 +494,8 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
-			$html = "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required $disabled $readonly />";
-
-			return $html;
+			return "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required $disabled $readonly />";
 		}
-
 
 		/**
 		 * Render text field
@@ -560,12 +545,9 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 				$checked = checked( $value, true, false );
 			}
 
-			$html = "<input type=\"hidden\" $id_attr_hidden $name_attr value=\"0\" />
+			return "<input type=\"hidden\" $id_attr_hidden $name_attr value=\"0\" />
 			<input type=\"checkbox\" $id_attr $class_attr $name_attr $data_attr $value_attr $checked />";
-
-			return $html;
 		}
-
 
 		/**
 		 * Render email field
@@ -577,7 +559,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		public function render_email( $field_data ) {
-
 			if ( empty( $field_data['id'] ) ) {
 				return '';
 			}
@@ -608,11 +589,8 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
-			$html = "<input type=\"email\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
-
-			return $html;
+			return "<input type=\"email\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
 		}
-
 
 		/**
 		 * Render text field
@@ -624,7 +602,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		public function render_url( $field_data ) {
-
 			if ( empty( $field_data['id'] ) ) {
 				return '';
 			}
@@ -655,11 +632,8 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
-			$html = "<input type=\"url\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
-
-			return $html;
+			return "<input type=\"url\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
 		}
-
 
 		/**
 		 * Render password field
@@ -671,7 +645,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		public function render_password( $field_data ) {
-
 			if ( empty( $field_data['id'] ) ) {
 				return '';
 			}
@@ -702,11 +675,8 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
-			$html = "<input type=\"password\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
-
-			return $html;
+			return "<input type=\"password\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr $required />";
 		}
-
 
 		/**
 		 * Render dropdown field
@@ -718,7 +688,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		 * @since 1.0
 		 */
 		public function render_select( $field_data ) {
-
 			if ( empty( $field_data['id'] ) ) {
 				return '';
 			}
@@ -747,9 +716,9 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 			$name             = $field_data['id'];
 			$name             = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
-			$hidden_name_attr = ' name="' . $name . '" ';
-			$name             = $name . ( ! empty( $field_data['multi'] ) ? '[]' : '' );
-			$name_attr        = ' name="' . $name . '" ';
+			$hidden_name_attr = ' name="' . esc_attr( $name ) . '" ';
+			$name            .= ( ! empty( $field_data['multi'] ) ? '[]' : '' );
+			$name_attr        = ' name="' . esc_attr( $name ) . '" ';
 
 			$value = $this->get_field_value( $field_data );
 
@@ -762,9 +731,9 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 							$value = array();
 						}
 
-						$options .= '<option value="' . $key . '" ' . selected( in_array( $key, $value ), true, false ) . '>' . esc_html( $option ) . '</option>';
+						$options .= '<option value="' . $key . '" ' . selected( in_array( $key, $value, true ), true, false ) . '>' . esc_html( $option ) . '</option>';
 					} else {
-						$options .= '<option value="' . $key . '" ' . selected( (string) $key == $value, true, false ) . '>' . esc_html( $option ) . '</option>';
+						$options .= '<option value="' . $key . '" ' . selected( (string) $key === $value, true, false ) . '>' . esc_html( $option ) . '</option>';
 					}
 				}
 			}
@@ -773,11 +742,8 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			if ( ! empty( $multiple ) ) {
 				$hidden = "<input type=\"hidden\" $hidden_name_attr value=\"\" />";
 			}
-			$html = "$hidden<select $multiple $id_attr $name_attr $class_attr $data_attr>$options</select>";
-
-			return $html;
+			return "$hidden<select $multiple $id_attr $name_attr $class_attr $data_attr>$options</select>";
 		}
-
 
 		/**
 		 * Render WP Editor field
@@ -846,7 +812,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return $editor_contents;
 		}
 
-
 		/**
 		 * Render textarea field
 		 *
@@ -892,7 +857,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return $html;
 		}
 
-
 		/**
 		 * Remove unusable MCE button for FMWP WP Editors
 		 *
@@ -910,22 +874,20 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return $mce_buttons;
 		}
 
-
 		/**
 		 * @param string $field
 		 * @param string $text
 		 */
 		public function add_error( $field, $text ) {
-			if ( $field === 'global' ) {
+			if ( 'global' === $field ) {
 				if ( ! isset( $this->errors['global'] ) ) {
 					$this->errors['global'] = array();
 				}
 				$this->errors['global'][] = apply_filters( 'fmwp_form_global_error', $text );
 			} elseif ( ! isset( $this->errors[ $field ] ) ) {
-					$this->errors[ $field ] = apply_filters( 'fmwp_form_error', $text, $field );
+				$this->errors[ $field ] = apply_filters( 'fmwp_form_error', $text, $field );
 			}
 		}
-
 
 		/**
 		 * If a form has error
@@ -937,7 +899,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return ! empty( $this->errors[ $field ] ) || ! empty( $this->errors[ $field ] );
 		}
 
-
 		/**
 		 * If a form has errors
 		 *
@@ -947,14 +908,12 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return ! empty( $this->errors );
 		}
 
-
 		/**
 		 * Flush errors
 		 */
 		public function flush_errors() {
 			$this->errors = array();
 		}
-
 
 		/**
 		 * @param string $field
@@ -964,7 +923,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		public function get_errors( $field ) {
 			return ! empty( $this->errors[ $field ] ) ? $this->errors[ $field ] : array();
 		}
-
 
 		/**
 		 * Get a form error by a field key
@@ -979,7 +937,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return ! empty( $this->errors[ $field ] ) ? $this->errors[ $field ] : array();
 		}
 
-
 		/**
 		 * Add form notice
 		 *
@@ -990,7 +947,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		public function add_notice( $text, $key ) {
 			$this->notices[ $key ] = apply_filters( 'fmwp_form_notice', $text, $key );
 		}
-
 
 		/**
 		 * If a form has notices
@@ -1003,7 +959,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 			return ! empty( $this->notices );
 		}
 
-
 		/**
 		 * Flush notices
 		 *
@@ -1012,7 +967,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 		public function flush_notices() {
 			$this->notices = array();
 		}
-
 
 		/**
 		 * Get a form notices

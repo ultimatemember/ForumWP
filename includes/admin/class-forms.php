@@ -213,13 +213,12 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			return "<label $for_attr>$label $helptip</label>";
 		}
 
-
 		/**
 		 * @param $field_data
 		 *
 		 * @return bool|string
 		 */
-		function render_hidden( $field_data ) {
+		public function render_hidden( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return '';
@@ -251,11 +250,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . $value . '" ';
 
-			$html = "<input type=\"hidden\" $id_attr $class_attr $name_attr $data_attr $value_attr />";
-
-			return $html;
+			return "<input type=\"hidden\" $id_attr $class_attr $name_attr $data_attr $value_attr />";
 		}
-
 
 		/**
 		 * Render text field
@@ -264,7 +260,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 *
 		 * @return bool|string
 		 */
-		function render_text( $field_data ) {
+		public function render_text( $field_data ) {
 
 			if ( empty( $field_data['id'] ) ) {
 				return false;
@@ -295,11 +291,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
-			$html = "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr />";
-
-			return $html;
+			return "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr />";
 		}
-
 
 		/**
 		 * Render text field
@@ -308,8 +301,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 *
 		 * @return bool|string
 		 */
-		function render_icon_select( $field_data ) {
-
+		public function render_icon_select( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -337,11 +329,8 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' data-value="' . esc_attr( $value ) . '" ';
 
-			$html = "<select $id_attr $name_attr $class_attr $data_attr $value_attr></select>";
-
-			return $html;
+			return "<select $id_attr $name_attr $class_attr $data_attr $value_attr></select>";
 		}
-
 
 		/**
 		 * Render number field
@@ -350,8 +339,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 *
 		 * @return bool|string
 		 */
-		function render_number( $field_data ) {
-
+		public function render_number( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -381,19 +369,15 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . esc_attr( $value ) . '" ';
 
-			$html = "<input type=\"number\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr />";
-
-			return $html;
+			return "<input type=\"number\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr />";
 		}
-
 
 		/**
 		 * @param $field_data
 		 *
 		 * @return bool|string
 		 */
-		function render_color( $field_data ) {
-
+		public function render_color( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -424,19 +408,15 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' value="' . $value . '" ';
 
-			$html = "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr />";
-
-			return $html;
+			return "<input type=\"text\" $id_attr $class_attr $name_attr $data_attr $value_attr $placeholder_attr />";
 		}
-
 
 		/**
 		 * @param $field_data
 		 *
 		 * @return bool|string
 		 */
-		function render_textarea( $field_data ) {
-
+		public function render_textarea( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -465,9 +445,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 			$value = $this->get_field_value( $field_data );
 
-			$html = "<textarea $id_attr $class_attr $name_attr $data_attr $rows>$value</textarea>";
-
-			return $html;
+			return "<textarea $id_attr $class_attr $name_attr $data_attr $rows>$value</textarea>";
 		}
 
 
@@ -476,8 +454,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 *
 		 * @return bool|string
 		 */
-		function render_checkbox( $field_data ) {
-
+		public function render_checkbox( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -511,14 +488,12 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			return $html;
 		}
 
-
 		/**
 		 * @param $field_data
 		 *
 		 * @return bool|string
 		 */
-		function render_select( $field_data ) {
-
+		public function render_select( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -558,9 +533,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 							$value = array();
 						}
 
-						$options .= '<option value="' . $key . '" ' . selected( in_array( $key, $value ), true, false ) . '>' . esc_html( $option ) . '</option>';
+						$options .= '<option value="' . $key . '" ' . selected( in_array( $key, $value, true ), true, false ) . '>' . esc_html( $option ) . '</option>';
 					} else {
-						$options .= '<option value="' . $key . '" ' . selected( (string) $key == $value, true, false ) . '>' . esc_html( $option ) . '</option>';
+						$options .= '<option value="' . $key . '" ' . selected( (string) $key === $value, true, false ) . '>' . esc_html( $option ) . '</option>';
 					}
 				}
 			}
@@ -569,19 +544,16 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			if ( ! empty( $multiple ) ) {
 				$hidden = "<input type=\"hidden\" $hidden_name_attr value=\"\" />";
 			}
-			$html = "$hidden<select $multiple $id_attr $name_attr $class_attr $data_attr>$options</select>";
 
-			return $html;
+			return "$hidden<select $multiple $id_attr $name_attr $class_attr $data_attr>$options</select>";
 		}
-
 
 		/**
 		 * @param $field_data
 		 *
 		 * @return bool|string
 		 */
-		function render_multi_checkbox( $field_data ) {
-
+		public function render_multi_checkbox( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -612,7 +584,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 					$name_attr = ' name="' . $name . '[' . $k . ']" ';
 
 					$html .= "<label $for_attr>
-						<input type=\"checkbox\" " . checked( in_array( $k, $values ), true, false ) . "$id_attr $name_attr value=\"1\" $class_attr>
+						<input type=\"checkbox\" " . checked( in_array( $k, $values, true ), true, false ) . "$id_attr $name_attr value=\"1\" $class_attr>
 						<span>$title</span>
 					</label>";
 				}
@@ -624,14 +596,12 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			return $html;
 		}
 
-
 		/**
 		 * @param $field_data
 		 *
 		 * @return bool|string
 		 */
-		function render_media( $field_data ) {
-
+		public function render_media( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -675,7 +645,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 					"<input type=\"hidden\" class=\"fmwp-media-upload-data-thumbnail\" name=\"{$name}[thumbnail]\" id=\"{$id}_thumbnail\" value=\"$image_thumbnail\">" .
 					"<input type=\"hidden\" $class_attr name=\"{$name}[url]\" id=\"{$id}_url\" value=\"$image_url\" $data_attr>";
 
-			if ( ! isset( $field_data['preview'] ) || $field_data['preview'] !== false ) {
+			if ( ! isset( $field_data['preview'] ) || false !== $field_data['preview'] ) {
 				$html .= '<img src="' . $image_url . '" alt="" class="icon_preview"><div style="clear:both;"></div>';
 			}
 
@@ -683,19 +653,18 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 				$html .= '<input type="text" class="fmwp-media-upload-url" readonly value="' . $image_url . '" /><div style="clear:both;"></div>';
 			}
 
-			$html .= '<input type="button" class="fmwp-set-image button button-primary" value="' . __( 'Select', 'forumwp' ) . '" data-upload_frame="' . $upload_frame_title . '" />
-					<input type="button" class="fmwp-clear-image button" value="' . __( 'Clear', 'forumwp' ) . '" /></div>';
+			$html .= '<input type="button" class="fmwp-set-image button button-primary" value="' . esc_html__( 'Select', 'forumwp' ) . '" data-upload_frame="' . $upload_frame_title . '" />
+					<input type="button" class="fmwp-clear-image button" value="' . esc_html__( 'Clear', 'forumwp' ) . '" /></div>';
 
 			return $html;
 		}
-
 
 		/**
 		 * @param $field_data
 		 *
 		 * @return bool|string
 		 */
-		function render_email_template( $field_data ) {
+		public function render_email_template( $field_data ) {
 			if ( empty( $field_data['id'] ) ) {
 				return false;
 			}
@@ -705,15 +674,6 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$class  = ! empty( $field_data['class'] ) ? $field_data['class'] : '';
 			$class .= ! empty( $field_data['size'] ) ? $field_data['size'] : 'fmwp-long-field';
 
-			$data = array(
-				'field_id' => $field_data['id'],
-			);
-
-			$data_attr = '';
-			foreach ( $data as $key => $value ) {
-				$data_attr .= " data-{$key}=\"{$value}\" ";
-			}
-
 			$name = $field_data['id'];
 			$name = ! empty( $this->form_data['prefix_id'] ) ? $this->form_data['prefix_id'] . '[' . $name . ']' : $name;
 
@@ -722,7 +682,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			ob_start();
 			?>
 
-			<div class="email_template_wrapper" data-key="<?php echo $field_data['id']; ?>" style="position: relative;">
+			<div class="email_template_wrapper" data-key="<?php echo esc_attr( $field_data['id'] ); ?>" style="position: relative;">
 				<?php
 				wp_editor(
 					$value,
@@ -740,31 +700,26 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			</div>
 
 			<?php
-			$html = ob_get_clean();
-
-			return $html;
+			return ob_get_clean();
 		}
-
 
 		/**
 		 * @param $field_data
 		 *
 		 * @return mixed
 		 */
-		function render_info_text( $field_data ) {
+		public function render_info_text( $field_data ) {
 			return $field_data['value'];
 		}
 
-
 		/**
-		 * @param $field_data
+		 * @param array $field_data
 		 *
-		 * @return mixed
+		 * @return string
 		 */
-		function render_separator( $field_data ) {
+		public function render_separator( $field_data ) {
 			return $field_data['value'] . '<hr />';
 		}
-
 
 		/**
 		 * Get field value
@@ -773,19 +728,19 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 		 * @param string $i
 		 * @return string|array
 		 */
-		function get_field_value( $field_data, $i = '' ) {
-			$default = ( $field_data['type'] == 'multi_checkbox' ) ? array() : '';
-			$default = isset( $field_data[ 'default' . $i ] ) ? $field_data[ 'default' . $i ] : $default;
+		public function get_field_value( $field_data, $i = '' ) {
+			$default_index = 'default' . $i;
+			$default       = 'multi_checkbox' === $field_data['type'] ? array() : '';
+			$default       = isset( $field_data[ $default_index ] ) ? $field_data[ $default_index ] : $default;
 
-			if ( $field_data['type'] == 'checkbox' || $field_data['type'] == 'multi_checkbox' ) {
-				$value = ( isset( $field_data[ 'value' . $i ] ) && '' !== $field_data[ 'value' . $i ] ) ? $field_data[ 'value' . $i ] : $default;
+			$value_index = 'value' . $i;
+			if ( 'checkbox' === $field_data['type'] || 'multi_checkbox' === $field_data['type'] ) {
+				$value = ( isset( $field_data[ $value_index ] ) && '' !== $field_data[ $value_index ] ) ? $field_data[ $value_index ] : $default;
 			} else {
-				$value = isset( $field_data[ 'value' . $i ] ) ? $field_data[ 'value' . $i ] : $default;
+				$value = isset( $field_data[ $value_index ] ) ? $field_data[ $value_index ] : $default;
 			}
 
-			$value = is_string( $value ) ? stripslashes( $value ) : $value;
-
-			return $value;
+			return is_string( $value ) ? stripslashes( $value ) : $value;
 		}
 	}
 }
