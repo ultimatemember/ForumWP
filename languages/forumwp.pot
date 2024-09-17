@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-17T08:24:14+00:00\n"
+"POT-Creation-Date: 2024-09-17T08:49:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -168,19 +168,19 @@ msgid "Member"
 msgstr ""
 
 #: includes/admin/class-forms.php:208
-#: includes/frontend/class-forms.php:457
+#: includes/frontend/class-forms.php:447
 msgid "Required"
 msgstr ""
 
-#: includes/admin/class-forms.php:663
+#: includes/admin/class-forms.php:633
 msgid "Select media"
 msgstr ""
 
-#: includes/admin/class-forms.php:686
+#: includes/admin/class-forms.php:656
 msgid "Select"
 msgstr ""
 
-#: includes/admin/class-forms.php:687
+#: includes/admin/class-forms.php:657
 msgid "Clear"
 msgstr ""
 
@@ -1714,7 +1714,7 @@ msgstr ""
 msgid "Invalid visibility"
 msgstr ""
 
-#: includes/frontend/class-forms.php:373
+#: includes/frontend/class-forms.php:367
 msgid "Submit"
 msgstr ""
 
