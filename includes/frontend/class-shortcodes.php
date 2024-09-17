@@ -27,22 +27,22 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		/**
 		 * @var bool
 		 */
-		var $login_popup_loaded = false;
+		private $login_popup_loaded = false;
 
 		/**
 		 * @var array
 		 */
-		var $preloader_styles = array();
+		private $preloader_styles = array();
 
 		/**
 		 * @var null
 		 */
-		var $forum_category_request;
+		private $forum_category_request;
 
 		/**
 		 * @var null
 		 */
-		var $topic_tag_request;
+		private $topic_tag_request;
 
 		/**
 		 * Shortcodes constructor.
@@ -69,12 +69,12 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			add_shortcode( 'fmwp_user_replies', array( &$this, 'user_replies' ) );
 			add_shortcode( 'fmwp_user_edit', array( &$this, 'user_edit' ) );
 
-			add_filter( 'body_class', array( &$this, 'body_class' ), 0, 1 );
+			add_filter( 'body_class', array( &$this, 'body_class' ), 0 );
 			/**
 			 * Handlers for single topic/forum templates
 			 */
 			add_filter( 'single_template', array( &$this, 'cpt_template' ) );
-			add_filter( 'request', array( &$this, 'taxonomy_template' ), 10, 1 );
+			add_filter( 'request', array( &$this, 'taxonomy_template' ) );
 		}
 
 		/**
