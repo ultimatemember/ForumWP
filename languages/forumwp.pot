@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-17T20:29:40+00:00\n"
+"POT-Creation-Date: 2024-09-17T20:32:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -1244,10 +1244,10 @@ msgstr ""
 #: includes/common/class-topic.php:1078
 #: templates/js/reply-row.php:117
 #: templates/js/reply-row.php:132
-#: templates/topic.php:287
-#: templates/topic.php:295
-#: templates/topic.php:348
-#: templates/topic.php:356
+#: templates/topic.php:286
+#: templates/topic.php:294
+#: templates/topic.php:347
+#: templates/topic.php:355
 msgid "Reply"
 msgstr ""
 
@@ -1575,16 +1575,16 @@ msgstr ""
 #: includes/common/class-topic.php:1078
 #: templates/js/reply-row.php:120
 #: templates/js/reply-row.php:135
-#: templates/topic.php:295
-#: templates/topic.php:356
+#: templates/topic.php:294
+#: templates/topic.php:355
 msgid "Login to reply to this topic"
 msgstr ""
 
 #: includes/common/class-topic.php:1082
-#: templates/topic.php:288
-#: templates/topic.php:291
-#: templates/topic.php:349
-#: templates/topic.php:352
+#: templates/topic.php:287
+#: templates/topic.php:290
+#: templates/topic.php:348
+#: templates/topic.php:351
 msgid "This topic is closed to new replies"
 msgstr ""
 
@@ -1796,8 +1796,8 @@ msgstr ""
 #: templates/archive-topic.php:109
 #: templates/forum.php:100
 #: templates/forum.php:128
-#: templates/topic.php:310
-#: templates/topic.php:325
+#: templates/topic.php:309
+#: templates/topic.php:324
 msgid "Sort:"
 msgstr ""
 
@@ -1832,7 +1832,7 @@ msgstr ""
 #: templates/js/forum-row.php:92
 #: templates/js/reply-row.php:82
 #: templates/js/topic-row.php:104
-#: templates/topic.php:265
+#: templates/topic.php:264
 msgid "More Actions"
 msgstr ""
 
@@ -2057,26 +2057,26 @@ msgid "Topic tags"
 msgstr ""
 
 #. translators: %s is the class attribute
-#: templates/topic.php:126
+#: templates/topic.php:125
 msgid "Please <a href=\"#\" class=\"%s\" title=\"Login to view\" data-fmwp_popup_title=\"Login to view topic\">login</a> to view this topic"
 msgstr ""
 
 #. translators: %s is a total replies count
-#: templates/topic.php:161
+#: templates/topic.php:160
 msgid "<span id=\"fmwp-replies-total\">%s</span> reply"
 msgid_plural "<span id=\"fmwp-replies-total\">%s</span> replies"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is a total topics count
-#: templates/topic.php:171
+#: templates/topic.php:170
 msgid "<span id=\"fmwp-views-total\">%s</span> view"
 msgid_plural "<span id=\"fmwp-views-total\">%s</span> views"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s is the user display name.
-#: templates/topic.php:221
+#: templates/topic.php:220
 msgid "%s Profile"
 msgstr ""
 
