@@ -164,12 +164,11 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$edit_profile->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
 					}
 
-					if ( empty( $_POST['user_id'] ) ) {
+					if ( ! is_user_logged_in() ) {
 						$edit_profile->add_error( 'global', __( 'Empty User', 'forumwp' ) );
 					}
 
-					$user_id = absint( $_POST['user_id'] );
-
+					$user_id       = get_current_user_id();
 					$previous_data = get_userdata( $user_id );
 
 					if ( empty( $_POST['user_email'] ) ) {
