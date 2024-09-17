@@ -4,8 +4,8 @@ Plugin URI: https://wordpress.org/plugins/forumwp/
 Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
-Requires at least: 5.0
-Tested up to: 6.5
+Requires at least: 5.5
+Tested up to: 6.6
 Stable tag: 2.1.0
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
@@ -61,11 +61,13 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.0: May 22, 2024 =
+= 2.1.0: September 18, 2024 =
 
 * Added: Email notifications tab to the user Account page
 * Added: Template versioning
 * Added: `wp_safe_redirect()` function using
+* Fixed: CVE-2024-8428 security vulnerability
+* Fixed: Supporting WordPress Code Standards
 * Fixed: Typo e-mail to email
 * Fixed: UI styling, fixed for attribute for label, Changed field label text
 * Fixed: Shortcode issues
@@ -184,3 +186,8 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 = 1.0.0: July 15, 2019 =
 
 * Initial Release
+
+== Upgrade Notice ==
+
+= 2.1.0 =
+This version fixes a security related bug. Upgrade immediately.
