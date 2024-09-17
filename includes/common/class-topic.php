@@ -316,7 +316,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					'soso.com'      => 'sosospider',
 					'Yandex'        => 'yandex',
 				);
-				$useragent    = isset( $_SERVER['HTTP_USER_AGENT'] ) ? $_SERVER['HTTP_USER_AGENT'] : '';
+				$useragent    = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
 				foreach ( $bots as $lookfor ) {
 					if ( ! empty( $useragent ) && ( false !== stripos( $useragent, $lookfor ) ) ) {
 						$should_count = false;
@@ -325,9 +325,13 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 
 				if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-					$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
+					$views = maybe_unserialize( wp_unslash( $_COOKIE['fmwp_topic_views'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array_map below
+					if ( ! is_array( $views ) ) {
+						$views = array();
+					}
+					$views = array_map( 'absint', $views );
 
-					if ( is_array( $views ) && in_array( $id, $views, true ) ) {
+					if ( in_array( $id, $views, true ) ) {
 						$should_count = false;
 					}
 				}
@@ -355,13 +359,14 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				if ( is_singular( 'fmwp_topic' ) ) {
 					$views = array();
 					if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-						$views = maybe_unserialize( $_COOKIE['fmwp_topic_views'] );
+						$views = maybe_unserialize( wp_unslash( $_COOKIE['fmwp_topic_views'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array_map below
 					}
-
-					if ( is_array( $views ) ) {
-						$views[] = $post->ID;
-						$views   = array_unique( $views );
+					if ( ! is_array( $views ) ) {
+						$views = array();
 					}
+					$views   = array_map( 'absint', $views );
+					$views[] = $post->ID;
+					$views   = array_unique( $views );
 
 					setcookie( 'fmwp_topic_views', maybe_serialize( $views ), time() + YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
 				}

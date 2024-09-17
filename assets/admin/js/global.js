@@ -17,7 +17,8 @@ jQuery( document ).ready( function() {
 		});
 	});
 
-	jQuery(document).on('click','.fmwp-admin-notice.is-dismissible .button-secondary.fmwp_secondary_dismiss',function(){
+	jQuery(document).on('click','.fmwp-admin-notice.is-dismissible .button-secondary.fmwp_secondary_dismiss',function(e){
+		e.preventDefault();
 		var parent = jQuery(this).parents('.is-dismissible');
 		parent.find('button.notice-dismiss').trigger('click');
 	});

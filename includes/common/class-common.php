@@ -312,10 +312,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			}
 
 			if ( in_array( 0, $this->users_mentioned, true ) ) {
-				$all_link = '<a data-mention="all" href="javascript:void(0)" class="fmwp-link fmwp-mention-link fmwp-mention-all">' . esc_html__( 'All', 'forumwp' ) . '</a>';
+				$all_link = '<a data-mention="all" href="#" class="fmwp-link fmwp-mention-link fmwp-mention-all">' . esc_html__( 'All', 'forumwp' ) . '</a>';
 				$content  = str_replace( '@all', $all_link, $content );
 
-				$everyone_link = '<a data-mention="all" href="javascript:void(0)" class="fmwp-link fmwp-mention-link fmwp-mention-all">' . esc_html__( 'Everyone', 'forumwp' ) . '</a>';
+				$everyone_link = '<a data-mention="all" href="#" class="fmwp-link fmwp-mention-link fmwp-mention-all">' . esc_html__( 'Everyone', 'forumwp' ) . '</a>';
 				$content       = str_replace( '@everyone', $everyone_link, $content );
 
 			}

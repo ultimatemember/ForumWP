@@ -36,7 +36,11 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 			// Use WP native function for fill $_SERVER variables by correct values.
 			wp_fix_server_vars();
 
-			$page_url = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
+			$page_url = '';
+			if ( ! empty( $_SERVER['HTTP_HOST'] ) ) {
+				$page_url = ( is_ssl() ? 'https://' : 'http://' ) . wp_unslash( $_SERVER['HTTP_HOST'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- HTTP_HOST ok
+			}
+			$page_url .= ! empty( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- REQUEST_URI ok
 
 			if ( true === $no_query_params ) {
 				$page_url = strtok( $page_url, '?' );

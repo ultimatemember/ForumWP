@@ -59,16 +59,12 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 * @return string
 		 */
 		public function logout_url( $logout_url, $redirect ) {
-
 			$args = array( 'action' => 'logout' );
 			if ( ! empty( $redirect ) ) {
 				$args['redirect_to'] = rawurlencode( $redirect );
 			}
 
-			$logout_url = add_query_arg( $args, FMWP()->common()->get_preset_page_link( 'login' ) );
-			$logout_url = wp_nonce_url( $logout_url, 'log-out' );
-
-			return $logout_url;
+			return wp_nonce_url( add_query_arg( $args, FMWP()->common()->get_preset_page_link( 'login' ) ), 'log-out' );
 		}
 
 		/**
@@ -78,15 +74,20 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 * @return void
 		 */
 		public function login_failed() {
-			if ( isset( $_SERVER['HTTP_REFERER'] ) ) {
-				$postid = url_to_postid( $_SERVER['HTTP_REFERER'] );
-
-				if ( ! empty( $postid ) && FMWP()->common()->get_preset_page_id( 'login' ) === absint( $postid ) ) {
-					$logout_link = add_query_arg( array( 'login' => 'failed' ), FMWP()->common()->get_preset_page_link( 'login' ) );
-					wp_safe_redirect( $logout_link );
-					exit;
-				}
+			$ref = wp_get_raw_referer();
+			if ( ! $ref ) {
+				return;
 			}
+
+			$postid = url_to_postid( $ref );
+
+			if ( empty( $postid ) || FMWP()->common()->get_preset_page_id( 'login' ) !== $postid ) {
+				return;
+			}
+
+			$logout_link = add_query_arg( array( 'login' => 'failed' ), FMWP()->common()->get_preset_page_link( 'login' ) );
+			wp_safe_redirect( $logout_link );
+			exit;
 		}
 
 		/**
@@ -101,14 +102,19 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 * @return WP_Error
 		 */
 		public function verify_username_password( $user, $username, $password ) {
-			if ( isset( $_SERVER['HTTP_REFERER'] ) ) {
-				$postid = url_to_postid( $_SERVER['HTTP_REFERER'] );
+			$ref = wp_get_raw_referer();
+			if ( ! $ref ) {
+				return $user;
+			}
 
-				if ( ! empty( $postid ) && FMWP()->common()->get_preset_page_id( 'login' ) === $postid ) {
-					if ( null === $user && ( '' === $username || '' === $password ) ) {
-						return new WP_Error( 'authentication_failed', __( '<strong>ERROR</strong>: Invalid username, email address or incorrect password.' ) );
-					}
-				}
+			$postid = url_to_postid( $ref );
+
+			if ( empty( $postid ) || FMWP()->common()->get_preset_page_id( 'login' ) !== $postid ) {
+				return $user;
+			}
+
+			if ( null === $user && ( '' === $username || '' === $password ) ) {
+				return new WP_Error( 'authentication_failed', __( '<strong>ERROR</strong>: Invalid username, email address or incorrect password.' ) );
 			}
 
 			return $user;
@@ -131,7 +137,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 					wp_logout();
 
 					if ( ! empty( $_REQUEST['redirect_to'] ) ) {
-						$redirect_to           = esc_url_raw( $_REQUEST['redirect_to'] );
+						$redirect_to           = esc_url_raw( wp_unslash( $_REQUEST['redirect_to'] ) );
 						$requested_redirect_to = $redirect_to;
 					} else {
 						$redirect_to           = 'wp-login.php?loggedout=true';

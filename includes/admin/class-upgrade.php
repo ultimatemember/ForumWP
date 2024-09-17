@@ -337,16 +337,14 @@ if ( ! class_exists( 'fmwp\admin\Upgrade' ) ) {
 		 *
 		 */
 		public function ajax_run_package() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( $_REQUEST['nonce'], 'fmwp-backend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-backend-nonce', 'nonce' );
 
 			if ( empty( $_POST['pack'] ) ) {
 				exit;
 			}
 
 			ob_start();
-			include_once $this->packages_dir . sanitize_text_field( $_POST['pack'] ) . DIRECTORY_SEPARATOR . 'init.php';
+			include_once $this->packages_dir . sanitize_text_field( wp_unslash( $_POST['pack'] ) ) . DIRECTORY_SEPARATOR . 'init.php';
 			ob_get_flush();
 			exit;
 		}

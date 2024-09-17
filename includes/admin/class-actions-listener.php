@@ -53,8 +53,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			}
 
 			do_action( 'fmwp_settings_before_save' );
-
-			$settings = apply_filters( 'fmwp_change_settings_before_save', $_POST['fmwp_options'] );
+			$settings = apply_filters( 'fmwp_change_settings_before_save', $_POST['fmwp_options'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- sanitized below in sanitize.
 
 			$settings = FMWP()->options()->sanitize( $settings );
 
@@ -169,11 +168,11 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 					case 'clear_reports':
 						if ( ! empty( $_GET['post_id'] ) ) {
 							$post_id = absint( $_GET['post_id'] );
-							if ( wp_verify_nonce( $_GET['_wpnonce'], 'fmwp_clear_reports' . $post_id ) ) {
-								FMWP()->reports()->clear( $post_id );
-								wp_safe_redirect( remove_query_arg( array( '_wpnonce', 'post_id', 'fmwp_adm_action' ) ) );
-								exit;
-							}
+							check_admin_referer( 'fmwp_clear_reports' . $post_id );
+
+							FMWP()->reports()->clear( $post_id );
+							wp_safe_redirect( remove_query_arg( array( '_wpnonce', 'post_id', 'fmwp_adm_action' ) ) );
+							exit;
 						}
 
 						break;

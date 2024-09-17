@@ -136,11 +136,6 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 				return;
 			}
 
-			// validate nonce
-			if ( ! isset( $_POST['fmwp_forum_save_metabox_nonce'] ) || ! wp_verify_nonce( $_POST['fmwp_forum_save_metabox_nonce'], basename( __FILE__ ) ) ) {
-				return;
-			}
-
 			// validate post type
 			if ( 'fmwp_forum' !== $post->post_type ) {
 				return;
@@ -157,7 +152,14 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 				return;
 			}
 
+			if ( empty( $_POST['fmwp_metadata'] ) ) {
+				return;
+			}
+
+			check_admin_referer( basename( __FILE__ ), 'fmwp_forum_save_metabox_nonce' );
+
 			//save metadata
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- sanitized below in sanitize.
 			foreach ( $_POST['fmwp_metadata'] as $k => $v ) {
 				if ( false !== strpos( $k, 'fmwp_' ) ) {
 					switch ( $k ) {
@@ -192,11 +194,6 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 				return;
 			}
 
-			// validate nonce
-			if ( ! isset( $_POST['fmwp_topic_save_metabox_nonce'] ) || ! wp_verify_nonce( $_POST['fmwp_topic_save_metabox_nonce'], basename( __FILE__ ) ) ) {
-				return;
-			}
-
 			// validate post type
 			if ( 'fmwp_topic' !== $post->post_type ) {
 				return;
@@ -213,7 +210,14 @@ if ( ! class_exists( 'fmwp\admin\Metabox' ) ) {
 				return;
 			}
 
+			if ( empty( $_POST['fmwp_metadata'] ) ) {
+				return;
+			}
+
+			check_admin_referer( basename( __FILE__ ), 'fmwp_topic_save_metabox_nonce' );
+
 			//save metadata
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- sanitized below in sanitize.
 			foreach ( $_POST['fmwp_metadata'] as $k => $v ) {
 				if ( false !== strpos( $k, 'fmwp_' ) ) {
 

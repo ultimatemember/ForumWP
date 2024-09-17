@@ -1,6 +1,7 @@
 jQuery( document ).ready( function($) {
 
-	$( document.body ).on( 'click', '.fmwp-login-to-action', function() {
+	$( document.body ).on( 'click', '.fmwp-login-to-action', function(e) {
+		e.preventDefault();
 		$(this).tipsy('hide');
 		$('#fmwp-popup-overlay').show();
 		var header = $('#fmwp-login-popup-wrapper .fmwp-popup-header');

@@ -209,7 +209,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 					<?php esc_html_e( 'Create Pages', 'forumwp' ); ?>
 				</a>
 				&nbsp;
-				<a href="javascript:void(0);" class="button-secondary fmwp_secondary_dismiss">
+				<a href="#" class="button-secondary fmwp_secondary_dismiss">
 					<?php esc_html_e( 'No thanks', 'forumwp' ); ?>
 				</a>
 			</p>

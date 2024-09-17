@@ -11,6 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery -- single time migration
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching -- single time migration
+
 	/**
 	 * Class Init
 	 *
@@ -383,7 +386,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 *
 		 */
 		public function fmwp_run_migration_forums_bbpress() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-backend-nonce' ) ) {
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'fmwp-backend-nonce' ) ) {
 				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
 			}
 
@@ -547,7 +550,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 *
 		 */
 		public function fmwp_run_migration_topics_bbpress() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-backend-nonce' ) ) {
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'fmwp-backend-nonce' ) ) {
 				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
 			}
 
@@ -704,7 +707,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 *
 		 */
 		public function fmwp_run_migration_topic_tags_bbpress() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-backend-nonce' ) ) {
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'fmwp-backend-nonce' ) ) {
 				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
 			}
 
@@ -769,7 +772,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 *
 		 */
 		public function fmwp_run_migration_replies_bbpress() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-backend-nonce' ) ) {
+			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ), 'fmwp-backend-nonce' ) ) {
 				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
 			}
 

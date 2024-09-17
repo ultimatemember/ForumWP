@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<div class="fmwp-dropdown" data-element=".fmwp-forum-category-actions-dropdown" data-trigger="click">
 									<ul>
 										<# _.each( category.dropdown_actions, function( title, key, list ) { #>
-											<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+											<li><a href="#" class="{{{key}}}">{{{title}}}</a></li>
 										<# }); #>
 									</ul>
 								</div>

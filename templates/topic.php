@@ -103,7 +103,8 @@ if ( post_password_required( $topic ) ) {
 
 		$topic_dropdown_items = FMWP()->common()->topic()->actions_list( $topic );
 		foreach ( $topic_dropdown_items as $key => &$value ) {
-			$value = '<a href="javascript:void(0);" class="' . esc_attr( $key ) . '">' . $value . '</a>';
+//			$value = '<span data-topic_id="' . esc_attr( $fmwp_topic['id'] ) . '" class="' . esc_attr( $key ) . '">' . $value . '</span>';
+			$value = '<a href="#" data-topic_id="' . esc_attr( $fmwp_topic['id'] ) . '" class="' . esc_attr( $key ) . '">' . $value . '</a>';
 		}
 		unset( $value );
 	}
@@ -122,7 +123,7 @@ if ( post_password_required( $topic ) ) {
 		<?php
 		if ( 'public' !== $visibility && ! is_user_logged_in() ) {
 			// translators: %s is the class attribute
-			echo wp_kses( sprintf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view topic">login</a> to view this topic', 'forumwp' ), $unlogged_class ), FMWP()->get_allowed_html( 'templates' ) );
+			echo wp_kses( sprintf( __( 'Please <a href="#" class="%s" title="Login to view" data-fmwp_popup_title="Login to view topic">login</a> to view this topic', 'forumwp' ), $unlogged_class ), FMWP()->get_allowed_html( 'templates' ) );
 		} else {
 			// phpcs:disable WordPress.Security.NonceVerification
 			if ( ! empty( $_GET['fmwp-msg'] ) ) {

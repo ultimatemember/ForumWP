@@ -7,6 +7,8 @@
  * Author: ForumWP
  * Text Domain: forumwp
  * Domain Path: /languages
+ * Requires at least: 5.5
+ * Requires PHP: 7.0
  *
  * @package FMWP
  */

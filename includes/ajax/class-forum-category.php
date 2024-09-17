@@ -18,13 +18,11 @@ if ( ! class_exists( 'fmwp\ajax\Forum_Category' ) ) {
 		 * Get categories list
 		 */
 		public function get_list() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
 			$child_offset = ! empty( $_POST['child_offset'] ) ? (int) $_POST['child_offset'] : 0;
 			$offset       = ! empty( $_POST['offset'] ) ? (int) $_POST['offset'] : 0;
-			$search       = ! empty( $_POST['search'] ) ? sanitize_text_field( $_POST['search'] ) : '';
+			$search       = ! empty( $_POST['search'] ) ? sanitize_text_field( wp_unslash( $_POST['search'] ) ) : '';
 
 			$skip_parent = false;
 			if ( ! empty( $child_offset ) ) {

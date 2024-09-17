@@ -1,4 +1,4 @@
-﻿=== ForumWP – Forum & Discussion Board Plugin ===
+﻿=== ForumWP – Forum & Discussion Board ===
 Author URI: https://forumwpplugin.com/
 Plugin URI: https://wordpress.org/plugins/forumwp/
 Contributors: ultimatemember, nsinelnikov

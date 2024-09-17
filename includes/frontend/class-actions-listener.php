@@ -71,14 +71,14 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 					$registration->flush_errors();
 
-					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-registration' ) ) {
+					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fmwp-registration' ) ) {
 						$registration->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
 					}
 
 					if ( empty( $_POST['user_login'] ) ) {
 						$registration->add_error( 'user_login', __( 'Login is empty', 'forumwp' ) );
 					}
-					$user_login = sanitize_user( $_POST['user_login'] );
+					$user_login = sanitize_user( wp_unslash( $_POST['user_login'] ) );
 					if ( username_exists( $user_login ) ) {
 						$registration->add_error( 'user_login', __( 'A user with this username already exists', 'forumwp' ) );
 					}
@@ -86,7 +86,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					if ( empty( $_POST['user_email'] ) ) {
 						$registration->add_error( 'user_email', __( 'Email is empty', 'forumwp' ) );
 					}
-					$user_email = sanitize_email( trim( $_POST['user_email'] ) );
+					$user_email = sanitize_email( wp_unslash( $_POST['user_email'] ) );
 					if ( ! is_email( $user_email ) ) {
 						$registration->add_error( 'user_email', __( 'Email is invalid', 'forumwp' ) );
 					}
@@ -100,8 +100,8 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					if ( empty( $_POST['user_pass2'] ) ) {
 						$registration->add_error( 'user_pass2', __( 'Please confirm the password', 'forumwp' ) );
 					}
-					$user_pass  = trim( $_POST['user_pass'] );
-					$user_pass2 = trim( $_POST['user_pass2'] );
+					$user_pass  = trim( $_POST['user_pass'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- don't sanitize pass
+					$user_pass2 = trim( $_POST['user_pass2'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- don't sanitize pass
 
 					if ( ! $this->strong_pass( $user_pass ) ) {
 						$registration->add_error( 'user_pass', __( 'Your password must contain at least one lowercase letter, one capital letter and one number and be at least 8 characters', 'forumwp' ) );
@@ -118,8 +118,8 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 							'user_login' => $user_login,
 							'user_pass'  => $user_pass,
 							'user_email' => $user_email,
-							'first_name' => ! empty( $_POST['first_name'] ) ? sanitize_text_field( $_POST['first_name'] ) : '',
-							'last_name'  => ! empty( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last_name'] ) : '',
+							'first_name' => ! empty( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['first_name'] ) ) : '',
+							'last_name'  => ! empty( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['last_name'] ) ) : '',
 							'role'       => FMWP()->options()->get( 'default_role' ),
 						);
 						$userdata = apply_filters( 'fmwp_onsubmit_registration_args', $userdata, $registration );
@@ -144,7 +144,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						}
 
 						if ( ! empty( $_POST['redirect_to'] ) ) {
-							$redirect = esc_url_raw( $_POST['redirect_to'] );
+							$redirect = esc_url_raw( wp_unslash( $_POST['redirect_to'] ) );
 						}
 
 						wp_safe_redirect( $redirect );
@@ -160,7 +160,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					$edit_profile->flush_errors();
 					$edit_profile->flush_notices();
 
-					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-edit-profile' ) ) {
+					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fmwp-edit-profile' ) ) {
 						$edit_profile->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
 					}
 
@@ -174,7 +174,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					if ( empty( $_POST['user_email'] ) ) {
 						$edit_profile->add_error( 'user_email', __( 'Empty Email', 'forumwp' ) );
 					}
-					$user_email = sanitize_email( trim( $_POST['user_email'] ) );
+					$user_email = sanitize_email( wp_unslash( $_POST['user_email'] ) );
 					if ( ! is_email( $user_email ) ) {
 						$edit_profile->add_error( 'user_email', __( 'Invalid email', 'forumwp' ) );
 					}
@@ -184,7 +184,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 					$filter_url = false;
 					if ( ! empty( $_POST['user_url'] ) ) {
-						$filter_url = filter_var( $_POST['user_url'], FILTER_VALIDATE_URL );
+						$filter_url = filter_var( wp_unslash( $_POST['user_url'] ), FILTER_VALIDATE_URL );
 					}
 
 					if ( ! empty( $_POST['user_url'] ) && false === $filter_url ) {
@@ -194,8 +194,8 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					do_action( 'fmwp_before_submit_profile', $edit_profile );
 
 					if ( ! $edit_profile->has_errors() ) {
-						$first_name   = ! empty( $_POST['first_name'] ) ? sanitize_text_field( trim( $_POST['first_name'] ) ) : '';
-						$last_name    = ! empty( $_POST['last_name'] ) ? sanitize_text_field( trim( $_POST['last_name'] ) ) : '';
+						$first_name   = ! empty( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['first_name'] ) ) : '';
+						$last_name    = ! empty( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['last_name'] ) ) : '';
 						$display_name = $first_name . ' ' . $last_name;
 						$display_name = empty( $display_name ) ? $previous_data->user_login : $display_name;
 
@@ -206,7 +206,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 							'last_name'    => $last_name,
 							'user_url'     => $filter_url ? $filter_url : '',
 							'display_name' => $display_name,
-							'description'  => sanitize_textarea_field( trim( $_POST['description'] ) ),
+							'description'  => ! empty( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : '',
 						);
 
 						$userdata = apply_filters( 'fmwp_onsubmit_profile_args', $userdata, $edit_profile );
@@ -232,7 +232,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					$notifications_profile->flush_errors();
 					$notifications_profile->flush_notices();
 
-					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-profile-notifications' ) ) {
+					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fmwp-profile-notifications' ) ) {
 						$notifications_profile->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
 					}
 
@@ -240,10 +240,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$notifications_profile->add_error( 'global', __( 'Empty User', 'forumwp' ) );
 					}
 
-					$user_id = absint( $_POST['user_id'] );
-					if ( get_current_user_id() !== $user_id ) {
-						$notifications_profile->add_error( 'global', __( 'Invalid User. Security issue.', 'forumwp' ) );
-					}
+					$user_id = get_current_user_id();
 
 					if ( ! $notifications_profile->has_errors() ) {
 						$globally_enabled_emails = FMWP()->common()->mail()->get_public_emails();
@@ -274,7 +271,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					$new_forum->flush_errors();
 					$new_forum->flush_notices();
 
-					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'fmwp-create-forum' ) ) {
+					if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'fmwp-create-forum' ) ) {
 						$new_forum->add_error( 'global', __( 'Security issue, Please try again', 'forumwp' ) );
 					}
 
@@ -286,7 +283,7 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 						$new_forum->add_error( 'global', __( 'Invalid data', 'forumwp' ) );
 					}
 
-					$request = $_POST['fmwp-forum'];
+					$request = $_POST['fmwp-forum']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- sanitized below in sanitize.
 
 					if ( empty( $request['title'] ) ) {
 						$new_forum->add_error( 'title', __( 'Name is required', 'forumwp' ) );
@@ -303,12 +300,11 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 					do_action( 'fmwp_before_submit_create_forum', $new_forum );
 
 					if ( ! $new_forum->has_errors() ) {
-
 						$data = array(
-							'title'      => sanitize_text_field( $request['title'] ),
-							'content'    => wp_kses_post( $request['content'] ),
-							'categories' => sanitize_text_field( $request['categories'] ),
-							'visibility' => sanitize_key( $request['visibility'] ),
+							'title'      => sanitize_text_field( wp_unslash( $request['title'] ) ),
+							'content'    => wp_kses_post( wp_unslash( $request['content'] ) ),
+							'categories' => sanitize_text_field( wp_unslash( $request['categories'] ) ),
+							'visibility' => sanitize_key( wp_unslash( $request['visibility'] ) ),
 						);
 
 						$data = apply_filters( 'fmwp_onsubmit_create_forum_args', $data, $new_forum );

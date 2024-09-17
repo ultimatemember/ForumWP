@@ -220,9 +220,9 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 
 			$name = isset( $field_data['name'] ) ? $field_data['name'] : $field_data['id'];
 			if ( ! empty( $this->form_data['prefix_id'] ) ) {
-				$value = isset( $_POST[ $this->form_data['prefix_id'] ][ $name ] ) ? $_POST[ $this->form_data['prefix_id'] ][ $name ] : $value;
+				$value = isset( $_POST[ $this->form_data['prefix_id'] ][ $name ] ) ? sanitize_text_field( wp_unslash( $_POST[ $this->form_data['prefix_id'] ][ $name ] ) ) : $value;
 			} else {
-				$value = isset( $_POST[ $name ] ) ? $_POST[ $name ] : $value;
+				$value = isset( $_POST[ $name ] ) ? sanitize_text_field( wp_unslash( $_POST[ $name ] ) ) : $value;
 			}
 
 			$value = is_string( $value ) ? stripslashes( $value ) : $value;

@@ -101,12 +101,19 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 			global $submenu, $pagenow;
 			// phpcs:disable WordPress.Security.NonceVerification
 			if ( isset( $submenu['forumwp'] ) ) {
-				if ( isset( $_GET['post_type'] ) && ( 'fmwp_forum' === $_GET['post_type'] || 'fmwp_topic' === $_GET['post_type'] || 'fmwp_reply' === $_GET['post_type'] ) ) {
-					add_filter( 'parent_file', array( &$this, 'change_parent_file' ), 200 );
+				if ( isset( $_GET['post_type'] ) ) {
+					$post_type = sanitize_key( $_GET['post_type'] );
+					if ( in_array( $post_type, array( 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ), true ) ) {
+						add_filter( 'parent_file', array( &$this, 'change_parent_file' ), 200 );
+					}
 				}
 
-				if ( 'post.php' === $pagenow && ( isset( $_GET['post'] ) && ( 'fmwp_forum' === get_post_type( $_GET['post'] ) || 'fmwp_topic' === get_post_type( $_GET['post'] ) || 'fmwp_reply' === get_post_type( $_GET['post'] ) ) ) ) {
-					add_filter( 'parent_file', array( &$this, 'change_parent_file' ), 200 );
+				if ( isset( $_GET['post'] ) ) {
+					$post      = absint( $_GET['post'] );
+					$post_type = get_post_type( $post );
+					if ( 'post.php' === $pagenow && in_array( $post_type, array( 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ), true ) ) {
+						add_filter( 'parent_file', array( &$this, 'change_parent_file' ), 200 );
+					}
 				}
 
 				add_filter( 'submenu_file', array( &$this, 'change_submenu_file' ), 200, 2 );
@@ -181,8 +188,8 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 			global $pagenow;
 			// phpcs:disable WordPress.Security.NonceVerification
 			if ( 'admin.php' === $pagenow && isset( $_GET['page'] ) && 'forumwp-settings' === $_GET['page'] ) {
-				$current_tab    = empty( $_GET['tab'] ) ? '' : sanitize_key( urldecode( $_GET['tab'] ) );
-				$current_subtab = empty( $_GET['section'] ) ? '' : sanitize_key( urldecode( $_GET['section'] ) );
+				$current_tab    = empty( $_GET['tab'] ) ? '' : sanitize_key( wp_unslash( $_GET['tab'] ) );
+				$current_subtab = empty( $_GET['section'] ) ? '' : sanitize_key( wp_unslash( $_GET['section'] ) );
 
 				$settings_struct = FMWP()->admin()->settings()->get_settings( $current_tab, $current_subtab );
 				$custom_section  = FMWP()->admin()->settings()->section_is_custom( $current_tab, $current_subtab );
@@ -193,12 +200,12 @@ if ( ! class_exists( 'fmwp\admin\Menu' ) ) {
 				}
 
 				// remove extra query arg for Email list table
-				$email_key           = empty( $_GET['email'] ) ? '' : sanitize_key( urldecode( $_GET['email'] ) );
+				$email_key           = empty( $_GET['email'] ) ? '' : sanitize_key( wp_unslash( $_GET['email'] ) );
 				$email_notifications = FMWP()->config()->get( 'email_notifications' );
 
 				if ( empty( $email_key ) || empty( $email_notifications[ $email_key ] ) ) {
-					if ( ! empty( $_GET['_wp_http_referer'] ) ) {
-						wp_safe_redirect( remove_query_arg( array( '_wp_http_referer', '_wpnonce' ), wp_unslash( $_SERVER['REQUEST_URI'] ) ) );
+					if ( ! empty( $_GET['_wp_http_referer'] ) && isset( $_SERVER['REQUEST_URI'] ) ) {
+						wp_safe_redirect( remove_query_arg( array( '_wp_http_referer', '_wpnonce' ), wp_unslash( $_SERVER['REQUEST_URI'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- REQUEST_URI ok
 						exit;
 					}
 				}

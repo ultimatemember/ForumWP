@@ -112,9 +112,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		 * Get forums for the list
 		 */
 		public function get_forums() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
 			$response = array(
 				'actions' => false,
@@ -125,7 +123,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				'post_type'      => 'fmwp_forum',
 				'post_status'    => FMWP()->common()->forum()->post_status,
 				'posts_per_page' => FMWP()->options()->get_variable( 'forums_per_page' ),
-				'paged'          => absint( $_REQUEST['page'] ),
+				'paged'          => ! empty( $_REQUEST['page'] ) ? absint( $_REQUEST['page'] ) : 1,
 			);
 
 			$query_args['meta_query'] = array(
@@ -141,7 +139,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			}
 
 			if ( ! empty( $_POST['search'] ) ) {
-				$query_args['s'] = sanitize_text_field( $_POST['search'] );
+				$query_args['s'] = sanitize_text_field( wp_unslash( $_POST['search'] ) );
 			}
 
 			if ( ! empty( $_POST['category'] ) ) {
@@ -206,9 +204,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		 *
 		 */
 		public function trash() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
 			if ( empty( $_POST['forum_id'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
@@ -239,9 +235,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		 *
 		 */
 		public function lock() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
 			if ( empty( $_POST['forum_id'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
@@ -268,9 +262,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		 *
 		 */
 		public function unlock() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
 			if ( empty( $_POST['forum_id'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );

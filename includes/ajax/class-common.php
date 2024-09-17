@@ -118,7 +118,7 @@ if ( ! class_exists( 'fmwp\ajax\Common' ) ) {
 		 * @since 1.0
 		 */
 		public function check_nonce( $action = false ) {
-			$nonce  = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( $_REQUEST['nonce'] ) : '';
+			$nonce  = isset( $_REQUEST['nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['nonce'] ) ) : '';
 			$action = empty( $action ) ? 'fmwp-common-nonce' : $action;
 
 			if ( ! wp_verify_nonce( $nonce, $action ) ) {

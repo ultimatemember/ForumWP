@@ -25,7 +25,9 @@ require_once FMWP_PATH . 'includes/class-fmwp.php';
 $delete_options = FMWP()->options()->get( 'uninstall-delete-settings' );
 
 if ( ! empty( $delete_options ) ) {
-
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery -- single time uninstall
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.NoCaching -- single time uninstall
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.SchemaChange -- single time uninstall
 	global $wpdb;
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}fmwp_reports" );
 

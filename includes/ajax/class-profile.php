@@ -18,9 +18,7 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 		 *
 		 */
 		public function get_tab_content() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
 			if ( empty( $_POST['tab'] ) ) {
 				wp_send_json_error( __( 'Invalid Tab', 'forumwp' ) );
@@ -53,9 +51,7 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 		 *
 		 */
 		public function get_profile_topics() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
 			if ( empty( $_POST['user_id'] ) ) {
 				wp_send_json_error( __( 'Invalid User', 'forumwp' ) );
@@ -86,9 +82,7 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 		 *
 		 */
 		public function get_profile_replies() {
-			if ( empty( $_REQUEST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( $_REQUEST['nonce'] ), 'fmwp-frontend-nonce' ) ) {
-				wp_send_json_error( __( 'Wrong AJAX Nonce', 'forumwp' ) );
-			}
+			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
 			if ( empty( $_POST['user_id'] ) ) {
 				wp_send_json_error( __( 'Invalid User', 'forumwp' ) );

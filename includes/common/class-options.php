@@ -103,17 +103,17 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 			foreach ( $settings as $key => &$value ) {
 				switch ( $key ) {
 					default:
-						$value = apply_filters( 'fmwp_sanitize_option_value', sanitize_text_field( $value ), $value, $key );
+						$value = apply_filters( 'fmwp_sanitize_option_value', sanitize_text_field( wp_unslash( $value ) ), $value, $key );
 						break;
 					case 'default_role':
 					case 'default_forums_order':
 					case 'default_topics_order':
 					case 'reply_delete':
-						$value = sanitize_key( $value );
+						$value = sanitize_key( wp_unslash( $value ) );
 						break;
 					case 'login_redirect':
 					case 'register_redirect':
-						$value = esc_url_raw( $value );
+						$value = esc_url_raw( wp_unslash( $value ) );
 						break;
 					case 'forum_categories':
 					case 'topic_tags':
@@ -134,11 +134,11 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 					case 'default_forums_template':
 					case 'default_topics_template':
 					case 'mail_from':
-						$value = sanitize_text_field( $value );
+						$value = sanitize_text_field( wp_unslash( $value ) );
 						break;
 					case 'admin_email':
 					case 'mail_from_addr':
-						$value = sanitize_email( $value );
+						$value = sanitize_email( wp_unslash( $value ) );
 						break;
 				}
 			}

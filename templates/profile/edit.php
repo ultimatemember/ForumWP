@@ -26,15 +26,15 @@ if ( empty( $user_id ) ) {
 
 	} else {
 		// phpcs:disable WordPress.Security.NonceVerification
-		$login      = ! empty( $_POST['user_login'] ) ? sanitize_user( $_POST['user_login'] ) : $user->user_login;
-		$email      = ! empty( $_POST['user_email'] ) ? sanitize_email( $_POST['user_email'] ) : $user->user_email;
-		$first_name = ! empty( $_POST['first_name'] ) ? sanitize_text_field( $_POST['first_name'] ) : $user->first_name;
-		$last_name  = ! empty( $_POST['last_name'] ) ? sanitize_text_field( $_POST['last_name'] ) : $user->last_name;
+		$login      = ! empty( $_POST['user_login'] ) ? sanitize_user( wp_unslash( $_POST['user_login'] ) ) : $user->user_login;
+		$email      = ! empty( $_POST['user_email'] ) ? sanitize_email( wp_unslash( $_POST['user_email'] ) ) : $user->user_email;
+		$first_name = ! empty( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( $_POST['first_name'] ) ) : $user->first_name;
+		$last_name  = ! empty( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( $_POST['last_name'] ) ) : $user->last_name;
 
-		$url = ! empty( $_POST['user_url'] ) ? filter_var( $_POST['user_url'], FILTER_VALIDATE_URL ) : $user->user_url;
+		$url = ! empty( $_POST['user_url'] ) ? filter_var( wp_unslash( $_POST['user_url'] ), FILTER_VALIDATE_URL ) : $user->user_url;
 		$url = false === $url ? $user->user_url : $url;
 
-		$user_description = ! empty( $_POST['description'] ) ? sanitize_textarea_field( $_POST['description'] ) : $user->description;
+		$user_description = ! empty( $_POST['description'] ) ? sanitize_textarea_field( wp_unslash( $_POST['description'] ) ) : $user->description;
 		// phpcs:enable WordPress.Security.NonceVerification
 
 		FMWP()->get_template_part(

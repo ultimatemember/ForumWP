@@ -84,7 +84,7 @@ $show_title  = isset( $fmwp_js_reply_row['show_title'] ) ? $fmwp_js_reply_row['s
 									<div class="fmwp-dropdown" data-element=".fmwp-reply-top-actions-dropdown" data-trigger="click">
 										<ul>
 											<# _.each( <?php echo esc_js( $item ); ?>.dropdown_actions, function( title, key, list ) { #>
-												<li><a href="javascript:void(0);" class="{{{key}}}">{{{title}}}</a></li>
+												<li><a href="#" class="{{{key}}}">{{{title}}}</a></li>
 											<# }); #>
 										</ul>
 									</div>

@@ -116,6 +116,10 @@
             },
 
             itemHandler: function (e) {
+				let attrHref = $(e.currentTarget).attr('href');
+				if ( '#' === attrHref ) {
+                	e.preventDefault();
+				}
                 e.stopPropagation();
 
                 /* trigger 'click' in the original menu */
@@ -127,7 +131,7 @@
             },
 
             triggerHandler: function (e) {
-                e.stopPropagation();
+				e.stopPropagation();
 
                 self.$element = $(e.currentTarget);
 

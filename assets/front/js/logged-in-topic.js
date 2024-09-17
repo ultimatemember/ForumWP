@@ -1,6 +1,5 @@
 jQuery( document ).ready( function($) {
 
-
 	$( document.body ).on( 'click', '.fmwp-edit-topic', function(e) {
 		e.preventDefault();
 

@@ -68,7 +68,7 @@ if ( post_password_required( $forum ) ) {
 		<?php
 		if ( 'public' !== $visibility && ! is_user_logged_in() ) {
 			// translators: %s is the class attribute
-			echo wp_kses( sprintf( __( 'Please <a href="javascript:void(0);" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class ), FMWP()->get_allowed_html( 'templates' ) );
+			echo wp_kses( sprintf( __( 'Please <a href="#" class="%s" title="Login to view" data-fmwp_popup_title="Login to view forum">login</a> to view this forum', 'forumwp' ), $unlogged_class ), FMWP()->get_allowed_html( 'templates' ) );
 		} else {
 			// phpcs:disable WordPress.Security.NonceVerification -- needed only for display data
 			if ( ! empty( $_GET['fmwp-msg'] ) ) {

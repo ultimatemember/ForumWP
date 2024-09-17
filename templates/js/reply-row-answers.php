@@ -23,7 +23,7 @@ if ( $active ) {
 <# if ( <?php echo esc_js( $item ); ?>.has_children ) { #>
 	<# if ( <?php echo esc_js( $item ); ?>.answers.length > 0 ) { #>
 		<span class="fmwp-reply-avatars">
-			<a href="javascript:void(0);" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ); ?>" class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
+			<a href="#" title="<?php esc_attr_e( 'Show all replies', 'forumwp' ); ?>" class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
 				<span class="fmwp-replies-count">{{{<?php echo esc_js( $item ); ?>.total_replies}}}</span>
 				<# if ( <?php echo esc_js( $item ); ?>.total_replies == 1 ) { #>
 					<?php esc_html_e( 'reply', 'forumwp' ); ?>
