@@ -24,13 +24,11 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		 * @return array
 		 */
 		public function prepare_content( $content, $post_type ) {
-			$post_content   = trim( $content );
+			$post_content   = $content;
 			$origin_content = $post_content;
 
 			if ( $post_content ) {
-				$safe_content = $this->sanitize_content( $post_content );
-
-				$safe_content = FMWP()->common()->mention_links( $safe_content, array( 'post_type' => $post_type ) );
+				$safe_content = FMWP()->common()->mention_links( $post_content, array( 'post_type' => $post_type ) );
 
 				// shared a link
 				$post_content = FMWP()->parse_embed( $safe_content );
@@ -116,9 +114,9 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		 */
 		public function sanitize_content( $content ) {
 			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-				$content = stripslashes( $content );
+				$content = wp_unslash( $content );
 			} else {
-				$content = wp_kses( $content, 'post' );
+				$content = wp_kses( wp_unslash( $content ), 'post' );
 			}
 
 			return $content;

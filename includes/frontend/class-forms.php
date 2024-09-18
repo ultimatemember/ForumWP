@@ -225,8 +225,6 @@ if ( ! class_exists( 'fmwp\frontend\Forms' ) ) {
 				$value = isset( $_POST[ $name ] ) ? sanitize_text_field( wp_unslash( $_POST[ $name ] ) ) : $value;
 			}
 
-			$value = is_string( $value ) ? stripslashes( $value ) : $value;
-
 			if ( ! empty( $value ) ) {
 				if ( ! empty( $this->form_data['prefix_id'] ) ) {
 					if ( isset( $field_data['encode'] ) && ! isset( $_POST[ $this->form_data['prefix_id'] ][ $name ] ) ) {

@@ -420,16 +420,22 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( sprintf( __( 'You cannot create topics faster than %s seconds', 'forumwp' ), $topic_delay ) );
 			}
 
+			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+				$request_content = wp_kses( wp_unslash( $request['content'] ), FMWP()->get_allowed_html( 'templates' ) );
+			} else {
+				$request_content = wp_kses_post( wp_unslash( $request['content'] ) );
+			}
+
 			$args = array(
 				'forum_id' => $forum_id,
-				'title'    => sanitize_text_field( $request['title'] ),
-				'content'  => wp_kses_post( $request['content'] ),
+				'title'    => sanitize_text_field( wp_unslash( $request['title'] ) ),
+				'content'  => $request_content,
 				'type'     => 'normal',
 				'status'   => 'open',
 			);
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$args['tags'] = ! empty( $request['tags'] ) ? sanitize_text_field( $request['tags'] ) : array();
+				$args['tags'] = ! empty( $request['tags'] ) ? sanitize_text_field( wp_unslash( $request['tags'] ) ) : array();
 			}
 
 			$args = apply_filters( 'fmwp_ajax_create_topic_args', $args, $request );
@@ -488,14 +494,20 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
+			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+				$request_content = wp_kses( wp_unslash( $topic_data['content'] ), FMWP()->get_allowed_html( 'templates' ) );
+			} else {
+				$request_content = wp_kses_post( wp_unslash( $topic_data['content'] ) );
+			}
+
 			$args = array(
 				'topic_id' => $topic_id,
-				'title'    => sanitize_text_field( $topic_data['title'] ),
-				'content'  => wp_kses_post( $topic_data['content'] ),
+				'title'    => sanitize_text_field( wp_unslash( $topic_data['title'] ) ),
+				'content'  => $request_content,
 			);
 
 			if ( FMWP()->options()->get( 'topic_tags' ) ) {
-				$args['tags'] = ! empty( $topic_data['tags'] ) ? sanitize_text_field( $topic_data['tags'] ) : array();
+				$args['tags'] = ! empty( $topic_data['tags'] ) ? sanitize_text_field( wp_unslash( $topic_data['tags'] ) ) : array();
 			}
 
 			$args = apply_filters( 'fmwp_ajax_edit_topic_args', $args, $topic_data );

@@ -90,7 +90,7 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 			}
 
 			$template = $settings['fmwp_email_template'];
-			$content  = stripslashes( $settings[ $template ] );
+			$content  = wp_unslash( $settings[ $template ] );
 
 			$theme_template_path = FMWP()->common()->mail()->get_template_file( 'theme', $template );
 

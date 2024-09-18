@@ -483,10 +483,16 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( sprintf( __( 'You cannot leave replies faster than %s seconds', 'forumwp' ), $reply_delay ) );
 			}
 
+			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+				$request_content = wp_kses( wp_unslash( $reply_data['content'] ), FMWP()->get_allowed_html( 'templates' ) );
+			} else {
+				$request_content = wp_kses_post( wp_unslash( $reply_data['content'] ) );
+			}
+
 			$args = array(
 				'forum_id' => $forum_id,
 				'topic_id' => $topic_id,
-				'content'  => wp_kses_post( $reply_data['content'] ),
+				'content'  => $request_content,
 			);
 
 			if ( ! empty( $reply_data['parent_id'] ) ) {
@@ -579,9 +585,15 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
+			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+				$request_content = wp_kses( wp_unslash( $reply_data['content'] ), FMWP()->get_allowed_html( 'templates' ) );
+			} else {
+				$request_content = wp_kses_post( wp_unslash( $reply_data['content'] ) );
+			}
+
 			$args = array(
 				'reply_id' => $reply_id,
-				'content'  => wp_kses_post( $reply_data['content'] ),
+				'content'  => $request_content,
 			);
 
 			if ( ! FMWP()->common()->reply()->edit( $args ) ) {

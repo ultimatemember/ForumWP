@@ -740,7 +740,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 				$value = isset( $field_data[ $value_index ] ) ? $field_data[ $value_index ] : $default;
 			}
 
-			return is_string( $value ) ? stripslashes( $value ) : $value;
+			return $value;
 		}
 	}
 }
