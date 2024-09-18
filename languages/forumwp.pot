@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-17T20:32:31+00:00\n"
+"POT-Creation-Date: 2024-09-18T09:50:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -850,7 +850,7 @@ msgstr ""
 #: includes/ajax/class-topic.php:748
 #: includes/ajax/class-topic.php:784
 #: includes/ajax/class-topic.php:818
-#: includes/frontend/class-actions-listener.php:283
+#: includes/frontend/class-actions-listener.php:290
 msgid "Invalid data"
 msgstr ""
 
@@ -1589,9 +1589,9 @@ msgid "This topic is closed to new replies"
 msgstr ""
 
 #: includes/frontend/class-actions-listener.php:75
-#: includes/frontend/class-actions-listener.php:164
-#: includes/frontend/class-actions-listener.php:236
-#: includes/frontend/class-actions-listener.php:275
+#: includes/frontend/class-actions-listener.php:171
+#: includes/frontend/class-actions-listener.php:243
+#: includes/frontend/class-actions-listener.php:282
 msgid "Security issue, Please try again"
 msgstr ""
 
@@ -1631,40 +1631,40 @@ msgstr ""
 msgid "Sorry, passwords do not match!"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:168
-#: includes/frontend/class-actions-listener.php:240
+#: includes/frontend/class-actions-listener.php:175
+#: includes/frontend/class-actions-listener.php:247
 msgid "Empty User"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:175
+#: includes/frontend/class-actions-listener.php:182
 msgid "Empty Email"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:179
+#: includes/frontend/class-actions-listener.php:186
 msgid "Invalid email"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:182
+#: includes/frontend/class-actions-listener.php:189
 msgid "Email already exists"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:191
+#: includes/frontend/class-actions-listener.php:198
 msgid "Invalid user URL"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:279
+#: includes/frontend/class-actions-listener.php:286
 msgid "You do not have capability to create forums"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:289
+#: includes/frontend/class-actions-listener.php:296
 msgid "Name is required"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:293
+#: includes/frontend/class-actions-listener.php:300
 msgid "Description is required"
 msgstr ""
 
-#: includes/frontend/class-actions-listener.php:297
+#: includes/frontend/class-actions-listener.php:304
 msgid "Invalid visibility"
 msgstr ""
 
