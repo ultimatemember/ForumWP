@@ -147,6 +147,13 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 							$redirect = esc_url_raw( wp_unslash( $_POST['redirect_to'] ) );
 						}
 
+						add_filter(
+							'wp_safe_redirect_fallback',
+							static function () {
+								return FMWP()->common()->get_preset_page_link( 'profile' );
+							}
+						);
+
 						wp_safe_redirect( $redirect );
 						exit;
 					}

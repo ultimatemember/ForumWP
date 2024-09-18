@@ -30,6 +30,30 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 
 			add_filter( 'authenticate', array( &$this, 'verify_username_password' ), 1, 3 );
 			add_action( 'template_redirect', array( &$this, 'custom_logout_handler' ), 1 );
+
+			add_filter( 'login_redirect', array( &$this, 'add_fallback_url' ) );
+		}
+
+		public function add_fallback_url( $redirect_to ) {
+			$ref = wp_get_raw_referer();
+			if ( ! $ref ) {
+				return $redirect_to;
+			}
+
+			$postid = url_to_postid( $ref );
+
+			if ( empty( $postid ) || FMWP()->common()->get_preset_page_id( 'login' ) !== $postid ) {
+				return $redirect_to;
+			}
+
+			add_filter(
+				'wp_safe_redirect_fallback',
+				static function () {
+					return FMWP()->common()->get_preset_page_link( 'profile' );
+				}
+			);
+
+			return $redirect_to;
 		}
 
 		/**
@@ -45,6 +69,13 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 			$redirect_url = add_query_arg( array( 'logout' => 'success' ), $baseurl );
 
 			$redirect_url = apply_filters( 'fmwp_logout_redirect_url', $redirect_url, $baseurl );
+
+			add_filter(
+				'wp_safe_redirect_fallback',
+				static function () {
+					return FMWP()->common()->get_preset_page_link( 'login' );
+				}
+			);
 
 			wp_safe_redirect( $redirect_url );
 			exit;
