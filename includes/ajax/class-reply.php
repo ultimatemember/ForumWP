@@ -483,10 +483,14 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( sprintf( __( 'You cannot leave replies faster than %s seconds', 'forumwp' ), $reply_delay ) );
 			}
 
+			$reply_data['content'] = html_entity_decode( $reply_data['content'] ); // required because WP_Editor send encoded content.
+			preg_match('/^<p>(.*?)<\/p>$/', $reply_data['content'], $match );
+			$reply_data['content'] = $match[1]; // required because WP_Editor send content wrapped to <p></p>
+
 			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-				$request_content = wp_kses( wp_unslash( $reply_data['content'] ), FMWP()->get_allowed_html( 'templates' ) );
-			} else {
 				$request_content = wp_kses_post( wp_unslash( $reply_data['content'] ) );
+			} else {
+				$request_content = sanitize_textarea_field( wp_unslash( $reply_data['content'] ) );
 			}
 
 			$args = array(
@@ -585,10 +589,14 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
+			$reply_data['content'] = html_entity_decode( $reply_data['content'] ); // required because WP_Editor send encoded content.
+			preg_match('/^<p>(.*?)<\/p>$/', $reply_data['content'], $match );
+			$reply_data['content'] = $match[1]; // required because WP_Editor send content wrapped to <p></p>
+
 			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-				$request_content = wp_kses( wp_unslash( $reply_data['content'] ), FMWP()->get_allowed_html( 'templates' ) );
-			} else {
 				$request_content = wp_kses_post( wp_unslash( $reply_data['content'] ) );
+			} else {
+				$request_content = sanitize_textarea_field( wp_unslash( $reply_data['content'] ) );
 			}
 
 			$args = array(

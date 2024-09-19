@@ -27,10 +27,16 @@ if ( ! class_exists( 'fmwp\ajax\Post' ) ) {
 			if ( isset( $_REQUEST['action'] ) ) {
 				$content = '';
 
+				// phpcs:disable WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- need to prepare variable after WP_Editor
+				$_REQUEST['content'] = html_entity_decode( $_REQUEST['content'] ); // required because WP_Editor send encoded content.
+				preg_match('/^<p>(.*?)<\/p>$/', $_REQUEST['content'], $match );
+				$_REQUEST['content'] = $match[1]; // required because WP_Editor send content wrapped to <p></p>
+				// phpcs:enable WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- need to prepare variable after WP_Editor
+
 				if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-					$request_content = wp_kses( wp_unslash( $_REQUEST['content'] ), FMWP()->get_allowed_html( 'templates' ) );
-				} else {
 					$request_content = wp_kses_post( wp_unslash( $_REQUEST['content'] ) );
+				} else {
+					$request_content = sanitize_textarea_field( wp_unslash( $_REQUEST['content'] ) );
 				}
 
 				switch ( $_REQUEST['action'] ) {

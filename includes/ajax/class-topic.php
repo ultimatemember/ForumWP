@@ -420,10 +420,14 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( sprintf( __( 'You cannot create topics faster than %s seconds', 'forumwp' ), $topic_delay ) );
 			}
 
+			$request['content'] = html_entity_decode( $request['content'] ); // required because WP_Editor send encoded content.
+			preg_match('/^<p>(.*?)<\/p>$/', $request['content'], $match );
+			$request['content'] = $match[1]; // required because WP_Editor send content wrapped to <p></p>
+
 			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-				$request_content = wp_kses( wp_unslash( $request['content'] ), FMWP()->get_allowed_html( 'templates' ) );
-			} else {
 				$request_content = wp_kses_post( wp_unslash( $request['content'] ) );
+			} else {
+				$request_content = sanitize_textarea_field( wp_unslash( $request['content'] ) );
 			}
 
 			$args = array(
@@ -494,10 +498,14 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( array( 'errors' => $errors ) );
 			}
 
+			$topic_data['content'] = html_entity_decode( $topic_data['content'] ); // required because WP_Editor send encoded content.
+			preg_match('/^<p>(.*?)<\/p>$/', $topic_data['content'], $match );
+			$topic_data['content'] = $match[1]; // required because WP_Editor send content wrapped to <p></p>
+
 			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-				$request_content = wp_kses( wp_unslash( $topic_data['content'] ), FMWP()->get_allowed_html( 'templates' ) );
-			} else {
 				$request_content = wp_kses_post( wp_unslash( $topic_data['content'] ) );
+			} else {
+				$request_content = sanitize_textarea_field( wp_unslash( $topic_data['content'] ) );
 			}
 
 			$args = array(

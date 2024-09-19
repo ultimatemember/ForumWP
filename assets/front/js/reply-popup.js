@@ -54,11 +54,15 @@ jQuery( document ).ready( function($) {
 		var form = $(this).parents( 'form' );
 		var serialize_data = form.serializeArray();
 
-		var editor = tinymce.get( 'fmwpreplycontent' );
+		var editor = tinyMCE.get( 'fmwpreplycontent' );
 
 		var data = {};
 		$.each( serialize_data, function( i ) {
-			data[ serialize_data[ i ].name ] = serialize_data[ i ].value;
+			if ( 'fmwp-reply[content]' === serialize_data[ i ].name ) {
+				data[ serialize_data[ i ].name ] = editor.getContent({format : 'raw'});
+			} else {
+				data[ serialize_data[ i ].name ] = serialize_data[ i ].value;
+			}
 		});
 		var topic_id = data[ 'fmwp-reply[topic_id]' ];
 		var reply_id = data[ 'fmwp-reply[reply_id]' ];

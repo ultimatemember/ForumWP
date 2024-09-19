@@ -53,9 +53,15 @@ jQuery( document ).ready( function($) {
 		var form = $(this).parents( 'form' );
 		var serialize_data = form.serializeArray();
 
+		var editor = tinyMCE.get( 'fmwptopiccontent' );
+
 		var data = {};
 		$.each( serialize_data, function( i ) {
-			data[ serialize_data[ i ].name ] = serialize_data[ i ].value;
+			if ( 'fmwp-topic[content]' === serialize_data[ i ].name ) {
+				data[ serialize_data[ i ].name ] = editor.getContent({format : 'raw'});
+			} else {
+				data[ serialize_data[ i ].name ] = serialize_data[ i ].value;
+			}
 		});
 
 		var forum_id = data[ 'fmwp-topic[forum_id]' ];

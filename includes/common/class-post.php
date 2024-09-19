@@ -106,23 +106,6 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 		}
 
 		/**
-		 * Sanitize post content
-		 *
-		 * @param $content
-		 *
-		 * @return string
-		 */
-		public function sanitize_content( $content ) {
-			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
-				$content = wp_unslash( $content );
-			} else {
-				$content = wp_kses( wp_unslash( $content ), 'post' );
-			}
-
-			return $content;
-		}
-
-		/**
 		 * Get File Name without path and extension
 		 *
 		 * @param $file
