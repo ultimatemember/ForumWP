@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-30T22:29:15+00:00\n"
+"POT-Creation-Date: 2024-09-30T22:37:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -1677,21 +1677,21 @@ msgid "Edit Profile"
 msgstr ""
 
 #. translators: %s is a forum category name
-#: includes/frontend/class-shortcodes.php:338
+#: includes/frontend/class-shortcodes.php:339
 msgid "Forum Category: %s"
 msgstr ""
 
 #. translators: %s is a topic tag name
-#: includes/frontend/class-shortcodes.php:342
+#: includes/frontend/class-shortcodes.php:345
 msgid "Topic Tag: %s"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:790
-#: includes/frontend/class-shortcodes.php:835
+#: includes/frontend/class-shortcodes.php:798
+#: includes/frontend/class-shortcodes.php:843
 msgid "You are already logged in"
 msgstr ""
 
-#: includes/frontend/class-shortcodes.php:893
+#: includes/frontend/class-shortcodes.php:901
 msgid "Forum created successfully"
 msgstr ""
 
