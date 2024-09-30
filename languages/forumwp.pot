@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-19T09:50:49+00:00\n"
+"POT-Creation-Date: 2024-09-30T22:29:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -834,22 +834,22 @@ msgstr ""
 #: includes/ajax/class-forum.php:241
 #: includes/ajax/class-forum.php:268
 #: includes/ajax/class-reply.php:444
-#: includes/ajax/class-reply.php:564
-#: includes/ajax/class-reply.php:627
-#: includes/ajax/class-reply.php:661
-#: includes/ajax/class-reply.php:696
-#: includes/ajax/class-reply.php:806
-#: includes/ajax/class-reply.php:840
-#: includes/ajax/class-topic.php:465
-#: includes/ajax/class-topic.php:588
-#: includes/ajax/class-topic.php:617
-#: includes/ajax/class-topic.php:646
-#: includes/ajax/class-topic.php:675
-#: includes/ajax/class-topic.php:704
-#: includes/ajax/class-topic.php:736
-#: includes/ajax/class-topic.php:768
-#: includes/ajax/class-topic.php:804
-#: includes/ajax/class-topic.php:838
+#: includes/ajax/class-reply.php:566
+#: includes/ajax/class-reply.php:631
+#: includes/ajax/class-reply.php:665
+#: includes/ajax/class-reply.php:700
+#: includes/ajax/class-reply.php:810
+#: includes/ajax/class-reply.php:844
+#: includes/ajax/class-topic.php:467
+#: includes/ajax/class-topic.php:592
+#: includes/ajax/class-topic.php:621
+#: includes/ajax/class-topic.php:650
+#: includes/ajax/class-topic.php:679
+#: includes/ajax/class-topic.php:708
+#: includes/ajax/class-topic.php:740
+#: includes/ajax/class-topic.php:772
+#: includes/ajax/class-topic.php:808
+#: includes/ajax/class-topic.php:842
 #: includes/frontend/class-actions-listener.php:290
 msgid "Invalid data"
 msgstr ""
@@ -868,7 +868,7 @@ msgstr ""
 msgid "Wrong Data"
 msgstr ""
 
-#: includes/ajax/class-post.php:54
+#: includes/ajax/class-post.php:56
 msgid "Wrong request"
 msgstr ""
 
@@ -888,14 +888,14 @@ msgstr ""
 
 #: includes/ajax/class-reply.php:351
 #: includes/ajax/class-reply.php:357
-#: includes/ajax/class-reply.php:533
+#: includes/ajax/class-reply.php:535
 msgid "Invalid reply"
 msgstr ""
 
 #: includes/ajax/class-reply.php:451
-#: includes/ajax/class-topic.php:872
-#: includes/ajax/class-topic.php:900
-#: includes/ajax/class-topic.php:928
+#: includes/ajax/class-topic.php:876
+#: includes/ajax/class-topic.php:904
+#: includes/ajax/class-topic.php:932
 msgid "Empty Topic ID"
 msgstr ""
 
@@ -908,9 +908,9 @@ msgid "Empty or Invalid Topic ID."
 msgstr ""
 
 #: includes/ajax/class-reply.php:471
-#: includes/ajax/class-reply.php:584
+#: includes/ajax/class-reply.php:586
 #: includes/ajax/class-topic.php:408
-#: includes/ajax/class-topic.php:493
+#: includes/ajax/class-topic.php:495
 msgid "Content is required"
 msgstr ""
 
@@ -919,64 +919,64 @@ msgstr ""
 msgid "You cannot leave replies faster than %s seconds"
 msgstr ""
 
-#: includes/ajax/class-reply.php:527
+#: includes/ajax/class-reply.php:529
 msgid "Invalid reply ID"
 msgstr ""
 
-#: includes/ajax/class-reply.php:537
-#: includes/ajax/class-reply.php:577
+#: includes/ajax/class-reply.php:539
+#: includes/ajax/class-reply.php:579
 msgid "You do not have the ability to edit this reply"
 msgstr ""
 
-#: includes/ajax/class-reply.php:571
-#: includes/ajax/class-reply.php:634
-#: includes/ajax/class-reply.php:668
-#: includes/ajax/class-reply.php:703
-#: includes/ajax/class-reply.php:813
-#: includes/ajax/class-reply.php:847
+#: includes/ajax/class-reply.php:573
+#: includes/ajax/class-reply.php:638
+#: includes/ajax/class-reply.php:672
+#: includes/ajax/class-reply.php:707
+#: includes/ajax/class-reply.php:817
+#: includes/ajax/class-reply.php:851
 msgid "Reply ID is invalid"
 msgstr ""
 
-#: includes/ajax/class-reply.php:608
-#: includes/ajax/class-topic.php:524
+#: includes/ajax/class-reply.php:612
+#: includes/ajax/class-topic.php:528
 msgid "Something is wrong with the data"
 msgstr ""
 
-#: includes/ajax/class-reply.php:638
+#: includes/ajax/class-reply.php:642
 msgid "You do not have the ability to move this reply to trash"
 msgstr ""
 
-#: includes/ajax/class-reply.php:672
+#: includes/ajax/class-reply.php:676
 msgid "You do not have the ability to restore this reply"
 msgstr ""
 
-#: includes/ajax/class-reply.php:707
+#: includes/ajax/class-reply.php:711
 msgid "You do not have the ability to delete this reply"
 msgstr ""
 
-#: includes/ajax/class-reply.php:817
+#: includes/ajax/class-reply.php:821
 msgid "You do not have the ability to mark this reply as spam"
 msgstr ""
 
-#: includes/ajax/class-reply.php:851
+#: includes/ajax/class-reply.php:855
 msgid "You do not have the ability to restore this reply from spam"
 msgstr ""
 
-#: includes/ajax/class-reply.php:874
-#: includes/ajax/class-reply.php:902
-#: includes/ajax/class-reply.php:929
+#: includes/ajax/class-reply.php:878
+#: includes/ajax/class-reply.php:906
+#: includes/ajax/class-reply.php:933
 msgid "Empty Reply ID"
 msgstr ""
 
-#: includes/ajax/class-reply.php:882
-#: includes/ajax/class-topic.php:887
+#: includes/ajax/class-reply.php:886
+#: includes/ajax/class-topic.php:891
 msgid "Something wrong with reports"
 msgstr ""
 
-#: includes/ajax/class-reply.php:909
-#: includes/ajax/class-reply.php:944
-#: includes/ajax/class-topic.php:915
-#: includes/ajax/class-topic.php:943
+#: includes/ajax/class-reply.php:913
+#: includes/ajax/class-reply.php:948
+#: includes/ajax/class-topic.php:919
+#: includes/ajax/class-topic.php:947
 msgid "Security Issue"
 msgstr ""
 
@@ -1007,7 +1007,7 @@ msgid "Sorry, but this forum is locked"
 msgstr ""
 
 #: includes/ajax/class-topic.php:401
-#: includes/ajax/class-topic.php:486
+#: includes/ajax/class-topic.php:488
 msgid "Title is required"
 msgstr ""
 
@@ -1016,53 +1016,53 @@ msgstr ""
 msgid "You cannot create topics faster than %s seconds"
 msgstr ""
 
-#: includes/ajax/class-topic.php:472
-#: includes/ajax/class-topic.php:595
-#: includes/ajax/class-topic.php:624
-#: includes/ajax/class-topic.php:653
-#: includes/ajax/class-topic.php:682
-#: includes/ajax/class-topic.php:711
-#: includes/ajax/class-topic.php:742
-#: includes/ajax/class-topic.php:774
-#: includes/ajax/class-topic.php:811
-#: includes/ajax/class-topic.php:845
+#: includes/ajax/class-topic.php:474
+#: includes/ajax/class-topic.php:599
+#: includes/ajax/class-topic.php:628
+#: includes/ajax/class-topic.php:657
+#: includes/ajax/class-topic.php:686
+#: includes/ajax/class-topic.php:715
+#: includes/ajax/class-topic.php:746
+#: includes/ajax/class-topic.php:778
+#: includes/ajax/class-topic.php:815
+#: includes/ajax/class-topic.php:849
 msgid "Topic ID is invalid"
 msgstr ""
 
-#: includes/ajax/class-topic.php:479
-#: includes/ajax/class-topic.php:556
+#: includes/ajax/class-topic.php:481
+#: includes/ajax/class-topic.php:560
 msgid "You do not have the ability to edit this topic"
 msgstr ""
 
-#: includes/ajax/class-topic.php:545
+#: includes/ajax/class-topic.php:549
 msgid "Invalid topic ID"
 msgstr ""
 
-#: includes/ajax/class-topic.php:552
+#: includes/ajax/class-topic.php:556
 msgid "Invalid topic"
 msgstr ""
 
-#: includes/ajax/class-topic.php:715
+#: includes/ajax/class-topic.php:719
 msgid "You do not have the ability to move this topic to trash"
 msgstr ""
 
-#: includes/ajax/class-topic.php:746
+#: includes/ajax/class-topic.php:750
 msgid "You do not have the ability to restore this topic"
 msgstr ""
 
-#: includes/ajax/class-topic.php:778
+#: includes/ajax/class-topic.php:782
 msgid "You do not have the ability to delete this topic"
 msgstr ""
 
-#: includes/ajax/class-topic.php:788
+#: includes/ajax/class-topic.php:792
 msgid "Topic was deleted successfully. You will be redirected to the Forum page"
 msgstr ""
 
-#: includes/ajax/class-topic.php:815
+#: includes/ajax/class-topic.php:819
 msgid "You do not have the ability to mark this topic as spam"
 msgstr ""
 
-#: includes/ajax/class-topic.php:849
+#: includes/ajax/class-topic.php:853
 msgid "You do not have the ability to restore this topic from spam"
 msgstr ""
 
