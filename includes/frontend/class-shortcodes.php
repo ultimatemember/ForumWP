@@ -334,12 +334,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( FMWP()->common()->get_preset_page_id( 'forums' ) === $post_id || FMWP()->common()->get_preset_page_id( 'topics' ) === $post_id ) {
 				if ( ! empty( $this->forum_category_request ) ) {
 					$term = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
-					// translators: %s is a forum category name
-					$title = sprintf( __( 'Forum Category: %s', 'forumwp' ), $term->name );
+					if ( ! empty( $term ) ) {
+						// translators: %s is a forum category name
+						$title = sprintf( __( 'Forum Category: %s', 'forumwp' ), $term->name );
+					}
 				} elseif ( ! empty( $this->topic_tag_request ) ) {
 					$term = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
-					// translators: %s is a topic tag name
-					$title = sprintf( __( 'Topic Tag: %s', 'forumwp' ), $term->name );
+					if ( ! empty( $term ) ) {
+						// translators: %s is a topic tag name
+						$title = sprintf( __( 'Topic Tag: %s', 'forumwp' ), $term->name );
+					}
 				}
 			}
 
@@ -354,11 +358,15 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 		 */
 		public function tax_content( $content ) {
 			if ( ! empty( $this->forum_category_request ) ) {
-				$term    = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
-				$content = '[fmwp_forums category="' . $term->term_id . '" new_forum="no" /]';
+				$term = get_term_by( 'slug', $this->forum_category_request, 'fmwp_forum_category' );
+				if ( ! empty( $term ) ) {
+					$content = '[fmwp_forums category="' . $term->term_id . '" new_forum="no" /]';
+				}
 			} elseif ( ! empty( $this->topic_tag_request ) ) {
-				$term    = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
-				$content = '[fmwp_topics tag="' . $term->term_id . '" new_topic="no" /]';
+				$term = get_term_by( 'slug', $this->topic_tag_request, 'fmwp_topic_tag' );
+				if ( ! empty( $term ) ) {
+					$content = '[fmwp_topics tag="' . $term->term_id . '" new_topic="no" /]';
+				}
 			}
 			return $content;
 		}
