@@ -39,7 +39,8 @@ $current_subtab = empty( $_GET['section'] ) ? '' : urldecode( sanitize_key( $_GE
 	if ( FMWP()->admin()->settings()->section_is_custom( $current_tab, $current_subtab ) ) {
 		do_action( "fmwp_settings_page_{$current_tab}_{$current_subtab}_before_section" );
 
-		echo wp_kses( $settings_section, FMWP()->get_allowed_html( 'wp-admin' ) );
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- early escape per handler above.
+		echo $settings_section;
 	} else {
 		?>
 		<form method="post" action="" name="fmwp-settings-form" id="fmwp-settings-form">

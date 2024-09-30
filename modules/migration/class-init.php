@@ -59,6 +59,7 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 				add_filter( 'fmwp_settings_custom_subtabs', array( &$this, 'add_custom_subtab' ), 10, 2 );
 				add_filter( 'fmwp_modules_settings_sections', array( &$this, 'add_settings_section' ) );
 				add_filter( 'fmwp_settings_section_modules_migration_content', array( &$this, 'add_settings_migration_section' ) );
+				add_action( 'fmwp_settings_page_modules_migration_before_section', array( &$this, 'extends_html_tags' ) );
 
 				add_action( 'admin_enqueue_scripts', array( &$this, 'add_scripts' ) );
 			}
@@ -367,6 +368,17 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 
 			<?php
 			return ob_get_clean();
+		}
+
+		public function extends_html_tags() {
+			add_filter( 'fmwp_late_escaping_allowed_tags', array( &$this, 'add_extra_kses_allowed_tags' ), 10, 2 );
+		}
+
+		public function add_extra_kses_allowed_tags( $allowed_html, $context ) {
+			if ( 'wp-admin' === $context ) {
+				$allowed_html['script'] = array();
+			}
+			return $allowed_html;
 		}
 
 		/**
