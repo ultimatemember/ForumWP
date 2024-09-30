@@ -848,7 +848,7 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			if ( 'trash' !== $reply->post_status ) {
-				if ( $user_id !== $reply->post_author ) {
+				if ( $user_id !== absint( $reply->post_author ) ) {
 					if ( ! FMWP()->reports()->is_reported_by_user( $reply->ID, $user_id ) ) {
 						$items = array_merge(
 							$items,

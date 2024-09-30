@@ -223,7 +223,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 			}
 
 			if ( ! empty( $post ) && ! is_wp_error( $post ) ) {
-				return $post->post_author;
+				return absint( $post->post_author );
 			}
 
 			return false;

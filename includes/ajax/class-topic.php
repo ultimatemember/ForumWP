@@ -73,7 +73,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$people   = array();
 			$people[] = array(
-				'id'     => $topic->post_author,
+				'id'     => absint( $topic->post_author ),
 				'avatar' => FMWP()->user()->get_avatar(
 					$topic->post_author,
 					'inline',
@@ -90,9 +90,9 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( ! empty( $first_response ) && ! post_password_required( $topic ) ) {
 				$last_reply_author = get_userdata( $first_response->post_author );
 
-				if ( $people[0]['id'] !== $first_response->post_author ) {
+				if ( $people[0]['id'] !== absint( $first_response->post_author ) ) {
 					$people[] = array(
-						'id'     => $first_response->post_author,
+						'id'     => absint( $first_response->post_author ),
 						'avatar' => FMWP()->user()->get_avatar(
 							$first_response->post_author,
 							'inline',
