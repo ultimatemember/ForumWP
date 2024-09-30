@@ -90,7 +90,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( ! empty( $first_response ) && ! post_password_required( $topic ) ) {
 				$last_reply_author = get_userdata( $first_response->post_author );
 
-				if ( $people[0]['id'] !== absint( $first_response->post_author ) ) {
+				if ( absint( $first_response->post_author ) !== $people[0]['id'] ) {
 					$people[] = array(
 						'id'     => absint( $first_response->post_author ),
 						'avatar' => FMWP()->user()->get_avatar(

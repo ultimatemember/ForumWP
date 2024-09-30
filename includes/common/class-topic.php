@@ -571,7 +571,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				);
 			}
 
-			if ( $user_id !== absint( $topic->post_author ) ) {
+			if ( absint( $topic->post_author ) !== $user_id ) {
 				if ( ! FMWP()->reports()->is_reported_by_user( $topic->ID, $user_id ) ) {
 					$items = array_merge(
 						$items,

@@ -311,7 +311,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
 					$can_edit = true;
-				} elseif ( $user_id === absint( $reply->post_author ) && user_can( $user_id, 'fmwp_edit_own_reply' ) ) {
+				} elseif ( absint( $reply->post_author ) === $user_id && user_can( $user_id, 'fmwp_edit_own_reply' ) ) {
 					$can_edit = true;
 				}
 
@@ -440,7 +440,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			if ( 'trash' !== $reply->post_status ) {
 				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-					if ( $user_id !== absint( $reply->post_author ) && ! FMWP()->common()->reply()->is_spam( $reply ) ) {
+					if ( absint( $reply->post_author ) !== $user_id && ! FMWP()->common()->reply()->is_spam( $reply ) ) {
 						$can_spam = true;
 					}
 				}
@@ -473,7 +473,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_restore_spam = false;
 
 			if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
-				if ( $user_id !== absint( $reply->post_author ) && FMWP()->common()->reply()->is_spam( $reply ) ) {
+				if ( absint( $reply->post_author ) !== $user_id && FMWP()->common()->reply()->is_spam( $reply ) ) {
 					$can_restore_spam = true;
 				}
 			}
@@ -504,7 +504,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		public function can_spam_topic( $user_id, $topic ) {
 			$can_spam = false;
 			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				if ( $user_id !== absint( $topic->post_author ) && ! FMWP()->common()->topic()->is_spam( $topic ) ) {
+				if ( absint( $topic->post_author ) !== $user_id && ! FMWP()->common()->topic()->is_spam( $topic ) ) {
 					$can_spam = true;
 				}
 			}
@@ -528,7 +528,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		public function can_restore_spam_topic( $user_id, $topic ) {
 			$can_restore_spam = false;
 			if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
-				if ( $user_id !== absint( $topic->post_author ) && FMWP()->common()->topic()->is_spam( $topic ) ) {
+				if ( absint( $topic->post_author ) !== $user_id && FMWP()->common()->topic()->is_spam( $topic ) ) {
 					$can_restore_spam = true;
 				}
 			}
@@ -700,7 +700,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
 				$can_edit = true;
-			} elseif ( $user_id === absint( $forum->post_author ) && user_can( $user_id, 'manage_fmwp_forums_own' ) ) {
+			} elseif ( absint( $forum->post_author ) === $user_id && user_can( $user_id, 'manage_fmwp_forums_own' ) ) {
 				$can_edit = true;
 			}
 
