@@ -61,7 +61,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.0: September 18, 2024 =
+= 2.1.0: October 02, 2024 =
 
 * Added: Email notifications tab to the user Account page
 * Added: Template versioning
@@ -74,6 +74,8 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Fixed: Compatibility with block themes
 * Fixed: Uninstall process
 * Fixed: Admin settings and notices
+* Fixed: Topic views cookies reset after logout
+* Fixed: Migration module when there aren't any proper data for migration
 
 = 2.0.2: June 14, 2021 =
 
