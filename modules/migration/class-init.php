@@ -125,9 +125,16 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 		 * @return string
 		 */
 		public function add_settings_migration_section() {
+			global $wpdb;
+
+			$forums_count = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'forum'" );
+
+			if ( empty( $forums_count ) ) {
+				return esc_html__( 'No bbPress data for migration.', 'forumwp' );
+			}
+
 			ob_start();
 			?>
-
 			<div class="fmwp-wrap wrap">
 				<h3><?php esc_html_e( 'Migration forums from bbPress', 'forumwp' ); ?></h3>
 				<ul style="list-style: inside;">
@@ -142,7 +149,6 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					<input type="button" id="run_migration" class="button button-primary" value="<?php esc_attr_e( 'Run migration', 'forumwp' ); ?>"/>
 				</div>
 			</div>
-
 			<script type="text/javascript">
 				var posts_pages;
 				var current_page = 1;
@@ -365,7 +371,6 @@ if ( ! class_exists( 'fmwpm\migration\Init' ) ) {
 					fmwp_add_migration_log( wp.i18n.__( 'Your migration was crashed, please contact with support', 'forumwp' ) );
 				}
 			</script>
-
 			<?php
 			return ob_get_clean();
 		}
