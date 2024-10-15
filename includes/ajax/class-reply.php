@@ -277,7 +277,7 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 					$above_count = apply_filters( 'fmwp_pre_reply_count_by_anchor', $above_count, $orderby, $order, $reply, $left_join, $where, $topic_id );
 				}
 
-				$next_page = floor( ( $above_count + 1 ) / FMWP()->options()->get_variable( 'replies_per_page' ) );
+				$next_page = absint( floor( ( $above_count + 1 ) / FMWP()->options()->get_variable( 'replies_per_page' ) ) );
 				$next_page = 0 === $next_page ? 1 : $next_page;
 
 				$next_offset = ( $above_count + 1 ) - FMWP()->options()->get_variable( 'replies_per_page' ) * ( ( $above_count + 1 ) % $next_page );
