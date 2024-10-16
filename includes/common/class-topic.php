@@ -617,8 +617,17 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			$items = apply_filters( 'fmwp_topic_dropdown_actions', $items, $user_id, $topic );
+			$items = array_unique( $items );
 
-			return array_unique( $items );
+			foreach ( $items as $key => $title ) {
+				$items[ $key ] = array(
+					'title'    => $title,
+					'topic_id' => $topic->ID,
+					'nonce'    => wp_create_nonce( $key . $topic->ID ),
+				);
+			}
+
+			return $items;
 		}
 
 		/**
