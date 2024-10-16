@@ -895,7 +895,17 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			$items = apply_filters( 'fmwp_reply_dropdown_actions', $items, $user_id, $reply );
-			return array_unique( $items );
+			$items = array_unique( $items );
+
+			foreach ( $items as $key => $title ) {
+				$items[ $key ] = array(
+					'title'     => $title,
+					'entity_id' => $reply->ID,
+					'nonce'     => wp_create_nonce( $key . $reply->ID ),
+				);
+			}
+
+			return $items;
 		}
 
 		public function get_reported_count() {

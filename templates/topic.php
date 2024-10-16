@@ -103,7 +103,7 @@ if ( post_password_required( $topic ) ) {
 
 		$actions_list = FMWP()->common()->topic()->actions_list( $topic );
 		foreach ( $actions_list as $key => $data ) {
-			$topic_dropdown_items[] = '<a href="#" data-topic_id="' . esc_attr( $fmwp_topic['id'] ) . '" class="' . esc_attr( $key ) . '" data-nonce="' . esc_attr( $data['nonce'] ) . '">' . esc_html( $data['title'] ) . '</a>';
+			$topic_dropdown_items[] = '<a href="#" data-entity_id="' . esc_attr( $fmwp_topic['id'] ) . '" class="' . esc_attr( $key ) . '" data-nonce="' . esc_attr( $data['nonce'] ) . '">' . esc_html( $data['title'] ) . '</a>';
 		}
 	}
 

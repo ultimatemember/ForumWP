@@ -105,7 +105,7 @@ $show_forum = isset( $fmwp_js_topic_row['show_forum'] ) ? $fmwp_js_topic_row['sh
 						<div class="fmwp-dropdown" data-element=".fmwp-topic-actions-dropdown" data-trigger="click">
 							<ul>
 								<# _.each( <?php echo esc_js( $item ); ?>.dropdown_actions, function( actionData, key, list ) { #>
-									<li><a href="#" class="{{{key}}}" data-topic_id="{{{actionData.topic_id}}}" data-nonce="{{{actionData.nonce}}}">{{{actionData.title}}}</a></li>
+									<li><a href="#" class="{{{key}}}" data-entity_id="{{{actionData.entity_id}}}" data-nonce="{{{actionData.nonce}}}">{{{actionData.title}}}</a></li>
 								<# }); #>
 							</ul>
 						</div>

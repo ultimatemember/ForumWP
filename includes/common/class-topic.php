@@ -621,9 +621,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			foreach ( $items as $key => $title ) {
 				$items[ $key ] = array(
-					'title'    => $title,
-					'topic_id' => $topic->ID,
-					'nonce'    => wp_create_nonce( $key . $topic->ID ),
+					'title'     => $title,
+					'entity_id' => $topic->ID,
+					'nonce'     => wp_create_nonce( $key . $topic->ID ),
 				);
 			}
 
