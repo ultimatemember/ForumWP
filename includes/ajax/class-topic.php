@@ -421,10 +421,6 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			}
 
 			$request['content'] = html_entity_decode( $request['content'] ); // required because WP_Editor send encoded content.
-			preg_match( '/^<p>(.*?)<\/p>$/', $request['content'], $match );
-			if ( ! empty( $match[1] ) ) {
-				$request['content'] = $match[1]; // required because WP_Editor send content wrapped to <p></p>
-			}
 
 			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
 				$request_content = wp_kses_post( wp_unslash( $request['content'] ) );
@@ -501,10 +497,6 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			}
 
 			$topic_data['content'] = html_entity_decode( $topic_data['content'] ); // required because WP_Editor send encoded content.
-			preg_match( '/^<p>(.*?)<\/p>$/', $topic_data['content'], $match );
-			if ( ! empty( $match[1] ) ) {
-				$topic_data['content'] = $match[1]; // required because WP_Editor send content wrapped to <p></p>
-			}
 
 			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
 				$request_content = wp_kses_post( wp_unslash( $topic_data['content'] ) );
