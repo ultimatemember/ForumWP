@@ -135,7 +135,7 @@ if ( ! empty( $unlogged_class ) ) {
 						<?php
 						foreach ( $submenu_items as $subtab => $sub_item ) {
 							$subtab_classes = array();
-							if ( $menu_tab === $active_tab ) {
+							if ( $menu_tab === $active_tab && $active_subtab === $subtab ) {
 								$subtab_classes[] = 'fmwp-active-tab';
 							}
 							?>
