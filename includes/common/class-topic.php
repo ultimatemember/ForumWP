@@ -64,6 +64,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		public function init_statuses() {
 			$this->post_status = array( 'publish' );
 			if ( is_user_logged_in() ) {
+				$this->post_status[] = 'trash';
 				$this->post_status[] = 'pending'; //pending can be visible for author
 				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
 					$this->post_status[] = 'private';
@@ -83,7 +84,14 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				if ( isset( $wp_query->query['post_status'] ) && ( 'pending' === $wp_query->query['post_status'] || ( is_array( $wp_query->query['post_status'] ) && in_array( 'pending', $wp_query->query['post_status'], true ) ) ) ) {
 					global $wpdb;
 					if ( ! current_user_can( 'manage_fmwp_topics_all' ) ) {
-						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . get_current_user_id() . "' )", $where );
+						$current_user_id = get_current_user_id();
+
+						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . $current_user_id . "' )", $where );
+						$where = str_replace(
+							"{$wpdb->posts}.post_status = 'trash'",
+							"( {$wpdb->posts}.post_status = 'trash' AND {$wpdb->posts}.post_author = '$current_user_id' AND ( SELECT meta_value FROM {$wpdb->postmeta} WHERE {$wpdb->postmeta}.post_id = {$wpdb->posts}.ID AND {$wpdb->postmeta}.meta_key = 'fmwp_user_trash_id' ) = '$current_user_id' )",
+							$where
+						);
 					}
 				}
 			}
@@ -469,9 +477,9 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		public function status_tags() {
 			$tags = array();
 			if ( is_user_logged_in() ) {
+				$tags['trashed'] = __( 'Trashed', 'forumwp' );
 				if ( current_user_can( 'manage_fmwp_topics_all' ) ) {
-					$tags['trashed'] = __( 'Trashed', 'forumwp' );
-					$tags['spam']    = __( 'Spam', 'forumwp' );
+					$tags['spam'] = __( 'Spam', 'forumwp' );
 				}
 				$tags['reported'] = __( 'Reported', 'forumwp' );
 				$tags['pending']  = __( 'Pending', 'forumwp' );

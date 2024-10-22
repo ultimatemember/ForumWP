@@ -636,6 +636,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			FMWP()->common()->reply()->move_to_trash( $reply_id );
 
+			update_post_meta( $reply_id, 'fmwp_user_trash_id', get_current_user_id() );
+
 			$reply = get_post( $reply_id );
 
 			wp_send_json_success(
@@ -669,6 +671,8 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			}
 
 			FMWP()->common()->reply()->restore( $reply_id );
+
+			delete_post_meta( $reply_id, 'fmwp_user_trash_id' );
 
 			$reply = get_post( $reply_id );
 
