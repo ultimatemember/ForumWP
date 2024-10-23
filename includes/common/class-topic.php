@@ -48,7 +48,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			add_action( 'save_post_fmwp_topic', array( &$this, 'save_post' ), 999997, 3 );
 
 			add_action( 'wp_head', array( &$this, 'views_increment' ) );
-			add_action( 'template_redirect', array( &$this, 'cookies_for_views' ) );
 
 			add_filter( 'the_posts', array( &$this, 'filter_topics_from_hidden_forums' ), 99, 2 );
 
@@ -324,53 +323,60 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 				}
 
-				if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-					$views = maybe_unserialize( wp_unslash( $_COOKIE['fmwp_topic_views'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array_map below
-					if ( ! is_array( $views ) ) {
-						$views = array();
-					}
-					$views = array_map( 'absint', $views );
+				// md5 auth_id with user_id or IP address
+				$auth_id = $this->get_auth( $post->ID );
 
-					if ( in_array( $id, $views, true ) ) {
-						$should_count = false;
-					}
-				}
+				// check if view already exists
+				$exists = $this->check_auth_topic_view( $auth_id, $post->ID );
 
-				if ( $should_count ) {
+				if ( $should_count && 0 === absint( $exists ) ) {
 					update_post_meta( $id, 'fmwp_views', $post_views + 1 );
+
+					// add auth and post_id to the DB
+					$this->insert_auth_topic_view( $auth_id, $post->ID );
 				}
 			}
 		}
 
-		/**
-		 *
-		 */
-		public function cookies_for_views() {
-			if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
-				return;
+		public function get_auth( $post_id ) {
+			if ( is_user_logged_in() ) {
+				$user_id = get_current_user_id();
+				$auth_id = md5( $user_id . $post_id . 'topic_view' );
+			} else {
+				$user_ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown_ip';
+				$auth_id = md5( $user_ip . $post_id . 'topic_view' );
 			}
 
-			global $post;
-			if ( is_int( $post ) ) {
-				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- operate with current post.
-				$post = get_post( $post );
-			}
-			if ( ! wp_is_post_revision( $post ) && ! is_preview() ) {
-				if ( is_singular( 'fmwp_topic' ) ) {
-					$views = array();
-					if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-						$views = maybe_unserialize( wp_unslash( $_COOKIE['fmwp_topic_views'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array_map below
-					}
-					if ( ! is_array( $views ) ) {
-						$views = array();
-					}
-					$views   = array_map( 'absint', $views );
-					$views[] = $post->ID;
-					$views   = array_unique( $views );
+			return $auth_id;
+		}
 
-					setcookie( 'fmwp_topic_views', maybe_serialize( $views ), time() + YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
-				}
-			}
+		public function check_auth_topic_view( $auth_id, $post_id ) {
+			global $wpdb;
+			$table_name = $wpdb->prefix . 'fmwp_topic_views';
+
+			$exists = $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM $table_name WHERE auth_id = %s AND post_id = %d",
+					$auth_id,
+					$post_id
+				)
+			);
+
+			return $exists;
+		}
+
+		public function insert_auth_topic_view( $auth_id, $post_id ) {
+			global $wpdb;
+			$table_name = $wpdb->prefix . 'fmwp_topic_views';
+
+			$wpdb->insert(
+				$table_name,
+				array(
+					'auth_id' => $auth_id,
+					'post_id' => $post_id,
+				),
+				array( '%s', '%d' )
+			);
 		}
 
 		/**

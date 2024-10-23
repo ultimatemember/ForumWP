@@ -946,24 +946,17 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 		public function increment_views() {
 			check_ajax_referer( 'fmwp-frontend-nonce', 'nonce' );
 
+			// phpcs:disable WordPress.Security.NonceVerification
 			if ( empty( $_REQUEST['post_id'] ) ) {
 				wp_send_json_error();
 			}
-
 			$post_id = absint( $_REQUEST['post_id'] );
 
-			$views = array();
-			if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-				$views = maybe_unserialize( wp_unslash( $_COOKIE['fmwp_topic_views'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array_map below
+			if ( empty( $_REQUEST['auth_id'] ) ) {
+				wp_send_json_error();
 			}
-			if ( ! is_array( $views ) ) {
-				$views = array();
-			}
-
-			$views[] = $post_id;
-			$views   = array_map( 'absint', array_unique( $views ) );
-
-			setcookie( 'fmwp_topic_views', maybe_serialize( $views ), time() + YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+			$auth_id = sanitize_text_field( $_REQUEST['auth_id'] );
+			// phpcs:enable WordPress.Security.NonceVerification
 
 			$post = get_post( $post_id );
 			if ( $post_id > 0 && 'fmwp_topic' === $post->post_type ) {
@@ -972,25 +965,21 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 					$post_views = 0;
 				}
 
-				$should_count = true;
-				if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-					$views = maybe_unserialize( wp_unslash( $_COOKIE['fmwp_topic_views'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array_map below
-					if ( ! is_array( $views ) ) {
-						$views = array();
-					}
-					$views = array_map( 'absint', $views );
+				$exists = FMWP()->common()->topic()->check_auth_topic_view( $auth_id, $post_id );
 
-					if ( in_array( $post_id, $views, true ) ) {
-						$should_count = false;
-					}
-				}
+				if ( 0 === absint( $exists ) ) {
 
-				if ( $should_count ) {
+					update_post_meta( $post_id, 'fmwp_views', $post_views + 1 );
+
+					// add auth and post_id to the DB
+					FMWP()->common()->topic()->insert_auth_topic_view( $auth_id, $post->ID );
+
 					update_post_meta( $post_id, 'fmwp_views', ( $post_views + 1 ) );
 					wp_send_json_success( $post_views + 1 );
+				} else {
+					wp_send_json_error( 'storage' );
 				}
 			}
-
 			wp_send_json_error();
 		}
 	}
