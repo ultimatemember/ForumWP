@@ -352,11 +352,10 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 		public function check_auth_topic_view( $auth_id, $post_id ) {
 			global $wpdb;
-			$table_name = $wpdb->prefix . 'fmwp_topic_views';
 
 			$exists = $wpdb->get_var(
 				$wpdb->prepare(
-					"SELECT COUNT(*) FROM $table_name WHERE auth_id = %s AND post_id = %d",
+					"SELECT COUNT(*) FROM {$wpdb->prefix}fmwp_topic_views WHERE auth_id = %s AND post_id = %d",
 					$auth_id,
 					$post_id
 				)
