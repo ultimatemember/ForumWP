@@ -7,7 +7,6 @@ jQuery( document ).ready( function() {
 		postIds = localStorage.getItem('viewed_posts');
 		if (postIds) {
 			postIds = JSON.parse(postIds);
-			console.log(postIds)
 		}
 	}
 
