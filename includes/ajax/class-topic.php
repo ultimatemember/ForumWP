@@ -713,6 +713,8 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			FMWP()->common()->topic()->move_to_trash( $topic_id );
 
+			update_post_meta( $topic_id, 'fmwp_user_trash_id', get_current_user_id() );
+
 			$topic = get_post( $topic_id );
 			wp_send_json_success(
 				array(
@@ -731,8 +733,9 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( empty( $_POST['topic_id'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
 			}
+			$topic_id = absint( $_POST['topic_id'] );
 
-			$topic = get_post( absint( $_POST['topic_id'] ) );
+			$topic = get_post( $topic_id );
 
 			if ( empty( $topic ) || is_wp_error( $topic ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
@@ -742,9 +745,11 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to restore this topic', 'forumwp' ) );
 			}
 
-			FMWP()->common()->topic()->restore( absint( $_POST['topic_id'] ) );
+			FMWP()->common()->topic()->restore( $topic_id );
 
-			$topic = get_post( absint( $_POST['topic_id'] ) );
+			delete_post_meta( $topic_id, 'fmwp_user_trash_id' );
+
+			$topic = get_post( $topic_id );
 			wp_send_json_success(
 				array(
 					'status'           => $topic->post_status,
@@ -763,8 +768,9 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( empty( $_POST['topic_id'] ) ) {
 				wp_send_json_error( __( 'Invalid data', 'forumwp' ) );
 			}
+			$topic_id = absint( $_POST['topic_id'] );
 
-			$topic = get_post( absint( $_POST['topic_id'] ) );
+			$topic = get_post( $topic_id );
 
 			if ( empty( $topic ) || is_wp_error( $topic ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
@@ -774,10 +780,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to delete this topic', 'forumwp' ) );
 			}
 
-			$forum_id   = FMWP()->common()->topic()->get_forum_id( absint( $_POST['topic_id'] ) );
+			$forum_id   = FMWP()->common()->topic()->get_forum_id( $topic_id );
 			$forum_link = get_permalink( $forum_id );
 
-			FMWP()->common()->topic()->delete( absint( $_POST['topic_id'] ) );
+			FMWP()->common()->topic()->delete( $topic_id );
 
 			wp_send_json_success(
 				array(

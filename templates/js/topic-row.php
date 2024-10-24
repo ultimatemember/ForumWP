@@ -43,6 +43,11 @@ $show_forum = isset( $fmwp_js_topic_row['show_forum'] ) ? $fmwp_js_topic_row['sh
 						{{{<?php echo esc_js( $item ); ?>.title}}}
 					</span>
 				</a>
+				<span class="fmwp-topic-title-line-trashed">
+					<span class="fmwp-topic-title">
+						{{{<?php echo esc_js( $item ); ?>.title}}}
+					</span>
+				</span>
 			</span>
 			<span class="fmwp-topic-tags-wrapper">
 				<?php
