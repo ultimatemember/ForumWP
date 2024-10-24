@@ -1,7 +1,17 @@
 jQuery( document ).ready( function() {
 	let storageKey = 'topic_view_' + fmwp_topic_views.auth_id;
 
-	if ( ! localStorage.getItem( storageKey ) ) {
+	// check topic ids
+	let postIds = [];
+	if ( localStorage.getItem('viewed_posts') ) {
+		postIds = localStorage.getItem('viewed_posts');
+		if (postIds) {
+			postIds = JSON.parse(postIds);
+			console.log(postIds)
+		}
+	}
+
+	if ( ! localStorage.getItem( storageKey ) && ! postIds.includes( fmwp_topic_views.post_id ) ) {
 		wp.ajax.send( 'fmwp_topic_views', {
 			data: {
 				post_id: fmwp_topic_views.post_id,
@@ -20,5 +30,11 @@ jQuery( document ).ready( function() {
 			},
 			cache: !1
 		});
+	}
+
+	// store topic ids
+	if ( ! postIds.includes( fmwp_topic_views.post_id ) ) {
+		postIds.push( fmwp_topic_views.post_id );
+		localStorage.setItem('viewed_posts', JSON.stringify( postIds ) );
 	}
 });

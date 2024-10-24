@@ -967,7 +967,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 				$exists = FMWP()->common()->topic()->check_auth_topic_view( $auth_id, $post_id );
 
-				if ( 0 === absint( $exists ) ) {
+				if ( false === $exists ) {
 
 					update_post_meta( $post_id, 'fmwp_views', $post_views + 1 );
 

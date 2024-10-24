@@ -329,7 +329,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				// check if view already exists
 				$exists = $this->check_auth_topic_view( $auth_id, $post->ID );
 
-				if ( $should_count && 0 === absint( $exists ) ) {
+				if ( $should_count && false === $exists ) {
 					update_post_meta( $id, 'fmwp_views', $post_views + 1 );
 
 					// add auth and post_id to the DB
@@ -343,11 +343,35 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				$user_id = get_current_user_id();
 				$auth_id = md5( $user_id . $post_id . 'topic_view' );
 			} else {
-				$user_ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown_ip';
+				$user_ip = $this->get_user_ip() ? sanitize_text_field( $this->get_user_ip() ) : 'unknown_ip';
 				$auth_id = md5( $user_ip . $post_id . 'topic_view' );
 			}
 
 			return $auth_id;
+		}
+
+		public function get_user_ip() {
+			$data = array( 'HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR', 'HTTP_FORWARDED', 'REMOTE_ADDR' );
+			foreach ( $data as $key ) {
+				if ( array_key_exists( $key, $_SERVER ) === true ) {
+					foreach ( explode( ',', $_SERVER[ $key ] ) as $ip ) {
+						$ip = trim( $ip );
+						if ( $this->validate_user_ip( $ip ) ) {
+							continue;
+						}
+					}
+				}
+			}
+
+			return $ip;
+		}
+
+		public function validate_user_ip( $ip ) {
+			if ( false === filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+				return false;
+			}
+
+			return true;
 		}
 
 		public function check_auth_topic_view( $auth_id, $post_id ) {
@@ -361,7 +385,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				)
 			);
 
-			return $exists;
+			return (bool) $exists;
 		}
 
 		public function insert_auth_topic_view( $auth_id, $post_id ) {
