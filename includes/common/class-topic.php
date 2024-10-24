@@ -48,7 +48,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			add_action( 'save_post_fmwp_topic', array( &$this, 'save_post' ), 999997, 3 );
 
 			add_action( 'wp_head', array( &$this, 'views_increment' ) );
-			add_action( 'template_redirect', array( &$this, 'cookies_for_views' ) );
 
 			add_filter( 'the_posts', array( &$this, 'filter_topics_from_hidden_forums' ), 99, 2 );
 
@@ -332,53 +331,83 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 					}
 				}
 
-				if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-					$views = maybe_unserialize( wp_unslash( $_COOKIE['fmwp_topic_views'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array_map below
-					if ( ! is_array( $views ) ) {
-						$views = array();
-					}
-					$views = array_map( 'absint', $views );
+				// md5 auth_id with user_id or IP address
+				$auth_id = $this->get_auth( $post->ID );
 
-					if ( in_array( $id, $views, true ) ) {
-						$should_count = false;
-					}
-				}
+				// check if view already exists
+				$exists = $this->check_auth_topic_view( $auth_id, $post->ID );
 
-				if ( $should_count ) {
+				if ( $should_count && false === $exists ) {
 					update_post_meta( $id, 'fmwp_views', $post_views + 1 );
+
+					// add auth and post_id to the DB
+					$this->insert_auth_topic_view( $auth_id, $post->ID );
 				}
 			}
 		}
 
-		/**
-		 *
-		 */
-		public function cookies_for_views() {
-			if ( FMWP()->options()->get( 'ajax_increment_views' ) ) {
-				return;
+		public function get_auth( $post_id ) {
+			if ( is_user_logged_in() ) {
+				$user_id = get_current_user_id();
+				$auth_id = md5( $user_id . $post_id . 'topic_view' );
+			} else {
+				$user_ip = $this->get_user_ip() ? sanitize_text_field( $this->get_user_ip() ) : 'unknown_ip';
+				$auth_id = md5( $user_ip . $post_id . 'topic_view' );
 			}
 
-			global $post;
-			if ( is_int( $post ) ) {
-				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- operate with current post.
-				$post = get_post( $post );
-			}
-			if ( ! wp_is_post_revision( $post ) && ! is_preview() ) {
-				if ( is_singular( 'fmwp_topic' ) ) {
-					$views = array();
-					if ( ! empty( $_COOKIE['fmwp_topic_views'] ) ) {
-						$views = maybe_unserialize( wp_unslash( $_COOKIE['fmwp_topic_views'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array_map below
-					}
-					if ( ! is_array( $views ) ) {
-						$views = array();
-					}
-					$views   = array_map( 'absint', $views );
-					$views[] = $post->ID;
-					$views   = array_unique( $views );
+			return $auth_id;
+		}
 
-					setcookie( 'fmwp_topic_views', maybe_serialize( $views ), time() + YEAR_IN_SECONDS, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true );
+		public function get_user_ip() {
+			$data = array( 'HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR', 'HTTP_FORWARDED', 'REMOTE_ADDR' );
+			foreach ( $data as $key ) {
+				if ( array_key_exists( $key, $_SERVER ) === true ) {
+					foreach ( explode( ',', $_SERVER[ $key ] ) as $ip ) {
+						$ip = trim( $ip );
+						if ( $this->validate_user_ip( $ip ) ) {
+							continue;
+						}
+					}
 				}
 			}
+
+			return $ip;
+		}
+
+		public function validate_user_ip( $ip ) {
+			if ( false === filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
+				return false;
+			}
+
+			return true;
+		}
+
+		public function check_auth_topic_view( $auth_id, $post_id ) {
+			global $wpdb;
+
+			$exists = $wpdb->get_var(
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$wpdb->prefix}fmwp_topic_views WHERE auth_id = %s AND post_id = %d",
+					$auth_id,
+					$post_id
+				)
+			);
+
+			return (bool) $exists;
+		}
+
+		public function insert_auth_topic_view( $auth_id, $post_id ) {
+			global $wpdb;
+			$table_name = $wpdb->prefix . 'fmwp_topic_views';
+
+			$wpdb->insert(
+				$table_name,
+				array(
+					'auth_id' => $auth_id,
+					'post_id' => $post_id,
+				),
+				array( '%s', '%d' )
+			);
 		}
 
 		/**
