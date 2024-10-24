@@ -1,0 +1,47 @@
+<?php
+namespace fmwp\common;
+
+use WP_Block_Type_Registry;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
+
+
+	/**
+	 * Class Blocks
+	 *
+	 * @package fmwp\common
+	 */
+	class Blocks {
+
+		/**
+		 * Blocks constructor.
+		 */
+		public function __construct() {
+			add_action( 'init', array( &$this, 'block_editor_render' ), 11 );
+//			add_filter( 'allowed_block_types_all', array( &$this, 'fmwp_allowed_block_types' ), 10, 2 );
+		}
+
+		public function block_editor_render() {
+			$blocks = array(
+				'fmwp-block/fmwp-new-forum'             => array(
+					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
+				),
+			);
+
+			foreach ( $blocks as $k => $block_data ) {
+				$block_type = str_replace( 'fmwp-block/', '', $k );
+				register_block_type_from_metadata( FMWP_PATH . 'includes/blocks/' . $block_type, $block_data );
+			}
+		}
+
+		public function fmwp_new_forum_render() {
+			$shortcode = '[fmwp_new_forum]';
+
+			return apply_shortcodes( $shortcode );
+		}
+	}
+}

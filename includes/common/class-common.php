@@ -548,6 +548,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			$this->forum();
 			$this->topic();
 			$this->reply();
+			$this->blocks();
 		}
 
 
@@ -1178,6 +1179,19 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			}
 
 			return FMWP()->classes['fmwp\common\reply'];
+		}
+
+		/**
+		 * @since 2.1.1
+		 *
+		 * @return Blocks
+		 */
+		public function blocks() {
+			if ( empty( FMWP()->classes['fmwp\common\blocks'] ) ) {
+				FMWP()->classes['fmwp\common\blocks'] = new Blocks();
+			}
+
+			return FMWP()->classes['fmwp\common\blocks'];
 		}
 	}
 }
