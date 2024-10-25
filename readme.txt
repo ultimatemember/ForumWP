@@ -61,9 +61,15 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.1: October 04, 2024 =
+= 2.1.1: October 30, 2024 =
 
+* Fixed: Displaying trashed topics and replies
+* Fixed: Topic's views counting using $_COOKIES. It's cookieless for now for better security
 * Fixed: Get upload dir PHP notice
+* Fixed: Loading user profile subtabs
+* Fixed: PHP fatal error on the single reply link
+* Fixed: Displaying links for restore/delete permanently topic on the frontend
+* Fixed: Compatibility with modules
 * Fixed: blueprint.json file
 
 = 2.1.0: October 02, 2024 =
@@ -195,6 +201,9 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Initial Release
 
 == Upgrade Notice ==
+
+= 2.1.1 =
+This version fixes a security related bug. Upgrade immediately.
 
 = 2.1.0 =
 This version fixes a security related bug. Upgrade immediately.
