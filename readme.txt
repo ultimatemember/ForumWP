@@ -61,6 +61,10 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
+= 2.1.2: xx-xx, 2024 =
+
+
+
 = 2.1.1: October 30, 2024 =
 
 * Fixed: Displaying trashed topics and replies
