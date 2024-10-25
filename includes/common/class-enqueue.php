@@ -62,6 +62,8 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 
 			add_filter( 'fmwp_frontend_common_styles_deps', array( &$this, 'extends_frontend_styles' ) );
 			add_filter( 'fmwp_admin_common_styles_deps', array( &$this, 'extends_admin_styles' ) );
+
+			add_action( 'enqueue_block_assets', array( &$this, 'block_editor' ), 11 );
 		}
 
 		/**
@@ -132,6 +134,37 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 
 			$styles[] = 'fmwp-font-awesome';
 			return $styles;
+		}
+
+		/**
+		 * Enqueue Gutenberg Block Editor assets
+		 */
+		public function block_editor() {
+			global $current_screen;
+
+			$url     = FMWP_URL . 'assets/front/';
+			$js_url  = FMWP_URL . 'assets/front/js/';
+			$css_url = FMWP_URL . 'assets/front/css/';
+
+			wp_register_script( 'fmwp-helptip', $css_url . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
+			wp_register_style( 'fmwp-tipsy', $css_url . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
+			$common_frontend_deps = apply_filters( 'fmwp_frontend_common_styles_deps', array( 'fmwp-tipsy', 'fmwp-helptip' ) );
+			wp_register_style( 'fmwp-common', $css_url . 'common' . $this->scripts_prefix . '.css', $common_frontend_deps, FMWP_VERSION );
+			wp_register_style( 'fmwp-forms', $css_url . 'forms' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
+
+			wp_register_script( 'fmwp-tipsy', $js_url . 'libs/tipsy/js/tipsy' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-tooltip', $js_url . 'tooltip' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-notice', $js_url . 'notice' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-front-global', $js_url . 'global' . $this->scripts_prefix . '.js', array( 'jquery', 'wp-util', 'fmwp-tipsy', 'fmwp-notice', 'fmwp-tooltip', 'wp-i18n', 'fmwp-helptip', 'wp-hooks' ), FMWP_VERSION, true );
+
+
+//			wp_enqueue_style( 'fmwp-helptip' );
+//			wp_enqueue_style( 'fmwp-tipsy' );
+//			wp_enqueue_style( 'fmwp-common' );
+			wp_enqueue_style( 'fmwp-forms' );
+			wp_enqueue_style( 'fmwp-front-global' );
+
+			wp_enqueue_script( 'fmwp-front-global' );
 		}
 	}
 }

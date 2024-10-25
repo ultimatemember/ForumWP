@@ -17,7 +17,7 @@
     "@wordpress/scripts": "^25.5.1",
     "@wordpress/server-side-render": "^4.5.0",
     "gulp": "^4.0.2",
-    "node-sass": "^7.0.3",
+    "sass": "^1.80.4",
     "gulp-clean-css": "^4.3.0",
     "gulp-cli": "^2.3.0",
     "gulp-rename": "^2.0.0",
@@ -31,7 +31,7 @@
     "build:docs": "rm -rf docs/hooks/ && jsdoc -c hookdoc-conf.json",
     "build": "npm-run-all build:*",
     "build:all-blocks": "npm-run-all --parallel build-block-*",
-    "build-block-jb-job": "cd includes/blocks/fmwp-new-forum && wp-scripts build src/index.js"
+    "build-block-fmwp-new-forum": "cd includes/blocks/fmwp-new-forum && wp-scripts build src/index.js"
   },
   "dependencies": {
     "react": "^18.2.0",
