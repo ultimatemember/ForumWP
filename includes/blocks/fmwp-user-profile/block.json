@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "fmwp-block/fmwp-user-profile",
+  "title": "Forum user profile",
+  "description": "Displaying a user profile",
+  "icon": "text",
+  "category": "jb-blocks",
+  "attributes": {
+    "job_id": {
+      "type": "integer"
+    }
+  },
+  "editorScript": "file:./build/index.js",
+  "textdomain": "forumwp"
+}

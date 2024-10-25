@@ -385,6 +385,7 @@ function fmwp_profile_replies( obj, args ) {
 			fmwp_profile.replies.loading = false;
 
             fmwp_responsive();
+			wp.hooks.doAction( 'fmwp_profile_load_finish' );
 		},
 		error: function( data ) {
 			console.log( data );
@@ -447,6 +448,7 @@ function fmwp_profile_topics( obj, args ) {
 			fmwp_profile.topics.loading = false;
 
             fmwp_responsive();
+			wp.hooks.doAction( 'fmwp_profile_load_finish' );
 		},
 		error: function( data ) {
 			console.log( data );

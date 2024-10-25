@@ -30,6 +30,9 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
+				'fmwp-block/fmwp-user-profile'          => array(
+					'render_callback' => array( $this, 'fmwp_user_profile_render' ),
+				),
 			);
 
 			foreach ( $blocks as $k => $block_data ) {
@@ -40,6 +43,12 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 
 		public function fmwp_new_forum_render() {
 			$shortcode = '[fmwp_new_forum]';
+
+			return apply_shortcodes( $shortcode );
+		}
+
+		public function fmwp_user_profile_render() {
+			$shortcode = '[fmwp_user_profile]';
 
 			return apply_shortcodes( $shortcode );
 		}
