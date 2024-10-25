@@ -72,6 +72,18 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Fixed: Compatibility with modules
 * Fixed: blueprint.json file
 
+* Templates required update:
+  - js/forum-category-list.php
+  - js/forum-row.php
+  - js/reply-row.php
+  - js/single-topic-tags.php
+  - js/topic-row.php
+  - profile/main-mobile.php
+  - profile/main.php
+  - topic.php
+
+* Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade
+
 = 2.1.0: October 02, 2024 =
 
 * Added: Email notifications tab to the user Account page

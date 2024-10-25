@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/js/reply-row.php
  *
- * @version 2.1.0
+ * @version 2.1.1
  *
  * @var array $fmwp_js_reply_row
  */
