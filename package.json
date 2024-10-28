@@ -14,7 +14,7 @@
     "@wordpress/blocks": "^12.5.0",
     "@wordpress/components": "^23.5.0",
     "@wordpress/i18n": "^4.28.0",
-    "@wordpress/scripts": "^25.5.1",
+    "@wordpress/scripts": "^30.3.0",
     "@wordpress/server-side-render": "^4.5.0",
     "gulp": "^4.0.2",
     "sass": "^1.80.4",
@@ -30,13 +30,11 @@
   "scripts": {
     "build:docs": "rm -rf docs/hooks/ && jsdoc -c hookdoc-conf.json",
     "build": "npm-run-all build:*",
-    "build:all-blocks": "npm-run-all --parallel build-block-*",
-    "build-block-fmwp-new-forum": "cd includes/blocks/fmwp-new-forum && wp-scripts build src/index.js",
-    "build-block-fmwp-user-profile": "cd includes/blocks/fmwp-user-profile && wp-scripts build src/index.js",
-    "build-block-fmwp-login-form": "cd includes/blocks/fmwp-login-form && wp-scripts build src/index.js"
+    "build-blocks": "wp-scripts build --webpack-src-dir=includes/blocks --output-path=build",
+    "build-manifest": "wp-scripts build-blocks-manifest"
   },
   "dependencies": {
     "react": "^18.2.0",
-    "taffydb": "^2.7.3"
+    "taffydb": "^2.6.2"
   }
 }

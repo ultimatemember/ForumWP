@@ -53,7 +53,6 @@ wp.hooks.addAction( 'fmwp_profile_load_finish', 'fmwp_profile_load_finish_block'
 			if (event.target !== wrapper) {
 				event.preventDefault();
 				event.stopPropagation();
-				console.log('Все действия внутри fmwp-profile-wrapper отключены');
 			}
 		});
 	}

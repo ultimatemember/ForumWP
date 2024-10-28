@@ -1,0 +1,17 @@
+{
+  "name": "fmwp-block/fmwp-login-form",
+  "title": "Forum login form",
+  "description": "Displaying a login form",
+  "icon": "text",
+  "category": "fmwp-blocks",
+  "attributes": {
+    "redirect": {
+      "type": "integer"
+    },
+    "is_popup": {
+      "type": "boolean"
+    }
+  },
+  "editorScript": "file:./src/index.js",
+  "textdomain": "forumwp"
+}
