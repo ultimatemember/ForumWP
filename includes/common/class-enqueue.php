@@ -64,6 +64,13 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			add_filter( 'fmwp_admin_common_styles_deps', array( &$this, 'extends_admin_styles' ) );
 
 			add_action( 'enqueue_block_assets', array( &$this, 'block_editor' ), 11 );
+
+			global $wp_version;
+			if ( version_compare( $wp_version, '5.8', '>=' ) ) {
+				add_filter( 'block_categories_all', array( &$this, 'blocks_category' ), 10, 1 );
+			} else {
+				add_filter( 'block_categories', array( &$this, 'blocks_category' ), 10, 1 );
+			}
 		}
 
 		/**
@@ -137,6 +144,25 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		}
 
 		/**
+		 * Add Gutenberg category for ForumWP shortcodes
+		 *
+		 * @param array $categories
+		 *
+		 * @return array
+		 */
+		public function blocks_category( $categories ) {
+			return array_merge(
+				$categories,
+				array(
+					array(
+						'slug'  => 'fmwp-blocks',
+						'title' => __( 'ForumWP', 'forumwp' ),
+					),
+				)
+			);
+		}
+
+		/**
 		 * Enqueue Gutenberg Block Editor assets
 		 */
 		public function block_editor() {
@@ -146,20 +172,18 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			$js_url  = FMWP_URL . 'assets/front/js/';
 			$css_url = FMWP_URL . 'assets/front/css/';
 
-			wp_register_script( 'fmwp-helptip', $css_url . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
-			wp_register_style( 'fmwp-tipsy', $css_url . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
+			wp_register_style( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
+			wp_register_style( 'fmwp-tipsy', $this->js_url['common'] . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
 			$common_frontend_deps = apply_filters( 'fmwp_frontend_common_styles_deps', array( 'fmwp-tipsy', 'fmwp-helptip' ) );
 			wp_register_style( 'fmwp-common', $css_url . 'common' . $this->scripts_prefix . '.css', $common_frontend_deps, FMWP_VERSION );
 			wp_register_style( 'fmwp-forms', $css_url . 'forms' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
 			wp_register_style( 'fmwp-profile', $css_url . 'profile' . $this->scripts_prefix . '.css', array( 'fmwp-common', 'fmwp-forms' ), FMWP_VERSION );
 
 
-
-
-			wp_register_script( 'fmwp-tipsy', $js_url . 'libs/tipsy/js/tipsy' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-tipsy', $this->url['common'] . 'libs/tipsy/js/tipsy' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-tooltip', $js_url . 'tooltip' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-notice', $js_url . 'notice' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
-			wp_register_script( 'fmwp-helptip', $js_url . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-front-global', $js_url . 'global' . $this->scripts_prefix . '.js', array( 'jquery', 'wp-util', 'fmwp-tipsy', 'fmwp-notice', 'fmwp-tooltip', 'wp-i18n', 'fmwp-helptip', 'wp-hooks' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-profile', $js_url . 'profile' . $this->scripts_prefix . '.js', array( 'fmwp-front-global' ), FMWP_VERSION, true );
 

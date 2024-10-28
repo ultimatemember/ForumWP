@@ -4,7 +4,7 @@
   "title": "Forum user profile",
   "description": "Displaying a user profile",
   "icon": "text",
-  "category": "jb-blocks",
+  "category": "fmwp-blocks",
   "attributes": {
     "job_id": {
       "type": "integer"

@@ -32,7 +32,8 @@
     "build": "npm-run-all build:*",
     "build:all-blocks": "npm-run-all --parallel build-block-*",
     "build-block-fmwp-new-forum": "cd includes/blocks/fmwp-new-forum && wp-scripts build src/index.js",
-    "build-block-fmwp-user-profile": "cd includes/blocks/fmwp-user-profile && wp-scripts build src/index.js"
+    "build-block-fmwp-user-profile": "cd includes/blocks/fmwp-user-profile && wp-scripts build src/index.js",
+    "build-block-fmwp-login-form": "cd includes/blocks/fmwp-login-form && wp-scripts build src/index.js"
   },
   "dependencies": {
     "react": "^18.2.0",

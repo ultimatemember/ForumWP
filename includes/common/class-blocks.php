@@ -27,6 +27,18 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 
 		public function block_editor_render() {
 			$blocks = array(
+				'fmwp-block/fmwp-login-form'             => array(
+					'render_callback' => array( $this, 'fmwp_login_form_render' ),
+					'attributes'      => array(
+						'redirect' => array(
+							'type' => 'string',
+						),
+						'is_popup' => array(
+							'type'    => 'boolean',
+							'default' => false,
+						),
+					),
+				),
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
@@ -39,6 +51,22 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 				$block_type = str_replace( 'fmwp-block/', '', $k );
 				register_block_type_from_metadata( FMWP_PATH . 'includes/blocks/' . $block_type, $block_data );
 			}
+		}
+
+		public function fmwp_login_form_render( $atts ) {
+			$shortcode = '[fmwp_login_form';
+
+			if ( isset( $atts['redirect'] ) && '' !== $atts['redirect'] ) {
+				$shortcode .= ' redirect="' . $atts['redirect'] . '"';
+			}
+
+			if ( isset( $atts['is_popup'] ) && true === $atts['is_popup'] ) {
+				$shortcode .= ' is_popup="1"';
+			}
+
+			$shortcode .= ']';
+
+			return apply_shortcodes( $shortcode );
 		}
 
 		public function fmwp_new_forum_render() {

@@ -1,24 +1,10 @@
 import { registerBlockType } from '@wordpress/blocks';
 import ServerSideRender from '@wordpress/server-side-render';
 import { useBlockProps } from '@wordpress/block-editor';
-// import { useEffect } from '@wordpress/element';
-
 
 registerBlockType('fmwp-block/fmwp-user-profile', {
 	edit: function (props) {
 		const blockProps = useBlockProps();
-
-		// useEffect(() => {
-		// 	// Отключаем ссылки только в редакторе
-		// 	const blockElement = document.querySelector('.fmwp-profile-wrapper');
-		// 	if (blockElement) {
-		// 		blockElement.addEventListener('click', (event) => {
-		// 			if (event.target.tagName === 'A') {
-		// 				event.preventDefault(); // Отключаем переход по ссылке
-		// 			}
-		// 		});
-		// 	}
-		// }, []);
 
 		return (
 			<div {...blockProps}>
@@ -36,7 +22,6 @@ jQuery(window).on( 'load', function($) {
 	var observer = new MutationObserver(function(mutations) {
 		mutations.forEach(function(mutation) {
 			jQuery(mutation.addedNodes).find('.fmwp-profile-wrapper').each(function() {
-				// fmwp_responsive();
 				var first_tab = jQuery('.fmwp-profile-menu').find('li.fmwp-active-tab > a').data('tab');
 				var sub_tab = jQuery('.fmwp-profile-tab-content[data-tab="' + first_tab + '"]').find('li.fmwp-active-tab > a').data('tab');
 				var user_id = jQuery('.fmwp-profile-wrapper').data('user_id');
@@ -61,5 +46,15 @@ jQuery(window).on( 'load', function($) {
 });
 
 wp.hooks.addAction( 'fmwp_profile_load_finish', 'fmwp_profile_load_finish_block', function() {
-	jQuery('.fmwp-profile-wrapper a').attr('href', '');
+	const wrapper = document.querySelector('.fmwp-profile-wrapper');
+
+	if (wrapper) {
+		wrapper.addEventListener('click', function(event) {
+			if (event.target !== wrapper) {
+				event.preventDefault();
+				event.stopPropagation();
+				console.log('Все действия внутри fmwp-profile-wrapper отключены');
+			}
+		});
+	}
 });
