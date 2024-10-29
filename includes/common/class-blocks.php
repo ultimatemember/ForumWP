@@ -45,6 +45,22 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
+				'fmwp-block/fmwp-registration-form'             => array(
+					'render_callback' => array( $this, 'fmwp_registration_form_render' ),
+					'attributes'      => array(
+						'redirect'   => array(
+							'type' => 'string',
+						),
+						'first_name' => array(
+							'type'    => 'boolean',
+							'default' => true,
+						),
+						'last_name'  => array(
+							'type'    => 'boolean',
+							'default' => true,
+						),
+					),
+				),
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
@@ -68,6 +84,26 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 
 			if ( isset( $atts['is_popup'] ) && true === $atts['is_popup'] ) {
 				$shortcode .= ' is_popup="1"';
+			}
+
+			$shortcode .= ']';
+
+			return apply_shortcodes( $shortcode );
+		}
+
+		public function fmwp_registration_form_render( $atts ) {
+			$shortcode = '[fmwp_registration_form';
+
+			if ( isset( $atts['redirect'] ) && '' !== $atts['redirect'] ) {
+				$shortcode .= ' redirect="' . $atts['redirect'] . '"';
+			}
+
+			if ( isset( $atts['first_name'] ) && true === $atts['first_name'] ) {
+				$shortcode .= ' first_name="hide"';
+			}
+
+			if ( isset( $atts['last_name'] ) && true === $atts['last_name'] ) {
+				$shortcode .= ' last_name="hide"';
 			}
 
 			$shortcode .= ']';

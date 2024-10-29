@@ -1,4 +1,5 @@
 {
+  "apiVersion": 2,
   "name": "fmwp-block/fmwp-login-form",
   "title": "Forum login form",
   "description": "Displaying a login form",

@@ -2,6 +2,7 @@
 // This file is generated. Do not modify it manually.
 return array(
 	'fmwp-login-form' => array(
+		'apiVersion' => 2,
 		'name' => 'fmwp-block/fmwp-login-form',
 		'title' => 'Forum login form',
 		'description' => 'Displaying a login form',
@@ -23,6 +24,21 @@ return array(
 		'name' => 'fmwp-block/fmwp-new-forum',
 		'title' => 'Forum form',
 		'description' => 'Displaying a new forum form',
+		'icon' => 'text',
+		'category' => 'fmwp-blocks',
+		'attributes' => array(
+			'job_id' => array(
+				'type' => 'integer'
+			)
+		),
+		'editorScript' => 'file:./src/index.js',
+		'textdomain' => 'forumwp'
+	),
+	'fmwp-registration-form' => array(
+		'apiVersion' => 2,
+		'name' => 'fmwp-block/fmwp-registration-form',
+		'title' => 'Forum registration form',
+		'description' => 'Displaying a registration form',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
 		'attributes' => array(
