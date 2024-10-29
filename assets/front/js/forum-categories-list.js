@@ -93,6 +93,7 @@ function fmwp_get_forum_categories( obj, args ) {
 	wp.ajax.send( 'fmwp_get_forum_categories', {
 		data: data,
 		success: function( data ) {
+			console.log(obj)
 			if ( ! data.categories.length ) {
 				obj.find( '.fmwp-load-more' ).remove();
 				if ( args.page === 1 ) {
@@ -122,6 +123,7 @@ function fmwp_get_forum_categories( obj, args ) {
 			}
 
 			fmwp_forum_categories_loading = false;
+			wp.hooks.doAction( 'fmwp_forum_categories_load_finish' );
 		},
 		error: function( data ) {
 			console.log( data );

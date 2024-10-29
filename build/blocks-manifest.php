@@ -1,6 +1,21 @@
 <?php
 // This file is generated. Do not modify it manually.
 return array(
+	'fmwp-forum-categories' => array(
+		'apiVersion' => 2,
+		'name' => 'fmwp-block/fmwp-forum-categories',
+		'title' => 'Forum categories',
+		'description' => 'Displaying forum categories',
+		'icon' => 'text',
+		'category' => 'fmwp-blocks',
+		'attributes' => array(
+			'job_id' => array(
+				'type' => 'integer'
+			)
+		),
+		'editorScript' => 'file:./src/index.js',
+		'textdomain' => 'forumwp'
+	),
 	'fmwp-forums-list' => array(
 		'apiVersion' => 2,
 		'name' => 'fmwp-block/fmwp-forums-list',

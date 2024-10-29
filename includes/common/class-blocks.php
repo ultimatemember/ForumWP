@@ -115,6 +115,15 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
+				'fmwp-block/fmwp-forum-categories'             => array(
+					'render_callback' => array( $this, 'fmwp_forum_categories_render' ),
+					'attributes'      => array(
+						'search' => array(
+							'type'    => 'boolean',
+							'default' => true,
+						),
+					),
+				),
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
@@ -236,6 +245,20 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 
 			if ( isset( $atts['type'] ) && '' !== $atts['type'] ) {
 				$shortcode .= ' type="' . $atts['type'] . '"';
+			}
+
+			$shortcode .= ']';
+
+			return apply_shortcodes( $shortcode );
+		}
+
+		public function fmwp_forum_categories_render( $atts ) {
+			$shortcode = '[fmwp_forum_categories ';
+
+			if ( isset( $atts['search'] ) && true === $atts['search'] ) {
+				$shortcode .= ' search="yes"';
+			} else {
+				$shortcode .= ' search="no"';
 			}
 
 			$shortcode .= ']';

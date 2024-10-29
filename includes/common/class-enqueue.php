@@ -192,7 +192,7 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			}
 			wp_register_style( 'fmwp-forums-list', $css_url . 'forums-list' . $this->scripts_prefix . '.css', $forums_css_deps, FMWP_VERSION );
 			wp_register_style( 'fmwp-topics-list', $css_url . 'topics-list' . $this->scripts_prefix . '.css', $topics_css_deps, FMWP_VERSION );
-
+			wp_register_style( 'fmwp-forum-categories-list', $css_url . 'forum-categories-list' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
 
 
 			wp_register_script( 'fmwp-tipsy', $this->url['common'] . 'libs/tipsy/js/tipsy' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
@@ -204,6 +204,7 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			wp_register_script( 'fmwp-forums-logged-in', $js_url . 'logged-in-forums' . $this->scripts_prefix . '.js', array( 'fmwp-front-global', 'fmwp-dropdown' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-topics-logged-in', $js_url . 'logged-in-topics' . $this->scripts_prefix . '.js', array( 'fmwp-front-global', 'fmwp-dropdown' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-profile', $js_url . 'profile' . $this->scripts_prefix . '.js', array( 'fmwp-front-global' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-forum-categories-list', $js_url . 'forum-categories-list' . $this->scripts_prefix . '.js', array( 'fmwp-front-global', 'fmwp-dropdown' ), FMWP_VERSION, true );
 
 			$forums_deps = array( 'fmwp-front-global', 'fmwp-forums-logged-in' );
 			wp_register_script( 'fmwp-forums-list', $js_url . 'forums-list' . $this->scripts_prefix . '.js', $forums_deps, FMWP_VERSION, true );
@@ -230,12 +231,14 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			wp_enqueue_style( 'fmwp-front-global' );
 			wp_enqueue_style( 'fmwp-forums-list' );
 			wp_enqueue_style( 'fmwp-topics-list' );
+			wp_enqueue_style( 'fmwp-forum-categories-list' );
 
 
 			wp_enqueue_script( 'fmwp-profile' );
 			wp_enqueue_script( 'fmwp-forums-logged-in' );
 			wp_enqueue_script( 'fmwp-forums-list' );
 			wp_enqueue_script( 'fmwp-topics-list' );
+			wp_enqueue_script( 'fmwp-forum-categories-list' );
 		}
 	}
 }
