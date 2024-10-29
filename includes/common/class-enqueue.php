@@ -176,16 +176,33 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			wp_register_style( 'fmwp-tipsy', $this->js_url['common'] . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
 			$common_frontend_deps = apply_filters( 'fmwp_frontend_common_styles_deps', array( 'fmwp-tipsy', 'fmwp-helptip' ) );
 			wp_register_style( 'fmwp-common', $css_url . 'common' . $this->scripts_prefix . '.css', $common_frontend_deps, FMWP_VERSION );
+			wp_register_style( 'fmwp-breadcrumbs', $css_url . 'breadcrumbs' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
 			wp_register_style( 'fmwp-forms', $css_url . 'forms' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
 			wp_register_style( 'fmwp-profile', $css_url . 'profile' . $this->scripts_prefix . '.css', array( 'fmwp-common', 'fmwp-forms' ), FMWP_VERSION );
-
+			$breadcrumb_enabled = FMWP()->options()->get( 'breadcrumb_enabled' );
+			$forums_css_deps    = array( 'fmwp-common' );
+			$topics_css_deps    = array( 'fmwp-common' );
+			$forum_css_deps     = array( 'fmwp-common' );
+			$topic_css_deps     = array( 'fmwp-common' );
+			if ( $breadcrumb_enabled ) {
+				$forums_css_deps[] = 'fmwp-breadcrumbs';
+				$topics_css_deps[] = 'fmwp-breadcrumbs';
+				$forum_css_deps[]  = 'fmwp-breadcrumbs';
+				$topic_css_deps[]  = 'fmwp-breadcrumbs';
+			}
+			wp_register_style( 'fmwp-forums-list', $css_url . 'forums-list' . $this->scripts_prefix . '.css', $forums_css_deps, FMWP_VERSION );
 
 			wp_register_script( 'fmwp-tipsy', $this->url['common'] . 'libs/tipsy/js/tipsy' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-tooltip', $js_url . 'tooltip' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-notice', $js_url . 'notice' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-dropdown', $js_url . 'dropdown' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-front-global', $js_url . 'global' . $this->scripts_prefix . '.js', array( 'jquery', 'wp-util', 'fmwp-tipsy', 'fmwp-notice', 'fmwp-tooltip', 'wp-i18n', 'fmwp-helptip', 'wp-hooks' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-forums-logged-in', $js_url . 'logged-in-forums' . $this->scripts_prefix . '.js', array( 'fmwp-front-global', 'fmwp-dropdown' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-profile', $js_url . 'profile' . $this->scripts_prefix . '.js', array( 'fmwp-front-global' ), FMWP_VERSION, true );
+
+			$forums_deps = array( 'fmwp-front-global', 'fmwp-forums-logged-in' );
+			wp_register_script( 'fmwp-forums-list', $js_url . 'forums-list' . $this->scripts_prefix . '.js', $forums_deps, FMWP_VERSION, true );
 
 			$localize_data = apply_filters(
 				'fmwp_enqueue_localize',
@@ -197,15 +214,19 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			);
 			wp_localize_script( 'fmwp-front-global', 'fmwp_front_data', $localize_data );
 
-//			wp_enqueue_style( 'fmwp-helptip' );
-//			wp_enqueue_style( 'fmwp-tipsy' );
-//			wp_enqueue_style( 'fmwp-common' );
+			wp_enqueue_style( 'fmwp-helptip' );
+			wp_enqueue_style( 'fmwp-tipsy' );
+			wp_enqueue_style( 'fmwp-common' );
 			wp_enqueue_style( 'fmwp-forms' );
 			wp_enqueue_style( 'fmwp-profile' );
+			wp_enqueue_style( 'fmwp-breadcrumbs' );
 			wp_enqueue_style( 'fmwp-front-global' );
+			wp_enqueue_style( 'fmwp-forums-list' );
 
 
 			wp_enqueue_script( 'fmwp-profile' );
+			wp_enqueue_script( 'fmwp-forums-logged-in' );
+			wp_enqueue_script( 'fmwp-forums-list' );
 		}
 	}
 }

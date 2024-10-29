@@ -61,6 +61,27 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
+				'fmwp-block/fmwp-forums-list'             => array(
+					'render_callback' => array( $this, 'fmwp_forums_list_render' ),
+					'attributes'      => array(
+						'search'   => array(
+							'type'    => 'boolean',
+							'default' => true,
+						),
+						'category' => array(
+							'type'    => 'string',
+							'default' => '',
+						),
+						'with_sub' => array(
+							'type'    => 'boolean',
+							'default' => true,
+						),
+						'order'    => array(
+							'type'    => 'string',
+							'default' => FMWP()->options()->get( 'default_forums_order' ),
+						),
+					),
+				),
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
@@ -98,12 +119,44 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 				$shortcode .= ' redirect="' . $atts['redirect'] . '"';
 			}
 
+			if ( isset( $atts['category'] ) && '' !== $atts['category'] ) {
+				$shortcode .= ' category="' . $atts['category'] . '"';
+			}
+
 			if ( isset( $atts['first_name'] ) && true === $atts['first_name'] ) {
 				$shortcode .= ' first_name="hide"';
+			} else {
+				$shortcode .= ' first_name="show"';
 			}
 
 			if ( isset( $atts['last_name'] ) && true === $atts['last_name'] ) {
 				$shortcode .= ' last_name="hide"';
+			} else {
+				$shortcode .= ' last_name="show"';
+			}
+
+			$shortcode .= ']';
+
+			return apply_shortcodes( $shortcode );
+		}
+
+		public function fmwp_forums_list_render( $atts ) {
+			$shortcode = '[fmwp_forums ';
+
+			if ( isset( $atts['order'] ) && '' !== $atts['order'] ) {
+				$shortcode .= ' order="' . $atts['order'] . '"';
+			}
+
+			if ( isset( $atts['search'] ) && true === $atts['search'] ) {
+				$shortcode .= ' search="yes"';
+			} else {
+				$shortcode .= ' search="no"';
+			}
+
+			if ( isset( $atts['with_sub'] ) && true === $atts['with_sub'] ) {
+				$shortcode .= ' with_sub="1"';
+			} else {
+				$shortcode .= ' with_sub="0"';
 			}
 
 			$shortcode .= ']';

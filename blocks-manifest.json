@@ -2,6 +2,7 @@
   "blocks": [
     { "name": "fmwp-block/fmwp-login-form", "path": "includes/blocks/fmwp-login-form/block.json" },
     { "name": "fmwp-block/fmwp-registration-form", "path": "includes/blocks/fmwp-registration-form/block.json" },
+    { "name": "fmwp-block/fmwp-forums-list", "path": "includes/blocks/fmwp-forums-list/block.json" },
     { "name": "fmwp-block/fmwp-new-forum", "path": "includes/blocks/fmwp-new-forum/block.json" },
     { "name": "fmwp-block/fmwp-user-profile", "path": "includes/blocks/fmwp-user-profile/block.json" }
   ]
