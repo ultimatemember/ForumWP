@@ -82,6 +82,39 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
+				'fmwp-block/fmwp-topics-list'             => array(
+					'render_callback' => array( $this, 'fmwp_topics_list_render' ),
+					'attributes'      => array(
+						'search'     => array(
+							'type'    => 'boolean',
+							'default' => true,
+						),
+						'new_topic'  => array(
+							'type'    => 'boolean',
+							'default' => true,
+						),
+						'show_forum' => array(
+							'type'    => 'boolean',
+							'default' => true,
+						),
+						'tag'        => array(
+							'type'    => 'string',
+							'default' => '',
+						),
+						'status'     => array(
+							'type'    => 'string',
+							'default' => '',
+						),
+						'type'       => array(
+							'type'    => 'string',
+							'default' => '',
+						),
+						'order'      => array(
+							'type'    => 'string',
+							'default' => FMWP()->options()->get( 'default_topics_order' ),
+						),
+					),
+				),
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
@@ -157,6 +190,52 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 				$shortcode .= ' with_sub="1"';
 			} else {
 				$shortcode .= ' with_sub="0"';
+			}
+
+			if ( isset( $atts['category'] ) && '' !== $atts['search'] ) {
+				$shortcode .= ' category="' . $atts['category'] . '"';
+			}
+
+			$shortcode .= ']';
+
+			return apply_shortcodes( $shortcode );
+		}
+
+		public function fmwp_topics_list_render( $atts ) {
+			$shortcode = '[fmwp_topics ';
+
+			if ( isset( $atts['order'] ) && '' !== $atts['order'] ) {
+				$shortcode .= ' order="' . $atts['order'] . '"';
+			}
+
+			if ( isset( $atts['search'] ) && true === $atts['search'] ) {
+				$shortcode .= ' search="yes"';
+			} else {
+				$shortcode .= ' search="no"';
+			}
+
+			if ( isset( $atts['new_topic'] ) && true === $atts['new_topic'] ) {
+				$shortcode .= ' new_topic="yes"';
+			} else {
+				$shortcode .= ' new_topic="no"';
+			}
+
+			if ( isset( $atts['show_forum'] ) && true === $atts['show_forum'] ) {
+				$shortcode .= ' show_forum="yes"';
+			} else {
+				$shortcode .= ' show_forum="no"';
+			}
+
+			if ( isset( $atts['tag'] ) && '' !== $atts['tag'] ) {
+				$shortcode .= ' tag="' . $atts['tag'] . '"';
+			}
+
+			if ( isset( $atts['status'] ) && '' !== $atts['status'] ) {
+				$shortcode .= ' status="' . $atts['status'] . '"';
+			}
+
+			if ( isset( $atts['type'] ) && '' !== $atts['type'] ) {
+				$shortcode .= ' type="' . $atts['type'] . '"';
 			}
 
 			$shortcode .= ']';

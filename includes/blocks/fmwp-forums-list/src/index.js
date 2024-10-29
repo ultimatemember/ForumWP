@@ -82,7 +82,7 @@ jQuery(window).on('load', function () {
 			.find('.fmwp-archive-forums-wrapper')
 			.each(function () {
 				jQuery('.fmwp-archive-forums-wrapper').each( function() {
-					var order = jQuery(this).parents('.fmwp-archive-forums-wrapper').data('order');
+					var order = jQuery(this).data('order');
 					fmwp_get_forums( jQuery(this).find('.fmwp-forums-wrapper'), {
 						page: 1,
 						order: order,

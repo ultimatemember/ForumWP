@@ -168,6 +168,7 @@ function fmwp_get_topics( obj, args ) {
 			}
 
 			fmwp_set_busy( 'topics_list', false );
+			wp.hooks.doAction( 'fmwp_topics_load_finish' );
 		},
 		error: function( data ) {
 			console.log( data );

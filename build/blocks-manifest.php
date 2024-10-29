@@ -64,6 +64,21 @@ return array(
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
+	'fmwp-topics-list' => array(
+		'apiVersion' => 2,
+		'name' => 'fmwp-block/fmwp-topics-list',
+		'title' => 'Topics list',
+		'description' => 'Displaying a topics list',
+		'icon' => 'text',
+		'category' => 'fmwp-blocks',
+		'attributes' => array(
+			'job_id' => array(
+				'type' => 'integer'
+			)
+		),
+		'editorScript' => 'file:./src/index.js',
+		'textdomain' => 'forumwp'
+	),
 	'fmwp-user-profile' => array(
 		'apiVersion' => 2,
 		'name' => 'fmwp-block/fmwp-user-profile',
