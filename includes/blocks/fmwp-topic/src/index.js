@@ -11,7 +11,6 @@ registerBlockType('fmwp-block/fmwp-topic', {
 		const { attributes, setAttributes } = props;
 		const { show_forum, show_header, order, id } = attributes;
 
-		// Получение списка постов типа fmwp_topic
 		const topics = useSelect(select => {
 			const { getEntityRecords } = select('core');
 			return getEntityRecords('postType', 'fmwp_topic', { per_page: 99999 } ) || [];

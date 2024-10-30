@@ -172,6 +172,7 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			$js_url  = FMWP_URL . 'assets/front/js/';
 			$css_url = FMWP_URL . 'assets/front/css/';
 
+			// Enqueue block editor styles
 			wp_register_style( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
 			wp_register_style( 'fmwp-tipsy', $this->js_url['common'] . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
 			$common_frontend_deps = apply_filters( 'fmwp_frontend_common_styles_deps', array( 'fmwp-tipsy', 'fmwp-helptip' ) );
@@ -195,8 +196,10 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			wp_register_style( 'fmwp-forum-categories-list', $css_url . 'forum-categories-list' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
 			wp_register_style( 'fmwp-forum', $css_url . 'forum' . $this->scripts_prefix . '.css', $forum_css_deps, FMWP_VERSION );
 			wp_register_style( 'fmwp-topic', $css_url . 'topic' . $this->scripts_prefix . '.css', $topic_css_deps, FMWP_VERSION );
+			wp_register_style( 'fmwp-user-topics', $css_url . 'user-topics' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
+			wp_register_style( 'fmwp-user-replies', $css_url . 'user-replies' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );
 
-
+			// Enqueue block editor scripts
 			wp_register_script( 'fmwp-popup-general', $js_url . 'popup' . $this->scripts_prefix . '.js', array( 'fmwp-front-global', 'wp-api' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-tipsy', $this->url['common'] . 'libs/tipsy/js/tipsy' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-tooltip', $js_url . 'tooltip' . $this->scripts_prefix . '.js', array( 'jquery' ), FMWP_VERSION, true );
@@ -210,6 +213,8 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			wp_register_script( 'fmwp-forum-categories-list', $js_url . 'forum-categories-list' . $this->scripts_prefix . '.js', array( 'fmwp-front-global', 'fmwp-dropdown' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-forum', $js_url . 'forum' . $this->scripts_prefix . '.js', array( 'fmwp-front-global', 'suggest', 'fmwp-dropdown' ), FMWP_VERSION, true );
 			wp_register_script( 'fmwp-topic', $js_url . 'topic' . $this->scripts_prefix . '.js', array( 'fmwp-front-global', 'fmwp-dropdown', 'fmwp-popup-general' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-user-topics', $js_url . 'user-topics' . $this->scripts_prefix . '.js', array( 'fmwp-front-global' ), FMWP_VERSION, true );
+			wp_register_script( 'fmwp-user-replies', $js_url . 'user-replies' . $this->scripts_prefix . '.js', array( 'fmwp-front-global' ), FMWP_VERSION, true );
 
 			$forums_deps = array( 'fmwp-front-global', 'fmwp-forums-logged-in' );
 			wp_register_script( 'fmwp-forums-list', $js_url . 'forums-list' . $this->scripts_prefix . '.js', $forums_deps, FMWP_VERSION, true );
@@ -239,6 +244,8 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			wp_enqueue_style( 'fmwp-forum-categories-list' );
 			wp_enqueue_style( 'fmwp-forum' );
 			wp_enqueue_style( 'fmwp-topic' );
+			wp_enqueue_style( 'fmwp-user-topics' );
+			wp_enqueue_style( 'fmwp-user-replies' );
 
 			wp_enqueue_script( 'fmwp-profile' );
 			wp_enqueue_script( 'fmwp-forums-logged-in' );
@@ -247,6 +254,8 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			wp_enqueue_script( 'fmwp-forum-categories-list' );
 			wp_enqueue_script( 'fmwp-forum' );
 			wp_enqueue_script( 'fmwp-topic' );
+			wp_enqueue_script( 'fmwp-user-topics' );
+			wp_enqueue_script( 'fmwp-user-replies' );
 		}
 	}
 }

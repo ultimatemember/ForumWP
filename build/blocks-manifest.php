@@ -138,5 +138,20 @@ return array(
 		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
+	),
+	'fmwp-user-topics' => array(
+		'apiVersion' => 2,
+		'name' => 'fmwp-block/fmwp-user-topics',
+		'title' => 'User topics',
+		'description' => 'Displaying user topics',
+		'icon' => 'text',
+		'category' => 'fmwp-blocks',
+		'attributes' => array(
+			'job_id' => array(
+				'type' => 'integer'
+			)
+		),
+		'editorScript' => 'file:./src/index.js',
+		'textdomain' => 'forumwp'
 	)
 );

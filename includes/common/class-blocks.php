@@ -162,6 +162,15 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
+				'fmwp-block/fmwp-user-topics'             => array(
+					'render_callback' => array( $this, 'fmwp_user_topics_render' ),
+					'attributes'      => array(
+						'user_id' => array(
+							'type'    => 'string',
+							'default' => '',
+						),
+					),
+				),
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
@@ -347,6 +356,18 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 
 			if ( isset( $atts['id'] ) && '' !== $atts['id'] ) {
 				$shortcode .= ' id="' . $atts['id'] . '"';
+			}
+
+			$shortcode .= ']';
+
+			return apply_shortcodes( $shortcode );
+		}
+
+		public function fmwp_user_topics_render( $atts ) {
+			$shortcode = '[fmwp_user_topics ';
+
+			if ( isset( $atts['user_id'] ) && '' !== $atts['user_id'] ) {
+				$shortcode .= ' user_id="' . $atts['user_id'] . '"';
 			}
 
 			$shortcode .= ']';
