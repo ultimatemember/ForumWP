@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "fmwp-block/fmwp-forum",
+  "title": "Single forum",
+  "description": "Displaying a single forum",
+  "icon": "text",
+  "category": "fmwp-blocks",
+  "attributes": {
+    "job_id": {
+      "type": "integer"
+    }
+  },
+  "editorScript": "file:./src/index.js",
+  "textdomain": "forumwp"
+}

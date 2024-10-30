@@ -10,7 +10,7 @@ jQuery( document ).ready( function($) {
 	fmwp_embed_containers.push( ".fmwp-forum-content" );
 
 	$('.fmwp-topics-wrapper').each( function() {
-		fmwp_get_topics( $(this), {
+		fmwp_get_topics_for_forum( $(this), {
 			page: 1,
 			order: $(this).data('order')
 		});
@@ -36,7 +36,7 @@ jQuery( document ).ready( function($) {
 
 				var offset = load_block.offset().top - $( window ).scrollTop();
 				if ( 1000 > offset ) {
-					fmwp_get_topics( $('.fmwp-topics-wrapper'), {
+					fmwp_get_topics_for_forum( $('.fmwp-topics-wrapper'), {
 						page: fmwp_topics_page,
 						order: $('.fmwp-topics-wrapper').data('order'),
 						search: search_line
@@ -59,7 +59,7 @@ jQuery( document ).ready( function($) {
 		var order = $(this).val();
 		var search_line = wrapper.parents('.fmwp-forum-content').siblings('.fmwp-forum-head').data( 'fmwp_search' );
 
-		fmwp_get_topics( wrapper, {
+		fmwp_get_topics_for_forum( wrapper, {
 			page: 1,
 			order: order,
 			search: search_line
@@ -100,7 +100,7 @@ jQuery( document ).ready( function($) {
 		var wrapper = $('.fmwp-topics-wrapper[data-fmwp_forum_id="' + forum_id + '"]');
 		var order = $(this).parents('.fmwp-forum-head').find('.fmwp-forum-sort').val();
 
-		fmwp_get_topics( wrapper, {
+		fmwp_get_topics_for_forum( wrapper, {
 			page: 1,
 			order: order,
 			search: search_line
@@ -122,7 +122,7 @@ jQuery( document ).ready( function($) {
  * @param obj
  * @param args
  */
-function fmwp_get_topics( obj, args ) {
+function fmwp_get_topics_for_forum( obj, args ) {
 	fmwp_set_busy( 'individual_forum', true );
 
 	var ajax_data = {
@@ -175,6 +175,7 @@ function fmwp_get_topics( obj, args ) {
 			}
 
 			fmwp_set_busy( 'individual_forum', false );
+			wp.hooks.doAction( 'fmwp_topics_load_finish' );
 		},
 		error: function( data ) {
 			fmwp_set_busy( 'individual_forum', false );

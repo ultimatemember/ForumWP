@@ -7,5 +7,6 @@
     { "name": "fmwp-block/fmwp-new-forum", "path": "includes/blocks/fmwp-new-forum/block.json" },
     { "name": "fmwp-block/fmwp-user-profile", "path": "includes/blocks/fmwp-user-profile/block.json" }
     { "name": "fmwp-block/fmwp-forum-categories", "path": "includes/blocks/fmwp-forum-categories/block.json" }
+    { "name": "fmwp-block/fmwp-forum", "path": "includes/blocks/fmwp-forum/block.json" }
   ]
 }
