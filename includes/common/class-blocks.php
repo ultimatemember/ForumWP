@@ -141,6 +141,27 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
+				'fmwp-block/fmwp-topic'             => array(
+					'render_callback' => array( $this, 'fmwp_topic_render' ),
+					'attributes'      => array(
+						'show_forum'  => array(
+							'type'    => 'boolean',
+							'default' => ( FMWP()->options()->get( 'show_forum' ) ) ? true : false,
+						),
+						'show_header' => array(
+							'type'    => 'boolean',
+							'default' => false,
+						),
+						'order'       => array(
+							'type'    => 'string',
+							'default' => 'date_asc',
+						),
+						'id'          => array(
+							'type'    => 'string',
+							'default' => '',
+						),
+					),
+				),
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
@@ -290,6 +311,34 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 				$shortcode .= ' show_header="yes"';
 			} else {
 				$shortcode .= ' show_header="no"';
+			}
+
+			if ( isset( $atts['order'] ) && '' !== $atts['order'] ) {
+				$shortcode .= ' order="' . $atts['order'] . '"';
+			}
+
+			if ( isset( $atts['id'] ) && '' !== $atts['id'] ) {
+				$shortcode .= ' id="' . $atts['id'] . '"';
+			}
+
+			$shortcode .= ']';
+
+			return apply_shortcodes( $shortcode );
+		}
+
+		public function fmwp_topic_render( $atts ) {
+			$shortcode = '[fmwp_topic ';
+
+			if ( isset( $atts['show_header'] ) && true === $atts['show_header'] ) {
+				$shortcode .= ' show_header="yes"';
+			} else {
+				$shortcode .= ' show_header="no"';
+			}
+
+			if ( isset( $atts['show_forum'] ) && true === $atts['show_forum'] ) {
+				$shortcode .= ' show_forum="yes"';
+			} else {
+				$shortcode .= ' show_forum="no"';
 			}
 
 			if ( isset( $atts['order'] ) && '' !== $atts['order'] ) {

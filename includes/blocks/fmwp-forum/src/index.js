@@ -11,13 +11,11 @@ registerBlockType('fmwp-block/fmwp-forum', {
 		const { attributes, setAttributes } = props;
 		const { show_header, order, id } = attributes;
 
-		// Получение списка постов типа fmwp_forum
 		const forums = useSelect(select => {
 			const { getEntityRecords } = select('core');
-			return getEntityRecords('postType', 'fmwp_forum') || [];
+			return getEntityRecords('postType', 'fmwp_forum', { per_page: 99999 }) || [];
 		}, []);
 
-		// Генерация шорткода
 		const fmwpShortcode = useMemo(() => {
 			let shortcode = '[fmwp_forum';
 			shortcode += ` show_header="${show_header ? 1 : 0}"`;
@@ -27,7 +25,6 @@ registerBlockType('fmwp-block/fmwp-forum', {
 			return shortcode;
 		}, [show_header, order, id]);
 
-		// Обработчики атрибутов
 		const onToggleShowHeader = useCallback(value => setAttributes({ show_header: value }), [setAttributes]);
 		const onOrderChange = useCallback(value => setAttributes({ order: value }), [setAttributes]);
 		const onIdChange = useCallback(value => setAttributes({ id: value }), [setAttributes]);
@@ -78,12 +75,12 @@ jQuery(window).on('load', function () {
 	const observer = new MutationObserver((mutations) => {
 		mutations.forEach((mutation) => {
 			jQuery(mutation.addedNodes)
-			.find('.fmwp-forum-wrapper')
+			.find('.fmwp-topic-main-wrapper')
 			.each(function () {
-				jQuery('.fmwp-forum-wrapper').each( function() {
-					fmwp_get_topics_for_forum( jQuery(this).find('.fmwp-topics-wrapper'), {
+				jQuery('.fmwp-topic-main-wrapper').each( function() {
+					fmwp_get_replies( jQuery(this).find('.fmwp-topic-wrapper'), {
 						page: 1,
-						order: jQuery(this).find('.fmwp-topics-wrapper').data('order')
+						order: jQuery(this).find('.fmwp-topic-wrapper').data('order')
 					});
 				});
 			});
@@ -93,8 +90,8 @@ jQuery(window).on('load', function () {
 	observer.observe(document, {attributes: false, childList: true, characterData: false, subtree:true});
 });
 
-wp.hooks.addAction('fmwp_topics_load_finish', 'fmwp_topics_load_finish_block', () => {
-	const wrapper = document.querySelector('.fmwp-topics-wrapper');
+wp.hooks.addAction('fmwp_replies_load_finish', 'fmwp_replies_load_finish_block', () => {
+	const wrapper = document.querySelector('.fmwp-topic-main-wrapper');
 
 	if (wrapper) {
 		wrapper.addEventListener('click', (event) => {

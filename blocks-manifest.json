@@ -5,8 +5,9 @@
     { "name": "fmwp-block/fmwp-forums-list", "path": "includes/blocks/fmwp-forums-list/block.json" },
     { "name": "fmwp-block/fmwp-topics-list", "path": "includes/blocks/fmwp-topics-list/block.json" },
     { "name": "fmwp-block/fmwp-new-forum", "path": "includes/blocks/fmwp-new-forum/block.json" },
-    { "name": "fmwp-block/fmwp-user-profile", "path": "includes/blocks/fmwp-user-profile/block.json" }
-    { "name": "fmwp-block/fmwp-forum-categories", "path": "includes/blocks/fmwp-forum-categories/block.json" }
-    { "name": "fmwp-block/fmwp-forum", "path": "includes/blocks/fmwp-forum/block.json" }
+    { "name": "fmwp-block/fmwp-user-profile", "path": "includes/blocks/fmwp-user-profile/block.json" },
+    { "name": "fmwp-block/fmwp-forum-categories", "path": "includes/blocks/fmwp-forum-categories/block.json" },
+    { "name": "fmwp-block/fmwp-forum", "path": "includes/blocks/fmwp-forum/block.json" },
+    { "name": "fmwp-block/fmwp-topic", "path": "includes/blocks/fmwp-topic/block.json" }
   ]
 }

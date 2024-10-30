@@ -94,6 +94,21 @@ return array(
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
+	'fmwp-topic' => array(
+		'apiVersion' => 2,
+		'name' => 'fmwp-block/fmwp-topic',
+		'title' => 'Single topic',
+		'description' => 'Displaying a single topic',
+		'icon' => 'text',
+		'category' => 'fmwp-blocks',
+		'attributes' => array(
+			'job_id' => array(
+				'type' => 'integer'
+			)
+		),
+		'editorScript' => 'file:./src/index.js',
+		'textdomain' => 'forumwp'
+	),
 	'fmwp-topics-list' => array(
 		'apiVersion' => 2,
 		'name' => 'fmwp-block/fmwp-topics-list',

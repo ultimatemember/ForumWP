@@ -278,6 +278,7 @@ function fmwp_get_replies( obj, args ) {
 
 			fmwp_embed_resize_async();
 			fmwp_set_busy( 'individual_topic', false );
+			wp.hooks.doAction( 'fmwp_replies_load_finish' );
 		},
 		error: function( data ) {
 			console.log( data );
