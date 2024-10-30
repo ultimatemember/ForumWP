@@ -9,6 +9,7 @@
     { "name": "fmwp-block/fmwp-forum-categories", "path": "includes/blocks/fmwp-forum-categories/block.json" },
     { "name": "fmwp-block/fmwp-forum", "path": "includes/blocks/fmwp-forum/block.json" },
     { "name": "fmwp-block/fmwp-topic", "path": "includes/blocks/fmwp-topic/block.json" },
+    { "name": "fmwp-block/fmwp-user-edit", "path": "includes/blocks/fmwp-user-edit/block.json" },
     { "name": "fmwp-block/fmwp-user-topics", "path": "includes/blocks/fmwp-user-topics/block.json" },
     { "name": "fmwp-block/fmwp-user-replies", "path": "includes/blocks/fmwp-user-replies/block.json" }
   ]

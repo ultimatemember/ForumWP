@@ -180,6 +180,9 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
+				'fmwp-block/fmwp-user-edit'             => array(
+					'render_callback' => array( $this, 'fmwp_user_edit_render' ),
+				),
 				'fmwp-block/fmwp-new-forum'             => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
@@ -392,6 +395,12 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 			}
 
 			$shortcode .= ']';
+
+			return apply_shortcodes( $shortcode );
+		}
+
+		public function fmwp_user_edit_render() {
+			$shortcode = '[fmwp_user_edit]';
 
 			return apply_shortcodes( $shortcode );
 		}
