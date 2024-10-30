@@ -139,6 +139,21 @@ return array(
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
+	'fmwp-user-replies' => array(
+		'apiVersion' => 2,
+		'name' => 'fmwp-block/fmwp-user-replies',
+		'title' => 'User replies',
+		'description' => 'Displaying user replies',
+		'icon' => 'text',
+		'category' => 'fmwp-blocks',
+		'attributes' => array(
+			'job_id' => array(
+				'type' => 'integer'
+			)
+		),
+		'editorScript' => 'file:./src/index.js',
+		'textdomain' => 'forumwp'
+	),
 	'fmwp-user-topics' => array(
 		'apiVersion' => 2,
 		'name' => 'fmwp-block/fmwp-user-topics',

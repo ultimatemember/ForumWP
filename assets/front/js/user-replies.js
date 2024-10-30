@@ -81,6 +81,7 @@ function fmwp_user_replies( obj, args ) {
 			}
 
 			fmwp_set_busy( 'user_replies', false );
+			wp.hooks.doAction( 'fmwp_user_replies_load_finish' );
 		},
 		error: function( data ) {
 			console.log( data );

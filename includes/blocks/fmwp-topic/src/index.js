@@ -13,7 +13,7 @@ registerBlockType('fmwp-block/fmwp-topic', {
 
 		const topics = useSelect(select => {
 			const { getEntityRecords } = select('core');
-			return getEntityRecords('postType', 'fmwp_topic', { per_page: 99999 } ) || [];
+			return getEntityRecords('postType', 'fmwp_topic', { per_page: 100 } ) || [];
 		}, []);
 
 		const fmwpShortcode = useMemo(() => {
