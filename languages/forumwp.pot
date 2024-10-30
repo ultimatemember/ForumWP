@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-10-25T11:38:57+00:00\n"
+"POT-Creation-Date: 2024-10-30T15:58:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: forumwp\n"
@@ -1252,8 +1252,8 @@ msgid "No Topics found in trash"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:225
-#: includes/common/class-topic.php:1135
-#: includes/common/class-topic.php:1142
+#: includes/common/class-topic.php:1143
+#: includes/common/class-topic.php:1150
 #: templates/js/reply-row.php:117
 #: templates/js/reply-row.php:132
 #: templates/topic.php:285
@@ -1588,15 +1588,15 @@ msgstr ""
 msgid "Clear topic's reports"
 msgstr ""
 
-#: includes/common/class-topic.php:642
+#: includes/common/class-topic.php:649
 msgid "Restore topic"
 msgstr ""
 
-#: includes/common/class-topic.php:651
+#: includes/common/class-topic.php:658
 msgid "Remove topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1142
+#: includes/common/class-topic.php:1150
 #: templates/js/reply-row.php:120
 #: templates/js/reply-row.php:135
 #: templates/topic.php:293
@@ -1604,7 +1604,7 @@ msgstr ""
 msgid "Login to reply to this topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1146
+#: includes/common/class-topic.php:1154
 #: templates/topic.php:286
 #: templates/topic.php:289
 #: templates/topic.php:347
@@ -2144,8 +2144,9 @@ msgstr ""
 msgid "No topics found for this search."
 msgstr ""
 
-#: assets/front/js/logged-in-forum.js:508
+#: assets/front/js/logged-in-forum.js:510
 #: assets/front/js/logged-in-topic.js:997
+#: assets/front/js/logged-in-topics.js:508
 msgid "Are you sure to delete permanently this topic. This operation can not be canceled."
 msgstr ""
 
