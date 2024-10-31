@@ -173,8 +173,8 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			$css_url = FMWP_URL . 'assets/front/css/';
 
 			// Enqueue block editor styles
-			wp_register_style( 'fmwp-helptip', $this->js_url['common'] . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
-			wp_register_style( 'fmwp-tipsy', $this->js_url['common'] . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
+			wp_register_style( 'fmwp-helptip', $this->css_url['common'] . 'helptip' . $this->scripts_prefix . '.js', array( 'jquery', 'jquery-ui-tooltip' ), FMWP_VERSION, true );
+			wp_register_style( 'fmwp-tipsy', $this->url['common'] . 'libs/tipsy/css/tipsy' . $this->scripts_prefix . '.css', array(), FMWP_VERSION );
 			$common_frontend_deps = apply_filters( 'fmwp_frontend_common_styles_deps', array( 'fmwp-tipsy', 'fmwp-helptip' ) );
 			wp_register_style( 'fmwp-common', $css_url . 'common' . $this->scripts_prefix . '.css', $common_frontend_deps, FMWP_VERSION );
 			wp_register_style( 'fmwp-breadcrumbs', $css_url . 'breadcrumbs' . $this->scripts_prefix . '.css', array( 'fmwp-common' ), FMWP_VERSION );

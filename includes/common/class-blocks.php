@@ -21,8 +21,6 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 		 * Blocks constructor.
 		 */
 		public function __construct() {
-//			add_action( 'init', array( &$this, 'block_editor_render' ), 11 );
-//			add_filter( 'allowed_block_types_all', array( &$this, 'fmwp_allowed_block_types' ), 10, 2 );
 			add_action( 'init', array( &$this, 'wp_register_block_metadata_collection' ), 11 );
 		}
 
@@ -33,7 +31,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 			);
 
 			$blocks = array(
-				'fmwp-block/fmwp-login-form'             => array(
+				'fmwp-block/fmwp-login-form'        => array(
 					'render_callback' => array( $this, 'fmwp_login_form_render' ),
 					'attributes'      => array(
 						'redirect' => array(
@@ -45,7 +43,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
-				'fmwp-block/fmwp-registration-form'             => array(
+				'fmwp-block/fmwp-registration-form' => array(
 					'render_callback' => array( $this, 'fmwp_registration_form_render' ),
 					'attributes'      => array(
 						'redirect'   => array(
@@ -61,7 +59,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
-				'fmwp-block/fmwp-forums-list'             => array(
+				'fmwp-block/fmwp-forums-list'       => array(
 					'render_callback' => array( $this, 'fmwp_forums_list_render' ),
 					'attributes'      => array(
 						'search'   => array(
@@ -82,7 +80,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
-				'fmwp-block/fmwp-topics-list'             => array(
+				'fmwp-block/fmwp-topics-list'       => array(
 					'render_callback' => array( $this, 'fmwp_topics_list_render' ),
 					'attributes'      => array(
 						'search'     => array(
@@ -115,7 +113,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
-				'fmwp-block/fmwp-forum-categories'             => array(
+				'fmwp-block/fmwp-forum-categories'  => array(
 					'render_callback' => array( $this, 'fmwp_forum_categories_render' ),
 					'attributes'      => array(
 						'search' => array(
@@ -162,7 +160,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
-				'fmwp-block/fmwp-user-topics'             => array(
+				'fmwp-block/fmwp-user-topics'       => array(
 					'render_callback' => array( $this, 'fmwp_user_topics_render' ),
 					'attributes'      => array(
 						'user_id' => array(
@@ -171,7 +169,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
-				'fmwp-block/fmwp-user-replies'             => array(
+				'fmwp-block/fmwp-user-replies'      => array(
 					'render_callback' => array( $this, 'fmwp_user_replies_render' ),
 					'attributes'      => array(
 						'user_id' => array(
@@ -180,13 +178,13 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 						),
 					),
 				),
-				'fmwp-block/fmwp-user-edit'             => array(
+				'fmwp-block/fmwp-user-edit'         => array(
 					'render_callback' => array( $this, 'fmwp_user_edit_render' ),
 				),
-				'fmwp-block/fmwp-new-forum'             => array(
+				'fmwp-block/fmwp-new-forum'         => array(
 					'render_callback' => array( $this, 'fmwp_new_forum_render' ),
 				),
-				'fmwp-block/fmwp-user-profile'          => array(
+				'fmwp-block/fmwp-user-profile'      => array(
 					'render_callback' => array( $this, 'fmwp_user_profile_render' ),
 				),
 			);

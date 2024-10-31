@@ -25,8 +25,6 @@ registerBlockType('fmwp-block/fmwp-user-replies', {
 			return shortcode;
 		}, [user_id]);
 
-		// const onUserIdChange = useCallback(value => setAttributes({ user_id: value }), [setAttributes]);
-
 		return (
 			<div {...blockProps}>
 				<ServerSideRender block="fmwp-block/fmwp-user-replies" attributes={attributes} />
