@@ -78,7 +78,6 @@ jQuery( document ).ready( function($) {
 		var forum_row = $(this).closest('.fmwp-forum-row');
 		var forum_id = forum_row.data('forum_id');
 
-
 		fmwp_set_busy( 'forums_list', true );
 		wp.ajax.send( 'fmwp_trash_forum', {
 			data: {
@@ -86,7 +85,10 @@ jQuery( document ).ready( function($) {
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
-				forum_row.remove();
+				//forum_row.remove();
+				fmwp_rebuild_dropdown( data, obj );
+
+				forum_row.addClass('fmwp-forum-trashed').data('trashed', true);
 				fmwp_set_busy( 'forums_list', false );
 			},
 			error: function( data ) {

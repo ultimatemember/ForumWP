@@ -47,6 +47,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			add_action( 'save_post_fmwp_forum', array( &$this, 'save_post' ), 999997 );
 
 			add_filter( 'the_posts', array( &$this, 'filter_private_forums' ), 99 );
+			add_filter( 'posts_where', array( &$this, 'filter_trashed_for_author' ), 10, 2 );
 		}
 
 		/**
@@ -88,6 +89,32 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		}
 
 		/**
+		 * @param $where
+		 * @param $wp_query
+		 *
+		 * @return mixed
+		 */
+		public function filter_trashed_for_author( $where, $wp_query ) {
+			if ( isset( $wp_query->query['post_type'] ) && 'fmwp_forum' === $wp_query->query['post_type'] ) {
+				if ( isset( $wp_query->query['post_status'] ) && ( 'trash' === $wp_query->query['post_status'] || ( is_array( $wp_query->query['post_status'] ) && in_array( 'trash', $wp_query->query['post_status'], true ) ) ) ) {
+					global $wpdb;
+					if ( ! current_user_can( 'manage_fmwp_forums_all' ) ) {
+						$current_user_id = get_current_user_id();
+
+						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . $current_user_id . "' )", $where );
+						$where = str_replace(
+							"{$wpdb->posts}.post_status = 'trash'",
+							"( {$wpdb->posts}.post_status = 'trash' AND {$wpdb->posts}.post_author = '$current_user_id' AND ( SELECT meta_value FROM {$wpdb->postmeta} WHERE {$wpdb->postmeta}.post_id = {$wpdb->posts}.ID AND {$wpdb->postmeta}.meta_key = 'fmwp_user_trash_id' ) = '$current_user_id' )",
+							$where
+						);
+					}
+				}
+			}
+
+			return $where;
+		}
+
+		/**
 		 * @param int $post_ID
 		 */
 		public function save_post( $post_ID ) {
@@ -109,6 +136,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			$this->post_status = array( 'publish' );
 
 			if ( is_user_logged_in() ) {
+				$this->post_status[] = 'trash'; // will be visible for trash author or `manage_fmwp_forums_all`. See `$this->filter_trashed_for_author()`.
 				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
 					$this->post_status[] = 'private';
 					$this->post_status[] = 'pending';
@@ -150,13 +178,41 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						)
 					);
 				}
+			}
 
+			if ( FMWP()->user()->can_trash_forum( $user_id, $forum ) ) {
 				$items = array_merge(
 					$items,
 					array(
 						'fmwp-trash-forum' => __( 'Move to trash', 'forumwp' ),
 					)
 				);
+			}
+
+			if ( $this->is_trashed( $forum ) ) {
+				if ( FMWP()->user()->can_restore_forum( $user_id, $forum ) || FMWP()->user()->can_delete_forum( $user_id, $forum ) ) {
+					if ( ! empty( $items ) ) {
+						$items = array();
+					}
+				}
+
+				if ( FMWP()->user()->can_restore_forum( $user_id, $forum ) ) {
+					$items = array_merge(
+						$items,
+						array(
+							'fmwp-restore-forum' => __( 'Restore forum', 'forumwp' ),
+						)
+					);
+				}
+
+				if ( FMWP()->user()->can_delete_forum( $user_id, $forum ) ) {
+					$items = array_merge(
+						$items,
+						array(
+							'fmwp-remove-forum' => __( 'Remove forum', 'forumwp' ),
+						)
+					);
+				}
 			}
 
 			$items = array_unique( $items );
