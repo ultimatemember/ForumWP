@@ -697,6 +697,24 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 *
 		 * @return bool
 		 */
+		public function can_trash_forum( $user_id, $forum ) {
+			$can_trash = false;
+
+			if ( 'trash' !== $forum->post_status ) {
+				if ( absint( $forum->post_author ) === $user_id || user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					$can_trash = true;
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_trash_forum', $can_trash, $user_id, $forum );
+		}
+
+		/**
+		 * @param int $user_id
+		 * @param WP_Post $forum
+		 *
+		 * @return bool
+		 */
 		public function can_edit_forum( $user_id, $forum ) {
 			$can_edit = false;
 
@@ -715,10 +733,41 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 *
 		 * @return bool
 		 */
+		public function can_restore_forum( $user_id, $forum ) {
+			$can_restore = false;
+
+			if ( 'trash' === $forum->post_status ) {
+				if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					$can_restore = true;
+				} else {
+					$trash_author = get_post_meta( $forum->ID, 'fmwp_user_trash_id', true );
+					if ( ! empty( $trash_author ) && absint( $trash_author ) === $user_id ) {
+						$can_restore = true;
+					}
+				}
+			}
+
+			return apply_filters( 'fmwp_user_can_restore_forum', $can_restore, $user_id, $forum );
+		}
+
+		/**
+		 * @param int $user_id
+		 * @param WP_Post $forum
+		 *
+		 * @return bool
+		 */
 		public function can_delete_forum( $user_id, $forum ) {
 			$can_delete = false;
-			if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
-				$can_delete = true;
+
+			if ( 'trash' === $forum->post_status ) {
+				if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
+					$can_delete = true;
+				} else {
+					$trash_author = get_post_meta( $forum->ID, 'fmwp_user_trash_id', true );
+					if ( ! empty( $trash_author ) && absint( $trash_author ) === $user_id ) {
+						$can_delete = true;
+					}
+				}
 			}
 
 			return apply_filters( 'fmwp_user_can_delete_forum', $can_delete, $user_id, $forum );
