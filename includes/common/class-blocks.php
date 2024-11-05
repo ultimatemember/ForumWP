@@ -25,10 +25,10 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 		}
 
 		public function wp_register_block_metadata_collection() {
-			wp_register_block_metadata_collection(
-				FMWP_PATH . 'build',
-				FMWP_PATH . 'build/blocks-manifest.php'
-			);
+			if ( function_exists( 'wp_register_block_metadata_collection' ) ) {
+				// Added since WordPress 6.7
+				wp_register_block_metadata_collection( FMWP_PATH . 'includes/blocks', FMWP_PATH . 'includes/blocks/blocks-manifest.php' );
+			}
 
 			$blocks = array(
 				'fmwp-block/fmwp-login-form'        => array(
@@ -144,7 +144,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 					'attributes'      => array(
 						'show_forum'  => array(
 							'type'    => 'boolean',
-							'default' => ( FMWP()->options()->get( 'show_forum' ) ) ? true : false,
+							'default' => (bool) FMWP()->options()->get( 'show_forum' ),
 						),
 						'show_header' => array(
 							'type'    => 'boolean',
@@ -191,7 +191,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 
 			foreach ( $blocks as $k => $block_data ) {
 				$block_type = str_replace( 'fmwp-block/', '', $k );
-				register_block_type_from_metadata( FMWP_PATH . 'build/' . $block_type, $block_data );
+				register_block_type_from_metadata( FMWP_PATH . 'includes/blocks/' . $block_type, $block_data );
 			}
 		}
 
