@@ -517,6 +517,55 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		}
 
 		/**
+		 * Restore from Trash Forum handler
+		 *
+		 * @param $forum_id
+		 */
+		public function restore( $forum_id ) {
+			$post = get_post( $forum_id );
+
+			if ( empty( $post ) || is_wp_error( $post ) ) {
+				return;
+			}
+
+			if ( 'trash' !== $post->post_status ) {
+				return;
+			}
+
+			$prev_status = get_post_meta( $post->ID, 'fmwp_prev_status', true );
+			if ( empty( $prev_status ) ) {
+				$prev_status = 'publish';
+			}
+
+			wp_update_post(
+				array(
+					'ID'          => $post->ID,
+					'post_status' => $prev_status,
+				)
+			);
+
+			delete_post_meta( $post->ID, 'fmwp_prev_status' );
+
+			do_action( 'fmwp_after_restore_forum', $forum_id );
+		}
+
+		/**
+		 * Delete Topic handler
+		 *
+		 * @param $forum_id
+		 */
+		public function delete( $forum_id ) {
+			$forum = get_post( $forum_id );
+
+			do_action( 'fmwp_before_delete_forum', $forum_id, $forum );
+
+			if ( ! empty( $forum ) && ! is_wp_error( $forum ) ) {
+				wp_delete_post( $forum_id );
+				do_action( 'fmwp_after_delete_forum', $forum_id );
+			}
+		}
+
+		/**
 		 * Create Forum
 		 *
 		 * @param array $data

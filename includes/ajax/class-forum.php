@@ -218,7 +218,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				wp_send_json_error( __( 'Forum ID is invalid', 'forumwp' ) );
 			}
 
-			if ( ! FMWP()->user()->can_delete_forum( get_current_user_id(), $forum ) ) {
+			if ( ! FMWP()->user()->can_trash_forum( get_current_user_id(), $forum ) ) {
 				wp_send_json_error( __( 'You do not have the ability to move this forum to trash', 'forumwp' ) );
 			}
 
@@ -291,11 +291,11 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				wp_send_json_error( __( 'You do not have the ability to delete this topic', 'forumwp' ) );
 			}
 
-			FMWP()->common()->topic()->delete( $forum_id );
+			FMWP()->common()->forum()->delete( $forum_id );
 
 			wp_send_json_success(
 				array(
-					'message'   => __( 'Forum was deleted successfully.', 'forumwp' ),
+					'message' => __( 'Forum was deleted successfully.', 'forumwp' ),
 				)
 			);
 		}
