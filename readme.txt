@@ -61,7 +61,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.1: October 30, 2024 =
+= 2.1.1: November 05, 2024 =
 
 * Fixed: Displaying trashed topics and replies
 * Fixed: Topic's views counting using $_COOKIES. It's cookieless for now for better security
