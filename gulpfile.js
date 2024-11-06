@@ -4,7 +4,7 @@
  * @type {Gulp}
  */
 const { src, dest, parallel } = require( 'gulp' );
-const sass        = require( 'gulp-sass' );
+const sass        = require( 'gulp-sass' )( require( 'node-sass' ) );
 const uglify      = require( 'gulp-uglify' );
 const cleanCSS    = require( 'gulp-clean-css' );
 const rename      = require( 'gulp-rename' );
@@ -34,7 +34,7 @@ function js( path ) {
 }
 
 function css( path ) {
-	sass.compiler = require( 'node-sass' );
+	//sass.compiler = require( 'node-sass' );
 
 	var src_array = exclude_css( path );
 	return src( src_array )
@@ -43,7 +43,7 @@ function css( path ) {
 }
 
 function min_css( path ) {
-	sass.compiler = require( 'node-sass' );
+	//sass.compiler = require( 'node-sass' );
 
 	var src_array = exclude_css( path );
 	return src( src_array )
