@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "fmwp-block/fmwp-user-replies",
+  "title": "User replies",
+  "description": "Displaying user replies",
+  "icon": "text",
+  "category": "fmwp-blocks",
+  "attributes": {
+    "job_id": {
+      "type": "integer"
+    }
+  },
+  "editorScript": "file:./src/index.js",
+  "textdomain": "forumwp"
+}

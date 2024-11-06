@@ -1,0 +1,15 @@
+{
+  "apiVersion": 2,
+  "name": "fmwp-block/fmwp-user-edit",
+  "title": "Forum user edit",
+  "description": "Displaying a user edit",
+  "icon": "text",
+  "category": "fmwp-blocks",
+  "attributes": {
+    "job_id": {
+      "type": "integer"
+    }
+  },
+  "editorScript": "file:./src/index.js",
+  "textdomain": "forumwp"
+}
