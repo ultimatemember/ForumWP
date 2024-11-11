@@ -26,6 +26,7 @@ registerBlockType('fmwp-block/fmwp-topics-list', {
 			if (type) shortcode += ` type="${type}"`;
 			shortcode += ` order="${order || FMWP().options().get('default_topics_order')}"`;
 			shortcode += ']';
+			console.log(shortcode)
 			return shortcode;
 		}, [search, new_topic, show_forum, tag, status, type, order]);
 
@@ -130,5 +131,20 @@ wp.hooks.addAction('fmwp_topics_load_finish', 'fmwp_topics_load_finish_block', (
 				event.stopPropagation();
 			}
 		});
+
+		// fix for the JS template
+		let wrap = jQuery('.fmwp-topics-wrapper');
+		let show_forum = wrap.attr('data-show_forum');
+		if ( 'no' === show_forum ) {
+			wrap.find('.fmwp-topic-forum').remove();
+		} else {
+			wrap.find('.fmwp-topic-row').each(function() {
+				let forum = jQuery(this).attr('data-forum');
+				let forum_url = jQuery(this).attr('data-forum_url');
+				if ( jQuery(this).find('.fmwp-topic-forum').length === 0 ) {
+					jQuery(this).find('.fmwp-topic-tags-wrapper').after('<span class="fmwp-topic-forum"><strong>Forum:</strong> <a href="' + forum_url + '">' + forum + '</a></span>');
+				}
+			});
+		}
 	}
 });

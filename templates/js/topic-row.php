@@ -22,7 +22,9 @@ $show_forum = isset( $fmwp_js_topic_row['show_forum'] ) ? $fmwp_js_topic_row['sh
 	data-is_author="<# if ( <?php echo esc_js( $item ); ?>.is_author ) { #>1<# } #>"
 	data-trashed="<# if ( <?php echo esc_js( $item ); ?>.is_trashed ) { #>1<# } #>"
 	data-locked="<# if ( <?php echo esc_js( $item ); ?>.is_locked ) { #>1<# } #>"
-	data-pinned="<# if ( <?php echo esc_js( $item ); ?>.is_pinned ) { #>1<# } #>">
+	data-pinned="<# if ( <?php echo esc_js( $item ); ?>.is_pinned ) { #>1<# } #>"
+	data-forum="{{{<?php echo esc_js( $item ); ?>.forum_title}}}"
+	data-forum_url="{{{<?php echo esc_js( $item ); ?>.forum_url}}}">
 
 	<div class="fmwp-topic-avatar fmwp-responsive fmwp-ui-xs">
 		<a href="{{{<?php echo esc_js( $item ); ?>.author_url}}}" title="{{{<?php echo esc_js( $item ); ?>.author}}} <?php esc_attr_e( 'Profile', 'forumwp' ); ?>" data-fmwp_tooltip="{{<?php echo esc_js( $item ); ?>.author_card}}" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
@@ -65,7 +67,7 @@ $show_forum = isset( $fmwp_js_topic_row['show_forum'] ) ? $fmwp_js_topic_row['sh
 				?>
 			</span>
 
-			<?php if ( $show_forum ) { ?>
+			<?php if ( true === (bool) $show_forum ) { ?>
 				<span class="fmwp-topic-forum">
 					<strong><?php esc_html_e( 'Forum:', 'forumwp' ); ?></strong> <a href="{{{<?php echo esc_js( $item ); ?>.forum_url}}}">{{{<?php echo esc_js( $item ); ?>.forum_title}}}</a>
 				</span>

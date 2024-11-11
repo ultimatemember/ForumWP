@@ -143,7 +143,7 @@ if ( ! empty( $unlogged_class ) ) {
 	$classes = apply_filters( 'fmwp_topics_wrapper_classes', '' );
 	?>
 
-	<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ); ?>"
+	<div class="fmwp-topics-wrapper<?php echo esc_attr( $classes ); ?>" data-show_forum="<?php echo esc_attr( $fmwp_archive_topic['show_forum'] ); ?>"
 		data-order="<?php echo ( ! empty( $fmwp_archive_topic['order'] ) ) ? esc_attr( $fmwp_archive_topic['order'] ) : ''; ?>"
 		<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped  -- already escaped above per data attribute ?>
 		<?php echo ' ' . implode( ' ', $props ); ?>>
