@@ -202,10 +202,6 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 				$shortcode .= ' redirect="' . $atts['redirect'] . '"';
 			}
 
-			if ( isset( $atts['is_popup'] ) && true === $atts['is_popup'] ) {
-				$shortcode .= ' is_popup="1"';
-			}
-
 			$shortcode .= ']';
 
 			return apply_shortcodes( $shortcode );
