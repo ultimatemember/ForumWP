@@ -479,6 +479,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 					'type'          => '',
 					'order'         => FMWP()->options()->get( 'default_topics_order' ),
 					'default_forum' => FMWP()->options()->get( 'default_forum' ),
+					'is_block'      => false,
 				)
 			);
 
@@ -573,6 +574,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				array(
 					'actions'    => 'edit',
 					'show_forum' => ( 'yes' === $args['show_forum'] ),
+					'is_block'   => (bool) $args['is_block'],
 				)
 			);
 
