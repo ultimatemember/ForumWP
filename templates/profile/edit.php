@@ -12,18 +12,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $user_slug = get_query_var( 'fmwp_user' );
 
-$user_id = FMWP()->user()->get_user_by_permalink( urldecode( $user_slug ) );
+if ( $user_slug ) {
+	$user_id = FMWP()->user()->get_user_by_permalink( urldecode( $user_slug ) );
+} else {
+	$user_id = get_current_user_id();
+}
 if ( empty( $user_id ) ) {
-
 	esc_html_e( 'Wrong user in query', 'forumwp' );
-
 } else {
 	$user = get_userdata( $user_id );
 
 	if ( empty( $user ) || is_wp_error( $user ) ) {
-
 		esc_html_e( 'Wrong user in query', 'forumwp' );
-
 	} else {
 		// phpcs:disable WordPress.Security.NonceVerification
 		$login      = ! empty( $_POST['user_login'] ) ? sanitize_user( wp_unslash( $_POST['user_login'] ) ) : $user->user_login;

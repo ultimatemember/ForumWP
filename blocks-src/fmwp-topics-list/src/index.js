@@ -72,9 +72,11 @@ registerBlockType('fmwp-block/fmwp-topics-list', {
 							value={status}
 							options={[
 								{ value: '', label: wp.i18n.__('Select a status', 'forumwp') },
-								{ value: 'open', label: wp.i18n.__('Open', 'forumwp') },
+								{ value: 'open', label: wp.i18n.__('Published', 'forumwp') },
 								{ value: 'pending', label: wp.i18n.__('Pending', 'forumwp') },
 								{ value: 'trash', label: wp.i18n.__('Trash', 'forumwp') },
+								{ value: 'spam', label: wp.i18n.__('Spam', 'forumwp') },
+								{ value: 'locked', label: wp.i18n.__('Locked', 'forumwp') },
 							]}
 							onChange={onStatusChange}
 						/>

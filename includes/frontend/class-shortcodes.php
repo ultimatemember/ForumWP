@@ -1005,6 +1005,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			wp_enqueue_script( 'fmwp-new-forum' );
 			wp_enqueue_style( 'fmwp-forms' );
 
+			if ( ! is_user_logged_in() ) {
+				return '';
+			}
+
 			ob_start();
 
 			FMWP()->get_template_part( 'profile/edit' );
