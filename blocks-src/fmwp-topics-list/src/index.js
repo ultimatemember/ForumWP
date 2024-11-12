@@ -35,6 +35,7 @@ registerBlockType('fmwp-block/fmwp-topics-list', {
 		const onToggleShowForum = useCallback(value => setAttributes({ show_forum: value }), [setAttributes]);
 		const onTagChange = useCallback(value => setAttributes({ tag: value }), [setAttributes]);
 		const onStatusChange = useCallback(value => setAttributes({ status: value }), [setAttributes]);
+		const onTypeChange = useCallback(value => setAttributes({ type: value }), [setAttributes]);
 		const onOrderChange = useCallback(value => setAttributes({ order: value }), [setAttributes]);
 
 		return (
@@ -71,12 +72,23 @@ registerBlockType('fmwp-block/fmwp-topics-list', {
 							value={status}
 							options={[
 								{ value: '', label: wp.i18n.__('Select a status', 'forumwp') },
+								{ value: 'open', label: wp.i18n.__('Open', 'forumwp') },
+								{ value: 'pending', label: wp.i18n.__('Pending', 'forumwp') },
+								{ value: 'trash', label: wp.i18n.__('Trash', 'forumwp') },
+							]}
+							onChange={onStatusChange}
+						/>
+						<SelectControl
+							label={wp.i18n.__('Type', 'forumwp')}
+							value={status}
+							options={[
+								{ value: '', label: wp.i18n.__('Select a type', 'forumwp') },
 								{ value: 'normal', label: wp.i18n.__('Normal topics', 'forumwp') },
 								{ value: 'pinned', label: wp.i18n.__('Pinned topics', 'forumwp') },
 								{ value: 'announcement', label: wp.i18n.__('Announcement topics', 'forumwp') },
 								{ value: 'global', label: wp.i18n.__('Global topics', 'forumwp') }
 							]}
-							onChange={onStatusChange}
+							onChange={onTypeChange}
 						/>
 						<SelectControl
 							label={wp.i18n.__('Order', 'forumwp')}
