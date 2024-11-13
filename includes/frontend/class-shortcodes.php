@@ -987,6 +987,8 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 				)
 			);
 
+			do_action( 'fmwp_on_user_reply_shortcode_init' );
+
 			$args = shortcode_atts( $default_args, $args );
 
 			ob_start();
