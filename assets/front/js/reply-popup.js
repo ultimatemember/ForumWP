@@ -53,13 +53,19 @@ jQuery( document ).ready( function($) {
 
 		var form = $(this).parents( 'form' );
 		var serialize_data = form.serializeArray();
+		var editor_value;
 
-		var editor = tinyMCE.get( 'fmwpreplycontent' );
+		if ( typeof tinymce != "undefined" ) {
+			var editor = tinyMCE.get('fmwpreplycontent');
+			editor_value = editor.getContent({format : 'raw'});
+		} else {
+			editor_value = $('#fmwpreplycontent').val();
+		}
 
 		var data = {};
 		$.each( serialize_data, function( i ) {
 			if ( 'fmwp-reply[content]' === serialize_data[ i ].name ) {
-				data[ serialize_data[ i ].name ] = editor.getContent({format : 'raw'});
+				data[ serialize_data[ i ].name ] = editor_value;
 			} else {
 				data[ serialize_data[ i ].name ] = serialize_data[ i ].value;
 			}
@@ -83,7 +89,7 @@ jQuery( document ).ready( function($) {
 
 				fmwp_embed_resize_async();
 
-				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden');
+				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden').hide();
 				obj.css('visibility','visible');
 			},
 			error: function( data ) {
@@ -101,7 +107,7 @@ jQuery( document ).ready( function($) {
 
 				fmwp_set_busy( 'reply_popup', false );
 
-				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden');
+				obj.siblings('.fmwp-ajax-loading').css('visibility','hidden').hide();
 				obj.css('visibility','visible');
 			}
 		});
