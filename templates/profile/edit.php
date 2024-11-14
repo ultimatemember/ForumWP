@@ -4,19 +4,15 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/profile/edit.php
  *
- * @version 2.1.0
+ * @version 2.1.2
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$user_slug = get_query_var( 'fmwp_user' );
+// Users are able to edit only itself.
+$user_id = get_current_user_id();
 
-if ( $user_slug ) {
-	$user_id = FMWP()->user()->get_user_by_permalink( urldecode( $user_slug ) );
-} else {
-	$user_id = get_current_user_id();
-}
 if ( empty( $user_id ) ) {
 	esc_html_e( 'Wrong user in query', 'forumwp' );
 } else {

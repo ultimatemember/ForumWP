@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/archive-topic.php
  *
- * @version 2.1.0
+ * @version 2.1.2
  *
  * @var array $fmwp_archive_topic
  */

@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/js/forum-category-list.php
  *
- * @version 2.1.1
+ * @version 2.1.2
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -17,9 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="fmwp-forum-category-row-lines">
 				<div class="fmwp-forum-category-row-line fmwp-forum-category-primary-data">	</div>
 				<div class="fmwp-forum-category-row-line fmwp-forum-category-statistics-data">
-					<div class="fmwp-forum-category-forums fmwp-tip-n" title=""><?php echo esc_html__( 'Forums', 'forumwp' ); ?></div>
-					<div class="fmwp-forum-category-topics fmwp-tip-n" title=""><?php echo esc_html__( 'Topics', 'forumwp' ); ?></div>
-					<div class="fmwp-forum-category-replies fmwp-tip-n" title=""><?php echo esc_html__( 'Replies', 'forumwp' ); ?></div>
+					<div class="fmwp-forum-category-forums fmwp-tip-n" title=""><?php esc_html_e( 'Forums', 'forumwp' ); ?></div>
+					<div class="fmwp-forum-category-topics fmwp-tip-n" title=""><?php esc_html_e( 'Topics', 'forumwp' ); ?></div>
+					<div class="fmwp-forum-category-replies fmwp-tip-n" title=""><?php esc_html_e( 'Replies', 'forumwp' ); ?></div>
 				</div>
 			</div>
 			<div class="fmwp-forum-category-actions"></div>

@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/topic.php
  *
- * @version 2.1.1
+ * @version 2.1.2
  *
  * @var array $fmwp_topic
  */
