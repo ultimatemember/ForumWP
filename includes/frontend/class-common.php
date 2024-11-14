@@ -112,6 +112,12 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 			if ( ! FMWP()->options()->get( 'breadcrumb_enabled' ) ) {
 				return;
 			}
+			// Hide on not predefinded pages
+			$forums_page_id = FMWP()->common()->get_preset_page_id( 'forums' );
+			$topics_page_id = FMWP()->common()->get_preset_page_id( 'topics' );
+			if ( get_the_ID() !== $forums_page_id && get_the_ID() !== $topics_page_id ) {
+				return;
+			}
 
 			$breadcrumbs        = FMWP()->get_breadcrumbs_data();
 			$breadcrumbs_length = count( $breadcrumbs );

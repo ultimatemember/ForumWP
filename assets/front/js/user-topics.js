@@ -48,6 +48,9 @@ jQuery( document ).ready( function($) {
  * @param args
  */
 function fmwp_user_topics( obj, args ) {
+	if ( ! args.user_id ) {
+		return;
+	}
 	fmwp_set_busy( 'user_topics', true );
 
 	wp.ajax.send( 'fmwp_profile_topics', {

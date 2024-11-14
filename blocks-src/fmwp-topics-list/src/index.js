@@ -26,6 +26,7 @@ registerBlockType('fmwp-block/fmwp-topics-list', {
 			if (type) shortcode += ` type="${type}"`;
 			shortcode += ` order="${order || FMWP().options().get('default_topics_order')}"`;
 			shortcode += ']';
+			console.log(shortcode)
 			return shortcode;
 		}, [search, new_topic, show_forum, tag, status, type, order]);
 
@@ -34,6 +35,7 @@ registerBlockType('fmwp-block/fmwp-topics-list', {
 		const onToggleShowForum = useCallback(value => setAttributes({ show_forum: value }), [setAttributes]);
 		const onTagChange = useCallback(value => setAttributes({ tag: value }), [setAttributes]);
 		const onStatusChange = useCallback(value => setAttributes({ status: value }), [setAttributes]);
+		const onTypeChange = useCallback(value => setAttributes({ type: value }), [setAttributes]);
 		const onOrderChange = useCallback(value => setAttributes({ order: value }), [setAttributes]);
 
 		return (
@@ -70,12 +72,25 @@ registerBlockType('fmwp-block/fmwp-topics-list', {
 							value={status}
 							options={[
 								{ value: '', label: wp.i18n.__('Select a status', 'forumwp') },
+								{ value: 'open', label: wp.i18n.__('Published', 'forumwp') },
+								{ value: 'pending', label: wp.i18n.__('Pending', 'forumwp') },
+								{ value: 'trash', label: wp.i18n.__('Trash', 'forumwp') },
+								{ value: 'spam', label: wp.i18n.__('Spam', 'forumwp') },
+								{ value: 'locked', label: wp.i18n.__('Locked', 'forumwp') },
+							]}
+							onChange={onStatusChange}
+						/>
+						<SelectControl
+							label={wp.i18n.__('Type', 'forumwp')}
+							value={status}
+							options={[
+								{ value: '', label: wp.i18n.__('Select a type', 'forumwp') },
 								{ value: 'normal', label: wp.i18n.__('Normal topics', 'forumwp') },
 								{ value: 'pinned', label: wp.i18n.__('Pinned topics', 'forumwp') },
 								{ value: 'announcement', label: wp.i18n.__('Announcement topics', 'forumwp') },
 								{ value: 'global', label: wp.i18n.__('Global topics', 'forumwp') }
 							]}
-							onChange={onStatusChange}
+							onChange={onTypeChange}
 						/>
 						<SelectControl
 							label={wp.i18n.__('Order', 'forumwp')}
@@ -130,5 +145,20 @@ wp.hooks.addAction('fmwp_topics_load_finish', 'fmwp_topics_load_finish_block', (
 				event.stopPropagation();
 			}
 		});
+
+		// fix for the JS template
+		let wrap = jQuery('.fmwp-topics-wrapper');
+		let show_forum = wrap.attr('data-show_forum');
+		if ( 'no' === show_forum ) {
+			wrap.find('.fmwp-topic-forum').remove();
+		} else {
+			wrap.find('.fmwp-topic-row').each(function() {
+				let forum = jQuery(this).attr('data-forum');
+				let forum_url = jQuery(this).attr('data-forum_url');
+				if ( jQuery(this).find('.fmwp-topic-forum').length === 0 ) {
+					jQuery(this).find('.fmwp-topic-tags-wrapper').after('<span class="fmwp-topic-forum"><strong>Forum:</strong> <a href="' + forum_url + '">' + forum + '</a></span>');
+				}
+			});
+		}
 	}
 });

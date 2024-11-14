@@ -11,7 +11,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <script type="text/html" id="tmpl-fmwp-forum-categories-list">
+
 	<# if ( data.categories.length > 0 ) { #>
+		<div class="fmwp-forum-category-row">
+			<div class="fmwp-forum-category-row-lines">
+				<div class="fmwp-forum-category-row-line fmwp-forum-category-primary-data">	</div>
+				<div class="fmwp-forum-category-row-line fmwp-forum-category-statistics-data">
+					<div class="fmwp-forum-category-forums fmwp-tip-n" title=""><?php echo esc_html__( 'Forums', 'forumwp' ); ?></div>
+					<div class="fmwp-forum-category-topics fmwp-tip-n" title=""><?php echo esc_html__( 'Topics', 'forumwp' ); ?></div>
+					<div class="fmwp-forum-category-replies fmwp-tip-n" title=""><?php echo esc_html__( 'Replies', 'forumwp' ); ?></div>
+				</div>
+			</div>
+			<div class="fmwp-forum-category-actions"></div>
+		</div>
+		<div class="clear"></div>
 		<# _.each( data.categories, function( category, key, list ) { #>
 			<div class="fmwp-forum-category-row <# if ( category.disabled ) { #>fmwp-forum-category-disabled<# } #>" data-category_id="{{{category.id}}}">
 				<div class="fmwp-forum-category-row-lines">
