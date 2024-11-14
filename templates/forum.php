@@ -11,10 +11,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-//echo '<pre>';
-//print_r($fmwp_forum);
-//echo '</pre>';
-//exit();
 $forum_id = $fmwp_forum['id'];
 $forum    = get_post( $forum_id );
 
