@@ -8,11 +8,6 @@ return array(
 		'description' => 'Displaying a single forum',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -23,11 +18,6 @@ return array(
 		'description' => 'Displaying forum categories',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -38,11 +28,6 @@ return array(
 		'description' => 'Displaying a forums list',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -53,14 +38,6 @@ return array(
 		'description' => 'Displaying a login form',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'redirect' => array(
-				'type' => 'integer'
-			),
-			'is_popup' => array(
-				'type' => 'boolean'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -71,11 +48,6 @@ return array(
 		'description' => 'Displaying a new forum form',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -86,11 +58,6 @@ return array(
 		'description' => 'Displaying a registration form',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -101,11 +68,6 @@ return array(
 		'description' => 'Displaying a single topic',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -116,11 +78,6 @@ return array(
 		'description' => 'Displaying a topics list',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -131,11 +88,6 @@ return array(
 		'description' => 'Displaying a user edit',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -146,11 +98,6 @@ return array(
 		'description' => 'Displaying a user profile',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -161,11 +108,6 @@ return array(
 		'description' => 'Displaying user replies',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	),
@@ -176,11 +118,6 @@ return array(
 		'description' => 'Displaying user topics',
 		'icon' => 'text',
 		'category' => 'fmwp-blocks',
-		'attributes' => array(
-			'job_id' => array(
-				'type' => 'integer'
-			)
-		),
 		'editorScript' => 'file:./src/index.js',
 		'textdomain' => 'forumwp'
 	)
