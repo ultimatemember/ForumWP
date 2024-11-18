@@ -115,7 +115,7 @@ if ( ! class_exists( 'fmwp\frontend\Common' ) ) {
 			// Hide on not predefinded pages
 			$forums_page_id = FMWP()->common()->get_preset_page_id( 'forums' );
 			$topics_page_id = FMWP()->common()->get_preset_page_id( 'topics' );
-			if ( get_the_ID() !== $forums_page_id && get_the_ID() !== $topics_page_id ) {
+			if ( get_the_ID() !== $forums_page_id && get_the_ID() !== $topics_page_id && ! FMWP()->is_forum_page() && ! FMWP()->is_topic_page() ) {
 				return;
 			}
 
