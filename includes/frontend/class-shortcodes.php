@@ -491,7 +491,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			do_action( 'fmwp_on_topics_shortcode_init' );
 
 			if ( ! is_user_logged_in() ) {
-				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+				if ( isset( $args['new_topic'] ) && 'yes' === $args['new_topic'] && ! empty( $args['default_forum'] ) ) {
+					wp_enqueue_script( 'fmwp-unlogged-user' );
+					add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
+				}
 			} else {
 				$add_new = 'yes' === $args['new_topic'] && ! empty( $args['default_forum'] ) &&
 							FMWP()->user()->can_create_topic( $args['default_forum'] );
