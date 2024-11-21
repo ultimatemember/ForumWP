@@ -951,11 +951,13 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					}
 				}
 
-				$send = apply_filters( 'fmwp_send_mention_email', $send, $post_ID, $post, $update );
+				if ( 'fmwp_topic' === $post->post_type || 'fmwp_reply' === $post->post_type ) {
+					$send = apply_filters( 'fmwp_send_mention_email', $send, $post_ID, $post, $update );
 
-				if ( $send ) {
-					$email_args = apply_filters( 'fmwp_mentions_email_args', $email_args, $post_ID, $post, $update );
-					FMWP()->common()->mail()->send( $userdata->user_email, 'mention', $email_args );
+					if ( $send ) {
+						$email_args = apply_filters( 'fmwp_mentions_email_args', $email_args, $post_ID, $post, $update );
+						FMWP()->common()->mail()->send( $userdata->user_email, 'mention', $email_args );
+					}
 				}
 			}
 
