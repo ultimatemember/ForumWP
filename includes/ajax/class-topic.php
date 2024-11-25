@@ -250,14 +250,30 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$post_status = FMWP()->common()->topic()->post_status;
 			if ( ! empty( $_REQUEST['status'] ) ) {
-
 				$status_map = array(
 					'open'    => 'publish',
 					'pending' => 'pending',
 					'trash'   => 'trash',
 				);
+				if ( ! is_user_logged_in() ) {
+					$status_map = array(
+						'open' => 'publish',
+					);
+				}
 
-				$status      = sanitize_key( $_REQUEST['status'] );
+				$status = sanitize_key( $_REQUEST['status'] );
+				if ( ! is_array( $status ) ) {
+					if ( ! is_user_logged_in() ) {
+						if ( 'trash' === $status || 'pending' === $status || 'spam' === $status ) {
+							wp_send_json_success( array() );
+						}
+					} else {
+						if ( ! current_user_can( 'manage_fmwp_forums_all' ) && ( 'trash' === $status || 'pending' === $status || 'spam' === $status ) ) {
+							$args['author'] = get_current_user_id();
+						}
+					}
+				}
+
 				$post_status = isset( $status_map[ $status ] ) ? $status_map[ $status ] : $post_status;
 			}
 
@@ -348,6 +364,14 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 						),
 					);
 				}
+			}
+
+			if ( isset( $status ) && 'spam' === $status ) {
+				$args['meta_query'][] = array(
+					'key'     => 'fmwp_spam',
+					'compare' => '=',
+					'value'   => true,
+				);
 			}
 
 			$args['suppress_filters'] = false;
