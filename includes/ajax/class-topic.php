@@ -372,6 +372,14 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				);
 			}
 
+			if ( isset( $status ) && 'locked' === $status ) {
+				$args['meta_query'][] = array(
+					'key'     => 'fmwp_locked',
+					'compare' => '=',
+					'value'   => true,
+				);
+			}
+
 			$args['suppress_filters'] = false;
 
 			$args = apply_filters( 'fmwp_get_topics_arguments', $args );
