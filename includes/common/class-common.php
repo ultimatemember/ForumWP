@@ -954,8 +954,8 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						}
 					}
 
-					$email_args['post_url']    = get_permalink( $post->ID );
-					$email_args['post_title']  = $post->post_title;
+					$email_args['post_url']   = get_permalink( $post->ID );
+					$email_args['post_title'] = $post->post_title;
 				}
 
 				$send = apply_filters( 'fmwp_send_mention_email', $send, $post_ID, $post, $update );
