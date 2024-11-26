@@ -492,7 +492,6 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			if ( ! is_user_logged_in() ) {
 				if ( isset( $args['new_topic'] ) && 'yes' === $args['new_topic'] && ! empty( $args['default_forum'] ) ) {
-					wp_enqueue_script( 'fmwp-unlogged-user' );
 					add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
 				}
 			} else {

@@ -166,9 +166,10 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		 * Enqueue Gutenberg Block Editor assets
 		 */
 		public function block_editor() {
-			global $current_screen;
+			if ( ! is_user_logged_in() ) {
+				return;
+			}
 
-			$url     = FMWP_URL . 'assets/front/';
 			$js_url  = FMWP_URL . 'assets/front/js/';
 			$css_url = FMWP_URL . 'assets/front/css/';
 
