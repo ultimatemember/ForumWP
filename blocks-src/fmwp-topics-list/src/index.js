@@ -82,7 +82,7 @@ registerBlockType('fmwp-block/fmwp-topics-list', {
 						/>
 						<SelectControl
 							label={wp.i18n.__('Type', 'forumwp')}
-							value={status}
+							value={type}
 							options={[
 								{ value: '', label: wp.i18n.__('Select a type', 'forumwp') },
 								{ value: 'normal', label: wp.i18n.__('Normal topics', 'forumwp') },
