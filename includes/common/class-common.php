@@ -901,8 +901,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 
 					$send = FMWP()->user()->can_view_reply( $user_id, $post_ID );
 
-					$email_args['topic_url']   = get_permalink( $topic_id );
-					$email_args['topic_title'] = $topic->post_title;
+					$email_args['topic_url']   = get_permalink( $topic_id ); // backward compatibility
+					$email_args['topic_title'] = $topic->post_title; // backward compatibility
+					$email_args['post_url']    = get_permalink( $topic_id );
+					$email_args['post_title']  = $topic->post_title;
 
 					if ( ! empty( $topic->post_password ) || ! empty( $forum->post_password ) ) {
 						$email_args['post_content'] = '';
@@ -934,8 +936,10 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 						}
 					}
 
-					$email_args['topic_url']   = get_permalink( $topic_id );
-					$email_args['topic_title'] = $topic->post_title;
+					$email_args['topic_url']   = get_permalink( $topic_id ); // backward compatibility
+					$email_args['topic_title'] = $topic->post_title; // backward compatibility
+					$email_args['post_url']    = get_permalink( $topic_id );
+					$email_args['post_title']  = $topic->post_title;
 
 					if ( ! empty( $forum->post_password ) ) {
 						$email_args['post_content'] = '';
@@ -949,6 +953,9 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 							}
 						}
 					}
+
+					$email_args['post_url']    = get_permalink( $post->ID );
+					$email_args['post_title']  = $post->post_title;
 				}
 
 				$send = apply_filters( 'fmwp_send_mention_email', $send, $post_ID, $post, $update );
