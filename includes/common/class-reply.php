@@ -37,6 +37,8 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			add_filter( 'post_type_link', array( &$this, 'change_link' ), 10, 2 );
 
 			add_filter( 'the_posts', array( &$this, 'filter_visible_replies' ), 99 );
+
+			add_action( 'transition_post_status', array( &$this, 'trash' ), 10, 3 );
 		}
 
 		/**
@@ -916,6 +918,12 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 
 		public function get_reported_count() {
 			return 0;
+		}
+
+		public function trash( $new_status, $old_status, $post ) {
+			if ( 'fmwp_reply' === $post->post_type && 'trash' === $new_status && 'trash' !== $old_status ) {
+				update_post_meta( $post->ID, 'fmwp_user_trash_id', get_current_user_id() );
+			}
 		}
 	}
 }

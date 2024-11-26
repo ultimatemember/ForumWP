@@ -48,6 +48,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			add_filter( 'the_posts', array( &$this, 'filter_private_forums' ), 99 );
 			add_filter( 'posts_where', array( &$this, 'filter_trashed_for_author' ), 10, 2 );
+
+			add_action( 'transition_post_status', array( &$this, 'trash' ), 10, 3 );
 		}
 
 		/**
@@ -626,6 +628,12 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			return $forum_id;
+		}
+
+		public function trash( $new_status, $old_status, $post ) {
+			if ( 'fmwp_forum' === $post->post_type && 'trash' === $new_status && 'trash' !== $old_status ) {
+				update_post_meta( $post->ID, 'fmwp_user_trash_id', get_current_user_id() );
+			}
 		}
 	}
 }

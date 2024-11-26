@@ -54,6 +54,8 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			add_filter( 'posts_where', array( &$this, 'filter_pending_for_author' ), 10, 2 );
 
 			add_action( 'init', array( &$this, 'init_statuses' ), 10 );
+
+			add_action( 'transition_post_status', array( &$this, 'trash' ), 10, 3 );
 		}
 
 
@@ -1216,6 +1218,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			if ( ! empty( $topic ) && ! is_wp_error( $topic ) ) {
 				wp_delete_post( $topic_id );
 				do_action( 'fmwp_after_delete_topic', $topic_id );
+			}
+		}
+
+		public function trash( $new_status, $old_status, $post ) {
+			if ( 'fmwp_topic' === $post->post_type && 'trash' === $new_status && 'trash' !== $old_status ) {
+				update_post_meta( $post->ID, 'fmwp_user_trash_id', get_current_user_id() );
 			}
 		}
 	}
