@@ -25,6 +25,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		public function get_unique_permalink( $user ) {
 			global $wpdb;
 
+			if ( empty( $user ) ) {
+				return '';
+			}
+
 			$meta = $wpdb->get_col(
 				$wpdb->prepare(
 					"SELECT meta_value
@@ -225,6 +229,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 * @return string
 		 */
 		public function display_name( $user ) {
+			if ( empty( $user ) ) {
+				return '';
+			}
+
 			$display_name = ! empty( $user->display_name ) ? $user->display_name : $user->user_login;
 			return apply_filters( 'fmwp_user_display_name', $display_name, $user );
 		}
@@ -871,6 +879,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		 */
 		public function generate_card( $user_id ) {
 			$user = get_userdata( $user_id );
+			if ( empty( $user ) ) {
+				return '';
+			}
 
 			ob_start();
 
