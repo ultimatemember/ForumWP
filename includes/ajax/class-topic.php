@@ -267,7 +267,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 						if ( 'trash' === $status || 'pending' === $status || 'spam' === $status ) {
 							wp_send_json_success( array() );
 						}
-					} elseif ( is_user_logged_in() && ! current_user_can( 'manage_fmwp_forums_all' ) && ( 'trash' === $status || 'pending' === $status || 'spam' === $status ) ) {
+					} elseif ( is_user_logged_in() && ! current_user_can( 'manage_fmwp_topics_all' ) && ( 'trash' === $status || 'pending' === $status || 'spam' === $status ) ) {
 						$args['author'] = get_current_user_id();
 					}
 				}
