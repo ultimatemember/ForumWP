@@ -31,17 +31,21 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 			add_filter( 'authenticate', array( &$this, 'verify_username_password' ), 1, 3 );
 			add_action( 'template_redirect', array( &$this, 'custom_logout_handler' ), 1 );
 
-			add_action( 'login_form_bottom', array( &$this, 'add_login_field' ) );
+			add_action( 'login_form_bottom', array( &$this, 'add_login_field' ), 10, 2 );
 			add_filter( 'login_redirect', array( &$this, 'add_fallback_url' ) );
 		}
 
-		public function add_login_field( $content ) {
-			$hidden_field = '<input type="hidden" name="fmwp_is_login" value="1">';
-			return $content . $hidden_field;
+		public function add_login_field( $content, $args ) {
+			if ( ! empty( $args['fmwp_is_login'] ) ) {
+				$hidden_field = '<input type="hidden" name="fmwp_is_login" value="1">';
+				return $content . $hidden_field;
+			}
+
+			return $content;
 		}
 
 		public function add_fallback_url( $redirect_to ) {
-			if ( true !== (bool) $_REQUEST['fmwp_is_login'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			if ( ! isset( $_REQUEST['fmwp_is_login'] ) || true !== (bool) $_REQUEST['fmwp_is_login'] ) { // phpcs:ignore WordPress.Security.NonceVerification
 				return $redirect_to;
 			}
 
@@ -104,7 +108,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 * @return void
 		 */
 		public function login_failed() {
-			if ( true !== (bool) $_REQUEST['fmwp_is_login'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			if ( ! isset( $_REQUEST['fmwp_is_login'] ) || true !== (bool) $_REQUEST['fmwp_is_login'] ) { // phpcs:ignore WordPress.Security.NonceVerification
 				return;
 			}
 
@@ -125,7 +129,7 @@ if ( ! class_exists( 'fmwp\common\Login' ) ) {
 		 * @return WP_Error
 		 */
 		public function verify_username_password( $user, $username, $password ) {
-			if ( true !== (bool) $_REQUEST['fmwp_is_login'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			if ( ! isset( $_REQUEST['fmwp_is_login'] ) || true !== (bool) $_REQUEST['fmwp_is_login'] ) { // phpcs:ignore WordPress.Security.NonceVerification
 				return $user;
 			}
 
