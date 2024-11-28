@@ -166,6 +166,7 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		 * Enqueue Gutenberg Block Editor assets
 		 */
 		public function block_editor() {
+			// @todo add condition to check that we are in block editor, not a frontend load
 			if ( ! is_user_logged_in() ) {
 				return;
 			}
