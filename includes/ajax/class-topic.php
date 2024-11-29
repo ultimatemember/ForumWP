@@ -211,6 +211,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 							'views' => array(
 								'key'     => 'fmwp_views',
 								'compare' => 'EXISTS',
+								'type'    => 'NUMERIC',
 							),
 						);
 						break;
