@@ -328,15 +328,19 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
 				$topic    = get_post( $topic_id );
 
-				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+				if ( empty( $topic ) ) {
 					$can_edit = false;
-				}
+				} else {
+					if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_edit = false;
+					}
 
-				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
-				$forum    = get_post( $forum_id );
+					$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+					$forum    = get_post( $forum_id );
 
-				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) {
-					$can_edit = false;
+					if ( empty( $forum ) || ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) ) {
+						$can_edit = false;
+					}
 				}
 			}
 
@@ -360,15 +364,19 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
 				$topic    = get_post( $topic_id );
 
-				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+				if ( empty( $topic ) ) {
 					$can_trash = false;
-				}
+				} else {
+					if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_trash = false;
+					}
 
-				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
-				$forum    = get_post( $forum_id );
+					$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+					$forum    = get_post( $forum_id );
 
-				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) {
-					$can_trash = false;
+					if ( empty( $forum ) || ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) ) {
+						$can_trash = false;
+					}
 				}
 			}
 
@@ -458,15 +466,19 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
 				$topic    = get_post( $topic_id );
 
-				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+				if ( empty( $topic ) ) {
 					$can_spam = false;
-				}
+				} else {
+					if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+						$can_spam = false;
+					}
 
-				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
-				$forum    = get_post( $forum_id );
+					$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+					$forum    = get_post( $forum_id );
 
-				if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) {
-					$can_spam = false;
+					if ( empty( $forum ) || ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) ) {
+						$can_spam = false;
+					}
 				}
 			}
 
@@ -491,15 +503,19 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$topic_id = FMWP()->common()->topic()->get_forum_id( $reply->ID );
 			$topic    = get_post( $topic_id );
 
-			if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+			if ( empty( $topic ) ) {
 				$can_restore_spam = false;
-			}
+			} else {
+				if ( ! user_can( $user_id, 'manage_fmwp_topics_all' ) && FMWP()->common()->topic()->is_locked( $topic ) ) {
+					$can_restore_spam = false;
+				}
 
-			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
-			$forum    = get_post( $forum_id );
+				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );
+				$forum    = get_post( $forum_id );
 
-			if ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) {
-				$can_restore_spam = false;
+				if ( empty( $forum ) || ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) ) {
+					$can_restore_spam = false;
+				}
 			}
 
 			return apply_filters( 'fmwp_user_can_restore_spam_reply', $can_restore_spam, $user_id, $reply );
