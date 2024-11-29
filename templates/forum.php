@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/forum.php
  *
- * @version 2.1.2
+ * @version 2.1.3
  *
  * @var array $fmwp_forum
  */
@@ -98,7 +98,7 @@ if ( post_password_required( $forum ) ) {
 						<span class="fmwp-forum-sort-wrapper">
 							<label>
 								<span><?php esc_html_e( 'Sort:', 'forumwp' ); ?>&nbsp;</span>
-								<select class="fmwp-forum-sort">
+								<select class="fmwp-forum-sort" autocomplete="off">
 									<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $sort_title ) { ?>
 										<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_forum['order'], $key ); ?>><?php echo esc_html( $sort_title ); ?></option>
 									<?php } ?>
@@ -126,7 +126,7 @@ if ( post_password_required( $forum ) ) {
 							<span class="fmwp-forum-sort-wrapper">
 								<label>
 									<span><?php esc_html_e( 'Sort:', 'forumwp' ); ?>&nbsp;</span>
-									<select class="fmwp-forum-sort">
+									<select class="fmwp-forum-sort" autocomplete="off">
 										<?php foreach ( FMWP()->common()->topic()->sort_by as $key => $sort_title ) { ?>
 											<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $fmwp_forum['order'], $key ); ?>><?php echo esc_html( $sort_title ); ?></option>
 										<?php } ?>

@@ -13,7 +13,7 @@ jQuery( document ).ready( function($) {
 	});
 
 
-	$( window ).scroll( function() {
+	$( window ).on( 'scroll', function() {
 		var scrollHandling = {
 			allow: true,
 			reallow: function() {

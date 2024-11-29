@@ -122,7 +122,7 @@ jQuery(window).on('load', function () {
 			.find('.fmwp-archive-topics-wrapper')
 			.each(function () {
 				jQuery('.fmwp-archive-topics-wrapper').each( function() {
-					var order = jQuery(this).find('.fmwp-topics-sort').val();
+					var order = jQuery(this).find('.fmwp-topics-sort:visible').val();
 					fmwp_get_topics( jQuery(this).find('.fmwp-topics-wrapper'), {
 						page: 1,
 						order: order,

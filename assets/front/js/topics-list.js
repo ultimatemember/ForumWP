@@ -7,14 +7,14 @@ jQuery( document ).ready( function($) {
 
 	if ( $('.fmwp-archive-topics-wrapper').length ) {
 		$('.fmwp-topics-wrapper').each( function() {
-			var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').val();
+			var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort:visible').val();
 			fmwp_get_topics( $(this), {
 				page: 1,
 				order: order,
 			});
 		});
 
-		$( window ).scroll( function() {
+		$( window ).on( 'scroll', function() {
 			var scrollHandling = {
 				allow: true,
 				reallow: function() {
@@ -28,7 +28,7 @@ jQuery( document ).ready( function($) {
 
 				var load_block = $('.fmwp-topics-wrapper .fmwp-load-more');
 				var search_line = $('.fmwp-topics-wrapper').parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search' );
-				var order = $('.fmwp-topics-wrapper').parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').val();
+				var order = $('.fmwp-topics-wrapper').parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort:visible').val();
 				if ( load_block.length ) {
 					setTimeout( scrollHandling.reallow, scrollHandling.delay );
 
@@ -54,6 +54,8 @@ jQuery( document ).ready( function($) {
 
 		var order = $(this).val();
 		var search_line = $(this).parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search' );
+
+		$(this).parents('.fmwp-archive-topics-wrapper').find( '.fmwp-topics-sort' ).val( order );
 
 		fmwp_topics_page = 1;
 
@@ -81,7 +83,7 @@ jQuery( document ).ready( function($) {
 		$(this).parents('.fmwp-archive-topics-wrapper').find( '.fmwp-topics-search-line' ).val( search_line );
 		$(this).parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search', search_line );
 
-		var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').val();
+		var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort:visible').val();
 
 		fmwp_topics_page = 1;
 
