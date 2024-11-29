@@ -1222,8 +1222,12 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 		}
 
 		public function trash( $new_status, $old_status, $post ) {
-			if ( 'fmwp_topic' === $post->post_type && 'trash' === $new_status && 'trash' !== $old_status ) {
-				update_post_meta( $post->ID, 'fmwp_user_trash_id', get_current_user_id() );
+			if ( 'fmwp_topic' === $post->post_type ) {
+				if ( 'trash' === $new_status && 'trash' !== $old_status ) {
+					update_post_meta( $post->ID, 'fmwp_user_trash_id', get_current_user_id() );
+				} elseif ( 'trash' !== $new_status && 'trash' === $old_status ) {
+					delete_post_meta( $post->ID, 'fmwp_user_trash_id' );
+				}
 			}
 		}
 	}
