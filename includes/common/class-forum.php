@@ -48,6 +48,8 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			add_filter( 'the_posts', array( &$this, 'filter_private_forums' ), 99 );
 			add_filter( 'posts_where', array( &$this, 'filter_trashed_for_author' ), 10, 2 );
+
+			add_action( 'transition_post_status', array( &$this, 'trash' ), 10, 3 );
 		}
 
 		/**
@@ -104,7 +106,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . $current_user_id . "' )", $where );
 						$where = str_replace(
 							"{$wpdb->posts}.post_status = 'trash'",
-							"( {$wpdb->posts}.post_status = 'trash' AND {$wpdb->posts}.post_author = '$current_user_id' AND ( SELECT meta_value FROM {$wpdb->postmeta} WHERE {$wpdb->postmeta}.post_id = {$wpdb->posts}.ID AND {$wpdb->postmeta}.meta_key = 'fmwp_user_trash_id' ) = '$current_user_id' )",
+							"( {$wpdb->posts}.post_status = 'trash' AND {$wpdb->posts}.post_author = '$current_user_id' AND ( SELECT meta_value FROM {$wpdb->postmeta} WHERE {$wpdb->postmeta}.post_id = {$wpdb->posts}.ID AND {$wpdb->postmeta}.meta_key = 'fmwp_user_trash_id' LIMIT 1 ) = '$current_user_id' )",
 							$where
 						);
 					}
@@ -626,6 +628,12 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			}
 
 			return $forum_id;
+		}
+
+		public function trash( $new_status, $old_status, $post ) {
+			if ( 'fmwp_forum' === $post->post_type && 'trash' === $new_status && 'trash' !== $old_status ) {
+				update_post_meta( $post->ID, 'fmwp_user_trash_id', get_current_user_id() );
+			}
 		}
 	}
 }
