@@ -700,6 +700,19 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				}
 			);
 
+			if ( FMWP()->options()->get( 'raw_html_enabled' ) ) {
+				$tinymce = array(
+					'init_instance_callback' => "function (editor) {
+													editor.on( 'keyup paste mouseover', function (e) {
+													var content = editor.getContent( { format: 'html' } ).trim();
+													var textarea = jQuery( '#' + editor.id );
+													textarea.val( content ).trigger( 'keyup' ).trigger( 'keypress' ).trigger( 'keydown' ).trigger( 'change' ).trigger( 'paste' ).trigger( 'mouseover' );
+												});}",
+				);
+			} else {
+				$tinymce = false;
+			}
+
 			$editor_settings = apply_filters(
 				'fmwp_content_editor_options',
 				array(
@@ -708,14 +721,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 					'editor_height' => 145,
 					'media_buttons' => false,
 					'quicktags'     => false,
-					'tinymce'       => array(
-						'init_instance_callback' => "function (editor) {
-													editor.on( 'keyup paste mouseover', function (e) {
-													var content = editor.getContent( { format: 'html' } ).trim();
-													var textarea = jQuery( '#' + editor.id );
-													textarea.val( content ).trigger( 'keyup' ).trigger( 'keypress' ).trigger( 'keydown' ).trigger( 'change' ).trigger( 'paste' ).trigger( 'mouseover' );
-												});}",
-					),
+					'tinymce'       => $tinymce,
 				)
 			);
 
