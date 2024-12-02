@@ -251,29 +251,30 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$post_status = FMWP()->common()->topic()->post_status;
 			if ( ! empty( $_REQUEST['status'] ) ) {
-				$status_map = array(
-					'open'    => 'publish',
-					'pending' => 'pending',
-					'trash'   => 'trash',
-				);
 				if ( ! is_user_logged_in() ) {
 					$status_map = array(
 						'open' => 'publish',
 					);
+				} else {
+					$status_map = array(
+						'open'    => 'publish',
+						'pending' => 'pending',
+						'trash'   => 'trash',
+					);
 				}
 
 				$status = sanitize_key( $_REQUEST['status'] );
-				if ( ! is_array( $status ) ) {
+				if ( in_array( $status, array( 'trash', 'pending', 'spam' ), true ) ) {
 					if ( ! is_user_logged_in() ) {
-						if ( 'trash' === $status || 'pending' === $status || 'spam' === $status ) {
-							wp_send_json_success( array() );
-						}
-					} elseif ( is_user_logged_in() && ! current_user_can( 'manage_fmwp_topics_all' ) && ( 'trash' === $status || 'pending' === $status || 'spam' === $status ) ) {
+						// Cannot display these post statuses for not logged-in user.
+						wp_send_json_success( $response );
+					} elseif ( ! current_user_can( 'manage_fmwp_topics_all' ) ) {
+						// Display only author's posts when it cannot manage them.
 						$args['author'] = get_current_user_id();
 					}
 				}
 
-				$post_status = isset( $status_map[ $status ] ) ? $status_map[ $status ] : $post_status;
+				$post_status = array_key_exists( $status, $status_map ) ? $status_map[ $status ] : $post_status;
 			}
 
 			$args['post_status'] = $post_status;
