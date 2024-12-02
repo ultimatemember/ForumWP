@@ -393,8 +393,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_restore = false;
 
 			if ( 'trash' === $reply->post_status ) {
-				if ( absint( $reply->post_author ) === $user_id || user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_replies_all' ) ) {
 					$can_restore = true;
+				} else {
+					$trash_author = get_post_meta( $reply->ID, 'fmwp_user_trash_id', true );
+					if ( ! empty( $trash_author ) && absint( $trash_author ) === $user_id ) {
+						$can_restore = true;
+					}
 				}
 
 				$topic_id = FMWP()->common()->reply()->get_topic_id( $reply->ID );
@@ -832,8 +837,13 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$can_restore = false;
 
 			if ( 'trash' === $topic->post_status ) {
-				if ( absint( $topic->post_author ) === $user_id || user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
+				if ( user_can( $user_id, 'manage_fmwp_topics_all' ) ) {
 					$can_restore = true;
+				} else {
+					$trash_author = get_post_meta( $topic->ID, 'fmwp_user_trash_id', true );
+					if ( ! empty( $trash_author ) && absint( $trash_author ) === $user_id ) {
+						$can_restore = true;
+					}
 				}
 
 				$forum_id = FMWP()->common()->topic()->get_forum_id( $topic->ID );

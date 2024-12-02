@@ -81,7 +81,7 @@ jQuery( document ).ready( function($) {
 		$(this).parents('.fmwp-archive-topics-wrapper').find( '.fmwp-topics-search-line' ).val( search_line );
 		$(this).parents('.fmwp-archive-topics-wrapper').data( 'fmwp_search', search_line );
 
-		var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').val();
+		var order = $(this).parents('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort:visible').val();
 
 		fmwp_topics_page = 1;
 
