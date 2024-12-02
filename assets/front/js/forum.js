@@ -98,7 +98,7 @@ jQuery( document ).ready( function($) {
 
 		var forum_id = $(this).parents('.fmwp-forum-head').data('fmwp_forum_id');
 		var wrapper = $('.fmwp-topics-wrapper[data-fmwp_forum_id="' + forum_id + '"]');
-		var order = $(this).parents('.fmwp-forum-head').find('.fmwp-forum-sort').val();
+		var order = $(this).parents('.fmwp-forum-head').find('.fmwp-forum-sort:visible').val();
 
 		fmwp_get_topics_for_forum( wrapper, {
 			page: 1,
