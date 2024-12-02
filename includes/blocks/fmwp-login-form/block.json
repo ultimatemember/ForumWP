@@ -5,14 +5,6 @@
   "description": "Displaying a login form",
   "icon": "text",
   "category": "fmwp-blocks",
-  "attributes": {
-    "redirect": {
-      "type": "integer"
-    },
-    "is_popup": {
-      "type": "boolean"
-    }
-  },
   "editorScript": "file:./src/index.js",
   "textdomain": "forumwp"
 }

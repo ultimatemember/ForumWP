@@ -459,4 +459,74 @@ jQuery( document ).ready( function($) {
 			}
 		});
 	});
+
+	$( document.body ).on( 'click', '.fmwp-restore-topic', function(e) {
+		e.preventDefault();
+
+		if ( fmwp_is_busy( 'topics_list' ) ) {
+			return;
+		}
+
+		var obj = $(this);
+		var topic_row = $(this).closest('.fmwp-topic-row');
+		var topic_id = topic_row.data('topic_id');
+
+		fmwp_set_busy( 'topics_list', true );
+		wp.ajax.send( 'fmwp_restore_topic', {
+			data: {
+				topic_id: topic_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				fmwp_rebuild_dropdown( data, obj );
+				topic_row.data('trashed', false);
+				topic_row.removeClass('fmwp-topic-trashed');
+				fmwp_set_busy( 'fmwp_restore_topic', false );
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+				fmwp_set_busy( 'fmwp_restore_topic', false );
+			}
+		});
+	});
+
+	$( document.body ).on( 'click', '.fmwp-remove-topic', function() {
+		if ( fmwp_is_busy( 'topics_list' ) ) {
+			return;
+		}
+
+		if ( ! confirm( wp.i18n.__( 'Are you sure to delete permanently this topic. This operation can not be canceled.', 'forumwp' ) ) ) {
+			return;
+		}
+
+		var obj = $(this);
+		var topic_row = $(this).closest('.fmwp-topic-row');
+		var topic_id = topic_row.data('topic_id');
+
+		fmwp_set_busy( 'topics_list', true );
+		wp.ajax.send( 'fmwp_delete_topic', {
+			data: {
+				topic_id: topic_id,
+				nonce: fmwp_front_data.nonce
+			},
+			success: function( data ) {
+				topic_row.remove();
+
+				fmwp_set_busy( 'topics_list', false );
+			},
+			error: function( data ) {
+				console.log( data );
+				$(this).fmwp_notice({
+					message: data,
+					type: 'error'
+				});
+
+				fmwp_set_busy( 'topics_list', false );
+			}
+		});
+	});
 });

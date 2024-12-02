@@ -5,8 +5,8 @@ Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.5
-Tested up to: 6.6
-Stable tag: 2.1.1
+Tested up to: 6.7
+Stable tag: 2.1.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -61,13 +61,20 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.2: November 12, 2024 =
+= 2.1.2: November 18, 2024 =
 
 * Added: Gutenberg blocks associated with ForumWP shortcodes
 * Fixed: Displaying trashed forums
 
 * Templates required update:
+  - js/forum-category-list.php
+  - js/topic-row.php
+  - js/topics-list.php
   - js/forum-row.php
+  - profile/edit.php
+  - archive-topic.php
+  - forum.php
+  - topic.php
 
 * Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade
 

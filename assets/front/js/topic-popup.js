@@ -94,9 +94,9 @@ jQuery( document ).ready( function($) {
 
 				var wrapper = $('.fmwp-forum-head[data-fmwp_forum_id="' + forum_id + '"]');
 				if ( ! wrapper.length ) {
-					$('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort').trigger('change');
+					$('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort:visible').trigger('change');
 				} else {
-					wrapper.find('.fmwp-forum-sort').trigger('change');
+					wrapper.find('.fmwp-forum-sort:visible').trigger('change');
 				}
 			},
 			error: function( data ) {
@@ -127,10 +127,12 @@ jQuery( document ).ready( function($) {
 		var layout = post_template( data );
 
 		var wrapper = $('.fmwp-topics-wrapper[data-fmwp_forum_id="' + forum_id + '"]');
+		let order = wrapper.find('.fmwp-forum-sort:visible').val();
 		if ( ! wrapper.length ) {
-			wrapper = $('.fmwp-archive-topics-wrapper .fmwp-topics-wrapper')
+			wrapper = $('.fmwp-archive-topics-wrapper .fmwp-topics-wrapper');
+			order = $('.fmwp-archive-topics-wrapper').find('.fmwp-topics-sort:visible').val();
 		}
-		var order = wrapper.data('order');
+
 		if ( order === 'date_desc' ) {
 
 			if ( wrapper.find('.fmwp-topic-row.fmwp-topic-announcement:last').length ) {

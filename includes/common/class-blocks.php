@@ -202,10 +202,6 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 				$shortcode .= ' redirect="' . $atts['redirect'] . '"';
 			}
 
-			if ( isset( $atts['is_popup'] ) && true === $atts['is_popup'] ) {
-				$shortcode .= ' is_popup="1"';
-			}
-
 			$shortcode .= ']';
 
 			return apply_shortcodes( $shortcode );
@@ -268,7 +264,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 		}
 
 		public function fmwp_topics_list_render( $atts ) {
-			$shortcode = '[fmwp_topics ';
+			$shortcode = '[fmwp_topics is_block="1"';
 
 			if ( isset( $atts['order'] ) && '' !== $atts['order'] ) {
 				$shortcode .= ' order="' . $atts['order'] . '"';

@@ -126,7 +126,8 @@ jQuery( document ).ready( function($) {
 			layout = post_template( data );
 
 			wrapper = $('.fmwp-topic-wrapper[data-fmwp_topic_id="' + topic_id + '"]');
-			order = wrapper.data('order');
+			order = wrapper.parents('.fmwp-topic-main-wrapper').find('.fmwp-topic-sort:visible').val();
+
 			if ( order === 'date_desc' ) {
 				wrapper.prepend( layout );
 			} else if( order === 'date_asc' ) {
@@ -142,7 +143,7 @@ jQuery( document ).ready( function($) {
 			layout = post_template( data );
 
 			wrapper = $('.fmwp-topic-wrapper[data-fmwp_topic_id="' + topic_id + '"]');
-			order = wrapper.data('order');
+			order = wrapper.parents('.fmwp-topic-main-wrapper').find('.fmwp-topic-sort:visible').val();
 			var parent_reply = wrapper.find( '.fmwp-reply-row[data-reply_id="' + data.post_parent + '"]' ).find( '> .fmwp-reply-children' );
 
 			if ( order === 'date_desc' ) {

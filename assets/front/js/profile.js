@@ -56,7 +56,7 @@ jQuery( document ).ready( function($) {
 		wp.hooks.doAction( 'fmwp_user_profile_tab_loading', first_tab, sub_tab, user_id );
 	}
 
-	$( window ).scroll( function() {
+	$( window ).on( 'scroll', function() {
 
 		var scrollHandling = {
 			allow: true,
