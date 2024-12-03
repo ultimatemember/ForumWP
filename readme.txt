@@ -61,7 +61,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.2: November 18, 2024 =
+= 2.1.3: December 09, 2024 =
 
 * Added: Gutenberg blocks associated with ForumWP shortcodes
 * Fixed: Displaying trashed forums
@@ -77,6 +77,10 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
   - topic.php
 
 * Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade
+
+= 2.1.2: November 18, 2024 =
+
+
 
 = 2.1.1: October 30, 2024 =
 
