@@ -7,6 +7,7 @@
 /assets/frontend/sass export-ignore
 /docs export-ignore
 /blocks-src export-ignore
+/node_modules export-ignore
 
 # Files
 /.editorconfig export-ignore

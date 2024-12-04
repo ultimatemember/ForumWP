@@ -637,22 +637,30 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				);
 			}
 
-			if ( FMWP()->user()->can_restore_topic( $user_id, $topic ) ) {
-				$items = array_merge(
-					$items,
-					array(
-						'fmwp-restore-topic' => __( 'Restore topic', 'forumwp' ),
-					)
-				);
-			}
+			if ( FMWP()->common()->topic()->is_trashed( $topic->ID ) ) {
+				if ( FMWP()->user()->can_restore_topic( $user_id, $topic ) || FMWP()->user()->can_delete_topic( $user_id, $topic ) ) {
+					if ( ! empty( $items ) ) {
+						$items = array();
+					}
+				}
 
-			if ( FMWP()->user()->can_delete_topic( $user_id, $topic ) ) {
-				$items = array_merge(
-					$items,
-					array(
-						'fmwp-remove-topic' => __( 'Remove topic', 'forumwp' ),
-					)
-				);
+				if ( FMWP()->user()->can_restore_topic( $user_id, $topic ) ) {
+					$items = array_merge(
+						$items,
+						array(
+							'fmwp-restore-topic' => __( 'Restore topic', 'forumwp' ),
+						)
+					);
+				}
+
+				if ( FMWP()->user()->can_delete_topic( $user_id, $topic ) ) {
+					$items = array_merge(
+						$items,
+						array(
+							'fmwp-remove-topic' => __( 'Remove topic', 'forumwp' ),
+						)
+					);
+				}
 			}
 
 			$items = apply_filters( 'fmwp_topic_dropdown_actions', $items, $user_id, $topic );

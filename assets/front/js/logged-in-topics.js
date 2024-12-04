@@ -445,9 +445,9 @@ jQuery( document ).ready( function($) {
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
+        fmwp_rebuild_dropdown( data, obj );
+				topic_row.addClass('fmwp-topic-trashed').removeClass('fmwp-topic-pending').data('trashed', true);
 				fmwp_set_busy( 'topics_list', false );
-				fmwp_rebuild_dropdown( data, obj );
-				topic_row.addClass('fmwp-topic-trashed').data('trashed', true);
 			},
 			error: function( data ) {
 				console.log( data );
@@ -480,6 +480,11 @@ jQuery( document ).ready( function($) {
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
 				topic_row.removeClass('fmwp-topic-trashed').data('trashed', false);
+				if ( data.status === 'fmwp_locked' ) {
+					topic_row.addClass('fmwp-topic-locked');
+				} else if ( data.status === 'pending' ) {
+					topic_row.addClass('fmwp-topic-pending');
+				}
 				fmwp_set_busy( 'topics_list', false );
 			},
 			error: function( data ) {

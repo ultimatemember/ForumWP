@@ -78,11 +78,11 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 * Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade
 
-= 2.1.2: November 18, 2024 =
+= 2.1.2: November 14, 2024 =
 
+* Fixed: "Load textdomain just in time" issue
 
-
-= 2.1.1: October 30, 2024 =
+= 2.1.1: November 05, 2024 =
 
 * Fixed: Displaying trashed topics and replies
 * Fixed: Topic's views counting using $_COOKIES. It's cookieless for now for better security
