@@ -427,7 +427,6 @@ jQuery( document ).ready( function($) {
 		});
 	});
 
-
 	$( document.body ).on( 'click', '.fmwp-trash-topic', function(e) {
 		e.preventDefault();
 
@@ -446,8 +445,9 @@ jQuery( document ).ready( function($) {
 				nonce: fmwp_front_data.nonce
 			},
 			success: function( data ) {
-				topic_row.remove();
 				fmwp_set_busy( 'topics_list', false );
+				fmwp_rebuild_dropdown( data, obj );
+				topic_row.addClass('fmwp-topic-trashed').data('trashed', true);
 			},
 			error: function( data ) {
 				console.log( data );
@@ -482,6 +482,7 @@ jQuery( document ).ready( function($) {
 				topic_row.data('trashed', false);
 				topic_row.removeClass('fmwp-topic-trashed');
 				fmwp_set_busy( 'fmwp_restore_topic', false );
+				fmwp_set_busy( 'topics_list', false );
 			},
 			error: function( data ) {
 				console.log( data );
