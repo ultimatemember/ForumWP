@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/js/forum-category-list.php
  *
- * @version 2.1.2
+ * @version 2.1.3
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

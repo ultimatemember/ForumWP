@@ -6,7 +6,7 @@ Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.5
 Tested up to: 6.7
-Stable tag: 2.1.2
+Stable tag: 2.1.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -75,6 +75,8 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
   - archive-topic.php
   - forum.php
   - topic.php
+  - login.php
+  - reply-status-tags.php
 
 * Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade
 

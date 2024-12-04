@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/js/topic-row.php
  *
- * @version 2.1.2
+ * @version 2.1.3
  *
  * @var array $fmwp_js_topic_row
  */
