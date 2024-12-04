@@ -106,7 +106,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 						$where = str_replace( "{$wpdb->posts}.post_status = 'pending'", "( {$wpdb->posts}.post_status = 'pending' AND {$wpdb->posts}.post_author = '" . $current_user_id . "' )", $where );
 						$where = str_replace(
 							"{$wpdb->posts}.post_status = 'trash'",
-							"( {$wpdb->posts}.post_status = 'trash' AND {$wpdb->posts}.post_author = '$current_user_id' AND ( SELECT meta_value FROM {$wpdb->postmeta} WHERE {$wpdb->postmeta}.post_id = {$wpdb->posts}.ID AND {$wpdb->postmeta}.meta_key = 'fmwp_user_trash_id' LIMIT 1 ) = '$current_user_id' )",
+							"( {$wpdb->posts}.post_status = 'trash' AND {$wpdb->posts}.post_author = '$current_user_id' )",
 							$where
 						);
 					}

@@ -479,9 +479,7 @@ jQuery( document ).ready( function($) {
 			},
 			success: function( data ) {
 				fmwp_rebuild_dropdown( data, obj );
-				topic_row.data('trashed', false);
-				topic_row.removeClass('fmwp-topic-trashed');
-				fmwp_set_busy( 'fmwp_restore_topic', false );
+				topic_row.removeClass('fmwp-topic-trashed').data('trashed', false);
 				fmwp_set_busy( 'topics_list', false );
 			},
 			error: function( data ) {
@@ -490,7 +488,7 @@ jQuery( document ).ready( function($) {
 					message: data,
 					type: 'error'
 				});
-				fmwp_set_busy( 'fmwp_restore_topic', false );
+				fmwp_set_busy( 'topics_list', false );
 			}
 		});
 	});
