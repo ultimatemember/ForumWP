@@ -149,7 +149,7 @@ if ( post_password_required( $topic ) ) {
 					?>
 					<span class="fmwp-topic-info">
 						<?php if ( ! empty( $forum ) && ! empty( FMWP()->options()->get( 'show_forum' ) ) && 'no' !== sanitize_key( $fmwp_topic['show_forum'] ) ) { ?>
-							<a href="<?php echo esc_attr( $forum_link ); ?>" title="<?php echo esc_attr( $forum->post_title ); ?>" class="fmwp-topic-forum-link">
+							<a href="<?php echo esc_url( $forum_link ); ?>" title="<?php echo esc_attr( $forum->post_title ); ?>" class="fmwp-topic-forum-link">
 								<?php echo esc_html( $forum->post_title ); ?>
 							</a>
 						<?php } ?>

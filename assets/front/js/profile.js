@@ -183,6 +183,7 @@ jQuery( document ).ready( function($) {
 
 							insert_to.find('.fmwp-profile-' + active_tab + '-content').show();
 
+							insert_to.find('[data-checked="checked"]').prop('checked', true).attr('checked', 'checked');
 
                             fmwp_responsive();
 
@@ -301,6 +302,7 @@ jQuery( document ).ready( function($) {
 
 						//scroll data tabs
 
+						insert_to.find('[data-checked="checked"]').prop('checked', true).attr('checked', 'checked');
 
                         fmwp_responsive();
 
