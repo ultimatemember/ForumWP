@@ -364,7 +364,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			$data = array( 'HTTP_CLIENT_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_FORWARDED', 'HTTP_X_CLUSTER_CLIENT_IP', 'HTTP_FORWARDED_FOR', 'HTTP_FORWARDED', 'REMOTE_ADDR' );
 			foreach ( $data as $key ) {
 				if ( array_key_exists( $key, $_SERVER ) === true ) {
-					foreach ( explode( ',', $_SERVER[ $key ] ) as $ip ) {
+					foreach ( explode( ',', sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) ) as $ip ) {
 						$ip = trim( $ip );
 						if ( $this->validate_user_ip( $ip ) ) {
 							continue;

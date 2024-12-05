@@ -993,7 +993,7 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 			if ( empty( $_REQUEST['auth_id'] ) ) {
 				wp_send_json_error();
 			}
-			$auth_id = sanitize_text_field( $_REQUEST['auth_id'] );
+			$auth_id = sanitize_text_field( wp_unslash( $_REQUEST['auth_id'] ) );
 			// phpcs:enable WordPress.Security.NonceVerification
 
 			$post = get_post( $post_id );
