@@ -6,6 +6,7 @@
 /assets/common/sass
 /assets/frontend/sass
 /docs
+/node_modules
 /blocks-src
 
 # Files
