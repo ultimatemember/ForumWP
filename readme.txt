@@ -64,24 +64,36 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 = 2.1.3: December 09, 2024 =
 
 * Added: Gutenberg blocks associated with ForumWP shortcodes
-* Fixed: Displaying trashed forums
+* Added: Dependencies for topic/reply editor from the "Enable raw HTML in topic/reply content" setting
+* Fixed: Displaying breadcrumbs
+* Fixed: Displaying trashed forums, topics, replies
+* Fixed: Replies actions links
+* Fixed: Order by most views
+* Fixed: Login form redirects
+* Fixed: Shortcodes arguments using
+* Fixed: Getting order value from the topics and replies order field
 * Fixed: Security vulnerability CVE-2024-11204
 * Fixed: Security vulnerability CVE-2024-10879
+* Fixed: jQuery deprecated issues
+* Fixed: Small PHP notices and warnings
 
 * Templates required update:
+  - emails/mention.php
   - js/forum-category-list.php
+  - js/forum-row.php
   - js/topic-row.php
   - js/topics-list.php
-  - js/forum-row.php
   - profile/edit.php
+  - profile/main-mobile.php
+  - profile/notifications.php
+  - profile/notifications-form.php
   - archive-topic.php
   - forum.php
-  - topic.php
   - login.php
   - login-popup.php
-  - main-mobile.php
   - reply-status-tags.php
   - single-forum-info.php
+  - topic.php
 
 * Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade
 
