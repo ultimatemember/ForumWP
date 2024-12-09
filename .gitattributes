@@ -6,16 +6,15 @@
 /assets/common/sass export-ignore
 /assets/frontend/sass export-ignore
 /docs export-ignore
+/blocks-src export-ignore
 /node_modules export-ignore
 
 # Files
 /.editorconfig export-ignore
 /.gitattributes export-ignore
 /.gitignore export-ignore
-/composer.json export-ignore
 /gulpfile.js export-ignore
 /hookdoc-conf.json export-ignore
-/package.json export-ignore
 /phpcs.xml export-ignore
 /phpdoc.dist.xml export-ignore
 /README.md export-ignore

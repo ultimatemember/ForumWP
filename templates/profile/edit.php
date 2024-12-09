@@ -10,11 +10,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Users are able to edit only itself.
 $user_id = get_current_user_id();
 if ( empty( $user_id ) ) {
-
 	esc_html_e( 'Wrong user in query', 'forumwp' );
-
 } else {
 	$user = get_userdata( $user_id );
 

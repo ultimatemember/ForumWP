@@ -901,7 +901,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 							'href'  => true,
 							'media' => true,
 						),
-						'button'     => array(
+						'button'   => array(
 							'type' => true,
 						),
 					);
