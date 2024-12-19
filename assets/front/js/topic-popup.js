@@ -77,6 +77,8 @@ jQuery( document ).ready( function($) {
 
 		form.find('input, #wp-fmwptopiccontent-wrap').removeClass('fmwp-error-field').removeAttr('title');
 
+		data = wp.hooks.applyFilters( 'fmwp_topic_popup_submitted_data', data, form );
+
 		fmwp_set_busy( 'topic_popup', true );
 		wp.ajax.send( ajax_action, {
 			data: data,
