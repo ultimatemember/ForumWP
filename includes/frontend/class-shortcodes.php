@@ -966,6 +966,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$args = shortcode_atts( $default_args, $args );
 
+			/**
+			 * Fires before render User Topics List shortcode.
+			 *
+			 * @since 2.1.4
+			 * @hook fmwp_before_user_topics_shortcode
+			 *
+			 * @param {array} $args Arguments passed into shortcode.
+			 */
+			do_action( 'fmwp_before_user_topics_shortcode', $args );
+
 			ob_start();
 
 			FMWP()->get_template_part( 'user/topics', $args );
@@ -992,6 +1002,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			do_action( 'fmwp_on_user_reply_shortcode_init' );
 
 			$args = shortcode_atts( $default_args, $args );
+
+			/**
+			 * Fires before render User Replies List shortcode.
+			 *
+			 * @since 2.1.4
+			 * @hook fmwp_before_user_replies_shortcode
+			 *
+			 * @param {array} $args Arguments passed into shortcode.
+			 */
+			do_action( 'fmwp_before_user_replies_shortcode', $args );
 
 			ob_start();
 
