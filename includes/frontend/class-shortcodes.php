@@ -618,10 +618,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( ! is_user_logged_in() ) {
 				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
 			} elseif ( FMWP()->user()->can_create_topic( $args['id'] ) ) {
-					// pre-init ajax loader styles
-					FMWP()->ajax_loader_styles( 25 );
+				// pre-init ajax loader styles
+				FMWP()->ajax_loader_styles( 25 );
 
-					add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
+				add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
 			}
 
 			ob_start();
