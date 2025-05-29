@@ -533,6 +533,19 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		 */
 		public function get_template_part( $slug, $args = array(), $module = '' ) {
 			global $wp_query;
+			/**
+			 * Fires just before the algorithm for getting JobBoardWP custom templates.
+			 *
+			 * Note: Allow 3rd party plugins or modules filter template file, arguments, module name from their side.
+			 *
+			 * @since 2.1.4
+			 * @hook fmwp_change_template_part
+			 *
+			 * @param {string} $slug Template name passed by reference.
+			 * @param {array}  $args          Arguments passed for the template by reference.
+			 * @param {string} $module        Module slug passed by reference. (default: '').
+			 */
+			do_action_ref_array( 'fmwp_change_template_part', array( &$slug, &$args, &$module ) );
 
 			$query_title = $this->undash( sanitize_title( $slug ) );
 
