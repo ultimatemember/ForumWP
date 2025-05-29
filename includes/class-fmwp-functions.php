@@ -534,7 +534,7 @@ if ( ! class_exists( 'FMWP_Functions' ) ) {
 		public function get_template_part( $slug, $args = array(), $module = '' ) {
 			global $wp_query;
 			/**
-			 * Fires just before the algorithm for getting JobBoardWP custom templates.
+			 * Fires just before the algorithm for getting ForumWP custom templates.
 			 *
 			 * Note: Allow 3rd party plugins or modules filter template file, arguments, module name from their side.
 			 *
