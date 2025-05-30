@@ -61,6 +61,10 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
+= 2.1.5: xx, 2025 =
+
+
+
 = 2.1.4: June 04, 2025 =
 
 * Added: Action hooks 'fmwp_change_template_part', 'fmwp_before_user_topics_shortcode', 'fmwp_before_user_replies_shortcode' for 3rd-party integrations.
