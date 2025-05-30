@@ -1,17 +1,17 @@
-# Copyright (C) 2024 ForumWP
-# This file is distributed under the same license as the ForumWP plugin.
+# Copyright (C) 2025 ForumWP
+# This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: ForumWP 2.1.3\n"
+"Project-Id-Version: ForumWP 2.1.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/forumwp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-12-19T16:14:52+00:00\n"
+"POT-Creation-Date: 2025-05-30T10:58:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: forumwp\n"
 
 #. Plugin Name of the plugin
@@ -39,8 +39,8 @@ msgstr ""
 #: includes/admin/class-columns.php:68
 #: includes/admin/class-columns.php:409
 #: includes/admin/class-columns.php:419
-#: includes/common/class-reply.php:763
-#: includes/common/class-topic.php:515
+#: includes/common/class-reply.php:761
+#: includes/common/class-topic.php:504
 msgid "Reported"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgstr ""
 #: includes/admin/class-columns.php:396
 #: includes/admin/class-columns.php:400
 #: includes/admin/class-columns.php:484
-#: includes/common/class-topic.php:244
+#: includes/common/class-topic.php:96
 #: templates/js/forum-row.php:41
 #: templates/single-forum-info.php:88
 #: templates/single-forum-info.php:105
@@ -62,8 +62,8 @@ msgstr ""
 #: includes/admin/class-columns.php:200
 #: includes/admin/class-columns.php:404
 #: includes/admin/class-columns.php:414
-#: includes/common/class-reply.php:758
-#: includes/common/class-topic.php:513
+#: includes/common/class-reply.php:756
+#: includes/common/class-topic.php:502
 #: blocks-src/fmwp-topics-list/src/index.js:78
 #: includes/blocks/fmwp-topics-list/src/index.js:1
 msgid "Spam"
@@ -86,8 +86,8 @@ msgstr ""
 #: includes/admin/templates/topic/creator.php:28
 #: includes/class-config.php:566
 #: includes/class-fmwp-functions.php:185
-#: includes/class-fmwp-functions.php:678
-#: includes/class-fmwp-functions.php:696
+#: includes/class-fmwp-functions.php:691
+#: includes/class-fmwp-functions.php:709
 #: includes/frontend/class-profile.php:62
 #: templates/archive-forum-header.php:15
 #: templates/js/forum-category-list.php:21
@@ -144,7 +144,7 @@ msgstr ""
 #: includes/admin/class-columns.php:575
 #: includes/admin/templates/topic/attributes.php:81
 #: includes/class-fmwp-functions.php:140
-#: includes/common/class-common.php:971
+#: includes/common/class-common.php:969
 #: templates/archive-forum-header.php:21
 msgid "Forum"
 msgstr ""
@@ -157,7 +157,7 @@ msgid "Type"
 msgstr ""
 
 #: includes/admin/class-columns.php:577
-#: includes/class-fmwp-functions.php:682
+#: includes/class-fmwp-functions.php:695
 msgid "Tags"
 msgstr ""
 
@@ -202,10 +202,10 @@ msgstr ""
 #: includes/admin/class-settings.php:424
 #: includes/class-config.php:563
 #: includes/class-fmwp-functions.php:139
-#: includes/class-fmwp-functions.php:641
-#: includes/class-fmwp-functions.php:660
-#: includes/class-fmwp-functions.php:707
-#: includes/class-fmwp-functions.php:724
+#: includes/class-fmwp-functions.php:654
+#: includes/class-fmwp-functions.php:673
+#: includes/class-fmwp-functions.php:720
+#: includes/class-fmwp-functions.php:737
 #: templates/js/forum-category-list.php:20
 msgid "Forums"
 msgstr ""
@@ -261,6 +261,7 @@ msgstr ""
 
 #. translators: %s is a plugin name.
 #: includes/admin/class-notices.php:204
+#, php-format
 msgid "To add forum functionality to your website %s needs to create several front-end pages (Forums, Topics, Profile, Registration & Login)."
 msgstr ""
 
@@ -278,6 +279,7 @@ msgstr ""
 
 #. translators: %1$s,%3$s is a plugin name; %2$s,%4$s is a plugin version; %5$s is a upgrade page URL.
 #: includes/admin/class-notices.php:277
+#, php-format
 msgid "<strong>%1$s version %2$s</strong> needs to be updated to work correctly.<br />It is necessary to update the structure of the database and options that are associated with <strong>%3$s %4$s</strong>.<br />Please visit \"<a href=\"%5$s\">Upgrade</a>\" page and run the upgrade process."
 msgstr ""
 
@@ -287,11 +289,13 @@ msgstr ""
 
 #. translators: %1$s is a plugin name; %2$s is a plugin version.
 #: includes/admin/class-notices.php:302
+#, php-format
 msgid "<strong>%1$s %2$s</strong> Successfully Upgraded"
 msgstr ""
 
 #. translators: %1$s is a post title; %2$s is a post name (slug).
 #: includes/admin/class-notices.php:352
+#, php-format
 msgid "Permalink Conflict! Please change permalink for the <strong>\"%1$s\"</strong> post, the <strong>\"%2$s\"</strong> slug is reserved."
 msgstr ""
 
@@ -305,6 +309,7 @@ msgstr ""
 
 #. translators: %s override templates page link.
 #: includes/admin/class-notices.php:417
+#, php-format
 msgid "Your templates are out of date. Please visit <a href=\"%s\">override templates status page</a> and update templates."
 msgstr ""
 
@@ -330,6 +335,7 @@ msgstr ""
 
 #. translators: %s is a page title.
 #: includes/admin/class-settings.php:216
+#, php-format
 msgid "%s page"
 msgstr ""
 
@@ -403,8 +409,8 @@ msgid "When you create a topic from topics list it will be added to the default 
 msgstr ""
 
 #: includes/admin/class-settings.php:334
-#: includes/common/class-reply.php:120
-#: includes/common/class-topic.php:265
+#: includes/common/class-reply.php:52
+#: includes/common/class-topic.php:117
 #: blocks-src/fmwp-forum/src/index.js:46
 #: blocks-src/fmwp-forums-list/src/index.js:62
 #: blocks-src/fmwp-topic/src/index.js:53
@@ -417,8 +423,8 @@ msgid "Newest to Oldest"
 msgstr ""
 
 #: includes/admin/class-settings.php:335
-#: includes/common/class-reply.php:119
-#: includes/common/class-topic.php:264
+#: includes/common/class-reply.php:51
+#: includes/common/class-topic.php:116
 #: blocks-src/fmwp-forum/src/index.js:47
 #: blocks-src/fmwp-forums-list/src/index.js:63
 #: blocks-src/fmwp-topic/src/index.js:54
@@ -576,6 +582,7 @@ msgstr ""
 
 #. translators: %s is a plan data.
 #: includes/admin/class-settings.php:500
+#, php-format
 msgid "%s modules"
 msgstr ""
 
@@ -633,6 +640,7 @@ msgstr ""
 
 #. translators: %s: Last checking templates time.
 #: includes/admin/class-settings.php:844
+#, php-format
 msgid "Last update: %s. You could re-check changes manually."
 msgstr ""
 
@@ -642,6 +650,7 @@ msgstr ""
 
 #. translators: %s: Link to the docs article.
 #: includes/admin/class-settings.php:853
+#, php-format
 msgid "You may get more details about overriding templates <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
 
@@ -659,6 +668,7 @@ msgstr ""
 
 #. translators: %s is a new plugins version
 #: includes/admin/class-upgrade.php:122
+#, php-format
 msgid "%s is a major update, and we highly recommend creating a full backup of your site before updating."
 msgstr ""
 
@@ -672,11 +682,13 @@ msgstr ""
 
 #. translators: %s is the plugin name.
 #: includes/admin/class-upgrade.php:227
+#, php-format
 msgid "%s - Upgrade Process"
 msgstr ""
 
 #. translators: %1$s is the installed version. %2$s is the DB version.
 #: includes/admin/class-upgrade.php:233
+#, php-format
 msgid "You have installed <strong>%1$s</strong> version. Your latest DB version is <strong>%2$s</strong>. We recommend creating a backup of your site before running the update process. Do not exit the page before the update process has complete."
 msgstr ""
 
@@ -719,6 +731,7 @@ msgstr ""
 
 #. translators: %s is a count.
 #: includes/admin/packages/2.0.1/spam.php:15
+#, php-format
 msgid "Spam <span class=\"count\">(%s)</span>"
 msgid_plural "Spam <span class=\"count\">(%s)</span>"
 msgstr[0] ""
@@ -755,6 +768,7 @@ msgstr ""
 
 #. translators: %s is a count
 #: includes/admin/packages/2.0/locked.php:15
+#, php-format
 msgid "Locked <span class=\"count\">(%s)</span>"
 msgid_plural "Locked <span class=\"count\">(%s)</span>"
 msgstr[0] ""
@@ -767,6 +781,7 @@ msgstr ""
 
 #. translators: %s is a count.
 #: includes/admin/packages/2.0/solved.php:15
+#, php-format
 msgid "Solved <span class=\"count\">(%s)</span>"
 msgid_plural "Solved <span class=\"count\">(%s)</span>"
 msgstr[0] ""
@@ -853,6 +868,7 @@ msgstr ""
 
 #. translators: %s is a plugin name.
 #: includes/admin/templates/settings/settings.php:12
+#, php-format
 msgid "%s - Settings"
 msgstr ""
 
@@ -888,11 +904,11 @@ msgstr ""
 msgid "Wrong AJAX Nonce"
 msgstr ""
 
-#: includes/ajax/class-forum.php:211
-#: includes/ajax/class-forum.php:245
-#: includes/ajax/class-forum.php:280
-#: includes/ajax/class-forum.php:310
-#: includes/ajax/class-forum.php:337
+#: includes/ajax/class-forum.php:212
+#: includes/ajax/class-forum.php:246
+#: includes/ajax/class-forum.php:281
+#: includes/ajax/class-forum.php:311
+#: includes/ajax/class-forum.php:338
 #: includes/ajax/class-reply.php:444
 #: includes/ajax/class-reply.php:562
 #: includes/ajax/class-reply.php:623
@@ -914,28 +930,28 @@ msgstr ""
 msgid "Invalid data"
 msgstr ""
 
-#: includes/ajax/class-forum.php:218
-#: includes/ajax/class-forum.php:252
-#: includes/ajax/class-forum.php:287
-#: includes/ajax/class-forum.php:317
-#: includes/ajax/class-forum.php:344
+#: includes/ajax/class-forum.php:219
+#: includes/ajax/class-forum.php:253
+#: includes/ajax/class-forum.php:288
+#: includes/ajax/class-forum.php:318
+#: includes/ajax/class-forum.php:345
 msgid "Forum ID is invalid"
 msgstr ""
 
-#: includes/ajax/class-forum.php:222
+#: includes/ajax/class-forum.php:223
 msgid "You do not have the ability to move this forum to trash"
 msgstr ""
 
-#: includes/ajax/class-forum.php:256
+#: includes/ajax/class-forum.php:257
 msgid "You do not have the ability to restore this forum"
 msgstr ""
 
-#: includes/ajax/class-forum.php:291
+#: includes/ajax/class-forum.php:292
 #: includes/ajax/class-topic.php:812
 msgid "You do not have the ability to delete this topic"
 msgstr ""
 
-#: includes/ajax/class-forum.php:298
+#: includes/ajax/class-forum.php:299
 msgid "Forum was deleted successfully."
 msgstr ""
 
@@ -991,6 +1007,7 @@ msgstr ""
 
 #. translators: %s is a reply creation delay
 #: includes/ajax/class-reply.php:483
+#, php-format
 msgid "You cannot leave replies faster than %s seconds"
 msgstr ""
 
@@ -1057,11 +1074,13 @@ msgstr ""
 
 #. translators: %s is an author display name
 #: includes/ajax/class-topic.php:84
+#, php-format
 msgid "Created by %s"
 msgstr ""
 
 #. translators: %s is a last replies author display name
 #: includes/ajax/class-topic.php:103
+#, php-format
 msgid "Last reply by %s"
 msgstr ""
 
@@ -1088,6 +1107,7 @@ msgstr ""
 
 #. translators: %s is a topic delay time
 #: includes/ajax/class-topic.php:452
+#, php-format
 msgid "You cannot create topics faster than %s seconds"
 msgstr ""
 
@@ -1138,12 +1158,12 @@ msgid "You do not have the ability to restore this topic from spam"
 msgstr ""
 
 #: includes/ajax/class-user.php:41
-#: includes/common/class-common.php:318
+#: includes/common/class-common.php:317
 msgid "Everyone"
 msgstr ""
 
 #: includes/ajax/class-user.php:46
-#: includes/common/class-common.php:315
+#: includes/common/class-common.php:314
 msgid "All"
 msgstr ""
 
@@ -1191,6 +1211,7 @@ msgstr ""
 
 #. translators: %s is a plugin name.
 #: includes/class-dependencies.php:75
+#, php-format
 msgid "Please check <strong>\"%s\"</strong> plugin's folder name. Correct folder name is <strong>\"forumwp\"</strong>"
 msgstr ""
 
@@ -1211,7 +1232,7 @@ msgid "Edit"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:145
-#: includes/common/class-common.php:1012
+#: includes/common/class-common.php:1010
 msgid "Edit Forum"
 msgstr ""
 
@@ -1262,7 +1283,7 @@ msgid "This is where you can add new forums."
 msgstr ""
 
 #: includes/class-fmwp-functions.php:186
-#: includes/common/class-common.php:982
+#: includes/common/class-common.php:980
 #: templates/archive-topic-header.php:26
 msgid "Topic"
 msgstr ""
@@ -1281,7 +1302,7 @@ msgid "Add New Topic"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:191
-#: includes/common/class-common.php:1024
+#: includes/common/class-common.php:1022
 msgid "Edit Topic"
 msgstr ""
 
@@ -1311,8 +1332,8 @@ msgid "No Topics found in trash"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:225
-#: includes/common/class-topic.php:1145
-#: includes/common/class-topic.php:1152
+#: includes/common/class-topic.php:1134
+#: includes/common/class-topic.php:1141
 #: templates/js/reply-row.php:117
 #: templates/js/reply-row.php:132
 #: templates/topic.php:287
@@ -1466,11 +1487,11 @@ msgstr ""
 msgid "No Topic Tags found"
 msgstr ""
 
-#: includes/class-fmwp-functions.php:612
+#: includes/class-fmwp-functions.php:625
 msgid "Home"
 msgstr ""
 
-#: includes/class-fmwp-functions.php:645
+#: includes/class-fmwp-functions.php:658
 #: templates/new-forum.php:47
 msgid "Categories"
 msgstr ""
@@ -1480,49 +1501,49 @@ msgstr ""
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#: includes/class-modules.php:38
+#: includes/class-modules.php:39
 msgid "Basic"
 msgstr ""
 
-#: includes/class-modules.php:41
+#: includes/class-modules.php:42
 msgid "Migration"
 msgstr ""
 
-#: includes/class-modules.php:42
+#: includes/class-modules.php:43
 msgid "Ability to migration forums, topics and replies from bbPress"
 msgstr ""
 
-#: includes/common/class-forum.php:40
+#: includes/common/class-forum.php:55
 msgid "Public"
 msgstr ""
 
-#: includes/common/class-forum.php:41
+#: includes/common/class-forum.php:56
 msgid "Private"
 msgstr ""
 
-#: includes/common/class-forum.php:42
+#: includes/common/class-forum.php:57
 msgid "Hidden"
 msgstr ""
 
-#: includes/common/class-forum.php:172
+#: includes/common/class-forum.php:173
 msgid "Unlock forum"
 msgstr ""
 
-#: includes/common/class-forum.php:179
+#: includes/common/class-forum.php:180
 msgid "Lock forum"
 msgstr ""
 
-#: includes/common/class-forum.php:189
-#: includes/common/class-reply.php:835
-#: includes/common/class-topic.php:590
+#: includes/common/class-forum.php:190
+#: includes/common/class-reply.php:833
+#: includes/common/class-topic.php:579
 msgid "Move to trash"
 msgstr ""
 
-#: includes/common/class-forum.php:205
+#: includes/common/class-forum.php:206
 msgid "Restore forum"
 msgstr ""
 
-#: includes/common/class-forum.php:214
+#: includes/common/class-forum.php:215
 msgid "Remove forum"
 msgstr ""
 
@@ -1533,94 +1554,96 @@ msgstr ""
 #. translators: %s template
 #: includes/common/class-mail.php:103
 #: includes/common/class-mail.php:221
+#, php-format
 msgid "<code>%s</code> does not exist."
 msgstr ""
 
 #. translators: %s is a topic title
 #. translators: %s is a topic title.
-#: includes/common/class-reply.php:406
+#: includes/common/class-reply.php:404
 #: modules/migration/class-init.php:909
+#, php-format
 msgid "Reply To: %s"
 msgstr ""
 
-#: includes/common/class-reply.php:749
-#: includes/common/class-topic.php:215
-#: includes/common/class-topic.php:516
+#: includes/common/class-reply.php:747
+#: includes/common/class-topic.php:67
+#: includes/common/class-topic.php:505
 #: blocks-src/fmwp-topics-list/src/index.js:76
 #: includes/blocks/fmwp-topics-list/src/index.js:1
 msgid "Pending"
 msgstr ""
 
-#: includes/common/class-reply.php:753
-#: includes/common/class-topic.php:511
+#: includes/common/class-reply.php:751
+#: includes/common/class-topic.php:500
 #: templates/js/forum-row.php:55
 msgid "Trashed"
 msgstr ""
 
-#: includes/common/class-reply.php:826
+#: includes/common/class-reply.php:824
 msgid "Edit reply"
 msgstr ""
 
-#: includes/common/class-reply.php:844
-#: includes/common/class-topic.php:599
+#: includes/common/class-reply.php:842
+#: includes/common/class-topic.php:588
 msgid "Mark as spam"
 msgstr ""
 
-#: includes/common/class-reply.php:853
-#: includes/common/class-topic.php:608
+#: includes/common/class-reply.php:851
+#: includes/common/class-topic.php:597
 msgid "Isn't spam"
 msgstr ""
 
-#: includes/common/class-reply.php:864
+#: includes/common/class-reply.php:862
 msgid "Report reply"
 msgstr ""
 
-#: includes/common/class-reply.php:871
+#: includes/common/class-reply.php:869
 msgid "Un-report reply"
 msgstr ""
 
-#: includes/common/class-reply.php:881
+#: includes/common/class-reply.php:879
 msgid "Clear reply's reports"
 msgstr ""
 
-#: includes/common/class-reply.php:891
+#: includes/common/class-reply.php:889
 msgid "Restore reply"
 msgstr ""
 
-#: includes/common/class-reply.php:900
+#: includes/common/class-reply.php:898
 msgid "Remove reply"
 msgstr ""
 
-#: includes/common/class-topic.php:214
+#: includes/common/class-topic.php:66
 msgid "Open"
 msgstr ""
 
-#: includes/common/class-topic.php:216
+#: includes/common/class-topic.php:68
 #: blocks-src/fmwp-topics-list/src/index.js:77
 #: includes/blocks/fmwp-topics-list/src/index.js:1
 msgid "Trash"
 msgstr ""
 
-#: includes/common/class-topic.php:222
+#: includes/common/class-topic.php:74
 msgid "Normal"
 msgstr ""
 
-#: includes/common/class-topic.php:226
-#: includes/common/class-topic.php:248
+#: includes/common/class-topic.php:78
+#: includes/common/class-topic.php:100
 msgid "Pinned"
 msgstr ""
 
-#: includes/common/class-topic.php:230
-#: includes/common/class-topic.php:252
+#: includes/common/class-topic.php:82
+#: includes/common/class-topic.php:104
 msgid "Announcement"
 msgstr ""
 
-#: includes/common/class-topic.php:234
-#: includes/common/class-topic.php:256
+#: includes/common/class-topic.php:86
+#: includes/common/class-topic.php:108
 msgid "Global"
 msgstr ""
 
-#: includes/common/class-topic.php:266
+#: includes/common/class-topic.php:118
 #: blocks-src/fmwp-forum/src/index.js:48
 #: blocks-src/fmwp-topics-list/src/index.js:101
 #: includes/blocks/fmwp-forum/src/index.js:1
@@ -1628,7 +1651,7 @@ msgstr ""
 msgid "Recently updated"
 msgstr ""
 
-#: includes/common/class-topic.php:267
+#: includes/common/class-topic.php:119
 #: blocks-src/fmwp-forum/src/index.js:49
 #: blocks-src/fmwp-topics-list/src/index.js:102
 #: includes/blocks/fmwp-forum/src/index.js:1
@@ -1636,47 +1659,47 @@ msgstr ""
 msgid "Most views"
 msgstr ""
 
-#: includes/common/class-topic.php:545
+#: includes/common/class-topic.php:534
 msgid "Edit topic"
 msgstr ""
 
-#: includes/common/class-topic.php:554
+#: includes/common/class-topic.php:543
 msgid "Pin topic"
 msgstr ""
 
-#: includes/common/class-topic.php:563
+#: includes/common/class-topic.php:552
 msgid "Unpin topic"
 msgstr ""
 
-#: includes/common/class-topic.php:572
+#: includes/common/class-topic.php:561
 msgid "Lock topic"
 msgstr ""
 
-#: includes/common/class-topic.php:581
+#: includes/common/class-topic.php:570
 msgid "Unlock topic"
 msgstr ""
 
-#: includes/common/class-topic.php:618
+#: includes/common/class-topic.php:607
 msgid "Report topic"
 msgstr ""
 
-#: includes/common/class-topic.php:625
+#: includes/common/class-topic.php:614
 msgid "Un-report topic"
 msgstr ""
 
-#: includes/common/class-topic.php:635
+#: includes/common/class-topic.php:624
 msgid "Clear topic's reports"
 msgstr ""
 
-#: includes/common/class-topic.php:651
+#: includes/common/class-topic.php:640
 msgid "Restore topic"
 msgstr ""
 
-#: includes/common/class-topic.php:660
+#: includes/common/class-topic.php:649
 msgid "Remove topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1152
+#: includes/common/class-topic.php:1141
 #: templates/js/reply-row.php:120
 #: templates/js/reply-row.php:135
 #: templates/topic.php:295
@@ -1684,7 +1707,7 @@ msgstr ""
 msgid "Login to reply to this topic"
 msgstr ""
 
-#: includes/common/class-topic.php:1156
+#: includes/common/class-topic.php:1145
 #: templates/topic.php:288
 #: templates/topic.php:291
 #: templates/topic.php:349
@@ -1782,11 +1805,13 @@ msgstr ""
 
 #. translators: %s is a forum category name
 #: includes/frontend/class-shortcodes.php:339
+#, php-format
 msgid "Forum Category: %s"
 msgstr ""
 
 #. translators: %s is a topic tag name
 #: includes/frontend/class-shortcodes.php:345
+#, php-format
 msgid "Topic Tag: %s"
 msgstr ""
 
@@ -1833,21 +1858,25 @@ msgstr ""
 
 #. translators: %1$d and %2$d are from-to migrated forums numbers.
 #: modules/migration/class-init.php:431
+#, php-format
 msgid "Forums from %1$d to %2$d are migrated"
 msgstr ""
 
 #. translators: %1$d and %2$d are from-to migrated topics numbers.
 #: modules/migration/class-init.php:595
+#, php-format
 msgid "Topics from %1$d to %2$d are migrated"
 msgstr ""
 
 #. translators: %1$d and %2$d are from-to migrated topic tabs numbers.
 #: modules/migration/class-init.php:749
+#, php-format
 msgid "Topic tags from %1$d to %2$d are migrated"
 msgstr ""
 
 #. translators: %1$d and %2$d are from-to migrated replies numbers.
 #: modules/migration/class-init.php:817
+#, php-format
 msgid "Replies from %1$d to %2$d are migrated"
 msgstr ""
 
@@ -1911,6 +1940,7 @@ msgstr ""
 
 #. translators: %s is the class attribute
 #: templates/forum.php:70
+#, php-format
 msgid "Please <a href=\"#\" class=\"%s\" title=\"Login to view\" data-fmwp_popup_title=\"Login to view forum\">login</a> to view this forum"
 msgstr ""
 
@@ -2088,6 +2118,7 @@ msgstr ""
 #: templates/profile/main-mobile.php:49
 #: templates/profile/main.php:85
 #: templates/user-card.php:66
+#, php-format
 msgid "%s topic"
 msgid_plural "%s topics"
 msgstr[0] ""
@@ -2097,6 +2128,7 @@ msgstr[1] ""
 #: templates/profile/main-mobile.php:56
 #: templates/profile/main.php:92
 #: templates/user-card.php:75
+#, php-format
 msgid "%s reply"
 msgid_plural "%s replies"
 msgstr[0] ""
@@ -2105,6 +2137,7 @@ msgstr[1] ""
 #. translators: %s is a user registration date
 #: templates/profile/main-mobile.php:64
 #: templates/profile/main.php:100
+#, php-format
 msgid "Joined: %s"
 msgstr ""
 
@@ -2136,6 +2169,7 @@ msgstr ""
 
 #. translators: %s is a topic title
 #: templates/reply-popup.php:52
+#, php-format
 msgid "Replying to: \"%s\""
 msgstr ""
 
@@ -2169,11 +2203,13 @@ msgstr ""
 
 #. translators: %s is the class attribute
 #: templates/topic.php:124
+#, php-format
 msgid "Please <a href=\"#\" class=\"%s\" title=\"Login to view\" data-fmwp_popup_title=\"Login to view topic\">login</a> to view this topic"
 msgstr ""
 
 #. translators: %s is a total replies count
 #: templates/topic.php:160
+#, php-format
 msgid "<span id=\"fmwp-replies-total\">%s</span> reply"
 msgid_plural "<span id=\"fmwp-replies-total\">%s</span> replies"
 msgstr[0] ""
@@ -2181,6 +2217,7 @@ msgstr[1] ""
 
 #. translators: %s is a total topics count
 #: templates/topic.php:170
+#, php-format
 msgid "<span id=\"fmwp-views-total\">%s</span> view"
 msgid_plural "<span id=\"fmwp-views-total\">%s</span> views"
 msgstr[0] ""
@@ -2188,6 +2225,7 @@ msgstr[1] ""
 
 #. translators: %s is the user display name.
 #: templates/topic.php:221
+#, php-format
 msgid "%s Profile"
 msgstr ""
 
