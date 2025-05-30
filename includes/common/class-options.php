@@ -17,7 +17,7 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		/**
 		 * @var array
 		 */
-		private $options = array();
+		private $options;
 
 		/**
 		 * @var array
@@ -28,21 +28,14 @@ if ( ! class_exists( 'fmwp\common\Options' ) ) {
 		 * Options constructor.
 		 */
 		public function __construct() {
-			$this->init();
-			$this->init_pages();
+			$this->options = get_option( 'fmwp_options', array() ); // Force setting options variable here for getting them everywhere even on early hooks.
+			add_action( 'forumwp_init', array( $this, 'init_variables' ), 0 );
 		}
 
 		/**
 		 * Set variables
 		 */
-		public function init() {
-			$this->options = get_option( 'fmwp_options', array() );
-		}
-
-		/**
-		 * Set variables
-		 */
-		public function init_pages() {
+		public function init_variables() {
 			$core_pages = array_keys( FMWP()->config()->get( 'core_pages' ) );
 			if ( ! empty( $core_pages ) ) {
 				foreach ( $core_pages as $page_key ) {

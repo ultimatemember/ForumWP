@@ -25,7 +25,8 @@ if ( ! class_exists( 'fmwp\Modules' ) ) {
 		 * Modules constructor.
 		 */
 		public function __construct() {
-			add_action( 'forumwp_loaded', array( &$this, 'predefined_modules' ), 0 );
+			// Register modules here on the early priority and then loading them on the `0` priority in common class.
+			add_action( 'forumwp_init', array( &$this, 'predefined_modules' ), -1 );
 		}
 
 		/**
