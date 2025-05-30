@@ -61,14 +61,13 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.4: June xx, 2025 =
+= 2.1.4: June 04, 2025 =
 
-* Fixed: Loading textdomain for compatibility with WordPress 6.7
+* Added: Action hooks 'fmwp_change_template_part', 'fmwp_before_user_topics_shortcode', 'fmwp_before_user_replies_shortcode' for 3rd-party integrations.
+* Fixed: Loading textdomain for compatibility with WordPress 6.7 and 6.8.
 
 * Templates required update:
   - js/forum-row.php
-
-**Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade**
 
 = 2.1.3: December 09, 2024 =
 
