@@ -31,7 +31,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			add_action( 'forumwp_init', array( &$this, 'init_variables' ), 9 );
 
 			add_action( 'save_post_fmwp_reply', array( &$this, 'save_post' ), 999997, 3 );
-			add_action( 'init', array( &$this, 'init_statuses' ), 10 );
 
 			add_filter( 'posts_where', array( &$this, 'filter_pending_for_author' ), 10, 2 );
 			add_filter( 'post_type_link', array( &$this, 'change_link' ), 10, 2 );
@@ -39,6 +38,26 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			add_filter( 'the_posts', array( &$this, 'filter_visible_replies' ), 99 );
 
 			add_action( 'transition_post_status', array( &$this, 'trash' ), 10, 3 );
+		}
+
+		/**
+		 * Initialize variables for the forum replies.
+		 */
+		public function init_variables() {
+			// Set soring types.
+			$this->sort_by = apply_filters(
+				'fmwp_replies_sorting',
+				array(
+					'date_asc'  => __( 'Oldest to Newest', 'forumwp' ),
+					'date_desc' => __( 'Newest to Oldest', 'forumwp' ),
+				)
+			);
+			// Set statuses.
+			$this->post_status = array( 'publish' );
+			if ( is_user_logged_in() ) {
+				$this->post_status[] = 'pending';
+				$this->post_status[] = 'trash';
+			}
 		}
 
 		/**
@@ -110,16 +129,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 				}
 			}
 			return $where;
-		}
-
-		public function init_variables() {
-			$this->sort_by = apply_filters(
-				'fmwp_replies_sorting',
-				array(
-					'date_asc'  => __( 'Oldest to Newest', 'forumwp' ),
-					'date_desc' => __( 'Newest to Oldest', 'forumwp' ),
-				)
-			);
 		}
 
 		/**
@@ -237,17 +246,6 @@ if ( ! class_exists( 'fmwp\common\Reply' ) ) {
 			}
 
 			return $spam;
-		}
-
-		/**
-		 * Set statuses
-		 */
-		public function init_statuses() {
-			$this->post_status = array( 'publish' );
-			if ( is_user_logged_in() ) {
-				$this->post_status[] = 'pending';
-				$this->post_status[] = 'trash';
-			}
 		}
 
 		/**

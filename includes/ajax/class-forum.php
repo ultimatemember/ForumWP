@@ -91,6 +91,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				'latest_topic_url' => $last_topic_url,
 				'is_locked'        => FMWP()->common()->forum()->is_locked( $forum->ID ),
 				'is_trashed'       => FMWP()->common()->forum()->is_trashed( $forum->ID ),
+				'extra_classes'    => '',
 			);
 
 			if ( FMWP()->options()->get( 'forum_categories' ) ) {

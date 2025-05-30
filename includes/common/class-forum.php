@@ -36,13 +36,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		 * Forum constructor.
 		 */
 		public function __construct() {
-			$this->visibilities = array(
-				'public'  => __( 'Public', 'forumwp' ),
-				'private' => __( 'Private', 'forumwp' ),
-				'hidden'  => __( 'Hidden', 'forumwp' ),
-			);
-
-			add_action( 'init', array( &$this, 'init_statuses' ) );
+			add_action( 'forumwp_init', array( &$this, 'init_variables' ), 9 );
 
 			add_action( 'save_post_fmwp_forum', array( &$this, 'save_post' ), 999997 );
 
@@ -50,6 +44,28 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			add_filter( 'posts_where', array( &$this, 'filter_trashed_for_author' ), 10, 2 );
 
 			add_action( 'transition_post_status', array( &$this, 'trash' ), 10, 3 );
+		}
+
+		/**
+		 * Initialize variables for the class.
+		 */
+		public function init_variables() {
+			// Set visibilities.
+			$this->visibilities = array(
+				'public'  => __( 'Public', 'forumwp' ),
+				'private' => __( 'Private', 'forumwp' ),
+				'hidden'  => __( 'Hidden', 'forumwp' ),
+			);
+
+			// Set statuses.
+			$this->post_status = array( 'publish' );
+			if ( is_user_logged_in() ) {
+				$this->post_status[] = 'trash'; // will be visible for trash author or `manage_fmwp_forums_all`. See `$this->filter_trashed_for_author()`.
+				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
+					$this->post_status[] = 'private';
+					$this->post_status[] = 'pending';
+				}
+			}
 		}
 
 		/**
@@ -128,21 +144,6 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 
 			if ( $upgrade_last_update ) {
 				update_post_meta( $post_ID, 'fmwp_last_update', time() );
-			}
-		}
-
-		/**
-		 * Set statuses
-		 */
-		public function init_statuses() {
-			$this->post_status = array( 'publish' );
-
-			if ( is_user_logged_in() ) {
-				$this->post_status[] = 'trash'; // will be visible for trash author or `manage_fmwp_forums_all`. See `$this->filter_trashed_for_author()`.
-				if ( current_user_can( 'manage_fmwp_forums_all' ) ) {
-					$this->post_status[] = 'private';
-					$this->post_status[] = 'pending';
-				}
 			}
 		}
 

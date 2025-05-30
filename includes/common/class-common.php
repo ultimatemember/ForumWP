@@ -28,10 +28,9 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			//run hook for extensions init
 			add_action( 'plugins_loaded', array( &$this, 'on_plugins_loaded' ), -19 );
 
-			// loading modules when forumwp is loaded
-			add_action( 'forumwp_loaded', array( FMWP()->modules(), 'load_modules' ), 1 );
-
 			add_action( 'init', array( $this, 'init' ), 0 );
+			// loading modules when forumwp is loaded
+			add_action( 'forumwp_init', array( FMWP()->modules(), 'load_modules' ), 0 );
 
 			add_action( 'admin_bar_menu', array( &$this, 'toolbar_links' ), 999 );
 			add_action( 'admin_bar_menu', array( &$this, 'new_cpt_links' ), 999 );
@@ -547,7 +546,6 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 		public function on_plugins_loaded() {
 			do_action( 'forumwp_loaded' );
 		}
-
 
 		/**
 		 *

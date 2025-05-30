@@ -53,16 +53,73 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			add_filter( 'posts_where', array( &$this, 'filter_pending_for_author' ), 10, 2 );
 
-			add_action( 'init', array( &$this, 'init_statuses' ), 10 );
-
 			add_action( 'transition_post_status', array( &$this, 'trash' ), 10, 3 );
 		}
 
-
 		/**
-		 * Set statuses
+		 * Initializes variables including statuses, types, status markers, and sorting criteria.
 		 */
-		public function init_statuses() {
+		public function init_variables() {
+			$this->statuses = apply_filters(
+				'fmwp_topic_statuses',
+				array(
+					'publish' => __( 'Open', 'forumwp' ),
+					'pending' => __( 'Pending', 'forumwp' ),
+					'trash'   => __( 'Trash', 'forumwp' ),
+				)
+			);
+
+			$this->types = array(
+				'normal'       => array(
+					'title' => __( 'Normal', 'forumwp' ),
+					'order' => 4,
+				),
+				'pinned'       => array(
+					'title' => __( 'Pinned', 'forumwp' ),
+					'order' => 2,
+				),
+				'announcement' => array(
+					'title' => __( 'Announcement', 'forumwp' ),
+					'order' => 3,
+				),
+				'global'       => array(
+					'title' => __( 'Global', 'forumwp' ),
+					'order' => 1,
+				),
+			);
+
+			$this->status_markers = apply_filters(
+				'fmwp_topic_status_markers',
+				array(
+					'fmwp-topic-locked-marker'       => array(
+						'icon'  => 'fas fa-lock',
+						'title' => __( 'Locked', 'forumwp' ),
+					),
+					'fmwp-topic-pinned-marker'       => array(
+						'icon'  => 'fas fa-thumbtack',
+						'title' => __( 'Pinned', 'forumwp' ),
+					),
+					'fmwp-topic-announcement-marker' => array(
+						'icon'  => 'fas fa-bullhorn',
+						'title' => __( 'Announcement', 'forumwp' ),
+					),
+					'fmwp-topic-global-marker'       => array(
+						'icon'  => 'fas fa-globe-americas',
+						'title' => __( 'Global', 'forumwp' ),
+					),
+				)
+			);
+
+			$this->sort_by = apply_filters(
+				'fmwp_topics_sorting',
+				array(
+					'date_asc'    => __( 'Oldest to Newest', 'forumwp' ),
+					'date_desc'   => __( 'Newest to Oldest', 'forumwp' ),
+					'update_desc' => __( 'Recently updated', 'forumwp' ),
+					'views_desc'  => __( 'Most views', 'forumwp' ),
+				)
+			);
+			// Set statuses.
 			$this->post_status = array( 'publish' );
 			if ( is_user_logged_in() ) {
 				$this->post_status[] = 'trash';
@@ -72,7 +129,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 			}
 		}
-
 
 		/**
 		 * @param $where
@@ -99,7 +155,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 
 			return $where;
 		}
-
 
 		/**
 		 * Make invisible topics from trashed forums
@@ -201,72 +256,6 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			}
 
 			return $spam;
-		}
-
-
-		/**
-		 *
-		 */
-		public function init_variables() {
-			$this->statuses = apply_filters(
-				'fmwp_topic_statuses',
-				array(
-					'publish' => __( 'Open', 'forumwp' ),
-					'pending' => __( 'Pending', 'forumwp' ),
-					'trash'   => __( 'Trash', 'forumwp' ),
-				)
-			);
-
-			$this->types = array(
-				'normal'       => array(
-					'title' => __( 'Normal', 'forumwp' ),
-					'order' => 4,
-				),
-				'pinned'       => array(
-					'title' => __( 'Pinned', 'forumwp' ),
-					'order' => 2,
-				),
-				'announcement' => array(
-					'title' => __( 'Announcement', 'forumwp' ),
-					'order' => 3,
-				),
-				'global'       => array(
-					'title' => __( 'Global', 'forumwp' ),
-					'order' => 1,
-				),
-			);
-
-			$this->status_markers = apply_filters(
-				'fmwp_topic_status_markers',
-				array(
-					'fmwp-topic-locked-marker'       => array(
-						'icon'  => 'fas fa-lock',
-						'title' => __( 'Locked', 'forumwp' ),
-					),
-					'fmwp-topic-pinned-marker'       => array(
-						'icon'  => 'fas fa-thumbtack',
-						'title' => __( 'Pinned', 'forumwp' ),
-					),
-					'fmwp-topic-announcement-marker' => array(
-						'icon'  => 'fas fa-bullhorn',
-						'title' => __( 'Announcement', 'forumwp' ),
-					),
-					'fmwp-topic-global-marker'       => array(
-						'icon'  => 'fas fa-globe-americas',
-						'title' => __( 'Global', 'forumwp' ),
-					),
-				)
-			);
-
-			$this->sort_by = apply_filters(
-				'fmwp_topics_sorting',
-				array(
-					'date_asc'    => __( 'Oldest to Newest', 'forumwp' ),
-					'date_desc'   => __( 'Newest to Oldest', 'forumwp' ),
-					'update_desc' => __( 'Recently updated', 'forumwp' ),
-					'views_desc'  => __( 'Most views', 'forumwp' ),
-				)
-			);
 		}
 
 		/**

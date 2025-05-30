@@ -5,8 +5,8 @@ Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.5
-Tested up to: 6.7
-Stable tag: 2.1.3
+Tested up to: 6.8
+Stable tag: 2.1.4
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -60,6 +60,14 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 14. Screenshot 14
 
 == Changelog ==
+
+= 2.1.4: June 04, 2025 =
+
+* Added: Action hooks 'fmwp_change_template_part', 'fmwp_before_user_topics_shortcode', 'fmwp_before_user_replies_shortcode' for 3rd-party integrations.
+* Fixed: Loading textdomain for compatibility with WordPress 6.7 and 6.8.
+
+* Templates required update:
+  - js/forum-row.php
 
 = 2.1.3: December 09, 2024 =
 

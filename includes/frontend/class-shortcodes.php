@@ -618,10 +618,10 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			if ( ! is_user_logged_in() ) {
 				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
 			} elseif ( FMWP()->user()->can_create_topic( $args['id'] ) ) {
-					// pre-init ajax loader styles
-					FMWP()->ajax_loader_styles( 25 );
+				// pre-init ajax loader styles
+				FMWP()->ajax_loader_styles( 25 );
 
-					add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
+				add_action( 'wp_footer', array( &$this, 'topic_popup' ), -1 );
 			}
 
 			ob_start();
@@ -966,6 +966,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$args = shortcode_atts( $default_args, $args );
 
+			/**
+			 * Fires before render User Topics List shortcode.
+			 *
+			 * @since 2.1.4
+			 * @hook fmwp_before_user_topics_shortcode
+			 *
+			 * @param {array} $args Arguments passed into shortcode.
+			 */
+			do_action( 'fmwp_before_user_topics_shortcode', $args );
+
 			ob_start();
 
 			FMWP()->get_template_part( 'user/topics', $args );
@@ -992,6 +1002,16 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 			do_action( 'fmwp_on_user_reply_shortcode_init' );
 
 			$args = shortcode_atts( $default_args, $args );
+
+			/**
+			 * Fires before render User Replies List shortcode.
+			 *
+			 * @since 2.1.4
+			 * @hook fmwp_before_user_replies_shortcode
+			 *
+			 * @param {array} $args Arguments passed into shortcode.
+			 */
+			do_action( 'fmwp_before_user_replies_shortcode', $args );
 
 			ob_start();
 
