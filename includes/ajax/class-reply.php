@@ -49,10 +49,6 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 
 			$dropdown_actions = FMWP()->common()->reply()->actions_list( $reply );
 
-			$author_url = FMWP()->user()->get_profile_link( $author->ID );
-
-			$slug = FMWP()->user()->maybe_get_slug( $author->ID );
-
 			$beauty_date = '';
 			if ( ! FMWP()->common()->reply()->is_pending( $reply->ID ) ) {
 				$beauty_date = ( ! empty( $reply->post_modified_gmt ) && '0000-00-00 00:00:00' !== $reply->post_modified_gmt ) ? human_time_diff( strtotime( $reply->post_modified_gmt ) ) : '';
@@ -68,9 +64,9 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'post_parent'      => $reply->post_parent,
 				'content'          => nl2br( $reply->post_content ),
 				'permalink'        => FMWP()->common()->reply()->get_link( $reply->ID ),
-				'author'           => FMWP()->user()->display_name( $author ),
-				'author_url'       => $author_url,
-				'author_avatar'    => FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ),
+				'author'           => $author ? FMWP()->user()->display_name( $author ) : '',
+				'author_url'       => $author ? FMWP()->user()->get_profile_link( $author->ID ) : '',
+				'author_avatar'    => $author ? FMWP()->user()->get_avatar( $author->ID, 'inline', 60 ) : '',
 				'date'             => $date,
 				'beauty_date'      => $beauty_date,
 				'has_children'     => ( $total_child > 0 ),
@@ -79,13 +75,13 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 				'answers'          => $child,
 				'more_answers'     => count( $child ) > 2,
 				'total_replies'    => $total_child,
-				'mention'          => '@' . $slug,
+				'mention'          => $author ? '@' . FMWP()->user()->maybe_get_slug( $author->ID ) : '',
 				'is_trashed'       => FMWP()->common()->reply()->is_trashed( $reply->ID ),
 				'can_edit'         => $can_edit,
 				'author_tags'      => FMWP()->common()->reply()->get_author_tags( $reply ),
-				'author_card'      => FMWP()->user()->generate_card( $author->ID ),
+				'author_card'      => $author ? FMWP()->user()->generate_card( $author->ID ) : '',
 				'is_locked'        => FMWP()->common()->reply()->is_locked( $reply ),
-				'is_author'        => ( is_user_logged_in() && get_current_user_id() === $author->ID ),
+				'is_author'        => is_user_logged_in() && $author && get_current_user_id() === $author->ID,
 				'dropdown_actions' => $dropdown_actions,
 				'can_actions'      => count( $dropdown_actions ),
 				'is_subsub'        => FMWP()->common()->reply()->is_subsub( $reply ),
