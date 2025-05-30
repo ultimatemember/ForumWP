@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-30T11:32:55+00:00\n"
+"POT-Creation-Date: 2025-05-30T14:15:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: forumwp\n"
@@ -909,13 +909,13 @@ msgstr ""
 #: includes/ajax/class-forum.php:281
 #: includes/ajax/class-forum.php:311
 #: includes/ajax/class-forum.php:338
-#: includes/ajax/class-reply.php:444
-#: includes/ajax/class-reply.php:562
-#: includes/ajax/class-reply.php:623
-#: includes/ajax/class-reply.php:659
-#: includes/ajax/class-reply.php:696
-#: includes/ajax/class-reply.php:806
-#: includes/ajax/class-reply.php:840
+#: includes/ajax/class-reply.php:440
+#: includes/ajax/class-reply.php:558
+#: includes/ajax/class-reply.php:619
+#: includes/ajax/class-reply.php:655
+#: includes/ajax/class-reply.php:692
+#: includes/ajax/class-reply.php:802
+#: includes/ajax/class-reply.php:836
 #: includes/ajax/class-topic.php:495
 #: includes/ajax/class-topic.php:616
 #: includes/ajax/class-topic.php:645
@@ -977,96 +977,96 @@ msgstr ""
 msgid "Invalid User"
 msgstr ""
 
-#: includes/ajax/class-reply.php:351
-#: includes/ajax/class-reply.php:357
-#: includes/ajax/class-reply.php:531
+#: includes/ajax/class-reply.php:347
+#: includes/ajax/class-reply.php:353
+#: includes/ajax/class-reply.php:527
 msgid "Invalid reply"
 msgstr ""
 
-#: includes/ajax/class-reply.php:451
+#: includes/ajax/class-reply.php:447
 #: includes/ajax/class-topic.php:906
 #: includes/ajax/class-topic.php:934
 #: includes/ajax/class-topic.php:962
 msgid "Empty Topic ID"
 msgstr ""
 
-#: includes/ajax/class-reply.php:457
+#: includes/ajax/class-reply.php:453
 msgid "You haven't capabilities to make this action"
 msgstr ""
 
-#: includes/ajax/class-reply.php:464
+#: includes/ajax/class-reply.php:460
 msgid "Empty or Invalid Topic ID."
 msgstr ""
 
-#: includes/ajax/class-reply.php:471
-#: includes/ajax/class-reply.php:582
+#: includes/ajax/class-reply.php:467
+#: includes/ajax/class-reply.php:578
 #: includes/ajax/class-topic.php:440
 #: includes/ajax/class-topic.php:523
 msgid "Content is required"
 msgstr ""
 
 #. translators: %s is a reply creation delay
-#: includes/ajax/class-reply.php:483
+#: includes/ajax/class-reply.php:479
 #, php-format
 msgid "You cannot leave replies faster than %s seconds"
 msgstr ""
 
-#: includes/ajax/class-reply.php:525
+#: includes/ajax/class-reply.php:521
 msgid "Invalid reply ID"
 msgstr ""
 
-#: includes/ajax/class-reply.php:535
-#: includes/ajax/class-reply.php:575
+#: includes/ajax/class-reply.php:531
+#: includes/ajax/class-reply.php:571
 msgid "You do not have the ability to edit this reply"
 msgstr ""
 
-#: includes/ajax/class-reply.php:569
-#: includes/ajax/class-reply.php:630
-#: includes/ajax/class-reply.php:666
-#: includes/ajax/class-reply.php:703
-#: includes/ajax/class-reply.php:813
-#: includes/ajax/class-reply.php:847
+#: includes/ajax/class-reply.php:565
+#: includes/ajax/class-reply.php:626
+#: includes/ajax/class-reply.php:662
+#: includes/ajax/class-reply.php:699
+#: includes/ajax/class-reply.php:809
+#: includes/ajax/class-reply.php:843
 msgid "Reply ID is invalid"
 msgstr ""
 
-#: includes/ajax/class-reply.php:604
+#: includes/ajax/class-reply.php:600
 #: includes/ajax/class-topic.php:552
 msgid "Something is wrong with the data"
 msgstr ""
 
-#: includes/ajax/class-reply.php:634
+#: includes/ajax/class-reply.php:630
 msgid "You do not have the ability to move this reply to trash"
 msgstr ""
 
-#: includes/ajax/class-reply.php:670
+#: includes/ajax/class-reply.php:666
 msgid "You do not have the ability to restore this reply"
 msgstr ""
 
-#: includes/ajax/class-reply.php:707
+#: includes/ajax/class-reply.php:703
 msgid "You do not have the ability to delete this reply"
 msgstr ""
 
-#: includes/ajax/class-reply.php:817
+#: includes/ajax/class-reply.php:813
 msgid "You do not have the ability to mark this reply as spam"
 msgstr ""
 
-#: includes/ajax/class-reply.php:851
+#: includes/ajax/class-reply.php:847
 msgid "You do not have the ability to restore this reply from spam"
 msgstr ""
 
-#: includes/ajax/class-reply.php:874
-#: includes/ajax/class-reply.php:902
-#: includes/ajax/class-reply.php:929
+#: includes/ajax/class-reply.php:870
+#: includes/ajax/class-reply.php:898
+#: includes/ajax/class-reply.php:925
 msgid "Empty Reply ID"
 msgstr ""
 
-#: includes/ajax/class-reply.php:882
+#: includes/ajax/class-reply.php:878
 #: includes/ajax/class-topic.php:921
 msgid "Something wrong with reports"
 msgstr ""
 
-#: includes/ajax/class-reply.php:909
-#: includes/ajax/class-reply.php:944
+#: includes/ajax/class-reply.php:905
+#: includes/ajax/class-reply.php:940
 #: includes/ajax/class-topic.php:949
 #: includes/ajax/class-topic.php:977
 msgid "Security Issue"
