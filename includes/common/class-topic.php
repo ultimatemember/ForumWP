@@ -1227,5 +1227,34 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 				}
 			}
 		}
+
+		public function is_reply_popup_visible( $topic_id ) {
+			if ( ! is_user_logged_in() ) {
+				return false;
+			}
+
+			$can_create = FMWP()->user()->can_reply( $topic_id );
+			if ( $can_create ) {
+				return true;
+			}
+
+			$replies = get_posts(
+				array(
+					'post_type'      => 'fmwp_reply',
+					'posts_per_page' => -1,
+					'meta_query'     => array(
+						'key'   => 'fmwp_topic',
+						'value' => $topic_id,
+					),
+				)
+			);
+			foreach ( $replies as $reply ) {
+				if ( FMWP()->user()->can_edit_reply( get_current_user_id(), $reply ) ) {
+					return true;
+				}
+			}
+
+			return false;
+		}
 	}
 }
