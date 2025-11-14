@@ -331,7 +331,7 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 
 			$placeholder_attr = ' data-placeholder="' . esc_attr__( 'Select Icon', 'forumwp' ) . '" ';
 
-			return "<select $id_attr $name_attr $class_attr $data_attr $value_attr $placeholder_attr></select>";
+			return "<input type='hidden' $name_attr value='' /><select $id_attr $name_attr $class_attr $data_attr $value_attr $placeholder_attr></select>";
 		}
 
 		/**
