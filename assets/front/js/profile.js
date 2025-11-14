@@ -113,19 +113,18 @@ jQuery( document ).ready( function($) {
 			return;
 		}
 
-		window.history.pushState("string", "fmwp-profile-tab",  $(this).attr('href') );
-
 		var profile_wrapper = $(this).parents('.fmwp-profile-wrapper');
-		var user_id = profile_wrapper.data('user_id');
-		var active_tab;
 
-		var is_mobile = false;
-		if ( $(this).parents( '.fmwp.fmwp-ui-xs' ).length ) {
-			is_mobile = true;
+		let isBusy = profile_wrapper.data('busy');
+		if ( isBusy ) {
+			return;
 		}
 
-		var tabs_list = $(this).parents('ul');
+		window.history.pushState("string", "fmwp-profile-tab",  $(this).attr('href') );
 
+		var user_id = profile_wrapper.data('user_id');
+		var active_tab;
+		var tabs_list = $(this).parents('ul');
 		tabs_list.find( 'li' ).removeClass('fmwp-active-tab');
 		$(this).parents( 'li' ).addClass('fmwp-active-tab');
 
@@ -136,7 +135,6 @@ jQuery( document ).ready( function($) {
 		} else {
 			$(this).parents( '.fmwp-profile-tab-content' ).attr( 'data-active_subtab', $(this).data('tab') );
 		}
-
 
 		if ( is_tab ) {
 
@@ -164,7 +162,7 @@ jQuery( document ).ready( function($) {
 				if ( ! insert_to.find( '.fmwp-profile-' + active_tab + '-content' ).length ) {
 
 					fmwp_profile_show_loader( insert_to );
-
+					profile_wrapper.data('busy',true);
 					wp.ajax.send( 'fmwp_profile_get_content', {
 						data: {
 							tab: active_tab,
@@ -188,7 +186,7 @@ jQuery( document ).ready( function($) {
                             fmwp_responsive();
 
 							fmwp_profile_hide_loader( insert_to );
-
+							profile_wrapper.data('busy',false);
 							insert_to.trigger( 'fmwp_profile_tab_loaded', {tab:active_tab, user_id: user_id} );
 						},
 						error: function( data ) {
@@ -199,6 +197,7 @@ jQuery( document ).ready( function($) {
 							});
 
 							fmwp_profile_hide_loader( insert_to );
+							profile_wrapper.data('busy',false);
 						}
 					});
 				}
@@ -223,9 +222,15 @@ jQuery( document ).ready( function($) {
 			return;
 		}
 
+		var profile_wrapper = $(this).parents('.fmwp-profile-wrapper');
+
+		let isBusy = profile_wrapper.data('busy');
+		if ( isBusy ) {
+			return;
+		}
+
 		window.history.pushState("string", "fmwp-profile-tab",  $(this).attr('href') );
 
-		var profile_wrapper = $(this).parents('.fmwp-profile-wrapper');
 		var user_id = profile_wrapper.data('user_id');
 		var active_tab = $(this).data('tab');
 
@@ -282,6 +287,7 @@ jQuery( document ).ready( function($) {
 			$( '.fmwp-profile-scroll-content' ).animate({ scrollLeft: position } );
 
 			if ( insert_to.find( '.fmwp-profile-' + active_tab + '-content' ).hasClass('fmwp-profile-blank-content') ) {
+				profile_wrapper.data('busy',true);
 				wp.ajax.send( 'fmwp_profile_get_content', {
 					data: {
 						tab: active_tab,
@@ -307,6 +313,7 @@ jQuery( document ).ready( function($) {
                         fmwp_responsive();
 
 						fmwp_profile_hide_loader( insert_to );
+						profile_wrapper.data('busy',false);
 					},
 					error: function( data ) {
 						console.log( data );
@@ -314,6 +321,7 @@ jQuery( document ).ready( function($) {
 							message: data,
 							type: 'error'
 						});
+						profile_wrapper.data('busy',false);
 					}
 				});
 			}
@@ -350,6 +358,9 @@ function fmwp_profile_replies( obj, args ) {
 	obj.find( '.fmwp-ajax-loading' ).show();
 	fmwp_profile.replies.loading = true;
 
+	let $profileWrapper = obj.parents('.fmwp-profile-wrapper');
+	$profileWrapper.data('busy', true);
+
 	if ( args.page === 1 ) {
 		obj.find('.fmwp-replies-wrapper').html('');
 	}
@@ -385,7 +396,7 @@ function fmwp_profile_replies( obj, args ) {
 				fmwp_profile.replies.page = parseInt( args.page ) + 1;
 			}
 			fmwp_profile.replies.loading = false;
-
+			$profileWrapper.data('busy', false);
 			fmwp_responsive();
 			wp.hooks.doAction( 'fmwp_profile_load_finish' );
 		},
@@ -397,6 +408,7 @@ function fmwp_profile_replies( obj, args ) {
 				type: 'error'
 			});
 			fmwp_profile.replies.loading = false;
+			$profileWrapper.data('busy', false);
 		}
 	});
 }
@@ -411,6 +423,9 @@ function fmwp_profile_replies( obj, args ) {
 function fmwp_profile_topics( obj, args ) {
 	fmwp_profile.topics.loading = true;
 	obj.find( '.fmwp-ajax-loading' ).show();
+
+	let $profileWrapper = obj.parents('.fmwp-profile-wrapper');
+	$profileWrapper.data('busy', true);
 
 	if ( args.page === 1 ) {
 		obj.find('.fmwp-topics-wrapper').html('');
@@ -448,7 +463,7 @@ function fmwp_profile_topics( obj, args ) {
 			}
 
 			fmwp_profile.topics.loading = false;
-
+			$profileWrapper.data('busy', false);
 			fmwp_responsive();
 			wp.hooks.doAction( 'fmwp_profile_load_finish' );
 		},
@@ -460,6 +475,7 @@ function fmwp_profile_topics( obj, args ) {
 				type: 'error'
 			});
 			fmwp_profile.topics.loading = false;
+			$profileWrapper.data('busy', true);
 		}
 	});
 }
