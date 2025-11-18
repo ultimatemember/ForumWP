@@ -31,6 +31,7 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_action( 'init', array( $this, 'init' ), 0 );
 			// loading modules when forumwp is loaded
 			add_action( 'forumwp_init', array( FMWP()->modules(), 'load_modules' ), 0 );
+			add_action( 'forumwp_init', array( $this, 'set_variables_init' ), 1 );
 
 			add_action( 'admin_bar_menu', array( &$this, 'toolbar_links' ), 999 );
 			add_action( 'admin_bar_menu', array( &$this, 'new_cpt_links' ), 999 );
@@ -572,10 +573,15 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 				FMWP()->is_permalinks = true;
 			}
 
-			$this->mail()->paths = apply_filters( 'fmwp_email_templates_extends', array() );
-
 			FMWP()->templates_path  = FMWP_PATH . 'templates' . DIRECTORY_SEPARATOR;
 			FMWP()->theme_templates = get_stylesheet_directory() . DIRECTORY_SEPARATOR . 'forumwp' . DIRECTORY_SEPARATOR;
+		}
+
+		/**
+		 * @used-by Common::init()
+		 */
+		public function set_variables_init() {
+			$this->mail()->paths = apply_filters( 'fmwp_email_templates_extends', array() );
 		}
 
 		/**
