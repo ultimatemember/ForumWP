@@ -73,6 +73,8 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Fixed: Forum Icon select dropdown in wp-admin.
 * Fixed: Small PHP notices and warnings.
 
+* Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade.
+
 = 2.1.4: June 04, 2025 =
 
 * Added: Action hooks 'fmwp_change_template_part', 'fmwp_before_user_topics_shortcode', 'fmwp_before_user_replies_shortcode' for 3rd-party integrations.
