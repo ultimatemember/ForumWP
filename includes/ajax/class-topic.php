@@ -623,6 +623,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
 			}
 
+			if ( ! FMWP()->user()->can_pin_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You do not have the ability to pin this topic', 'forumwp' ) );
+			}
+
 			FMWP()->common()->topic()->pin( $topic );
 
 			$topic = get_post( $topic_id );
@@ -650,6 +654,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			if ( empty( $topic ) || is_wp_error( $topic ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_unpin_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You do not have the ability to unpin this topic', 'forumwp' ) );
 			}
 
 			FMWP()->common()->topic()->unpin( $topic );
@@ -681,6 +689,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
 			}
 
+			if ( ! FMWP()->user()->can_lock_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You do not have the ability to lock this topic', 'forumwp' ) );
+			}
+
 			FMWP()->common()->topic()->lock( $topic_id );
 
 			$topic = get_post( $topic_id );
@@ -708,6 +720,10 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			if ( empty( $topic ) || is_wp_error( $topic ) ) {
 				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_unlock_topic( get_current_user_id(), $topic ) ) {
+				wp_send_json_error( __( 'You do not have the ability to unlock this topic', 'forumwp' ) );
 			}
 
 			FMWP()->common()->topic()->unlock( $topic_id );

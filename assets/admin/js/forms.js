@@ -231,10 +231,11 @@ jQuery( document ).ready( function() {
 					var selected = jQuery(this).data('value');
 					jQuery(this).html( options ).val( selected );
 
-					jQuery('.fmwp-icon-select-field').select2({
+					jQuery(this).select2({
 						width: "100%",
 						theme: "classic",
 						allowHtml: true,
+						allowClear: true,
 						templateSelection: iformat,
 						templateResult: iformat,
 						dropdownCssClass: 'fmwp',

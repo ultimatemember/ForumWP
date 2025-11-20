@@ -50,6 +50,13 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 		public $fa_version = '5.13.0';
 
 		/**
+		 * @var string scripts' Standard or Minified versions.
+		 *
+		 * @since 2.1.5
+		 */
+		public static $select2_handle = 'select2';
+
+		/**
 		 * Enqueue constructor.
 		 *
 		 * @since 2.0
@@ -67,9 +74,9 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 
 			global $wp_version;
 			if ( version_compare( $wp_version, '5.8', '>=' ) ) {
-				add_filter( 'block_categories_all', array( &$this, 'blocks_category' ), 10, 1 );
+				add_filter( 'block_categories_all', array( &$this, 'blocks_category' ) );
 			} else {
-				add_filter( 'block_categories', array( &$this, 'blocks_category' ), 10, 1 );
+				add_filter( 'block_categories', array( &$this, 'blocks_category' ) );
 			}
 		}
 

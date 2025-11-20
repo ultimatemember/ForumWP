@@ -5,7 +5,7 @@
 /assets/admin/sass
 /assets/common/libs/fontawesome/scss
 /assets/common/sass
-/assets/frontend/sass
+/assets/front/sass
 /docs
 /node_modules
 /blocks-src

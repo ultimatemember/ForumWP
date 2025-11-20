@@ -617,7 +617,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			if ( ! is_user_logged_in() ) {
 				add_action( 'wp_footer', array( &$this, 'login_popup' ), -1 );
-			} elseif ( FMWP()->user()->can_create_topic( $args['id'] ) ) {
+			} elseif ( FMWP()->common()->forum()->is_topic_popup_visible( $args['id'] ) ) {
 				// pre-init ajax loader styles
 				FMWP()->ajax_loader_styles( 25 );
 
@@ -677,7 +677,7 @@ if ( ! class_exists( 'fmwp\frontend\Shortcodes' ) ) {
 
 			$topic = get_post( $args['id'] );
 			if ( is_user_logged_in() ) {
-				if ( FMWP()->user()->can_reply( $topic->ID ) ) {
+				if ( FMWP()->common()->topic()->is_reply_popup_visible( $topic->ID ) ) {
 					// pre-init ajax loader styles
 					FMWP()->ajax_loader_styles( 25 );
 

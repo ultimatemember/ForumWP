@@ -329,7 +329,9 @@ if ( ! class_exists( 'fmwp\admin\Forms' ) ) {
 			$value      = $this->get_field_value( $field_data );
 			$value_attr = ' data-value="' . esc_attr( $value ) . '" ';
 
-			return "<select $id_attr $name_attr $class_attr $data_attr $value_attr></select>";
+			$placeholder_attr = ' data-placeholder="' . esc_attr__( 'Select Icon', 'forumwp' ) . '" ';
+
+			return "<input type='hidden' $name_attr value='' /><select $id_attr $name_attr $class_attr $data_attr $value_attr $placeholder_attr></select>";
 		}
 
 		/**

@@ -640,5 +640,34 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 				}
 			}
 		}
+
+		public function is_topic_popup_visible( $forum_id ) {
+			if ( ! is_user_logged_in() ) {
+				return false;
+			}
+
+			$can_create = FMWP()->user()->can_create_topic( $forum_id );
+			if ( $can_create ) {
+				return true;
+			}
+
+			$topics = get_posts(
+				array(
+					'post_type'      => 'fmwp_topic',
+					'posts_per_page' => -1,
+					'meta_query'     => array(
+						'key'   => 'fmwp_forum',
+						'value' => $forum_id,
+					),
+				)
+			);
+			foreach ( $topics as $topic ) {
+				if ( FMWP()->user()->can_edit_topic( get_current_user_id(), $topic ) ) {
+					return true;
+				}
+			}
+
+			return false;
+		}
 	}
 }
