@@ -66,6 +66,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Updated: `select2` JS library 4.0.7 -> 4.0.13.
 * Added: `select2` JS library localization init.
 * Fixed: Security vulnerability related to pin/unpin and lock/unlock topic actions.
+* Fixed: User Profile loading tabs on fast click.
 * Fixed: Topic add/edit popup initialization and displaying.
 * Fixed: 3rd-party integration of the email notification templates. Changed initialization priority.
 * Fixed: Forum Icon select dropdown in wp-admin.
