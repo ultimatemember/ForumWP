@@ -6,7 +6,7 @@ Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.5
 Tested up to: 6.8
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -61,9 +61,15 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.5: xx, 2025 =
+= 2.1.5: November 20, 2025 =
 
-
+* Updated: `select2` JS library 4.0.7 -> 4.0.13.
+* Added: `select2` JS library localization init.
+* Fixed: Security vulnerability related to pin/unpin and lock/unlock topic actions.
+* Fixed: Topic add/edit popup initialization and displaying.
+* Fixed: 3rd-party integration of the email notification templates. Changed initialization priority.
+* Fixed: Forum Icon select dropdown in wp-admin.
+* Fixed: Small PHP notices and warnings.
 
 = 2.1.4: June 04, 2025 =
 
@@ -265,6 +271,9 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Initial Release
 
 == Upgrade Notice ==
+
+= 2.1.5 =
+This version fixes a security related bug. Upgrade immediately.
 
 = 2.1.3 =
 This version fixes a security related bug. Upgrade immediately.
