@@ -63,6 +63,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 = 2.1.5: November 20, 2025 =
 
+* Added: Site Health information and filter hook `fmwp_debug_information_pages` to extend it.
 * Updated: `select2` JS library 4.0.7 -> 4.0.13.
 * Added: `select2` JS library localization init.
 * Fixed: Security vulnerability related to pin/unpin and lock/unlock topic actions.

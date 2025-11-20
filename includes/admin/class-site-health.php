@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-
 if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
-
 
 	/**
 	 * Class Site_Health
@@ -16,7 +14,6 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 	 */
 	class Site_Health {
 
-
 		/**
 		 * Site_Health constructor.
 		 */
@@ -24,7 +21,16 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 			add_filter( 'debug_information', array( $this, 'debug_information' ), 20, 1 );
 		}
 
-
+		/**
+		 * Debug information handler for returning information about ForumWP plugin settings.
+		 *
+		 * This function retrieves various settings related to the ForumWP plugin and formats them into an array structure.
+		 *
+		 * @param array $info The existing debug information array.
+		 *
+		 * @return array Updated debug information array with ForumWP settings added.
+		 * @since 2.1.5
+		 */
 		public function debug_information( $info ) {
 			$labels = array(
 				'yes'     => __( 'Yes', 'forumwp' ),
@@ -43,7 +49,7 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 			/**
 			 * Filters Page settings array on Site Health screen.
 			 *
-			 * @since 2.0.3
+			 * @since 2.1.5
 			 * @hook fmwp_debug_information_pages
 			 *
 			 * @param {array} $pages ForumWP Pages list in the format: {Predefined page title} => "{Assigned WordPress Page title} (ID# {Page ID}) | {Page permalink}"
@@ -67,8 +73,9 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 			);
 
 			$info['forumwp'] = array(
-				'label'       => __( 'ForumWP', 'forumwp' ),
-				'description' => __( 'This debug information about ForumWP plugin.', 'forumwp' ),
+				'label'       => FMWP_PLUGIN_NAME,
+				// translators: %s is the plugin name.
+				'description' => sprintf( __( 'This debug information for your "%s" plugin installation can assist you in getting support.', 'forumwp' ), FMWP_PLUGIN_NAME ),
 				'fields'      => array(
 					'predefined_pages'     => array(
 						'label' => __( 'Pages', 'forumwp' ),
@@ -140,7 +147,7 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 					),
 					'mail_from'            => array(
 						'label' => __( 'Mail appears from', 'forumwp' ),
-						'value' => stripslashes( JB()->options()->get( 'mail_from' ) ),
+						'value' => stripslashes( FMWP()->options()->get( 'mail_from' ) ),
 					),
 					'mail_from_addr'       => array(
 						'label' => __( 'Mail appears from address', 'forumwp' ),
@@ -150,7 +157,8 @@ if ( ! class_exists( 'fmwp\admin\Site_Health' ) ) {
 			);
 
 			foreach ( FMWP()->config()->get( 'email_notifications' ) as $key => $email ) {
-				if ( 1 === absint( FMWP()->options()->get( $key . '_on' ) ) ) {
+				$enabled = FMWP()->options()->get( $key . '_on' );
+				if ( ! empty( $enabled ) ) {
 					$info['forumwp']['fields'] = array_merge(
 						$info['forumwp']['fields'],
 						array(
