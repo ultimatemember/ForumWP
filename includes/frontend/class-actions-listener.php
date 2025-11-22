@@ -262,6 +262,8 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 							}
 						}
 
+						do_action( 'fmwp_user_update_profile_notifications', $user_id );
+
 						//redirect to profile page
 						$profile_link = FMWP()->user()->get_profile_link( get_current_user_id(), 'notifications' );
 
