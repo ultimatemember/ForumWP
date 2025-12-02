@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: ForumWP 2.1.4\n"
+"Project-Id-Version: ForumWP 2.1.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/forumwp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-30T14:15:01+00:00\n"
+"POT-Creation-Date: 2025-11-20T12:37:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: forumwp\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #. Author of the plugin
 #: forumwp.php
-#: includes/common/class-enqueue.php:159
+#: includes/common/class-enqueue.php:166
 msgid "ForumWP"
 msgstr ""
 
@@ -144,7 +144,7 @@ msgstr ""
 #: includes/admin/class-columns.php:575
 #: includes/admin/templates/topic/attributes.php:81
 #: includes/class-fmwp-functions.php:140
-#: includes/common/class-common.php:969
+#: includes/common/class-common.php:975
 #: templates/archive-forum-header.php:21
 msgid "Forum"
 msgstr ""
@@ -185,15 +185,19 @@ msgstr ""
 msgid "Required"
 msgstr ""
 
-#: includes/admin/class-forms.php:633
+#: includes/admin/class-forms.php:332
+msgid "Select Icon"
+msgstr ""
+
+#: includes/admin/class-forms.php:635
 msgid "Select media"
 msgstr ""
 
-#: includes/admin/class-forms.php:656
+#: includes/admin/class-forms.php:658
 msgid "Select"
 msgstr ""
 
-#: includes/admin/class-forms.php:657
+#: includes/admin/class-forms.php:659
 msgid "Clear"
 msgstr ""
 
@@ -222,6 +226,7 @@ msgstr ""
 
 #: includes/admin/class-menu.php:54
 #: includes/admin/class-settings.php:227
+#: includes/admin/class-site-health.php:117
 #: includes/class-fmwp-functions.php:336
 #: includes/class-fmwp-functions.php:352
 msgid "Topic Tags"
@@ -348,10 +353,12 @@ msgid "Enable tags for topics"
 msgstr ""
 
 #: includes/admin/class-settings.php:234
+#: includes/admin/class-site-health.php:121
 msgid "Time between new topics (seconds)"
 msgstr ""
 
 #: includes/admin/class-settings.php:240
+#: includes/admin/class-site-health.php:125
 msgid "Show forum title"
 msgstr ""
 
@@ -360,6 +367,7 @@ msgid "Show forum title at individual topic page and at topics lists"
 msgstr ""
 
 #: includes/admin/class-settings.php:248
+#: includes/admin/class-site-health.php:129
 msgid "Default topics order"
 msgstr ""
 
@@ -389,10 +397,12 @@ msgid "There is an ability to count views via AJAX in some cases when WP cache i
 msgstr ""
 
 #: includes/admin/class-settings.php:307
+#: includes/admin/class-site-health.php:39
 msgid "None"
 msgstr ""
 
 #: includes/admin/class-settings.php:318
+#: includes/admin/class-site-health.php:105
 msgid "Forum categories"
 msgstr ""
 
@@ -401,6 +411,7 @@ msgid "Enable categories for forums"
 msgstr ""
 
 #: includes/admin/class-settings.php:326
+#: includes/admin/class-site-health.php:109
 msgid "Default forum"
 msgstr ""
 
@@ -409,6 +420,7 @@ msgid "When you create a topic from topics list it will be added to the default 
 msgstr ""
 
 #: includes/admin/class-settings.php:334
+#: includes/admin/class-site-health.php:64
 #: includes/common/class-reply.php:52
 #: includes/common/class-topic.php:117
 #: blocks-src/fmwp-forum/src/index.js:46
@@ -423,6 +435,7 @@ msgid "Newest to Oldest"
 msgstr ""
 
 #: includes/admin/class-settings.php:335
+#: includes/admin/class-site-health.php:65
 #: includes/common/class-reply.php:51
 #: includes/common/class-topic.php:116
 #: blocks-src/fmwp-forum/src/index.js:47
@@ -437,18 +450,21 @@ msgid "Oldest to Newest"
 msgstr ""
 
 #: includes/admin/class-settings.php:336
+#: includes/admin/class-site-health.php:66
 #: blocks-src/fmwp-forums-list/src/index.js:64
 #: includes/blocks/fmwp-forums-list/src/index.js:1
 msgid "Most Priority"
 msgstr ""
 
 #: includes/admin/class-settings.php:337
+#: includes/admin/class-site-health.php:67
 #: blocks-src/fmwp-forums-list/src/index.js:65
 #: includes/blocks/fmwp-forums-list/src/index.js:1
 msgid "Lower Priority"
 msgstr ""
 
 #: includes/admin/class-settings.php:339
+#: includes/admin/class-site-health.php:113
 msgid "Default forums order"
 msgstr ""
 
@@ -469,6 +485,7 @@ msgid "General"
 msgstr ""
 
 #: includes/admin/class-settings.php:374
+#: includes/admin/class-site-health.php:81
 msgid "Pages"
 msgstr ""
 
@@ -477,6 +494,7 @@ msgid "General Options"
 msgstr ""
 
 #: includes/admin/class-settings.php:384
+#: includes/admin/class-site-health.php:85
 msgid "Default Role"
 msgstr ""
 
@@ -485,6 +503,7 @@ msgid "New members will get this forum role automatically"
 msgstr ""
 
 #: includes/admin/class-settings.php:391
+#: includes/admin/class-site-health.php:89
 msgid "Enable raw HTML in topic/reply content"
 msgstr ""
 
@@ -501,6 +520,7 @@ msgid "If enabled, breadcrumbs will be displayed on ForumWP templates"
 msgstr ""
 
 #: includes/admin/class-settings.php:404
+#: includes/admin/class-site-health.php:93
 msgid "Login Redirect"
 msgstr ""
 
@@ -509,6 +529,7 @@ msgid "If empty user will be redirected to the same page. This option can be rew
 msgstr ""
 
 #: includes/admin/class-settings.php:411
+#: includes/admin/class-site-health.php:97
 msgid "Registration Redirect"
 msgstr ""
 
@@ -517,6 +538,7 @@ msgid "If empty user will be redirected to the Profile page. This option can be 
 msgstr ""
 
 #: includes/admin/class-settings.php:418
+#: includes/admin/class-site-health.php:101
 msgid "Logout Redirect"
 msgstr ""
 
@@ -525,18 +547,22 @@ msgid "If empty user will be redirected to the Login page."
 msgstr ""
 
 #: includes/admin/class-settings.php:438
+#: includes/admin/class-site-health.php:133
 msgid "Time between new replies"
 msgstr ""
 
 #: includes/admin/class-settings.php:444
+#: includes/admin/class-site-health.php:137
 msgid "Reply deletion: sub-reply action to take"
 msgstr ""
 
 #: includes/admin/class-settings.php:446
+#: includes/admin/class-site-health.php:71
 msgid "Delete all sub replies"
 msgstr ""
 
 #: includes/admin/class-settings.php:447
+#: includes/admin/class-site-health.php:72
 msgid "Change sub replies' level"
 msgstr ""
 
@@ -545,6 +571,7 @@ msgid "When a reply to a topic is removed/deleted, what would you like to happen
 msgstr ""
 
 #: includes/admin/class-settings.php:454
+#: includes/admin/class-site-health.php:141
 msgid "Show user role tag on replies"
 msgstr ""
 
@@ -569,6 +596,7 @@ msgid "e.g. admin@companyname.com"
 msgstr ""
 
 #: includes/admin/class-settings.php:473
+#: includes/admin/class-site-health.php:149
 msgid "Mail appears from"
 msgstr ""
 
@@ -577,6 +605,7 @@ msgid "e.g. Site Name"
 msgstr ""
 
 #: includes/admin/class-settings.php:479
+#: includes/admin/class-site-health.php:153
 msgid "Mail appears from address"
 msgstr ""
 
@@ -599,6 +628,7 @@ msgid "Advanced"
 msgstr ""
 
 #: includes/admin/class-settings.php:536
+#: includes/admin/class-site-health.php:203
 msgid "Disable FontAwesome styles"
 msgstr ""
 
@@ -607,6 +637,7 @@ msgid "To avoid duplicates if you have enqueued FontAwesome styles you could dis
 msgstr ""
 
 #: includes/admin/class-settings.php:542
+#: includes/admin/class-site-health.php:207
 msgid "Delete settings on uninstall"
 msgstr ""
 
@@ -664,6 +695,54 @@ msgstr ""
 
 #: includes/admin/class-settings.php:945
 msgid "Theme version is empty"
+msgstr ""
+
+#: includes/admin/class-site-health.php:36
+#: includes/admin/templates/forum/attributes.php:18
+#: includes/admin/templates/topic/attributes.php:64
+#: includes/admin/templates/topic/attributes.php:74
+msgid "Yes"
+msgstr ""
+
+#: includes/admin/class-site-health.php:37
+#: includes/admin/templates/forum/attributes.php:17
+#: includes/admin/templates/topic/attributes.php:63
+#: includes/admin/templates/topic/attributes.php:73
+msgid "No"
+msgstr ""
+
+#: includes/admin/class-site-health.php:38
+msgid "No limit"
+msgstr ""
+
+#: includes/admin/class-site-health.php:40
+msgid "No predefined page"
+msgstr ""
+
+#. translators: %s is the plugin name.
+#: includes/admin/class-site-health.php:78
+#, php-format
+msgid "This debug information for your \"%s\" plugin installation can assist you in getting support."
+msgstr ""
+
+#: includes/admin/class-site-health.php:145
+msgid "Admin E-mail Address"
+msgstr ""
+
+#: includes/admin/class-site-health.php:166
+msgid " Subject"
+msgstr ""
+
+#: includes/admin/class-site-health.php:170
+msgid "Template "
+msgstr ""
+
+#: includes/admin/class-site-health.php:170
+msgid " in theme?"
+msgstr ""
+
+#: includes/admin/class-site-health.php:211
+msgid "Active modules"
 msgstr ""
 
 #. translators: %s is a new plugins version
@@ -792,18 +871,6 @@ msgstr[1] ""
 msgid "Is Locked?"
 msgstr ""
 
-#: includes/admin/templates/forum/attributes.php:17
-#: includes/admin/templates/topic/attributes.php:63
-#: includes/admin/templates/topic/attributes.php:73
-msgid "No"
-msgstr ""
-
-#: includes/admin/templates/forum/attributes.php:18
-#: includes/admin/templates/topic/attributes.php:64
-#: includes/admin/templates/topic/attributes.php:74
-msgid "Yes"
-msgstr ""
-
 #: includes/admin/templates/forum/attributes.php:32
 #: blocks-src/fmwp-forum/src/index.js:43
 #: blocks-src/fmwp-forums-list/src/index.js:59
@@ -918,14 +985,14 @@ msgstr ""
 #: includes/ajax/class-reply.php:836
 #: includes/ajax/class-topic.php:495
 #: includes/ajax/class-topic.php:616
-#: includes/ajax/class-topic.php:645
-#: includes/ajax/class-topic.php:674
-#: includes/ajax/class-topic.php:703
-#: includes/ajax/class-topic.php:732
-#: includes/ajax/class-topic.php:766
-#: includes/ajax/class-topic.php:801
-#: includes/ajax/class-topic.php:838
-#: includes/ajax/class-topic.php:872
+#: includes/ajax/class-topic.php:649
+#: includes/ajax/class-topic.php:682
+#: includes/ajax/class-topic.php:715
+#: includes/ajax/class-topic.php:748
+#: includes/ajax/class-topic.php:782
+#: includes/ajax/class-topic.php:817
+#: includes/ajax/class-topic.php:854
+#: includes/ajax/class-topic.php:888
 #: includes/frontend/class-actions-listener.php:290
 msgid "Invalid data"
 msgstr ""
@@ -947,7 +1014,7 @@ msgid "You do not have the ability to restore this forum"
 msgstr ""
 
 #: includes/ajax/class-forum.php:292
-#: includes/ajax/class-topic.php:812
+#: includes/ajax/class-topic.php:828
 msgid "You do not have the ability to delete this topic"
 msgstr ""
 
@@ -984,9 +1051,9 @@ msgid "Invalid reply"
 msgstr ""
 
 #: includes/ajax/class-reply.php:447
-#: includes/ajax/class-topic.php:906
-#: includes/ajax/class-topic.php:934
-#: includes/ajax/class-topic.php:962
+#: includes/ajax/class-topic.php:922
+#: includes/ajax/class-topic.php:950
+#: includes/ajax/class-topic.php:978
 msgid "Empty Topic ID"
 msgstr ""
 
@@ -1061,14 +1128,14 @@ msgid "Empty Reply ID"
 msgstr ""
 
 #: includes/ajax/class-reply.php:878
-#: includes/ajax/class-topic.php:921
+#: includes/ajax/class-topic.php:937
 msgid "Something wrong with reports"
 msgstr ""
 
 #: includes/ajax/class-reply.php:905
 #: includes/ajax/class-reply.php:940
-#: includes/ajax/class-topic.php:949
-#: includes/ajax/class-topic.php:977
+#: includes/ajax/class-topic.php:965
+#: includes/ajax/class-topic.php:993
 msgid "Security Issue"
 msgstr ""
 
@@ -1113,14 +1180,14 @@ msgstr ""
 
 #: includes/ajax/class-topic.php:502
 #: includes/ajax/class-topic.php:623
-#: includes/ajax/class-topic.php:652
-#: includes/ajax/class-topic.php:681
-#: includes/ajax/class-topic.php:710
-#: includes/ajax/class-topic.php:739
-#: includes/ajax/class-topic.php:773
-#: includes/ajax/class-topic.php:808
-#: includes/ajax/class-topic.php:845
-#: includes/ajax/class-topic.php:879
+#: includes/ajax/class-topic.php:656
+#: includes/ajax/class-topic.php:689
+#: includes/ajax/class-topic.php:722
+#: includes/ajax/class-topic.php:755
+#: includes/ajax/class-topic.php:789
+#: includes/ajax/class-topic.php:824
+#: includes/ajax/class-topic.php:861
+#: includes/ajax/class-topic.php:895
 msgid "Topic ID is invalid"
 msgstr ""
 
@@ -1137,33 +1204,49 @@ msgstr ""
 msgid "Invalid topic"
 msgstr ""
 
-#: includes/ajax/class-topic.php:743
+#: includes/ajax/class-topic.php:627
+msgid "You do not have the ability to pin this topic"
+msgstr ""
+
+#: includes/ajax/class-topic.php:660
+msgid "You do not have the ability to unpin this topic"
+msgstr ""
+
+#: includes/ajax/class-topic.php:693
+msgid "You do not have the ability to lock this topic"
+msgstr ""
+
+#: includes/ajax/class-topic.php:726
+msgid "You do not have the ability to unlock this topic"
+msgstr ""
+
+#: includes/ajax/class-topic.php:759
 msgid "You do not have the ability to move this topic to trash"
 msgstr ""
 
-#: includes/ajax/class-topic.php:777
+#: includes/ajax/class-topic.php:793
 msgid "You do not have the ability to restore this topic"
 msgstr ""
 
-#: includes/ajax/class-topic.php:822
+#: includes/ajax/class-topic.php:838
 msgid "Topic was deleted successfully. You will be redirected to the Forum page"
 msgstr ""
 
-#: includes/ajax/class-topic.php:849
+#: includes/ajax/class-topic.php:865
 msgid "You do not have the ability to mark this topic as spam"
 msgstr ""
 
-#: includes/ajax/class-topic.php:883
+#: includes/ajax/class-topic.php:899
 msgid "You do not have the ability to restore this topic from spam"
 msgstr ""
 
 #: includes/ajax/class-user.php:41
-#: includes/common/class-common.php:317
+#: includes/common/class-common.php:318
 msgid "Everyone"
 msgstr ""
 
 #: includes/ajax/class-user.php:46
-#: includes/common/class-common.php:314
+#: includes/common/class-common.php:315
 msgid "All"
 msgstr ""
 
@@ -1232,7 +1315,7 @@ msgid "Edit"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:145
-#: includes/common/class-common.php:1010
+#: includes/common/class-common.php:1016
 msgid "Edit Forum"
 msgstr ""
 
@@ -1283,7 +1366,7 @@ msgid "This is where you can add new forums."
 msgstr ""
 
 #: includes/class-fmwp-functions.php:186
-#: includes/common/class-common.php:980
+#: includes/common/class-common.php:986
 #: templates/archive-topic-header.php:26
 msgid "Topic"
 msgstr ""
@@ -1302,7 +1385,7 @@ msgid "Add New Topic"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:191
-#: includes/common/class-common.php:1022
+#: includes/common/class-common.php:1028
 msgid "Edit Topic"
 msgstr ""
 
@@ -2282,12 +2365,12 @@ msgstr ""
 msgid "Are you sure to delete permanently this reply. This operation can not be canceled."
 msgstr ""
 
-#: assets/front/js/profile.js:369
+#: assets/front/js/profile.js:380
 #: assets/front/js/user-replies.js:2
 msgid "No replies"
 msgstr ""
 
-#: assets/front/js/profile.js:431
+#: assets/front/js/profile.js:446
 #: assets/front/js/user-topics.js:3
 msgid "No topics"
 msgstr ""
