@@ -5,8 +5,8 @@ Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.5
-Tested up to: 6.8
-Stable tag: 2.1.5
+Tested up to: 6.9
+Stable tag: 2.1.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -60,6 +60,11 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 14. Screenshot 14
 
 == Changelog ==
+
+= 2.1.6: December 02, 2025 =
+
+* Added: Action hook `fmwp_user_update_profile_notifications` for 3rd-party integrations after User Profile > Notifications update.
+* Fixed: Delete permanently forum/topic action from the frontend.
 
 = 2.1.5: November 20, 2025 =
 

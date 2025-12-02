@@ -220,6 +220,14 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 
 						wp_update_user( $userdata );
 
+						/**
+						 * Fires after ForumWP User Profile submission and updating user profile.
+						 *
+						 * @since 2.0
+						 * @hook fmwp_user_update_profile
+						 *
+						 * @param {int} $user_id User ID.
+						 */
 						do_action( 'fmwp_user_update_profile', $user_id );
 
 						//redirect to profile page
@@ -262,6 +270,14 @@ if ( ! class_exists( 'fmwp\frontend\Actions_Listener' ) ) {
 							}
 						}
 
+						/**
+						 * Fires after ForumWP User Profile submission and updating user profile > Notifications tab.
+						 *
+						 * @since 2.1.6
+						 * @hook fmwp_user_update_profile_notifications
+						 *
+						 * @param {int} $user_id User ID.
+						 */
 						do_action( 'fmwp_user_update_profile_notifications', $user_id );
 
 						//redirect to profile page
