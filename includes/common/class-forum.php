@@ -553,7 +553,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 		}
 
 		/**
-		 * Delete Topic handler
+		 * Delete Forum handler
 		 *
 		 * @param $forum_id
 		 */
@@ -563,7 +563,7 @@ if ( ! class_exists( 'fmwp\common\Forum' ) ) {
 			do_action( 'fmwp_before_delete_forum', $forum_id, $forum );
 
 			if ( ! empty( $forum ) && ! is_wp_error( $forum ) ) {
-				wp_delete_post( $forum_id );
+				wp_delete_post( $forum_id, true );
 				do_action( 'fmwp_after_delete_forum', $forum_id );
 			}
 		}

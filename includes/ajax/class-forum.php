@@ -271,7 +271,7 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 		}
 
 		/**
-		 * AJAX handler for Delete Reply
+		 * AJAX handler for Delete Forum
 		 *
 		 */
 		public function delete() {

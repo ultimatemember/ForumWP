@@ -1213,7 +1213,7 @@ if ( ! class_exists( 'fmwp\common\Topic' ) ) {
 			do_action( 'fmwp_before_delete_topic', $topic_id, $topic );
 
 			if ( ! empty( $topic ) && ! is_wp_error( $topic ) ) {
-				wp_delete_post( $topic_id );
+				wp_delete_post( $topic_id, true );
 				do_action( 'fmwp_after_delete_topic', $topic_id );
 			}
 		}
