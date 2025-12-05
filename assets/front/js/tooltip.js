@@ -8,6 +8,31 @@ jQuery( document ).ready( function() {
 
 	body.append( '<div id="fmwp-user-card-tooltip" class="fmwp-tooltip"></div>' );
 
+	function fmwp_sanitizeHTML(html) {
+		var div = jQuery('<div>');
+		div.html(html);
+
+		div.find('*').each(function() {
+			var $el = jQuery(this);
+			var tag = this.tagName.toLowerCase();
+
+			// If the tag is not allowed, replace the element with its contents
+			if (!fmwp_front_data.allowed_html[tag]) {
+				$el.replaceWith($el.html());
+			} else {
+				// If the tag is allowed, then check its attributes
+				jQuery.each(this.attributes, function() {
+					// If the attribute is not in the whitelisted attributes for this tag, remove it
+					if (!fmwp_front_data.allowed_html[tag][this.name]) {
+						$el.removeAttr(this.name);
+					}
+				});
+			}
+		});
+
+		return div.html();
+	}
+
 	jQuery( document.body ).on('mousemove', "[data-fmwp_tooltip]", function( eventObject ) {
 		var tipobj = jQuery( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) );
 
@@ -22,7 +47,7 @@ jQuery( document ).ready( function() {
 			tipobj.replaceWith('<div id="fmwp_tooltip_placeholder"></div>');
 
 			jQuery('body').append( tooltip.html() )
-				.find( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).html( $data_tooltip );
+				.find( "#" + jQuery(this).data( 'fmwp_tooltip_id' ) ).html( fmwp_sanitizeHTML( $data_tooltip ) );
 
 			var css = {};
 

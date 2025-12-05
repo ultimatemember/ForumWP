@@ -913,7 +913,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 
 			FMWP()->get_template_part( 'user-card', $user );
 
-			return ob_get_clean();
+			return wp_kses( ob_get_clean(), FMWP()->get_allowed_html( 'templates' ) );
 		}
 
 		/**

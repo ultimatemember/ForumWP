@@ -61,6 +61,10 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
+= 2.1.7: December xx, 2025 =
+
+* Fixed: Security issue CVE-2025-13746.
+
 = 2.1.6: December 02, 2025 =
 
 * Added: Action hook `fmwp_user_update_profile_notifications` for 3rd-party integrations after User Profile > Notifications update.
@@ -280,6 +284,9 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Initial Release
 
 == Upgrade Notice ==
+
+= 2.1.7 =
+This version fixes a security related bug. Upgrade immediately.
 
 = 2.1.5 =
 This version fixes a security related bug. Upgrade immediately.
