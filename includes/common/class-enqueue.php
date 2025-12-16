@@ -234,9 +234,10 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 			$localize_data = apply_filters(
 				'fmwp_enqueue_localize',
 				array(
-					'can_reply' => is_user_logged_in() && current_user_can( 'fmwp_post_reply' ),
-					'can_topic' => is_user_logged_in() && current_user_can( 'fmwp_post_topic' ),
-					'nonce'     => wp_create_nonce( 'fmwp-frontend-nonce' ),
+					'can_reply'    => is_user_logged_in() && current_user_can( 'fmwp_post_reply' ),
+					'can_topic'    => is_user_logged_in() && current_user_can( 'fmwp_post_topic' ),
+					'nonce'        => wp_create_nonce( 'fmwp-frontend-nonce' ),
+					'allowed_html' => FMWP()->get_allowed_html( 'templates' ),
 				)
 			);
 			wp_localize_script( 'fmwp-front-global', 'fmwp_front_data', $localize_data );

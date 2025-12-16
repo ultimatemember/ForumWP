@@ -6,7 +6,7 @@ Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.5
 Tested up to: 6.9
-Stable tag: 2.1.6
+Stable tag: 2.1.7
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -60,6 +60,12 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 14. Screenshot 14
 
 == Changelog ==
+
+= 2.1.7: December 11, 2025 =
+
+* Fixed: Security issue CVE-2025-13746.
+
+* Cached and optimized/minified assets(JS/CSS) must be flushed/re-generated after upgrade.
 
 = 2.1.6: December 02, 2025 =
 
@@ -280,6 +286,9 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Initial Release
 
 == Upgrade Notice ==
+
+= 2.1.7 =
+This version fixes a security related bug. Upgrade immediately.
 
 = 2.1.5 =
 This version fixes a security related bug. Upgrade immediately.
