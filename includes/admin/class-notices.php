@@ -201,7 +201,7 @@ if ( ! class_exists( 'fmwp\admin\Notices' ) ) {
 			<p>
 				<?php
 				// translators: %s is a plugin name.
-				echo esc_html( printf( __( 'To add forum functionality to your website %s needs to create several front-end pages (Forums, Topics, Profile, Registration & Login).', 'forumwp' ), FMWP_PLUGIN_NAME ) );
+				echo esc_html( sprintf( __( 'To add forum functionality to your website %s needs to create several front-end pages (Forums, Topics, Profile, Registration & Login).', 'forumwp' ), FMWP_PLUGIN_NAME ) );
 				?>
 			</p>
 			<p>
