@@ -63,8 +63,8 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 = 2.1.8: February 18, 2026 =
 
-* Fixed: Installation on some servers where disabled DB table creation without primary key. Added primary key to `fmwp_topic_views` table.
-* Fixed: Incorrect function usage in admin notice message.
+* Fixed: An issue with installation on some servers that prevent DB table creation without a primary key. The `fmwp_topic_views` table now has a primary key.
+* Fixed: An instance of incorrect function usage in the admin notice message.
 
 = 2.1.7: December 16, 2025 =
 
