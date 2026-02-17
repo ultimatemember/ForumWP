@@ -66,7 +66,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Fixed: Installation on some servers where disabled DB table creation without primary key. Added primary key to `fmwp_topic_views` table.
 * Fixed: Incorrect function usage in admin notice message.
 
-= 2.1.7: December 11, 2025 =
+= 2.1.7: December 16, 2025 =
 
 * Fixed: Security issue CVE-2025-13746.
 
