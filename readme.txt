@@ -6,7 +6,7 @@ Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.5
 Tested up to: 6.9
-Stable tag: 2.1.7
+Stable tag: 2.1.8
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -60,6 +60,11 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 14. Screenshot 14
 
 == Changelog ==
+
+= 2.1.8: February 18, 2026 =
+
+* Fixed: Installation on some servers where disabled DB table creation without primary key. Added primary key to `fmwp_topic_views` table.
+* Fixed: Incorrect function usage in admin notice message.
 
 = 2.1.7: December 16, 2025 =
 
