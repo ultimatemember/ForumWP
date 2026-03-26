@@ -6,7 +6,7 @@ Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.0
 Requires at least: 5.5
 Tested up to: 6.9
-Stable tag: 2.1.8
+Stable tag: 2.1.9
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -60,6 +60,11 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 14. Screenshot 14
 
 == Changelog ==
+
+= 2.1.9: March 26, 2026 =
+
+* Fixed: PHP Notice: Function WP_Scripts::add was called incorrectly.
+* Fixed: PHP Notice: Function WP_Styles::add was called incorrectly.
 
 = 2.1.8: February 18, 2026 =
 
