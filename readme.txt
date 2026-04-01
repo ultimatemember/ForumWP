@@ -61,7 +61,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.9: March 26, 2026 =
+= 2.1.9: April 01, 2026 =
 
 * Fixed: PHP Notice: Function WP_Scripts::add was called incorrectly.
 * Fixed: PHP Notice: Function WP_Styles::add was called incorrectly.
