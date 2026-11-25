@@ -4,7 +4,7 @@
  *
  * This template can be overridden by copying it to your-theme/forumwp/topic.php
  *
- * @version 2.1.3
+ * @version 2.1.10
  *
  * @var array $fmwp_topic
  */
@@ -209,7 +209,7 @@ if ( post_password_required( $topic ) ) {
 					?>
 					<div class="<?php echo esc_attr( implode( ' ', $header_classes ) ); ?>">
 						<div class="fmwp-topic-avatar">
-							<a href="<?php echo esc_url( FMWP()->user()->get_profile_link( $topic->post_author ) ); ?>" data-fmwp_tooltip="<?php echo esc_attr( FMWP()->user()->generate_card( $topic->post_author ) ); ?>" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
+							<a href="<?php echo esc_url( FMWP()->user()->get_profile_link( $topic->post_author ) ); ?>" data-fmwp_tooltip="<?php echo esc_attr( htmlspecialchars( FMWP()->user()->generate_card( $topic->post_author ), ENT_QUOTES, 'UTF-8', true ) ); ?>" data-fmwp_tooltip_id="fmwp-user-card-tooltip">
 								<?php echo wp_kses( FMWP()->user()->get_avatar( $topic->post_author, 'inline', 60 ), FMWP()->get_allowed_html( 'templates' ) ); ?>
 							</a>
 						</div>

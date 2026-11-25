@@ -132,7 +132,7 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				$link = add_query_arg( $args, $profile_page_link );
 			}
 
-			return apply_filters( 'fmwp_user_profile_link', $link, $user_id );
+			return apply_filters( 'fmwp_user_profile_link', $link, $user_id, $subtab );
 		}
 
 		/**
