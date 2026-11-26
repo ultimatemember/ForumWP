@@ -3,7 +3,7 @@
  * Plugin Name: ForumWP
  * Plugin URI: https://forumwpplugin.com/
  * Description: A full-featured, powerful forum plugin for WordPress
- * Version: 2.1.9
+ * Version: 2.1.10
  * Author: ForumWP
  * License: GPLv3
  * License URI: http://www.gnu.org/licenses/gpl-3.0.txt
