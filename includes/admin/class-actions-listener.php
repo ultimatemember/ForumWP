@@ -98,18 +98,12 @@ if ( ! class_exists( 'fmwp\admin\Actions_Listener' ) ) {
 				FMWP()->common()->mail()->copy_template( $template );
 			}
 
-			// phpcs:disable WordPress.WP.AlternativeFunctions -- for directly fopen, fwrite, fread, fclose functions using
-			// @todo make this place with WP_Filesystem
 			if ( file_exists( $theme_template_path ) ) {
-				$fp     = fopen( $theme_template_path, 'wb' );
-				$result = fputs( $fp, $content );
-				fclose( $fp );
-
-				if ( false !== $result ) {
+				$result = FMWP()->common()->filesystem()::get_wp_filesystem()->put_contents( $theme_template_path, $content );
+				if ( $result ) {
 					unset( $settings['fmwp_email_template'], $settings[ $template ] );
 				}
 			}
-			// phpcs:enable WordPress.WP.AlternativeFunctions -- for directly fopen, fwrite, fread, fclose functions using
 
 			return $settings;
 		}

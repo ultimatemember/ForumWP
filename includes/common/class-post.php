@@ -1,7 +1,6 @@
 <?php
 namespace fmwp\common;
 
-use WP_Filesystem_Base;
 use WP_Post;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -144,14 +143,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 				return array();
 			}
 
-			global $wp_filesystem;
-
-			if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
-				require_once ABSPATH . 'wp-admin/includes/file.php';
-
-				$credentials = request_filesystem_credentials( site_url() );
-				WP_Filesystem( $credentials );
-			}
+			$filesystem = FMWP()->common()->filesystem()::get_wp_filesystem();
 
 			$dir = FMWP()->theme_templates;
 
@@ -171,7 +163,7 @@ if ( ! class_exists( 'fmwp\common\Post' ) ) {
 
 					$clean_filename = $this->get_template_name( $filename );
 
-					$source  = $wp_filesystem->get_contents( wp_normalize_path( $dir . DIRECTORY_SEPARATOR . $filename ) );
+					$source  = $filesystem->get_contents( wp_normalize_path( $dir . DIRECTORY_SEPARATOR . $filename ) );
 					$tokens  = @\token_get_all( $source );
 					$comment = array(
 						T_COMMENT, // All comments since PHP5
