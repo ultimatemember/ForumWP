@@ -2,32 +2,33 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-07T17:05:57+00:00\n"
 "Project-Id-Version: ForumWP 2.1.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/forumwp\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T14:38:46+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: forumwp\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
 #. Author of the plugin
-#: forumwp.php
+#: forumwp.php:3
+#: forumwp.php:7
 #: includes/common/class-enqueue.php:166
 msgid "ForumWP"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: forumwp.php
+#: forumwp.php:4
 msgid "https://forumwpplugin.com/"
 msgstr ""
 
 #. Description of the plugin
-#: forumwp.php
+#: forumwp.php:5
 msgid "A full-featured, powerful forum plugin for WordPress"
 msgstr ""
 
@@ -1635,8 +1636,8 @@ msgid "<strong>ERROR</strong>: Invalid username, email address or incorrect pass
 msgstr ""
 
 #. translators: %s template
-#: includes/common/class-mail.php:103
-#: includes/common/class-mail.php:221
+#: includes/common/class-mail.php:100
+#: includes/common/class-mail.php:210
 #, php-format
 msgid "<code>%s</code> does not exist."
 msgstr ""
