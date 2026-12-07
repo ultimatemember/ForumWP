@@ -1,9 +1,6 @@
 <?php
 namespace fmwp\common;
 
-use WP_Filesystem_Base;
-use function WP_Filesystem;
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -164,14 +161,6 @@ if ( ! class_exists( 'fmwp\common\Mail' ) ) {
 			$in_theme = $this->template_in_theme( $template );
 			if ( $in_theme ) {
 				return false;
-			}
-			global $wp_filesystem;
-
-			if ( ! $wp_filesystem instanceof WP_Filesystem_Base ) {
-				require_once ABSPATH . 'wp-admin/includes/file.php';
-
-				$credentials = request_filesystem_credentials( self_admin_url() );
-				WP_Filesystem( $credentials );
 			}
 
 			$plugin_template_path = $this->get_template_file( 'plugin', $template );
