@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T18:16:57+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:33:53+00:00\n"
 "Project-Id-Version: ForumWP 2.1.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/forumwp\n"
 "X-Domain: forumwp\n"
@@ -1038,11 +1038,15 @@ msgstr ""
 
 #: includes/ajax/class-profile.php:27
 #: includes/ajax/class-profile.php:39
-#: includes/ajax/class-profile.php:57
 #: includes/ajax/class-profile.php:62
-#: includes/ajax/class-profile.php:88
+#: includes/ajax/class-profile.php:67
 #: includes/ajax/class-profile.php:93
+#: includes/ajax/class-profile.php:98
 msgid "Invalid User"
+msgstr ""
+
+#: includes/ajax/class-profile.php:44
+msgid "You do not have permission to view this tab."
 msgstr ""
 
 #: includes/ajax/class-reply.php:347
