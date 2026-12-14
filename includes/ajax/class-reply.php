@@ -873,6 +873,15 @@ if ( ! class_exists( 'fmwp\ajax\Reply' ) ) {
 			$reply_id = absint( $_POST['reply_id'] );
 			$user_id  = get_current_user_id();
 
+			$reply = get_post( $reply_id );
+			if ( empty( $reply ) || 'fmwp_reply' !== $reply->post_type || ! FMWP()->user()->can_view_reply( $user_id, $reply_id ) ) {
+				wp_send_json_error( __( 'Reply ID is invalid', 'forumwp' ) );
+			}
+
+			if ( FMWP()->reports()->is_reported_by_user( $reply_id, $user_id ) ) {
+				wp_send_json_error( __( 'You have already reported this reply.', 'forumwp' ) );
+			}
+
 			$report_id = FMWP()->reports()->add( $reply_id, $user_id );
 			if ( empty( $report_id ) ) {
 				wp_send_json_error( __( 'Something wrong with reports', 'forumwp' ) );
