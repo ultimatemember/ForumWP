@@ -39,6 +39,11 @@ if ( ! class_exists( 'fmwp\ajax\Profile' ) ) {
 				wp_send_json_error( __( 'Invalid User', 'forumwp' ) );
 			}
 
+			// Private tabs (e.g. "Edit Profile", "Email Notifications") are available only for the profile owner.
+			if ( ! FMWP()->frontend()->profile()->tab_visibility( $tab, $user ) ) {
+				wp_send_json_error( __( 'You do not have permission to view this tab.', 'forumwp' ) );
+			}
+
 			$tab_data = array();
 			if ( method_exists( FMWP()->frontend()->profile(), 'get_' . $tab . '_tab_data' ) ) {
 				$tab_data = call_user_func( array( FMWP()->frontend()->profile(), 'get_' . $tab . '_tab_data' ), $user );
