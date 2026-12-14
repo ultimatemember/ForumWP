@@ -90,7 +90,7 @@ function fmwp_autocomplete_mentions() {
 					var editor = tinymce.get(textarea_id);
 					if (editor && editor instanceof tinymce.Editor) {
 
-						editor.setContent(jQuery.trim(terms.join(" ")) + '&nbsp;', {format: 'html'});
+						editor.setContent(terms.join(" ").trim() + '&nbsp;', {format: 'html'});
 
 						tinymce.activeEditor.focus();
 						tinymce.activeEditor.selection.select(tinymce.activeEditor.getBody(), true);
@@ -99,7 +99,7 @@ function fmwp_autocomplete_mentions() {
 				} else {
 					var textarea = document.getElementById(textarea_id);
 					if (textarea) {
-						textarea.value = jQuery.trim(terms.join(" "));
+						textarea.value = terms.join(" ").trim();
 						textarea.focus();
 						textarea.setSelectionRange(textarea.value.length, textarea.value.length);
 					}
