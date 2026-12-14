@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T12:36:16+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:36:58+00:00\n"
 "Project-Id-Version: ForumWP 2.1.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/forumwp\n"
 "X-Domain: forumwp\n"
@@ -1065,8 +1065,8 @@ msgstr ""
 
 #: includes/ajax/class-reply.php:447
 #: includes/ajax/class-topic.php:922
-#: includes/ajax/class-topic.php:950
-#: includes/ajax/class-topic.php:978
+#: includes/ajax/class-topic.php:959
+#: includes/ajax/class-topic.php:987
 msgid "Empty Topic ID"
 msgstr ""
 
@@ -1106,6 +1106,7 @@ msgstr ""
 #: includes/ajax/class-reply.php:699
 #: includes/ajax/class-reply.php:809
 #: includes/ajax/class-reply.php:843
+#: includes/ajax/class-reply.php:878
 msgid "Reply ID is invalid"
 msgstr ""
 
@@ -1135,20 +1136,24 @@ msgid "You do not have the ability to restore this reply from spam"
 msgstr ""
 
 #: includes/ajax/class-reply.php:870
-#: includes/ajax/class-reply.php:898
-#: includes/ajax/class-reply.php:925
+#: includes/ajax/class-reply.php:907
+#: includes/ajax/class-reply.php:934
 msgid "Empty Reply ID"
 msgstr ""
 
-#: includes/ajax/class-reply.php:878
-#: includes/ajax/class-topic.php:937
+#: includes/ajax/class-reply.php:882
+msgid "You have already reported this reply."
+msgstr ""
+
+#: includes/ajax/class-reply.php:887
+#: includes/ajax/class-topic.php:946
 msgid "Something wrong with reports"
 msgstr ""
 
-#: includes/ajax/class-reply.php:905
-#: includes/ajax/class-reply.php:940
-#: includes/ajax/class-topic.php:965
-#: includes/ajax/class-topic.php:993
+#: includes/ajax/class-reply.php:914
+#: includes/ajax/class-reply.php:949
+#: includes/ajax/class-topic.php:974
+#: includes/ajax/class-topic.php:1002
 msgid "Security Issue"
 msgstr ""
 
@@ -1201,6 +1206,7 @@ msgstr ""
 #: includes/ajax/class-topic.php:824
 #: includes/ajax/class-topic.php:861
 #: includes/ajax/class-topic.php:895
+#: includes/ajax/class-topic.php:929
 msgid "Topic ID is invalid"
 msgstr ""
 
@@ -1251,6 +1257,10 @@ msgstr ""
 
 #: includes/ajax/class-topic.php:899
 msgid "You do not have the ability to restore this topic from spam"
+msgstr ""
+
+#: includes/ajax/class-topic.php:933
+msgid "You have already reported this topic."
 msgstr ""
 
 #: includes/ajax/class-user.php:41
