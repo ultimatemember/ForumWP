@@ -4,7 +4,7 @@ Plugin URI: https://wordpress.org/plugins/forumwp/
 Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
 Requires PHP: 7.2
-Requires at least: 5.5
+Requires at least: 6.9
 Tested up to: 7.2
 Stable tag: 2.1.10
 License: GPLv3
@@ -60,6 +60,11 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 14. Screenshot 14
 
 == Changelog ==
+
+= 2.2.0: TBD =
+
+* Updated: Minimum required WordPress version is 6.9.
+* Tweak: Removed backward compatibility code for WordPress versions lower than 6.9.
 
 = 2.1.10: December 14, 2026 =
 
@@ -314,6 +319,9 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 * Initial Release
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Minimum required WordPress version is 6.9.
 
 = 2.1.10 =
 This version fixes security related bugs. Upgrade immediately. Minimum required PHP version is 7.2.
