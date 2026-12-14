@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T12:33:53+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:34:59+00:00\n"
 "Project-Id-Version: ForumWP 2.1.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/forumwp\n"
 "X-Domain: forumwp\n"
@@ -976,7 +976,7 @@ msgstr ""
 #: includes/ajax/class-forum.php:246
 #: includes/ajax/class-forum.php:281
 #: includes/ajax/class-forum.php:311
-#: includes/ajax/class-forum.php:338
+#: includes/ajax/class-forum.php:342
 #: includes/ajax/class-reply.php:440
 #: includes/ajax/class-reply.php:558
 #: includes/ajax/class-reply.php:619
@@ -1002,7 +1002,7 @@ msgstr ""
 #: includes/ajax/class-forum.php:253
 #: includes/ajax/class-forum.php:288
 #: includes/ajax/class-forum.php:318
-#: includes/ajax/class-forum.php:345
+#: includes/ajax/class-forum.php:349
 msgid "Forum ID is invalid"
 msgstr ""
 
@@ -1021,6 +1021,14 @@ msgstr ""
 
 #: includes/ajax/class-forum.php:299
 msgid "Forum was deleted successfully."
+msgstr ""
+
+#: includes/ajax/class-forum.php:322
+msgid "You do not have permission to lock this forum."
+msgstr ""
+
+#: includes/ajax/class-forum.php:353
+msgid "You do not have permission to unlock this forum."
 msgstr ""
 
 #: includes/ajax/class-notices.php:24
