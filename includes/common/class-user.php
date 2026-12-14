@@ -739,6 +739,46 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 		}
 
 		/**
+		 * Check if the user can lock the forum.
+		 *
+		 * @since 2.1.10
+		 *
+		 * @param int     $user_id
+		 * @param WP_Post $forum
+		 *
+		 * @return bool
+		 */
+		public function can_lock_forum( $user_id, $forum ) {
+			$can_lock = false;
+
+			if ( 'fmwp_forum' === $forum->post_type && user_can( $user_id, 'manage_fmwp_forums_all' ) && ! FMWP()->common()->forum()->is_locked( $forum ) ) {
+				$can_lock = true;
+			}
+
+			return apply_filters( 'fmwp_user_can_lock_forum', $can_lock, $user_id, $forum );
+		}
+
+		/**
+		 * Check if the user can unlock the forum.
+		 *
+		 * @since 2.1.10
+		 *
+		 * @param int     $user_id
+		 * @param WP_Post $forum
+		 *
+		 * @return bool
+		 */
+		public function can_unlock_forum( $user_id, $forum ) {
+			$can_unlock = false;
+
+			if ( 'fmwp_forum' === $forum->post_type && user_can( $user_id, 'manage_fmwp_forums_all' ) && FMWP()->common()->forum()->is_locked( $forum ) ) {
+				$can_unlock = true;
+			}
+
+			return apply_filters( 'fmwp_user_can_unlock_forum', $can_unlock, $user_id, $forum );
+		}
+
+		/**
 		 * @param int $user_id
 		 * @param WP_Post $forum
 		 *
