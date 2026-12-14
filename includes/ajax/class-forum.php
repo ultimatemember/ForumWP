@@ -318,6 +318,10 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 				wp_send_json_error( __( 'Forum ID is invalid', 'forumwp' ) );
 			}
 
+			if ( ! FMWP()->user()->can_lock_forum( get_current_user_id(), $forum ) ) {
+				wp_send_json_error( __( 'You do not have permission to lock this forum.', 'forumwp' ) );
+			}
+
 			FMWP()->common()->forum()->lock( $forum_id );
 
 			$forum = get_post( $forum_id );
@@ -343,6 +347,10 @@ if ( ! class_exists( 'fmwp\ajax\Forum' ) ) {
 			$forum = get_post( $forum_id );
 			if ( empty( $forum ) || is_wp_error( $forum ) ) {
 				wp_send_json_error( __( 'Forum ID is invalid', 'forumwp' ) );
+			}
+
+			if ( ! FMWP()->user()->can_unlock_forum( get_current_user_id(), $forum ) ) {
+				wp_send_json_error( __( 'You do not have permission to unlock this forum.', 'forumwp' ) );
 			}
 
 			FMWP()->common()->forum()->unlock( $forum_id );
