@@ -3,7 +3,7 @@ Author URI: https://forumwpplugin.com/
 Plugin URI: https://wordpress.org/plugins/forumwp/
 Contributors: ultimatemember, nsinelnikov
 Tags: forum, topic, reply, user-profile, user-registration
-Requires PHP: 7.0
+Requires PHP: 7.2
 Requires at least: 5.5
 Tested up to: 7.2
 Stable tag: 2.1.10
@@ -63,6 +63,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 = 2.1.10: December 14, 2026 =
 
+* Updated: Minimum required PHP version is 7.2.
 * Added: Filter hooks `fmwp_user_can_lock_forum` and `fmwp_user_can_unlock_forum` for 3rd-party integrations.
 * Fixed: Stored XSS vulnerability in the user card tooltip via entity-encoded profile data. Tooltip HTML is now sanitized in an inert document and the `data-fmwp_tooltip` attribute is double-encoded.
 * Fixed: Security issue. Sensitive information exposure via the profile tab content AJAX request. The "Edit Profile" and "Email Notifications" tabs data is now available only for the profile owner.
@@ -315,7 +316,7 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 == Upgrade Notice ==
 
 = 2.1.10 =
-This version fixes security related bugs. Upgrade immediately.
+This version fixes security related bugs. Upgrade immediately. Minimum required PHP version is 7.2.
 
 = 2.1.7 =
 This version fixes a security related bug. Upgrade immediately.
