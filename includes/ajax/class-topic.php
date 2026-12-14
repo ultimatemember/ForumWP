@@ -924,6 +924,15 @@ if ( ! class_exists( 'fmwp\ajax\Topic' ) ) {
 
 			$topic_id = absint( $_POST['topic_id'] );
 
+			$topic = get_post( $topic_id );
+			if ( empty( $topic ) || 'fmwp_topic' !== $topic->post_type || ! FMWP()->common()->topic()->filter_topics_from_hidden_forums( array( $topic ), null ) ) {
+				wp_send_json_error( __( 'Topic ID is invalid', 'forumwp' ) );
+			}
+
+			if ( FMWP()->reports()->is_reported_by_user( $topic_id, get_current_user_id() ) ) {
+				wp_send_json_error( __( 'You have already reported this topic.', 'forumwp' ) );
+			}
+
 			$report_id = FMWP()->reports()->add( $topic_id, get_current_user_id() );
 			if ( ! empty( $report_id ) ) {
 				$topic = get_post( $topic_id );
