@@ -256,6 +256,10 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
 			$forum    = get_post( $forum_id );
 
+			if ( empty( $reply ) || empty( $topic ) || empty( $forum ) ) {
+				return apply_filters( 'fmwp_user_can_view_reply', false, $user_id, $reply_id );
+			}
+
 			if ( 'publish' !== $forum->post_status ) {
 				$can_view = false;
 				if ( user_can( $user_id, 'manage_fmwp_forums_all' ) ) {
@@ -265,6 +269,9 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				} elseif ( 'pending' === $forum->post_status && absint( $forum->post_author ) === $user_id ) {
 					$can_view = true;
 				}
+			} elseif ( ! user_can( $user_id, 'manage_fmwp_forums_all' ) && 'public' !== get_post_meta( $forum->ID, 'fmwp_visibility', true ) ) {
+				// Replies from the non-public forums are visible only for the forums' managers. The same as topics.
+				$can_view = false;
 			}
 
 			if ( $can_view ) {

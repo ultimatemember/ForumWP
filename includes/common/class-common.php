@@ -48,6 +48,60 @@ if ( ! class_exists( 'fmwp\common\Common' ) ) {
 			add_filter( 'fmwp_sanitize_option_value', array( &$this, 'sanitize_option_value' ), 10, 3 );
 
 			add_filter( 'pre_get_posts', array( &$this, 'exclude_private_topics_replies' ) );
+
+			// Single items in REST API are got via `get_post()`, so `the_posts` visibility filters don't work there.
+			add_filter( 'rest_request_before_callbacks', array( &$this, 'rest_check_visibility' ), 10, 3 );
+		}
+
+		/**
+		 * Restrict REST API single item requests for ForumWP posts based on the same visibility rules as on the frontend.
+		 *
+		 * @since 2.1.10
+		 *
+		 * @param WP_REST_Response|WP_HTTP_Response|WP_Error|mixed $response Result to send to the client.
+		 * @param array                                            $handler  Route handler used for the request.
+		 * @param WP_REST_Request                                  $request  Request used to generate the response.
+		 *
+		 * @return WP_REST_Response|WP_HTTP_Response|WP_Error|mixed
+		 */
+		public function rest_check_visibility( $response, $handler, $request ) {
+			if ( is_wp_error( $response ) || 'GET' !== $request->get_method() || empty( $request['id'] ) ) {
+				return $response;
+			}
+
+			$post = get_post( absint( $request['id'] ) );
+			if ( empty( $post ) || ! in_array( $post->post_type, array( 'fmwp_forum', 'fmwp_topic', 'fmwp_reply' ), true ) ) {
+				return $response;
+			}
+
+			$post_type_object = get_post_type_object( $post->post_type );
+			$rest_base        = ! empty( $post_type_object->rest_base ) ? $post_type_object->rest_base : $post->post_type;
+			$rest_namespace   = ! empty( $post_type_object->rest_namespace ) ? $post_type_object->rest_namespace : 'wp/v2';
+			if ( 0 !== strpos( $request->get_route(), '/' . $rest_namespace . '/' . $rest_base . '/' ) ) {
+				return $response;
+			}
+
+			switch ( $post->post_type ) {
+				case 'fmwp_forum':
+					$visible = FMWP()->common()->forum()->filter_private_forums( array( $post ) );
+					break;
+				case 'fmwp_topic':
+					$visible = FMWP()->common()->topic()->filter_topics_from_hidden_forums( array( $post ), null );
+					break;
+				default:
+					$visible = FMWP()->user()->can_view_reply( get_current_user_id(), $post->ID );
+					break;
+			}
+
+			if ( empty( $visible ) ) {
+				return new \WP_Error(
+					'rest_forbidden',
+					__( 'Sorry, you are not allowed to view this item.', 'forumwp' ),
+					array( 'status' => rest_authorization_required_code() )
+				);
+			}
+
+			return $response;
 		}
 
 		/**
