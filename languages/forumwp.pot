@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-14T12:34:59+00:00\n"
+"POT-Creation-Date: 2026-12-14T12:36:16+00:00\n"
 "Project-Id-Version: ForumWP 2.1.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/forumwp\n"
 "X-Domain: forumwp\n"
@@ -145,7 +145,7 @@ msgstr ""
 #: includes/admin/class-columns.php:575
 #: includes/admin/templates/topic/attributes.php:81
 #: includes/class-fmwp-functions.php:140
-#: includes/common/class-common.php:975
+#: includes/common/class-common.php:1029
 #: templates/archive-forum-header.php:21
 msgid "Forum"
 msgstr ""
@@ -1254,12 +1254,12 @@ msgid "You do not have the ability to restore this topic from spam"
 msgstr ""
 
 #: includes/ajax/class-user.php:41
-#: includes/common/class-common.php:318
+#: includes/common/class-common.php:372
 msgid "Everyone"
 msgstr ""
 
 #: includes/ajax/class-user.php:46
-#: includes/common/class-common.php:315
+#: includes/common/class-common.php:369
 msgid "All"
 msgstr ""
 
@@ -1328,7 +1328,7 @@ msgid "Edit"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:145
-#: includes/common/class-common.php:1016
+#: includes/common/class-common.php:1070
 msgid "Edit Forum"
 msgstr ""
 
@@ -1379,7 +1379,7 @@ msgid "This is where you can add new forums."
 msgstr ""
 
 #: includes/class-fmwp-functions.php:186
-#: includes/common/class-common.php:986
+#: includes/common/class-common.php:1040
 #: templates/archive-topic-header.php:26
 msgid "Topic"
 msgstr ""
@@ -1398,7 +1398,7 @@ msgid "Add New Topic"
 msgstr ""
 
 #: includes/class-fmwp-functions.php:191
-#: includes/common/class-common.php:1028
+#: includes/common/class-common.php:1082
 msgid "Edit Topic"
 msgstr ""
 
@@ -1607,6 +1607,10 @@ msgstr ""
 
 #: includes/class-modules.php:43
 msgid "Ability to migration forums, topics and replies from bbPress"
+msgstr ""
+
+#: includes/common/class-common.php:99
+msgid "Sorry, you are not allowed to view this item."
 msgstr ""
 
 #: includes/common/class-forum.php:55
