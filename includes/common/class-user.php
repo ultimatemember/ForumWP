@@ -193,6 +193,12 @@ if ( ! class_exists( 'fmwp\common\User' ) ) {
 				return false;
 			}
 
+			// A locked forum is closed to new replies too, the same way it is closed to new topics (can_create_topic()).
+			$forum_id = FMWP()->common()->topic()->get_forum_id( $topic_id );
+			if ( ! empty( $forum_id ) && FMWP()->common()->forum()->is_locked( $forum_id ) ) {
+				return false;
+			}
+
 			if ( ! user_can( $user_id, 'manage_fmwp_replies' ) && ! user_can( $user_id, 'fmwp_post_reply' ) ) {
 				return false;
 			}
