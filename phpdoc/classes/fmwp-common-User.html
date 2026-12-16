@@ -144,28 +144,28 @@
                                 <div class="accordion" style="margin-bottom: 0">
         <div class="accordion-group">
             <div class="accordion-heading">
-                                    <a class="accordion-toggle " data-toggle="collapse" data-target="#namespace-882308848"></a>
+                                    <a class="accordion-toggle " data-toggle="collapse" data-target="#namespace-728874729"></a>
                                 <a href="../namespaces/default.html" style="margin-left: 30px; padding-left: 0">\</a>
             </div>
-            <div id="namespace-882308848" class="accordion-body collapse in">
+            <div id="namespace-728874729" class="accordion-body collapse in">
                 <div class="accordion-inner">
 
                                                     <div class="accordion" style="margin-bottom: 0">
         <div class="accordion-group">
             <div class="accordion-heading">
-                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-852297092"></a>
+                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-1202386324"></a>
                                 <a href="../namespaces/fmwp.html" style="margin-left: 30px; padding-left: 0">fmwp</a>
             </div>
-            <div id="namespace-852297092" class="accordion-body collapse ">
+            <div id="namespace-1202386324" class="accordion-body collapse ">
                 <div class="accordion-inner">
 
                                                     <div class="accordion" style="margin-bottom: 0">
         <div class="accordion-group">
             <div class="accordion-heading">
-                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-540777230"></a>
+                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-640356708"></a>
                                 <a href="../namespaces/fmwp-admin.html" style="margin-left: 30px; padding-left: 0">admin</a>
             </div>
-            <div id="namespace-540777230" class="accordion-body collapse ">
+            <div id="namespace-640356708" class="accordion-body collapse ">
                 <div class="accordion-inner">
 
                     
@@ -192,10 +192,10 @@
                                                     <div class="accordion" style="margin-bottom: 0">
         <div class="accordion-group">
             <div class="accordion-heading">
-                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-241364029"></a>
+                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-2087583130"></a>
                                 <a href="../namespaces/fmwp-ajax.html" style="margin-left: 30px; padding-left: 0">ajax</a>
             </div>
-            <div id="namespace-241364029" class="accordion-body collapse ">
+            <div id="namespace-2087583130" class="accordion-body collapse ">
                 <div class="accordion-inner">
 
                     
@@ -219,10 +219,10 @@
                                                     <div class="accordion" style="margin-bottom: 0">
         <div class="accordion-group">
             <div class="accordion-heading">
-                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-951517380"></a>
+                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-496656045"></a>
                                 <a href="../namespaces/fmwp-common.html" style="margin-left: 30px; padding-left: 0">common</a>
             </div>
-            <div id="namespace-951517380" class="accordion-body collapse ">
+            <div id="namespace-496656045" class="accordion-body collapse ">
                 <div class="accordion-inner">
 
                     
@@ -252,10 +252,10 @@
                                                     <div class="accordion" style="margin-bottom: 0">
         <div class="accordion-group">
             <div class="accordion-heading">
-                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-1938292497"></a>
+                                    <a class="accordion-toggle collapsed" data-toggle="collapse" data-target="#namespace-1001874854"></a>
                                 <a href="../namespaces/fmwp-frontend.html" style="margin-left: 30px; padding-left: 0">frontend</a>
             </div>
-            <div id="namespace-1938292497" class="accordion-body collapse ">
+            <div id="namespace-1001874854" class="accordion-body collapse ">
                 <div class="accordion-inner">
 
                     
@@ -347,6 +347,8 @@
                                                                     <a href="../classes/fmwp-common-User.html#method_can_unlock_topic" class="">can_unlock_topic()</a><br />
                                                                     <a href="../classes/fmwp-common-User.html#method_can_trash_topic" class="">can_trash_topic()</a><br />
                                                                     <a href="../classes/fmwp-common-User.html#method_can_trash_forum" class="">can_trash_forum()</a><br />
+                                                                    <a href="../classes/fmwp-common-User.html#method_can_lock_forum" class="">can_lock_forum()</a><br />
+                                                                    <a href="../classes/fmwp-common-User.html#method_can_unlock_forum" class="">can_unlock_forum()</a><br />
                                                                     <a href="../classes/fmwp-common-User.html#method_can_edit_forum" class="">can_edit_forum()</a><br />
                                                                     <a href="../classes/fmwp-common-User.html#method_can_restore_forum" class="">can_restore_forum()</a><br />
                                                                     <a href="../classes/fmwp-common-User.html#method_can_delete_forum" class="">can_delete_forum()</a><br />
@@ -1491,6 +1493,106 @@ generate if empty and return this value</em></p>
 
                                     <div class="row-fluid">
         <div class="span8 content class">
+            <a id="method_can_lock_forum" name="method_can_lock_forum" class="anchor"></a>
+            <article class="method">
+                <h3 class="public ">can_lock_forum()</h3>
+                <a href="#source-view" role="button" class="pull-right btn" data-toggle="modal" style="font-size: 1.1em; padding: 9px 14px"><i class="icon-code"></i></a>
+                <pre class="signature" style="margin-right: 54px;">can_lock_forum(int  <span class="argument">$user_id</span>, \WP_Post  <span class="argument">$forum</span>) : bool</pre>
+                <p><em>Check if the user can lock the forum.</em></p>
+                
+
+                                    <h4>Parameters</h4>
+                    <table class="table table-condensed table-hover">
+                                                    <tr>
+                                <td>int</td>
+                                <td>$user_id </td>
+                                <td></td>
+                            </tr>
+                                                    <tr>
+                                <td>\WP_Post</td>
+                                <td>$forum </td>
+                                <td></td>
+                            </tr>
+                                            </table>
+                
+                
+                                    <h4>Returns</h4>
+                    bool
+                                    
+                            </article>
+        </div>
+        <aside class="span4 detailsbar">
+            <h1><i class="icon-arrow-down"></i></h1>
+                                                            <dl>
+                                                    <dt>Inherited from</dt>
+                    <dd><a href="../classes/fmwp-common-User.html"><div class="path-wrapper">\fmwp\common\User</div></a></dd>
+                                                            </dl>
+            <h2>Tags</h2>
+            <table class="table table-condensed">
+                                    <tr>
+                        <th>
+                            since
+                        </th>
+                        <td>
+                                                            2.1.10                                
+                                                    </td>
+                    </tr>
+                            </table>
+        </aside>
+    </div>
+
+                                    <div class="row-fluid">
+        <div class="span8 content class">
+            <a id="method_can_unlock_forum" name="method_can_unlock_forum" class="anchor"></a>
+            <article class="method">
+                <h3 class="public ">can_unlock_forum()</h3>
+                <a href="#source-view" role="button" class="pull-right btn" data-toggle="modal" style="font-size: 1.1em; padding: 9px 14px"><i class="icon-code"></i></a>
+                <pre class="signature" style="margin-right: 54px;">can_unlock_forum(int  <span class="argument">$user_id</span>, \WP_Post  <span class="argument">$forum</span>) : bool</pre>
+                <p><em>Check if the user can unlock the forum.</em></p>
+                
+
+                                    <h4>Parameters</h4>
+                    <table class="table table-condensed table-hover">
+                                                    <tr>
+                                <td>int</td>
+                                <td>$user_id </td>
+                                <td></td>
+                            </tr>
+                                                    <tr>
+                                <td>\WP_Post</td>
+                                <td>$forum </td>
+                                <td></td>
+                            </tr>
+                                            </table>
+                
+                
+                                    <h4>Returns</h4>
+                    bool
+                                    
+                            </article>
+        </div>
+        <aside class="span4 detailsbar">
+            <h1><i class="icon-arrow-down"></i></h1>
+                                                            <dl>
+                                                    <dt>Inherited from</dt>
+                    <dd><a href="../classes/fmwp-common-User.html"><div class="path-wrapper">\fmwp\common\User</div></a></dd>
+                                                            </dl>
+            <h2>Tags</h2>
+            <table class="table table-condensed">
+                                    <tr>
+                        <th>
+                            since
+                        </th>
+                        <td>
+                                                            2.1.10                                
+                                                    </td>
+                    </tr>
+                            </table>
+        </aside>
+    </div>
+
+                                    <div class="row-fluid">
+        <div class="span8 content class">
             <a id="method_can_edit_forum" name="method_can_edit_forum" class="anchor"></a>
             <article class="method">
                 <h3 class="public ">can_edit_forum()</h3>
@@ -1987,7 +2089,7 @@ generate if empty and return this value</em></p>
                 <section class="span10 offset1">
                     <hr />
                     Documentation is powered by <a href="http://www.phpdoc.org/">phpDocumentor </a> and authored
-                    on August 21st, 2026 at 13:39.
+                    on December 16th, 2026 at 00:34.
                 </section>
             </section>
         </section>
