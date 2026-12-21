@@ -72,12 +72,7 @@ if ( ! class_exists( 'fmwp\common\Enqueue' ) ) {
 
 			add_action( 'enqueue_block_assets', array( &$this, 'block_editor' ), 11 );
 
-			global $wp_version;
-			if ( version_compare( $wp_version, '5.8', '>=' ) ) {
-				add_filter( 'block_categories_all', array( &$this, 'blocks_category' ) );
-			} else {
-				add_filter( 'block_categories', array( &$this, 'blocks_category' ) );
-			}
+			add_filter( 'block_categories_all', array( &$this, 'blocks_category' ) );
 		}
 
 		/**

@@ -25,10 +25,7 @@ if ( ! class_exists( 'fmwp\common\Blocks' ) ) {
 		}
 
 		public function wp_register_block_metadata_collection() {
-			if ( function_exists( 'wp_register_block_metadata_collection' ) ) {
-				// Added since WordPress 6.7
-				wp_register_block_metadata_collection( FMWP_PATH . 'includes/blocks', FMWP_PATH . 'includes/blocks/blocks-manifest.php' );
-			}
+			wp_register_block_metadata_collection( FMWP_PATH . 'includes/blocks', FMWP_PATH . 'includes/blocks/blocks-manifest.php' );
 
 			$blocks = array(
 				'fmwp-block/fmwp-login-form'        => array(
