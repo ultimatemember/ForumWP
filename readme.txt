@@ -61,14 +61,16 @@ Got a problem or need help with ForumWP? Head over to our [documentation](http:/
 
 == Changelog ==
 
-= 2.1.10: December 14, 2026 =
+= 2.1.10: December 23, 2026 =
 
 * Updated: Minimum required PHP version is 7.2.
 * Added: Filter hooks `fmwp_user_can_lock_forum` and `fmwp_user_can_unlock_forum` for 3rd-party integrations.
-* Fixed: Stored XSS vulnerability in the user card tooltip via entity-encoded profile data. Tooltip HTML is now sanitized in an inert document and the `data-fmwp_tooltip` attribute is double-encoded.
+* Added: The `$subtab` parameter to the `fmwp_user_profile_link` filter hook.
+* Fixed: CVE-2026-136545 security issue. Stored XSS vulnerability in the user card tooltip via entity-encoded profile data. Tooltip HTML is now sanitized in an inert document and the `data-fmwp_tooltip` attribute is double-encoded.
 * Fixed: Security issue. Sensitive information exposure via the profile tab content AJAX request. The "Edit Profile" and "Email Notifications" tabs data is now available only for the profile owner.
 * Fixed: Security issue. Missing authorization check in the lock/unlock forum AJAX requests.
 * Fixed: Security issue. Replies from the forums with not public visibility were visible for the users without access to these forums via AJAX and REST API. Single forums and topics with not public visibility were visible via REST API.
+* Fixed: Replying to the topics in a locked forum. A locked forum is closed to new replies the same way as to new topics.
 * Fixed: Reporting a topic or reply. Added validation of the reported post and prevented duplicate reports from the same user.
 * Fixed: Filesystem operations. The `WP_Filesystem_Direct` class is always used for the local files (uploads, templates) to avoid the FTP credentials prompt and fatal errors on hosts where the filesystem method isn't "direct".
 * Tweak: Replaced the jQuery function `jQuery.trim()` deprecated in jQuery 3.5 and removed in jQuery 4.0.
